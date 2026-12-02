@@ -50,9 +50,9 @@ func (p *FocusListenerProxy) AsBinder() binder.IBinder {
 
 var _ IFocusListener = (*FocusListenerProxy)(nil)
 
-// AbandonAudioFocus calls abandonAudioFocus on the remote Binder endpoint.
+// AbandonAudioFocus invokes abandonAudioFocus on the Binder endpoint without a service reply.
 //
-// Example: call AbandonAudioFocus on the IFocusListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FocusListenerProxy) AbandonAudioFocus(
 	ctx context.Context,
 	usage string,
@@ -118,9 +118,9 @@ func (p *FocusListenerProxy) AbandonAudioFocus(
 	return _err
 }
 
-// RequestAudioFocus calls requestAudioFocus on the remote Binder endpoint.
+// RequestAudioFocus invokes requestAudioFocus on the Binder endpoint without a service reply.
 //
-// Example: call RequestAudioFocus on the IFocusListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FocusListenerProxy) RequestAudioFocus(
 	ctx context.Context,
 	usage string,
@@ -190,9 +190,9 @@ func (p *FocusListenerProxy) RequestAudioFocus(
 	return _err
 }
 
-// AbandonAudioFocusWithMetaData calls abandonAudioFocusWithMetaData on the remote Binder endpoint.
+// AbandonAudioFocusWithMetaData invokes abandonAudioFocusWithMetaData on the Binder endpoint without a service reply.
 //
-// Example: call AbandonAudioFocusWithMetaData on the IFocusListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FocusListenerProxy) AbandonAudioFocusWithMetaData(
 	ctx context.Context,
 	playbackMetaData common.PlaybackTrackMetadata,
@@ -264,9 +264,9 @@ func (p *FocusListenerProxy) AbandonAudioFocusWithMetaData(
 	return _err
 }
 
-// RequestAudioFocusWithMetaData calls requestAudioFocusWithMetaData on the remote Binder endpoint.
+// RequestAudioFocusWithMetaData invokes requestAudioFocusWithMetaData on the Binder endpoint without a service reply.
 //
-// Example: call RequestAudioFocusWithMetaData on the IFocusListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FocusListenerProxy) RequestAudioFocusWithMetaData(
 	ctx context.Context,
 	playbackMetaData common.PlaybackTrackMetadata,

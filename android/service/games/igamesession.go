@@ -46,9 +46,9 @@ func (p *GameSessionProxy) AsBinder() binder.IBinder {
 
 var _ IGameSession = (*GameSessionProxy)(nil)
 
-// OnDestroyed calls onDestroyed on the remote Binder endpoint.
+// OnDestroyed invokes onDestroyed on the Binder endpoint without a service reply.
 //
-// Example: call OnDestroyed on the IGameSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GameSessionProxy) OnDestroyed(
 	ctx context.Context,
 ) (_err error) {
@@ -106,9 +106,9 @@ func (p *GameSessionProxy) OnDestroyed(
 	return _err
 }
 
-// OnTransientSystemBarVisibilityFromRevealGestureChanged calls onTransientSystemBarVisibilityFromRevealGestureChanged on the remote Binder endpoint.
+// OnTransientSystemBarVisibilityFromRevealGestureChanged invokes onTransientSystemBarVisibilityFromRevealGestureChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTransientSystemBarVisibilityFromRevealGestureChanged on the IGameSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GameSessionProxy) OnTransientSystemBarVisibilityFromRevealGestureChanged(
 	ctx context.Context,
 	visibleDueToGesture bool,
@@ -170,9 +170,9 @@ func (p *GameSessionProxy) OnTransientSystemBarVisibilityFromRevealGestureChange
 	return _err
 }
 
-// OnTaskFocusChanged calls onTaskFocusChanged on the remote Binder endpoint.
+// OnTaskFocusChanged invokes onTaskFocusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTaskFocusChanged on the IGameSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GameSessionProxy) OnTaskFocusChanged(
 	ctx context.Context,
 	focused bool,

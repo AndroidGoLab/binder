@@ -62,9 +62,9 @@ func (p *ComponentStoreProxy) AsBinder() binder.IBinder {
 
 var _ IComponentStore = (*ComponentStoreProxy)(nil)
 
-// CopyBuffer calls copyBuffer on the remote Binder endpoint.
+// CopyBuffer invokes copyBuffer on the Binder endpoint and processes its reply.
 //
-// Example: call CopyBuffer on the IComponentStore service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComponentStoreProxy) CopyBuffer(
 	ctx context.Context,
 	src Buffer,
@@ -153,9 +153,9 @@ func (p *ComponentStoreProxy) CopyBuffer(
 	return nil
 }
 
-// CreateComponent calls createComponent on the remote Binder endpoint.
+// CreateComponent invokes createComponent on the Binder endpoint and processes its reply.
 //
-// Example: call CreateComponent on the IComponentStore service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComponentStoreProxy) CreateComponent(
 	ctx context.Context,
 	name string,
@@ -260,9 +260,9 @@ func (p *ComponentStoreProxy) CreateComponent(
 	return _result, nil
 }
 
-// CreateInterface calls createInterface on the remote Binder endpoint.
+// CreateInterface invokes createInterface on the Binder endpoint and processes its reply.
 //
-// Example: call CreateInterface on the IComponentStore service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComponentStoreProxy) CreateInterface(
 	ctx context.Context,
 	name string,
@@ -351,9 +351,9 @@ func (p *ComponentStoreProxy) CreateInterface(
 	return _result, nil
 }
 
-// GetConfigurable calls getConfigurable on the remote Binder endpoint.
+// GetConfigurable invokes getConfigurable on the Binder endpoint and processes its reply.
 //
-// Example: call GetConfigurable on the IComponentStore service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComponentStoreProxy) GetConfigurable(
 	ctx context.Context,
 ) (_result IConfigurable, _err error) {
@@ -438,9 +438,9 @@ func (p *ComponentStoreProxy) GetConfigurable(
 	return _result, nil
 }
 
-// GetPoolClientManager calls getPoolClientManager on the remote Binder endpoint.
+// GetPoolClientManager invokes getPoolClientManager on the Binder endpoint and processes its reply.
 //
-// Example: call GetPoolClientManager on the IComponentStore service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComponentStoreProxy) GetPoolClientManager(
 	ctx context.Context,
 ) (_result bufferpool2.IClientManager, _err error) {
@@ -525,9 +525,9 @@ func (p *ComponentStoreProxy) GetPoolClientManager(
 	return _result, nil
 }
 
-// GetStructDescriptors calls getStructDescriptors on the remote Binder endpoint.
+// GetStructDescriptors invokes getStructDescriptors on the Binder endpoint and processes its reply.
 //
-// Example: call GetStructDescriptors on the IComponentStore service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComponentStoreProxy) GetStructDescriptors(
 	ctx context.Context,
 	indices []int32,
@@ -633,9 +633,9 @@ func (p *ComponentStoreProxy) GetStructDescriptors(
 	return _result, nil
 }
 
-// ListComponents calls listComponents on the remote Binder endpoint.
+// ListComponents invokes listComponents on the Binder endpoint and processes its reply.
 //
-// Example: call ListComponents on the IComponentStore service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComponentStoreProxy) ListComponents(
 	ctx context.Context,
 ) (_result []IComponentStoreComponentTraits, _err error) {
@@ -727,9 +727,9 @@ func (p *ComponentStoreProxy) ListComponents(
 	return _result, nil
 }
 
-// CreateInputSurface calls createInputSurface on the remote Binder endpoint.
+// CreateInputSurface invokes createInputSurface on the Binder endpoint and processes its reply.
 //
-// Example: call CreateInputSurface on the IComponentStore service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComponentStoreProxy) CreateInputSurface(
 	ctx context.Context,
 ) (_result IInputSurface, _err error) {

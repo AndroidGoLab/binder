@@ -40,9 +40,9 @@ func (p *AppTraceRetrieverProxy) AsBinder() binder.IBinder {
 
 var _ IAppTraceRetriever = (*AppTraceRetrieverProxy)(nil)
 
-// GetTraceFileDescriptor calls getTraceFileDescriptor on the remote Binder endpoint.
+// GetTraceFileDescriptor invokes getTraceFileDescriptor on the Binder endpoint and processes its reply.
 //
-// Example: call GetTraceFileDescriptor on the IAppTraceRetriever service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *AppTraceRetrieverProxy) GetTraceFileDescriptor(
 	ctx context.Context,
 	packageName string,

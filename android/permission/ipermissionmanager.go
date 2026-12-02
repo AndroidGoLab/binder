@@ -133,9 +133,9 @@ func (p *PermissionManagerProxy) AsBinder() binder.IBinder {
 
 var _ IPermissionManager = (*PermissionManagerProxy)(nil)
 
-// GetAllPermissionGroups calls getAllPermissionGroups on the remote Binder endpoint.
+// GetAllPermissionGroups invokes getAllPermissionGroups on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllPermissionGroups on the IPermissionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionManagerProxy) GetAllPermissionGroups(
 	ctx context.Context,
 	flags int32,
@@ -218,9 +218,9 @@ func (p *PermissionManagerProxy) GetAllPermissionGroups(
 	return _result, nil
 }
 
-// GetPermissionGroupInfo calls getPermissionGroupInfo on the remote Binder endpoint.
+// GetPermissionGroupInfo invokes getPermissionGroupInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetPermissionGroupInfo on the IPermissionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionManagerProxy) GetPermissionGroupInfo(
 	ctx context.Context,
 	groupName string,
@@ -315,9 +315,9 @@ func (p *PermissionManagerProxy) GetPermissionGroupInfo(
 	return _result, nil
 }
 
-// GetPermissionInfo calls getPermissionInfo on the remote Binder endpoint.
+// GetPermissionInfo invokes getPermissionInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetPermissionInfo on the IPermissionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionManagerProxy) GetPermissionInfo(
 	ctx context.Context,
 	permissionName string,
@@ -416,9 +416,9 @@ func (p *PermissionManagerProxy) GetPermissionInfo(
 	return _result, nil
 }
 
-// QueryPermissionsByGroup calls queryPermissionsByGroup on the remote Binder endpoint.
+// QueryPermissionsByGroup invokes queryPermissionsByGroup on the Binder endpoint and processes its reply.
 //
-// Example: call QueryPermissionsByGroup on the IPermissionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionManagerProxy) QueryPermissionsByGroup(
 	ctx context.Context,
 	groupName string,
@@ -505,9 +505,9 @@ func (p *PermissionManagerProxy) QueryPermissionsByGroup(
 	return _result, nil
 }
 
-// AddPermission calls addPermission on the remote Binder endpoint.
+// AddPermission invokes addPermission on the Binder endpoint and processes its reply.
 //
-// Example: call AddPermission on the IPermissionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionManagerProxy) AddPermission(
 	ctx context.Context,
 	permissionInfo pm.PermissionInfo,
@@ -603,9 +603,9 @@ func (p *PermissionManagerProxy) AddPermission(
 	return _result, nil
 }
 
-// RemovePermission calls removePermission on the remote Binder endpoint.
+// RemovePermission invokes removePermission on the Binder endpoint and processes its reply.
 //
-// Example: call RemovePermission on the IPermissionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PermissionManagerProxy) RemovePermission(
 	ctx context.Context,
 	permissionName string,
@@ -678,9 +678,9 @@ func (p *PermissionManagerProxy) RemovePermission(
 	return nil
 }
 
-// GetPermissionFlags calls getPermissionFlags on the remote Binder endpoint.
+// GetPermissionFlags invokes getPermissionFlags on the Binder endpoint and processes its reply.
 //
-// Example: call GetPermissionFlags on the IPermissionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionManagerProxy) GetPermissionFlags(
 	ctx context.Context,
 	packageName string,
@@ -770,9 +770,9 @@ func (p *PermissionManagerProxy) GetPermissionFlags(
 	return _result, nil
 }
 
-// UpdatePermissionFlags calls updatePermissionFlags on the remote Binder endpoint.
+// UpdatePermissionFlags invokes updatePermissionFlags on the Binder endpoint and processes its reply.
 //
-// Example: call UpdatePermissionFlags on the IPermissionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PermissionManagerProxy) UpdatePermissionFlags(
 	ctx context.Context,
 	packageName string,
@@ -869,9 +869,9 @@ func (p *PermissionManagerProxy) UpdatePermissionFlags(
 	return nil
 }
 
-// UpdatePermissionFlagsForAllApps calls updatePermissionFlagsForAllApps on the remote Binder endpoint.
+// UpdatePermissionFlagsForAllApps invokes updatePermissionFlagsForAllApps on the Binder endpoint and processes its reply.
 //
-// Example: call UpdatePermissionFlagsForAllApps on the IPermissionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PermissionManagerProxy) UpdatePermissionFlagsForAllApps(
 	ctx context.Context,
 	flagMask int32,
@@ -952,9 +952,9 @@ func (p *PermissionManagerProxy) UpdatePermissionFlagsForAllApps(
 	return nil
 }
 
-// AddOnPermissionsChangeListener calls addOnPermissionsChangeListener on the remote Binder endpoint.
+// AddOnPermissionsChangeListener invokes addOnPermissionsChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddOnPermissionsChangeListener on the IPermissionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PermissionManagerProxy) AddOnPermissionsChangeListener(
 	ctx context.Context,
 	listener IOnPermissionsChangeListener,
@@ -1039,9 +1039,9 @@ func (p *PermissionManagerProxy) AddOnPermissionsChangeListener(
 	return nil
 }
 
-// RemoveOnPermissionsChangeListener calls removeOnPermissionsChangeListener on the remote Binder endpoint.
+// RemoveOnPermissionsChangeListener invokes removeOnPermissionsChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveOnPermissionsChangeListener on the IPermissionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PermissionManagerProxy) RemoveOnPermissionsChangeListener(
 	ctx context.Context,
 	listener IOnPermissionsChangeListener,
@@ -1126,9 +1126,9 @@ func (p *PermissionManagerProxy) RemoveOnPermissionsChangeListener(
 	return nil
 }
 
-// GetAllowlistedRestrictedPermissions calls getAllowlistedRestrictedPermissions on the remote Binder endpoint.
+// GetAllowlistedRestrictedPermissions invokes getAllowlistedRestrictedPermissions on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllowlistedRestrictedPermissions on the IPermissionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionManagerProxy) GetAllowlistedRestrictedPermissions(
 	ctx context.Context,
 	packageName string,
@@ -1227,9 +1227,9 @@ func (p *PermissionManagerProxy) GetAllowlistedRestrictedPermissions(
 	return _result, nil
 }
 
-// AddAllowlistedRestrictedPermission calls addAllowlistedRestrictedPermission on the remote Binder endpoint.
+// AddAllowlistedRestrictedPermission invokes addAllowlistedRestrictedPermission on the Binder endpoint and processes its reply.
 //
-// Example: call AddAllowlistedRestrictedPermission on the IPermissionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionManagerProxy) AddAllowlistedRestrictedPermission(
 	ctx context.Context,
 	packageName string,
@@ -1319,9 +1319,9 @@ func (p *PermissionManagerProxy) AddAllowlistedRestrictedPermission(
 	return _result, nil
 }
 
-// RemoveAllowlistedRestrictedPermission calls removeAllowlistedRestrictedPermission on the remote Binder endpoint.
+// RemoveAllowlistedRestrictedPermission invokes removeAllowlistedRestrictedPermission on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveAllowlistedRestrictedPermission on the IPermissionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionManagerProxy) RemoveAllowlistedRestrictedPermission(
 	ctx context.Context,
 	packageName string,
@@ -1411,9 +1411,9 @@ func (p *PermissionManagerProxy) RemoveAllowlistedRestrictedPermission(
 	return _result, nil
 }
 
-// GrantRuntimePermission calls grantRuntimePermission on the remote Binder endpoint.
+// GrantRuntimePermission invokes grantRuntimePermission on the Binder endpoint and processes its reply.
 //
-// Example: call GrantRuntimePermission on the IPermissionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PermissionManagerProxy) GrantRuntimePermission(
 	ctx context.Context,
 	packageName string,
@@ -1498,9 +1498,9 @@ func (p *PermissionManagerProxy) GrantRuntimePermission(
 	return nil
 }
 
-// RevokeRuntimePermission calls revokeRuntimePermission on the remote Binder endpoint.
+// RevokeRuntimePermission invokes revokeRuntimePermission on the Binder endpoint and processes its reply.
 //
-// Example: call RevokeRuntimePermission on the IPermissionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PermissionManagerProxy) RevokeRuntimePermission(
 	ctx context.Context,
 	packageName string,
@@ -1589,9 +1589,9 @@ func (p *PermissionManagerProxy) RevokeRuntimePermission(
 	return nil
 }
 
-// RevokePostNotificationPermissionWithoutKillForTest calls revokePostNotificationPermissionWithoutKillForTest on the remote Binder endpoint.
+// RevokePostNotificationPermissionWithoutKillForTest invokes revokePostNotificationPermissionWithoutKillForTest on the Binder endpoint and processes its reply.
 //
-// Example: call RevokePostNotificationPermissionWithoutKillForTest on the IPermissionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PermissionManagerProxy) RevokePostNotificationPermissionWithoutKillForTest(
 	ctx context.Context,
 	packageName string,
@@ -1668,9 +1668,9 @@ func (p *PermissionManagerProxy) RevokePostNotificationPermissionWithoutKillForT
 	return nil
 }
 
-// ShouldShowRequestPermissionRationale calls shouldShowRequestPermissionRationale on the remote Binder endpoint.
+// ShouldShowRequestPermissionRationale invokes shouldShowRequestPermissionRationale on the Binder endpoint and processes its reply.
 //
-// Example: call ShouldShowRequestPermissionRationale on the IPermissionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionManagerProxy) ShouldShowRequestPermissionRationale(
 	ctx context.Context,
 	packageName string,
@@ -1760,9 +1760,9 @@ func (p *PermissionManagerProxy) ShouldShowRequestPermissionRationale(
 	return _result, nil
 }
 
-// IsPermissionRevokedByPolicy calls isPermissionRevokedByPolicy on the remote Binder endpoint.
+// IsPermissionRevokedByPolicy invokes isPermissionRevokedByPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call IsPermissionRevokedByPolicy on the IPermissionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionManagerProxy) IsPermissionRevokedByPolicy(
 	ctx context.Context,
 	packageName string,
@@ -1852,9 +1852,9 @@ func (p *PermissionManagerProxy) IsPermissionRevokedByPolicy(
 	return _result, nil
 }
 
-// GetSplitPermissions calls getSplitPermissions on the remote Binder endpoint.
+// GetSplitPermissions invokes getSplitPermissions on the Binder endpoint and processes its reply.
 //
-// Example: call GetSplitPermissions on the IPermissionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionManagerProxy) GetSplitPermissions(
 	ctx context.Context,
 ) (_result []pmPermission.SplitPermissionInfoParcelable, _err error) {
@@ -1946,9 +1946,9 @@ func (p *PermissionManagerProxy) GetSplitPermissions(
 	return _result, nil
 }
 
-// StartOneTimePermissionSession calls startOneTimePermissionSession on the remote Binder endpoint.
+// StartOneTimePermissionSession invokes startOneTimePermissionSession on the Binder endpoint and processes its reply.
 //
-// Example: call StartOneTimePermissionSession on the IPermissionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PermissionManagerProxy) StartOneTimePermissionSession(
 	ctx context.Context,
 	packageName string,
@@ -2037,9 +2037,9 @@ func (p *PermissionManagerProxy) StartOneTimePermissionSession(
 	return nil
 }
 
-// StopOneTimePermissionSession calls stopOneTimePermissionSession on the remote Binder endpoint.
+// StopOneTimePermissionSession invokes stopOneTimePermissionSession on the Binder endpoint and processes its reply.
 //
-// Example: call StopOneTimePermissionSession on the IPermissionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PermissionManagerProxy) StopOneTimePermissionSession(
 	ctx context.Context,
 	packageName string,
@@ -2116,9 +2116,9 @@ func (p *PermissionManagerProxy) StopOneTimePermissionSession(
 	return nil
 }
 
-// GetAutoRevokeExemptionRequestedPackages calls getAutoRevokeExemptionRequestedPackages on the remote Binder endpoint.
+// GetAutoRevokeExemptionRequestedPackages invokes getAutoRevokeExemptionRequestedPackages on the Binder endpoint and processes its reply.
 //
-// Example: call GetAutoRevokeExemptionRequestedPackages on the IPermissionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionManagerProxy) GetAutoRevokeExemptionRequestedPackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -2209,9 +2209,9 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionRequestedPackages(
 	return _result, nil
 }
 
-// GetAutoRevokeExemptionGrantedPackages calls getAutoRevokeExemptionGrantedPackages on the remote Binder endpoint.
+// GetAutoRevokeExemptionGrantedPackages invokes getAutoRevokeExemptionGrantedPackages on the Binder endpoint and processes its reply.
 //
-// Example: call GetAutoRevokeExemptionGrantedPackages on the IPermissionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionManagerProxy) GetAutoRevokeExemptionGrantedPackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -2302,9 +2302,9 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionGrantedPackages(
 	return _result, nil
 }
 
-// SetAutoRevokeExempted calls setAutoRevokeExempted on the remote Binder endpoint.
+// SetAutoRevokeExempted invokes setAutoRevokeExempted on the Binder endpoint and processes its reply.
 //
-// Example: call SetAutoRevokeExempted on the IPermissionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionManagerProxy) SetAutoRevokeExempted(
 	ctx context.Context,
 	packageName string,
@@ -2390,9 +2390,9 @@ func (p *PermissionManagerProxy) SetAutoRevokeExempted(
 	return _result, nil
 }
 
-// IsAutoRevokeExempted calls isAutoRevokeExempted on the remote Binder endpoint.
+// IsAutoRevokeExempted invokes isAutoRevokeExempted on the Binder endpoint and processes its reply.
 //
-// Example: call IsAutoRevokeExempted on the IPermissionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionManagerProxy) IsAutoRevokeExempted(
 	ctx context.Context,
 	packageName string,
@@ -2474,9 +2474,9 @@ func (p *PermissionManagerProxy) IsAutoRevokeExempted(
 	return _result, nil
 }
 
-// RegisterAttributionSource calls registerAttributionSource on the remote Binder endpoint.
+// RegisterAttributionSource invokes registerAttributionSource on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterAttributionSource on the IPermissionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionManagerProxy) RegisterAttributionSource(
 	ctx context.Context,
 	source content.AttributionSourceState,
@@ -2569,9 +2569,9 @@ func (p *PermissionManagerProxy) RegisterAttributionSource(
 	return _result, nil
 }
 
-// IsRegisteredAttributionSource calls isRegisteredAttributionSource on the remote Binder endpoint.
+// IsRegisteredAttributionSource invokes isRegisteredAttributionSource on the Binder endpoint and processes its reply.
 //
-// Example: call IsRegisteredAttributionSource on the IPermissionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionManagerProxy) IsRegisteredAttributionSource(
 	ctx context.Context,
 	source content.AttributionSourceState,
@@ -2663,9 +2663,9 @@ func (p *PermissionManagerProxy) IsRegisteredAttributionSource(
 	return _result, nil
 }
 
-// CheckPermission calls checkPermission on the remote Binder endpoint.
+// CheckPermission invokes checkPermission on the Binder endpoint and processes its reply.
 //
-// Example: call CheckPermission on the IPermissionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionManagerProxy) CheckPermission(
 	ctx context.Context,
 	packageName string,
@@ -2755,9 +2755,9 @@ func (p *PermissionManagerProxy) CheckPermission(
 	return _result, nil
 }
 
-// CheckUidPermission calls checkUidPermission on the remote Binder endpoint.
+// CheckUidPermission invokes checkUidPermission on the Binder endpoint and processes its reply.
 //
-// Example: call CheckUidPermission on the IPermissionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionManagerProxy) CheckUidPermission(
 	ctx context.Context,
 	uid int32,
@@ -2843,9 +2843,9 @@ func (p *PermissionManagerProxy) CheckUidPermission(
 	return _result, nil
 }
 
-// GetAllPermissionStates calls getAllPermissionStates on the remote Binder endpoint.
+// GetAllPermissionStates invokes getAllPermissionStates on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllPermissionStates on the IPermissionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionManagerProxy) GetAllPermissionStates(
 	ctx context.Context,
 	packageName string,

@@ -47,9 +47,9 @@ func (p *BluetoothAvrcpControllerProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothAvrcpController = (*BluetoothAvrcpControllerProxy)(nil)
 
-// GetConnectedDevices calls getConnectedDevices on the remote Binder endpoint.
+// GetConnectedDevices invokes getConnectedDevices on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectedDevices on the IBluetoothAvrcpController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothAvrcpControllerProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -159,9 +159,9 @@ func (p *BluetoothAvrcpControllerProxy) GetConnectedDevices(
 	return _result, nil
 }
 
-// GetDevicesMatchingConnectionStates calls getDevicesMatchingConnectionStates on the remote Binder endpoint.
+// GetDevicesMatchingConnectionStates invokes getDevicesMatchingConnectionStates on the Binder endpoint and processes its reply.
 //
-// Example: call GetDevicesMatchingConnectionStates on the IBluetoothAvrcpController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothAvrcpControllerProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
@@ -289,9 +289,9 @@ func (p *BluetoothAvrcpControllerProxy) GetDevicesMatchingConnectionStates(
 	return _result, nil
 }
 
-// GetConnectionState calls getConnectionState on the remote Binder endpoint.
+// GetConnectionState invokes getConnectionState on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectionState on the IBluetoothAvrcpController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothAvrcpControllerProxy) GetConnectionState(
 	ctx context.Context,
 	device BluetoothDevice,

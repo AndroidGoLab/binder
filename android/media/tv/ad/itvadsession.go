@@ -93,9 +93,9 @@ func (p *TvAdSessionProxy) AsBinder() binder.IBinder {
 
 var _ ITvAdSession = (*TvAdSessionProxy)(nil)
 
-// Release calls release on the remote Binder endpoint.
+// Release invokes release on the Binder endpoint without a service reply.
 //
-// Example: call Release on the ITvAdSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdSessionProxy) Release(
 	ctx context.Context,
 ) (_err error) {
@@ -153,9 +153,9 @@ func (p *TvAdSessionProxy) Release(
 	return _err
 }
 
-// StartAdService calls startAdService on the remote Binder endpoint.
+// StartAdService invokes startAdService on the Binder endpoint without a service reply.
 //
-// Example: call StartAdService on the ITvAdSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdSessionProxy) StartAdService(
 	ctx context.Context,
 ) (_err error) {
@@ -213,9 +213,9 @@ func (p *TvAdSessionProxy) StartAdService(
 	return _err
 }
 
-// StopAdService calls stopAdService on the remote Binder endpoint.
+// StopAdService invokes stopAdService on the Binder endpoint without a service reply.
 //
-// Example: call StopAdService on the ITvAdSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdSessionProxy) StopAdService(
 	ctx context.Context,
 ) (_err error) {
@@ -273,9 +273,9 @@ func (p *TvAdSessionProxy) StopAdService(
 	return _err
 }
 
-// ResetAdService calls resetAdService on the remote Binder endpoint.
+// ResetAdService invokes resetAdService on the Binder endpoint without a service reply.
 //
-// Example: call ResetAdService on the ITvAdSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdSessionProxy) ResetAdService(
 	ctx context.Context,
 ) (_err error) {
@@ -333,9 +333,9 @@ func (p *TvAdSessionProxy) ResetAdService(
 	return _err
 }
 
-// SetSurface calls setSurface on the remote Binder endpoint.
+// SetSurface invokes setSurface on the Binder endpoint without a service reply.
 //
-// Example: call SetSurface on the ITvAdSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdSessionProxy) SetSurface(
 	ctx context.Context,
 	surface view.Surface,
@@ -403,9 +403,9 @@ func (p *TvAdSessionProxy) SetSurface(
 	return _err
 }
 
-// DispatchSurfaceChanged calls dispatchSurfaceChanged on the remote Binder endpoint.
+// DispatchSurfaceChanged invokes dispatchSurfaceChanged on the Binder endpoint without a service reply.
 //
-// Example: call DispatchSurfaceChanged on the ITvAdSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdSessionProxy) DispatchSurfaceChanged(
 	ctx context.Context,
 	format int32,
@@ -475,9 +475,9 @@ func (p *TvAdSessionProxy) DispatchSurfaceChanged(
 	return _err
 }
 
-// SendCurrentVideoBounds calls sendCurrentVideoBounds on the remote Binder endpoint.
+// SendCurrentVideoBounds invokes sendCurrentVideoBounds on the Binder endpoint without a service reply.
 //
-// Example: call SendCurrentVideoBounds on the ITvAdSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdSessionProxy) SendCurrentVideoBounds(
 	ctx context.Context,
 	bounds graphics.Rect,
@@ -545,9 +545,9 @@ func (p *TvAdSessionProxy) SendCurrentVideoBounds(
 	return _err
 }
 
-// SendCurrentChannelUri calls sendCurrentChannelUri on the remote Binder endpoint.
+// SendCurrentChannelUri invokes sendCurrentChannelUri on the Binder endpoint without a service reply.
 //
-// Example: call SendCurrentChannelUri on the ITvAdSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdSessionProxy) SendCurrentChannelUri(
 	ctx context.Context,
 	channelUri net.Uri,
@@ -615,9 +615,9 @@ func (p *TvAdSessionProxy) SendCurrentChannelUri(
 	return _err
 }
 
-// SendTrackInfoList calls sendTrackInfoList on the remote Binder endpoint.
+// SendTrackInfoList invokes sendTrackInfoList on the Binder endpoint without a service reply.
 //
-// Example: call SendTrackInfoList on the ITvAdSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdSessionProxy) SendTrackInfoList(
 	ctx context.Context,
 	tracks []tv.TvTrackInfo,
@@ -699,9 +699,9 @@ func (p *TvAdSessionProxy) SendTrackInfoList(
 	return _err
 }
 
-// SendCurrentTvInputId calls sendCurrentTvInputId on the remote Binder endpoint.
+// SendCurrentTvInputId invokes sendCurrentTvInputId on the Binder endpoint without a service reply.
 //
-// Example: call SendCurrentTvInputId on the ITvAdSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdSessionProxy) SendCurrentTvInputId(
 	ctx context.Context,
 	inputId string,
@@ -763,9 +763,9 @@ func (p *TvAdSessionProxy) SendCurrentTvInputId(
 	return _err
 }
 
-// SendSigningResult calls sendSigningResult on the remote Binder endpoint.
+// SendSigningResult invokes sendSigningResult on the Binder endpoint without a service reply.
 //
-// Example: call SendSigningResult on the ITvAdSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdSessionProxy) SendSigningResult(
 	ctx context.Context,
 	signingId string,
@@ -831,9 +831,9 @@ func (p *TvAdSessionProxy) SendSigningResult(
 	return _err
 }
 
-// NotifyError calls notifyError on the remote Binder endpoint.
+// NotifyError invokes notifyError on the Binder endpoint without a service reply.
 //
-// Example: call NotifyError on the ITvAdSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdSessionProxy) NotifyError(
 	ctx context.Context,
 	errMsg string,
@@ -905,9 +905,9 @@ func (p *TvAdSessionProxy) NotifyError(
 	return _err
 }
 
-// NotifyTvMessage calls notifyTvMessage on the remote Binder endpoint.
+// NotifyTvMessage invokes notifyTvMessage on the Binder endpoint without a service reply.
 //
-// Example: call NotifyTvMessage on the ITvAdSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdSessionProxy) NotifyTvMessage(
 	ctx context.Context,
 	type_ int32,
@@ -979,9 +979,9 @@ func (p *TvAdSessionProxy) NotifyTvMessage(
 	return _err
 }
 
-// CreateMediaView calls createMediaView on the remote Binder endpoint.
+// CreateMediaView invokes createMediaView on the Binder endpoint without a service reply.
 //
-// Example: call CreateMediaView on the ITvAdSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdSessionProxy) CreateMediaView(
 	ctx context.Context,
 	windowToken binder.IBinder,
@@ -1057,9 +1057,9 @@ func (p *TvAdSessionProxy) CreateMediaView(
 	return _err
 }
 
-// RelayoutMediaView calls relayoutMediaView on the remote Binder endpoint.
+// RelayoutMediaView invokes relayoutMediaView on the Binder endpoint without a service reply.
 //
-// Example: call RelayoutMediaView on the ITvAdSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdSessionProxy) RelayoutMediaView(
 	ctx context.Context,
 	frame graphics.Rect,
@@ -1127,9 +1127,9 @@ func (p *TvAdSessionProxy) RelayoutMediaView(
 	return _err
 }
 
-// RemoveMediaView calls removeMediaView on the remote Binder endpoint.
+// RemoveMediaView invokes removeMediaView on the Binder endpoint without a service reply.
 //
-// Example: call RemoveMediaView on the ITvAdSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdSessionProxy) RemoveMediaView(
 	ctx context.Context,
 ) (_err error) {
@@ -1187,9 +1187,9 @@ func (p *TvAdSessionProxy) RemoveMediaView(
 	return _err
 }
 
-// NotifyTvInputSessionData calls notifyTvInputSessionData on the remote Binder endpoint.
+// NotifyTvInputSessionData invokes notifyTvInputSessionData on the Binder endpoint without a service reply.
 //
-// Example: call NotifyTvInputSessionData on the ITvAdSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdSessionProxy) NotifyTvInputSessionData(
 	ctx context.Context,
 	type_ string,

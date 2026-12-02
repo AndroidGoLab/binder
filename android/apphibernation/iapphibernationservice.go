@@ -58,9 +58,9 @@ func (p *AppHibernationServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAppHibernationService = (*AppHibernationServiceProxy)(nil)
 
-// IsHibernatingForUser calls isHibernatingForUser on the remote Binder endpoint.
+// IsHibernatingForUser invokes isHibernatingForUser on the Binder endpoint and processes its reply.
 //
-// Example: call IsHibernatingForUser on the IAppHibernationService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppHibernationServiceProxy) IsHibernatingForUser(
 	ctx context.Context,
 	packageName string,
@@ -142,9 +142,9 @@ func (p *AppHibernationServiceProxy) IsHibernatingForUser(
 	return _result, nil
 }
 
-// SetHibernatingForUser calls setHibernatingForUser on the remote Binder endpoint.
+// SetHibernatingForUser invokes setHibernatingForUser on the Binder endpoint and processes its reply.
 //
-// Example: call SetHibernatingForUser on the IAppHibernationService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AppHibernationServiceProxy) SetHibernatingForUser(
 	ctx context.Context,
 	packageName string,
@@ -225,9 +225,9 @@ func (p *AppHibernationServiceProxy) SetHibernatingForUser(
 	return nil
 }
 
-// IsHibernatingGlobally calls isHibernatingGlobally on the remote Binder endpoint.
+// IsHibernatingGlobally invokes isHibernatingGlobally on the Binder endpoint and processes its reply.
 //
-// Example: call IsHibernatingGlobally on the IAppHibernationService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppHibernationServiceProxy) IsHibernatingGlobally(
 	ctx context.Context,
 	packageName string,
@@ -305,9 +305,9 @@ func (p *AppHibernationServiceProxy) IsHibernatingGlobally(
 	return _result, nil
 }
 
-// SetHibernatingGlobally calls setHibernatingGlobally on the remote Binder endpoint.
+// SetHibernatingGlobally invokes setHibernatingGlobally on the Binder endpoint and processes its reply.
 //
-// Example: call SetHibernatingGlobally on the IAppHibernationService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AppHibernationServiceProxy) SetHibernatingGlobally(
 	ctx context.Context,
 	packageName string,
@@ -384,9 +384,9 @@ func (p *AppHibernationServiceProxy) SetHibernatingGlobally(
 	return nil
 }
 
-// GetHibernatingPackagesForUser calls getHibernatingPackagesForUser on the remote Binder endpoint.
+// GetHibernatingPackagesForUser invokes getHibernatingPackagesForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetHibernatingPackagesForUser on the IAppHibernationService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppHibernationServiceProxy) GetHibernatingPackagesForUser(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -477,9 +477,9 @@ func (p *AppHibernationServiceProxy) GetHibernatingPackagesForUser(
 	return _result, nil
 }
 
-// GetHibernationStatsForUser calls getHibernationStatsForUser on the remote Binder endpoint.
+// GetHibernationStatsForUser invokes getHibernationStatsForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetHibernationStatsForUser on the IAppHibernationService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 	ctx context.Context,
 	packageNames []string,
@@ -594,9 +594,9 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 	return _result, nil
 }
 
-// IsOatArtifactDeletionEnabled calls isOatArtifactDeletionEnabled on the remote Binder endpoint.
+// IsOatArtifactDeletionEnabled invokes isOatArtifactDeletionEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsOatArtifactDeletionEnabled on the IAppHibernationService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppHibernationServiceProxy) IsOatArtifactDeletionEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {

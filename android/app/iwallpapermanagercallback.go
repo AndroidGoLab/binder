@@ -43,9 +43,9 @@ func (p *WallpaperManagerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IWallpaperManagerCallback = (*WallpaperManagerCallbackProxy)(nil)
 
-// OnWallpaperChanged calls onWallpaperChanged on the remote Binder endpoint.
+// OnWallpaperChanged invokes onWallpaperChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnWallpaperChanged on the IWallpaperManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperManagerCallbackProxy) OnWallpaperChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -103,9 +103,9 @@ func (p *WallpaperManagerCallbackProxy) OnWallpaperChanged(
 	return _err
 }
 
-// OnWallpaperColorsChanged calls onWallpaperColorsChanged on the remote Binder endpoint.
+// OnWallpaperColorsChanged invokes onWallpaperColorsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnWallpaperColorsChanged on the IWallpaperManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperManagerCallbackProxy) OnWallpaperColorsChanged(
 	ctx context.Context,
 	colors WallpaperColors,

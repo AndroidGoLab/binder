@@ -43,9 +43,9 @@ func (p *OffloadEngineProxy) AsBinder() binder.IBinder {
 
 var _ IOffloadEngine = (*OffloadEngineProxy)(nil)
 
-// OnOffloadServiceUpdated calls onOffloadServiceUpdated on the remote Binder endpoint.
+// OnOffloadServiceUpdated invokes onOffloadServiceUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnOffloadServiceUpdated on the IOffloadEngine service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OffloadEngineProxy) OnOffloadServiceUpdated(
 	ctx context.Context,
 	info *OffloadServiceInfo,
@@ -110,9 +110,9 @@ func (p *OffloadEngineProxy) OnOffloadServiceUpdated(
 	return _err
 }
 
-// OnOffloadServiceRemoved calls onOffloadServiceRemoved on the remote Binder endpoint.
+// OnOffloadServiceRemoved invokes onOffloadServiceRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnOffloadServiceRemoved on the IOffloadEngine service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OffloadEngineProxy) OnOffloadServiceRemoved(
 	ctx context.Context,
 	info *OffloadServiceInfo,

@@ -41,9 +41,9 @@ func (p *RemoteTransitionFinishedCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteTransitionFinishedCallback = (*RemoteTransitionFinishedCallbackProxy)(nil)
 
-// OnTransitionFinished calls onTransitionFinished on the remote Binder endpoint.
+// OnTransitionFinished invokes onTransitionFinished on the Binder endpoint and processes its reply.
 //
-// Example: call OnTransitionFinished on the IRemoteTransitionFinishedCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RemoteTransitionFinishedCallbackProxy) OnTransitionFinished(
 	ctx context.Context,
 	wct WindowContainerTransaction,

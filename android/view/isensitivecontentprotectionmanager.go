@@ -40,9 +40,9 @@ func (p *SensitiveContentProtectionManagerProxy) AsBinder() binder.IBinder {
 
 var _ ISensitiveContentProtectionManager = (*SensitiveContentProtectionManagerProxy)(nil)
 
-// SetSensitiveContentProtection calls setSensitiveContentProtection on the remote Binder endpoint.
+// SetSensitiveContentProtection invokes setSensitiveContentProtection on the Binder endpoint without a service reply.
 //
-// Example: call SetSensitiveContentProtection on the ISensitiveContentProtectionManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SensitiveContentProtectionManagerProxy) SetSensitiveContentProtection(
 	ctx context.Context,
 	windowToken binder.IBinder,

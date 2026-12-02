@@ -56,9 +56,9 @@ func (p *OptionsListenerProxy) AsBinder() binder.IBinder {
 
 var _ IOptionsListener = (*OptionsListenerProxy)(nil)
 
-// GetVersionCb calls getVersionCb on the remote Binder endpoint.
+// GetVersionCb invokes getVersionCb on the Binder endpoint and processes its reply.
 //
-// Example: call GetVersionCb on the IOptionsListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OptionsListenerProxy) GetVersionCb(
 	ctx context.Context,
 	version string,
@@ -131,9 +131,9 @@ func (p *OptionsListenerProxy) GetVersionCb(
 	return nil
 }
 
-// ServiceAvailable calls serviceAvailable on the remote Binder endpoint.
+// ServiceAvailable invokes serviceAvailable on the Binder endpoint and processes its reply.
 //
-// Example: call ServiceAvailable on the IOptionsListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OptionsListenerProxy) ServiceAvailable(
 	ctx context.Context,
 	statusCode common.StatusCode,
@@ -212,9 +212,9 @@ func (p *OptionsListenerProxy) ServiceAvailable(
 	return nil
 }
 
-// ServiceUnavailable calls serviceUnavailable on the remote Binder endpoint.
+// ServiceUnavailable invokes serviceUnavailable on the Binder endpoint and processes its reply.
 //
-// Example: call ServiceUnavailable on the IOptionsListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OptionsListenerProxy) ServiceUnavailable(
 	ctx context.Context,
 	statusCode common.StatusCode,
@@ -293,9 +293,9 @@ func (p *OptionsListenerProxy) ServiceUnavailable(
 	return nil
 }
 
-// SipResponseReceived calls sipResponseReceived on the remote Binder endpoint.
+// SipResponseReceived invokes sipResponseReceived on the Binder endpoint and processes its reply.
 //
-// Example: call SipResponseReceived on the IOptionsListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OptionsListenerProxy) SipResponseReceived(
 	ctx context.Context,
 	uri string,
@@ -388,9 +388,9 @@ func (p *OptionsListenerProxy) SipResponseReceived(
 	return nil
 }
 
-// CmdStatus calls cmdStatus on the remote Binder endpoint.
+// CmdStatus invokes cmdStatus on the Binder endpoint and processes its reply.
 //
-// Example: call CmdStatus on the IOptionsListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OptionsListenerProxy) CmdStatus(
 	ctx context.Context,
 	cmdStatus OptionsCmdStatus,
@@ -469,9 +469,9 @@ func (p *OptionsListenerProxy) CmdStatus(
 	return nil
 }
 
-// IncomingOptions calls incomingOptions on the remote Binder endpoint.
+// IncomingOptions invokes incomingOptions on the Binder endpoint and processes its reply.
 //
-// Example: call IncomingOptions on the IOptionsListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OptionsListenerProxy) IncomingOptions(
 	ctx context.Context,
 	uri string,

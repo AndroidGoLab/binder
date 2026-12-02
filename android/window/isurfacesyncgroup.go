@@ -43,9 +43,9 @@ func (p *SurfaceSyncGroupProxy) AsBinder() binder.IBinder {
 
 var _ ISurfaceSyncGroup = (*SurfaceSyncGroupProxy)(nil)
 
-// OnAddedToSyncGroup calls onAddedToSyncGroup on the remote Binder endpoint.
+// OnAddedToSyncGroup invokes onAddedToSyncGroup on the Binder endpoint and processes its reply.
 //
-// Example: call OnAddedToSyncGroup on the ISurfaceSyncGroup service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceSyncGroupProxy) OnAddedToSyncGroup(
 	ctx context.Context,
 	parentSyncGroupToken binder.IBinder,
@@ -139,9 +139,9 @@ func (p *SurfaceSyncGroupProxy) OnAddedToSyncGroup(
 	return _result, nil
 }
 
-// AddToSync calls addToSync on the remote Binder endpoint.
+// AddToSync invokes addToSync on the Binder endpoint and processes its reply.
 //
-// Example: call AddToSync on the ISurfaceSyncGroup service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceSyncGroupProxy) AddToSync(
 	ctx context.Context,
 	surfaceSyncGroup ISurfaceSyncGroup,

@@ -47,9 +47,9 @@ func (p *ConditionProviderProxy) AsBinder() binder.IBinder {
 
 var _ IConditionProvider = (*ConditionProviderProxy)(nil)
 
-// OnConnected calls onConnected on the remote Binder endpoint.
+// OnConnected invokes onConnected on the Binder endpoint without a service reply.
 //
-// Example: call OnConnected on the IConditionProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConditionProviderProxy) OnConnected(
 	ctx context.Context,
 ) (_err error) {
@@ -107,9 +107,9 @@ func (p *ConditionProviderProxy) OnConnected(
 	return _err
 }
 
-// OnSubscribe calls onSubscribe on the remote Binder endpoint.
+// OnSubscribe invokes onSubscribe on the Binder endpoint without a service reply.
 //
-// Example: call OnSubscribe on the IConditionProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConditionProviderProxy) OnSubscribe(
 	ctx context.Context,
 	conditionId net.Uri,
@@ -177,9 +177,9 @@ func (p *ConditionProviderProxy) OnSubscribe(
 	return _err
 }
 
-// OnUnsubscribe calls onUnsubscribe on the remote Binder endpoint.
+// OnUnsubscribe invokes onUnsubscribe on the Binder endpoint without a service reply.
 //
-// Example: call OnUnsubscribe on the IConditionProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConditionProviderProxy) OnUnsubscribe(
 	ctx context.Context,
 	conditionId net.Uri,

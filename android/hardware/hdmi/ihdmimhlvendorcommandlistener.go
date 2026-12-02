@@ -40,9 +40,9 @@ func (p *HdmiMhlVendorCommandListenerProxy) AsBinder() binder.IBinder {
 
 var _ IHdmiMhlVendorCommandListener = (*HdmiMhlVendorCommandListenerProxy)(nil)
 
-// OnReceived calls onReceived on the remote Binder endpoint.
+// OnReceived invokes onReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnReceived on the IHdmiMhlVendorCommandListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HdmiMhlVendorCommandListenerProxy) OnReceived(
 	ctx context.Context,
 	portId int32,

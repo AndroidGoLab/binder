@@ -40,9 +40,9 @@ func (p *RecoverySystemProgressListenerProxy) AsBinder() binder.IBinder {
 
 var _ IRecoverySystemProgressListener = (*RecoverySystemProgressListenerProxy)(nil)
 
-// OnProgress calls onProgress on the remote Binder endpoint.
+// OnProgress invokes onProgress on the Binder endpoint without a service reply.
 //
-// Example: call OnProgress on the IRecoverySystemProgressListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecoverySystemProgressListenerProxy) OnProgress(
 	ctx context.Context,
 	progress int32,

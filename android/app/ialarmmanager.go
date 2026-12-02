@@ -68,9 +68,9 @@ func (p *AlarmManagerProxy) AsBinder() binder.IBinder {
 
 var _ IAlarmManager = (*AlarmManagerProxy)(nil)
 
-// Set calls set on the remote Binder endpoint.
+// Set invokes set on the Binder endpoint and processes its reply.
 //
-// Example: call Set on the IAlarmManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AlarmManagerProxy) Set(
 	ctx context.Context,
 	type_ int32,
@@ -213,9 +213,9 @@ func (p *AlarmManagerProxy) Set(
 	return nil
 }
 
-// SetTime calls setTime on the remote Binder endpoint.
+// SetTime invokes setTime on the Binder endpoint and processes its reply.
 //
-// Example: call SetTime on the IAlarmManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AlarmManagerProxy) SetTime(
 	ctx context.Context,
 	millis int64,
@@ -293,9 +293,9 @@ func (p *AlarmManagerProxy) SetTime(
 	return _result, nil
 }
 
-// SetTimeZone calls setTimeZone on the remote Binder endpoint.
+// SetTimeZone invokes setTimeZone on the Binder endpoint and processes its reply.
 //
-// Example: call SetTimeZone on the IAlarmManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AlarmManagerProxy) SetTimeZone(
 	ctx context.Context,
 	zone string,
@@ -368,9 +368,9 @@ func (p *AlarmManagerProxy) SetTimeZone(
 	return nil
 }
 
-// Remove calls remove on the remote Binder endpoint.
+// Remove invokes remove on the Binder endpoint and processes its reply.
 //
-// Example: call Remove on the IAlarmManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AlarmManagerProxy) Remove(
 	ctx context.Context,
 	operation PendingIntent,
@@ -465,9 +465,9 @@ func (p *AlarmManagerProxy) Remove(
 	return nil
 }
 
-// RemoveAll calls removeAll on the remote Binder endpoint.
+// RemoveAll invokes removeAll on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveAll on the IAlarmManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AlarmManagerProxy) RemoveAll(
 	ctx context.Context,
 	packageName string,
@@ -540,9 +540,9 @@ func (p *AlarmManagerProxy) RemoveAll(
 	return nil
 }
 
-// GetNextWakeFromIdleTime calls getNextWakeFromIdleTime on the remote Binder endpoint.
+// GetNextWakeFromIdleTime invokes getNextWakeFromIdleTime on the Binder endpoint and processes its reply.
 //
-// Example: call GetNextWakeFromIdleTime on the IAlarmManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AlarmManagerProxy) GetNextWakeFromIdleTime(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -616,9 +616,9 @@ func (p *AlarmManagerProxy) GetNextWakeFromIdleTime(
 	return _result, nil
 }
 
-// GetNextAlarmClock calls getNextAlarmClock on the remote Binder endpoint.
+// GetNextAlarmClock invokes getNextAlarmClock on the Binder endpoint and processes its reply.
 //
-// Example: call GetNextAlarmClock on the IAlarmManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AlarmManagerProxy) GetNextAlarmClock(
 	ctx context.Context,
 ) (_result AlarmManagerAlarmClockInfo, _err error) {
@@ -701,9 +701,9 @@ func (p *AlarmManagerProxy) GetNextAlarmClock(
 	return _result, nil
 }
 
-// CanScheduleExactAlarms calls canScheduleExactAlarms on the remote Binder endpoint.
+// CanScheduleExactAlarms invokes canScheduleExactAlarms on the Binder endpoint and processes its reply.
 //
-// Example: call CanScheduleExactAlarms on the IAlarmManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AlarmManagerProxy) CanScheduleExactAlarms(
 	ctx context.Context,
 	packageName string,
@@ -781,9 +781,9 @@ func (p *AlarmManagerProxy) CanScheduleExactAlarms(
 	return _result, nil
 }
 
-// HasScheduleExactAlarm calls hasScheduleExactAlarm on the remote Binder endpoint.
+// HasScheduleExactAlarm invokes hasScheduleExactAlarm on the Binder endpoint and processes its reply.
 //
-// Example: call HasScheduleExactAlarm on the IAlarmManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AlarmManagerProxy) HasScheduleExactAlarm(
 	ctx context.Context,
 	packageName string,
@@ -865,9 +865,9 @@ func (p *AlarmManagerProxy) HasScheduleExactAlarm(
 	return _result, nil
 }
 
-// GetConfigVersion calls getConfigVersion on the remote Binder endpoint.
+// GetConfigVersion invokes getConfigVersion on the Binder endpoint and processes its reply.
 //
-// Example: call GetConfigVersion on the IAlarmManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AlarmManagerProxy) GetConfigVersion(
 	ctx context.Context,
 ) (_result int32, _err error) {

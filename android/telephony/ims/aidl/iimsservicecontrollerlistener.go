@@ -41,9 +41,9 @@ func (p *ImsServiceControllerListenerProxy) AsBinder() binder.IBinder {
 
 var _ IImsServiceControllerListener = (*ImsServiceControllerListenerProxy)(nil)
 
-// OnUpdateSupportedImsFeatures calls onUpdateSupportedImsFeatures on the remote Binder endpoint.
+// OnUpdateSupportedImsFeatures invokes onUpdateSupportedImsFeatures on the Binder endpoint without a service reply.
 //
-// Example: call OnUpdateSupportedImsFeatures on the IImsServiceControllerListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsServiceControllerListenerProxy) OnUpdateSupportedImsFeatures(
 	ctx context.Context,
 	c stub.ImsFeatureConfiguration,

@@ -46,9 +46,9 @@ func (p *PipAnimationListenerProxy) AsBinder() binder.IBinder {
 
 var _ IPipAnimationListener = (*PipAnimationListenerProxy)(nil)
 
-// OnPipAnimationStarted calls onPipAnimationStarted on the remote Binder endpoint.
+// OnPipAnimationStarted invokes onPipAnimationStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnPipAnimationStarted on the IPipAnimationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PipAnimationListenerProxy) OnPipAnimationStarted(
 	ctx context.Context,
 ) (_err error) {
@@ -106,9 +106,9 @@ func (p *PipAnimationListenerProxy) OnPipAnimationStarted(
 	return _err
 }
 
-// OnPipResourceDimensionsChanged calls onPipResourceDimensionsChanged on the remote Binder endpoint.
+// OnPipResourceDimensionsChanged invokes onPipResourceDimensionsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnPipResourceDimensionsChanged on the IPipAnimationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PipAnimationListenerProxy) OnPipResourceDimensionsChanged(
 	ctx context.Context,
 	cornerRadius int32,
@@ -174,9 +174,9 @@ func (p *PipAnimationListenerProxy) OnPipResourceDimensionsChanged(
 	return _err
 }
 
-// OnExpandPip calls onExpandPip on the remote Binder endpoint.
+// OnExpandPip invokes onExpandPip on the Binder endpoint without a service reply.
 //
-// Example: call OnExpandPip on the IPipAnimationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PipAnimationListenerProxy) OnExpandPip(
 	ctx context.Context,
 ) (_err error) {

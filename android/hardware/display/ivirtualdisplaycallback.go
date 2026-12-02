@@ -46,9 +46,9 @@ func (p *VirtualDisplayCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IVirtualDisplayCallback = (*VirtualDisplayCallbackProxy)(nil)
 
-// OnPaused calls onPaused on the remote Binder endpoint.
+// OnPaused invokes onPaused on the Binder endpoint without a service reply.
 //
-// Example: call OnPaused on the IVirtualDisplayCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VirtualDisplayCallbackProxy) OnPaused(
 	ctx context.Context,
 ) (_err error) {
@@ -106,9 +106,9 @@ func (p *VirtualDisplayCallbackProxy) OnPaused(
 	return _err
 }
 
-// OnResumed calls onResumed on the remote Binder endpoint.
+// OnResumed invokes onResumed on the Binder endpoint without a service reply.
 //
-// Example: call OnResumed on the IVirtualDisplayCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VirtualDisplayCallbackProxy) OnResumed(
 	ctx context.Context,
 ) (_err error) {
@@ -166,9 +166,9 @@ func (p *VirtualDisplayCallbackProxy) OnResumed(
 	return _err
 }
 
-// OnStopped calls onStopped on the remote Binder endpoint.
+// OnStopped invokes onStopped on the Binder endpoint without a service reply.
 //
-// Example: call OnStopped on the IVirtualDisplayCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VirtualDisplayCallbackProxy) OnStopped(
 	ctx context.Context,
 ) (_err error) {

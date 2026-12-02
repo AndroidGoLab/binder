@@ -41,9 +41,9 @@ func (p *SrvccStartedCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISrvccStartedCallback = (*SrvccStartedCallbackProxy)(nil)
 
-// OnSrvccCallNotified calls onSrvccCallNotified on the remote Binder endpoint.
+// OnSrvccCallNotified invokes onSrvccCallNotified on the Binder endpoint without a service reply.
 //
-// Example: call OnSrvccCallNotified on the ISrvccStartedCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SrvccStartedCallbackProxy) OnSrvccCallNotified(
 	ctx context.Context,
 	profiles []ims.SrvccCall,

@@ -64,9 +64,9 @@ func (p *BluetoothLeBroadcastCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothLeBroadcastCallback = (*BluetoothLeBroadcastCallbackProxy)(nil)
 
-// OnBroadcastStarted calls onBroadcastStarted on the remote Binder endpoint.
+// OnBroadcastStarted invokes onBroadcastStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnBroadcastStarted on the IBluetoothLeBroadcastCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStarted(
 	ctx context.Context,
 	reason int32,
@@ -132,9 +132,9 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStarted(
 	return _err
 }
 
-// OnBroadcastStartFailed calls onBroadcastStartFailed on the remote Binder endpoint.
+// OnBroadcastStartFailed invokes onBroadcastStartFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnBroadcastStartFailed on the IBluetoothLeBroadcastCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStartFailed(
 	ctx context.Context,
 	reason int32,
@@ -196,9 +196,9 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStartFailed(
 	return _err
 }
 
-// OnBroadcastStopped calls onBroadcastStopped on the remote Binder endpoint.
+// OnBroadcastStopped invokes onBroadcastStopped on the Binder endpoint without a service reply.
 //
-// Example: call OnBroadcastStopped on the IBluetoothLeBroadcastCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStopped(
 	ctx context.Context,
 	reason int32,
@@ -264,9 +264,9 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStopped(
 	return _err
 }
 
-// OnBroadcastStopFailed calls onBroadcastStopFailed on the remote Binder endpoint.
+// OnBroadcastStopFailed invokes onBroadcastStopFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnBroadcastStopFailed on the IBluetoothLeBroadcastCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStopFailed(
 	ctx context.Context,
 	reason int32,
@@ -328,9 +328,9 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStopFailed(
 	return _err
 }
 
-// OnPlaybackStarted calls onPlaybackStarted on the remote Binder endpoint.
+// OnPlaybackStarted invokes onPlaybackStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnPlaybackStarted on the IBluetoothLeBroadcastCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothLeBroadcastCallbackProxy) OnPlaybackStarted(
 	ctx context.Context,
 	reason int32,
@@ -396,9 +396,9 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnPlaybackStarted(
 	return _err
 }
 
-// OnPlaybackStopped calls onPlaybackStopped on the remote Binder endpoint.
+// OnPlaybackStopped invokes onPlaybackStopped on the Binder endpoint without a service reply.
 //
-// Example: call OnPlaybackStopped on the IBluetoothLeBroadcastCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothLeBroadcastCallbackProxy) OnPlaybackStopped(
 	ctx context.Context,
 	reason int32,
@@ -464,9 +464,9 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnPlaybackStopped(
 	return _err
 }
 
-// OnBroadcastUpdated calls onBroadcastUpdated on the remote Binder endpoint.
+// OnBroadcastUpdated invokes onBroadcastUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnBroadcastUpdated on the IBluetoothLeBroadcastCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastUpdated(
 	ctx context.Context,
 	reason int32,
@@ -532,9 +532,9 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastUpdated(
 	return _err
 }
 
-// OnBroadcastUpdateFailed calls onBroadcastUpdateFailed on the remote Binder endpoint.
+// OnBroadcastUpdateFailed invokes onBroadcastUpdateFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnBroadcastUpdateFailed on the IBluetoothLeBroadcastCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastUpdateFailed(
 	ctx context.Context,
 	reason int32,
@@ -600,9 +600,9 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastUpdateFailed(
 	return _err
 }
 
-// OnBroadcastMetadataChanged calls onBroadcastMetadataChanged on the remote Binder endpoint.
+// OnBroadcastMetadataChanged invokes onBroadcastMetadataChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnBroadcastMetadataChanged on the IBluetoothLeBroadcastCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastMetadataChanged(
 	ctx context.Context,
 	broadcastId int32,

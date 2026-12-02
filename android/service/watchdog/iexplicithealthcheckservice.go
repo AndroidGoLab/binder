@@ -53,9 +53,9 @@ func (p *ExplicitHealthCheckServiceProxy) AsBinder() binder.IBinder {
 
 var _ IExplicitHealthCheckService = (*ExplicitHealthCheckServiceProxy)(nil)
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint without a service reply.
 //
-// Example: call SetCallback on the IExplicitHealthCheckService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ExplicitHealthCheckServiceProxy) SetCallback(
 	ctx context.Context,
 	callback *os.RemoteCallback,
@@ -131,9 +131,9 @@ func (p *ExplicitHealthCheckServiceProxy) SetCallback(
 	return _err
 }
 
-// Request calls request on the remote Binder endpoint.
+// Request invokes request on the Binder endpoint without a service reply.
 //
-// Example: call Request on the IExplicitHealthCheckService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ExplicitHealthCheckServiceProxy) Request(
 	ctx context.Context,
 	packageName string,
@@ -195,9 +195,9 @@ func (p *ExplicitHealthCheckServiceProxy) Request(
 	return _err
 }
 
-// Cancel calls cancel on the remote Binder endpoint.
+// Cancel invokes cancel on the Binder endpoint without a service reply.
 //
-// Example: call Cancel on the IExplicitHealthCheckService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ExplicitHealthCheckServiceProxy) Cancel(
 	ctx context.Context,
 	packageName string,
@@ -259,9 +259,9 @@ func (p *ExplicitHealthCheckServiceProxy) Cancel(
 	return _err
 }
 
-// GetSupportedPackages calls getSupportedPackages on the remote Binder endpoint.
+// GetSupportedPackages invokes getSupportedPackages on the Binder endpoint without a service reply.
 //
-// Example: call GetSupportedPackages on the IExplicitHealthCheckService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ExplicitHealthCheckServiceProxy) GetSupportedPackages(
 	ctx context.Context,
 	callback os.RemoteCallback,
@@ -329,9 +329,9 @@ func (p *ExplicitHealthCheckServiceProxy) GetSupportedPackages(
 	return _err
 }
 
-// GetRequestedPackages calls getRequestedPackages on the remote Binder endpoint.
+// GetRequestedPackages invokes getRequestedPackages on the Binder endpoint without a service reply.
 //
-// Example: call GetRequestedPackages on the IExplicitHealthCheckService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ExplicitHealthCheckServiceProxy) GetRequestedPackages(
 	ctx context.Context,
 	callback os.RemoteCallback,

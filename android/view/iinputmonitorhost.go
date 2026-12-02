@@ -43,9 +43,9 @@ func (p *InputMonitorHostProxy) AsBinder() binder.IBinder {
 
 var _ IInputMonitorHost = (*InputMonitorHostProxy)(nil)
 
-// PilferPointers calls pilferPointers on the remote Binder endpoint.
+// PilferPointers invokes pilferPointers on the Binder endpoint without a service reply.
 //
-// Example: call PilferPointers on the IInputMonitorHost service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMonitorHostProxy) PilferPointers(
 	ctx context.Context,
 ) (_err error) {
@@ -103,9 +103,9 @@ func (p *InputMonitorHostProxy) PilferPointers(
 	return _err
 }
 
-// Dispose calls dispose on the remote Binder endpoint.
+// Dispose invokes dispose on the Binder endpoint without a service reply.
 //
-// Example: call Dispose on the IInputMonitorHost service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMonitorHostProxy) Dispose(
 	ctx context.Context,
 ) (_err error) {

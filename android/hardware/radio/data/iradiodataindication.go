@@ -53,9 +53,9 @@ func (p *RadioDataIndicationProxy) AsBinder() binder.IBinder {
 
 var _ IRadioDataIndication = (*RadioDataIndicationProxy)(nil)
 
-// DataCallListChanged calls dataCallListChanged on the remote Binder endpoint.
+// DataCallListChanged invokes dataCallListChanged on the Binder endpoint without a service reply.
 //
-// Example: call DataCallListChanged on the IRadioDataIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioDataIndicationProxy) DataCallListChanged(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -137,9 +137,9 @@ func (p *RadioDataIndicationProxy) DataCallListChanged(
 	return _err
 }
 
-// KeepaliveStatus calls keepaliveStatus on the remote Binder endpoint.
+// KeepaliveStatus invokes keepaliveStatus on the Binder endpoint without a service reply.
 //
-// Example: call KeepaliveStatus on the IRadioDataIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioDataIndicationProxy) KeepaliveStatus(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -211,9 +211,9 @@ func (p *RadioDataIndicationProxy) KeepaliveStatus(
 	return _err
 }
 
-// PcoData calls pcoData on the remote Binder endpoint.
+// PcoData invokes pcoData on the Binder endpoint without a service reply.
 //
-// Example: call PcoData on the IRadioDataIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioDataIndicationProxy) PcoData(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -285,9 +285,9 @@ func (p *RadioDataIndicationProxy) PcoData(
 	return _err
 }
 
-// UnthrottleApn calls unthrottleApn on the remote Binder endpoint.
+// UnthrottleApn invokes unthrottleApn on the Binder endpoint without a service reply.
 //
-// Example: call UnthrottleApn on the IRadioDataIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioDataIndicationProxy) UnthrottleApn(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -359,9 +359,9 @@ func (p *RadioDataIndicationProxy) UnthrottleApn(
 	return _err
 }
 
-// SlicingConfigChanged calls slicingConfigChanged on the remote Binder endpoint.
+// SlicingConfigChanged invokes slicingConfigChanged on the Binder endpoint without a service reply.
 //
-// Example: call SlicingConfigChanged on the IRadioDataIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioDataIndicationProxy) SlicingConfigChanged(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,

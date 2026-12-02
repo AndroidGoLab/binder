@@ -50,9 +50,9 @@ func (p *PrintSpoolerClientProxy) AsBinder() binder.IBinder {
 
 var _ IPrintSpoolerClient = (*PrintSpoolerClientProxy)(nil)
 
-// OnPrintJobQueued calls onPrintJobQueued on the remote Binder endpoint.
+// OnPrintJobQueued invokes onPrintJobQueued on the Binder endpoint without a service reply.
 //
-// Example: call OnPrintJobQueued on the IPrintSpoolerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerClientProxy) OnPrintJobQueued(
 	ctx context.Context,
 	printJob PrintJobInfo,
@@ -120,9 +120,9 @@ func (p *PrintSpoolerClientProxy) OnPrintJobQueued(
 	return _err
 }
 
-// OnAllPrintJobsForServiceHandled calls onAllPrintJobsForServiceHandled on the remote Binder endpoint.
+// OnAllPrintJobsForServiceHandled invokes onAllPrintJobsForServiceHandled on the Binder endpoint without a service reply.
 //
-// Example: call OnAllPrintJobsForServiceHandled on the IPrintSpoolerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerClientProxy) OnAllPrintJobsForServiceHandled(
 	ctx context.Context,
 	printService content.ComponentName,
@@ -190,9 +190,9 @@ func (p *PrintSpoolerClientProxy) OnAllPrintJobsForServiceHandled(
 	return _err
 }
 
-// OnAllPrintJobsHandled calls onAllPrintJobsHandled on the remote Binder endpoint.
+// OnAllPrintJobsHandled invokes onAllPrintJobsHandled on the Binder endpoint without a service reply.
 //
-// Example: call OnAllPrintJobsHandled on the IPrintSpoolerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerClientProxy) OnAllPrintJobsHandled(
 	ctx context.Context,
 ) (_err error) {
@@ -250,9 +250,9 @@ func (p *PrintSpoolerClientProxy) OnAllPrintJobsHandled(
 	return _err
 }
 
-// OnPrintJobStateChanged calls onPrintJobStateChanged on the remote Binder endpoint.
+// OnPrintJobStateChanged invokes onPrintJobStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnPrintJobStateChanged on the IPrintSpoolerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerClientProxy) OnPrintJobStateChanged(
 	ctx context.Context,
 	printJob PrintJobInfo,

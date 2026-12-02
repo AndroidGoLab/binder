@@ -40,9 +40,9 @@ func (p *SpatializerHeadToSoundStagePoseCallbackProxy) AsBinder() binder.IBinder
 
 var _ ISpatializerHeadToSoundStagePoseCallback = (*SpatializerHeadToSoundStagePoseCallbackProxy)(nil)
 
-// DispatchPoseChanged calls dispatchPoseChanged on the remote Binder endpoint.
+// DispatchPoseChanged invokes dispatchPoseChanged on the Binder endpoint without a service reply.
 //
-// Example: call DispatchPoseChanged on the ISpatializerHeadToSoundStagePoseCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SpatializerHeadToSoundStagePoseCallbackProxy) DispatchPoseChanged(
 	ctx context.Context,
 	pose []float32,

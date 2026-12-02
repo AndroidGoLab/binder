@@ -40,9 +40,9 @@ func (p *AppOpsStartedCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAppOpsStartedCallback = (*AppOpsStartedCallbackProxy)(nil)
 
-// OpStarted calls opStarted on the remote Binder endpoint.
+// OpStarted invokes opStarted on the Binder endpoint without a service reply.
 //
-// Example: call OpStarted on the IAppOpsStartedCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AppOpsStartedCallbackProxy) OpStarted(
 	ctx context.Context,
 	op int32,

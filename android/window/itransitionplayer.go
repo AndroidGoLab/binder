@@ -44,9 +44,9 @@ func (p *TransitionPlayerProxy) AsBinder() binder.IBinder {
 
 var _ ITransitionPlayer = (*TransitionPlayerProxy)(nil)
 
-// OnTransitionReady calls onTransitionReady on the remote Binder endpoint.
+// OnTransitionReady invokes onTransitionReady on the Binder endpoint without a service reply.
 //
-// Example: call OnTransitionReady on the ITransitionPlayer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TransitionPlayerProxy) OnTransitionReady(
 	ctx context.Context,
 	transitionToken binder.IBinder,
@@ -142,9 +142,9 @@ func (p *TransitionPlayerProxy) OnTransitionReady(
 	return _err
 }
 
-// RequestStartTransition calls requestStartTransition on the remote Binder endpoint.
+// RequestStartTransition invokes requestStartTransition on the Binder endpoint without a service reply.
 //
-// Example: call RequestStartTransition on the ITransitionPlayer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TransitionPlayerProxy) RequestStartTransition(
 	ctx context.Context,
 	transitionToken binder.IBinder,

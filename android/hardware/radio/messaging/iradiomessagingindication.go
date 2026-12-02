@@ -59,9 +59,9 @@ func (p *RadioMessagingIndicationProxy) AsBinder() binder.IBinder {
 
 var _ IRadioMessagingIndication = (*RadioMessagingIndicationProxy)(nil)
 
-// CdmaNewSms calls cdmaNewSms on the remote Binder endpoint.
+// CdmaNewSms invokes cdmaNewSms on the Binder endpoint without a service reply.
 //
-// Example: call CdmaNewSms on the IRadioMessagingIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingIndicationProxy) CdmaNewSms(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -133,9 +133,9 @@ func (p *RadioMessagingIndicationProxy) CdmaNewSms(
 	return _err
 }
 
-// CdmaRuimSmsStorageFull calls cdmaRuimSmsStorageFull on the remote Binder endpoint.
+// CdmaRuimSmsStorageFull invokes cdmaRuimSmsStorageFull on the Binder endpoint without a service reply.
 //
-// Example: call CdmaRuimSmsStorageFull on the IRadioMessagingIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingIndicationProxy) CdmaRuimSmsStorageFull(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -197,9 +197,9 @@ func (p *RadioMessagingIndicationProxy) CdmaRuimSmsStorageFull(
 	return _err
 }
 
-// NewBroadcastSms calls newBroadcastSms on the remote Binder endpoint.
+// NewBroadcastSms invokes newBroadcastSms on the Binder endpoint without a service reply.
 //
-// Example: call NewBroadcastSms on the IRadioMessagingIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingIndicationProxy) NewBroadcastSms(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -273,9 +273,9 @@ func (p *RadioMessagingIndicationProxy) NewBroadcastSms(
 	return _err
 }
 
-// NewSms calls newSms on the remote Binder endpoint.
+// NewSms invokes newSms on the Binder endpoint without a service reply.
 //
-// Example: call NewSms on the IRadioMessagingIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingIndicationProxy) NewSms(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -349,9 +349,9 @@ func (p *RadioMessagingIndicationProxy) NewSms(
 	return _err
 }
 
-// NewSmsOnSim calls newSmsOnSim on the remote Binder endpoint.
+// NewSmsOnSim invokes newSmsOnSim on the Binder endpoint without a service reply.
 //
-// Example: call NewSmsOnSim on the IRadioMessagingIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingIndicationProxy) NewSmsOnSim(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -417,9 +417,9 @@ func (p *RadioMessagingIndicationProxy) NewSmsOnSim(
 	return _err
 }
 
-// NewSmsStatusReport calls newSmsStatusReport on the remote Binder endpoint.
+// NewSmsStatusReport invokes newSmsStatusReport on the Binder endpoint without a service reply.
 //
-// Example: call NewSmsStatusReport on the IRadioMessagingIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingIndicationProxy) NewSmsStatusReport(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -493,9 +493,9 @@ func (p *RadioMessagingIndicationProxy) NewSmsStatusReport(
 	return _err
 }
 
-// SimSmsStorageFull calls simSmsStorageFull on the remote Binder endpoint.
+// SimSmsStorageFull invokes simSmsStorageFull on the Binder endpoint without a service reply.
 //
-// Example: call SimSmsStorageFull on the IRadioMessagingIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingIndicationProxy) SimSmsStorageFull(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,

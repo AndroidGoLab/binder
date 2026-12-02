@@ -68,9 +68,9 @@ func (p *RecoverySystemProxy) AsBinder() binder.IBinder {
 
 var _ IRecoverySystem = (*RecoverySystemProxy)(nil)
 
-// AllocateSpaceForUpdate calls allocateSpaceForUpdate on the remote Binder endpoint.
+// AllocateSpaceForUpdate invokes allocateSpaceForUpdate on the Binder endpoint and processes its reply.
 //
-// Example: call AllocateSpaceForUpdate on the IRecoverySystem service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RecoverySystemProxy) AllocateSpaceForUpdate(
 	ctx context.Context,
 	packageFilePath string,
@@ -148,9 +148,9 @@ func (p *RecoverySystemProxy) AllocateSpaceForUpdate(
 	return _result, nil
 }
 
-// Uncrypt calls uncrypt on the remote Binder endpoint.
+// Uncrypt invokes uncrypt on the Binder endpoint and processes its reply.
 //
-// Example: call Uncrypt on the IRecoverySystem service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RecoverySystemProxy) Uncrypt(
 	ctx context.Context,
 	packageFile string,
@@ -244,9 +244,9 @@ func (p *RecoverySystemProxy) Uncrypt(
 	return _result, nil
 }
 
-// SetupBcb calls setupBcb on the remote Binder endpoint.
+// SetupBcb invokes setupBcb on the Binder endpoint and processes its reply.
 //
-// Example: call SetupBcb on the IRecoverySystem service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RecoverySystemProxy) SetupBcb(
 	ctx context.Context,
 	command string,
@@ -324,9 +324,9 @@ func (p *RecoverySystemProxy) SetupBcb(
 	return _result, nil
 }
 
-// ClearBcb calls clearBcb on the remote Binder endpoint.
+// ClearBcb invokes clearBcb on the Binder endpoint and processes its reply.
 //
-// Example: call ClearBcb on the IRecoverySystem service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RecoverySystemProxy) ClearBcb(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -400,9 +400,9 @@ func (p *RecoverySystemProxy) ClearBcb(
 	return _result, nil
 }
 
-// RebootRecoveryWithCommand calls rebootRecoveryWithCommand on the remote Binder endpoint.
+// RebootRecoveryWithCommand invokes rebootRecoveryWithCommand on the Binder endpoint and processes its reply.
 //
-// Example: call RebootRecoveryWithCommand on the IRecoverySystem service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RecoverySystemProxy) RebootRecoveryWithCommand(
 	ctx context.Context,
 	command string,
@@ -475,9 +475,9 @@ func (p *RecoverySystemProxy) RebootRecoveryWithCommand(
 	return nil
 }
 
-// RequestLskf calls requestLskf on the remote Binder endpoint.
+// RequestLskf invokes requestLskf on the Binder endpoint and processes its reply.
 //
-// Example: call RequestLskf on the IRecoverySystem service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RecoverySystemProxy) RequestLskf(
 	ctx context.Context,
 	packageName string,
@@ -573,9 +573,9 @@ func (p *RecoverySystemProxy) RequestLskf(
 	return _result, nil
 }
 
-// ClearLskf calls clearLskf on the remote Binder endpoint.
+// ClearLskf invokes clearLskf on the Binder endpoint and processes its reply.
 //
-// Example: call ClearLskf on the IRecoverySystem service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RecoverySystemProxy) ClearLskf(
 	ctx context.Context,
 	packageName string,
@@ -653,9 +653,9 @@ func (p *RecoverySystemProxy) ClearLskf(
 	return _result, nil
 }
 
-// IsLskfCaptured calls isLskfCaptured on the remote Binder endpoint.
+// IsLskfCaptured invokes isLskfCaptured on the Binder endpoint and processes its reply.
 //
-// Example: call IsLskfCaptured on the IRecoverySystem service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RecoverySystemProxy) IsLskfCaptured(
 	ctx context.Context,
 	packageName string,
@@ -733,9 +733,9 @@ func (p *RecoverySystemProxy) IsLskfCaptured(
 	return _result, nil
 }
 
-// RebootWithLskfAssumeSlotSwitch calls rebootWithLskfAssumeSlotSwitch on the remote Binder endpoint.
+// RebootWithLskfAssumeSlotSwitch invokes rebootWithLskfAssumeSlotSwitch on the Binder endpoint and processes its reply.
 //
-// Example: call RebootWithLskfAssumeSlotSwitch on the IRecoverySystem service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RecoverySystemProxy) RebootWithLskfAssumeSlotSwitch(
 	ctx context.Context,
 	packageName string,
@@ -817,9 +817,9 @@ func (p *RecoverySystemProxy) RebootWithLskfAssumeSlotSwitch(
 	return _result, nil
 }
 
-// RebootWithLskf calls rebootWithLskf on the remote Binder endpoint.
+// RebootWithLskf invokes rebootWithLskf on the Binder endpoint and processes its reply.
 //
-// Example: call RebootWithLskf on the IRecoverySystem service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RecoverySystemProxy) RebootWithLskf(
 	ctx context.Context,
 	packageName string,

@@ -63,9 +63,9 @@ func (p *VcnManagementServiceProxy) AsBinder() binder.IBinder {
 
 var _ IVcnManagementService = (*VcnManagementServiceProxy)(nil)
 
-// SetVcnConfig calls setVcnConfig on the remote Binder endpoint.
+// SetVcnConfig invokes setVcnConfig on the Binder endpoint and processes its reply.
 //
-// Example: call SetVcnConfig on the IVcnManagementService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VcnManagementServiceProxy) SetVcnConfig(
 	ctx context.Context,
 	subscriptionGroup os.ParcelUuid,
@@ -158,9 +158,9 @@ func (p *VcnManagementServiceProxy) SetVcnConfig(
 	return nil
 }
 
-// ClearVcnConfig calls clearVcnConfig on the remote Binder endpoint.
+// ClearVcnConfig invokes clearVcnConfig on the Binder endpoint and processes its reply.
 //
-// Example: call ClearVcnConfig on the IVcnManagementService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VcnManagementServiceProxy) ClearVcnConfig(
 	ctx context.Context,
 	subscriptionGroup os.ParcelUuid,
@@ -243,9 +243,9 @@ func (p *VcnManagementServiceProxy) ClearVcnConfig(
 	return nil
 }
 
-// GetConfiguredSubscriptionGroups calls getConfiguredSubscriptionGroups on the remote Binder endpoint.
+// GetConfiguredSubscriptionGroups invokes getConfiguredSubscriptionGroups on the Binder endpoint and processes its reply.
 //
-// Example: call GetConfiguredSubscriptionGroups on the IVcnManagementService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VcnManagementServiceProxy) GetConfiguredSubscriptionGroups(
 	ctx context.Context,
 	opPkgName string,
@@ -341,9 +341,9 @@ func (p *VcnManagementServiceProxy) GetConfiguredSubscriptionGroups(
 	return _result, nil
 }
 
-// AddVcnUnderlyingNetworkPolicyListener calls addVcnUnderlyingNetworkPolicyListener on the remote Binder endpoint.
+// AddVcnUnderlyingNetworkPolicyListener invokes addVcnUnderlyingNetworkPolicyListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddVcnUnderlyingNetworkPolicyListener on the IVcnManagementService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VcnManagementServiceProxy) AddVcnUnderlyingNetworkPolicyListener(
 	ctx context.Context,
 	listener IVcnUnderlyingNetworkPolicyListener,
@@ -428,9 +428,9 @@ func (p *VcnManagementServiceProxy) AddVcnUnderlyingNetworkPolicyListener(
 	return nil
 }
 
-// RemoveVcnUnderlyingNetworkPolicyListener calls removeVcnUnderlyingNetworkPolicyListener on the remote Binder endpoint.
+// RemoveVcnUnderlyingNetworkPolicyListener invokes removeVcnUnderlyingNetworkPolicyListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveVcnUnderlyingNetworkPolicyListener on the IVcnManagementService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VcnManagementServiceProxy) RemoveVcnUnderlyingNetworkPolicyListener(
 	ctx context.Context,
 	listener IVcnUnderlyingNetworkPolicyListener,
@@ -515,9 +515,9 @@ func (p *VcnManagementServiceProxy) RemoveVcnUnderlyingNetworkPolicyListener(
 	return nil
 }
 
-// GetUnderlyingNetworkPolicy calls getUnderlyingNetworkPolicy on the remote Binder endpoint.
+// GetUnderlyingNetworkPolicy invokes getUnderlyingNetworkPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetUnderlyingNetworkPolicy on the IVcnManagementService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VcnManagementServiceProxy) GetUnderlyingNetworkPolicy(
 	ctx context.Context,
 	nc *net.NetworkCapabilities,
@@ -610,9 +610,9 @@ func (p *VcnManagementServiceProxy) GetUnderlyingNetworkPolicy(
 	return _result, nil
 }
 
-// RegisterVcnStatusCallback calls registerVcnStatusCallback on the remote Binder endpoint.
+// RegisterVcnStatusCallback invokes registerVcnStatusCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterVcnStatusCallback on the IVcnManagementService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VcnManagementServiceProxy) RegisterVcnStatusCallback(
 	ctx context.Context,
 	subscriptionGroup os.ParcelUuid,
@@ -711,9 +711,9 @@ func (p *VcnManagementServiceProxy) RegisterVcnStatusCallback(
 	return nil
 }
 
-// UnregisterVcnStatusCallback calls unregisterVcnStatusCallback on the remote Binder endpoint.
+// UnregisterVcnStatusCallback invokes unregisterVcnStatusCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterVcnStatusCallback on the IVcnManagementService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VcnManagementServiceProxy) UnregisterVcnStatusCallback(
 	ctx context.Context,
 	callback IVcnStatusCallback,

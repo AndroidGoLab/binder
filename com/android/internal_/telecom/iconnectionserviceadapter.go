@@ -164,9 +164,9 @@ func (p *ConnectionServiceAdapterProxy) AsBinder() binder.IBinder {
 
 var _ IConnectionServiceAdapter = (*ConnectionServiceAdapterProxy)(nil)
 
-// HandleCreateConnectionComplete calls handleCreateConnectionComplete on the remote Binder endpoint.
+// HandleCreateConnectionComplete invokes handleCreateConnectionComplete on the Binder endpoint without a service reply.
 //
-// Example: call HandleCreateConnectionComplete on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) HandleCreateConnectionComplete(
 	ctx context.Context,
 	callId string,
@@ -258,9 +258,9 @@ func (p *ConnectionServiceAdapterProxy) HandleCreateConnectionComplete(
 	return _err
 }
 
-// HandleCreateConferenceComplete calls handleCreateConferenceComplete on the remote Binder endpoint.
+// HandleCreateConferenceComplete invokes handleCreateConferenceComplete on the Binder endpoint without a service reply.
 //
-// Example: call HandleCreateConferenceComplete on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) HandleCreateConferenceComplete(
 	ctx context.Context,
 	callId string,
@@ -352,9 +352,9 @@ func (p *ConnectionServiceAdapterProxy) HandleCreateConferenceComplete(
 	return _err
 }
 
-// SetActive calls setActive on the remote Binder endpoint.
+// SetActive invokes setActive on the Binder endpoint without a service reply.
 //
-// Example: call SetActive on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) SetActive(
 	ctx context.Context,
 	callId string,
@@ -426,9 +426,9 @@ func (p *ConnectionServiceAdapterProxy) SetActive(
 	return _err
 }
 
-// SetRinging calls setRinging on the remote Binder endpoint.
+// SetRinging invokes setRinging on the Binder endpoint without a service reply.
 //
-// Example: call SetRinging on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) SetRinging(
 	ctx context.Context,
 	callId string,
@@ -500,9 +500,9 @@ func (p *ConnectionServiceAdapterProxy) SetRinging(
 	return _err
 }
 
-// SetDialing calls setDialing on the remote Binder endpoint.
+// SetDialing invokes setDialing on the Binder endpoint without a service reply.
 //
-// Example: call SetDialing on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) SetDialing(
 	ctx context.Context,
 	callId string,
@@ -574,9 +574,9 @@ func (p *ConnectionServiceAdapterProxy) SetDialing(
 	return _err
 }
 
-// SetPulling calls setPulling on the remote Binder endpoint.
+// SetPulling invokes setPulling on the Binder endpoint without a service reply.
 //
-// Example: call SetPulling on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) SetPulling(
 	ctx context.Context,
 	callId string,
@@ -648,9 +648,9 @@ func (p *ConnectionServiceAdapterProxy) SetPulling(
 	return _err
 }
 
-// SetDisconnected calls setDisconnected on the remote Binder endpoint.
+// SetDisconnected invokes setDisconnected on the Binder endpoint without a service reply.
 //
-// Example: call SetDisconnected on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) SetDisconnected(
 	ctx context.Context,
 	callId string,
@@ -732,9 +732,9 @@ func (p *ConnectionServiceAdapterProxy) SetDisconnected(
 	return _err
 }
 
-// SetOnHold calls setOnHold on the remote Binder endpoint.
+// SetOnHold invokes setOnHold on the Binder endpoint without a service reply.
 //
-// Example: call SetOnHold on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) SetOnHold(
 	ctx context.Context,
 	callId string,
@@ -806,9 +806,9 @@ func (p *ConnectionServiceAdapterProxy) SetOnHold(
 	return _err
 }
 
-// SetRingbackRequested calls setRingbackRequested on the remote Binder endpoint.
+// SetRingbackRequested invokes setRingbackRequested on the Binder endpoint without a service reply.
 //
-// Example: call SetRingbackRequested on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) SetRingbackRequested(
 	ctx context.Context,
 	callId string,
@@ -884,9 +884,9 @@ func (p *ConnectionServiceAdapterProxy) SetRingbackRequested(
 	return _err
 }
 
-// SetConnectionCapabilities calls setConnectionCapabilities on the remote Binder endpoint.
+// SetConnectionCapabilities invokes setConnectionCapabilities on the Binder endpoint without a service reply.
 //
-// Example: call SetConnectionCapabilities on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) SetConnectionCapabilities(
 	ctx context.Context,
 	callId string,
@@ -962,9 +962,9 @@ func (p *ConnectionServiceAdapterProxy) SetConnectionCapabilities(
 	return _err
 }
 
-// SetConnectionProperties calls setConnectionProperties on the remote Binder endpoint.
+// SetConnectionProperties invokes setConnectionProperties on the Binder endpoint without a service reply.
 //
-// Example: call SetConnectionProperties on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) SetConnectionProperties(
 	ctx context.Context,
 	callId string,
@@ -1040,9 +1040,9 @@ func (p *ConnectionServiceAdapterProxy) SetConnectionProperties(
 	return _err
 }
 
-// SetIsConferenced calls setIsConferenced on the remote Binder endpoint.
+// SetIsConferenced invokes setIsConferenced on the Binder endpoint without a service reply.
 //
-// Example: call SetIsConferenced on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) SetIsConferenced(
 	ctx context.Context,
 	callId string,
@@ -1118,9 +1118,9 @@ func (p *ConnectionServiceAdapterProxy) SetIsConferenced(
 	return _err
 }
 
-// SetConferenceMergeFailed calls setConferenceMergeFailed on the remote Binder endpoint.
+// SetConferenceMergeFailed invokes setConferenceMergeFailed on the Binder endpoint without a service reply.
 //
-// Example: call SetConferenceMergeFailed on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) SetConferenceMergeFailed(
 	ctx context.Context,
 	callId string,
@@ -1192,9 +1192,9 @@ func (p *ConnectionServiceAdapterProxy) SetConferenceMergeFailed(
 	return _err
 }
 
-// AddConferenceCall calls addConferenceCall on the remote Binder endpoint.
+// AddConferenceCall invokes addConferenceCall on the Binder endpoint without a service reply.
 //
-// Example: call AddConferenceCall on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) AddConferenceCall(
 	ctx context.Context,
 	callId string,
@@ -1276,9 +1276,9 @@ func (p *ConnectionServiceAdapterProxy) AddConferenceCall(
 	return _err
 }
 
-// RemoveCall calls removeCall on the remote Binder endpoint.
+// RemoveCall invokes removeCall on the Binder endpoint without a service reply.
 //
-// Example: call RemoveCall on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) RemoveCall(
 	ctx context.Context,
 	callId string,
@@ -1350,9 +1350,9 @@ func (p *ConnectionServiceAdapterProxy) RemoveCall(
 	return _err
 }
 
-// OnPostDialWait calls onPostDialWait on the remote Binder endpoint.
+// OnPostDialWait invokes onPostDialWait on the Binder endpoint without a service reply.
 //
-// Example: call OnPostDialWait on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) OnPostDialWait(
 	ctx context.Context,
 	callId string,
@@ -1428,9 +1428,9 @@ func (p *ConnectionServiceAdapterProxy) OnPostDialWait(
 	return _err
 }
 
-// OnPostDialChar calls onPostDialChar on the remote Binder endpoint.
+// OnPostDialChar invokes onPostDialChar on the Binder endpoint without a service reply.
 //
-// Example: call OnPostDialChar on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) OnPostDialChar(
 	ctx context.Context,
 	callId string,
@@ -1506,9 +1506,9 @@ func (p *ConnectionServiceAdapterProxy) OnPostDialChar(
 	return _err
 }
 
-// QueryRemoteConnectionServices calls queryRemoteConnectionServices on the remote Binder endpoint.
+// QueryRemoteConnectionServices invokes queryRemoteConnectionServices on the Binder endpoint without a service reply.
 //
-// Example: call QueryRemoteConnectionServices on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) QueryRemoteConnectionServices(
 	ctx context.Context,
 	callback RemoteServiceCallback,
@@ -1588,9 +1588,9 @@ func (p *ConnectionServiceAdapterProxy) QueryRemoteConnectionServices(
 	return _err
 }
 
-// SetVideoProvider calls setVideoProvider on the remote Binder endpoint.
+// SetVideoProvider invokes setVideoProvider on the Binder endpoint without a service reply.
 //
-// Example: call SetVideoProvider on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) SetVideoProvider(
 	ctx context.Context,
 	callId string,
@@ -1670,9 +1670,9 @@ func (p *ConnectionServiceAdapterProxy) SetVideoProvider(
 	return _err
 }
 
-// SetVideoState calls setVideoState on the remote Binder endpoint.
+// SetVideoState invokes setVideoState on the Binder endpoint without a service reply.
 //
-// Example: call SetVideoState on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) SetVideoState(
 	ctx context.Context,
 	callId string,
@@ -1748,9 +1748,9 @@ func (p *ConnectionServiceAdapterProxy) SetVideoState(
 	return _err
 }
 
-// SetIsVoipAudioMode calls setIsVoipAudioMode on the remote Binder endpoint.
+// SetIsVoipAudioMode invokes setIsVoipAudioMode on the Binder endpoint without a service reply.
 //
-// Example: call SetIsVoipAudioMode on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) SetIsVoipAudioMode(
 	ctx context.Context,
 	callId string,
@@ -1826,9 +1826,9 @@ func (p *ConnectionServiceAdapterProxy) SetIsVoipAudioMode(
 	return _err
 }
 
-// SetStatusHints calls setStatusHints on the remote Binder endpoint.
+// SetStatusHints invokes setStatusHints on the Binder endpoint without a service reply.
 //
-// Example: call SetStatusHints on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) SetStatusHints(
 	ctx context.Context,
 	callId string,
@@ -1910,9 +1910,9 @@ func (p *ConnectionServiceAdapterProxy) SetStatusHints(
 	return _err
 }
 
-// SetAddress calls setAddress on the remote Binder endpoint.
+// SetAddress invokes setAddress on the Binder endpoint without a service reply.
 //
-// Example: call SetAddress on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) SetAddress(
 	ctx context.Context,
 	callId string,
@@ -1998,9 +1998,9 @@ func (p *ConnectionServiceAdapterProxy) SetAddress(
 	return _err
 }
 
-// SetCallerDisplayName calls setCallerDisplayName on the remote Binder endpoint.
+// SetCallerDisplayName invokes setCallerDisplayName on the Binder endpoint without a service reply.
 //
-// Example: call SetCallerDisplayName on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) SetCallerDisplayName(
 	ctx context.Context,
 	callId string,
@@ -2080,9 +2080,9 @@ func (p *ConnectionServiceAdapterProxy) SetCallerDisplayName(
 	return _err
 }
 
-// SetConferenceableConnections calls setConferenceableConnections on the remote Binder endpoint.
+// SetConferenceableConnections invokes setConferenceableConnections on the Binder endpoint without a service reply.
 //
-// Example: call SetConferenceableConnections on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) SetConferenceableConnections(
 	ctx context.Context,
 	callId string,
@@ -2172,9 +2172,9 @@ func (p *ConnectionServiceAdapterProxy) SetConferenceableConnections(
 	return _err
 }
 
-// AddExistingConnection calls addExistingConnection on the remote Binder endpoint.
+// AddExistingConnection invokes addExistingConnection on the Binder endpoint without a service reply.
 //
-// Example: call AddExistingConnection on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) AddExistingConnection(
 	ctx context.Context,
 	callId string,
@@ -2256,9 +2256,9 @@ func (p *ConnectionServiceAdapterProxy) AddExistingConnection(
 	return _err
 }
 
-// PutExtras calls putExtras on the remote Binder endpoint.
+// PutExtras invokes putExtras on the Binder endpoint without a service reply.
 //
-// Example: call PutExtras on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) PutExtras(
 	ctx context.Context,
 	callId string,
@@ -2340,9 +2340,9 @@ func (p *ConnectionServiceAdapterProxy) PutExtras(
 	return _err
 }
 
-// RemoveExtras calls removeExtras on the remote Binder endpoint.
+// RemoveExtras invokes removeExtras on the Binder endpoint without a service reply.
 //
-// Example: call RemoveExtras on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) RemoveExtras(
 	ctx context.Context,
 	callId string,
@@ -2432,9 +2432,9 @@ func (p *ConnectionServiceAdapterProxy) RemoveExtras(
 	return _err
 }
 
-// SetAudioRoute calls setAudioRoute on the remote Binder endpoint.
+// SetAudioRoute invokes setAudioRoute on the Binder endpoint without a service reply.
 //
-// Example: call SetAudioRoute on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) SetAudioRoute(
 	ctx context.Context,
 	callId string,
@@ -2514,9 +2514,9 @@ func (p *ConnectionServiceAdapterProxy) SetAudioRoute(
 	return _err
 }
 
-// RequestCallEndpointChange calls requestCallEndpointChange on the remote Binder endpoint.
+// RequestCallEndpointChange invokes requestCallEndpointChange on the Binder endpoint without a service reply.
 //
-// Example: call RequestCallEndpointChange on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) RequestCallEndpointChange(
 	ctx context.Context,
 	callId string,
@@ -2608,9 +2608,9 @@ func (p *ConnectionServiceAdapterProxy) RequestCallEndpointChange(
 	return _err
 }
 
-// OnConnectionEvent calls onConnectionEvent on the remote Binder endpoint.
+// OnConnectionEvent invokes onConnectionEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnConnectionEvent on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) OnConnectionEvent(
 	ctx context.Context,
 	callId string,
@@ -2696,9 +2696,9 @@ func (p *ConnectionServiceAdapterProxy) OnConnectionEvent(
 	return _err
 }
 
-// OnRttInitiationSuccess calls onRttInitiationSuccess on the remote Binder endpoint.
+// OnRttInitiationSuccess invokes onRttInitiationSuccess on the Binder endpoint without a service reply.
 //
-// Example: call OnRttInitiationSuccess on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) OnRttInitiationSuccess(
 	ctx context.Context,
 	callId string,
@@ -2770,9 +2770,9 @@ func (p *ConnectionServiceAdapterProxy) OnRttInitiationSuccess(
 	return _err
 }
 
-// OnRttInitiationFailure calls onRttInitiationFailure on the remote Binder endpoint.
+// OnRttInitiationFailure invokes onRttInitiationFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnRttInitiationFailure on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) OnRttInitiationFailure(
 	ctx context.Context,
 	callId string,
@@ -2848,9 +2848,9 @@ func (p *ConnectionServiceAdapterProxy) OnRttInitiationFailure(
 	return _err
 }
 
-// OnRttSessionRemotelyTerminated calls onRttSessionRemotelyTerminated on the remote Binder endpoint.
+// OnRttSessionRemotelyTerminated invokes onRttSessionRemotelyTerminated on the Binder endpoint without a service reply.
 //
-// Example: call OnRttSessionRemotelyTerminated on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) OnRttSessionRemotelyTerminated(
 	ctx context.Context,
 	callId string,
@@ -2922,9 +2922,9 @@ func (p *ConnectionServiceAdapterProxy) OnRttSessionRemotelyTerminated(
 	return _err
 }
 
-// OnRemoteRttRequest calls onRemoteRttRequest on the remote Binder endpoint.
+// OnRemoteRttRequest invokes onRemoteRttRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnRemoteRttRequest on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) OnRemoteRttRequest(
 	ctx context.Context,
 	callId string,
@@ -2996,9 +2996,9 @@ func (p *ConnectionServiceAdapterProxy) OnRemoteRttRequest(
 	return _err
 }
 
-// OnPhoneAccountChanged calls onPhoneAccountChanged on the remote Binder endpoint.
+// OnPhoneAccountChanged invokes onPhoneAccountChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnPhoneAccountChanged on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) OnPhoneAccountChanged(
 	ctx context.Context,
 	callId string,
@@ -3080,9 +3080,9 @@ func (p *ConnectionServiceAdapterProxy) OnPhoneAccountChanged(
 	return _err
 }
 
-// OnConnectionServiceFocusReleased calls onConnectionServiceFocusReleased on the remote Binder endpoint.
+// OnConnectionServiceFocusReleased invokes onConnectionServiceFocusReleased on the Binder endpoint without a service reply.
 //
-// Example: call OnConnectionServiceFocusReleased on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) OnConnectionServiceFocusReleased(
 	ctx context.Context,
 	sessionInfo Logging.SessionInfo,
@@ -3150,9 +3150,9 @@ func (p *ConnectionServiceAdapterProxy) OnConnectionServiceFocusReleased(
 	return _err
 }
 
-// ResetConnectionTime calls resetConnectionTime on the remote Binder endpoint.
+// ResetConnectionTime invokes resetConnectionTime on the Binder endpoint without a service reply.
 //
-// Example: call ResetConnectionTime on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) ResetConnectionTime(
 	ctx context.Context,
 	callIdi string,
@@ -3224,9 +3224,9 @@ func (p *ConnectionServiceAdapterProxy) ResetConnectionTime(
 	return _err
 }
 
-// SetConferenceState calls setConferenceState on the remote Binder endpoint.
+// SetConferenceState invokes setConferenceState on the Binder endpoint without a service reply.
 //
-// Example: call SetConferenceState on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) SetConferenceState(
 	ctx context.Context,
 	callId string,
@@ -3302,9 +3302,9 @@ func (p *ConnectionServiceAdapterProxy) SetConferenceState(
 	return _err
 }
 
-// SetCallDirection calls setCallDirection on the remote Binder endpoint.
+// SetCallDirection invokes setCallDirection on the Binder endpoint without a service reply.
 //
-// Example: call SetCallDirection on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) SetCallDirection(
 	ctx context.Context,
 	callId string,
@@ -3380,9 +3380,9 @@ func (p *ConnectionServiceAdapterProxy) SetCallDirection(
 	return _err
 }
 
-// QueryLocation calls queryLocation on the remote Binder endpoint.
+// QueryLocation invokes queryLocation on the Binder endpoint without a service reply.
 //
-// Example: call QueryLocation on the IConnectionServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionServiceAdapterProxy) QueryLocation(
 	ctx context.Context,
 	callId string,

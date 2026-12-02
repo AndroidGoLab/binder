@@ -41,9 +41,9 @@ func (p *Session2TokensListenerProxy) AsBinder() binder.IBinder {
 
 var _ ISession2TokensListener = (*Session2TokensListenerProxy)(nil)
 
-// OnSession2TokensChanged calls onSession2TokensChanged on the remote Binder endpoint.
+// OnSession2TokensChanged invokes onSession2TokensChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSession2TokensChanged on the ISession2TokensListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *Session2TokensListenerProxy) OnSession2TokensChanged(
 	ctx context.Context,
 	tokens []types.Session2Token,

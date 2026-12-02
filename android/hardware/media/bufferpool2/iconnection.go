@@ -43,9 +43,9 @@ func (p *ConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IConnection = (*ConnectionProxy)(nil)
 
-// Fetch calls fetch on the remote Binder endpoint.
+// Fetch invokes fetch on the Binder endpoint and processes its reply.
 //
-// Example: call Fetch on the IConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectionProxy) Fetch(
 	ctx context.Context,
 	fetchInfos []IConnectionFetchInfo,
@@ -157,9 +157,9 @@ func (p *ConnectionProxy) Fetch(
 	return _result, nil
 }
 
-// Sync calls sync on the remote Binder endpoint.
+// Sync invokes sync on the Binder endpoint and processes its reply.
 //
-// Example: call Sync on the IConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectionProxy) Sync(
 	ctx context.Context,
 ) (_err error) {

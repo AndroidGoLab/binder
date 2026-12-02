@@ -41,9 +41,9 @@ func (p *ModuleChangeCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IModuleChangeCallback = (*ModuleChangeCallbackProxy)(nil)
 
-// OnAudioPortsChanged calls onAudioPortsChanged on the remote Binder endpoint.
+// OnAudioPortsChanged invokes onAudioPortsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnAudioPortsChanged on the IModuleChangeCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ModuleChangeCallbackProxy) OnAudioPortsChanged(
 	ctx context.Context,
 	audioPorts []common.AudioPort,

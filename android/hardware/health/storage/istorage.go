@@ -40,9 +40,9 @@ func (p *StorageProxy) AsBinder() binder.IBinder {
 
 var _ IStorage = (*StorageProxy)(nil)
 
-// GarbageCollect calls garbageCollect on the remote Binder endpoint.
+// GarbageCollect invokes garbageCollect on the Binder endpoint without a service reply.
 //
-// Example: call GarbageCollect on the IStorage service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StorageProxy) GarbageCollect(
 	ctx context.Context,
 	timeoutSeconds int64,

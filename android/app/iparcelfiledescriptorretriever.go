@@ -40,9 +40,9 @@ func (p *ParcelFileDescriptorRetrieverProxy) AsBinder() binder.IBinder {
 
 var _ IParcelFileDescriptorRetriever = (*ParcelFileDescriptorRetrieverProxy)(nil)
 
-// GetPfd calls getPfd on the remote Binder endpoint.
+// GetPfd invokes getPfd on the Binder endpoint and processes its reply.
 //
-// Example: call GetPfd on the IParcelFileDescriptorRetriever service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *ParcelFileDescriptorRetrieverProxy) GetPfd(
 	ctx context.Context,
 ) (_result int32, _err error) {

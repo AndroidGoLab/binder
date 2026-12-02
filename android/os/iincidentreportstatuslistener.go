@@ -54,9 +54,9 @@ func (p *IncidentReportStatusListenerProxy) AsBinder() binder.IBinder {
 
 var _ IIncidentReportStatusListener = (*IncidentReportStatusListenerProxy)(nil)
 
-// OnReportStarted calls onReportStarted on the remote Binder endpoint.
+// OnReportStarted invokes onReportStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnReportStarted on the IIncidentReportStatusListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *IncidentReportStatusListenerProxy) OnReportStarted(
 	ctx context.Context,
 ) (_err error) {
@@ -114,9 +114,9 @@ func (p *IncidentReportStatusListenerProxy) OnReportStarted(
 	return _err
 }
 
-// OnReportSectionStatus calls onReportSectionStatus on the remote Binder endpoint.
+// OnReportSectionStatus invokes onReportSectionStatus on the Binder endpoint without a service reply.
 //
-// Example: call OnReportSectionStatus on the IIncidentReportStatusListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *IncidentReportStatusListenerProxy) OnReportSectionStatus(
 	ctx context.Context,
 	section int32,
@@ -182,9 +182,9 @@ func (p *IncidentReportStatusListenerProxy) OnReportSectionStatus(
 	return _err
 }
 
-// OnReportFinished calls onReportFinished on the remote Binder endpoint.
+// OnReportFinished invokes onReportFinished on the Binder endpoint without a service reply.
 //
-// Example: call OnReportFinished on the IIncidentReportStatusListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *IncidentReportStatusListenerProxy) OnReportFinished(
 	ctx context.Context,
 ) (_err error) {
@@ -242,9 +242,9 @@ func (p *IncidentReportStatusListenerProxy) OnReportFinished(
 	return _err
 }
 
-// OnReportFailed calls onReportFailed on the remote Binder endpoint.
+// OnReportFailed invokes onReportFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnReportFailed on the IIncidentReportStatusListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *IncidentReportStatusListenerProxy) OnReportFailed(
 	ctx context.Context,
 ) (_err error) {

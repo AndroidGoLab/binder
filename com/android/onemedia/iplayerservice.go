@@ -56,9 +56,9 @@ func (p *PlayerServiceProxy) AsBinder() binder.IBinder {
 
 var _ IPlayerService = (*PlayerServiceProxy)(nil)
 
-// GetSessionToken calls getSessionToken on the remote Binder endpoint.
+// GetSessionToken invokes getSessionToken on the Binder endpoint and processes its reply.
 //
-// Example: call GetSessionToken on the IPlayerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PlayerServiceProxy) GetSessionToken(
 	ctx context.Context,
 ) (_result session.MediaSessionToken, _err error) {
@@ -137,9 +137,9 @@ func (p *PlayerServiceProxy) GetSessionToken(
 	return _result, nil
 }
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterCallback on the IPlayerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PlayerServiceProxy) RegisterCallback(
 	ctx context.Context,
 	cb IPlayerCallback,
@@ -224,9 +224,9 @@ func (p *PlayerServiceProxy) RegisterCallback(
 	return nil
 }
 
-// UnregisterCallback calls unregisterCallback on the remote Binder endpoint.
+// UnregisterCallback invokes unregisterCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterCallback on the IPlayerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PlayerServiceProxy) UnregisterCallback(
 	ctx context.Context,
 	cb IPlayerCallback,
@@ -311,9 +311,9 @@ func (p *PlayerServiceProxy) UnregisterCallback(
 	return nil
 }
 
-// SendRequest calls sendRequest on the remote Binder endpoint.
+// SendRequest invokes sendRequest on the Binder endpoint and processes its reply.
 //
-// Example: call SendRequest on the IPlayerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PlayerServiceProxy) SendRequest(
 	ctx context.Context,
 	action string,
@@ -412,9 +412,9 @@ func (p *PlayerServiceProxy) SendRequest(
 	return nil
 }
 
-// SetIcon calls setIcon on the remote Binder endpoint.
+// SetIcon invokes setIcon on the Binder endpoint and processes its reply.
 //
-// Example: call SetIcon on the IPlayerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PlayerServiceProxy) SetIcon(
 	ctx context.Context,
 	icon graphics.Bitmap,

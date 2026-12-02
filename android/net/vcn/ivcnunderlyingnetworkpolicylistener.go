@@ -40,9 +40,9 @@ func (p *VcnUnderlyingNetworkPolicyListenerProxy) AsBinder() binder.IBinder {
 
 var _ IVcnUnderlyingNetworkPolicyListener = (*VcnUnderlyingNetworkPolicyListenerProxy)(nil)
 
-// OnPolicyChanged calls onPolicyChanged on the remote Binder endpoint.
+// OnPolicyChanged invokes onPolicyChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnPolicyChanged on the IVcnUnderlyingNetworkPolicyListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VcnUnderlyingNetworkPolicyListenerProxy) OnPolicyChanged(
 	ctx context.Context,
 ) (_err error) {

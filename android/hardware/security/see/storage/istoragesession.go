@@ -55,9 +55,9 @@ func (p *StorageSessionProxy) AsBinder() binder.IBinder {
 
 var _ IStorageSession = (*StorageSessionProxy)(nil)
 
-// CommitChanges calls commitChanges on the remote Binder endpoint.
+// CommitChanges invokes commitChanges on the Binder endpoint and processes its reply.
 //
-// Example: call CommitChanges on the IStorageSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *StorageSessionProxy) CommitChanges(
 	ctx context.Context,
 ) (_err error) {
@@ -126,9 +126,9 @@ func (p *StorageSessionProxy) CommitChanges(
 	return nil
 }
 
-// AbandonChanges calls abandonChanges on the remote Binder endpoint.
+// AbandonChanges invokes abandonChanges on the Binder endpoint and processes its reply.
 //
-// Example: call AbandonChanges on the IStorageSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *StorageSessionProxy) AbandonChanges(
 	ctx context.Context,
 ) (_err error) {
@@ -197,9 +197,9 @@ func (p *StorageSessionProxy) AbandonChanges(
 	return nil
 }
 
-// OpenFile calls openFile on the remote Binder endpoint.
+// OpenFile invokes openFile on the Binder endpoint and processes its reply.
 //
-// Example: call OpenFile on the IStorageSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StorageSessionProxy) OpenFile(
 	ctx context.Context,
 	filePath string,
@@ -298,9 +298,9 @@ func (p *StorageSessionProxy) OpenFile(
 	return _result, nil
 }
 
-// DeleteFile calls deleteFile on the remote Binder endpoint.
+// DeleteFile invokes deleteFile on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteFile on the IStorageSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *StorageSessionProxy) DeleteFile(
 	ctx context.Context,
 	filePath string,
@@ -383,9 +383,9 @@ func (p *StorageSessionProxy) DeleteFile(
 	return nil
 }
 
-// RenameFile calls renameFile on the remote Binder endpoint.
+// RenameFile invokes renameFile on the Binder endpoint and processes its reply.
 //
-// Example: call RenameFile on the IStorageSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *StorageSessionProxy) RenameFile(
 	ctx context.Context,
 	currentPath string,
@@ -472,9 +472,9 @@ func (p *StorageSessionProxy) RenameFile(
 	return nil
 }
 
-// OpenDir calls openDir on the remote Binder endpoint.
+// OpenDir invokes openDir on the Binder endpoint and processes its reply.
 //
-// Example: call OpenDir on the IStorageSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StorageSessionProxy) OpenDir(
 	ctx context.Context,
 	path string,

@@ -52,9 +52,9 @@ func (p *TranslationServiceProxy) AsBinder() binder.IBinder {
 
 var _ ITranslationService = (*TranslationServiceProxy)(nil)
 
-// OnConnected calls onConnected on the remote Binder endpoint.
+// OnConnected invokes onConnected on the Binder endpoint without a service reply.
 //
-// Example: call OnConnected on the ITranslationService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranslationServiceProxy) OnConnected(
 	ctx context.Context,
 	callback binder.IBinder,
@@ -120,9 +120,9 @@ func (p *TranslationServiceProxy) OnConnected(
 	return _err
 }
 
-// OnDisconnected calls onDisconnected on the remote Binder endpoint.
+// OnDisconnected invokes onDisconnected on the Binder endpoint without a service reply.
 //
-// Example: call OnDisconnected on the ITranslationService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranslationServiceProxy) OnDisconnected(
 	ctx context.Context,
 ) (_err error) {
@@ -180,9 +180,9 @@ func (p *TranslationServiceProxy) OnDisconnected(
 	return _err
 }
 
-// OnCreateTranslationSession calls onCreateTranslationSession on the remote Binder endpoint.
+// OnCreateTranslationSession invokes onCreateTranslationSession on the Binder endpoint without a service reply.
 //
-// Example: call OnCreateTranslationSession on the ITranslationService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranslationServiceProxy) OnCreateTranslationSession(
 	ctx context.Context,
 	translationContext types.TranslationContext,
@@ -262,9 +262,9 @@ func (p *TranslationServiceProxy) OnCreateTranslationSession(
 	return _err
 }
 
-// OnTranslationCapabilitiesRequest calls onTranslationCapabilitiesRequest on the remote Binder endpoint.
+// OnTranslationCapabilitiesRequest invokes onTranslationCapabilitiesRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnTranslationCapabilitiesRequest on the ITranslationService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranslationServiceProxy) OnTranslationCapabilitiesRequest(
 	ctx context.Context,
 	sourceFormat int32,

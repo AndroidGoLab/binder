@@ -43,9 +43,9 @@ func (p *RebootEscrowProxy) AsBinder() binder.IBinder {
 
 var _ IRebootEscrow = (*RebootEscrowProxy)(nil)
 
-// StoreKey calls storeKey on the remote Binder endpoint.
+// StoreKey invokes storeKey on the Binder endpoint and processes its reply.
 //
-// Example: call StoreKey on the IRebootEscrow service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RebootEscrowProxy) StoreKey(
 	ctx context.Context,
 	kek []byte,
@@ -126,9 +126,9 @@ func (p *RebootEscrowProxy) StoreKey(
 	return nil
 }
 
-// RetrieveKey calls retrieveKey on the remote Binder endpoint.
+// RetrieveKey invokes retrieveKey on the Binder endpoint and processes its reply.
 //
-// Example: call RetrieveKey on the IRebootEscrow service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RebootEscrowProxy) RetrieveKey(
 	ctx context.Context,
 ) (_result []byte, _err error) {

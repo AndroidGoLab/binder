@@ -40,9 +40,9 @@ func (p *EvsEnumeratorStatusCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IEvsEnumeratorStatusCallback = (*EvsEnumeratorStatusCallbackProxy)(nil)
 
-// DeviceStatusChanged calls deviceStatusChanged on the remote Binder endpoint.
+// DeviceStatusChanged invokes deviceStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call DeviceStatusChanged on the IEvsEnumeratorStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EvsEnumeratorStatusCallbackProxy) DeviceStatusChanged(
 	ctx context.Context,
 	status []DeviceStatus,

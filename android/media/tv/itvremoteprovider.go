@@ -43,9 +43,9 @@ func (p *TvRemoteProviderProxy) AsBinder() binder.IBinder {
 
 var _ ITvRemoteProvider = (*TvRemoteProviderProxy)(nil)
 
-// SetRemoteServiceInputSink calls setRemoteServiceInputSink on the remote Binder endpoint.
+// SetRemoteServiceInputSink invokes setRemoteServiceInputSink on the Binder endpoint without a service reply.
 //
-// Example: call SetRemoteServiceInputSink on the ITvRemoteProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvRemoteProviderProxy) SetRemoteServiceInputSink(
 	ctx context.Context,
 	tvServiceInput ITvRemoteServiceInput,
@@ -111,9 +111,9 @@ func (p *TvRemoteProviderProxy) SetRemoteServiceInputSink(
 	return _err
 }
 
-// OnInputBridgeConnected calls onInputBridgeConnected on the remote Binder endpoint.
+// OnInputBridgeConnected invokes onInputBridgeConnected on the Binder endpoint without a service reply.
 //
-// Example: call OnInputBridgeConnected on the ITvRemoteProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvRemoteProviderProxy) OnInputBridgeConnected(
 	ctx context.Context,
 	token binder.IBinder,

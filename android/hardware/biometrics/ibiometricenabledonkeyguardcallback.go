@@ -40,9 +40,9 @@ func (p *BiometricEnabledOnKeyguardCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBiometricEnabledOnKeyguardCallback = (*BiometricEnabledOnKeyguardCallbackProxy)(nil)
 
-// OnChanged calls onChanged on the remote Binder endpoint.
+// OnChanged invokes onChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnChanged on the IBiometricEnabledOnKeyguardCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricEnabledOnKeyguardCallbackProxy) OnChanged(
 	ctx context.Context,
 	enabled bool,

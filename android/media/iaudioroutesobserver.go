@@ -40,9 +40,9 @@ func (p *AudioRoutesObserverProxy) AsBinder() binder.IBinder {
 
 var _ IAudioRoutesObserver = (*AudioRoutesObserverProxy)(nil)
 
-// DispatchAudioRoutesChanged calls dispatchAudioRoutesChanged on the remote Binder endpoint.
+// DispatchAudioRoutesChanged invokes dispatchAudioRoutesChanged on the Binder endpoint without a service reply.
 //
-// Example: call DispatchAudioRoutesChanged on the IAudioRoutesObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioRoutesObserverProxy) DispatchAudioRoutesChanged(
 	ctx context.Context,
 	newRoutes AudioRoutesInfo,

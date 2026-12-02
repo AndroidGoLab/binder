@@ -45,9 +45,9 @@ func (p *InstrumentationWatcherProxy) AsBinder() binder.IBinder {
 
 var _ IInstrumentationWatcher = (*InstrumentationWatcherProxy)(nil)
 
-// InstrumentationStatus calls instrumentationStatus on the remote Binder endpoint.
+// InstrumentationStatus invokes instrumentationStatus on the Binder endpoint and processes its reply.
 //
-// Example: call InstrumentationStatus on the IInstrumentationWatcher service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InstrumentationWatcherProxy) InstrumentationStatus(
 	ctx context.Context,
 	name content.ComponentName,
@@ -148,9 +148,9 @@ func (p *InstrumentationWatcherProxy) InstrumentationStatus(
 	return nil
 }
 
-// InstrumentationFinished calls instrumentationFinished on the remote Binder endpoint.
+// InstrumentationFinished invokes instrumentationFinished on the Binder endpoint and processes its reply.
 //
-// Example: call InstrumentationFinished on the IInstrumentationWatcher service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InstrumentationWatcherProxy) InstrumentationFinished(
 	ctx context.Context,
 	name content.ComponentName,

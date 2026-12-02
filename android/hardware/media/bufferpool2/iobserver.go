@@ -40,9 +40,9 @@ func (p *ObserverProxy) AsBinder() binder.IBinder {
 
 var _ IObserver = (*ObserverProxy)(nil)
 
-// OnMessage calls onMessage on the remote Binder endpoint.
+// OnMessage invokes onMessage on the Binder endpoint without a service reply.
 //
-// Example: call OnMessage on the IObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ObserverProxy) OnMessage(
 	ctx context.Context,
 	connectionId int64,

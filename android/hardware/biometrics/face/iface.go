@@ -43,9 +43,9 @@ func (p *FaceProxy) AsBinder() binder.IBinder {
 
 var _ IFace = (*FaceProxy)(nil)
 
-// GetSensorProps calls getSensorProps on the remote Binder endpoint.
+// GetSensorProps invokes getSensorProps on the Binder endpoint and processes its reply.
 //
-// Example: call GetSensorProps on the IFace service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FaceProxy) GetSensorProps(
 	ctx context.Context,
 ) (_result []SensorProps, _err error) {
@@ -137,9 +137,9 @@ func (p *FaceProxy) GetSensorProps(
 	return _result, nil
 }
 
-// CreateSession calls createSession on the remote Binder endpoint.
+// CreateSession invokes createSession on the Binder endpoint and processes its reply.
 //
-// Example: call CreateSession on the IFace service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FaceProxy) CreateSession(
 	ctx context.Context,
 	sensorId int32,

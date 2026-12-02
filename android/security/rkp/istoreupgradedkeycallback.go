@@ -43,9 +43,9 @@ func (p *StoreUpgradedKeyCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IStoreUpgradedKeyCallback = (*StoreUpgradedKeyCallbackProxy)(nil)
 
-// OnSuccess calls onSuccess on the remote Binder endpoint.
+// OnSuccess invokes onSuccess on the Binder endpoint without a service reply.
 //
-// Example: call OnSuccess on the IStoreUpgradedKeyCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StoreUpgradedKeyCallbackProxy) OnSuccess(
 	ctx context.Context,
 ) (_err error) {
@@ -103,9 +103,9 @@ func (p *StoreUpgradedKeyCallbackProxy) OnSuccess(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IStoreUpgradedKeyCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StoreUpgradedKeyCallbackProxy) OnError(
 	ctx context.Context,
 	error_ string,

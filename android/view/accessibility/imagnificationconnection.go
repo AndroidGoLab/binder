@@ -70,9 +70,9 @@ func (p *MagnificationConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IMagnificationConnection = (*MagnificationConnectionProxy)(nil)
 
-// EnableWindowMagnification calls enableWindowMagnification on the remote Binder endpoint.
+// EnableWindowMagnification invokes enableWindowMagnification on the Binder endpoint without a service reply.
 //
-// Example: call EnableWindowMagnification on the IMagnificationConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MagnificationConnectionProxy) EnableWindowMagnification(
 	ctx context.Context,
 	displayId int32,
@@ -162,9 +162,9 @@ func (p *MagnificationConnectionProxy) EnableWindowMagnification(
 	return _err
 }
 
-// SetScaleForWindowMagnification calls setScaleForWindowMagnification on the remote Binder endpoint.
+// SetScaleForWindowMagnification invokes setScaleForWindowMagnification on the Binder endpoint without a service reply.
 //
-// Example: call SetScaleForWindowMagnification on the IMagnificationConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MagnificationConnectionProxy) SetScaleForWindowMagnification(
 	ctx context.Context,
 	displayId int32,
@@ -230,9 +230,9 @@ func (p *MagnificationConnectionProxy) SetScaleForWindowMagnification(
 	return _err
 }
 
-// DisableWindowMagnification calls disableWindowMagnification on the remote Binder endpoint.
+// DisableWindowMagnification invokes disableWindowMagnification on the Binder endpoint without a service reply.
 //
-// Example: call DisableWindowMagnification on the IMagnificationConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MagnificationConnectionProxy) DisableWindowMagnification(
 	ctx context.Context,
 	displayId int32,
@@ -302,9 +302,9 @@ func (p *MagnificationConnectionProxy) DisableWindowMagnification(
 	return _err
 }
 
-// MoveWindowMagnifier calls moveWindowMagnifier on the remote Binder endpoint.
+// MoveWindowMagnifier invokes moveWindowMagnifier on the Binder endpoint without a service reply.
 //
-// Example: call MoveWindowMagnifier on the IMagnificationConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MagnificationConnectionProxy) MoveWindowMagnifier(
 	ctx context.Context,
 	displayId int32,
@@ -374,9 +374,9 @@ func (p *MagnificationConnectionProxy) MoveWindowMagnifier(
 	return _err
 }
 
-// MoveWindowMagnifierToPosition calls moveWindowMagnifierToPosition on the remote Binder endpoint.
+// MoveWindowMagnifierToPosition invokes moveWindowMagnifierToPosition on the Binder endpoint without a service reply.
 //
-// Example: call MoveWindowMagnifierToPosition on the IMagnificationConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MagnificationConnectionProxy) MoveWindowMagnifierToPosition(
 	ctx context.Context,
 	displayId int32,
@@ -454,9 +454,9 @@ func (p *MagnificationConnectionProxy) MoveWindowMagnifierToPosition(
 	return _err
 }
 
-// ShowMagnificationButton calls showMagnificationButton on the remote Binder endpoint.
+// ShowMagnificationButton invokes showMagnificationButton on the Binder endpoint without a service reply.
 //
-// Example: call ShowMagnificationButton on the IMagnificationConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MagnificationConnectionProxy) ShowMagnificationButton(
 	ctx context.Context,
 	displayId int32,
@@ -522,9 +522,9 @@ func (p *MagnificationConnectionProxy) ShowMagnificationButton(
 	return _err
 }
 
-// RemoveMagnificationButton calls removeMagnificationButton on the remote Binder endpoint.
+// RemoveMagnificationButton invokes removeMagnificationButton on the Binder endpoint without a service reply.
 //
-// Example: call RemoveMagnificationButton on the IMagnificationConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MagnificationConnectionProxy) RemoveMagnificationButton(
 	ctx context.Context,
 	displayId int32,
@@ -586,9 +586,9 @@ func (p *MagnificationConnectionProxy) RemoveMagnificationButton(
 	return _err
 }
 
-// RemoveMagnificationSettingsPanel calls removeMagnificationSettingsPanel on the remote Binder endpoint.
+// RemoveMagnificationSettingsPanel invokes removeMagnificationSettingsPanel on the Binder endpoint without a service reply.
 //
-// Example: call RemoveMagnificationSettingsPanel on the IMagnificationConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MagnificationConnectionProxy) RemoveMagnificationSettingsPanel(
 	ctx context.Context,
 	displayId int32,
@@ -650,9 +650,9 @@ func (p *MagnificationConnectionProxy) RemoveMagnificationSettingsPanel(
 	return _err
 }
 
-// SetConnectionCallback calls setConnectionCallback on the remote Binder endpoint.
+// SetConnectionCallback invokes setConnectionCallback on the Binder endpoint without a service reply.
 //
-// Example: call SetConnectionCallback on the IMagnificationConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MagnificationConnectionProxy) SetConnectionCallback(
 	ctx context.Context,
 	callback IMagnificationConnectionCallback,
@@ -718,9 +718,9 @@ func (p *MagnificationConnectionProxy) SetConnectionCallback(
 	return _err
 }
 
-// OnUserMagnificationScaleChanged calls onUserMagnificationScaleChanged on the remote Binder endpoint.
+// OnUserMagnificationScaleChanged invokes onUserMagnificationScaleChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnUserMagnificationScaleChanged on the IMagnificationConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MagnificationConnectionProxy) OnUserMagnificationScaleChanged(
 	ctx context.Context,
 	displayId int32,
@@ -790,9 +790,9 @@ func (p *MagnificationConnectionProxy) OnUserMagnificationScaleChanged(
 	return _err
 }
 
-// OnFullscreenMagnificationActivationChanged calls onFullscreenMagnificationActivationChanged on the remote Binder endpoint.
+// OnFullscreenMagnificationActivationChanged invokes onFullscreenMagnificationActivationChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnFullscreenMagnificationActivationChanged on the IMagnificationConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MagnificationConnectionProxy) OnFullscreenMagnificationActivationChanged(
 	ctx context.Context,
 	displayId int32,

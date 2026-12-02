@@ -79,9 +79,9 @@ func (p *EthernetManagerProxy) AsBinder() binder.IBinder {
 
 var _ IEthernetManager = (*EthernetManagerProxy)(nil)
 
-// GetAvailableInterfaces calls getAvailableInterfaces on the remote Binder endpoint.
+// GetAvailableInterfaces invokes getAvailableInterfaces on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvailableInterfaces on the IEthernetManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EthernetManagerProxy) GetAvailableInterfaces(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -168,9 +168,9 @@ func (p *EthernetManagerProxy) GetAvailableInterfaces(
 	return _result, nil
 }
 
-// GetConfiguration calls getConfiguration on the remote Binder endpoint.
+// GetConfiguration invokes getConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: call GetConfiguration on the IEthernetManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EthernetManagerProxy) GetConfiguration(
 	ctx context.Context,
 	iface string,
@@ -253,9 +253,9 @@ func (p *EthernetManagerProxy) GetConfiguration(
 	return _result, nil
 }
 
-// SetConfiguration calls setConfiguration on the remote Binder endpoint.
+// SetConfiguration invokes setConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: call SetConfiguration on the IEthernetManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *EthernetManagerProxy) SetConfiguration(
 	ctx context.Context,
 	iface string,
@@ -335,9 +335,9 @@ func (p *EthernetManagerProxy) SetConfiguration(
 	return nil
 }
 
-// IsAvailable calls isAvailable on the remote Binder endpoint.
+// IsAvailable invokes isAvailable on the Binder endpoint and processes its reply.
 //
-// Example: call IsAvailable on the IEthernetManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EthernetManagerProxy) IsAvailable(
 	ctx context.Context,
 	iface string,
@@ -415,9 +415,9 @@ func (p *EthernetManagerProxy) IsAvailable(
 	return _result, nil
 }
 
-// AddListener calls addListener on the remote Binder endpoint.
+// AddListener invokes addListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddListener on the IEthernetManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *EthernetManagerProxy) AddListener(
 	ctx context.Context,
 	listener IEthernetServiceListener,
@@ -502,9 +502,9 @@ func (p *EthernetManagerProxy) AddListener(
 	return nil
 }
 
-// RemoveListener calls removeListener on the remote Binder endpoint.
+// RemoveListener invokes removeListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveListener on the IEthernetManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *EthernetManagerProxy) RemoveListener(
 	ctx context.Context,
 	listener IEthernetServiceListener,
@@ -589,9 +589,9 @@ func (p *EthernetManagerProxy) RemoveListener(
 	return nil
 }
 
-// SetIncludeTestInterfaces calls setIncludeTestInterfaces on the remote Binder endpoint.
+// SetIncludeTestInterfaces invokes setIncludeTestInterfaces on the Binder endpoint and processes its reply.
 //
-// Example: call SetIncludeTestInterfaces on the IEthernetManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *EthernetManagerProxy) SetIncludeTestInterfaces(
 	ctx context.Context,
 	include bool,
@@ -664,9 +664,9 @@ func (p *EthernetManagerProxy) SetIncludeTestInterfaces(
 	return nil
 }
 
-// RequestTetheredInterface calls requestTetheredInterface on the remote Binder endpoint.
+// RequestTetheredInterface invokes requestTetheredInterface on the Binder endpoint and processes its reply.
 //
-// Example: call RequestTetheredInterface on the IEthernetManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *EthernetManagerProxy) RequestTetheredInterface(
 	ctx context.Context,
 	callback ITetheredInterfaceCallback,
@@ -751,9 +751,9 @@ func (p *EthernetManagerProxy) RequestTetheredInterface(
 	return nil
 }
 
-// ReleaseTetheredInterface calls releaseTetheredInterface on the remote Binder endpoint.
+// ReleaseTetheredInterface invokes releaseTetheredInterface on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseTetheredInterface on the IEthernetManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *EthernetManagerProxy) ReleaseTetheredInterface(
 	ctx context.Context,
 	callback ITetheredInterfaceCallback,
@@ -838,9 +838,9 @@ func (p *EthernetManagerProxy) ReleaseTetheredInterface(
 	return nil
 }
 
-// UpdateConfiguration calls updateConfiguration on the remote Binder endpoint.
+// UpdateConfiguration invokes updateConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateConfiguration on the IEthernetManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *EthernetManagerProxy) UpdateConfiguration(
 	ctx context.Context,
 	iface string,
@@ -936,9 +936,9 @@ func (p *EthernetManagerProxy) UpdateConfiguration(
 	return nil
 }
 
-// EnableInterface calls enableInterface on the remote Binder endpoint.
+// EnableInterface invokes enableInterface on the Binder endpoint and processes its reply.
 //
-// Example: call EnableInterface on the IEthernetManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *EthernetManagerProxy) EnableInterface(
 	ctx context.Context,
 	iface string,
@@ -1027,9 +1027,9 @@ func (p *EthernetManagerProxy) EnableInterface(
 	return nil
 }
 
-// DisableInterface calls disableInterface on the remote Binder endpoint.
+// DisableInterface invokes disableInterface on the Binder endpoint and processes its reply.
 //
-// Example: call DisableInterface on the IEthernetManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *EthernetManagerProxy) DisableInterface(
 	ctx context.Context,
 	iface string,
@@ -1118,9 +1118,9 @@ func (p *EthernetManagerProxy) DisableInterface(
 	return nil
 }
 
-// SetEthernetEnabled calls setEthernetEnabled on the remote Binder endpoint.
+// SetEthernetEnabled invokes setEthernetEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetEthernetEnabled on the IEthernetManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *EthernetManagerProxy) SetEthernetEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -1193,9 +1193,9 @@ func (p *EthernetManagerProxy) SetEthernetEnabled(
 	return nil
 }
 
-// GetInterfaceList calls getInterfaceList on the remote Binder endpoint.
+// GetInterfaceList invokes getInterfaceList on the Binder endpoint and processes its reply.
 //
-// Example: call GetInterfaceList on the IEthernetManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EthernetManagerProxy) GetInterfaceList(
 	ctx context.Context,
 ) (_result []string, _err error) {

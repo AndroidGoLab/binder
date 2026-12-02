@@ -46,9 +46,9 @@ func (p *TvInputServiceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITvInputServiceCallback = (*TvInputServiceCallbackProxy)(nil)
 
-// AddHardwareInput calls addHardwareInput on the remote Binder endpoint.
+// AddHardwareInput invokes addHardwareInput on the Binder endpoint without a service reply.
 //
-// Example: call AddHardwareInput on the ITvInputServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputServiceCallbackProxy) AddHardwareInput(
 	ctx context.Context,
 	deviceId int32,
@@ -120,9 +120,9 @@ func (p *TvInputServiceCallbackProxy) AddHardwareInput(
 	return _err
 }
 
-// AddHdmiInput calls addHdmiInput on the remote Binder endpoint.
+// AddHdmiInput invokes addHdmiInput on the Binder endpoint without a service reply.
 //
-// Example: call AddHdmiInput on the ITvInputServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputServiceCallbackProxy) AddHdmiInput(
 	ctx context.Context,
 	id int32,
@@ -194,9 +194,9 @@ func (p *TvInputServiceCallbackProxy) AddHdmiInput(
 	return _err
 }
 
-// RemoveHardwareInput calls removeHardwareInput on the remote Binder endpoint.
+// RemoveHardwareInput invokes removeHardwareInput on the Binder endpoint without a service reply.
 //
-// Example: call RemoveHardwareInput on the ITvInputServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputServiceCallbackProxy) RemoveHardwareInput(
 	ctx context.Context,
 	inputId string,

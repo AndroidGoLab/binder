@@ -85,9 +85,9 @@ func (p *PackageManagerNativeProxy) AsBinder() binder.IBinder {
 
 var _ IPackageManagerNative = (*PackageManagerNativeProxy)(nil)
 
-// GetNamesForUids calls getNamesForUids on the remote Binder endpoint.
+// GetNamesForUids invokes getNamesForUids on the Binder endpoint and processes its reply.
 //
-// Example: call GetNamesForUids on the IPackageManagerNative service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageManagerNativeProxy) GetNamesForUids(
 	ctx context.Context,
 	uids []int32,
@@ -192,9 +192,9 @@ func (p *PackageManagerNativeProxy) GetNamesForUids(
 	return _result, nil
 }
 
-// GetInstallerForPackage calls getInstallerForPackage on the remote Binder endpoint.
+// GetInstallerForPackage invokes getInstallerForPackage on the Binder endpoint and processes its reply.
 //
-// Example: call GetInstallerForPackage on the IPackageManagerNative service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageManagerNativeProxy) GetInstallerForPackage(
 	ctx context.Context,
 	packageName string,
@@ -272,9 +272,9 @@ func (p *PackageManagerNativeProxy) GetInstallerForPackage(
 	return _result, nil
 }
 
-// GetVersionCodeForPackage calls getVersionCodeForPackage on the remote Binder endpoint.
+// GetVersionCodeForPackage invokes getVersionCodeForPackage on the Binder endpoint and processes its reply.
 //
-// Example: call GetVersionCodeForPackage on the IPackageManagerNative service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageManagerNativeProxy) GetVersionCodeForPackage(
 	ctx context.Context,
 	packageName string,
@@ -352,9 +352,9 @@ func (p *PackageManagerNativeProxy) GetVersionCodeForPackage(
 	return _result, nil
 }
 
-// IsAudioPlaybackCaptureAllowed calls isAudioPlaybackCaptureAllowed on the remote Binder endpoint.
+// IsAudioPlaybackCaptureAllowed invokes isAudioPlaybackCaptureAllowed on the Binder endpoint and processes its reply.
 //
-// Example: call IsAudioPlaybackCaptureAllowed on the IPackageManagerNative service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageManagerNativeProxy) IsAudioPlaybackCaptureAllowed(
 	ctx context.Context,
 	packageNames []string,
@@ -459,9 +459,9 @@ func (p *PackageManagerNativeProxy) IsAudioPlaybackCaptureAllowed(
 	return _result, nil
 }
 
-// GetLocationFlags calls getLocationFlags on the remote Binder endpoint.
+// GetLocationFlags invokes getLocationFlags on the Binder endpoint and processes its reply.
 //
-// Example: call GetLocationFlags on the IPackageManagerNative service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageManagerNativeProxy) GetLocationFlags(
 	ctx context.Context,
 	packageName string,
@@ -539,9 +539,9 @@ func (p *PackageManagerNativeProxy) GetLocationFlags(
 	return _result, nil
 }
 
-// GetTargetSdkVersionForPackage calls getTargetSdkVersionForPackage on the remote Binder endpoint.
+// GetTargetSdkVersionForPackage invokes getTargetSdkVersionForPackage on the Binder endpoint and processes its reply.
 //
-// Example: call GetTargetSdkVersionForPackage on the IPackageManagerNative service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageManagerNativeProxy) GetTargetSdkVersionForPackage(
 	ctx context.Context,
 	packageName string,
@@ -619,9 +619,9 @@ func (p *PackageManagerNativeProxy) GetTargetSdkVersionForPackage(
 	return _result, nil
 }
 
-// GetModuleMetadataPackageName calls getModuleMetadataPackageName on the remote Binder endpoint.
+// GetModuleMetadataPackageName invokes getModuleMetadataPackageName on the Binder endpoint and processes its reply.
 //
-// Example: call GetModuleMetadataPackageName on the IPackageManagerNative service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageManagerNativeProxy) GetModuleMetadataPackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -695,9 +695,9 @@ func (p *PackageManagerNativeProxy) GetModuleMetadataPackageName(
 	return _result, nil
 }
 
-// HasSha256SigningCertificate calls hasSha256SigningCertificate on the remote Binder endpoint.
+// HasSha256SigningCertificate invokes hasSha256SigningCertificate on the Binder endpoint and processes its reply.
 //
-// Example: call HasSha256SigningCertificate on the IPackageManagerNative service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageManagerNativeProxy) HasSha256SigningCertificate(
 	ctx context.Context,
 	packageName string,
@@ -779,9 +779,9 @@ func (p *PackageManagerNativeProxy) HasSha256SigningCertificate(
 	return _result, nil
 }
 
-// IsPackageDebuggable calls isPackageDebuggable on the remote Binder endpoint.
+// IsPackageDebuggable invokes isPackageDebuggable on the Binder endpoint and processes its reply.
 //
-// Example: call IsPackageDebuggable on the IPackageManagerNative service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageManagerNativeProxy) IsPackageDebuggable(
 	ctx context.Context,
 	packageName string,
@@ -859,9 +859,9 @@ func (p *PackageManagerNativeProxy) IsPackageDebuggable(
 	return _result, nil
 }
 
-// HasSystemFeature calls hasSystemFeature on the remote Binder endpoint.
+// HasSystemFeature invokes hasSystemFeature on the Binder endpoint and processes its reply.
 //
-// Example: call HasSystemFeature on the IPackageManagerNative service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageManagerNativeProxy) HasSystemFeature(
 	ctx context.Context,
 	featureName string,
@@ -943,9 +943,9 @@ func (p *PackageManagerNativeProxy) HasSystemFeature(
 	return _result, nil
 }
 
-// RegisterStagedApexObserver calls registerStagedApexObserver on the remote Binder endpoint.
+// RegisterStagedApexObserver invokes registerStagedApexObserver on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterStagedApexObserver on the IPackageManagerNative service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PackageManagerNativeProxy) RegisterStagedApexObserver(
 	ctx context.Context,
 	observer IStagedApexObserver,
@@ -1030,9 +1030,9 @@ func (p *PackageManagerNativeProxy) RegisterStagedApexObserver(
 	return nil
 }
 
-// UnregisterStagedApexObserver calls unregisterStagedApexObserver on the remote Binder endpoint.
+// UnregisterStagedApexObserver invokes unregisterStagedApexObserver on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterStagedApexObserver on the IPackageManagerNative service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PackageManagerNativeProxy) UnregisterStagedApexObserver(
 	ctx context.Context,
 	observer IStagedApexObserver,
@@ -1117,9 +1117,9 @@ func (p *PackageManagerNativeProxy) UnregisterStagedApexObserver(
 	return nil
 }
 
-// GetStagedApexModuleNames calls getStagedApexModuleNames on the remote Binder endpoint.
+// GetStagedApexModuleNames invokes getStagedApexModuleNames on the Binder endpoint and processes its reply.
 //
-// Example: call GetStagedApexModuleNames on the IPackageManagerNative service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageManagerNativeProxy) GetStagedApexModuleNames(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -1206,9 +1206,9 @@ func (p *PackageManagerNativeProxy) GetStagedApexModuleNames(
 	return _result, nil
 }
 
-// GetStagedApexInfo calls getStagedApexInfo on the remote Binder endpoint.
+// GetStagedApexInfo invokes getStagedApexInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetStagedApexInfo on the IPackageManagerNative service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageManagerNativeProxy) GetStagedApexInfo(
 	ctx context.Context,
 	moduleName string,

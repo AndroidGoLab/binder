@@ -75,9 +75,9 @@ func (p *ImsRegistrationListenerProxy) AsBinder() binder.IBinder {
 
 var _ IImsRegistrationListener = (*ImsRegistrationListenerProxy)(nil)
 
-// RegistrationConnected calls registrationConnected on the remote Binder endpoint.
+// RegistrationConnected invokes registrationConnected on the Binder endpoint without a service reply.
 //
-// Example: call RegistrationConnected on the IImsRegistrationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationListenerProxy) RegistrationConnected(
 	ctx context.Context,
 ) (_err error) {
@@ -135,9 +135,9 @@ func (p *ImsRegistrationListenerProxy) RegistrationConnected(
 	return _err
 }
 
-// RegistrationProgressing calls registrationProgressing on the remote Binder endpoint.
+// RegistrationProgressing invokes registrationProgressing on the Binder endpoint without a service reply.
 //
-// Example: call RegistrationProgressing on the IImsRegistrationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationListenerProxy) RegistrationProgressing(
 	ctx context.Context,
 ) (_err error) {
@@ -195,9 +195,9 @@ func (p *ImsRegistrationListenerProxy) RegistrationProgressing(
 	return _err
 }
 
-// RegistrationConnectedWithRadioTech calls registrationConnectedWithRadioTech on the remote Binder endpoint.
+// RegistrationConnectedWithRadioTech invokes registrationConnectedWithRadioTech on the Binder endpoint without a service reply.
 //
-// Example: call RegistrationConnectedWithRadioTech on the IImsRegistrationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationListenerProxy) RegistrationConnectedWithRadioTech(
 	ctx context.Context,
 	imsRadioTech int32,
@@ -259,9 +259,9 @@ func (p *ImsRegistrationListenerProxy) RegistrationConnectedWithRadioTech(
 	return _err
 }
 
-// RegistrationProgressingWithRadioTech calls registrationProgressingWithRadioTech on the remote Binder endpoint.
+// RegistrationProgressingWithRadioTech invokes registrationProgressingWithRadioTech on the Binder endpoint without a service reply.
 //
-// Example: call RegistrationProgressingWithRadioTech on the IImsRegistrationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationListenerProxy) RegistrationProgressingWithRadioTech(
 	ctx context.Context,
 	imsRadioTech int32,
@@ -323,9 +323,9 @@ func (p *ImsRegistrationListenerProxy) RegistrationProgressingWithRadioTech(
 	return _err
 }
 
-// RegistrationDisconnected calls registrationDisconnected on the remote Binder endpoint.
+// RegistrationDisconnected invokes registrationDisconnected on the Binder endpoint without a service reply.
 //
-// Example: call RegistrationDisconnected on the IImsRegistrationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationListenerProxy) RegistrationDisconnected(
 	ctx context.Context,
 	imsReasonInfo ims.ImsReasonInfo,
@@ -393,9 +393,9 @@ func (p *ImsRegistrationListenerProxy) RegistrationDisconnected(
 	return _err
 }
 
-// RegistrationResumed calls registrationResumed on the remote Binder endpoint.
+// RegistrationResumed invokes registrationResumed on the Binder endpoint without a service reply.
 //
-// Example: call RegistrationResumed on the IImsRegistrationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationListenerProxy) RegistrationResumed(
 	ctx context.Context,
 ) (_err error) {
@@ -453,9 +453,9 @@ func (p *ImsRegistrationListenerProxy) RegistrationResumed(
 	return _err
 }
 
-// RegistrationSuspended calls registrationSuspended on the remote Binder endpoint.
+// RegistrationSuspended invokes registrationSuspended on the Binder endpoint without a service reply.
 //
-// Example: call RegistrationSuspended on the IImsRegistrationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationListenerProxy) RegistrationSuspended(
 	ctx context.Context,
 ) (_err error) {
@@ -513,9 +513,9 @@ func (p *ImsRegistrationListenerProxy) RegistrationSuspended(
 	return _err
 }
 
-// RegistrationServiceCapabilityChanged calls registrationServiceCapabilityChanged on the remote Binder endpoint.
+// RegistrationServiceCapabilityChanged invokes registrationServiceCapabilityChanged on the Binder endpoint without a service reply.
 //
-// Example: call RegistrationServiceCapabilityChanged on the IImsRegistrationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationListenerProxy) RegistrationServiceCapabilityChanged(
 	ctx context.Context,
 	serviceClass int32,
@@ -581,9 +581,9 @@ func (p *ImsRegistrationListenerProxy) RegistrationServiceCapabilityChanged(
 	return _err
 }
 
-// RegistrationFeatureCapabilityChanged calls registrationFeatureCapabilityChanged on the remote Binder endpoint.
+// RegistrationFeatureCapabilityChanged invokes registrationFeatureCapabilityChanged on the Binder endpoint without a service reply.
 //
-// Example: call RegistrationFeatureCapabilityChanged on the IImsRegistrationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationListenerProxy) RegistrationFeatureCapabilityChanged(
 	ctx context.Context,
 	serviceClass int32,
@@ -681,9 +681,9 @@ func (p *ImsRegistrationListenerProxy) RegistrationFeatureCapabilityChanged(
 	return _err
 }
 
-// VoiceMessageCountUpdate calls voiceMessageCountUpdate on the remote Binder endpoint.
+// VoiceMessageCountUpdate invokes voiceMessageCountUpdate on the Binder endpoint without a service reply.
 //
-// Example: call VoiceMessageCountUpdate on the IImsRegistrationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationListenerProxy) VoiceMessageCountUpdate(
 	ctx context.Context,
 	count int32,
@@ -745,9 +745,9 @@ func (p *ImsRegistrationListenerProxy) VoiceMessageCountUpdate(
 	return _err
 }
 
-// RegistrationAssociatedUriChanged calls registrationAssociatedUriChanged on the remote Binder endpoint.
+// RegistrationAssociatedUriChanged invokes registrationAssociatedUriChanged on the Binder endpoint without a service reply.
 //
-// Example: call RegistrationAssociatedUriChanged on the IImsRegistrationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationListenerProxy) RegistrationAssociatedUriChanged(
 	ctx context.Context,
 	uris []types.Uri,
@@ -829,9 +829,9 @@ func (p *ImsRegistrationListenerProxy) RegistrationAssociatedUriChanged(
 	return _err
 }
 
-// RegistrationChangeFailed calls registrationChangeFailed on the remote Binder endpoint.
+// RegistrationChangeFailed invokes registrationChangeFailed on the Binder endpoint without a service reply.
 //
-// Example: call RegistrationChangeFailed on the IImsRegistrationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationListenerProxy) RegistrationChangeFailed(
 	ctx context.Context,
 	targetAccessTech int32,

@@ -40,9 +40,9 @@ func (p *RecordingConfigDispatcherProxy) AsBinder() binder.IBinder {
 
 var _ IRecordingConfigDispatcher = (*RecordingConfigDispatcherProxy)(nil)
 
-// DispatchRecordingConfigChange calls dispatchRecordingConfigChange on the remote Binder endpoint.
+// DispatchRecordingConfigChange invokes dispatchRecordingConfigChange on the Binder endpoint without a service reply.
 //
-// Example: call DispatchRecordingConfigChange on the IRecordingConfigDispatcher service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecordingConfigDispatcherProxy) DispatchRecordingConfigChange(
 	ctx context.Context,
 	configs []AudioRecordingConfiguration,

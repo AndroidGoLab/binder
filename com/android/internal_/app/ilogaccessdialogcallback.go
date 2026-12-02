@@ -43,9 +43,9 @@ func (p *LogAccessDialogCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ILogAccessDialogCallback = (*LogAccessDialogCallbackProxy)(nil)
 
-// ApproveAccessForClient calls approveAccessForClient on the remote Binder endpoint.
+// ApproveAccessForClient invokes approveAccessForClient on the Binder endpoint without a service reply.
 //
-// Example: call ApproveAccessForClient on the ILogAccessDialogCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LogAccessDialogCallbackProxy) ApproveAccessForClient(
 	ctx context.Context,
 	uid int32,
@@ -111,9 +111,9 @@ func (p *LogAccessDialogCallbackProxy) ApproveAccessForClient(
 	return _err
 }
 
-// DeclineAccessForClient calls declineAccessForClient on the remote Binder endpoint.
+// DeclineAccessForClient invokes declineAccessForClient on the Binder endpoint without a service reply.
 //
-// Example: call DeclineAccessForClient on the ILogAccessDialogCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LogAccessDialogCallbackProxy) DeclineAccessForClient(
 	ctx context.Context,
 	uid int32,

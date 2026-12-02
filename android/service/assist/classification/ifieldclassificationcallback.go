@@ -53,9 +53,9 @@ func (p *FieldClassificationCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IFieldClassificationCallback = (*FieldClassificationCallbackProxy)(nil)
 
-// OnCancellable calls onCancellable on the remote Binder endpoint.
+// OnCancellable invokes onCancellable on the Binder endpoint and processes its reply.
 //
-// Example: call OnCancellable on the IFieldClassificationCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FieldClassificationCallbackProxy) OnCancellable(
 	ctx context.Context,
 	cancellation os.ICancellationSignal,
@@ -140,9 +140,9 @@ func (p *FieldClassificationCallbackProxy) OnCancellable(
 	return nil
 }
 
-// OnSuccess calls onSuccess on the remote Binder endpoint.
+// OnSuccess invokes onSuccess on the Binder endpoint and processes its reply.
 //
-// Example: call OnSuccess on the IFieldClassificationCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FieldClassificationCallbackProxy) OnSuccess(
 	ctx context.Context,
 	response FieldClassificationResponse,
@@ -221,9 +221,9 @@ func (p *FieldClassificationCallbackProxy) OnSuccess(
 	return nil
 }
 
-// OnFailure calls onFailure on the remote Binder endpoint.
+// OnFailure invokes onFailure on the Binder endpoint and processes its reply.
 //
-// Example: call OnFailure on the IFieldClassificationCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FieldClassificationCallbackProxy) OnFailure(
 	ctx context.Context,
 ) (_err error) {
@@ -292,9 +292,9 @@ func (p *FieldClassificationCallbackProxy) OnFailure(
 	return nil
 }
 
-// IsCompleted calls isCompleted on the remote Binder endpoint.
+// IsCompleted invokes isCompleted on the Binder endpoint and processes its reply.
 //
-// Example: call IsCompleted on the IFieldClassificationCallback service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FieldClassificationCallbackProxy) IsCompleted(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -368,9 +368,9 @@ func (p *FieldClassificationCallbackProxy) IsCompleted(
 	return _result, nil
 }
 
-// Cancel calls cancel on the remote Binder endpoint.
+// Cancel invokes cancel on the Binder endpoint and processes its reply.
 //
-// Example: call Cancel on the IFieldClassificationCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FieldClassificationCallbackProxy) Cancel(
 	ctx context.Context,
 ) (_err error) {

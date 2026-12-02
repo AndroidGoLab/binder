@@ -40,9 +40,9 @@ func (p *AppOpsActiveCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAppOpsActiveCallback = (*AppOpsActiveCallbackProxy)(nil)
 
-// OpActiveChanged calls opActiveChanged on the remote Binder endpoint.
+// OpActiveChanged invokes opActiveChanged on the Binder endpoint without a service reply.
 //
-// Example: call OpActiveChanged on the IAppOpsActiveCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AppOpsActiveCallbackProxy) OpActiveChanged(
 	ctx context.Context,
 	op int32,

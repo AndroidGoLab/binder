@@ -103,9 +103,9 @@ func (p *SystemUiProxyProxy) AsBinder() binder.IBinder {
 
 var _ ISystemUiProxy = (*SystemUiProxyProxy)(nil)
 
-// StartScreenPinning calls startScreenPinning on the remote Binder endpoint.
+// StartScreenPinning invokes startScreenPinning on the Binder endpoint without a service reply.
 //
-// Example: call StartScreenPinning on the ISystemUiProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemUiProxyProxy) StartScreenPinning(
 	ctx context.Context,
 	taskId int32,
@@ -167,9 +167,9 @@ func (p *SystemUiProxyProxy) StartScreenPinning(
 	return _err
 }
 
-// OnOverviewShown calls onOverviewShown on the remote Binder endpoint.
+// OnOverviewShown invokes onOverviewShown on the Binder endpoint without a service reply.
 //
-// Example: call OnOverviewShown on the ISystemUiProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemUiProxyProxy) OnOverviewShown(
 	ctx context.Context,
 	fromHome bool,
@@ -231,9 +231,9 @@ func (p *SystemUiProxyProxy) OnOverviewShown(
 	return _err
 }
 
-// OnStatusBarTouchEvent calls onStatusBarTouchEvent on the remote Binder endpoint.
+// OnStatusBarTouchEvent invokes onStatusBarTouchEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnStatusBarTouchEvent on the ISystemUiProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemUiProxyProxy) OnStatusBarTouchEvent(
 	ctx context.Context,
 	event view.MotionEvent,
@@ -301,9 +301,9 @@ func (p *SystemUiProxyProxy) OnStatusBarTouchEvent(
 	return _err
 }
 
-// OnAssistantProgress calls onAssistantProgress on the remote Binder endpoint.
+// OnAssistantProgress invokes onAssistantProgress on the Binder endpoint without a service reply.
 //
-// Example: call OnAssistantProgress on the ISystemUiProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemUiProxyProxy) OnAssistantProgress(
 	ctx context.Context,
 	progress float32,
@@ -365,9 +365,9 @@ func (p *SystemUiProxyProxy) OnAssistantProgress(
 	return _err
 }
 
-// OnAssistantGestureCompletion calls onAssistantGestureCompletion on the remote Binder endpoint.
+// OnAssistantGestureCompletion invokes onAssistantGestureCompletion on the Binder endpoint without a service reply.
 //
-// Example: call OnAssistantGestureCompletion on the ISystemUiProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemUiProxyProxy) OnAssistantGestureCompletion(
 	ctx context.Context,
 	velocity float32,
@@ -429,9 +429,9 @@ func (p *SystemUiProxyProxy) OnAssistantGestureCompletion(
 	return _err
 }
 
-// StartAssistant calls startAssistant on the remote Binder endpoint.
+// StartAssistant invokes startAssistant on the Binder endpoint without a service reply.
 //
-// Example: call StartAssistant on the ISystemUiProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemUiProxyProxy) StartAssistant(
 	ctx context.Context,
 	bundle os.Bundle,
@@ -499,9 +499,9 @@ func (p *SystemUiProxyProxy) StartAssistant(
 	return _err
 }
 
-// SetAssistantOverridesRequested calls setAssistantOverridesRequested on the remote Binder endpoint.
+// SetAssistantOverridesRequested invokes setAssistantOverridesRequested on the Binder endpoint without a service reply.
 //
-// Example: call SetAssistantOverridesRequested on the ISystemUiProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemUiProxyProxy) SetAssistantOverridesRequested(
 	ctx context.Context,
 	invocationTypes []int32,
@@ -577,9 +577,9 @@ func (p *SystemUiProxyProxy) SetAssistantOverridesRequested(
 	return _err
 }
 
-// NotifyAccessibilityButtonClicked calls notifyAccessibilityButtonClicked on the remote Binder endpoint.
+// NotifyAccessibilityButtonClicked invokes notifyAccessibilityButtonClicked on the Binder endpoint without a service reply.
 //
-// Example: call NotifyAccessibilityButtonClicked on the ISystemUiProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemUiProxyProxy) NotifyAccessibilityButtonClicked(
 	ctx context.Context,
 	displayId int32,
@@ -641,9 +641,9 @@ func (p *SystemUiProxyProxy) NotifyAccessibilityButtonClicked(
 	return _err
 }
 
-// NotifyAccessibilityButtonLongClicked calls notifyAccessibilityButtonLongClicked on the remote Binder endpoint.
+// NotifyAccessibilityButtonLongClicked invokes notifyAccessibilityButtonLongClicked on the Binder endpoint without a service reply.
 //
-// Example: call NotifyAccessibilityButtonLongClicked on the ISystemUiProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemUiProxyProxy) NotifyAccessibilityButtonLongClicked(
 	ctx context.Context,
 ) (_err error) {
@@ -701,9 +701,9 @@ func (p *SystemUiProxyProxy) NotifyAccessibilityButtonLongClicked(
 	return _err
 }
 
-// StopScreenPinning calls stopScreenPinning on the remote Binder endpoint.
+// StopScreenPinning invokes stopScreenPinning on the Binder endpoint without a service reply.
 //
-// Example: call StopScreenPinning on the ISystemUiProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemUiProxyProxy) StopScreenPinning(
 	ctx context.Context,
 ) (_err error) {
@@ -761,9 +761,9 @@ func (p *SystemUiProxyProxy) StopScreenPinning(
 	return _err
 }
 
-// NotifyPrioritizedRotation calls notifyPrioritizedRotation on the remote Binder endpoint.
+// NotifyPrioritizedRotation invokes notifyPrioritizedRotation on the Binder endpoint without a service reply.
 //
-// Example: call NotifyPrioritizedRotation on the ISystemUiProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemUiProxyProxy) NotifyPrioritizedRotation(
 	ctx context.Context,
 	rotation int32,
@@ -825,9 +825,9 @@ func (p *SystemUiProxyProxy) NotifyPrioritizedRotation(
 	return _err
 }
 
-// ExpandNotificationPanel calls expandNotificationPanel on the remote Binder endpoint.
+// ExpandNotificationPanel invokes expandNotificationPanel on the Binder endpoint without a service reply.
 //
-// Example: call ExpandNotificationPanel on the ISystemUiProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemUiProxyProxy) ExpandNotificationPanel(
 	ctx context.Context,
 ) (_err error) {
@@ -885,9 +885,9 @@ func (p *SystemUiProxyProxy) ExpandNotificationPanel(
 	return _err
 }
 
-// OnBackPressed calls onBackPressed on the remote Binder endpoint.
+// OnBackPressed invokes onBackPressed on the Binder endpoint without a service reply.
 //
-// Example: call OnBackPressed on the ISystemUiProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemUiProxyProxy) OnBackPressed(
 	ctx context.Context,
 ) (_err error) {
@@ -945,9 +945,9 @@ func (p *SystemUiProxyProxy) OnBackPressed(
 	return _err
 }
 
-// SetHomeRotationEnabled calls setHomeRotationEnabled on the remote Binder endpoint.
+// SetHomeRotationEnabled invokes setHomeRotationEnabled on the Binder endpoint without a service reply.
 //
-// Example: call SetHomeRotationEnabled on the ISystemUiProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemUiProxyProxy) SetHomeRotationEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -1009,9 +1009,9 @@ func (p *SystemUiProxyProxy) SetHomeRotationEnabled(
 	return _err
 }
 
-// NotifyTaskbarStatus calls notifyTaskbarStatus on the remote Binder endpoint.
+// NotifyTaskbarStatus invokes notifyTaskbarStatus on the Binder endpoint without a service reply.
 //
-// Example: call NotifyTaskbarStatus on the ISystemUiProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemUiProxyProxy) NotifyTaskbarStatus(
 	ctx context.Context,
 	visible bool,
@@ -1077,9 +1077,9 @@ func (p *SystemUiProxyProxy) NotifyTaskbarStatus(
 	return _err
 }
 
-// NotifyTaskbarAutohideSuspend calls notifyTaskbarAutohideSuspend on the remote Binder endpoint.
+// NotifyTaskbarAutohideSuspend invokes notifyTaskbarAutohideSuspend on the Binder endpoint without a service reply.
 //
-// Example: call NotifyTaskbarAutohideSuspend on the ISystemUiProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemUiProxyProxy) NotifyTaskbarAutohideSuspend(
 	ctx context.Context,
 	suspend bool,
@@ -1141,9 +1141,9 @@ func (p *SystemUiProxyProxy) NotifyTaskbarAutohideSuspend(
 	return _err
 }
 
-// OnImeSwitcherPressed calls onImeSwitcherPressed on the remote Binder endpoint.
+// OnImeSwitcherPressed invokes onImeSwitcherPressed on the Binder endpoint without a service reply.
 //
-// Example: call OnImeSwitcherPressed on the ISystemUiProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemUiProxyProxy) OnImeSwitcherPressed(
 	ctx context.Context,
 ) (_err error) {
@@ -1201,9 +1201,9 @@ func (p *SystemUiProxyProxy) OnImeSwitcherPressed(
 	return _err
 }
 
-// ToggleNotificationPanel calls toggleNotificationPanel on the remote Binder endpoint.
+// ToggleNotificationPanel invokes toggleNotificationPanel on the Binder endpoint without a service reply.
 //
-// Example: call ToggleNotificationPanel on the ISystemUiProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemUiProxyProxy) ToggleNotificationPanel(
 	ctx context.Context,
 ) (_err error) {
@@ -1261,9 +1261,9 @@ func (p *SystemUiProxyProxy) ToggleNotificationPanel(
 	return _err
 }
 
-// TakeScreenshot calls takeScreenshot on the remote Binder endpoint.
+// TakeScreenshot invokes takeScreenshot on the Binder endpoint without a service reply.
 //
-// Example: call TakeScreenshot on the ISystemUiProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemUiProxyProxy) TakeScreenshot(
 	ctx context.Context,
 	request util.ScreenshotRequest,
@@ -1331,9 +1331,9 @@ func (p *SystemUiProxyProxy) TakeScreenshot(
 	return _err
 }
 
-// OnStatusBarTrackpadEvent calls onStatusBarTrackpadEvent on the remote Binder endpoint.
+// OnStatusBarTrackpadEvent invokes onStatusBarTrackpadEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnStatusBarTrackpadEvent on the ISystemUiProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemUiProxyProxy) OnStatusBarTrackpadEvent(
 	ctx context.Context,
 	event view.MotionEvent,
@@ -1401,9 +1401,9 @@ func (p *SystemUiProxyProxy) OnStatusBarTrackpadEvent(
 	return _err
 }
 
-// AnimateNavBarLongPress calls animateNavBarLongPress on the remote Binder endpoint.
+// AnimateNavBarLongPress invokes animateNavBarLongPress on the Binder endpoint without a service reply.
 //
-// Example: call AnimateNavBarLongPress on the ISystemUiProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemUiProxyProxy) AnimateNavBarLongPress(
 	ctx context.Context,
 	isTouchDown bool,

@@ -41,9 +41,9 @@ func (p *OnVolumeKeyLongPressListenerProxy) AsBinder() binder.IBinder {
 
 var _ IOnVolumeKeyLongPressListener = (*OnVolumeKeyLongPressListenerProxy)(nil)
 
-// OnVolumeKeyLongPress calls onVolumeKeyLongPress on the remote Binder endpoint.
+// OnVolumeKeyLongPress invokes onVolumeKeyLongPress on the Binder endpoint without a service reply.
 //
-// Example: call OnVolumeKeyLongPress on the IOnVolumeKeyLongPressListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnVolumeKeyLongPressListenerProxy) OnVolumeKeyLongPress(
 	ctx context.Context,
 	event view.KeyEvent,

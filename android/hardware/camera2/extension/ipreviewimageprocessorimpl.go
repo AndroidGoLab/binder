@@ -51,9 +51,9 @@ func (p *PreviewImageProcessorImplProxy) AsBinder() binder.IBinder {
 
 var _ IPreviewImageProcessorImpl = (*PreviewImageProcessorImplProxy)(nil)
 
-// OnOutputSurface calls onOutputSurface on the remote Binder endpoint.
+// OnOutputSurface invokes onOutputSurface on the Binder endpoint and processes its reply.
 //
-// Example: call OnOutputSurface on the IPreviewImageProcessorImpl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PreviewImageProcessorImplProxy) OnOutputSurface(
 	ctx context.Context,
 	surface view.Surface,
@@ -136,9 +136,9 @@ func (p *PreviewImageProcessorImplProxy) OnOutputSurface(
 	return nil
 }
 
-// OnResolutionUpdate calls onResolutionUpdate on the remote Binder endpoint.
+// OnResolutionUpdate invokes onResolutionUpdate on the Binder endpoint and processes its reply.
 //
-// Example: call OnResolutionUpdate on the IPreviewImageProcessorImpl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PreviewImageProcessorImplProxy) OnResolutionUpdate(
 	ctx context.Context,
 	size Size,
@@ -217,9 +217,9 @@ func (p *PreviewImageProcessorImplProxy) OnResolutionUpdate(
 	return nil
 }
 
-// OnImageFormatUpdate calls onImageFormatUpdate on the remote Binder endpoint.
+// OnImageFormatUpdate invokes onImageFormatUpdate on the Binder endpoint and processes its reply.
 //
-// Example: call OnImageFormatUpdate on the IPreviewImageProcessorImpl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PreviewImageProcessorImplProxy) OnImageFormatUpdate(
 	ctx context.Context,
 	imageFormat int32,
@@ -292,9 +292,9 @@ func (p *PreviewImageProcessorImplProxy) OnImageFormatUpdate(
 	return nil
 }
 
-// Process calls process on the remote Binder endpoint.
+// Process invokes process on the Binder endpoint and processes its reply.
 //
-// Example: call Process on the IPreviewImageProcessorImpl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PreviewImageProcessorImplProxy) Process(
 	ctx context.Context,
 	image ParcelImage,

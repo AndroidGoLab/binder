@@ -52,9 +52,9 @@ func (p *PresentationSessionProxy) AsBinder() binder.IBinder {
 
 var _ IPresentationSession = (*PresentationSessionProxy)(nil)
 
-// GetEphemeralKeyPair calls getEphemeralKeyPair on the remote Binder endpoint.
+// GetEphemeralKeyPair invokes getEphemeralKeyPair on the Binder endpoint and processes its reply.
 //
-// Example: call GetEphemeralKeyPair on the IPresentationSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PresentationSessionProxy) GetEphemeralKeyPair(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -128,9 +128,9 @@ func (p *PresentationSessionProxy) GetEphemeralKeyPair(
 	return _result, nil
 }
 
-// GetAuthChallenge calls getAuthChallenge on the remote Binder endpoint.
+// GetAuthChallenge invokes getAuthChallenge on the Binder endpoint and processes its reply.
 //
-// Example: call GetAuthChallenge on the IPresentationSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PresentationSessionProxy) GetAuthChallenge(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -204,9 +204,9 @@ func (p *PresentationSessionProxy) GetAuthChallenge(
 	return _result, nil
 }
 
-// SetReaderEphemeralPublicKey calls setReaderEphemeralPublicKey on the remote Binder endpoint.
+// SetReaderEphemeralPublicKey invokes setReaderEphemeralPublicKey on the Binder endpoint and processes its reply.
 //
-// Example: call SetReaderEphemeralPublicKey on the IPresentationSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PresentationSessionProxy) SetReaderEphemeralPublicKey(
 	ctx context.Context,
 	publicKey []byte,
@@ -287,9 +287,9 @@ func (p *PresentationSessionProxy) SetReaderEphemeralPublicKey(
 	return nil
 }
 
-// SetSessionTranscript calls setSessionTranscript on the remote Binder endpoint.
+// SetSessionTranscript invokes setSessionTranscript on the Binder endpoint and processes its reply.
 //
-// Example: call SetSessionTranscript on the IPresentationSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PresentationSessionProxy) SetSessionTranscript(
 	ctx context.Context,
 	sessionTranscript []byte,
@@ -370,9 +370,9 @@ func (p *PresentationSessionProxy) SetSessionTranscript(
 	return nil
 }
 
-// GetCredential calls getCredential on the remote Binder endpoint.
+// GetCredential invokes getCredential on the Binder endpoint and processes its reply.
 //
-// Example: call GetCredential on the IPresentationSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PresentationSessionProxy) GetCredential(
 	ctx context.Context,
 	credentialData []byte,

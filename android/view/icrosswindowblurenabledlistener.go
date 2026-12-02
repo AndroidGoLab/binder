@@ -40,9 +40,9 @@ func (p *CrossWindowBlurEnabledListenerProxy) AsBinder() binder.IBinder {
 
 var _ ICrossWindowBlurEnabledListener = (*CrossWindowBlurEnabledListenerProxy)(nil)
 
-// OnCrossWindowBlurEnabledChanged calls onCrossWindowBlurEnabledChanged on the remote Binder endpoint.
+// OnCrossWindowBlurEnabledChanged invokes onCrossWindowBlurEnabledChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCrossWindowBlurEnabledChanged on the ICrossWindowBlurEnabledListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CrossWindowBlurEnabledListenerProxy) OnCrossWindowBlurEnabledChanged(
 	ctx context.Context,
 	enabled bool,

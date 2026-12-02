@@ -43,9 +43,9 @@ func (p *VirtualDeviceListenerProxy) AsBinder() binder.IBinder {
 
 var _ IVirtualDeviceListener = (*VirtualDeviceListenerProxy)(nil)
 
-// OnVirtualDeviceCreated calls onVirtualDeviceCreated on the remote Binder endpoint.
+// OnVirtualDeviceCreated invokes onVirtualDeviceCreated on the Binder endpoint without a service reply.
 //
-// Example: call OnVirtualDeviceCreated on the IVirtualDeviceListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VirtualDeviceListenerProxy) OnVirtualDeviceCreated(
 	ctx context.Context,
 	deviceId int32,
@@ -107,9 +107,9 @@ func (p *VirtualDeviceListenerProxy) OnVirtualDeviceCreated(
 	return _err
 }
 
-// OnVirtualDeviceClosed calls onVirtualDeviceClosed on the remote Binder endpoint.
+// OnVirtualDeviceClosed invokes onVirtualDeviceClosed on the Binder endpoint without a service reply.
 //
-// Example: call OnVirtualDeviceClosed on the IVirtualDeviceListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VirtualDeviceListenerProxy) OnVirtualDeviceClosed(
 	ctx context.Context,
 	deviceId int32,

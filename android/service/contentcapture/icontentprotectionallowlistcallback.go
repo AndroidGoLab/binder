@@ -40,9 +40,9 @@ func (p *ContentProtectionAllowlistCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IContentProtectionAllowlistCallback = (*ContentProtectionAllowlistCallbackProxy)(nil)
 
-// SetAllowlist calls setAllowlist on the remote Binder endpoint.
+// SetAllowlist invokes setAllowlist on the Binder endpoint without a service reply.
 //
-// Example: call SetAllowlist on the IContentProtectionAllowlistCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentProtectionAllowlistCallbackProxy) SetAllowlist(
 	ctx context.Context,
 	packages []string,

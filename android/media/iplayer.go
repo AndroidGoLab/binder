@@ -58,9 +58,9 @@ func (p *PlayerProxy) AsBinder() binder.IBinder {
 
 var _ IPlayer = (*PlayerProxy)(nil)
 
-// Start calls start on the remote Binder endpoint.
+// Start invokes start on the Binder endpoint without a service reply.
 //
-// Example: call Start on the IPlayer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PlayerProxy) Start(
 	ctx context.Context,
 ) (_err error) {
@@ -118,9 +118,9 @@ func (p *PlayerProxy) Start(
 	return _err
 }
 
-// Pause calls pause on the remote Binder endpoint.
+// Pause invokes pause on the Binder endpoint without a service reply.
 //
-// Example: call Pause on the IPlayer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PlayerProxy) Pause(
 	ctx context.Context,
 ) (_err error) {
@@ -178,9 +178,9 @@ func (p *PlayerProxy) Pause(
 	return _err
 }
 
-// Stop calls stop on the remote Binder endpoint.
+// Stop invokes stop on the Binder endpoint without a service reply.
 //
-// Example: call Stop on the IPlayer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PlayerProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -238,9 +238,9 @@ func (p *PlayerProxy) Stop(
 	return _err
 }
 
-// SetVolume calls setVolume on the remote Binder endpoint.
+// SetVolume invokes setVolume on the Binder endpoint without a service reply.
 //
-// Example: call SetVolume on the IPlayer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PlayerProxy) SetVolume(
 	ctx context.Context,
 	vol float32,
@@ -302,9 +302,9 @@ func (p *PlayerProxy) SetVolume(
 	return _err
 }
 
-// SetPan calls setPan on the remote Binder endpoint.
+// SetPan invokes setPan on the Binder endpoint without a service reply.
 //
-// Example: call SetPan on the IPlayer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PlayerProxy) SetPan(
 	ctx context.Context,
 	pan float32,
@@ -366,9 +366,9 @@ func (p *PlayerProxy) SetPan(
 	return _err
 }
 
-// SetStartDelayMs calls setStartDelayMs on the remote Binder endpoint.
+// SetStartDelayMs invokes setStartDelayMs on the Binder endpoint without a service reply.
 //
-// Example: call SetStartDelayMs on the IPlayer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PlayerProxy) SetStartDelayMs(
 	ctx context.Context,
 	delayMs int32,
@@ -430,9 +430,9 @@ func (p *PlayerProxy) SetStartDelayMs(
 	return _err
 }
 
-// ApplyVolumeShaper calls applyVolumeShaper on the remote Binder endpoint.
+// ApplyVolumeShaper invokes applyVolumeShaper on the Binder endpoint without a service reply.
 //
-// Example: call ApplyVolumeShaper on the IPlayer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PlayerProxy) ApplyVolumeShaper(
 	ctx context.Context,
 	configuration VolumeShaperConfiguration,

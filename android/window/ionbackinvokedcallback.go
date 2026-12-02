@@ -49,9 +49,9 @@ func (p *OnBackInvokedCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IOnBackInvokedCallback = (*OnBackInvokedCallbackProxy)(nil)
 
-// OnBackStarted calls onBackStarted on the remote Binder endpoint.
+// OnBackStarted invokes onBackStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnBackStarted on the IOnBackInvokedCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnBackInvokedCallbackProxy) OnBackStarted(
 	ctx context.Context,
 	backMotionEvent BackMotionEvent,
@@ -119,9 +119,9 @@ func (p *OnBackInvokedCallbackProxy) OnBackStarted(
 	return _err
 }
 
-// OnBackProgressed calls onBackProgressed on the remote Binder endpoint.
+// OnBackProgressed invokes onBackProgressed on the Binder endpoint without a service reply.
 //
-// Example: call OnBackProgressed on the IOnBackInvokedCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnBackInvokedCallbackProxy) OnBackProgressed(
 	ctx context.Context,
 	backMotionEvent BackMotionEvent,
@@ -189,9 +189,9 @@ func (p *OnBackInvokedCallbackProxy) OnBackProgressed(
 	return _err
 }
 
-// OnBackCancelled calls onBackCancelled on the remote Binder endpoint.
+// OnBackCancelled invokes onBackCancelled on the Binder endpoint without a service reply.
 //
-// Example: call OnBackCancelled on the IOnBackInvokedCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnBackInvokedCallbackProxy) OnBackCancelled(
 	ctx context.Context,
 ) (_err error) {
@@ -249,9 +249,9 @@ func (p *OnBackInvokedCallbackProxy) OnBackCancelled(
 	return _err
 }
 
-// OnBackInvoked calls onBackInvoked on the remote Binder endpoint.
+// OnBackInvoked invokes onBackInvoked on the Binder endpoint without a service reply.
 //
-// Example: call OnBackInvoked on the IOnBackInvokedCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnBackInvokedCallbackProxy) OnBackInvoked(
 	ctx context.Context,
 ) (_err error) {

@@ -40,9 +40,9 @@ func (p *DecorViewGestureListenerProxy) AsBinder() binder.IBinder {
 
 var _ IDecorViewGestureListener = (*DecorViewGestureListenerProxy)(nil)
 
-// OnInterceptionChanged calls onInterceptionChanged on the remote Binder endpoint.
+// OnInterceptionChanged invokes onInterceptionChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnInterceptionChanged on the IDecorViewGestureListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DecorViewGestureListenerProxy) OnInterceptionChanged(
 	ctx context.Context,
 	windowToken binder.IBinder,

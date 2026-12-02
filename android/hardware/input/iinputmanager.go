@@ -257,9 +257,9 @@ func (p *InputManagerProxy) AsBinder() binder.IBinder {
 
 var _ IInputManager = (*InputManagerProxy)(nil)
 
-// GetVelocityTrackerStrategy calls getVelocityTrackerStrategy on the remote Binder endpoint.
+// GetVelocityTrackerStrategy invokes getVelocityTrackerStrategy on the Binder endpoint and processes its reply.
 //
-// Example: call GetVelocityTrackerStrategy on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) GetVelocityTrackerStrategy(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -333,9 +333,9 @@ func (p *InputManagerProxy) GetVelocityTrackerStrategy(
 	return _result, nil
 }
 
-// GetInputDevice calls getInputDevice on the remote Binder endpoint.
+// GetInputDevice invokes getInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: call GetInputDevice on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) GetInputDevice(
 	ctx context.Context,
 	deviceId int32,
@@ -426,9 +426,9 @@ func (p *InputManagerProxy) GetInputDevice(
 	return _result, nil
 }
 
-// GetInputDeviceIds calls getInputDeviceIds on the remote Binder endpoint.
+// GetInputDeviceIds invokes getInputDeviceIds on the Binder endpoint and processes its reply.
 //
-// Example: call GetInputDeviceIds on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) GetInputDeviceIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -515,9 +515,9 @@ func (p *InputManagerProxy) GetInputDeviceIds(
 	return _result, nil
 }
 
-// IsInputDeviceEnabled calls isInputDeviceEnabled on the remote Binder endpoint.
+// IsInputDeviceEnabled invokes isInputDeviceEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsInputDeviceEnabled on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) IsInputDeviceEnabled(
 	ctx context.Context,
 	deviceId int32,
@@ -595,9 +595,9 @@ func (p *InputManagerProxy) IsInputDeviceEnabled(
 	return _result, nil
 }
 
-// EnableInputDevice calls enableInputDevice on the remote Binder endpoint.
+// EnableInputDevice invokes enableInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: call EnableInputDevice on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) EnableInputDevice(
 	ctx context.Context,
 	deviceId int32,
@@ -670,9 +670,9 @@ func (p *InputManagerProxy) EnableInputDevice(
 	return nil
 }
 
-// DisableInputDevice calls disableInputDevice on the remote Binder endpoint.
+// DisableInputDevice invokes disableInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: call DisableInputDevice on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) DisableInputDevice(
 	ctx context.Context,
 	deviceId int32,
@@ -745,9 +745,9 @@ func (p *InputManagerProxy) DisableInputDevice(
 	return nil
 }
 
-// HasKeys calls hasKeys on the remote Binder endpoint.
+// HasKeys invokes hasKeys on the Binder endpoint and processes its reply.
 //
-// Example: call HasKeys on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) HasKeys(
 	ctx context.Context,
 	deviceId int32,
@@ -895,9 +895,9 @@ func (p *InputManagerProxy) HasKeys(
 	return _result, _outKeyExists, nil
 }
 
-// GetKeyCodeForKeyLocation calls getKeyCodeForKeyLocation on the remote Binder endpoint.
+// GetKeyCodeForKeyLocation invokes getKeyCodeForKeyLocation on the Binder endpoint and processes its reply.
 //
-// Example: call GetKeyCodeForKeyLocation on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) GetKeyCodeForKeyLocation(
 	ctx context.Context,
 	deviceId int32,
@@ -979,9 +979,9 @@ func (p *InputManagerProxy) GetKeyCodeForKeyLocation(
 	return _result, nil
 }
 
-// GetKeyCharacterMap calls getKeyCharacterMap on the remote Binder endpoint.
+// GetKeyCharacterMap invokes getKeyCharacterMap on the Binder endpoint and processes its reply.
 //
-// Example: call GetKeyCharacterMap on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) GetKeyCharacterMap(
 	ctx context.Context,
 	layoutDescriptor string,
@@ -1072,9 +1072,9 @@ func (p *InputManagerProxy) GetKeyCharacterMap(
 	return _result, nil
 }
 
-// GetMousePointerSpeed calls getMousePointerSpeed on the remote Binder endpoint.
+// GetMousePointerSpeed invokes getMousePointerSpeed on the Binder endpoint and processes its reply.
 //
-// Example: call GetMousePointerSpeed on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) GetMousePointerSpeed(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1148,9 +1148,9 @@ func (p *InputManagerProxy) GetMousePointerSpeed(
 	return _result, nil
 }
 
-// TryPointerSpeed calls tryPointerSpeed on the remote Binder endpoint.
+// TryPointerSpeed invokes tryPointerSpeed on the Binder endpoint and processes its reply.
 //
-// Example: call TryPointerSpeed on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) TryPointerSpeed(
 	ctx context.Context,
 	speed int32,
@@ -1223,9 +1223,9 @@ func (p *InputManagerProxy) TryPointerSpeed(
 	return nil
 }
 
-// InjectInputEvent calls injectInputEvent on the remote Binder endpoint.
+// InjectInputEvent invokes injectInputEvent on the Binder endpoint and processes its reply.
 //
-// Example: call InjectInputEvent on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) InjectInputEvent(
 	ctx context.Context,
 	ev view.InputEvent,
@@ -1313,9 +1313,9 @@ func (p *InputManagerProxy) InjectInputEvent(
 	return _result, nil
 }
 
-// InjectInputEventToTarget calls injectInputEventToTarget on the remote Binder endpoint.
+// InjectInputEventToTarget invokes injectInputEventToTarget on the Binder endpoint and processes its reply.
 //
-// Example: call InjectInputEventToTarget on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) InjectInputEventToTarget(
 	ctx context.Context,
 	ev view.InputEvent,
@@ -1407,9 +1407,9 @@ func (p *InputManagerProxy) InjectInputEventToTarget(
 	return _result, nil
 }
 
-// VerifyInputEvent calls verifyInputEvent on the remote Binder endpoint.
+// VerifyInputEvent invokes verifyInputEvent on the Binder endpoint and processes its reply.
 //
-// Example: call VerifyInputEvent on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) VerifyInputEvent(
 	ctx context.Context,
 	ev view.InputEvent,
@@ -1498,9 +1498,9 @@ func (p *InputManagerProxy) VerifyInputEvent(
 	return _result, nil
 }
 
-// GetTouchCalibrationForInputDevice calls getTouchCalibrationForInputDevice on the remote Binder endpoint.
+// GetTouchCalibrationForInputDevice invokes getTouchCalibrationForInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: call GetTouchCalibrationForInputDevice on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) GetTouchCalibrationForInputDevice(
 	ctx context.Context,
 	inputDeviceDescriptor string,
@@ -1587,9 +1587,9 @@ func (p *InputManagerProxy) GetTouchCalibrationForInputDevice(
 	return _result, nil
 }
 
-// SetTouchCalibrationForInputDevice calls setTouchCalibrationForInputDevice on the remote Binder endpoint.
+// SetTouchCalibrationForInputDevice invokes setTouchCalibrationForInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: call SetTouchCalibrationForInputDevice on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) SetTouchCalibrationForInputDevice(
 	ctx context.Context,
 	inputDeviceDescriptor string,
@@ -1676,9 +1676,9 @@ func (p *InputManagerProxy) SetTouchCalibrationForInputDevice(
 	return nil
 }
 
-// GetKeyboardLayouts calls getKeyboardLayouts on the remote Binder endpoint.
+// GetKeyboardLayouts invokes getKeyboardLayouts on the Binder endpoint and processes its reply.
 //
-// Example: call GetKeyboardLayouts on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) GetKeyboardLayouts(
 	ctx context.Context,
 ) (_result []KeyboardLayout, _err error) {
@@ -1770,9 +1770,9 @@ func (p *InputManagerProxy) GetKeyboardLayouts(
 	return _result, nil
 }
 
-// GetKeyboardLayoutsForInputDevice calls getKeyboardLayoutsForInputDevice on the remote Binder endpoint.
+// GetKeyboardLayoutsForInputDevice invokes getKeyboardLayoutsForInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: call GetKeyboardLayoutsForInputDevice on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -1874,9 +1874,9 @@ func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 	return _result, nil
 }
 
-// GetKeyboardLayout calls getKeyboardLayout on the remote Binder endpoint.
+// GetKeyboardLayout invokes getKeyboardLayout on the Binder endpoint and processes its reply.
 //
-// Example: call GetKeyboardLayout on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) GetKeyboardLayout(
 	ctx context.Context,
 	keyboardLayoutDescriptor string,
@@ -1959,9 +1959,9 @@ func (p *InputManagerProxy) GetKeyboardLayout(
 	return _result, nil
 }
 
-// GetCurrentKeyboardLayoutForInputDevice calls getCurrentKeyboardLayoutForInputDevice on the remote Binder endpoint.
+// GetCurrentKeyboardLayoutForInputDevice invokes getCurrentKeyboardLayoutForInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentKeyboardLayoutForInputDevice on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) GetCurrentKeyboardLayoutForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -2045,9 +2045,9 @@ func (p *InputManagerProxy) GetCurrentKeyboardLayoutForInputDevice(
 	return _result, nil
 }
 
-// SetCurrentKeyboardLayoutForInputDevice calls setCurrentKeyboardLayoutForInputDevice on the remote Binder endpoint.
+// SetCurrentKeyboardLayoutForInputDevice invokes setCurrentKeyboardLayoutForInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: call SetCurrentKeyboardLayoutForInputDevice on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) SetCurrentKeyboardLayoutForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -2130,9 +2130,9 @@ func (p *InputManagerProxy) SetCurrentKeyboardLayoutForInputDevice(
 	return nil
 }
 
-// GetEnabledKeyboardLayoutsForInputDevice calls getEnabledKeyboardLayoutsForInputDevice on the remote Binder endpoint.
+// GetEnabledKeyboardLayoutsForInputDevice invokes getEnabledKeyboardLayoutsForInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: call GetEnabledKeyboardLayoutsForInputDevice on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) GetEnabledKeyboardLayoutsForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -2229,9 +2229,9 @@ func (p *InputManagerProxy) GetEnabledKeyboardLayoutsForInputDevice(
 	return _result, nil
 }
 
-// AddKeyboardLayoutForInputDevice calls addKeyboardLayoutForInputDevice on the remote Binder endpoint.
+// AddKeyboardLayoutForInputDevice invokes addKeyboardLayoutForInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: call AddKeyboardLayoutForInputDevice on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) AddKeyboardLayoutForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -2314,9 +2314,9 @@ func (p *InputManagerProxy) AddKeyboardLayoutForInputDevice(
 	return nil
 }
 
-// RemoveKeyboardLayoutForInputDevice calls removeKeyboardLayoutForInputDevice on the remote Binder endpoint.
+// RemoveKeyboardLayoutForInputDevice invokes removeKeyboardLayoutForInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveKeyboardLayoutForInputDevice on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) RemoveKeyboardLayoutForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -2399,9 +2399,9 @@ func (p *InputManagerProxy) RemoveKeyboardLayoutForInputDevice(
 	return nil
 }
 
-// GetKeyboardLayoutForInputDevice calls getKeyboardLayoutForInputDevice on the remote Binder endpoint.
+// GetKeyboardLayoutForInputDevice invokes getKeyboardLayoutForInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: call GetKeyboardLayoutForInputDevice on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -2522,9 +2522,9 @@ func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 	return _result, nil
 }
 
-// SetKeyboardLayoutForInputDevice calls setKeyboardLayoutForInputDevice on the remote Binder endpoint.
+// SetKeyboardLayoutForInputDevice invokes setKeyboardLayoutForInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: call SetKeyboardLayoutForInputDevice on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) SetKeyboardLayoutForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -2639,9 +2639,9 @@ func (p *InputManagerProxy) SetKeyboardLayoutForInputDevice(
 	return nil
 }
 
-// GetKeyboardLayoutListForInputDevice calls getKeyboardLayoutListForInputDevice on the remote Binder endpoint.
+// GetKeyboardLayoutListForInputDevice invokes getKeyboardLayoutListForInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: call GetKeyboardLayoutListForInputDevice on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
@@ -2775,9 +2775,9 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 	return _result, nil
 }
 
-// RemapModifierKey calls remapModifierKey on the remote Binder endpoint.
+// RemapModifierKey invokes remapModifierKey on the Binder endpoint and processes its reply.
 //
-// Example: call RemapModifierKey on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) RemapModifierKey(
 	ctx context.Context,
 	fromKey int32,
@@ -2854,9 +2854,9 @@ func (p *InputManagerProxy) RemapModifierKey(
 	return nil
 }
 
-// ClearAllModifierKeyRemappings calls clearAllModifierKeyRemappings on the remote Binder endpoint.
+// ClearAllModifierKeyRemappings invokes clearAllModifierKeyRemappings on the Binder endpoint and processes its reply.
 //
-// Example: call ClearAllModifierKeyRemappings on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) ClearAllModifierKeyRemappings(
 	ctx context.Context,
 ) (_err error) {
@@ -2925,9 +2925,9 @@ func (p *InputManagerProxy) ClearAllModifierKeyRemappings(
 	return nil
 }
 
-// GetModifierKeyRemapping calls getModifierKeyRemapping on the remote Binder endpoint.
+// GetModifierKeyRemapping invokes getModifierKeyRemapping on the Binder endpoint and processes its reply.
 //
-// Example: call GetModifierKeyRemapping on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) GetModifierKeyRemapping(
 	ctx context.Context,
 ) (_result map[any]any, _err error) {
@@ -3017,9 +3017,9 @@ func (p *InputManagerProxy) GetModifierKeyRemapping(
 	return _result, nil
 }
 
-// RegisterInputDevicesChangedListener calls registerInputDevicesChangedListener on the remote Binder endpoint.
+// RegisterInputDevicesChangedListener invokes registerInputDevicesChangedListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterInputDevicesChangedListener on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) RegisterInputDevicesChangedListener(
 	ctx context.Context,
 	listener IInputDevicesChangedListener,
@@ -3104,9 +3104,9 @@ func (p *InputManagerProxy) RegisterInputDevicesChangedListener(
 	return nil
 }
 
-// IsInTabletMode calls isInTabletMode on the remote Binder endpoint.
+// IsInTabletMode invokes isInTabletMode on the Binder endpoint and processes its reply.
 //
-// Example: call IsInTabletMode on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) IsInTabletMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3180,9 +3180,9 @@ func (p *InputManagerProxy) IsInTabletMode(
 	return _result, nil
 }
 
-// RegisterTabletModeChangedListener calls registerTabletModeChangedListener on the remote Binder endpoint.
+// RegisterTabletModeChangedListener invokes registerTabletModeChangedListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterTabletModeChangedListener on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) RegisterTabletModeChangedListener(
 	ctx context.Context,
 	listener ITabletModeChangedListener,
@@ -3267,9 +3267,9 @@ func (p *InputManagerProxy) RegisterTabletModeChangedListener(
 	return nil
 }
 
-// IsMicMuted calls isMicMuted on the remote Binder endpoint.
+// IsMicMuted invokes isMicMuted on the Binder endpoint and processes its reply.
 //
-// Example: call IsMicMuted on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) IsMicMuted(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3343,9 +3343,9 @@ func (p *InputManagerProxy) IsMicMuted(
 	return _result, nil
 }
 
-// Vibrate calls vibrate on the remote Binder endpoint.
+// Vibrate invokes vibrate on the Binder endpoint and processes its reply.
 //
-// Example: call Vibrate on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) Vibrate(
 	ctx context.Context,
 	deviceId int32,
@@ -3444,9 +3444,9 @@ func (p *InputManagerProxy) Vibrate(
 	return nil
 }
 
-// VibrateCombined calls vibrateCombined on the remote Binder endpoint.
+// VibrateCombined invokes vibrateCombined on the Binder endpoint and processes its reply.
 //
-// Example: call VibrateCombined on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) VibrateCombined(
 	ctx context.Context,
 	deviceId int32,
@@ -3545,9 +3545,9 @@ func (p *InputManagerProxy) VibrateCombined(
 	return nil
 }
 
-// CancelVibrate calls cancelVibrate on the remote Binder endpoint.
+// CancelVibrate invokes cancelVibrate on the Binder endpoint and processes its reply.
 //
-// Example: call CancelVibrate on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) CancelVibrate(
 	ctx context.Context,
 	deviceId int32,
@@ -3636,9 +3636,9 @@ func (p *InputManagerProxy) CancelVibrate(
 	return nil
 }
 
-// GetVibratorIds calls getVibratorIds on the remote Binder endpoint.
+// GetVibratorIds invokes getVibratorIds on the Binder endpoint and processes its reply.
 //
-// Example: call GetVibratorIds on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) GetVibratorIds(
 	ctx context.Context,
 	deviceId int32,
@@ -3729,9 +3729,9 @@ func (p *InputManagerProxy) GetVibratorIds(
 	return _result, nil
 }
 
-// IsVibrating calls isVibrating on the remote Binder endpoint.
+// IsVibrating invokes isVibrating on the Binder endpoint and processes its reply.
 //
-// Example: call IsVibrating on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) IsVibrating(
 	ctx context.Context,
 	deviceId int32,
@@ -3809,9 +3809,9 @@ func (p *InputManagerProxy) IsVibrating(
 	return _result, nil
 }
 
-// RegisterVibratorStateListener calls registerVibratorStateListener on the remote Binder endpoint.
+// RegisterVibratorStateListener invokes registerVibratorStateListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterVibratorStateListener on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) RegisterVibratorStateListener(
 	ctx context.Context,
 	deviceId int32,
@@ -3905,9 +3905,9 @@ func (p *InputManagerProxy) RegisterVibratorStateListener(
 	return _result, nil
 }
 
-// UnregisterVibratorStateListener calls unregisterVibratorStateListener on the remote Binder endpoint.
+// UnregisterVibratorStateListener invokes unregisterVibratorStateListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterVibratorStateListener on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) UnregisterVibratorStateListener(
 	ctx context.Context,
 	deviceId int32,
@@ -4001,9 +4001,9 @@ func (p *InputManagerProxy) UnregisterVibratorStateListener(
 	return _result, nil
 }
 
-// GetBatteryState calls getBatteryState on the remote Binder endpoint.
+// GetBatteryState invokes getBatteryState on the Binder endpoint and processes its reply.
 //
-// Example: call GetBatteryState on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) GetBatteryState(
 	ctx context.Context,
 	deviceId int32,
@@ -4086,9 +4086,9 @@ func (p *InputManagerProxy) GetBatteryState(
 	return _result, nil
 }
 
-// SetPointerIconType calls setPointerIconType on the remote Binder endpoint.
+// SetPointerIconType invokes setPointerIconType on the Binder endpoint and processes its reply.
 //
-// Example: call SetPointerIconType on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) SetPointerIconType(
 	ctx context.Context,
 	typeId int32,
@@ -4161,9 +4161,9 @@ func (p *InputManagerProxy) SetPointerIconType(
 	return nil
 }
 
-// SetCustomPointerIcon calls setCustomPointerIcon on the remote Binder endpoint.
+// SetCustomPointerIcon invokes setCustomPointerIcon on the Binder endpoint and processes its reply.
 //
-// Example: call SetCustomPointerIcon on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) SetCustomPointerIcon(
 	ctx context.Context,
 	icon view.PointerIcon,
@@ -4242,9 +4242,9 @@ func (p *InputManagerProxy) SetCustomPointerIcon(
 	return nil
 }
 
-// SetPointerIcon calls setPointerIcon on the remote Binder endpoint.
+// SetPointerIcon invokes setPointerIcon on the Binder endpoint and processes its reply.
 //
-// Example: call SetPointerIcon on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) SetPointerIcon(
 	ctx context.Context,
 	icon view.PointerIcon,
@@ -4356,9 +4356,9 @@ func (p *InputManagerProxy) SetPointerIcon(
 	return _result, nil
 }
 
-// RequestPointerCapture calls requestPointerCapture on the remote Binder endpoint.
+// RequestPointerCapture invokes requestPointerCapture on the Binder endpoint without a service reply.
 //
-// Example: call RequestPointerCapture on the IInputManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputManagerProxy) RequestPointerCapture(
 	ctx context.Context,
 	inputChannelToken binder.IBinder,
@@ -4428,9 +4428,9 @@ func (p *InputManagerProxy) RequestPointerCapture(
 	return _err
 }
 
-// MonitorGestureInput calls monitorGestureInput on the remote Binder endpoint.
+// MonitorGestureInput invokes monitorGestureInput on the Binder endpoint and processes its reply.
 //
-// Example: call MonitorGestureInput on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) MonitorGestureInput(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4533,9 +4533,9 @@ func (p *InputManagerProxy) MonitorGestureInput(
 	return _result, nil
 }
 
-// AddPortAssociation calls addPortAssociation on the remote Binder endpoint.
+// AddPortAssociation invokes addPortAssociation on the Binder endpoint and processes its reply.
 //
-// Example: call AddPortAssociation on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) AddPortAssociation(
 	ctx context.Context,
 	inputPort string,
@@ -4612,9 +4612,9 @@ func (p *InputManagerProxy) AddPortAssociation(
 	return nil
 }
 
-// RemovePortAssociation calls removePortAssociation on the remote Binder endpoint.
+// RemovePortAssociation invokes removePortAssociation on the Binder endpoint and processes its reply.
 //
-// Example: call RemovePortAssociation on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) RemovePortAssociation(
 	ctx context.Context,
 	inputPort string,
@@ -4687,9 +4687,9 @@ func (p *InputManagerProxy) RemovePortAssociation(
 	return nil
 }
 
-// AddUniqueIdAssociation calls addUniqueIdAssociation on the remote Binder endpoint.
+// AddUniqueIdAssociation invokes addUniqueIdAssociation on the Binder endpoint and processes its reply.
 //
-// Example: call AddUniqueIdAssociation on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) AddUniqueIdAssociation(
 	ctx context.Context,
 	inputPort string,
@@ -4766,9 +4766,9 @@ func (p *InputManagerProxy) AddUniqueIdAssociation(
 	return nil
 }
 
-// RemoveUniqueIdAssociation calls removeUniqueIdAssociation on the remote Binder endpoint.
+// RemoveUniqueIdAssociation invokes removeUniqueIdAssociation on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveUniqueIdAssociation on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) RemoveUniqueIdAssociation(
 	ctx context.Context,
 	inputPort string,
@@ -4841,9 +4841,9 @@ func (p *InputManagerProxy) RemoveUniqueIdAssociation(
 	return nil
 }
 
-// GetSensorList calls getSensorList on the remote Binder endpoint.
+// GetSensorList invokes getSensorList on the Binder endpoint and processes its reply.
 //
-// Example: call GetSensorList on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) GetSensorList(
 	ctx context.Context,
 	deviceId int32,
@@ -4939,9 +4939,9 @@ func (p *InputManagerProxy) GetSensorList(
 	return _result, nil
 }
 
-// RegisterSensorListener calls registerSensorListener on the remote Binder endpoint.
+// RegisterSensorListener invokes registerSensorListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterSensorListener on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) RegisterSensorListener(
 	ctx context.Context,
 	listener IInputSensorEventListener,
@@ -5031,9 +5031,9 @@ func (p *InputManagerProxy) RegisterSensorListener(
 	return _result, nil
 }
 
-// UnregisterSensorListener calls unregisterSensorListener on the remote Binder endpoint.
+// UnregisterSensorListener invokes unregisterSensorListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterSensorListener on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) UnregisterSensorListener(
 	ctx context.Context,
 	listener IInputSensorEventListener,
@@ -5118,9 +5118,9 @@ func (p *InputManagerProxy) UnregisterSensorListener(
 	return nil
 }
 
-// EnableSensor calls enableSensor on the remote Binder endpoint.
+// EnableSensor invokes enableSensor on the Binder endpoint and processes its reply.
 //
-// Example: call EnableSensor on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) EnableSensor(
 	ctx context.Context,
 	deviceId int32,
@@ -5210,9 +5210,9 @@ func (p *InputManagerProxy) EnableSensor(
 	return _result, nil
 }
 
-// DisableSensor calls disableSensor on the remote Binder endpoint.
+// DisableSensor invokes disableSensor on the Binder endpoint and processes its reply.
 //
-// Example: call DisableSensor on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) DisableSensor(
 	ctx context.Context,
 	deviceId int32,
@@ -5289,9 +5289,9 @@ func (p *InputManagerProxy) DisableSensor(
 	return nil
 }
 
-// FlushSensor calls flushSensor on the remote Binder endpoint.
+// FlushSensor invokes flushSensor on the Binder endpoint and processes its reply.
 //
-// Example: call FlushSensor on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) FlushSensor(
 	ctx context.Context,
 	deviceId int32,
@@ -5373,9 +5373,9 @@ func (p *InputManagerProxy) FlushSensor(
 	return _result, nil
 }
 
-// GetLights calls getLights on the remote Binder endpoint.
+// GetLights invokes getLights on the Binder endpoint and processes its reply.
 //
-// Example: call GetLights on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) GetLights(
 	ctx context.Context,
 	deviceId int32,
@@ -5471,9 +5471,9 @@ func (p *InputManagerProxy) GetLights(
 	return _result, nil
 }
 
-// GetLightState calls getLightState on the remote Binder endpoint.
+// GetLightState invokes getLightState on the Binder endpoint and processes its reply.
 //
-// Example: call GetLightState on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) GetLightState(
 	ctx context.Context,
 	deviceId int32,
@@ -5560,9 +5560,9 @@ func (p *InputManagerProxy) GetLightState(
 	return _result, nil
 }
 
-// SetLightStates calls setLightStates on the remote Binder endpoint.
+// SetLightStates invokes setLightStates on the Binder endpoint and processes its reply.
 //
-// Example: call SetLightStates on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) SetLightStates(
 	ctx context.Context,
 	deviceId int32,
@@ -5693,9 +5693,9 @@ func (p *InputManagerProxy) SetLightStates(
 	return nil
 }
 
-// OpenLightSession calls openLightSession on the remote Binder endpoint.
+// OpenLightSession invokes openLightSession on the Binder endpoint and processes its reply.
 //
-// Example: call OpenLightSession on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) OpenLightSession(
 	ctx context.Context,
 	deviceId int32,
@@ -5788,9 +5788,9 @@ func (p *InputManagerProxy) OpenLightSession(
 	return nil
 }
 
-// CloseLightSession calls closeLightSession on the remote Binder endpoint.
+// CloseLightSession invokes closeLightSession on the Binder endpoint and processes its reply.
 //
-// Example: call CloseLightSession on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) CloseLightSession(
 	ctx context.Context,
 	deviceId int32,
@@ -5879,9 +5879,9 @@ func (p *InputManagerProxy) CloseLightSession(
 	return nil
 }
 
-// CancelCurrentTouch calls cancelCurrentTouch on the remote Binder endpoint.
+// CancelCurrentTouch invokes cancelCurrentTouch on the Binder endpoint and processes its reply.
 //
-// Example: call CancelCurrentTouch on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) CancelCurrentTouch(
 	ctx context.Context,
 ) (_err error) {
@@ -5950,9 +5950,9 @@ func (p *InputManagerProxy) CancelCurrentTouch(
 	return nil
 }
 
-// RegisterBatteryListener calls registerBatteryListener on the remote Binder endpoint.
+// RegisterBatteryListener invokes registerBatteryListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterBatteryListener on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) RegisterBatteryListener(
 	ctx context.Context,
 	deviceId int32,
@@ -6041,9 +6041,9 @@ func (p *InputManagerProxy) RegisterBatteryListener(
 	return nil
 }
 
-// UnregisterBatteryListener calls unregisterBatteryListener on the remote Binder endpoint.
+// UnregisterBatteryListener invokes unregisterBatteryListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterBatteryListener on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) UnregisterBatteryListener(
 	ctx context.Context,
 	deviceId int32,
@@ -6132,9 +6132,9 @@ func (p *InputManagerProxy) UnregisterBatteryListener(
 	return nil
 }
 
-// GetInputDeviceBluetoothAddress calls getInputDeviceBluetoothAddress on the remote Binder endpoint.
+// GetInputDeviceBluetoothAddress invokes getInputDeviceBluetoothAddress on the Binder endpoint and processes its reply.
 //
-// Example: call GetInputDeviceBluetoothAddress on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) GetInputDeviceBluetoothAddress(
 	ctx context.Context,
 	deviceId int32,
@@ -6212,9 +6212,9 @@ func (p *InputManagerProxy) GetInputDeviceBluetoothAddress(
 	return _result, nil
 }
 
-// PilferPointers calls pilferPointers on the remote Binder endpoint.
+// PilferPointers invokes pilferPointers on the Binder endpoint and processes its reply.
 //
-// Example: call PilferPointers on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) PilferPointers(
 	ctx context.Context,
 	inputChannelToken binder.IBinder,
@@ -6299,9 +6299,9 @@ func (p *InputManagerProxy) PilferPointers(
 	return nil
 }
 
-// RegisterKeyboardBacklightListener calls registerKeyboardBacklightListener on the remote Binder endpoint.
+// RegisterKeyboardBacklightListener invokes registerKeyboardBacklightListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterKeyboardBacklightListener on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) RegisterKeyboardBacklightListener(
 	ctx context.Context,
 	listener IKeyboardBacklightListener,
@@ -6386,9 +6386,9 @@ func (p *InputManagerProxy) RegisterKeyboardBacklightListener(
 	return nil
 }
 
-// UnregisterKeyboardBacklightListener calls unregisterKeyboardBacklightListener on the remote Binder endpoint.
+// UnregisterKeyboardBacklightListener invokes unregisterKeyboardBacklightListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterKeyboardBacklightListener on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) UnregisterKeyboardBacklightListener(
 	ctx context.Context,
 	listener IKeyboardBacklightListener,
@@ -6473,9 +6473,9 @@ func (p *InputManagerProxy) UnregisterKeyboardBacklightListener(
 	return nil
 }
 
-// GetHostUsiVersionFromDisplayConfig calls getHostUsiVersionFromDisplayConfig on the remote Binder endpoint.
+// GetHostUsiVersionFromDisplayConfig invokes getHostUsiVersionFromDisplayConfig on the Binder endpoint and processes its reply.
 //
-// Example: call GetHostUsiVersionFromDisplayConfig on the IInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputManagerProxy) GetHostUsiVersionFromDisplayConfig(
 	ctx context.Context,
 	displayId int32,
@@ -6558,9 +6558,9 @@ func (p *InputManagerProxy) GetHostUsiVersionFromDisplayConfig(
 	return _result, nil
 }
 
-// RegisterStickyModifierStateListener calls registerStickyModifierStateListener on the remote Binder endpoint.
+// RegisterStickyModifierStateListener invokes registerStickyModifierStateListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterStickyModifierStateListener on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) RegisterStickyModifierStateListener(
 	ctx context.Context,
 	listener IStickyModifierStateListener,
@@ -6645,9 +6645,9 @@ func (p *InputManagerProxy) RegisterStickyModifierStateListener(
 	return nil
 }
 
-// UnregisterStickyModifierStateListener calls unregisterStickyModifierStateListener on the remote Binder endpoint.
+// UnregisterStickyModifierStateListener invokes unregisterStickyModifierStateListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterStickyModifierStateListener on the IInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputManagerProxy) UnregisterStickyModifierStateListener(
 	ctx context.Context,
 	listener IStickyModifierStateListener,

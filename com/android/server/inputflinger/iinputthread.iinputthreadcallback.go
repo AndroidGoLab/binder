@@ -40,9 +40,9 @@ func (p *InputThreadIInputThreadCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IInputThreadIInputThreadCallback = (*InputThreadIInputThreadCallbackProxy)(nil)
 
-// LoopOnce calls loopOnce on the remote Binder endpoint.
+// LoopOnce invokes loopOnce on the Binder endpoint and processes its reply.
 //
-// Example: call LoopOnce on the IInputThreadIInputThreadCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputThreadIInputThreadCallbackProxy) LoopOnce(
 	ctx context.Context,
 ) (_err error) {

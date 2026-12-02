@@ -47,9 +47,9 @@ func (p *DomainSelectionServiceControllerProxy) AsBinder() binder.IBinder {
 
 var _ IDomainSelectionServiceController = (*DomainSelectionServiceControllerProxy)(nil)
 
-// SelectDomain calls selectDomain on the remote Binder endpoint.
+// SelectDomain invokes selectDomain on the Binder endpoint without a service reply.
 //
-// Example: call SelectDomain on the IDomainSelectionServiceController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DomainSelectionServiceControllerProxy) SelectDomain(
 	ctx context.Context,
 	attr androidTelephony.DomainSelectionServiceSelectionAttributes,
@@ -125,9 +125,9 @@ func (p *DomainSelectionServiceControllerProxy) SelectDomain(
 	return _err
 }
 
-// UpdateServiceState calls updateServiceState on the remote Binder endpoint.
+// UpdateServiceState invokes updateServiceState on the Binder endpoint without a service reply.
 //
-// Example: call UpdateServiceState on the IDomainSelectionServiceController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DomainSelectionServiceControllerProxy) UpdateServiceState(
 	ctx context.Context,
 	slotId int32,
@@ -203,9 +203,9 @@ func (p *DomainSelectionServiceControllerProxy) UpdateServiceState(
 	return _err
 }
 
-// UpdateBarringInfo calls updateBarringInfo on the remote Binder endpoint.
+// UpdateBarringInfo invokes updateBarringInfo on the Binder endpoint without a service reply.
 //
-// Example: call UpdateBarringInfo on the IDomainSelectionServiceController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DomainSelectionServiceControllerProxy) UpdateBarringInfo(
 	ctx context.Context,
 	slotId int32,

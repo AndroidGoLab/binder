@@ -54,9 +54,9 @@ func (p *ApInterfaceEventCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IApInterfaceEventCallback = (*ApInterfaceEventCallbackProxy)(nil)
 
-// OnConnectedClientsChanged calls onConnectedClientsChanged on the remote Binder endpoint.
+// OnConnectedClientsChanged invokes onConnectedClientsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnConnectedClientsChanged on the IApInterfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApInterfaceEventCallbackProxy) OnConnectedClientsChanged(
 	ctx context.Context,
 	client *NativeWifiClient,
@@ -125,9 +125,9 @@ func (p *ApInterfaceEventCallbackProxy) OnConnectedClientsChanged(
 	return _err
 }
 
-// OnSoftApChannelSwitched calls onSoftApChannelSwitched on the remote Binder endpoint.
+// OnSoftApChannelSwitched invokes onSoftApChannelSwitched on the Binder endpoint without a service reply.
 //
-// Example: call OnSoftApChannelSwitched on the IApInterfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApInterfaceEventCallbackProxy) OnSoftApChannelSwitched(
 	ctx context.Context,
 	frequency int32,

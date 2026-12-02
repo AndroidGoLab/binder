@@ -42,9 +42,9 @@ func (p *AutofillFieldClassificationServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAutofillFieldClassificationService = (*AutofillFieldClassificationServiceProxy)(nil)
 
-// CalculateScores calls calculateScores on the remote Binder endpoint.
+// CalculateScores invokes calculateScores on the Binder endpoint without a service reply.
 //
-// Example: call CalculateScores on the IAutofillFieldClassificationService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutofillFieldClassificationServiceProxy) CalculateScores(
 	ctx context.Context,
 	callback os.RemoteCallback,

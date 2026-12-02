@@ -63,9 +63,9 @@ func (p *VoiceInteractionServiceProxy) AsBinder() binder.IBinder {
 
 var _ IVoiceInteractionService = (*VoiceInteractionServiceProxy)(nil)
 
-// Ready calls ready on the remote Binder endpoint.
+// Ready invokes ready on the Binder endpoint without a service reply.
 //
-// Example: call Ready on the IVoiceInteractionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionServiceProxy) Ready(
 	ctx context.Context,
 ) (_err error) {
@@ -123,9 +123,9 @@ func (p *VoiceInteractionServiceProxy) Ready(
 	return _err
 }
 
-// SoundModelsChanged calls soundModelsChanged on the remote Binder endpoint.
+// SoundModelsChanged invokes soundModelsChanged on the Binder endpoint without a service reply.
 //
-// Example: call SoundModelsChanged on the IVoiceInteractionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionServiceProxy) SoundModelsChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -183,9 +183,9 @@ func (p *VoiceInteractionServiceProxy) SoundModelsChanged(
 	return _err
 }
 
-// Shutdown calls shutdown on the remote Binder endpoint.
+// Shutdown invokes shutdown on the Binder endpoint without a service reply.
 //
-// Example: call Shutdown on the IVoiceInteractionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionServiceProxy) Shutdown(
 	ctx context.Context,
 ) (_err error) {
@@ -243,9 +243,9 @@ func (p *VoiceInteractionServiceProxy) Shutdown(
 	return _err
 }
 
-// LaunchVoiceAssistFromKeyguard calls launchVoiceAssistFromKeyguard on the remote Binder endpoint.
+// LaunchVoiceAssistFromKeyguard invokes launchVoiceAssistFromKeyguard on the Binder endpoint without a service reply.
 //
-// Example: call LaunchVoiceAssistFromKeyguard on the IVoiceInteractionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionServiceProxy) LaunchVoiceAssistFromKeyguard(
 	ctx context.Context,
 ) (_err error) {
@@ -303,9 +303,9 @@ func (p *VoiceInteractionServiceProxy) LaunchVoiceAssistFromKeyguard(
 	return _err
 }
 
-// GetActiveServiceSupportedActions calls getActiveServiceSupportedActions on the remote Binder endpoint.
+// GetActiveServiceSupportedActions invokes getActiveServiceSupportedActions on the Binder endpoint without a service reply.
 //
-// Example: call GetActiveServiceSupportedActions on the IVoiceInteractionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionServiceProxy) GetActiveServiceSupportedActions(
 	ctx context.Context,
 	voiceActions []string,
@@ -389,9 +389,9 @@ func (p *VoiceInteractionServiceProxy) GetActiveServiceSupportedActions(
 	return _err
 }
 
-// PrepareToShowSession calls prepareToShowSession on the remote Binder endpoint.
+// PrepareToShowSession invokes prepareToShowSession on the Binder endpoint without a service reply.
 //
-// Example: call PrepareToShowSession on the IVoiceInteractionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionServiceProxy) PrepareToShowSession(
 	ctx context.Context,
 	args os.Bundle,
@@ -463,9 +463,9 @@ func (p *VoiceInteractionServiceProxy) PrepareToShowSession(
 	return _err
 }
 
-// ShowSessionFailed calls showSessionFailed on the remote Binder endpoint.
+// ShowSessionFailed invokes showSessionFailed on the Binder endpoint without a service reply.
 //
-// Example: call ShowSessionFailed on the IVoiceInteractionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionServiceProxy) ShowSessionFailed(
 	ctx context.Context,
 	args os.Bundle,
@@ -533,9 +533,9 @@ func (p *VoiceInteractionServiceProxy) ShowSessionFailed(
 	return _err
 }
 
-// DetectorRemoteExceptionOccurred calls detectorRemoteExceptionOccurred on the remote Binder endpoint.
+// DetectorRemoteExceptionOccurred invokes detectorRemoteExceptionOccurred on the Binder endpoint without a service reply.
 //
-// Example: call DetectorRemoteExceptionOccurred on the IVoiceInteractionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionServiceProxy) DetectorRemoteExceptionOccurred(
 	ctx context.Context,
 	token binder.IBinder,

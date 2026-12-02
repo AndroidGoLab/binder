@@ -46,9 +46,9 @@ func (p *RegistrationProxy) AsBinder() binder.IBinder {
 
 var _ IRegistration = (*RegistrationProxy)(nil)
 
-// GetKey calls getKey on the remote Binder endpoint.
+// GetKey invokes getKey on the Binder endpoint without a service reply.
 //
-// Example: call GetKey on the IRegistration service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RegistrationProxy) GetKey(
 	ctx context.Context,
 	keyId int32,
@@ -118,9 +118,9 @@ func (p *RegistrationProxy) GetKey(
 	return _err
 }
 
-// CancelGetKey calls cancelGetKey on the remote Binder endpoint.
+// CancelGetKey invokes cancelGetKey on the Binder endpoint without a service reply.
 //
-// Example: call CancelGetKey on the IRegistration service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RegistrationProxy) CancelGetKey(
 	ctx context.Context,
 	callback IGetKeyCallback,
@@ -186,9 +186,9 @@ func (p *RegistrationProxy) CancelGetKey(
 	return _err
 }
 
-// StoreUpgradedKeyAsync calls storeUpgradedKeyAsync on the remote Binder endpoint.
+// StoreUpgradedKeyAsync invokes storeUpgradedKeyAsync on the Binder endpoint without a service reply.
 //
-// Example: call StoreUpgradedKeyAsync on the IRegistration service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RegistrationProxy) StoreUpgradedKeyAsync(
 	ctx context.Context,
 	oldKeyBlob []byte,

@@ -43,9 +43,9 @@ func (p *BootstrapAuthenticationCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBootstrapAuthenticationCallback = (*BootstrapAuthenticationCallbackProxy)(nil)
 
-// OnKeysAvailable calls onKeysAvailable on the remote Binder endpoint.
+// OnKeysAvailable invokes onKeysAvailable on the Binder endpoint without a service reply.
 //
-// Example: call OnKeysAvailable on the IBootstrapAuthenticationCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BootstrapAuthenticationCallbackProxy) OnKeysAvailable(
 	ctx context.Context,
 	token int32,
@@ -115,9 +115,9 @@ func (p *BootstrapAuthenticationCallbackProxy) OnKeysAvailable(
 	return _err
 }
 
-// OnAuthenticationFailure calls onAuthenticationFailure on the remote Binder endpoint.
+// OnAuthenticationFailure invokes onAuthenticationFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnAuthenticationFailure on the IBootstrapAuthenticationCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BootstrapAuthenticationCallbackProxy) OnAuthenticationFailure(
 	ctx context.Context,
 	token int32,

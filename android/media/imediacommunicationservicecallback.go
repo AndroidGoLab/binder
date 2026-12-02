@@ -43,9 +43,9 @@ func (p *MediaCommunicationServiceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IMediaCommunicationServiceCallback = (*MediaCommunicationServiceCallbackProxy)(nil)
 
-// OnSession2Created calls onSession2Created on the remote Binder endpoint.
+// OnSession2Created invokes onSession2Created on the Binder endpoint without a service reply.
 //
-// Example: call OnSession2Created on the IMediaCommunicationServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaCommunicationServiceCallbackProxy) OnSession2Created(
 	ctx context.Context,
 	token *Session2Token,
@@ -114,9 +114,9 @@ func (p *MediaCommunicationServiceCallbackProxy) OnSession2Created(
 	return _err
 }
 
-// OnSession2Changed calls onSession2Changed on the remote Binder endpoint.
+// OnSession2Changed invokes onSession2Changed on the Binder endpoint without a service reply.
 //
-// Example: call OnSession2Changed on the IMediaCommunicationServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaCommunicationServiceCallbackProxy) OnSession2Changed(
 	ctx context.Context,
 	tokens MediaParceledListSlice,

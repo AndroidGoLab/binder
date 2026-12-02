@@ -50,9 +50,9 @@ func (p *QuickAccessWalletServiceCallbacksProxy) AsBinder() binder.IBinder {
 
 var _ IQuickAccessWalletServiceCallbacks = (*QuickAccessWalletServiceCallbacksProxy)(nil)
 
-// OnGetWalletCardsSuccess calls onGetWalletCardsSuccess on the remote Binder endpoint.
+// OnGetWalletCardsSuccess invokes onGetWalletCardsSuccess on the Binder endpoint without a service reply.
 //
-// Example: call OnGetWalletCardsSuccess on the IQuickAccessWalletServiceCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *QuickAccessWalletServiceCallbacksProxy) OnGetWalletCardsSuccess(
 	ctx context.Context,
 	response GetWalletCardsResponse,
@@ -120,9 +120,9 @@ func (p *QuickAccessWalletServiceCallbacksProxy) OnGetWalletCardsSuccess(
 	return _err
 }
 
-// OnGetWalletCardsFailure calls onGetWalletCardsFailure on the remote Binder endpoint.
+// OnGetWalletCardsFailure invokes onGetWalletCardsFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnGetWalletCardsFailure on the IQuickAccessWalletServiceCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *QuickAccessWalletServiceCallbacksProxy) OnGetWalletCardsFailure(
 	ctx context.Context,
 	error_ GetWalletCardsError,
@@ -190,9 +190,9 @@ func (p *QuickAccessWalletServiceCallbacksProxy) OnGetWalletCardsFailure(
 	return _err
 }
 
-// OnWalletServiceEvent calls onWalletServiceEvent on the remote Binder endpoint.
+// OnWalletServiceEvent invokes onWalletServiceEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnWalletServiceEvent on the IQuickAccessWalletServiceCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *QuickAccessWalletServiceCallbacksProxy) OnWalletServiceEvent(
 	ctx context.Context,
 	event WalletServiceEvent,
@@ -260,9 +260,9 @@ func (p *QuickAccessWalletServiceCallbacksProxy) OnWalletServiceEvent(
 	return _err
 }
 
-// OnTargetActivityPendingIntentReceived calls onTargetActivityPendingIntentReceived on the remote Binder endpoint.
+// OnTargetActivityPendingIntentReceived invokes onTargetActivityPendingIntentReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnTargetActivityPendingIntentReceived on the IQuickAccessWalletServiceCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *QuickAccessWalletServiceCallbacksProxy) OnTargetActivityPendingIntentReceived(
 	ctx context.Context,
 	pendingIntent app.PendingIntent,

@@ -40,9 +40,9 @@ func (p *AuditLogEventsCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAuditLogEventsCallback = (*AuditLogEventsCallbackProxy)(nil)
 
-// OnNewAuditLogEvents calls onNewAuditLogEvents on the remote Binder endpoint.
+// OnNewAuditLogEvents invokes onNewAuditLogEvents on the Binder endpoint without a service reply.
 //
-// Example: call OnNewAuditLogEvents on the IAuditLogEventsCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AuditLogEventsCallbackProxy) OnNewAuditLogEvents(
 	ctx context.Context,
 	events []SecurityLogSecurityEvent,

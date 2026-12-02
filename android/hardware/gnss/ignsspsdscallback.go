@@ -40,9 +40,9 @@ func (p *GnssPsdsCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGnssPsdsCallback = (*GnssPsdsCallbackProxy)(nil)
 
-// DownloadRequestCb calls downloadRequestCb on the remote Binder endpoint.
+// DownloadRequestCb invokes downloadRequestCb on the Binder endpoint and processes its reply.
 //
-// Example: call DownloadRequestCb on the IGnssPsdsCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssPsdsCallbackProxy) DownloadRequestCb(
 	ctx context.Context,
 	psdsType PsdsType,

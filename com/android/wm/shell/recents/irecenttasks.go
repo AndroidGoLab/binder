@@ -57,9 +57,9 @@ func (p *RecentTasksProxy) AsBinder() binder.IBinder {
 
 var _ IRecentTasks = (*RecentTasksProxy)(nil)
 
-// RegisterRecentTasksListener calls registerRecentTasksListener on the remote Binder endpoint.
+// RegisterRecentTasksListener invokes registerRecentTasksListener on the Binder endpoint without a service reply.
 //
-// Example: call RegisterRecentTasksListener on the IRecentTasks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecentTasksProxy) RegisterRecentTasksListener(
 	ctx context.Context,
 	listener IRecentTasksListener,
@@ -125,9 +125,9 @@ func (p *RecentTasksProxy) RegisterRecentTasksListener(
 	return _err
 }
 
-// UnregisterRecentTasksListener calls unregisterRecentTasksListener on the remote Binder endpoint.
+// UnregisterRecentTasksListener invokes unregisterRecentTasksListener on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterRecentTasksListener on the IRecentTasks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecentTasksProxy) UnregisterRecentTasksListener(
 	ctx context.Context,
 	listener IRecentTasksListener,
@@ -193,9 +193,9 @@ func (p *RecentTasksProxy) UnregisterRecentTasksListener(
 	return _err
 }
 
-// GetRecentTasks calls getRecentTasks on the remote Binder endpoint.
+// GetRecentTasks invokes getRecentTasks on the Binder endpoint and processes its reply.
 //
-// Example: call GetRecentTasks on the IRecentTasks service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RecentTasksProxy) GetRecentTasks(
 	ctx context.Context,
 	maxNum int32,
@@ -289,9 +289,9 @@ func (p *RecentTasksProxy) GetRecentTasks(
 	return _result, nil
 }
 
-// GetRunningTasks calls getRunningTasks on the remote Binder endpoint.
+// GetRunningTasks invokes getRunningTasks on the Binder endpoint and processes its reply.
 //
-// Example: call GetRunningTasks on the IRecentTasks service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RecentTasksProxy) GetRunningTasks(
 	ctx context.Context,
 	maxNum int32,
@@ -387,9 +387,9 @@ func (p *RecentTasksProxy) GetRunningTasks(
 	return _result, nil
 }
 
-// StartRecentsTransition calls startRecentsTransition on the remote Binder endpoint.
+// StartRecentsTransition invokes startRecentsTransition on the Binder endpoint without a service reply.
 //
-// Example: call StartRecentsTransition on the IRecentTasks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecentTasksProxy) StartRecentsTransition(
 	ctx context.Context,
 	intent app.PendingIntent,

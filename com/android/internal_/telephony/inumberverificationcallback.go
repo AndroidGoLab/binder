@@ -43,9 +43,9 @@ func (p *NumberVerificationCallbackProxy) AsBinder() binder.IBinder {
 
 var _ INumberVerificationCallback = (*NumberVerificationCallbackProxy)(nil)
 
-// OnCallReceived calls onCallReceived on the remote Binder endpoint.
+// OnCallReceived invokes onCallReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnCallReceived on the INumberVerificationCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NumberVerificationCallbackProxy) OnCallReceived(
 	ctx context.Context,
 	phoneNumber string,
@@ -107,9 +107,9 @@ func (p *NumberVerificationCallbackProxy) OnCallReceived(
 	return _err
 }
 
-// OnVerificationFailed calls onVerificationFailed on the remote Binder endpoint.
+// OnVerificationFailed invokes onVerificationFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnVerificationFailed on the INumberVerificationCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NumberVerificationCallbackProxy) OnVerificationFailed(
 	ctx context.Context,
 	reason int32,

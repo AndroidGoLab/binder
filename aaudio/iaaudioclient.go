@@ -40,9 +40,9 @@ func (p *AAudioClientProxy) AsBinder() binder.IBinder {
 
 var _ IAAudioClient = (*AAudioClientProxy)(nil)
 
-// OnStreamChange calls onStreamChange on the remote Binder endpoint.
+// OnStreamChange invokes onStreamChange on the Binder endpoint without a service reply.
 //
-// Example: call OnStreamChange on the IAAudioClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AAudioClientProxy) OnStreamChange(
 	ctx context.Context,
 	handle int32,

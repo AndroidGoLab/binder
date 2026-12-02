@@ -40,9 +40,9 @@ func (p *DisplayFoldListenerProxy) AsBinder() binder.IBinder {
 
 var _ IDisplayFoldListener = (*DisplayFoldListenerProxy)(nil)
 
-// OnDisplayFoldChanged calls onDisplayFoldChanged on the remote Binder endpoint.
+// OnDisplayFoldChanged invokes onDisplayFoldChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnDisplayFoldChanged on the IDisplayFoldListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayFoldListenerProxy) OnDisplayFoldChanged(
 	ctx context.Context,
 	displayId int32,

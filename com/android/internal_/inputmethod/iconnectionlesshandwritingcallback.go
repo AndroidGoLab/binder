@@ -43,9 +43,9 @@ func (p *ConnectionlessHandwritingCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IConnectionlessHandwritingCallback = (*ConnectionlessHandwritingCallbackProxy)(nil)
 
-// OnResult calls onResult on the remote Binder endpoint.
+// OnResult invokes onResult on the Binder endpoint without a service reply.
 //
-// Example: call OnResult on the IConnectionlessHandwritingCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionlessHandwritingCallbackProxy) OnResult(
 	ctx context.Context,
 	text string,
@@ -107,9 +107,9 @@ func (p *ConnectionlessHandwritingCallbackProxy) OnResult(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IConnectionlessHandwritingCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectionlessHandwritingCallbackProxy) OnError(
 	ctx context.Context,
 	errorCode int32,

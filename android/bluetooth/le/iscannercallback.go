@@ -52,9 +52,9 @@ func (p *ScannerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IScannerCallback = (*ScannerCallbackProxy)(nil)
 
-// OnScannerRegistered calls onScannerRegistered on the remote Binder endpoint.
+// OnScannerRegistered invokes onScannerRegistered on the Binder endpoint without a service reply.
 //
-// Example: call OnScannerRegistered on the IScannerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ScannerCallbackProxy) OnScannerRegistered(
 	ctx context.Context,
 	status int32,
@@ -120,9 +120,9 @@ func (p *ScannerCallbackProxy) OnScannerRegistered(
 	return _err
 }
 
-// OnScanResult calls onScanResult on the remote Binder endpoint.
+// OnScanResult invokes onScanResult on the Binder endpoint without a service reply.
 //
-// Example: call OnScanResult on the IScannerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ScannerCallbackProxy) OnScanResult(
 	ctx context.Context,
 	scanResult ScanResult,
@@ -190,9 +190,9 @@ func (p *ScannerCallbackProxy) OnScanResult(
 	return _err
 }
 
-// OnBatchScanResults calls onBatchScanResults on the remote Binder endpoint.
+// OnBatchScanResults invokes onBatchScanResults on the Binder endpoint without a service reply.
 //
-// Example: call OnBatchScanResults on the IScannerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ScannerCallbackProxy) OnBatchScanResults(
 	ctx context.Context,
 	batchResults []ScanResult,
@@ -274,9 +274,9 @@ func (p *ScannerCallbackProxy) OnBatchScanResults(
 	return _err
 }
 
-// OnFoundOrLost calls onFoundOrLost on the remote Binder endpoint.
+// OnFoundOrLost invokes onFoundOrLost on the Binder endpoint without a service reply.
 //
-// Example: call OnFoundOrLost on the IScannerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ScannerCallbackProxy) OnFoundOrLost(
 	ctx context.Context,
 	onFound bool,
@@ -348,9 +348,9 @@ func (p *ScannerCallbackProxy) OnFoundOrLost(
 	return _err
 }
 
-// OnScanManagerErrorCallback calls onScanManagerErrorCallback on the remote Binder endpoint.
+// OnScanManagerErrorCallback invokes onScanManagerErrorCallback on the Binder endpoint without a service reply.
 //
-// Example: call OnScanManagerErrorCallback on the IScannerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ScannerCallbackProxy) OnScanManagerErrorCallback(
 	ctx context.Context,
 	errorCode int32,

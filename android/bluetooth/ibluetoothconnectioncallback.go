@@ -43,9 +43,9 @@ func (p *BluetoothConnectionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothConnectionCallback = (*BluetoothConnectionCallbackProxy)(nil)
 
-// OnDeviceConnected calls onDeviceConnected on the remote Binder endpoint.
+// OnDeviceConnected invokes onDeviceConnected on the Binder endpoint without a service reply.
 //
-// Example: call OnDeviceConnected on the IBluetoothConnectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothConnectionCallbackProxy) OnDeviceConnected(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -113,9 +113,9 @@ func (p *BluetoothConnectionCallbackProxy) OnDeviceConnected(
 	return _err
 }
 
-// OnDeviceDisconnected calls onDeviceDisconnected on the remote Binder endpoint.
+// OnDeviceDisconnected invokes onDeviceDisconnected on the Binder endpoint without a service reply.
 //
-// Example: call OnDeviceDisconnected on the IBluetoothConnectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothConnectionCallbackProxy) OnDeviceDisconnected(
 	ctx context.Context,
 	device BluetoothDevice,

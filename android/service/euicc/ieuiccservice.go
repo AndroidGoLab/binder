@@ -87,9 +87,9 @@ func (p *EuiccServiceProxy) AsBinder() binder.IBinder {
 
 var _ IEuiccService = (*EuiccServiceProxy)(nil)
 
-// DownloadSubscription calls downloadSubscription on the remote Binder endpoint.
+// DownloadSubscription invokes downloadSubscription on the Binder endpoint without a service reply.
 //
-// Example: call DownloadSubscription on the IEuiccService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccServiceProxy) DownloadSubscription(
 	ctx context.Context,
 	slotId int32,
@@ -191,9 +191,9 @@ func (p *EuiccServiceProxy) DownloadSubscription(
 	return _err
 }
 
-// GetDownloadableSubscriptionMetadata calls getDownloadableSubscriptionMetadata on the remote Binder endpoint.
+// GetDownloadableSubscriptionMetadata invokes getDownloadableSubscriptionMetadata on the Binder endpoint without a service reply.
 //
-// Example: call GetDownloadableSubscriptionMetadata on the IEuiccService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccServiceProxy) GetDownloadableSubscriptionMetadata(
 	ctx context.Context,
 	slotId int32,
@@ -285,9 +285,9 @@ func (p *EuiccServiceProxy) GetDownloadableSubscriptionMetadata(
 	return _err
 }
 
-// GetEid calls getEid on the remote Binder endpoint.
+// GetEid invokes getEid on the Binder endpoint without a service reply.
 //
-// Example: call GetEid on the IEuiccService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccServiceProxy) GetEid(
 	ctx context.Context,
 	slotId int32,
@@ -357,9 +357,9 @@ func (p *EuiccServiceProxy) GetEid(
 	return _err
 }
 
-// GetOtaStatus calls getOtaStatus on the remote Binder endpoint.
+// GetOtaStatus invokes getOtaStatus on the Binder endpoint without a service reply.
 //
-// Example: call GetOtaStatus on the IEuiccService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccServiceProxy) GetOtaStatus(
 	ctx context.Context,
 	slotId int32,
@@ -429,9 +429,9 @@ func (p *EuiccServiceProxy) GetOtaStatus(
 	return _err
 }
 
-// StartOtaIfNecessary calls startOtaIfNecessary on the remote Binder endpoint.
+// StartOtaIfNecessary invokes startOtaIfNecessary on the Binder endpoint without a service reply.
 //
-// Example: call StartOtaIfNecessary on the IEuiccService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccServiceProxy) StartOtaIfNecessary(
 	ctx context.Context,
 	slotId int32,
@@ -501,9 +501,9 @@ func (p *EuiccServiceProxy) StartOtaIfNecessary(
 	return _err
 }
 
-// GetEuiccProfileInfoList calls getEuiccProfileInfoList on the remote Binder endpoint.
+// GetEuiccProfileInfoList invokes getEuiccProfileInfoList on the Binder endpoint without a service reply.
 //
-// Example: call GetEuiccProfileInfoList on the IEuiccService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccServiceProxy) GetEuiccProfileInfoList(
 	ctx context.Context,
 	slotId int32,
@@ -573,9 +573,9 @@ func (p *EuiccServiceProxy) GetEuiccProfileInfoList(
 	return _err
 }
 
-// GetDefaultDownloadableSubscriptionList calls getDefaultDownloadableSubscriptionList on the remote Binder endpoint.
+// GetDefaultDownloadableSubscriptionList invokes getDefaultDownloadableSubscriptionList on the Binder endpoint without a service reply.
 //
-// Example: call GetDefaultDownloadableSubscriptionList on the IEuiccService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccServiceProxy) GetDefaultDownloadableSubscriptionList(
 	ctx context.Context,
 	slotId int32,
@@ -649,9 +649,9 @@ func (p *EuiccServiceProxy) GetDefaultDownloadableSubscriptionList(
 	return _err
 }
 
-// GetEuiccInfo calls getEuiccInfo on the remote Binder endpoint.
+// GetEuiccInfo invokes getEuiccInfo on the Binder endpoint without a service reply.
 //
-// Example: call GetEuiccInfo on the IEuiccService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccServiceProxy) GetEuiccInfo(
 	ctx context.Context,
 	slotId int32,
@@ -721,9 +721,9 @@ func (p *EuiccServiceProxy) GetEuiccInfo(
 	return _err
 }
 
-// DeleteSubscription calls deleteSubscription on the remote Binder endpoint.
+// DeleteSubscription invokes deleteSubscription on the Binder endpoint without a service reply.
 //
-// Example: call DeleteSubscription on the IEuiccService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccServiceProxy) DeleteSubscription(
 	ctx context.Context,
 	slotId int32,
@@ -797,9 +797,9 @@ func (p *EuiccServiceProxy) DeleteSubscription(
 	return _err
 }
 
-// SwitchToSubscription calls switchToSubscription on the remote Binder endpoint.
+// SwitchToSubscription invokes switchToSubscription on the Binder endpoint without a service reply.
 //
-// Example: call SwitchToSubscription on the IEuiccService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccServiceProxy) SwitchToSubscription(
 	ctx context.Context,
 	slotId int32,
@@ -885,9 +885,9 @@ func (p *EuiccServiceProxy) SwitchToSubscription(
 	return _err
 }
 
-// UpdateSubscriptionNickname calls updateSubscriptionNickname on the remote Binder endpoint.
+// UpdateSubscriptionNickname invokes updateSubscriptionNickname on the Binder endpoint without a service reply.
 //
-// Example: call UpdateSubscriptionNickname on the IEuiccService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccServiceProxy) UpdateSubscriptionNickname(
 	ctx context.Context,
 	slotId int32,
@@ -965,9 +965,9 @@ func (p *EuiccServiceProxy) UpdateSubscriptionNickname(
 	return _err
 }
 
-// EraseSubscriptions calls eraseSubscriptions on the remote Binder endpoint.
+// EraseSubscriptions invokes eraseSubscriptions on the Binder endpoint without a service reply.
 //
-// Example: call EraseSubscriptions on the IEuiccService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccServiceProxy) EraseSubscriptions(
 	ctx context.Context,
 	slotId int32,
@@ -1037,9 +1037,9 @@ func (p *EuiccServiceProxy) EraseSubscriptions(
 	return _err
 }
 
-// EraseSubscriptionsWithOptions calls eraseSubscriptionsWithOptions on the remote Binder endpoint.
+// EraseSubscriptionsWithOptions invokes eraseSubscriptionsWithOptions on the Binder endpoint without a service reply.
 //
-// Example: call EraseSubscriptionsWithOptions on the IEuiccService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccServiceProxy) EraseSubscriptionsWithOptions(
 	ctx context.Context,
 	slotIndex int32,
@@ -1113,9 +1113,9 @@ func (p *EuiccServiceProxy) EraseSubscriptionsWithOptions(
 	return _err
 }
 
-// RetainSubscriptionsForFactoryReset calls retainSubscriptionsForFactoryReset on the remote Binder endpoint.
+// RetainSubscriptionsForFactoryReset invokes retainSubscriptionsForFactoryReset on the Binder endpoint without a service reply.
 //
-// Example: call RetainSubscriptionsForFactoryReset on the IEuiccService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccServiceProxy) RetainSubscriptionsForFactoryReset(
 	ctx context.Context,
 	slotId int32,
@@ -1185,9 +1185,9 @@ func (p *EuiccServiceProxy) RetainSubscriptionsForFactoryReset(
 	return _err
 }
 
-// Dump calls dump on the remote Binder endpoint.
+// Dump invokes dump on the Binder endpoint without a service reply.
 //
-// Example: call Dump on the IEuiccService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccServiceProxy) Dump(
 	ctx context.Context,
 	callback IEuiccServiceDumpResultCallback,
@@ -1253,9 +1253,9 @@ func (p *EuiccServiceProxy) Dump(
 	return _err
 }
 
-// GetAvailableMemoryInBytes calls getAvailableMemoryInBytes on the remote Binder endpoint.
+// GetAvailableMemoryInBytes invokes getAvailableMemoryInBytes on the Binder endpoint without a service reply.
 //
-// Example: call GetAvailableMemoryInBytes on the IEuiccService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccServiceProxy) GetAvailableMemoryInBytes(
 	ctx context.Context,
 	slotId int32,

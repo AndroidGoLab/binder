@@ -44,9 +44,9 @@ func (p *ResponseCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IResponseCallback = (*ResponseCallbackProxy)(nil)
 
-// OnSuccess calls onSuccess on the remote Binder endpoint.
+// OnSuccess invokes onSuccess on the Binder endpoint and processes its reply.
 //
-// Example: call OnSuccess on the IResponseCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ResponseCallbackProxy) OnSuccess(
 	ctx context.Context,
 	result Content,
@@ -125,9 +125,9 @@ func (p *ResponseCallbackProxy) OnSuccess(
 	return nil
 }
 
-// OnFailure calls onFailure on the remote Binder endpoint.
+// OnFailure invokes onFailure on the Binder endpoint and processes its reply.
 //
-// Example: call OnFailure on the IResponseCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ResponseCallbackProxy) OnFailure(
 	ctx context.Context,
 	errorCode int32,

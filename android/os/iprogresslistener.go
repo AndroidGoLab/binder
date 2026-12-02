@@ -46,9 +46,9 @@ func (p *ProgressListenerProxy) AsBinder() binder.IBinder {
 
 var _ IProgressListener = (*ProgressListenerProxy)(nil)
 
-// OnStarted calls onStarted on the remote Binder endpoint.
+// OnStarted invokes onStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnStarted on the IProgressListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ProgressListenerProxy) OnStarted(
 	ctx context.Context,
 	id int32,
@@ -120,9 +120,9 @@ func (p *ProgressListenerProxy) OnStarted(
 	return _err
 }
 
-// OnProgress calls onProgress on the remote Binder endpoint.
+// OnProgress invokes onProgress on the Binder endpoint without a service reply.
 //
-// Example: call OnProgress on the IProgressListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ProgressListenerProxy) OnProgress(
 	ctx context.Context,
 	id int32,
@@ -198,9 +198,9 @@ func (p *ProgressListenerProxy) OnProgress(
 	return _err
 }
 
-// OnFinished calls onFinished on the remote Binder endpoint.
+// OnFinished invokes onFinished on the Binder endpoint without a service reply.
 //
-// Example: call OnFinished on the IProgressListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ProgressListenerProxy) OnFinished(
 	ctx context.Context,
 	id int32,

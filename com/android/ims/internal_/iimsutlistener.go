@@ -66,9 +66,9 @@ func (p *ImsUtListenerProxy) AsBinder() binder.IBinder {
 
 var _ IImsUtListener = (*ImsUtListenerProxy)(nil)
 
-// UtConfigurationUpdated calls utConfigurationUpdated on the remote Binder endpoint.
+// UtConfigurationUpdated invokes utConfigurationUpdated on the Binder endpoint without a service reply.
 //
-// Example: call UtConfigurationUpdated on the IImsUtListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsUtListenerProxy) UtConfigurationUpdated(
 	ctx context.Context,
 	ut IImsUt,
@@ -138,9 +138,9 @@ func (p *ImsUtListenerProxy) UtConfigurationUpdated(
 	return _err
 }
 
-// UtConfigurationUpdateFailed calls utConfigurationUpdateFailed on the remote Binder endpoint.
+// UtConfigurationUpdateFailed invokes utConfigurationUpdateFailed on the Binder endpoint without a service reply.
 //
-// Example: call UtConfigurationUpdateFailed on the IImsUtListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsUtListenerProxy) UtConfigurationUpdateFailed(
 	ctx context.Context,
 	ut IImsUt,
@@ -220,9 +220,9 @@ func (p *ImsUtListenerProxy) UtConfigurationUpdateFailed(
 	return _err
 }
 
-// UtConfigurationQueried calls utConfigurationQueried on the remote Binder endpoint.
+// UtConfigurationQueried invokes utConfigurationQueried on the Binder endpoint without a service reply.
 //
-// Example: call UtConfigurationQueried on the IImsUtListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsUtListenerProxy) UtConfigurationQueried(
 	ctx context.Context,
 	ut IImsUt,
@@ -302,9 +302,9 @@ func (p *ImsUtListenerProxy) UtConfigurationQueried(
 	return _err
 }
 
-// UtConfigurationQueryFailed calls utConfigurationQueryFailed on the remote Binder endpoint.
+// UtConfigurationQueryFailed invokes utConfigurationQueryFailed on the Binder endpoint without a service reply.
 //
-// Example: call UtConfigurationQueryFailed on the IImsUtListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsUtListenerProxy) UtConfigurationQueryFailed(
 	ctx context.Context,
 	ut IImsUt,
@@ -384,9 +384,9 @@ func (p *ImsUtListenerProxy) UtConfigurationQueryFailed(
 	return _err
 }
 
-// LineIdentificationSupplementaryServiceResponse calls lineIdentificationSupplementaryServiceResponse on the remote Binder endpoint.
+// LineIdentificationSupplementaryServiceResponse invokes lineIdentificationSupplementaryServiceResponse on the Binder endpoint without a service reply.
 //
-// Example: call LineIdentificationSupplementaryServiceResponse on the IImsUtListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsUtListenerProxy) LineIdentificationSupplementaryServiceResponse(
 	ctx context.Context,
 	id int32,
@@ -458,9 +458,9 @@ func (p *ImsUtListenerProxy) LineIdentificationSupplementaryServiceResponse(
 	return _err
 }
 
-// UtConfigurationCallBarringQueried calls utConfigurationCallBarringQueried on the remote Binder endpoint.
+// UtConfigurationCallBarringQueried invokes utConfigurationCallBarringQueried on the Binder endpoint without a service reply.
 //
-// Example: call UtConfigurationCallBarringQueried on the IImsUtListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsUtListenerProxy) UtConfigurationCallBarringQueried(
 	ctx context.Context,
 	ut IImsUt,
@@ -554,9 +554,9 @@ func (p *ImsUtListenerProxy) UtConfigurationCallBarringQueried(
 	return _err
 }
 
-// UtConfigurationCallForwardQueried calls utConfigurationCallForwardQueried on the remote Binder endpoint.
+// UtConfigurationCallForwardQueried invokes utConfigurationCallForwardQueried on the Binder endpoint without a service reply.
 //
-// Example: call UtConfigurationCallForwardQueried on the IImsUtListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsUtListenerProxy) UtConfigurationCallForwardQueried(
 	ctx context.Context,
 	ut IImsUt,
@@ -650,9 +650,9 @@ func (p *ImsUtListenerProxy) UtConfigurationCallForwardQueried(
 	return _err
 }
 
-// UtConfigurationCallWaitingQueried calls utConfigurationCallWaitingQueried on the remote Binder endpoint.
+// UtConfigurationCallWaitingQueried invokes utConfigurationCallWaitingQueried on the Binder endpoint without a service reply.
 //
-// Example: call UtConfigurationCallWaitingQueried on the IImsUtListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsUtListenerProxy) UtConfigurationCallWaitingQueried(
 	ctx context.Context,
 	ut IImsUt,
@@ -746,9 +746,9 @@ func (p *ImsUtListenerProxy) UtConfigurationCallWaitingQueried(
 	return _err
 }
 
-// OnSupplementaryServiceIndication calls onSupplementaryServiceIndication on the remote Binder endpoint.
+// OnSupplementaryServiceIndication invokes onSupplementaryServiceIndication on the Binder endpoint without a service reply.
 //
-// Example: call OnSupplementaryServiceIndication on the IImsUtListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsUtListenerProxy) OnSupplementaryServiceIndication(
 	ctx context.Context,
 	ssData ims.ImsSsData,

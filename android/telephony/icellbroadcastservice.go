@@ -51,9 +51,9 @@ func (p *CellBroadcastServiceProxy) AsBinder() binder.IBinder {
 
 var _ ICellBroadcastService = (*CellBroadcastServiceProxy)(nil)
 
-// HandleGsmCellBroadcastSms calls handleGsmCellBroadcastSms on the remote Binder endpoint.
+// HandleGsmCellBroadcastSms invokes handleGsmCellBroadcastSms on the Binder endpoint without a service reply.
 //
-// Example: call HandleGsmCellBroadcastSms on the ICellBroadcastService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CellBroadcastServiceProxy) HandleGsmCellBroadcastSms(
 	ctx context.Context,
 	slotId int32,
@@ -119,9 +119,9 @@ func (p *CellBroadcastServiceProxy) HandleGsmCellBroadcastSms(
 	return _err
 }
 
-// HandleCdmaCellBroadcastSms calls handleCdmaCellBroadcastSms on the remote Binder endpoint.
+// HandleCdmaCellBroadcastSms invokes handleCdmaCellBroadcastSms on the Binder endpoint without a service reply.
 //
-// Example: call HandleCdmaCellBroadcastSms on the ICellBroadcastService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CellBroadcastServiceProxy) HandleCdmaCellBroadcastSms(
 	ctx context.Context,
 	slotId int32,
@@ -191,9 +191,9 @@ func (p *CellBroadcastServiceProxy) HandleCdmaCellBroadcastSms(
 	return _err
 }
 
-// HandleCdmaScpMessage calls handleCdmaScpMessage on the remote Binder endpoint.
+// HandleCdmaScpMessage invokes handleCdmaScpMessage on the Binder endpoint without a service reply.
 //
-// Example: call HandleCdmaScpMessage on the ICellBroadcastService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CellBroadcastServiceProxy) HandleCdmaScpMessage(
 	ctx context.Context,
 	slotId int32,
@@ -293,9 +293,9 @@ func (p *CellBroadcastServiceProxy) HandleCdmaScpMessage(
 	return _err
 }
 
-// GetCellBroadcastAreaInfo calls getCellBroadcastAreaInfo on the remote Binder endpoint.
+// GetCellBroadcastAreaInfo invokes getCellBroadcastAreaInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetCellBroadcastAreaInfo on the ICellBroadcastService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CellBroadcastServiceProxy) GetCellBroadcastAreaInfo(
 	ctx context.Context,
 	slotIndex int32,

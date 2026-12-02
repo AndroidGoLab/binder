@@ -40,9 +40,9 @@ func (p *InputFlingerRustIInputFlingerRustBootstrapCallbackProxy) AsBinder() bin
 
 var _ IInputFlingerRustIInputFlingerRustBootstrapCallback = (*InputFlingerRustIInputFlingerRustBootstrapCallbackProxy)(nil)
 
-// OnProvideInputFlingerRust calls onProvideInputFlingerRust on the remote Binder endpoint.
+// OnProvideInputFlingerRust invokes onProvideInputFlingerRust on the Binder endpoint and processes its reply.
 //
-// Example: call OnProvideInputFlingerRust on the IInputFlingerRustIInputFlingerRustBootstrapCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputFlingerRustIInputFlingerRustBootstrapCallbackProxy) OnProvideInputFlingerRust(
 	ctx context.Context,
 	inputFlingerRust IInputFlingerRust,

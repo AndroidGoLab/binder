@@ -40,9 +40,9 @@ func (p *StrategyPreferredDevicesDispatcherProxy) AsBinder() binder.IBinder {
 
 var _ IStrategyPreferredDevicesDispatcher = (*StrategyPreferredDevicesDispatcherProxy)(nil)
 
-// DispatchPrefDevicesChanged calls dispatchPrefDevicesChanged on the remote Binder endpoint.
+// DispatchPrefDevicesChanged invokes dispatchPrefDevicesChanged on the Binder endpoint without a service reply.
 //
-// Example: call DispatchPrefDevicesChanged on the IStrategyPreferredDevicesDispatcher service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StrategyPreferredDevicesDispatcherProxy) DispatchPrefDevicesChanged(
 	ctx context.Context,
 	strategyId int32,

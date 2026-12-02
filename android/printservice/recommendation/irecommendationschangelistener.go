@@ -40,9 +40,9 @@ func (p *RecommendationsChangeListenerProxy) AsBinder() binder.IBinder {
 
 var _ IRecommendationsChangeListener = (*RecommendationsChangeListenerProxy)(nil)
 
-// OnRecommendationsChanged calls onRecommendationsChanged on the remote Binder endpoint.
+// OnRecommendationsChanged invokes onRecommendationsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnRecommendationsChanged on the IRecommendationsChangeListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecommendationsChangeListenerProxy) OnRecommendationsChanged(
 	ctx context.Context,
 ) (_err error) {

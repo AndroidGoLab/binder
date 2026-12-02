@@ -43,9 +43,9 @@ func (p *TestSessionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITestSessionCallback = (*TestSessionCallbackProxy)(nil)
 
-// OnCleanupStarted calls onCleanupStarted on the remote Binder endpoint.
+// OnCleanupStarted invokes onCleanupStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnCleanupStarted on the ITestSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TestSessionCallbackProxy) OnCleanupStarted(
 	ctx context.Context,
 ) (_err error) {
@@ -107,9 +107,9 @@ func (p *TestSessionCallbackProxy) OnCleanupStarted(
 	return _err
 }
 
-// OnCleanupFinished calls onCleanupFinished on the remote Binder endpoint.
+// OnCleanupFinished invokes onCleanupFinished on the Binder endpoint without a service reply.
 //
-// Example: call OnCleanupFinished on the ITestSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TestSessionCallbackProxy) OnCleanupFinished(
 	ctx context.Context,
 ) (_err error) {

@@ -41,9 +41,9 @@ func (p *WindowlessStartingSurfaceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IWindowlessStartingSurfaceCallback = (*WindowlessStartingSurfaceCallbackProxy)(nil)
 
-// OnSurfaceAdded calls onSurfaceAdded on the remote Binder endpoint.
+// OnSurfaceAdded invokes onSurfaceAdded on the Binder endpoint and processes its reply.
 //
-// Example: call OnSurfaceAdded on the IWindowlessStartingSurfaceCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowlessStartingSurfaceCallbackProxy) OnSurfaceAdded(
 	ctx context.Context,
 	addedSurface types.SurfaceControl,

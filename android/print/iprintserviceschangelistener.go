@@ -40,9 +40,9 @@ func (p *PrintServicesChangeListenerProxy) AsBinder() binder.IBinder {
 
 var _ IPrintServicesChangeListener = (*PrintServicesChangeListenerProxy)(nil)
 
-// OnPrintServicesChanged calls onPrintServicesChanged on the remote Binder endpoint.
+// OnPrintServicesChanged invokes onPrintServicesChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnPrintServicesChanged on the IPrintServicesChangeListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintServicesChangeListenerProxy) OnPrintServicesChanged(
 	ctx context.Context,
 ) (_err error) {

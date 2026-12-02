@@ -94,9 +94,9 @@ func (p *TunerFilterProxy) AsBinder() binder.IBinder {
 
 var _ ITunerFilter = (*TunerFilterProxy)(nil)
 
-// GetId calls getId on the remote Binder endpoint.
+// GetId invokes getId on the Binder endpoint and processes its reply.
 //
-// Example: call GetId on the ITunerFilter service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerFilterProxy) GetId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -170,9 +170,9 @@ func (p *TunerFilterProxy) GetId(
 	return _result, nil
 }
 
-// GetId64Bit calls getId64Bit on the remote Binder endpoint.
+// GetId64Bit invokes getId64Bit on the Binder endpoint and processes its reply.
 //
-// Example: call GetId64Bit on the ITunerFilter service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerFilterProxy) GetId64Bit(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -246,9 +246,9 @@ func (p *TunerFilterProxy) GetId64Bit(
 	return _result, nil
 }
 
-// GetQueueDesc calls getQueueDesc on the remote Binder endpoint.
+// GetQueueDesc invokes getQueueDesc on the Binder endpoint and processes its reply.
 //
-// Example: call GetQueueDesc on the ITunerFilter service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerFilterProxy) GetQueueDesc(
 	ctx context.Context,
 ) (_result fmq.MQDescriptor, _err error) {
@@ -327,9 +327,9 @@ func (p *TunerFilterProxy) GetQueueDesc(
 	return _result, nil
 }
 
-// Configure calls configure on the remote Binder endpoint.
+// Configure invokes configure on the Binder endpoint and processes its reply.
 //
-// Example: call Configure on the ITunerFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFilterProxy) Configure(
 	ctx context.Context,
 	settings tvTuner.DemuxFilterSettings,
@@ -408,9 +408,9 @@ func (p *TunerFilterProxy) Configure(
 	return nil
 }
 
-// ConfigureMonitorEvent calls configureMonitorEvent on the remote Binder endpoint.
+// ConfigureMonitorEvent invokes configureMonitorEvent on the Binder endpoint and processes its reply.
 //
-// Example: call ConfigureMonitorEvent on the ITunerFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFilterProxy) ConfigureMonitorEvent(
 	ctx context.Context,
 	monitorEventTypes int32,
@@ -483,9 +483,9 @@ func (p *TunerFilterProxy) ConfigureMonitorEvent(
 	return nil
 }
 
-// ConfigureIpFilterContextId calls configureIpFilterContextId on the remote Binder endpoint.
+// ConfigureIpFilterContextId invokes configureIpFilterContextId on the Binder endpoint and processes its reply.
 //
-// Example: call ConfigureIpFilterContextId on the ITunerFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFilterProxy) ConfigureIpFilterContextId(
 	ctx context.Context,
 	cid int32,
@@ -558,9 +558,9 @@ func (p *TunerFilterProxy) ConfigureIpFilterContextId(
 	return nil
 }
 
-// ConfigureAvStreamType calls configureAvStreamType on the remote Binder endpoint.
+// ConfigureAvStreamType invokes configureAvStreamType on the Binder endpoint and processes its reply.
 //
-// Example: call ConfigureAvStreamType on the ITunerFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFilterProxy) ConfigureAvStreamType(
 	ctx context.Context,
 	avStreamType tvTuner.AvStreamType,
@@ -639,9 +639,9 @@ func (p *TunerFilterProxy) ConfigureAvStreamType(
 	return nil
 }
 
-// GetAvSharedHandle calls getAvSharedHandle on the remote Binder endpoint.
+// GetAvSharedHandle invokes getAvSharedHandle on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvSharedHandle on the ITunerFilter service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerFilterProxy) GetAvSharedHandle(
 	ctx context.Context,
 ) (_result int64, _outAvMemory common.NativeHandle, _err error) {
@@ -746,9 +746,9 @@ func (p *TunerFilterProxy) GetAvSharedHandle(
 	return _result, _outAvMemory, nil
 }
 
-// ReleaseAvHandle calls releaseAvHandle on the remote Binder endpoint.
+// ReleaseAvHandle invokes releaseAvHandle on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseAvHandle on the ITunerFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFilterProxy) ReleaseAvHandle(
 	ctx context.Context,
 	handle common.NativeHandle,
@@ -831,9 +831,9 @@ func (p *TunerFilterProxy) ReleaseAvHandle(
 	return nil
 }
 
-// SetDataSource calls setDataSource on the remote Binder endpoint.
+// SetDataSource invokes setDataSource on the Binder endpoint and processes its reply.
 //
-// Example: call SetDataSource on the ITunerFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFilterProxy) SetDataSource(
 	ctx context.Context,
 	filter ITunerFilter,
@@ -918,9 +918,9 @@ func (p *TunerFilterProxy) SetDataSource(
 	return nil
 }
 
-// Start calls start on the remote Binder endpoint.
+// Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: call Start on the ITunerFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFilterProxy) Start(
 	ctx context.Context,
 ) (_err error) {
@@ -989,9 +989,9 @@ func (p *TunerFilterProxy) Start(
 	return nil
 }
 
-// Stop calls stop on the remote Binder endpoint.
+// Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: call Stop on the ITunerFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFilterProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -1060,9 +1060,9 @@ func (p *TunerFilterProxy) Stop(
 	return nil
 }
 
-// Flush calls flush on the remote Binder endpoint.
+// Flush invokes flush on the Binder endpoint and processes its reply.
 //
-// Example: call Flush on the ITunerFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFilterProxy) Flush(
 	ctx context.Context,
 ) (_err error) {
@@ -1131,9 +1131,9 @@ func (p *TunerFilterProxy) Flush(
 	return nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the ITunerFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFilterProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -1202,9 +1202,9 @@ func (p *TunerFilterProxy) Close(
 	return nil
 }
 
-// AcquireSharedFilterToken calls acquireSharedFilterToken on the remote Binder endpoint.
+// AcquireSharedFilterToken invokes acquireSharedFilterToken on the Binder endpoint and processes its reply.
 //
-// Example: call AcquireSharedFilterToken on the ITunerFilter service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerFilterProxy) AcquireSharedFilterToken(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1278,9 +1278,9 @@ func (p *TunerFilterProxy) AcquireSharedFilterToken(
 	return _result, nil
 }
 
-// FreeSharedFilterToken calls freeSharedFilterToken on the remote Binder endpoint.
+// FreeSharedFilterToken invokes freeSharedFilterToken on the Binder endpoint and processes its reply.
 //
-// Example: call FreeSharedFilterToken on the ITunerFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFilterProxy) FreeSharedFilterToken(
 	ctx context.Context,
 	filterToken string,
@@ -1353,9 +1353,9 @@ func (p *TunerFilterProxy) FreeSharedFilterToken(
 	return nil
 }
 
-// GetFilterType calls getFilterType on the remote Binder endpoint.
+// GetFilterType invokes getFilterType on the Binder endpoint and processes its reply.
 //
-// Example: call GetFilterType on the ITunerFilter service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerFilterProxy) GetFilterType(
 	ctx context.Context,
 ) (_result tvTuner.DemuxFilterType, _err error) {
@@ -1434,9 +1434,9 @@ func (p *TunerFilterProxy) GetFilterType(
 	return _result, nil
 }
 
-// SetDelayHint calls setDelayHint on the remote Binder endpoint.
+// SetDelayHint invokes setDelayHint on the Binder endpoint and processes its reply.
 //
-// Example: call SetDelayHint on the ITunerFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFilterProxy) SetDelayHint(
 	ctx context.Context,
 	hint tvTuner.FilterDelayHint,

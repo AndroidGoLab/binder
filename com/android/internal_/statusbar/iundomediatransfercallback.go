@@ -40,9 +40,9 @@ func (p *UndoMediaTransferCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IUndoMediaTransferCallback = (*UndoMediaTransferCallbackProxy)(nil)
 
-// OnUndoTriggered calls onUndoTriggered on the remote Binder endpoint.
+// OnUndoTriggered invokes onUndoTriggered on the Binder endpoint without a service reply.
 //
-// Example: call OnUndoTriggered on the IUndoMediaTransferCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UndoMediaTransferCallbackProxy) OnUndoTriggered(
 	ctx context.Context,
 ) (_err error) {

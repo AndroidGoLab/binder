@@ -55,9 +55,9 @@ func (p *IvnAndroidDeviceProxy) AsBinder() binder.IBinder {
 
 var _ IIvnAndroidDevice = (*IvnAndroidDeviceProxy)(nil)
 
-// GetMyDeviceId calls getMyDeviceId on the remote Binder endpoint.
+// GetMyDeviceId invokes getMyDeviceId on the Binder endpoint and processes its reply.
 //
-// Example: call GetMyDeviceId on the IIvnAndroidDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IvnAndroidDeviceProxy) GetMyDeviceId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -131,9 +131,9 @@ func (p *IvnAndroidDeviceProxy) GetMyDeviceId(
 	return _result, nil
 }
 
-// GetOtherDeviceIds calls getOtherDeviceIds on the remote Binder endpoint.
+// GetOtherDeviceIds invokes getOtherDeviceIds on the Binder endpoint and processes its reply.
 //
-// Example: call GetOtherDeviceIds on the IIvnAndroidDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IvnAndroidDeviceProxy) GetOtherDeviceIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -220,9 +220,9 @@ func (p *IvnAndroidDeviceProxy) GetOtherDeviceIds(
 	return _result, nil
 }
 
-// GetDeviceIdForOccupantZone calls getDeviceIdForOccupantZone on the remote Binder endpoint.
+// GetDeviceIdForOccupantZone invokes getDeviceIdForOccupantZone on the Binder endpoint and processes its reply.
 //
-// Example: call GetDeviceIdForOccupantZone on the IIvnAndroidDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IvnAndroidDeviceProxy) GetDeviceIdForOccupantZone(
 	ctx context.Context,
 	zoneId int32,
@@ -300,9 +300,9 @@ func (p *IvnAndroidDeviceProxy) GetDeviceIdForOccupantZone(
 	return _result, nil
 }
 
-// GetOccupantZonesForDevice calls getOccupantZonesForDevice on the remote Binder endpoint.
+// GetOccupantZonesForDevice invokes getOccupantZonesForDevice on the Binder endpoint and processes its reply.
 //
-// Example: call GetOccupantZonesForDevice on the IIvnAndroidDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 	ctx context.Context,
 	androidDeviceId int32,
@@ -398,9 +398,9 @@ func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 	return _result, nil
 }
 
-// GetMyEndpointInfo calls getMyEndpointInfo on the remote Binder endpoint.
+// GetMyEndpointInfo invokes getMyEndpointInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetMyEndpointInfo on the IIvnAndroidDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IvnAndroidDeviceProxy) GetMyEndpointInfo(
 	ctx context.Context,
 ) (_result EndpointInfo, _err error) {
@@ -479,9 +479,9 @@ func (p *IvnAndroidDeviceProxy) GetMyEndpointInfo(
 	return _result, nil
 }
 
-// GetEndpointInfoForDevice calls getEndpointInfoForDevice on the remote Binder endpoint.
+// GetEndpointInfoForDevice invokes getEndpointInfoForDevice on the Binder endpoint and processes its reply.
 //
-// Example: call GetEndpointInfoForDevice on the IIvnAndroidDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IvnAndroidDeviceProxy) GetEndpointInfoForDevice(
 	ctx context.Context,
 	androidDeviceId int32,

@@ -40,9 +40,9 @@ func (p *OnSubscriptionsChangedListenerProxy) AsBinder() binder.IBinder {
 
 var _ IOnSubscriptionsChangedListener = (*OnSubscriptionsChangedListenerProxy)(nil)
 
-// OnSubscriptionsChanged calls onSubscriptionsChanged on the remote Binder endpoint.
+// OnSubscriptionsChanged invokes onSubscriptionsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSubscriptionsChanged on the IOnSubscriptionsChangedListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnSubscriptionsChangedListenerProxy) OnSubscriptionsChanged(
 	ctx context.Context,
 ) (_err error) {

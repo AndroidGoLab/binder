@@ -64,9 +64,9 @@ func (p *SensorManagerProxy) AsBinder() binder.IBinder {
 
 var _ ISensorManager = (*SensorManagerProxy)(nil)
 
-// CreateAshmemDirectChannel calls createAshmemDirectChannel on the remote Binder endpoint.
+// CreateAshmemDirectChannel invokes createAshmemDirectChannel on the Binder endpoint and processes its reply.
 //
-// Example: call CreateAshmemDirectChannel on the ISensorManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SensorManagerProxy) CreateAshmemDirectChannel(
 	ctx context.Context,
 	mem common.Ashmem,
@@ -165,9 +165,9 @@ func (p *SensorManagerProxy) CreateAshmemDirectChannel(
 	return _result, nil
 }
 
-// CreateEventQueue calls createEventQueue on the remote Binder endpoint.
+// CreateEventQueue invokes createEventQueue on the Binder endpoint and processes its reply.
 //
-// Example: call CreateEventQueue on the ISensorManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SensorManagerProxy) CreateEventQueue(
 	ctx context.Context,
 	callback IEventQueueCallback,
@@ -260,9 +260,9 @@ func (p *SensorManagerProxy) CreateEventQueue(
 	return _result, nil
 }
 
-// CreateGrallocDirectChannel calls createGrallocDirectChannel on the remote Binder endpoint.
+// CreateGrallocDirectChannel invokes createGrallocDirectChannel on the Binder endpoint and processes its reply.
 //
-// Example: call CreateGrallocDirectChannel on the ISensorManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SensorManagerProxy) CreateGrallocDirectChannel(
 	ctx context.Context,
 	buffer int32,
@@ -355,9 +355,9 @@ func (p *SensorManagerProxy) CreateGrallocDirectChannel(
 	return _result, nil
 }
 
-// GetDefaultSensor calls getDefaultSensor on the remote Binder endpoint.
+// GetDefaultSensor invokes getDefaultSensor on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultSensor on the ISensorManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SensorManagerProxy) GetDefaultSensor(
 	ctx context.Context,
 	type_ sensors.SensorType,
@@ -440,9 +440,9 @@ func (p *SensorManagerProxy) GetDefaultSensor(
 	return _result, nil
 }
 
-// GetSensorList calls getSensorList on the remote Binder endpoint.
+// GetSensorList invokes getSensorList on the Binder endpoint and processes its reply.
 //
-// Example: call GetSensorList on the ISensorManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SensorManagerProxy) GetSensorList(
 	ctx context.Context,
 ) (_result []sensors.SensorInfo, _err error) {

@@ -43,9 +43,9 @@ func (p *ImsEcbmProxy) AsBinder() binder.IBinder {
 
 var _ IImsEcbm = (*ImsEcbmProxy)(nil)
 
-// SetListener calls setListener on the remote Binder endpoint.
+// SetListener invokes setListener on the Binder endpoint and processes its reply.
 //
-// Example: call SetListener on the IImsEcbm service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsEcbmProxy) SetListener(
 	ctx context.Context,
 	listener IImsEcbmListener,
@@ -130,9 +130,9 @@ func (p *ImsEcbmProxy) SetListener(
 	return nil
 }
 
-// ExitEmergencyCallbackMode calls exitEmergencyCallbackMode on the remote Binder endpoint.
+// ExitEmergencyCallbackMode invokes exitEmergencyCallbackMode on the Binder endpoint and processes its reply.
 //
-// Example: call ExitEmergencyCallbackMode on the IImsEcbm service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsEcbmProxy) ExitEmergencyCallbackMode(
 	ctx context.Context,
 ) (_err error) {

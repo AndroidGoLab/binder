@@ -47,9 +47,9 @@ func (p *SipDelegateMessageCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISipDelegateMessageCallback = (*SipDelegateMessageCallbackProxy)(nil)
 
-// OnMessageReceived calls onMessageReceived on the remote Binder endpoint.
+// OnMessageReceived invokes onMessageReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnMessageReceived on the ISipDelegateMessageCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SipDelegateMessageCallbackProxy) OnMessageReceived(
 	ctx context.Context,
 	message ims.SipMessage,
@@ -117,9 +117,9 @@ func (p *SipDelegateMessageCallbackProxy) OnMessageReceived(
 	return _err
 }
 
-// OnMessageSent calls onMessageSent on the remote Binder endpoint.
+// OnMessageSent invokes onMessageSent on the Binder endpoint without a service reply.
 //
-// Example: call OnMessageSent on the ISipDelegateMessageCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SipDelegateMessageCallbackProxy) OnMessageSent(
 	ctx context.Context,
 	viaTransactionId string,
@@ -181,9 +181,9 @@ func (p *SipDelegateMessageCallbackProxy) OnMessageSent(
 	return _err
 }
 
-// OnMessageSendFailure calls onMessageSendFailure on the remote Binder endpoint.
+// OnMessageSendFailure invokes onMessageSendFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnMessageSendFailure on the ISipDelegateMessageCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SipDelegateMessageCallbackProxy) OnMessageSendFailure(
 	ctx context.Context,
 	viaTransactionId string,

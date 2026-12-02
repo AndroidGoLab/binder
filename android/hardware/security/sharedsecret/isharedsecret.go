@@ -48,9 +48,9 @@ func (p *SharedSecretProxy) AsBinder() binder.IBinder {
 
 var _ ISharedSecret = (*SharedSecretProxy)(nil)
 
-// GetSharedSecretParameters calls getSharedSecretParameters on the remote Binder endpoint.
+// GetSharedSecretParameters invokes getSharedSecretParameters on the Binder endpoint and processes its reply.
 //
-// Example: call GetSharedSecretParameters on the ISharedSecret service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SharedSecretProxy) GetSharedSecretParameters(
 	ctx context.Context,
 ) (_result SharedSecretParameters, _err error) {
@@ -129,9 +129,9 @@ func (p *SharedSecretProxy) GetSharedSecretParameters(
 	return _result, nil
 }
 
-// ComputeSharedSecret calls computeSharedSecret on the remote Binder endpoint.
+// ComputeSharedSecret invokes computeSharedSecret on the Binder endpoint and processes its reply.
 //
-// Example: call ComputeSharedSecret on the ISharedSecret service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SharedSecretProxy) ComputeSharedSecret(
 	ctx context.Context,
 	params []SharedSecretParameters,

@@ -49,9 +49,9 @@ func (p *AttentionServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAttentionService = (*AttentionServiceProxy)(nil)
 
-// CheckAttention calls checkAttention on the remote Binder endpoint.
+// CheckAttention invokes checkAttention on the Binder endpoint without a service reply.
 //
-// Example: call CheckAttention on the IAttentionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AttentionServiceProxy) CheckAttention(
 	ctx context.Context,
 	callback IAttentionCallback,
@@ -117,9 +117,9 @@ func (p *AttentionServiceProxy) CheckAttention(
 	return _err
 }
 
-// CancelAttentionCheck calls cancelAttentionCheck on the remote Binder endpoint.
+// CancelAttentionCheck invokes cancelAttentionCheck on the Binder endpoint without a service reply.
 //
-// Example: call CancelAttentionCheck on the IAttentionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AttentionServiceProxy) CancelAttentionCheck(
 	ctx context.Context,
 	callback IAttentionCallback,
@@ -185,9 +185,9 @@ func (p *AttentionServiceProxy) CancelAttentionCheck(
 	return _err
 }
 
-// OnStartProximityUpdates calls onStartProximityUpdates on the remote Binder endpoint.
+// OnStartProximityUpdates invokes onStartProximityUpdates on the Binder endpoint without a service reply.
 //
-// Example: call OnStartProximityUpdates on the IAttentionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AttentionServiceProxy) OnStartProximityUpdates(
 	ctx context.Context,
 	callback IProximityUpdateCallback,
@@ -253,9 +253,9 @@ func (p *AttentionServiceProxy) OnStartProximityUpdates(
 	return _err
 }
 
-// OnStopProximityUpdates calls onStopProximityUpdates on the remote Binder endpoint.
+// OnStopProximityUpdates invokes onStopProximityUpdates on the Binder endpoint without a service reply.
 //
-// Example: call OnStopProximityUpdates on the IAttentionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AttentionServiceProxy) OnStopProximityUpdates(
 	ctx context.Context,
 ) (_err error) {

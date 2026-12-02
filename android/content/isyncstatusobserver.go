@@ -40,9 +40,9 @@ func (p *SyncStatusObserverProxy) AsBinder() binder.IBinder {
 
 var _ ISyncStatusObserver = (*SyncStatusObserverProxy)(nil)
 
-// OnStatusChanged calls onStatusChanged on the remote Binder endpoint.
+// OnStatusChanged invokes onStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStatusChanged on the ISyncStatusObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SyncStatusObserverProxy) OnStatusChanged(
 	ctx context.Context,
 	which int32,

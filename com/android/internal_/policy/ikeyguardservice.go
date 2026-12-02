@@ -114,9 +114,9 @@ func (p *KeyguardServiceProxy) AsBinder() binder.IBinder {
 
 var _ IKeyguardService = (*KeyguardServiceProxy)(nil)
 
-// SetOccluded calls setOccluded on the remote Binder endpoint.
+// SetOccluded invokes setOccluded on the Binder endpoint without a service reply.
 //
-// Example: call SetOccluded on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) SetOccluded(
 	ctx context.Context,
 	isOccluded bool,
@@ -182,9 +182,9 @@ func (p *KeyguardServiceProxy) SetOccluded(
 	return _err
 }
 
-// AddStateMonitorCallback calls addStateMonitorCallback on the remote Binder endpoint.
+// AddStateMonitorCallback invokes addStateMonitorCallback on the Binder endpoint without a service reply.
 //
-// Example: call AddStateMonitorCallback on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) AddStateMonitorCallback(
 	ctx context.Context,
 	callback IKeyguardStateCallback,
@@ -250,9 +250,9 @@ func (p *KeyguardServiceProxy) AddStateMonitorCallback(
 	return _err
 }
 
-// VerifyUnlock calls verifyUnlock on the remote Binder endpoint.
+// VerifyUnlock invokes verifyUnlock on the Binder endpoint without a service reply.
 //
-// Example: call VerifyUnlock on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) VerifyUnlock(
 	ctx context.Context,
 	callback IKeyguardExitCallback,
@@ -318,9 +318,9 @@ func (p *KeyguardServiceProxy) VerifyUnlock(
 	return _err
 }
 
-// Dismiss calls dismiss on the remote Binder endpoint.
+// Dismiss invokes dismiss on the Binder endpoint without a service reply.
 //
-// Example: call Dismiss on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) Dismiss(
 	ctx context.Context,
 	callback IKeyguardDismissCallback,
@@ -390,9 +390,9 @@ func (p *KeyguardServiceProxy) Dismiss(
 	return _err
 }
 
-// OnDreamingStarted calls onDreamingStarted on the remote Binder endpoint.
+// OnDreamingStarted invokes onDreamingStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnDreamingStarted on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) OnDreamingStarted(
 	ctx context.Context,
 ) (_err error) {
@@ -450,9 +450,9 @@ func (p *KeyguardServiceProxy) OnDreamingStarted(
 	return _err
 }
 
-// OnDreamingStopped calls onDreamingStopped on the remote Binder endpoint.
+// OnDreamingStopped invokes onDreamingStopped on the Binder endpoint without a service reply.
 //
-// Example: call OnDreamingStopped on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) OnDreamingStopped(
 	ctx context.Context,
 ) (_err error) {
@@ -510,9 +510,9 @@ func (p *KeyguardServiceProxy) OnDreamingStopped(
 	return _err
 }
 
-// OnStartedGoingToSleep calls onStartedGoingToSleep on the remote Binder endpoint.
+// OnStartedGoingToSleep invokes onStartedGoingToSleep on the Binder endpoint without a service reply.
 //
-// Example: call OnStartedGoingToSleep on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) OnStartedGoingToSleep(
 	ctx context.Context,
 	pmSleepReason int32,
@@ -574,9 +574,9 @@ func (p *KeyguardServiceProxy) OnStartedGoingToSleep(
 	return _err
 }
 
-// OnFinishedGoingToSleep calls onFinishedGoingToSleep on the remote Binder endpoint.
+// OnFinishedGoingToSleep invokes onFinishedGoingToSleep on the Binder endpoint without a service reply.
 //
-// Example: call OnFinishedGoingToSleep on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) OnFinishedGoingToSleep(
 	ctx context.Context,
 	pmSleepReason int32,
@@ -642,9 +642,9 @@ func (p *KeyguardServiceProxy) OnFinishedGoingToSleep(
 	return _err
 }
 
-// OnStartedWakingUp calls onStartedWakingUp on the remote Binder endpoint.
+// OnStartedWakingUp invokes onStartedWakingUp on the Binder endpoint without a service reply.
 //
-// Example: call OnStartedWakingUp on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) OnStartedWakingUp(
 	ctx context.Context,
 	pmWakeReason int32,
@@ -710,9 +710,9 @@ func (p *KeyguardServiceProxy) OnStartedWakingUp(
 	return _err
 }
 
-// OnFinishedWakingUp calls onFinishedWakingUp on the remote Binder endpoint.
+// OnFinishedWakingUp invokes onFinishedWakingUp on the Binder endpoint without a service reply.
 //
-// Example: call OnFinishedWakingUp on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) OnFinishedWakingUp(
 	ctx context.Context,
 ) (_err error) {
@@ -770,9 +770,9 @@ func (p *KeyguardServiceProxy) OnFinishedWakingUp(
 	return _err
 }
 
-// OnScreenTurningOn calls onScreenTurningOn on the remote Binder endpoint.
+// OnScreenTurningOn invokes onScreenTurningOn on the Binder endpoint without a service reply.
 //
-// Example: call OnScreenTurningOn on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) OnScreenTurningOn(
 	ctx context.Context,
 	callback IKeyguardDrawnCallback,
@@ -838,9 +838,9 @@ func (p *KeyguardServiceProxy) OnScreenTurningOn(
 	return _err
 }
 
-// OnScreenTurnedOn calls onScreenTurnedOn on the remote Binder endpoint.
+// OnScreenTurnedOn invokes onScreenTurnedOn on the Binder endpoint without a service reply.
 //
-// Example: call OnScreenTurnedOn on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) OnScreenTurnedOn(
 	ctx context.Context,
 ) (_err error) {
@@ -898,9 +898,9 @@ func (p *KeyguardServiceProxy) OnScreenTurnedOn(
 	return _err
 }
 
-// OnScreenTurningOff calls onScreenTurningOff on the remote Binder endpoint.
+// OnScreenTurningOff invokes onScreenTurningOff on the Binder endpoint without a service reply.
 //
-// Example: call OnScreenTurningOff on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) OnScreenTurningOff(
 	ctx context.Context,
 ) (_err error) {
@@ -958,9 +958,9 @@ func (p *KeyguardServiceProxy) OnScreenTurningOff(
 	return _err
 }
 
-// OnScreenTurnedOff calls onScreenTurnedOff on the remote Binder endpoint.
+// OnScreenTurnedOff invokes onScreenTurnedOff on the Binder endpoint without a service reply.
 //
-// Example: call OnScreenTurnedOff on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) OnScreenTurnedOff(
 	ctx context.Context,
 ) (_err error) {
@@ -1018,9 +1018,9 @@ func (p *KeyguardServiceProxy) OnScreenTurnedOff(
 	return _err
 }
 
-// SetKeyguardEnabled calls setKeyguardEnabled on the remote Binder endpoint.
+// SetKeyguardEnabled invokes setKeyguardEnabled on the Binder endpoint without a service reply.
 //
-// Example: call SetKeyguardEnabled on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) SetKeyguardEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -1082,9 +1082,9 @@ func (p *KeyguardServiceProxy) SetKeyguardEnabled(
 	return _err
 }
 
-// OnSystemReady calls onSystemReady on the remote Binder endpoint.
+// OnSystemReady invokes onSystemReady on the Binder endpoint without a service reply.
 //
-// Example: call OnSystemReady on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) OnSystemReady(
 	ctx context.Context,
 ) (_err error) {
@@ -1142,9 +1142,9 @@ func (p *KeyguardServiceProxy) OnSystemReady(
 	return _err
 }
 
-// DoKeyguardTimeout calls doKeyguardTimeout on the remote Binder endpoint.
+// DoKeyguardTimeout invokes doKeyguardTimeout on the Binder endpoint without a service reply.
 //
-// Example: call DoKeyguardTimeout on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) DoKeyguardTimeout(
 	ctx context.Context,
 	options types.Bundle,
@@ -1212,9 +1212,9 @@ func (p *KeyguardServiceProxy) DoKeyguardTimeout(
 	return _err
 }
 
-// SetSwitchingUser calls setSwitchingUser on the remote Binder endpoint.
+// SetSwitchingUser invokes setSwitchingUser on the Binder endpoint without a service reply.
 //
-// Example: call SetSwitchingUser on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) SetSwitchingUser(
 	ctx context.Context,
 	switching bool,
@@ -1276,9 +1276,9 @@ func (p *KeyguardServiceProxy) SetSwitchingUser(
 	return _err
 }
 
-// SetCurrentUser calls setCurrentUser on the remote Binder endpoint.
+// SetCurrentUser invokes setCurrentUser on the Binder endpoint without a service reply.
 //
-// Example: call SetCurrentUser on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) SetCurrentUser(
 	ctx context.Context,
 ) (_err error) {
@@ -1340,9 +1340,9 @@ func (p *KeyguardServiceProxy) SetCurrentUser(
 	return _err
 }
 
-// OnBootCompleted calls onBootCompleted on the remote Binder endpoint.
+// OnBootCompleted invokes onBootCompleted on the Binder endpoint without a service reply.
 //
-// Example: call OnBootCompleted on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) OnBootCompleted(
 	ctx context.Context,
 ) (_err error) {
@@ -1400,9 +1400,9 @@ func (p *KeyguardServiceProxy) OnBootCompleted(
 	return _err
 }
 
-// StartKeyguardExitAnimation calls startKeyguardExitAnimation on the remote Binder endpoint.
+// StartKeyguardExitAnimation invokes startKeyguardExitAnimation on the Binder endpoint without a service reply.
 //
-// Example: call StartKeyguardExitAnimation on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) StartKeyguardExitAnimation(
 	ctx context.Context,
 	startTime int64,
@@ -1468,9 +1468,9 @@ func (p *KeyguardServiceProxy) StartKeyguardExitAnimation(
 	return _err
 }
 
-// OnShortPowerPressedGoHome calls onShortPowerPressedGoHome on the remote Binder endpoint.
+// OnShortPowerPressedGoHome invokes onShortPowerPressedGoHome on the Binder endpoint without a service reply.
 //
-// Example: call OnShortPowerPressedGoHome on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) OnShortPowerPressedGoHome(
 	ctx context.Context,
 ) (_err error) {
@@ -1528,9 +1528,9 @@ func (p *KeyguardServiceProxy) OnShortPowerPressedGoHome(
 	return _err
 }
 
-// DismissKeyguardToLaunch calls dismissKeyguardToLaunch on the remote Binder endpoint.
+// DismissKeyguardToLaunch invokes dismissKeyguardToLaunch on the Binder endpoint without a service reply.
 //
-// Example: call DismissKeyguardToLaunch on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) DismissKeyguardToLaunch(
 	ctx context.Context,
 	intentToLaunch contentTypes.Intent,
@@ -1598,9 +1598,9 @@ func (p *KeyguardServiceProxy) DismissKeyguardToLaunch(
 	return _err
 }
 
-// OnSystemKeyPressed calls onSystemKeyPressed on the remote Binder endpoint.
+// OnSystemKeyPressed invokes onSystemKeyPressed on the Binder endpoint without a service reply.
 //
-// Example: call OnSystemKeyPressed on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) OnSystemKeyPressed(
 	ctx context.Context,
 	keycode int32,
@@ -1662,9 +1662,9 @@ func (p *KeyguardServiceProxy) OnSystemKeyPressed(
 	return _err
 }
 
-// ShowDismissibleKeyguard calls showDismissibleKeyguard on the remote Binder endpoint.
+// ShowDismissibleKeyguard invokes showDismissibleKeyguard on the Binder endpoint without a service reply.
 //
-// Example: call ShowDismissibleKeyguard on the IKeyguardService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardServiceProxy) ShowDismissibleKeyguard(
 	ctx context.Context,
 ) (_err error) {

@@ -40,9 +40,9 @@ func (p *TestServiceConnectorServiceProxy) AsBinder() binder.IBinder {
 
 var _ ITestServiceConnectorService = (*TestServiceConnectorServiceProxy)(nil)
 
-// CrashProcess calls crashProcess on the remote Binder endpoint.
+// CrashProcess invokes crashProcess on the Binder endpoint and processes its reply.
 //
-// Example: call CrashProcess on the ITestServiceConnectorService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TestServiceConnectorServiceProxy) CrashProcess(
 	ctx context.Context,
 ) (_err error) {

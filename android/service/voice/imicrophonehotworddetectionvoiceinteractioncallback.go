@@ -47,9 +47,9 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) AsBinder() bin
 
 var _ IMicrophoneHotwordDetectionVoiceInteractionCallback = (*MicrophoneHotwordDetectionVoiceInteractionCallbackProxy)(nil)
 
-// OnDetected calls onDetected on the remote Binder endpoint.
+// OnDetected invokes onDetected on the Binder endpoint without a service reply.
 //
-// Example: call OnDetected on the IMicrophoneHotwordDetectionVoiceInteractionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnDetected(
 	ctx context.Context,
 	hotwordDetectedResult HotwordDetectedResult,
@@ -131,9 +131,9 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnDetected(
 	return _err
 }
 
-// OnHotwordDetectionServiceFailure calls onHotwordDetectionServiceFailure on the remote Binder endpoint.
+// OnHotwordDetectionServiceFailure invokes onHotwordDetectionServiceFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnHotwordDetectionServiceFailure on the IMicrophoneHotwordDetectionVoiceInteractionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnHotwordDetectionServiceFailure(
 	ctx context.Context,
 	hotwordDetectionServiceFailure HotwordDetectionServiceFailure,
@@ -201,9 +201,9 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnHotwordDetec
 	return _err
 }
 
-// OnRejected calls onRejected on the remote Binder endpoint.
+// OnRejected invokes onRejected on the Binder endpoint without a service reply.
 //
-// Example: call OnRejected on the IMicrophoneHotwordDetectionVoiceInteractionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnRejected(
 	ctx context.Context,
 	hotwordRejectedResult HotwordRejectedResult,

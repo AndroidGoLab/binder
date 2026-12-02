@@ -75,9 +75,9 @@ func (p *SoundTriggerInjectionProxy) AsBinder() binder.IBinder {
 
 var _ ISoundTriggerInjection = (*SoundTriggerInjectionProxy)(nil)
 
-// RegisterGlobalEventInjection calls registerGlobalEventInjection on the remote Binder endpoint.
+// RegisterGlobalEventInjection invokes registerGlobalEventInjection on the Binder endpoint without a service reply.
 //
-// Example: call RegisterGlobalEventInjection on the ISoundTriggerInjection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundTriggerInjectionProxy) RegisterGlobalEventInjection(
 	ctx context.Context,
 	globalInjection IInjectGlobalEvent,
@@ -143,9 +143,9 @@ func (p *SoundTriggerInjectionProxy) RegisterGlobalEventInjection(
 	return _err
 }
 
-// OnRestarted calls onRestarted on the remote Binder endpoint.
+// OnRestarted invokes onRestarted on the Binder endpoint without a service reply.
 //
-// Example: call OnRestarted on the ISoundTriggerInjection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundTriggerInjectionProxy) OnRestarted(
 	ctx context.Context,
 	globalSession IInjectGlobalEvent,
@@ -211,9 +211,9 @@ func (p *SoundTriggerInjectionProxy) OnRestarted(
 	return _err
 }
 
-// OnFrameworkDetached calls onFrameworkDetached on the remote Binder endpoint.
+// OnFrameworkDetached invokes onFrameworkDetached on the Binder endpoint without a service reply.
 //
-// Example: call OnFrameworkDetached on the ISoundTriggerInjection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundTriggerInjectionProxy) OnFrameworkDetached(
 	ctx context.Context,
 	globalSession IInjectGlobalEvent,
@@ -279,9 +279,9 @@ func (p *SoundTriggerInjectionProxy) OnFrameworkDetached(
 	return _err
 }
 
-// OnClientAttached calls onClientAttached on the remote Binder endpoint.
+// OnClientAttached invokes onClientAttached on the Binder endpoint without a service reply.
 //
-// Example: call OnClientAttached on the ISoundTriggerInjection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundTriggerInjectionProxy) OnClientAttached(
 	ctx context.Context,
 	token binder.IBinder,
@@ -355,9 +355,9 @@ func (p *SoundTriggerInjectionProxy) OnClientAttached(
 	return _err
 }
 
-// OnClientDetached calls onClientDetached on the remote Binder endpoint.
+// OnClientDetached invokes onClientDetached on the Binder endpoint without a service reply.
 //
-// Example: call OnClientDetached on the ISoundTriggerInjection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundTriggerInjectionProxy) OnClientDetached(
 	ctx context.Context,
 	token binder.IBinder,
@@ -423,9 +423,9 @@ func (p *SoundTriggerInjectionProxy) OnClientDetached(
 	return _err
 }
 
-// OnSoundModelLoaded calls onSoundModelLoaded on the remote Binder endpoint.
+// OnSoundModelLoaded invokes onSoundModelLoaded on the Binder endpoint without a service reply.
 //
-// Example: call OnSoundModelLoaded on the ISoundTriggerInjection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundTriggerInjectionProxy) OnSoundModelLoaded(
 	ctx context.Context,
 	model soundtrigger.SoundModel,
@@ -533,9 +533,9 @@ func (p *SoundTriggerInjectionProxy) OnSoundModelLoaded(
 	return _err
 }
 
-// OnParamSet calls onParamSet on the remote Binder endpoint.
+// OnParamSet invokes onParamSet on the Binder endpoint without a service reply.
 //
-// Example: call OnParamSet on the ISoundTriggerInjection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundTriggerInjectionProxy) OnParamSet(
 	ctx context.Context,
 	modelParam int32,
@@ -609,9 +609,9 @@ func (p *SoundTriggerInjectionProxy) OnParamSet(
 	return _err
 }
 
-// OnRecognitionStarted calls onRecognitionStarted on the remote Binder endpoint.
+// OnRecognitionStarted invokes onRecognitionStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnRecognitionStarted on the ISoundTriggerInjection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundTriggerInjectionProxy) OnRecognitionStarted(
 	ctx context.Context,
 	audioSessionToken int32,
@@ -699,9 +699,9 @@ func (p *SoundTriggerInjectionProxy) OnRecognitionStarted(
 	return _err
 }
 
-// OnRecognitionStopped calls onRecognitionStopped on the remote Binder endpoint.
+// OnRecognitionStopped invokes onRecognitionStopped on the Binder endpoint without a service reply.
 //
-// Example: call OnRecognitionStopped on the ISoundTriggerInjection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundTriggerInjectionProxy) OnRecognitionStopped(
 	ctx context.Context,
 	recognitionSession IInjectRecognitionEvent,
@@ -767,9 +767,9 @@ func (p *SoundTriggerInjectionProxy) OnRecognitionStopped(
 	return _err
 }
 
-// OnSoundModelUnloaded calls onSoundModelUnloaded on the remote Binder endpoint.
+// OnSoundModelUnloaded invokes onSoundModelUnloaded on the Binder endpoint without a service reply.
 //
-// Example: call OnSoundModelUnloaded on the ISoundTriggerInjection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundTriggerInjectionProxy) OnSoundModelUnloaded(
 	ctx context.Context,
 	modelSession IInjectModelEvent,
@@ -835,9 +835,9 @@ func (p *SoundTriggerInjectionProxy) OnSoundModelUnloaded(
 	return _err
 }
 
-// OnPreempted calls onPreempted on the remote Binder endpoint.
+// OnPreempted invokes onPreempted on the Binder endpoint without a service reply.
 //
-// Example: call OnPreempted on the ISoundTriggerInjection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundTriggerInjectionProxy) OnPreempted(
 	ctx context.Context,
 ) (_err error) {

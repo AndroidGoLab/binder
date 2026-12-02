@@ -69,9 +69,9 @@ func (p *BluetoothAdvertiseProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothAdvertise = (*BluetoothAdvertiseProxy)(nil)
 
-// StartAdvertisingSet calls startAdvertisingSet on the remote Binder endpoint.
+// StartAdvertisingSet invokes startAdvertisingSet on the Binder endpoint and processes its reply.
 //
-// Example: call StartAdvertisingSet on the IBluetoothAdvertise service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothAdvertiseProxy) StartAdvertisingSet(
 	ctx context.Context,
 	parameters le.AdvertisingSetParameters,
@@ -232,9 +232,9 @@ func (p *BluetoothAdvertiseProxy) StartAdvertisingSet(
 	return nil
 }
 
-// StopAdvertisingSet calls stopAdvertisingSet on the remote Binder endpoint.
+// StopAdvertisingSet invokes stopAdvertisingSet on the Binder endpoint and processes its reply.
 //
-// Example: call StopAdvertisingSet on the IBluetoothAdvertise service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothAdvertiseProxy) StopAdvertisingSet(
 	ctx context.Context,
 	callback le.IAdvertisingSetCallback,
@@ -329,9 +329,9 @@ func (p *BluetoothAdvertiseProxy) StopAdvertisingSet(
 	return nil
 }
 
-// GetOwnAddress calls getOwnAddress on the remote Binder endpoint.
+// GetOwnAddress invokes getOwnAddress on the Binder endpoint and processes its reply.
 //
-// Example: call GetOwnAddress on the IBluetoothAdvertise service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothAdvertiseProxy) GetOwnAddress(
 	ctx context.Context,
 	advertiserId int32,
@@ -422,9 +422,9 @@ func (p *BluetoothAdvertiseProxy) GetOwnAddress(
 	return nil
 }
 
-// EnableAdvertisingSet calls enableAdvertisingSet on the remote Binder endpoint.
+// EnableAdvertisingSet invokes enableAdvertisingSet on the Binder endpoint and processes its reply.
 //
-// Example: call EnableAdvertisingSet on the IBluetoothAdvertise service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothAdvertiseProxy) EnableAdvertisingSet(
 	ctx context.Context,
 	advertiserId int32,
@@ -527,9 +527,9 @@ func (p *BluetoothAdvertiseProxy) EnableAdvertisingSet(
 	return nil
 }
 
-// SetAdvertisingData calls setAdvertisingData on the remote Binder endpoint.
+// SetAdvertisingData invokes setAdvertisingData on the Binder endpoint and processes its reply.
 //
-// Example: call SetAdvertisingData on the IBluetoothAdvertise service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothAdvertiseProxy) SetAdvertisingData(
 	ctx context.Context,
 	advertiserId int32,
@@ -630,9 +630,9 @@ func (p *BluetoothAdvertiseProxy) SetAdvertisingData(
 	return nil
 }
 
-// SetScanResponseData calls setScanResponseData on the remote Binder endpoint.
+// SetScanResponseData invokes setScanResponseData on the Binder endpoint and processes its reply.
 //
-// Example: call SetScanResponseData on the IBluetoothAdvertise service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothAdvertiseProxy) SetScanResponseData(
 	ctx context.Context,
 	advertiserId int32,
@@ -733,9 +733,9 @@ func (p *BluetoothAdvertiseProxy) SetScanResponseData(
 	return nil
 }
 
-// SetAdvertisingParameters calls setAdvertisingParameters on the remote Binder endpoint.
+// SetAdvertisingParameters invokes setAdvertisingParameters on the Binder endpoint and processes its reply.
 //
-// Example: call SetAdvertisingParameters on the IBluetoothAdvertise service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothAdvertiseProxy) SetAdvertisingParameters(
 	ctx context.Context,
 	advertiserId int32,
@@ -836,9 +836,9 @@ func (p *BluetoothAdvertiseProxy) SetAdvertisingParameters(
 	return nil
 }
 
-// SetPeriodicAdvertisingParameters calls setPeriodicAdvertisingParameters on the remote Binder endpoint.
+// SetPeriodicAdvertisingParameters invokes setPeriodicAdvertisingParameters on the Binder endpoint and processes its reply.
 //
-// Example: call SetPeriodicAdvertisingParameters on the IBluetoothAdvertise service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingParameters(
 	ctx context.Context,
 	advertiserId int32,
@@ -939,9 +939,9 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingParameters(
 	return nil
 }
 
-// SetPeriodicAdvertisingData calls setPeriodicAdvertisingData on the remote Binder endpoint.
+// SetPeriodicAdvertisingData invokes setPeriodicAdvertisingData on the Binder endpoint and processes its reply.
 //
-// Example: call SetPeriodicAdvertisingData on the IBluetoothAdvertise service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingData(
 	ctx context.Context,
 	advertiserId int32,
@@ -1042,9 +1042,9 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingData(
 	return nil
 }
 
-// SetPeriodicAdvertisingEnable calls setPeriodicAdvertisingEnable on the remote Binder endpoint.
+// SetPeriodicAdvertisingEnable invokes setPeriodicAdvertisingEnable on the Binder endpoint and processes its reply.
 //
-// Example: call SetPeriodicAdvertisingEnable on the IBluetoothAdvertise service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingEnable(
 	ctx context.Context,
 	advertiserId int32,

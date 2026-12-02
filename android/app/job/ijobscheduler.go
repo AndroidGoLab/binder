@@ -89,9 +89,9 @@ func (p *JobSchedulerProxy) AsBinder() binder.IBinder {
 
 var _ IJobScheduler = (*JobSchedulerProxy)(nil)
 
-// Schedule calls schedule on the remote Binder endpoint.
+// Schedule invokes schedule on the Binder endpoint and processes its reply.
 //
-// Example: call Schedule on the IJobScheduler service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *JobSchedulerProxy) Schedule(
 	ctx context.Context,
 	namespace string,
@@ -187,9 +187,9 @@ func (p *JobSchedulerProxy) Schedule(
 	return _result, nil
 }
 
-// Enqueue calls enqueue on the remote Binder endpoint.
+// Enqueue invokes enqueue on the Binder endpoint and processes its reply.
 //
-// Example: call Enqueue on the IJobScheduler service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *JobSchedulerProxy) Enqueue(
 	ctx context.Context,
 	namespace string,
@@ -295,9 +295,9 @@ func (p *JobSchedulerProxy) Enqueue(
 	return _result, nil
 }
 
-// ScheduleAsPackage calls scheduleAsPackage on the remote Binder endpoint.
+// ScheduleAsPackage invokes scheduleAsPackage on the Binder endpoint and processes its reply.
 //
-// Example: call ScheduleAsPackage on the IJobScheduler service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *JobSchedulerProxy) ScheduleAsPackage(
 	ctx context.Context,
 	namespace string,
@@ -405,9 +405,9 @@ func (p *JobSchedulerProxy) ScheduleAsPackage(
 	return _result, nil
 }
 
-// Cancel calls cancel on the remote Binder endpoint.
+// Cancel invokes cancel on the Binder endpoint and processes its reply.
 //
-// Example: call Cancel on the IJobScheduler service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *JobSchedulerProxy) Cancel(
 	ctx context.Context,
 	namespace string,
@@ -484,9 +484,9 @@ func (p *JobSchedulerProxy) Cancel(
 	return nil
 }
 
-// CancelAll calls cancelAll on the remote Binder endpoint.
+// CancelAll invokes cancelAll on the Binder endpoint and processes its reply.
 //
-// Example: call CancelAll on the IJobScheduler service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *JobSchedulerProxy) CancelAll(
 	ctx context.Context,
 ) (_err error) {
@@ -555,9 +555,9 @@ func (p *JobSchedulerProxy) CancelAll(
 	return nil
 }
 
-// CancelAllInNamespace calls cancelAllInNamespace on the remote Binder endpoint.
+// CancelAllInNamespace invokes cancelAllInNamespace on the Binder endpoint and processes its reply.
 //
-// Example: call CancelAllInNamespace on the IJobScheduler service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *JobSchedulerProxy) CancelAllInNamespace(
 	ctx context.Context,
 	namespace string,
@@ -630,9 +630,9 @@ func (p *JobSchedulerProxy) CancelAllInNamespace(
 	return nil
 }
 
-// GetAllPendingJobs calls getAllPendingJobs on the remote Binder endpoint.
+// GetAllPendingJobs invokes getAllPendingJobs on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllPendingJobs on the IJobScheduler service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *JobSchedulerProxy) GetAllPendingJobs(
 	ctx context.Context,
 ) (_result map[string]pm.ParceledListSlice, _err error) {
@@ -733,9 +733,9 @@ func (p *JobSchedulerProxy) GetAllPendingJobs(
 	return _result, nil
 }
 
-// GetAllPendingJobsInNamespace calls getAllPendingJobsInNamespace on the remote Binder endpoint.
+// GetAllPendingJobsInNamespace invokes getAllPendingJobsInNamespace on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllPendingJobsInNamespace on the IJobScheduler service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *JobSchedulerProxy) GetAllPendingJobsInNamespace(
 	ctx context.Context,
 	namespace string,
@@ -826,9 +826,9 @@ func (p *JobSchedulerProxy) GetAllPendingJobsInNamespace(
 	return _result, nil
 }
 
-// GetPendingJob calls getPendingJob on the remote Binder endpoint.
+// GetPendingJob invokes getPendingJob on the Binder endpoint and processes its reply.
 //
-// Example: call GetPendingJob on the IJobScheduler service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *JobSchedulerProxy) GetPendingJob(
 	ctx context.Context,
 	namespace string,
@@ -923,9 +923,9 @@ func (p *JobSchedulerProxy) GetPendingJob(
 	return _result, nil
 }
 
-// GetPendingJobReason calls getPendingJobReason on the remote Binder endpoint.
+// GetPendingJobReason invokes getPendingJobReason on the Binder endpoint and processes its reply.
 //
-// Example: call GetPendingJobReason on the IJobScheduler service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *JobSchedulerProxy) GetPendingJobReason(
 	ctx context.Context,
 	namespace string,
@@ -1007,9 +1007,9 @@ func (p *JobSchedulerProxy) GetPendingJobReason(
 	return _result, nil
 }
 
-// CanRunUserInitiatedJobs calls canRunUserInitiatedJobs on the remote Binder endpoint.
+// CanRunUserInitiatedJobs invokes canRunUserInitiatedJobs on the Binder endpoint and processes its reply.
 //
-// Example: call CanRunUserInitiatedJobs on the IJobScheduler service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *JobSchedulerProxy) CanRunUserInitiatedJobs(
 	ctx context.Context,
 	packageName string,
@@ -1087,9 +1087,9 @@ func (p *JobSchedulerProxy) CanRunUserInitiatedJobs(
 	return _result, nil
 }
 
-// HasRunUserInitiatedJobsPermission calls hasRunUserInitiatedJobsPermission on the remote Binder endpoint.
+// HasRunUserInitiatedJobsPermission invokes hasRunUserInitiatedJobsPermission on the Binder endpoint and processes its reply.
 //
-// Example: call HasRunUserInitiatedJobsPermission on the IJobScheduler service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *JobSchedulerProxy) HasRunUserInitiatedJobsPermission(
 	ctx context.Context,
 	packageName string,
@@ -1171,9 +1171,9 @@ func (p *JobSchedulerProxy) HasRunUserInitiatedJobsPermission(
 	return _result, nil
 }
 
-// GetStartedJobs calls getStartedJobs on the remote Binder endpoint.
+// GetStartedJobs invokes getStartedJobs on the Binder endpoint and processes its reply.
 //
-// Example: call GetStartedJobs on the IJobScheduler service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *JobSchedulerProxy) GetStartedJobs(
 	ctx context.Context,
 ) (_result []JobInfo, _err error) {
@@ -1273,9 +1273,9 @@ func (p *JobSchedulerProxy) GetStartedJobs(
 	return _result, nil
 }
 
-// GetAllJobSnapshots calls getAllJobSnapshots on the remote Binder endpoint.
+// GetAllJobSnapshots invokes getAllJobSnapshots on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllJobSnapshots on the IJobScheduler service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *JobSchedulerProxy) GetAllJobSnapshots(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -1354,9 +1354,9 @@ func (p *JobSchedulerProxy) GetAllJobSnapshots(
 	return _result, nil
 }
 
-// RegisterUserVisibleJobObserver calls registerUserVisibleJobObserver on the remote Binder endpoint.
+// RegisterUserVisibleJobObserver invokes registerUserVisibleJobObserver on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterUserVisibleJobObserver on the IJobScheduler service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *JobSchedulerProxy) RegisterUserVisibleJobObserver(
 	ctx context.Context,
 	observer IUserVisibleJobObserver,
@@ -1441,9 +1441,9 @@ func (p *JobSchedulerProxy) RegisterUserVisibleJobObserver(
 	return nil
 }
 
-// UnregisterUserVisibleJobObserver calls unregisterUserVisibleJobObserver on the remote Binder endpoint.
+// UnregisterUserVisibleJobObserver invokes unregisterUserVisibleJobObserver on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterUserVisibleJobObserver on the IJobScheduler service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *JobSchedulerProxy) UnregisterUserVisibleJobObserver(
 	ctx context.Context,
 	observer IUserVisibleJobObserver,
@@ -1528,9 +1528,9 @@ func (p *JobSchedulerProxy) UnregisterUserVisibleJobObserver(
 	return nil
 }
 
-// NotePendingUserRequestedAppStop calls notePendingUserRequestedAppStop on the remote Binder endpoint.
+// NotePendingUserRequestedAppStop invokes notePendingUserRequestedAppStop on the Binder endpoint and processes its reply.
 //
-// Example: call NotePendingUserRequestedAppStop on the IJobScheduler service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *JobSchedulerProxy) NotePendingUserRequestedAppStop(
 	ctx context.Context,
 	packageName string,

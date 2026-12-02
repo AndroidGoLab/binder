@@ -46,9 +46,9 @@ func (p *WwanSelectorCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IWwanSelectorCallback = (*WwanSelectorCallbackProxy)(nil)
 
-// OnRequestEmergencyNetworkScan calls onRequestEmergencyNetworkScan on the remote Binder endpoint.
+// OnRequestEmergencyNetworkScan invokes onRequestEmergencyNetworkScan on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestEmergencyNetworkScan on the IWwanSelectorCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WwanSelectorCallbackProxy) OnRequestEmergencyNetworkScan(
 	ctx context.Context,
 	preferredNetworks []int32,
@@ -140,9 +140,9 @@ func (p *WwanSelectorCallbackProxy) OnRequestEmergencyNetworkScan(
 	return _err
 }
 
-// OnDomainSelected calls onDomainSelected on the remote Binder endpoint.
+// OnDomainSelected invokes onDomainSelected on the Binder endpoint without a service reply.
 //
-// Example: call OnDomainSelected on the IWwanSelectorCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WwanSelectorCallbackProxy) OnDomainSelected(
 	ctx context.Context,
 	domain int32,
@@ -208,9 +208,9 @@ func (p *WwanSelectorCallbackProxy) OnDomainSelected(
 	return _err
 }
 
-// OnCancel calls onCancel on the remote Binder endpoint.
+// OnCancel invokes onCancel on the Binder endpoint without a service reply.
 //
-// Example: call OnCancel on the IWwanSelectorCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WwanSelectorCallbackProxy) OnCancel(
 	ctx context.Context,
 ) (_err error) {

@@ -53,9 +53,9 @@ func (p *DropBoxManagerServiceProxy) AsBinder() binder.IBinder {
 
 var _ IDropBoxManagerService = (*DropBoxManagerServiceProxy)(nil)
 
-// AddData calls addData on the remote Binder endpoint.
+// AddData invokes addData on the Binder endpoint and processes its reply.
 //
-// Example: call AddData on the IDropBoxManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DropBoxManagerServiceProxy) AddData(
 	ctx context.Context,
 	tag string,
@@ -136,9 +136,9 @@ func (p *DropBoxManagerServiceProxy) AddData(
 	return nil
 }
 
-// AddFile calls addFile on the remote Binder endpoint.
+// AddFile invokes addFile on the Binder endpoint and processes its reply.
 //
-// Example: call AddFile on the IDropBoxManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DropBoxManagerServiceProxy) AddFile(
 	ctx context.Context,
 	tag string,
@@ -219,9 +219,9 @@ func (p *DropBoxManagerServiceProxy) AddFile(
 	return nil
 }
 
-// IsTagEnabled calls isTagEnabled on the remote Binder endpoint.
+// IsTagEnabled invokes isTagEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsTagEnabled on the IDropBoxManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DropBoxManagerServiceProxy) IsTagEnabled(
 	ctx context.Context,
 	tag string,
@@ -299,9 +299,9 @@ func (p *DropBoxManagerServiceProxy) IsTagEnabled(
 	return _result, nil
 }
 
-// GetNextEntry calls getNextEntry on the remote Binder endpoint.
+// GetNextEntry invokes getNextEntry on the Binder endpoint and processes its reply.
 //
-// Example: call GetNextEntry on the IDropBoxManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DropBoxManagerServiceProxy) GetNextEntry(
 	ctx context.Context,
 	tag string,
@@ -392,9 +392,9 @@ func (p *DropBoxManagerServiceProxy) GetNextEntry(
 	return _result, nil
 }
 
-// GetNextEntryWithAttribution calls getNextEntryWithAttribution on the remote Binder endpoint.
+// GetNextEntryWithAttribution invokes getNextEntryWithAttribution on the Binder endpoint and processes its reply.
 //
-// Example: call GetNextEntryWithAttribution on the IDropBoxManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DropBoxManagerServiceProxy) GetNextEntryWithAttribution(
 	ctx context.Context,
 	tag string,

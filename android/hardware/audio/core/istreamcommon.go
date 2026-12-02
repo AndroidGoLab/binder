@@ -59,9 +59,9 @@ func (p *StreamCommonProxy) AsBinder() binder.IBinder {
 
 var _ IStreamCommon = (*StreamCommonProxy)(nil)
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the IStreamCommon service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *StreamCommonProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -130,9 +130,9 @@ func (p *StreamCommonProxy) Close(
 	return nil
 }
 
-// PrepareToClose calls prepareToClose on the remote Binder endpoint.
+// PrepareToClose invokes prepareToClose on the Binder endpoint and processes its reply.
 //
-// Example: call PrepareToClose on the IStreamCommon service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *StreamCommonProxy) PrepareToClose(
 	ctx context.Context,
 ) (_err error) {
@@ -201,9 +201,9 @@ func (p *StreamCommonProxy) PrepareToClose(
 	return nil
 }
 
-// UpdateHwAvSyncId calls updateHwAvSyncId on the remote Binder endpoint.
+// UpdateHwAvSyncId invokes updateHwAvSyncId on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateHwAvSyncId on the IStreamCommon service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *StreamCommonProxy) UpdateHwAvSyncId(
 	ctx context.Context,
 	hwAvSyncId int32,
@@ -276,9 +276,9 @@ func (p *StreamCommonProxy) UpdateHwAvSyncId(
 	return nil
 }
 
-// GetVendorParameters calls getVendorParameters on the remote Binder endpoint.
+// GetVendorParameters invokes getVendorParameters on the Binder endpoint and processes its reply.
 //
-// Example: call GetVendorParameters on the IStreamCommon service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StreamCommonProxy) GetVendorParameters(
 	ctx context.Context,
 	ids []string,
@@ -384,9 +384,9 @@ func (p *StreamCommonProxy) GetVendorParameters(
 	return _result, nil
 }
 
-// SetVendorParameters calls setVendorParameters on the remote Binder endpoint.
+// SetVendorParameters invokes setVendorParameters on the Binder endpoint and processes its reply.
 //
-// Example: call SetVendorParameters on the IStreamCommon service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *StreamCommonProxy) SetVendorParameters(
 	ctx context.Context,
 	parameters []VendorParameter,
@@ -479,9 +479,9 @@ func (p *StreamCommonProxy) SetVendorParameters(
 	return nil
 }
 
-// AddEffect calls addEffect on the remote Binder endpoint.
+// AddEffect invokes addEffect on the Binder endpoint and processes its reply.
 //
-// Example: call AddEffect on the IStreamCommon service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *StreamCommonProxy) AddEffect(
 	ctx context.Context,
 	effect audioEffect.IEffect,
@@ -566,9 +566,9 @@ func (p *StreamCommonProxy) AddEffect(
 	return nil
 }
 
-// RemoveEffect calls removeEffect on the remote Binder endpoint.
+// RemoveEffect invokes removeEffect on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveEffect on the IStreamCommon service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *StreamCommonProxy) RemoveEffect(
 	ctx context.Context,
 	effect audioEffect.IEffect,

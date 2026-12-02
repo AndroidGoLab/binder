@@ -43,9 +43,9 @@ func (p *FilterCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IFilterCallback = (*FilterCallbackProxy)(nil)
 
-// OnFilterEvent calls onFilterEvent on the remote Binder endpoint.
+// OnFilterEvent invokes onFilterEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnFilterEvent on the IFilterCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FilterCallbackProxy) OnFilterEvent(
 	ctx context.Context,
 	events []DemuxFilterEvent,
@@ -123,9 +123,9 @@ func (p *FilterCallbackProxy) OnFilterEvent(
 	return _err
 }
 
-// OnFilterStatus calls onFilterStatus on the remote Binder endpoint.
+// OnFilterStatus invokes onFilterStatus on the Binder endpoint without a service reply.
 //
-// Example: call OnFilterStatus on the IFilterCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FilterCallbackProxy) OnFilterStatus(
 	ctx context.Context,
 	status DemuxFilterStatus,

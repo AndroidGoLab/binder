@@ -40,9 +40,9 @@ func (p *ParcelFileDescriptorFactoryProxy) AsBinder() binder.IBinder {
 
 var _ IParcelFileDescriptorFactory = (*ParcelFileDescriptorFactoryProxy)(nil)
 
-// Open calls open on the remote Binder endpoint.
+// Open invokes open on the Binder endpoint and processes its reply.
 //
-// Example: call Open on the IParcelFileDescriptorFactory service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *ParcelFileDescriptorFactoryProxy) Open(
 	ctx context.Context,
 	name string,

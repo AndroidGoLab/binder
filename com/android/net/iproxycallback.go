@@ -40,9 +40,9 @@ func (p *ProxyCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IProxyCallback = (*ProxyCallbackProxy)(nil)
 
-// GetProxyPort calls getProxyPort on the remote Binder endpoint.
+// GetProxyPort invokes getProxyPort on the Binder endpoint without a service reply.
 //
-// Example: call GetProxyPort on the IProxyCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ProxyCallbackProxy) GetProxyPort(
 	ctx context.Context,
 	callback binder.IBinder,

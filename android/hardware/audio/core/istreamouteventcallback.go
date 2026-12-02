@@ -44,9 +44,9 @@ func (p *StreamOutEventCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IStreamOutEventCallback = (*StreamOutEventCallbackProxy)(nil)
 
-// OnCodecFormatChanged calls onCodecFormatChanged on the remote Binder endpoint.
+// OnCodecFormatChanged invokes onCodecFormatChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCodecFormatChanged on the IStreamOutEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StreamOutEventCallbackProxy) OnCodecFormatChanged(
 	ctx context.Context,
 	audioMetadata []byte,
@@ -116,9 +116,9 @@ func (p *StreamOutEventCallbackProxy) OnCodecFormatChanged(
 	return _err
 }
 
-// OnRecommendedLatencyModeChanged calls onRecommendedLatencyModeChanged on the remote Binder endpoint.
+// OnRecommendedLatencyModeChanged invokes onRecommendedLatencyModeChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnRecommendedLatencyModeChanged on the IStreamOutEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StreamOutEventCallbackProxy) OnRecommendedLatencyModeChanged(
 	ctx context.Context,
 	modes []common.AudioLatencyMode,

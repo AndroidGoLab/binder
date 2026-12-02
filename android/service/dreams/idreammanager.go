@@ -89,9 +89,9 @@ func (p *DreamManagerProxy) AsBinder() binder.IBinder {
 
 var _ IDreamManager = (*DreamManagerProxy)(nil)
 
-// Dream calls dream on the remote Binder endpoint.
+// Dream invokes dream on the Binder endpoint and processes its reply.
 //
-// Example: call Dream on the IDreamManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DreamManagerProxy) Dream(
 	ctx context.Context,
 ) (_err error) {
@@ -160,9 +160,9 @@ func (p *DreamManagerProxy) Dream(
 	return nil
 }
 
-// Awaken calls awaken on the remote Binder endpoint.
+// Awaken invokes awaken on the Binder endpoint and processes its reply.
 //
-// Example: call Awaken on the IDreamManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DreamManagerProxy) Awaken(
 	ctx context.Context,
 ) (_err error) {
@@ -231,9 +231,9 @@ func (p *DreamManagerProxy) Awaken(
 	return nil
 }
 
-// SetDreamComponents calls setDreamComponents on the remote Binder endpoint.
+// SetDreamComponents invokes setDreamComponents on the Binder endpoint and processes its reply.
 //
-// Example: call SetDreamComponents on the IDreamManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DreamManagerProxy) SetDreamComponents(
 	ctx context.Context,
 	componentNames []content.ComponentName,
@@ -326,9 +326,9 @@ func (p *DreamManagerProxy) SetDreamComponents(
 	return nil
 }
 
-// GetDreamComponents calls getDreamComponents on the remote Binder endpoint.
+// GetDreamComponents invokes getDreamComponents on the Binder endpoint and processes its reply.
 //
-// Example: call GetDreamComponents on the IDreamManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DreamManagerProxy) GetDreamComponents(
 	ctx context.Context,
 ) (_result []content.ComponentName, _err error) {
@@ -420,9 +420,9 @@ func (p *DreamManagerProxy) GetDreamComponents(
 	return _result, nil
 }
 
-// GetDefaultDreamComponentForUser calls getDefaultDreamComponentForUser on the remote Binder endpoint.
+// GetDefaultDreamComponentForUser invokes getDefaultDreamComponentForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultDreamComponentForUser on the IDreamManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DreamManagerProxy) GetDefaultDreamComponentForUser(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -505,9 +505,9 @@ func (p *DreamManagerProxy) GetDefaultDreamComponentForUser(
 	return _result, nil
 }
 
-// TestDream calls testDream on the remote Binder endpoint.
+// TestDream invokes testDream on the Binder endpoint and processes its reply.
 //
-// Example: call TestDream on the IDreamManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DreamManagerProxy) TestDream(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -590,9 +590,9 @@ func (p *DreamManagerProxy) TestDream(
 	return nil
 }
 
-// IsDreaming calls isDreaming on the remote Binder endpoint.
+// IsDreaming invokes isDreaming on the Binder endpoint and processes its reply.
 //
-// Example: call IsDreaming on the IDreamManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DreamManagerProxy) IsDreaming(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -666,9 +666,9 @@ func (p *DreamManagerProxy) IsDreaming(
 	return _result, nil
 }
 
-// IsDreamingOrInPreview calls isDreamingOrInPreview on the remote Binder endpoint.
+// IsDreamingOrInPreview invokes isDreamingOrInPreview on the Binder endpoint and processes its reply.
 //
-// Example: call IsDreamingOrInPreview on the IDreamManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DreamManagerProxy) IsDreamingOrInPreview(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -742,9 +742,9 @@ func (p *DreamManagerProxy) IsDreamingOrInPreview(
 	return _result, nil
 }
 
-// FinishSelf calls finishSelf on the remote Binder endpoint.
+// FinishSelf invokes finishSelf on the Binder endpoint and processes its reply.
 //
-// Example: call FinishSelf on the IDreamManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DreamManagerProxy) FinishSelf(
 	ctx context.Context,
 	token binder.IBinder,
@@ -833,9 +833,9 @@ func (p *DreamManagerProxy) FinishSelf(
 	return nil
 }
 
-// StartDozing calls startDozing on the remote Binder endpoint.
+// StartDozing invokes startDozing on the Binder endpoint and processes its reply.
 //
-// Example: call StartDozing on the IDreamManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DreamManagerProxy) StartDozing(
 	ctx context.Context,
 	token binder.IBinder,
@@ -928,9 +928,9 @@ func (p *DreamManagerProxy) StartDozing(
 	return nil
 }
 
-// StopDozing calls stopDozing on the remote Binder endpoint.
+// StopDozing invokes stopDozing on the Binder endpoint and processes its reply.
 //
-// Example: call StopDozing on the IDreamManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DreamManagerProxy) StopDozing(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1015,9 +1015,9 @@ func (p *DreamManagerProxy) StopDozing(
 	return nil
 }
 
-// ForceAmbientDisplayEnabled calls forceAmbientDisplayEnabled on the remote Binder endpoint.
+// ForceAmbientDisplayEnabled invokes forceAmbientDisplayEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call ForceAmbientDisplayEnabled on the IDreamManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DreamManagerProxy) ForceAmbientDisplayEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -1090,9 +1090,9 @@ func (p *DreamManagerProxy) ForceAmbientDisplayEnabled(
 	return nil
 }
 
-// GetDreamComponentsForUser calls getDreamComponentsForUser on the remote Binder endpoint.
+// GetDreamComponentsForUser invokes getDreamComponentsForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetDreamComponentsForUser on the IDreamManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DreamManagerProxy) GetDreamComponentsForUser(
 	ctx context.Context,
 ) (_result []content.ComponentName, _err error) {
@@ -1188,9 +1188,9 @@ func (p *DreamManagerProxy) GetDreamComponentsForUser(
 	return _result, nil
 }
 
-// SetDreamComponentsForUser calls setDreamComponentsForUser on the remote Binder endpoint.
+// SetDreamComponentsForUser invokes setDreamComponentsForUser on the Binder endpoint and processes its reply.
 //
-// Example: call SetDreamComponentsForUser on the IDreamManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DreamManagerProxy) SetDreamComponentsForUser(
 	ctx context.Context,
 	componentNames []content.ComponentName,
@@ -1287,9 +1287,9 @@ func (p *DreamManagerProxy) SetDreamComponentsForUser(
 	return nil
 }
 
-// SetSystemDreamComponent calls setSystemDreamComponent on the remote Binder endpoint.
+// SetSystemDreamComponent invokes setSystemDreamComponent on the Binder endpoint and processes its reply.
 //
-// Example: call SetSystemDreamComponent on the IDreamManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DreamManagerProxy) SetSystemDreamComponent(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -1368,9 +1368,9 @@ func (p *DreamManagerProxy) SetSystemDreamComponent(
 	return nil
 }
 
-// RegisterDreamOverlayService calls registerDreamOverlayService on the remote Binder endpoint.
+// RegisterDreamOverlayService invokes registerDreamOverlayService on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterDreamOverlayService on the IDreamManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DreamManagerProxy) RegisterDreamOverlayService(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -1449,9 +1449,9 @@ func (p *DreamManagerProxy) RegisterDreamOverlayService(
 	return nil
 }
 
-// StartDreamActivity calls startDreamActivity on the remote Binder endpoint.
+// StartDreamActivity invokes startDreamActivity on the Binder endpoint and processes its reply.
 //
-// Example: call StartDreamActivity on the IDreamManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DreamManagerProxy) StartDreamActivity(
 	ctx context.Context,
 	intent content.Intent,

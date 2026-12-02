@@ -58,9 +58,9 @@ func (p *RemotelyProvisionedComponentProxy) AsBinder() binder.IBinder {
 
 var _ IRemotelyProvisionedComponent = (*RemotelyProvisionedComponentProxy)(nil)
 
-// GetHardwareInfo calls getHardwareInfo on the remote Binder endpoint.
+// GetHardwareInfo invokes getHardwareInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetHardwareInfo on the IRemotelyProvisionedComponent service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RemotelyProvisionedComponentProxy) GetHardwareInfo(
 	ctx context.Context,
 ) (_result RpcHardwareInfo, _err error) {
@@ -139,9 +139,9 @@ func (p *RemotelyProvisionedComponentProxy) GetHardwareInfo(
 	return _result, nil
 }
 
-// GenerateEcdsaP256KeyPair calls generateEcdsaP256KeyPair on the remote Binder endpoint.
+// GenerateEcdsaP256KeyPair invokes generateEcdsaP256KeyPair on the Binder endpoint and processes its reply.
 //
-// Example: call GenerateEcdsaP256KeyPair on the IRemotelyProvisionedComponent service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 	ctx context.Context,
 	testMode bool,
@@ -250,9 +250,9 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 	return _result, _outMacedPublicKey, nil
 }
 
-// GenerateCertificateRequest calls generateCertificateRequest on the remote Binder endpoint.
+// GenerateCertificateRequest invokes generateCertificateRequest on the Binder endpoint and processes its reply.
 //
-// Example: call GenerateCertificateRequest on the IRemotelyProvisionedComponent service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 	ctx context.Context,
 	testMode bool,
@@ -429,9 +429,9 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 	return _result, _outDeviceInfo, _outProtectedData, nil
 }
 
-// GenerateCertificateRequestV2 calls generateCertificateRequestV2 on the remote Binder endpoint.
+// GenerateCertificateRequestV2 invokes generateCertificateRequestV2 on the Binder endpoint and processes its reply.
 //
-// Example: call GenerateCertificateRequestV2 on the IRemotelyProvisionedComponent service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequestV2(
 	ctx context.Context,
 	keysToSign []MacedPublicKey,

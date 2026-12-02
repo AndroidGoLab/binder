@@ -120,9 +120,9 @@ func (p *BluetoothHeadsetClientProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothHeadsetClient = (*BluetoothHeadsetClientProxy)(nil)
 
-// Connect calls connect on the remote Binder endpoint.
+// Connect invokes connect on the Binder endpoint and processes its reply.
 //
-// Example: call Connect on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) Connect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -224,9 +224,9 @@ func (p *BluetoothHeadsetClientProxy) Connect(
 	return _result, nil
 }
 
-// Disconnect calls disconnect on the remote Binder endpoint.
+// Disconnect invokes disconnect on the Binder endpoint and processes its reply.
 //
-// Example: call Disconnect on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) Disconnect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -328,9 +328,9 @@ func (p *BluetoothHeadsetClientProxy) Disconnect(
 	return _result, nil
 }
 
-// GetConnectedDevices calls getConnectedDevices on the remote Binder endpoint.
+// GetConnectedDevices invokes getConnectedDevices on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectedDevices on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -440,9 +440,9 @@ func (p *BluetoothHeadsetClientProxy) GetConnectedDevices(
 	return _result, nil
 }
 
-// GetDevicesMatchingConnectionStates calls getDevicesMatchingConnectionStates on the remote Binder endpoint.
+// GetDevicesMatchingConnectionStates invokes getDevicesMatchingConnectionStates on the Binder endpoint and processes its reply.
 //
-// Example: call GetDevicesMatchingConnectionStates on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
@@ -570,9 +570,9 @@ func (p *BluetoothHeadsetClientProxy) GetDevicesMatchingConnectionStates(
 	return _result, nil
 }
 
-// GetConnectionState calls getConnectionState on the remote Binder endpoint.
+// GetConnectionState invokes getConnectionState on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectionState on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) GetConnectionState(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -674,9 +674,9 @@ func (p *BluetoothHeadsetClientProxy) GetConnectionState(
 	return _result, nil
 }
 
-// SetConnectionPolicy calls setConnectionPolicy on the remote Binder endpoint.
+// SetConnectionPolicy invokes setConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetConnectionPolicy on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) SetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -782,9 +782,9 @@ func (p *BluetoothHeadsetClientProxy) SetConnectionPolicy(
 	return _result, nil
 }
 
-// GetConnectionPolicy calls getConnectionPolicy on the remote Binder endpoint.
+// GetConnectionPolicy invokes getConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectionPolicy on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) GetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -886,9 +886,9 @@ func (p *BluetoothHeadsetClientProxy) GetConnectionPolicy(
 	return _result, nil
 }
 
-// StartVoiceRecognition calls startVoiceRecognition on the remote Binder endpoint.
+// StartVoiceRecognition invokes startVoiceRecognition on the Binder endpoint and processes its reply.
 //
-// Example: call StartVoiceRecognition on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) StartVoiceRecognition(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -990,9 +990,9 @@ func (p *BluetoothHeadsetClientProxy) StartVoiceRecognition(
 	return _result, nil
 }
 
-// StopVoiceRecognition calls stopVoiceRecognition on the remote Binder endpoint.
+// StopVoiceRecognition invokes stopVoiceRecognition on the Binder endpoint and processes its reply.
 //
-// Example: call StopVoiceRecognition on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) StopVoiceRecognition(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1094,9 +1094,9 @@ func (p *BluetoothHeadsetClientProxy) StopVoiceRecognition(
 	return _result, nil
 }
 
-// GetCurrentCalls calls getCurrentCalls on the remote Binder endpoint.
+// GetCurrentCalls invokes getCurrentCalls on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentCalls on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) GetCurrentCalls(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1216,9 +1216,9 @@ func (p *BluetoothHeadsetClientProxy) GetCurrentCalls(
 	return _result, nil
 }
 
-// GetCurrentAgEvents calls getCurrentAgEvents on the remote Binder endpoint.
+// GetCurrentAgEvents invokes getCurrentAgEvents on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentAgEvents on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) GetCurrentAgEvents(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1325,9 +1325,9 @@ func (p *BluetoothHeadsetClientProxy) GetCurrentAgEvents(
 	return _result, nil
 }
 
-// AcceptCall calls acceptCall on the remote Binder endpoint.
+// AcceptCall invokes acceptCall on the Binder endpoint and processes its reply.
 //
-// Example: call AcceptCall on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) AcceptCall(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1433,9 +1433,9 @@ func (p *BluetoothHeadsetClientProxy) AcceptCall(
 	return _result, nil
 }
 
-// HoldCall calls holdCall on the remote Binder endpoint.
+// HoldCall invokes holdCall on the Binder endpoint and processes its reply.
 //
-// Example: call HoldCall on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) HoldCall(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1537,9 +1537,9 @@ func (p *BluetoothHeadsetClientProxy) HoldCall(
 	return _result, nil
 }
 
-// RejectCall calls rejectCall on the remote Binder endpoint.
+// RejectCall invokes rejectCall on the Binder endpoint and processes its reply.
 //
-// Example: call RejectCall on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) RejectCall(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1641,9 +1641,9 @@ func (p *BluetoothHeadsetClientProxy) RejectCall(
 	return _result, nil
 }
 
-// TerminateCall calls terminateCall on the remote Binder endpoint.
+// TerminateCall invokes terminateCall on the Binder endpoint and processes its reply.
 //
-// Example: call TerminateCall on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) TerminateCall(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1755,9 +1755,9 @@ func (p *BluetoothHeadsetClientProxy) TerminateCall(
 	return _result, nil
 }
 
-// EnterPrivateMode calls enterPrivateMode on the remote Binder endpoint.
+// EnterPrivateMode invokes enterPrivateMode on the Binder endpoint and processes its reply.
 //
-// Example: call EnterPrivateMode on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) EnterPrivateMode(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1863,9 +1863,9 @@ func (p *BluetoothHeadsetClientProxy) EnterPrivateMode(
 	return _result, nil
 }
 
-// ExplicitCallTransfer calls explicitCallTransfer on the remote Binder endpoint.
+// ExplicitCallTransfer invokes explicitCallTransfer on the Binder endpoint and processes its reply.
 //
-// Example: call ExplicitCallTransfer on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) ExplicitCallTransfer(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1967,9 +1967,9 @@ func (p *BluetoothHeadsetClientProxy) ExplicitCallTransfer(
 	return _result, nil
 }
 
-// Dial calls dial on the remote Binder endpoint.
+// Dial invokes dial on the Binder endpoint and processes its reply.
 //
-// Example: call Dial on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) Dial(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -2080,9 +2080,9 @@ func (p *BluetoothHeadsetClientProxy) Dial(
 	return _result, nil
 }
 
-// SendDTMF calls sendDTMF on the remote Binder endpoint.
+// SendDTMF invokes sendDTMF on the Binder endpoint and processes its reply.
 //
-// Example: call SendDTMF on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) SendDTMF(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -2188,9 +2188,9 @@ func (p *BluetoothHeadsetClientProxy) SendDTMF(
 	return _result, nil
 }
 
-// GetLastVoiceTagNumber calls getLastVoiceTagNumber on the remote Binder endpoint.
+// GetLastVoiceTagNumber invokes getLastVoiceTagNumber on the Binder endpoint and processes its reply.
 //
-// Example: call GetLastVoiceTagNumber on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) GetLastVoiceTagNumber(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -2292,9 +2292,9 @@ func (p *BluetoothHeadsetClientProxy) GetLastVoiceTagNumber(
 	return _result, nil
 }
 
-// GetAudioState calls getAudioState on the remote Binder endpoint.
+// GetAudioState invokes getAudioState on the Binder endpoint and processes its reply.
 //
-// Example: call GetAudioState on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) GetAudioState(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -2396,9 +2396,9 @@ func (p *BluetoothHeadsetClientProxy) GetAudioState(
 	return _result, nil
 }
 
-// ConnectAudio calls connectAudio on the remote Binder endpoint.
+// ConnectAudio invokes connectAudio on the Binder endpoint and processes its reply.
 //
-// Example: call ConnectAudio on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) ConnectAudio(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -2500,9 +2500,9 @@ func (p *BluetoothHeadsetClientProxy) ConnectAudio(
 	return _result, nil
 }
 
-// DisconnectAudio calls disconnectAudio on the remote Binder endpoint.
+// DisconnectAudio invokes disconnectAudio on the Binder endpoint and processes its reply.
 //
-// Example: call DisconnectAudio on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) DisconnectAudio(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -2604,9 +2604,9 @@ func (p *BluetoothHeadsetClientProxy) DisconnectAudio(
 	return _result, nil
 }
 
-// SetAudioRouteAllowed calls setAudioRouteAllowed on the remote Binder endpoint.
+// SetAudioRouteAllowed invokes setAudioRouteAllowed on the Binder endpoint and processes its reply.
 //
-// Example: call SetAudioRouteAllowed on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothHeadsetClientProxy) SetAudioRouteAllowed(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -2707,9 +2707,9 @@ func (p *BluetoothHeadsetClientProxy) SetAudioRouteAllowed(
 	return nil
 }
 
-// GetAudioRouteAllowed calls getAudioRouteAllowed on the remote Binder endpoint.
+// GetAudioRouteAllowed invokes getAudioRouteAllowed on the Binder endpoint and processes its reply.
 //
-// Example: call GetAudioRouteAllowed on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) GetAudioRouteAllowed(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -2811,9 +2811,9 @@ func (p *BluetoothHeadsetClientProxy) GetAudioRouteAllowed(
 	return _result, nil
 }
 
-// SendVendorAtCommand calls sendVendorAtCommand on the remote Binder endpoint.
+// SendVendorAtCommand invokes sendVendorAtCommand on the Binder endpoint and processes its reply.
 //
-// Example: call SendVendorAtCommand on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) SendVendorAtCommand(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -2923,9 +2923,9 @@ func (p *BluetoothHeadsetClientProxy) SendVendorAtCommand(
 	return _result, nil
 }
 
-// GetCurrentAgFeatures calls getCurrentAgFeatures on the remote Binder endpoint.
+// GetCurrentAgFeatures invokes getCurrentAgFeatures on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentAgFeatures on the IBluetoothHeadsetClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHeadsetClientProxy) GetCurrentAgFeatures(
 	ctx context.Context,
 	device BluetoothDevice,

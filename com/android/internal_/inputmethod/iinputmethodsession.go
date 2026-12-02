@@ -73,9 +73,9 @@ func (p *InputMethodSessionProxy) AsBinder() binder.IBinder {
 
 var _ IInputMethodSession = (*InputMethodSessionProxy)(nil)
 
-// UpdateExtractedText calls updateExtractedText on the remote Binder endpoint.
+// UpdateExtractedText invokes updateExtractedText on the Binder endpoint without a service reply.
 //
-// Example: call UpdateExtractedText on the IInputMethodSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodSessionProxy) UpdateExtractedText(
 	ctx context.Context,
 	token int32,
@@ -147,9 +147,9 @@ func (p *InputMethodSessionProxy) UpdateExtractedText(
 	return _err
 }
 
-// UpdateSelection calls updateSelection on the remote Binder endpoint.
+// UpdateSelection invokes updateSelection on the Binder endpoint without a service reply.
 //
-// Example: call UpdateSelection on the IInputMethodSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodSessionProxy) UpdateSelection(
 	ctx context.Context,
 	oldSelStart int32,
@@ -231,9 +231,9 @@ func (p *InputMethodSessionProxy) UpdateSelection(
 	return _err
 }
 
-// ViewClicked calls viewClicked on the remote Binder endpoint.
+// ViewClicked invokes viewClicked on the Binder endpoint without a service reply.
 //
-// Example: call ViewClicked on the IInputMethodSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodSessionProxy) ViewClicked(
 	ctx context.Context,
 	focusChanged bool,
@@ -295,9 +295,9 @@ func (p *InputMethodSessionProxy) ViewClicked(
 	return _err
 }
 
-// UpdateCursor calls updateCursor on the remote Binder endpoint.
+// UpdateCursor invokes updateCursor on the Binder endpoint without a service reply.
 //
-// Example: call UpdateCursor on the IInputMethodSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodSessionProxy) UpdateCursor(
 	ctx context.Context,
 	newCursor graphics.Rect,
@@ -365,9 +365,9 @@ func (p *InputMethodSessionProxy) UpdateCursor(
 	return _err
 }
 
-// DisplayCompletions calls displayCompletions on the remote Binder endpoint.
+// DisplayCompletions invokes displayCompletions on the Binder endpoint without a service reply.
 //
-// Example: call DisplayCompletions on the IInputMethodSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodSessionProxy) DisplayCompletions(
 	ctx context.Context,
 	completions []viewInputmethod.CompletionInfo,
@@ -449,9 +449,9 @@ func (p *InputMethodSessionProxy) DisplayCompletions(
 	return _err
 }
 
-// AppPrivateCommand calls appPrivateCommand on the remote Binder endpoint.
+// AppPrivateCommand invokes appPrivateCommand on the Binder endpoint without a service reply.
 //
-// Example: call AppPrivateCommand on the IInputMethodSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodSessionProxy) AppPrivateCommand(
 	ctx context.Context,
 	action string,
@@ -523,9 +523,9 @@ func (p *InputMethodSessionProxy) AppPrivateCommand(
 	return _err
 }
 
-// FinishSession calls finishSession on the remote Binder endpoint.
+// FinishSession invokes finishSession on the Binder endpoint without a service reply.
 //
-// Example: call FinishSession on the IInputMethodSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodSessionProxy) FinishSession(
 	ctx context.Context,
 ) (_err error) {
@@ -583,9 +583,9 @@ func (p *InputMethodSessionProxy) FinishSession(
 	return _err
 }
 
-// UpdateCursorAnchorInfo calls updateCursorAnchorInfo on the remote Binder endpoint.
+// UpdateCursorAnchorInfo invokes updateCursorAnchorInfo on the Binder endpoint without a service reply.
 //
-// Example: call UpdateCursorAnchorInfo on the IInputMethodSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodSessionProxy) UpdateCursorAnchorInfo(
 	ctx context.Context,
 	cursorAnchorInfo viewInputmethod.CursorAnchorInfo,
@@ -653,9 +653,9 @@ func (p *InputMethodSessionProxy) UpdateCursorAnchorInfo(
 	return _err
 }
 
-// RemoveImeSurface calls removeImeSurface on the remote Binder endpoint.
+// RemoveImeSurface invokes removeImeSurface on the Binder endpoint without a service reply.
 //
-// Example: call RemoveImeSurface on the IInputMethodSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodSessionProxy) RemoveImeSurface(
 	ctx context.Context,
 ) (_err error) {
@@ -713,9 +713,9 @@ func (p *InputMethodSessionProxy) RemoveImeSurface(
 	return _err
 }
 
-// FinishInput calls finishInput on the remote Binder endpoint.
+// FinishInput invokes finishInput on the Binder endpoint without a service reply.
 //
-// Example: call FinishInput on the IInputMethodSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodSessionProxy) FinishInput(
 	ctx context.Context,
 ) (_err error) {
@@ -773,9 +773,9 @@ func (p *InputMethodSessionProxy) FinishInput(
 	return _err
 }
 
-// InvalidateInput calls invalidateInput on the remote Binder endpoint.
+// InvalidateInput invokes invalidateInput on the Binder endpoint without a service reply.
 //
-// Example: call InvalidateInput on the IInputMethodSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodSessionProxy) InvalidateInput(
 	ctx context.Context,
 	editorInfo viewInputmethod.EditorInfo,

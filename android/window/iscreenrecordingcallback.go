@@ -40,9 +40,9 @@ func (p *ScreenRecordingCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IScreenRecordingCallback = (*ScreenRecordingCallbackProxy)(nil)
 
-// OnScreenRecordingStateChanged calls onScreenRecordingStateChanged on the remote Binder endpoint.
+// OnScreenRecordingStateChanged invokes onScreenRecordingStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnScreenRecordingStateChanged on the IScreenRecordingCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ScreenRecordingCallbackProxy) OnScreenRecordingStateChanged(
 	ctx context.Context,
 	visibleInScreenRecording bool,

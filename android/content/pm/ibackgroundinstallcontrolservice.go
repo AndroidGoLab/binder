@@ -47,9 +47,9 @@ func (p *BackgroundInstallControlServiceProxy) AsBinder() binder.IBinder {
 
 var _ IBackgroundInstallControlService = (*BackgroundInstallControlServiceProxy)(nil)
 
-// GetBackgroundInstalledPackages calls getBackgroundInstalledPackages on the remote Binder endpoint.
+// GetBackgroundInstalledPackages invokes getBackgroundInstalledPackages on the Binder endpoint and processes its reply.
 //
-// Example: call GetBackgroundInstalledPackages on the IBackgroundInstallControlService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BackgroundInstallControlServiceProxy) GetBackgroundInstalledPackages(
 	ctx context.Context,
 	flags int64,
@@ -136,9 +136,9 @@ func (p *BackgroundInstallControlServiceProxy) GetBackgroundInstalledPackages(
 	return _result, nil
 }
 
-// RegisterBackgroundInstallCallback calls registerBackgroundInstallCallback on the remote Binder endpoint.
+// RegisterBackgroundInstallCallback invokes registerBackgroundInstallCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterBackgroundInstallCallback on the IBackgroundInstallControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BackgroundInstallControlServiceProxy) RegisterBackgroundInstallCallback(
 	ctx context.Context,
 	callback os.IRemoteCallback,
@@ -223,9 +223,9 @@ func (p *BackgroundInstallControlServiceProxy) RegisterBackgroundInstallCallback
 	return nil
 }
 
-// UnregisterBackgroundInstallCallback calls unregisterBackgroundInstallCallback on the remote Binder endpoint.
+// UnregisterBackgroundInstallCallback invokes unregisterBackgroundInstallCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterBackgroundInstallCallback on the IBackgroundInstallControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BackgroundInstallControlServiceProxy) UnregisterBackgroundInstallCallback(
 	ctx context.Context,
 	callback os.IRemoteCallback,

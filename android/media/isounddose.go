@@ -70,9 +70,9 @@ func (p *SoundDoseProxy) AsBinder() binder.IBinder {
 
 var _ ISoundDose = (*SoundDoseProxy)(nil)
 
-// SetOutputRs2UpperBound calls setOutputRs2UpperBound on the remote Binder endpoint.
+// SetOutputRs2UpperBound invokes setOutputRs2UpperBound on the Binder endpoint without a service reply.
 //
-// Example: call SetOutputRs2UpperBound on the ISoundDose service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundDoseProxy) SetOutputRs2UpperBound(
 	ctx context.Context,
 	rs2Value float32,
@@ -134,9 +134,9 @@ func (p *SoundDoseProxy) SetOutputRs2UpperBound(
 	return _err
 }
 
-// ResetCsd calls resetCsd on the remote Binder endpoint.
+// ResetCsd invokes resetCsd on the Binder endpoint without a service reply.
 //
-// Example: call ResetCsd on the ISoundDose service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundDoseProxy) ResetCsd(
 	ctx context.Context,
 	currentCsd float32,
@@ -218,9 +218,9 @@ func (p *SoundDoseProxy) ResetCsd(
 	return _err
 }
 
-// UpdateAttenuation calls updateAttenuation on the remote Binder endpoint.
+// UpdateAttenuation invokes updateAttenuation on the Binder endpoint without a service reply.
 //
-// Example: call UpdateAttenuation on the ISoundDose service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundDoseProxy) UpdateAttenuation(
 	ctx context.Context,
 	attenuationDB float32,
@@ -286,9 +286,9 @@ func (p *SoundDoseProxy) UpdateAttenuation(
 	return _err
 }
 
-// SetCsdEnabled calls setCsdEnabled on the remote Binder endpoint.
+// SetCsdEnabled invokes setCsdEnabled on the Binder endpoint without a service reply.
 //
-// Example: call SetCsdEnabled on the ISoundDose service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundDoseProxy) SetCsdEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -350,9 +350,9 @@ func (p *SoundDoseProxy) SetCsdEnabled(
 	return _err
 }
 
-// InitCachedAudioDeviceCategories calls initCachedAudioDeviceCategories on the remote Binder endpoint.
+// InitCachedAudioDeviceCategories invokes initCachedAudioDeviceCategories on the Binder endpoint without a service reply.
 //
-// Example: call InitCachedAudioDeviceCategories on the ISoundDose service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundDoseProxy) InitCachedAudioDeviceCategories(
 	ctx context.Context,
 	audioDevices []ISoundDoseAudioDeviceCategory,
@@ -430,9 +430,9 @@ func (p *SoundDoseProxy) InitCachedAudioDeviceCategories(
 	return _err
 }
 
-// SetAudioDeviceCategory calls setAudioDeviceCategory on the remote Binder endpoint.
+// SetAudioDeviceCategory invokes setAudioDeviceCategory on the Binder endpoint without a service reply.
 //
-// Example: call SetAudioDeviceCategory on the ISoundDose service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundDoseProxy) SetAudioDeviceCategory(
 	ctx context.Context,
 	audioDevice ISoundDoseAudioDeviceCategory,
@@ -500,9 +500,9 @@ func (p *SoundDoseProxy) SetAudioDeviceCategory(
 	return _err
 }
 
-// GetOutputRs2UpperBound calls getOutputRs2UpperBound on the remote Binder endpoint.
+// GetOutputRs2UpperBound invokes getOutputRs2UpperBound on the Binder endpoint and processes its reply.
 //
-// Example: call GetOutputRs2UpperBound on the ISoundDose service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SoundDoseProxy) GetOutputRs2UpperBound(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -576,9 +576,9 @@ func (p *SoundDoseProxy) GetOutputRs2UpperBound(
 	return _result, nil
 }
 
-// GetCsd calls getCsd on the remote Binder endpoint.
+// GetCsd invokes getCsd on the Binder endpoint and processes its reply.
 //
-// Example: call GetCsd on the ISoundDose service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SoundDoseProxy) GetCsd(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -652,9 +652,9 @@ func (p *SoundDoseProxy) GetCsd(
 	return _result, nil
 }
 
-// IsSoundDoseHalSupported calls isSoundDoseHalSupported on the remote Binder endpoint.
+// IsSoundDoseHalSupported invokes isSoundDoseHalSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsSoundDoseHalSupported on the ISoundDose service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SoundDoseProxy) IsSoundDoseHalSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -728,9 +728,9 @@ func (p *SoundDoseProxy) IsSoundDoseHalSupported(
 	return _result, nil
 }
 
-// ForceUseFrameworkMel calls forceUseFrameworkMel on the remote Binder endpoint.
+// ForceUseFrameworkMel invokes forceUseFrameworkMel on the Binder endpoint without a service reply.
 //
-// Example: call ForceUseFrameworkMel on the ISoundDose service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundDoseProxy) ForceUseFrameworkMel(
 	ctx context.Context,
 	useFrameworkMel bool,
@@ -792,9 +792,9 @@ func (p *SoundDoseProxy) ForceUseFrameworkMel(
 	return _err
 }
 
-// ForceComputeCsdOnAllDevices calls forceComputeCsdOnAllDevices on the remote Binder endpoint.
+// ForceComputeCsdOnAllDevices invokes forceComputeCsdOnAllDevices on the Binder endpoint without a service reply.
 //
-// Example: call ForceComputeCsdOnAllDevices on the ISoundDose service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundDoseProxy) ForceComputeCsdOnAllDevices(
 	ctx context.Context,
 	computeCsdOnAllDevices bool,

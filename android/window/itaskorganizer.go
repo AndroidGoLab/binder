@@ -66,9 +66,9 @@ func (p *TaskOrganizerProxy) AsBinder() binder.IBinder {
 
 var _ ITaskOrganizer = (*TaskOrganizerProxy)(nil)
 
-// AddStartingWindow calls addStartingWindow on the remote Binder endpoint.
+// AddStartingWindow invokes addStartingWindow on the Binder endpoint without a service reply.
 //
-// Example: call AddStartingWindow on the ITaskOrganizer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskOrganizerProxy) AddStartingWindow(
 	ctx context.Context,
 	info StartingWindowInfo,
@@ -136,9 +136,9 @@ func (p *TaskOrganizerProxy) AddStartingWindow(
 	return _err
 }
 
-// RemoveStartingWindow calls removeStartingWindow on the remote Binder endpoint.
+// RemoveStartingWindow invokes removeStartingWindow on the Binder endpoint without a service reply.
 //
-// Example: call RemoveStartingWindow on the ITaskOrganizer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskOrganizerProxy) RemoveStartingWindow(
 	ctx context.Context,
 	removalInfo StartingWindowRemovalInfo,
@@ -206,9 +206,9 @@ func (p *TaskOrganizerProxy) RemoveStartingWindow(
 	return _err
 }
 
-// CopySplashScreenView calls copySplashScreenView on the remote Binder endpoint.
+// CopySplashScreenView invokes copySplashScreenView on the Binder endpoint without a service reply.
 //
-// Example: call CopySplashScreenView on the ITaskOrganizer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskOrganizerProxy) CopySplashScreenView(
 	ctx context.Context,
 	taskId int32,
@@ -270,9 +270,9 @@ func (p *TaskOrganizerProxy) CopySplashScreenView(
 	return _err
 }
 
-// OnAppSplashScreenViewRemoved calls onAppSplashScreenViewRemoved on the remote Binder endpoint.
+// OnAppSplashScreenViewRemoved invokes onAppSplashScreenViewRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnAppSplashScreenViewRemoved on the ITaskOrganizer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskOrganizerProxy) OnAppSplashScreenViewRemoved(
 	ctx context.Context,
 	taskId int32,
@@ -334,9 +334,9 @@ func (p *TaskOrganizerProxy) OnAppSplashScreenViewRemoved(
 	return _err
 }
 
-// OnTaskAppeared calls onTaskAppeared on the remote Binder endpoint.
+// OnTaskAppeared invokes onTaskAppeared on the Binder endpoint without a service reply.
 //
-// Example: call OnTaskAppeared on the ITaskOrganizer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskOrganizerProxy) OnTaskAppeared(
 	ctx context.Context,
 	taskInfo types.ActivityManagerRunningTaskInfo,
@@ -414,9 +414,9 @@ func (p *TaskOrganizerProxy) OnTaskAppeared(
 	return _err
 }
 
-// OnTaskVanished calls onTaskVanished on the remote Binder endpoint.
+// OnTaskVanished invokes onTaskVanished on the Binder endpoint without a service reply.
 //
-// Example: call OnTaskVanished on the ITaskOrganizer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskOrganizerProxy) OnTaskVanished(
 	ctx context.Context,
 	taskInfo types.ActivityManagerRunningTaskInfo,
@@ -484,9 +484,9 @@ func (p *TaskOrganizerProxy) OnTaskVanished(
 	return _err
 }
 
-// OnTaskInfoChanged calls onTaskInfoChanged on the remote Binder endpoint.
+// OnTaskInfoChanged invokes onTaskInfoChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTaskInfoChanged on the ITaskOrganizer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskOrganizerProxy) OnTaskInfoChanged(
 	ctx context.Context,
 	taskInfo types.ActivityManagerRunningTaskInfo,
@@ -554,9 +554,9 @@ func (p *TaskOrganizerProxy) OnTaskInfoChanged(
 	return _err
 }
 
-// OnBackPressedOnTaskRoot calls onBackPressedOnTaskRoot on the remote Binder endpoint.
+// OnBackPressedOnTaskRoot invokes onBackPressedOnTaskRoot on the Binder endpoint without a service reply.
 //
-// Example: call OnBackPressedOnTaskRoot on the ITaskOrganizer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskOrganizerProxy) OnBackPressedOnTaskRoot(
 	ctx context.Context,
 	taskInfo types.ActivityManagerRunningTaskInfo,
@@ -624,9 +624,9 @@ func (p *TaskOrganizerProxy) OnBackPressedOnTaskRoot(
 	return _err
 }
 
-// OnImeDrawnOnTask calls onImeDrawnOnTask on the remote Binder endpoint.
+// OnImeDrawnOnTask invokes onImeDrawnOnTask on the Binder endpoint without a service reply.
 //
-// Example: call OnImeDrawnOnTask on the ITaskOrganizer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskOrganizerProxy) OnImeDrawnOnTask(
 	ctx context.Context,
 	taskId int32,

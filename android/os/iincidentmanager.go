@@ -67,9 +67,9 @@ func (p *IncidentManagerProxy) AsBinder() binder.IBinder {
 
 var _ IIncidentManager = (*IncidentManagerProxy)(nil)
 
-// ReportIncident calls reportIncident on the remote Binder endpoint.
+// ReportIncident invokes reportIncident on the Binder endpoint without a service reply.
 //
-// Example: call ReportIncident on the IIncidentManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *IncidentManagerProxy) ReportIncident(
 	ctx context.Context,
 	args IncidentReportArgs,
@@ -137,9 +137,9 @@ func (p *IncidentManagerProxy) ReportIncident(
 	return _err
 }
 
-// ReportIncidentToStream calls reportIncidentToStream on the remote Binder endpoint.
+// ReportIncidentToStream invokes reportIncidentToStream on the Binder endpoint without a service reply.
 //
-// Example: call ReportIncidentToStream on the IIncidentManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *IncidentManagerProxy) ReportIncidentToStream(
 	ctx context.Context,
 	args IncidentReportArgs,
@@ -219,9 +219,9 @@ func (p *IncidentManagerProxy) ReportIncidentToStream(
 	return _err
 }
 
-// ReportIncidentToDumpstate calls reportIncidentToDumpstate on the remote Binder endpoint.
+// ReportIncidentToDumpstate invokes reportIncidentToDumpstate on the Binder endpoint without a service reply.
 //
-// Example: call ReportIncidentToDumpstate on the IIncidentManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *IncidentManagerProxy) ReportIncidentToDumpstate(
 	ctx context.Context,
 	stream int32,
@@ -291,9 +291,9 @@ func (p *IncidentManagerProxy) ReportIncidentToDumpstate(
 	return _err
 }
 
-// RegisterSection calls registerSection on the remote Binder endpoint.
+// RegisterSection invokes registerSection on the Binder endpoint without a service reply.
 //
-// Example: call RegisterSection on the IIncidentManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *IncidentManagerProxy) RegisterSection(
 	ctx context.Context,
 	id int32,
@@ -367,9 +367,9 @@ func (p *IncidentManagerProxy) RegisterSection(
 	return _err
 }
 
-// UnregisterSection calls unregisterSection on the remote Binder endpoint.
+// UnregisterSection invokes unregisterSection on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterSection on the IIncidentManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *IncidentManagerProxy) UnregisterSection(
 	ctx context.Context,
 	id int32,
@@ -431,9 +431,9 @@ func (p *IncidentManagerProxy) UnregisterSection(
 	return _err
 }
 
-// SystemRunning calls systemRunning on the remote Binder endpoint.
+// SystemRunning invokes systemRunning on the Binder endpoint without a service reply.
 //
-// Example: call SystemRunning on the IIncidentManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *IncidentManagerProxy) SystemRunning(
 	ctx context.Context,
 ) (_err error) {
@@ -491,9 +491,9 @@ func (p *IncidentManagerProxy) SystemRunning(
 	return _err
 }
 
-// GetIncidentReportList calls getIncidentReportList on the remote Binder endpoint.
+// GetIncidentReportList invokes getIncidentReportList on the Binder endpoint and processes its reply.
 //
-// Example: call GetIncidentReportList on the IIncidentManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncidentManagerProxy) GetIncidentReportList(
 	ctx context.Context,
 	pkg string,
@@ -588,9 +588,9 @@ func (p *IncidentManagerProxy) GetIncidentReportList(
 	return _result, nil
 }
 
-// GetIncidentReport calls getIncidentReport on the remote Binder endpoint.
+// GetIncidentReport invokes getIncidentReport on the Binder endpoint and processes its reply.
 //
-// Example: call GetIncidentReport on the IIncidentManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncidentManagerProxy) GetIncidentReport(
 	ctx context.Context,
 	pkg string,
@@ -681,9 +681,9 @@ func (p *IncidentManagerProxy) GetIncidentReport(
 	return _result, nil
 }
 
-// DeleteIncidentReports calls deleteIncidentReports on the remote Binder endpoint.
+// DeleteIncidentReports invokes deleteIncidentReports on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteIncidentReports on the IIncidentManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IncidentManagerProxy) DeleteIncidentReports(
 	ctx context.Context,
 	pkg string,
@@ -764,9 +764,9 @@ func (p *IncidentManagerProxy) DeleteIncidentReports(
 	return nil
 }
 
-// DeleteAllIncidentReports calls deleteAllIncidentReports on the remote Binder endpoint.
+// DeleteAllIncidentReports invokes deleteAllIncidentReports on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteAllIncidentReports on the IIncidentManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IncidentManagerProxy) DeleteAllIncidentReports(
 	ctx context.Context,
 	pkg string,

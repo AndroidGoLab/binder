@@ -66,9 +66,9 @@ func (p *TunerDvrProxy) AsBinder() binder.IBinder {
 
 var _ ITunerDvr = (*TunerDvrProxy)(nil)
 
-// GetQueueDesc calls getQueueDesc on the remote Binder endpoint.
+// GetQueueDesc invokes getQueueDesc on the Binder endpoint and processes its reply.
 //
-// Example: call GetQueueDesc on the ITunerDvr service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerDvrProxy) GetQueueDesc(
 	ctx context.Context,
 ) (_result fmq.MQDescriptor, _err error) {
@@ -147,9 +147,9 @@ func (p *TunerDvrProxy) GetQueueDesc(
 	return _result, nil
 }
 
-// Configure calls configure on the remote Binder endpoint.
+// Configure invokes configure on the Binder endpoint and processes its reply.
 //
-// Example: call Configure on the ITunerDvr service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerDvrProxy) Configure(
 	ctx context.Context,
 	settings tvTuner.DvrSettings,
@@ -228,9 +228,9 @@ func (p *TunerDvrProxy) Configure(
 	return nil
 }
 
-// AttachFilter calls attachFilter on the remote Binder endpoint.
+// AttachFilter invokes attachFilter on the Binder endpoint and processes its reply.
 //
-// Example: call AttachFilter on the ITunerDvr service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerDvrProxy) AttachFilter(
 	ctx context.Context,
 	filter ITunerFilter,
@@ -315,9 +315,9 @@ func (p *TunerDvrProxy) AttachFilter(
 	return nil
 }
 
-// DetachFilter calls detachFilter on the remote Binder endpoint.
+// DetachFilter invokes detachFilter on the Binder endpoint and processes its reply.
 //
-// Example: call DetachFilter on the ITunerDvr service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerDvrProxy) DetachFilter(
 	ctx context.Context,
 	filter ITunerFilter,
@@ -402,9 +402,9 @@ func (p *TunerDvrProxy) DetachFilter(
 	return nil
 }
 
-// Start calls start on the remote Binder endpoint.
+// Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: call Start on the ITunerDvr service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerDvrProxy) Start(
 	ctx context.Context,
 ) (_err error) {
@@ -473,9 +473,9 @@ func (p *TunerDvrProxy) Start(
 	return nil
 }
 
-// Stop calls stop on the remote Binder endpoint.
+// Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: call Stop on the ITunerDvr service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerDvrProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -544,9 +544,9 @@ func (p *TunerDvrProxy) Stop(
 	return nil
 }
 
-// Flush calls flush on the remote Binder endpoint.
+// Flush invokes flush on the Binder endpoint and processes its reply.
 //
-// Example: call Flush on the ITunerDvr service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerDvrProxy) Flush(
 	ctx context.Context,
 ) (_err error) {
@@ -615,9 +615,9 @@ func (p *TunerDvrProxy) Flush(
 	return nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the ITunerDvr service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerDvrProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -686,9 +686,9 @@ func (p *TunerDvrProxy) Close(
 	return nil
 }
 
-// SetStatusCheckIntervalHint calls setStatusCheckIntervalHint on the remote Binder endpoint.
+// SetStatusCheckIntervalHint invokes setStatusCheckIntervalHint on the Binder endpoint and processes its reply.
 //
-// Example: call SetStatusCheckIntervalHint on the ITunerDvr service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerDvrProxy) SetStatusCheckIntervalHint(
 	ctx context.Context,
 	milliseconds int64,

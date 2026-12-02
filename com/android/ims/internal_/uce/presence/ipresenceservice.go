@@ -62,9 +62,9 @@ func (p *PresenceServiceProxy) AsBinder() binder.IBinder {
 
 var _ IPresenceService = (*PresenceServiceProxy)(nil)
 
-// GetVersion calls getVersion on the remote Binder endpoint.
+// GetVersion invokes getVersion on the Binder endpoint and processes its reply.
 //
-// Example: call GetVersion on the IPresenceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PresenceServiceProxy) GetVersion(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -147,9 +147,9 @@ func (p *PresenceServiceProxy) GetVersion(
 	return _result, nil
 }
 
-// AddListener calls addListener on the remote Binder endpoint.
+// AddListener invokes addListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddListener on the IPresenceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PresenceServiceProxy) AddListener(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -289,9 +289,9 @@ func (p *PresenceServiceProxy) AddListener(
 	return _result, _outPresenceServiceListenerHdl, nil
 }
 
-// RemoveListener calls removeListener on the remote Binder endpoint.
+// RemoveListener invokes removeListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveListener on the IPresenceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PresenceServiceProxy) RemoveListener(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -384,9 +384,9 @@ func (p *PresenceServiceProxy) RemoveListener(
 	return _result, nil
 }
 
-// ReenableService calls reenableService on the remote Binder endpoint.
+// ReenableService invokes reenableService on the Binder endpoint and processes its reply.
 //
-// Example: call ReenableService on the IPresenceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PresenceServiceProxy) ReenableService(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -473,9 +473,9 @@ func (p *PresenceServiceProxy) ReenableService(
 	return _result, nil
 }
 
-// PublishMyCap calls publishMyCap on the remote Binder endpoint.
+// PublishMyCap invokes publishMyCap on the Binder endpoint and processes its reply.
 //
-// Example: call PublishMyCap on the IPresenceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PresenceServiceProxy) PublishMyCap(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -572,9 +572,9 @@ func (p *PresenceServiceProxy) PublishMyCap(
 	return _result, nil
 }
 
-// GetContactCap calls getContactCap on the remote Binder endpoint.
+// GetContactCap invokes getContactCap on the Binder endpoint and processes its reply.
 //
-// Example: call GetContactCap on the IPresenceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PresenceServiceProxy) GetContactCap(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -665,9 +665,9 @@ func (p *PresenceServiceProxy) GetContactCap(
 	return _result, nil
 }
 
-// GetContactListCap calls getContactListCap on the remote Binder endpoint.
+// GetContactListCap invokes getContactListCap on the Binder endpoint and processes its reply.
 //
-// Example: call GetContactListCap on the IPresenceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PresenceServiceProxy) GetContactListCap(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -772,9 +772,9 @@ func (p *PresenceServiceProxy) GetContactListCap(
 	return _result, nil
 }
 
-// SetNewFeatureTag calls setNewFeatureTag on the remote Binder endpoint.
+// SetNewFeatureTag invokes setNewFeatureTag on the Binder endpoint and processes its reply.
 //
-// Example: call SetNewFeatureTag on the IPresenceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PresenceServiceProxy) SetNewFeatureTag(
 	ctx context.Context,
 	presenceServiceHdl int32,

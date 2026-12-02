@@ -49,9 +49,9 @@ func (p *HintManagerProxy) AsBinder() binder.IBinder {
 
 var _ IHintManager = (*HintManagerProxy)(nil)
 
-// CreateHintSession calls createHintSession on the remote Binder endpoint.
+// CreateHintSession invokes createHintSession on the Binder endpoint and processes its reply.
 //
-// Example: call CreateHintSession on the IHintManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HintManagerProxy) CreateHintSession(
 	ctx context.Context,
 	token binder.IBinder,
@@ -166,9 +166,9 @@ func (p *HintManagerProxy) CreateHintSession(
 	return _result, nil
 }
 
-// GetHintSessionPreferredRate calls getHintSessionPreferredRate on the remote Binder endpoint.
+// GetHintSessionPreferredRate invokes getHintSessionPreferredRate on the Binder endpoint and processes its reply.
 //
-// Example: call GetHintSessionPreferredRate on the IHintManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HintManagerProxy) GetHintSessionPreferredRate(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -242,9 +242,9 @@ func (p *HintManagerProxy) GetHintSessionPreferredRate(
 	return _result, nil
 }
 
-// SetHintSessionThreads calls setHintSessionThreads on the remote Binder endpoint.
+// SetHintSessionThreads invokes setHintSessionThreads on the Binder endpoint and processes its reply.
 //
-// Example: call SetHintSessionThreads on the IHintManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HintManagerProxy) SetHintSessionThreads(
 	ctx context.Context,
 	hintSession IHintSession,
@@ -347,9 +347,9 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 	return nil
 }
 
-// GetHintSessionThreadIds calls getHintSessionThreadIds on the remote Binder endpoint.
+// GetHintSessionThreadIds invokes getHintSessionThreadIds on the Binder endpoint and processes its reply.
 //
-// Example: call GetHintSessionThreadIds on the IHintManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HintManagerProxy) GetHintSessionThreadIds(
 	ctx context.Context,
 	hintSession IHintSession,

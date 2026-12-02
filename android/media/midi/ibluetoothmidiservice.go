@@ -41,9 +41,9 @@ func (p *BluetoothMidiServiceProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothMidiService = (*BluetoothMidiServiceProxy)(nil)
 
-// AddBluetoothDevice calls addBluetoothDevice on the remote Binder endpoint.
+// AddBluetoothDevice invokes addBluetoothDevice on the Binder endpoint and processes its reply.
 //
-// Example: call AddBluetoothDevice on the IBluetoothMidiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothMidiServiceProxy) AddBluetoothDevice(
 	ctx context.Context,
 	bluetoothDevice bluetooth.BluetoothDevice,

@@ -40,9 +40,9 @@ func (p *VoiceInteractorRequestProxy) AsBinder() binder.IBinder {
 
 var _ IVoiceInteractorRequest = (*VoiceInteractorRequestProxy)(nil)
 
-// Cancel calls cancel on the remote Binder endpoint.
+// Cancel invokes cancel on the Binder endpoint and processes its reply.
 //
-// Example: call Cancel on the IVoiceInteractorRequest service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractorRequestProxy) Cancel(
 	ctx context.Context,
 ) (_err error) {

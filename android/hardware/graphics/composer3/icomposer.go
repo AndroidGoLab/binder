@@ -47,9 +47,9 @@ func (p *ComposerProxy) AsBinder() binder.IBinder {
 
 var _ IComposer = (*ComposerProxy)(nil)
 
-// CreateClient calls createClient on the remote Binder endpoint.
+// CreateClient invokes createClient on the Binder endpoint and processes its reply.
 //
-// Example: call CreateClient on the IComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerProxy) CreateClient(
 	ctx context.Context,
 ) (_result IComposerClient, _err error) {
@@ -134,9 +134,9 @@ func (p *ComposerProxy) CreateClient(
 	return _result, nil
 }
 
-// GetCapabilities calls getCapabilities on the remote Binder endpoint.
+// GetCapabilities invokes getCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: call GetCapabilities on the IComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerProxy) GetCapabilities(
 	ctx context.Context,
 ) (_result []Capability, _err error) {

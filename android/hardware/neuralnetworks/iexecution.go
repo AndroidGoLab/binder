@@ -43,9 +43,9 @@ func (p *ExecutionProxy) AsBinder() binder.IBinder {
 
 var _ IExecution = (*ExecutionProxy)(nil)
 
-// ExecuteSynchronously calls executeSynchronously on the remote Binder endpoint.
+// ExecuteSynchronously invokes executeSynchronously on the Binder endpoint and processes its reply.
 //
-// Example: call ExecuteSynchronously on the IExecution service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ExecutionProxy) ExecuteSynchronously(
 	ctx context.Context,
 	deadlineNs int64,
@@ -128,9 +128,9 @@ func (p *ExecutionProxy) ExecuteSynchronously(
 	return _result, nil
 }
 
-// ExecuteFenced calls executeFenced on the remote Binder endpoint.
+// ExecuteFenced invokes executeFenced on the Binder endpoint and processes its reply.
 //
-// Example: call ExecuteFenced on the IExecution service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ExecutionProxy) ExecuteFenced(
 	ctx context.Context,
 	waitFor []int32,

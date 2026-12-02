@@ -46,9 +46,9 @@ func (p *ImsCapabilityCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IImsCapabilityCallback = (*ImsCapabilityCallbackProxy)(nil)
 
-// OnQueryCapabilityConfiguration calls onQueryCapabilityConfiguration on the remote Binder endpoint.
+// OnQueryCapabilityConfiguration invokes onQueryCapabilityConfiguration on the Binder endpoint without a service reply.
 //
-// Example: call OnQueryCapabilityConfiguration on the IImsCapabilityCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCapabilityCallbackProxy) OnQueryCapabilityConfiguration(
 	ctx context.Context,
 	capability int32,
@@ -118,9 +118,9 @@ func (p *ImsCapabilityCallbackProxy) OnQueryCapabilityConfiguration(
 	return _err
 }
 
-// OnChangeCapabilityConfigurationError calls onChangeCapabilityConfigurationError on the remote Binder endpoint.
+// OnChangeCapabilityConfigurationError invokes onChangeCapabilityConfigurationError on the Binder endpoint without a service reply.
 //
-// Example: call OnChangeCapabilityConfigurationError on the IImsCapabilityCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCapabilityCallbackProxy) OnChangeCapabilityConfigurationError(
 	ctx context.Context,
 	capability int32,
@@ -190,9 +190,9 @@ func (p *ImsCapabilityCallbackProxy) OnChangeCapabilityConfigurationError(
 	return _err
 }
 
-// OnCapabilitiesStatusChanged calls onCapabilitiesStatusChanged on the remote Binder endpoint.
+// OnCapabilitiesStatusChanged invokes onCapabilitiesStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCapabilitiesStatusChanged on the IImsCapabilityCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCapabilityCallbackProxy) OnCapabilitiesStatusChanged(
 	ctx context.Context,
 	config int32,

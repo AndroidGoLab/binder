@@ -40,9 +40,9 @@ func (p *SpellCheckerServiceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISpellCheckerServiceCallback = (*SpellCheckerServiceCallbackProxy)(nil)
 
-// OnSessionCreated calls onSessionCreated on the remote Binder endpoint.
+// OnSessionCreated invokes onSessionCreated on the Binder endpoint without a service reply.
 //
-// Example: call OnSessionCreated on the ISpellCheckerServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SpellCheckerServiceCallbackProxy) OnSessionCreated(
 	ctx context.Context,
 	newSession ISpellCheckerSession,

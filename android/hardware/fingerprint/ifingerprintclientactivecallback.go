@@ -40,9 +40,9 @@ func (p *FingerprintClientActiveCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IFingerprintClientActiveCallback = (*FingerprintClientActiveCallbackProxy)(nil)
 
-// OnClientActiveChanged calls onClientActiveChanged on the remote Binder endpoint.
+// OnClientActiveChanged invokes onClientActiveChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnClientActiveChanged on the IFingerprintClientActiveCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FingerprintClientActiveCallbackProxy) OnClientActiveChanged(
 	ctx context.Context,
 	isActive bool,

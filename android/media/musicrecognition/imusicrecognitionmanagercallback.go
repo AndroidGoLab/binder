@@ -48,9 +48,9 @@ func (p *MusicRecognitionManagerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IMusicRecognitionManagerCallback = (*MusicRecognitionManagerCallbackProxy)(nil)
 
-// OnRecognitionSucceeded calls onRecognitionSucceeded on the remote Binder endpoint.
+// OnRecognitionSucceeded invokes onRecognitionSucceeded on the Binder endpoint without a service reply.
 //
-// Example: call OnRecognitionSucceeded on the IMusicRecognitionManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MusicRecognitionManagerCallbackProxy) OnRecognitionSucceeded(
 	ctx context.Context,
 	result media.MediaMetadata,
@@ -128,9 +128,9 @@ func (p *MusicRecognitionManagerCallbackProxy) OnRecognitionSucceeded(
 	return _err
 }
 
-// OnRecognitionFailed calls onRecognitionFailed on the remote Binder endpoint.
+// OnRecognitionFailed invokes onRecognitionFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnRecognitionFailed on the IMusicRecognitionManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MusicRecognitionManagerCallbackProxy) OnRecognitionFailed(
 	ctx context.Context,
 	failureCode int32,
@@ -192,9 +192,9 @@ func (p *MusicRecognitionManagerCallbackProxy) OnRecognitionFailed(
 	return _err
 }
 
-// OnAudioStreamClosed calls onAudioStreamClosed on the remote Binder endpoint.
+// OnAudioStreamClosed invokes onAudioStreamClosed on the Binder endpoint without a service reply.
 //
-// Example: call OnAudioStreamClosed on the IMusicRecognitionManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MusicRecognitionManagerCallbackProxy) OnAudioStreamClosed(
 	ctx context.Context,
 ) (_err error) {

@@ -42,9 +42,9 @@ func (p *CrossProfileServiceProxy) AsBinder() binder.IBinder {
 
 var _ ICrossProfileService = (*CrossProfileServiceProxy)(nil)
 
-// LaunchIntent calls launchIntent on the remote Binder endpoint.
+// LaunchIntent invokes launchIntent on the Binder endpoint and processes its reply.
 //
-// Example: call LaunchIntent on the ICrossProfileService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CrossProfileServiceProxy) LaunchIntent(
 	ctx context.Context,
 	intent content.Intent,

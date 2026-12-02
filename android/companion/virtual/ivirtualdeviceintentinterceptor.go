@@ -41,9 +41,9 @@ func (p *VirtualDeviceIntentInterceptorProxy) AsBinder() binder.IBinder {
 
 var _ IVirtualDeviceIntentInterceptor = (*VirtualDeviceIntentInterceptorProxy)(nil)
 
-// OnIntentIntercepted calls onIntentIntercepted on the remote Binder endpoint.
+// OnIntentIntercepted invokes onIntentIntercepted on the Binder endpoint without a service reply.
 //
-// Example: call OnIntentIntercepted on the IVirtualDeviceIntentInterceptor service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VirtualDeviceIntentInterceptorProxy) OnIntentIntercepted(
 	ctx context.Context,
 	intent content.Intent,

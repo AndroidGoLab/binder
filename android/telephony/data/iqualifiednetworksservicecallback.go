@@ -47,9 +47,9 @@ func (p *QualifiedNetworksServiceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IQualifiedNetworksServiceCallback = (*QualifiedNetworksServiceCallbackProxy)(nil)
 
-// OnQualifiedNetworkTypesChanged calls onQualifiedNetworkTypesChanged on the remote Binder endpoint.
+// OnQualifiedNetworkTypesChanged invokes onQualifiedNetworkTypesChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnQualifiedNetworkTypesChanged on the IQualifiedNetworksServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *QualifiedNetworksServiceCallbackProxy) OnQualifiedNetworkTypesChanged(
 	ctx context.Context,
 	apnTypes int32,
@@ -129,9 +129,9 @@ func (p *QualifiedNetworksServiceCallbackProxy) OnQualifiedNetworkTypesChanged(
 	return _err
 }
 
-// OnNetworkValidationRequested calls onNetworkValidationRequested on the remote Binder endpoint.
+// OnNetworkValidationRequested invokes onNetworkValidationRequested on the Binder endpoint without a service reply.
 //
-// Example: call OnNetworkValidationRequested on the IQualifiedNetworksServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *QualifiedNetworksServiceCallbackProxy) OnNetworkValidationRequested(
 	ctx context.Context,
 	networkCapability int32,
@@ -201,9 +201,9 @@ func (p *QualifiedNetworksServiceCallbackProxy) OnNetworkValidationRequested(
 	return _err
 }
 
-// OnReconnectQualifedNetworkType calls onReconnectQualifedNetworkType on the remote Binder endpoint.
+// OnReconnectQualifedNetworkType invokes onReconnectQualifedNetworkType on the Binder endpoint without a service reply.
 //
-// Example: call OnReconnectQualifedNetworkType on the IQualifiedNetworksServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *QualifiedNetworksServiceCallbackProxy) OnReconnectQualifedNetworkType(
 	ctx context.Context,
 	apnTypes int32,

@@ -87,9 +87,9 @@ func (p *PrintSpoolerProxy) AsBinder() binder.IBinder {
 
 var _ IPrintSpooler = (*PrintSpoolerProxy)(nil)
 
-// RemoveObsoletePrintJobs calls removeObsoletePrintJobs on the remote Binder endpoint.
+// RemoveObsoletePrintJobs invokes removeObsoletePrintJobs on the Binder endpoint without a service reply.
 //
-// Example: call RemoveObsoletePrintJobs on the IPrintSpooler service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerProxy) RemoveObsoletePrintJobs(
 	ctx context.Context,
 ) (_err error) {
@@ -147,9 +147,9 @@ func (p *PrintSpoolerProxy) RemoveObsoletePrintJobs(
 	return _err
 }
 
-// GetPrintJobInfos calls getPrintJobInfos on the remote Binder endpoint.
+// GetPrintJobInfos invokes getPrintJobInfos on the Binder endpoint without a service reply.
 //
-// Example: call GetPrintJobInfos on the IPrintSpooler service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerProxy) GetPrintJobInfos(
 	ctx context.Context,
 	callback IPrintSpoolerCallbacks,
@@ -237,9 +237,9 @@ func (p *PrintSpoolerProxy) GetPrintJobInfos(
 	return _err
 }
 
-// GetPrintJobInfo calls getPrintJobInfo on the remote Binder endpoint.
+// GetPrintJobInfo invokes getPrintJobInfo on the Binder endpoint without a service reply.
 //
-// Example: call GetPrintJobInfo on the IPrintSpooler service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerProxy) GetPrintJobInfo(
 	ctx context.Context,
 	printJobId PrintJobId,
@@ -323,9 +323,9 @@ func (p *PrintSpoolerProxy) GetPrintJobInfo(
 	return _err
 }
 
-// CreatePrintJob calls createPrintJob on the remote Binder endpoint.
+// CreatePrintJob invokes createPrintJob on the Binder endpoint without a service reply.
 //
-// Example: call CreatePrintJob on the IPrintSpooler service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerProxy) CreatePrintJob(
 	ctx context.Context,
 	printJob PrintJobInfo,
@@ -393,9 +393,9 @@ func (p *PrintSpoolerProxy) CreatePrintJob(
 	return _err
 }
 
-// SetPrintJobState calls setPrintJobState on the remote Binder endpoint.
+// SetPrintJobState invokes setPrintJobState on the Binder endpoint without a service reply.
 //
-// Example: call SetPrintJobState on the IPrintSpooler service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerProxy) SetPrintJobState(
 	ctx context.Context,
 	printJobId PrintJobId,
@@ -483,9 +483,9 @@ func (p *PrintSpoolerProxy) SetPrintJobState(
 	return _err
 }
 
-// SetProgress calls setProgress on the remote Binder endpoint.
+// SetProgress invokes setProgress on the Binder endpoint without a service reply.
 //
-// Example: call SetProgress on the IPrintSpooler service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerProxy) SetProgress(
 	ctx context.Context,
 	printJobId PrintJobId,
@@ -557,9 +557,9 @@ func (p *PrintSpoolerProxy) SetProgress(
 	return _err
 }
 
-// SetStatus calls setStatus on the remote Binder endpoint.
+// SetStatus invokes setStatus on the Binder endpoint without a service reply.
 //
-// Example: call SetStatus on the IPrintSpooler service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerProxy) SetStatus(
 	ctx context.Context,
 	printJobId PrintJobId,
@@ -631,9 +631,9 @@ func (p *PrintSpoolerProxy) SetStatus(
 	return _err
 }
 
-// SetStatusRes calls setStatusRes on the remote Binder endpoint.
+// SetStatusRes invokes setStatusRes on the Binder endpoint without a service reply.
 //
-// Example: call SetStatusRes on the IPrintSpooler service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerProxy) SetStatusRes(
 	ctx context.Context,
 	printJobId PrintJobId,
@@ -709,9 +709,9 @@ func (p *PrintSpoolerProxy) SetStatusRes(
 	return _err
 }
 
-// OnCustomPrinterIconLoaded calls onCustomPrinterIconLoaded on the remote Binder endpoint.
+// OnCustomPrinterIconLoaded invokes onCustomPrinterIconLoaded on the Binder endpoint without a service reply.
 //
-// Example: call OnCustomPrinterIconLoaded on the IPrintSpooler service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerProxy) OnCustomPrinterIconLoaded(
 	ctx context.Context,
 	printerId PrinterId,
@@ -801,9 +801,9 @@ func (p *PrintSpoolerProxy) OnCustomPrinterIconLoaded(
 	return _err
 }
 
-// GetCustomPrinterIcon calls getCustomPrinterIcon on the remote Binder endpoint.
+// GetCustomPrinterIcon invokes getCustomPrinterIcon on the Binder endpoint without a service reply.
 //
-// Example: call GetCustomPrinterIcon on the IPrintSpooler service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerProxy) GetCustomPrinterIcon(
 	ctx context.Context,
 	printerId PrinterId,
@@ -883,9 +883,9 @@ func (p *PrintSpoolerProxy) GetCustomPrinterIcon(
 	return _err
 }
 
-// ClearCustomPrinterIconCache calls clearCustomPrinterIconCache on the remote Binder endpoint.
+// ClearCustomPrinterIconCache invokes clearCustomPrinterIconCache on the Binder endpoint without a service reply.
 //
-// Example: call ClearCustomPrinterIconCache on the IPrintSpooler service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerProxy) ClearCustomPrinterIconCache(
 	ctx context.Context,
 	callbacks IPrintSpoolerCallbacks,
@@ -955,9 +955,9 @@ func (p *PrintSpoolerProxy) ClearCustomPrinterIconCache(
 	return _err
 }
 
-// SetPrintJobTag calls setPrintJobTag on the remote Binder endpoint.
+// SetPrintJobTag invokes setPrintJobTag on the Binder endpoint without a service reply.
 //
-// Example: call SetPrintJobTag on the IPrintSpooler service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerProxy) SetPrintJobTag(
 	ctx context.Context,
 	printJobId PrintJobId,
@@ -1041,9 +1041,9 @@ func (p *PrintSpoolerProxy) SetPrintJobTag(
 	return _err
 }
 
-// WritePrintJobData calls writePrintJobData on the remote Binder endpoint.
+// WritePrintJobData invokes writePrintJobData on the Binder endpoint without a service reply.
 //
-// Example: call WritePrintJobData on the IPrintSpooler service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerProxy) WritePrintJobData(
 	ctx context.Context,
 	fd int32,
@@ -1115,9 +1115,9 @@ func (p *PrintSpoolerProxy) WritePrintJobData(
 	return _err
 }
 
-// SetClient calls setClient on the remote Binder endpoint.
+// SetClient invokes setClient on the Binder endpoint without a service reply.
 //
-// Example: call SetClient on the IPrintSpooler service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerProxy) SetClient(
 	ctx context.Context,
 	client IPrintSpoolerClient,
@@ -1183,9 +1183,9 @@ func (p *PrintSpoolerProxy) SetClient(
 	return _err
 }
 
-// SetPrintJobCancelling calls setPrintJobCancelling on the remote Binder endpoint.
+// SetPrintJobCancelling invokes setPrintJobCancelling on the Binder endpoint without a service reply.
 //
-// Example: call SetPrintJobCancelling on the IPrintSpooler service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerProxy) SetPrintJobCancelling(
 	ctx context.Context,
 	printJobId PrintJobId,
@@ -1257,9 +1257,9 @@ func (p *PrintSpoolerProxy) SetPrintJobCancelling(
 	return _err
 }
 
-// PruneApprovedPrintServices calls pruneApprovedPrintServices on the remote Binder endpoint.
+// PruneApprovedPrintServices invokes pruneApprovedPrintServices on the Binder endpoint without a service reply.
 //
-// Example: call PruneApprovedPrintServices on the IPrintSpooler service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerProxy) PruneApprovedPrintServices(
 	ctx context.Context,
 	servicesToKeep []content.ComponentName,

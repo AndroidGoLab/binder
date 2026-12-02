@@ -41,9 +41,9 @@ func (p *LocalWallpaperColorConsumerProxy) AsBinder() binder.IBinder {
 
 var _ ILocalWallpaperColorConsumer = (*LocalWallpaperColorConsumerProxy)(nil)
 
-// OnColorsChanged calls onColorsChanged on the remote Binder endpoint.
+// OnColorsChanged invokes onColorsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnColorsChanged on the ILocalWallpaperColorConsumer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LocalWallpaperColorConsumerProxy) OnColorsChanged(
 	ctx context.Context,
 	area graphics.RectF,

@@ -47,9 +47,9 @@ func (p *InlineSuggestionRenderServiceProxy) AsBinder() binder.IBinder {
 
 var _ IInlineSuggestionRenderService = (*InlineSuggestionRenderServiceProxy)(nil)
 
-// RenderSuggestion calls renderSuggestion on the remote Binder endpoint.
+// RenderSuggestion invokes renderSuggestion on the Binder endpoint without a service reply.
 //
-// Example: call RenderSuggestion on the IInlineSuggestionRenderService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineSuggestionRenderServiceProxy) RenderSuggestion(
 	ctx context.Context,
 	callback IInlineSuggestionUiCallback,
@@ -153,9 +153,9 @@ func (p *InlineSuggestionRenderServiceProxy) RenderSuggestion(
 	return _err
 }
 
-// GetInlineSuggestionsRendererInfo calls getInlineSuggestionsRendererInfo on the remote Binder endpoint.
+// GetInlineSuggestionsRendererInfo invokes getInlineSuggestionsRendererInfo on the Binder endpoint without a service reply.
 //
-// Example: call GetInlineSuggestionsRendererInfo on the IInlineSuggestionRenderService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineSuggestionRenderServiceProxy) GetInlineSuggestionsRendererInfo(
 	ctx context.Context,
 	callback os.RemoteCallback,
@@ -223,9 +223,9 @@ func (p *InlineSuggestionRenderServiceProxy) GetInlineSuggestionsRendererInfo(
 	return _err
 }
 
-// DestroySuggestionViews calls destroySuggestionViews on the remote Binder endpoint.
+// DestroySuggestionViews invokes destroySuggestionViews on the Binder endpoint without a service reply.
 //
-// Example: call DestroySuggestionViews on the IInlineSuggestionRenderService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineSuggestionRenderServiceProxy) DestroySuggestionViews(
 	ctx context.Context,
 	sessionId int32,

@@ -40,9 +40,9 @@ func (p *KeyguardClientProxy) AsBinder() binder.IBinder {
 
 var _ IKeyguardClient = (*KeyguardClientProxy)(nil)
 
-// OnCreateKeyguardSurface calls onCreateKeyguardSurface on the remote Binder endpoint.
+// OnCreateKeyguardSurface invokes onCreateKeyguardSurface on the Binder endpoint without a service reply.
 //
-// Example: call OnCreateKeyguardSurface on the IKeyguardClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardClientProxy) OnCreateKeyguardSurface(
 	ctx context.Context,
 	hostInputToken binder.IBinder,

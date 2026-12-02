@@ -52,9 +52,9 @@ func (p *DockedStackListenerProxy) AsBinder() binder.IBinder {
 
 var _ IDockedStackListener = (*DockedStackListenerProxy)(nil)
 
-// OnDividerVisibilityChanged calls onDividerVisibilityChanged on the remote Binder endpoint.
+// OnDividerVisibilityChanged invokes onDividerVisibilityChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnDividerVisibilityChanged on the IDockedStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DockedStackListenerProxy) OnDividerVisibilityChanged(
 	ctx context.Context,
 	visible bool,
@@ -116,9 +116,9 @@ func (p *DockedStackListenerProxy) OnDividerVisibilityChanged(
 	return _err
 }
 
-// OnDockedStackExistsChanged calls onDockedStackExistsChanged on the remote Binder endpoint.
+// OnDockedStackExistsChanged invokes onDockedStackExistsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnDockedStackExistsChanged on the IDockedStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DockedStackListenerProxy) OnDockedStackExistsChanged(
 	ctx context.Context,
 	exists bool,
@@ -180,9 +180,9 @@ func (p *DockedStackListenerProxy) OnDockedStackExistsChanged(
 	return _err
 }
 
-// OnDockedStackMinimizedChanged calls onDockedStackMinimizedChanged on the remote Binder endpoint.
+// OnDockedStackMinimizedChanged invokes onDockedStackMinimizedChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnDockedStackMinimizedChanged on the IDockedStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DockedStackListenerProxy) OnDockedStackMinimizedChanged(
 	ctx context.Context,
 	minimized bool,
@@ -252,9 +252,9 @@ func (p *DockedStackListenerProxy) OnDockedStackMinimizedChanged(
 	return _err
 }
 
-// OnAdjustedForImeChanged calls onAdjustedForImeChanged on the remote Binder endpoint.
+// OnAdjustedForImeChanged invokes onAdjustedForImeChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnAdjustedForImeChanged on the IDockedStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DockedStackListenerProxy) OnAdjustedForImeChanged(
 	ctx context.Context,
 	adjustedForIme bool,
@@ -320,9 +320,9 @@ func (p *DockedStackListenerProxy) OnAdjustedForImeChanged(
 	return _err
 }
 
-// OnDockSideChanged calls onDockSideChanged on the remote Binder endpoint.
+// OnDockSideChanged invokes onDockSideChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnDockSideChanged on the IDockedStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DockedStackListenerProxy) OnDockSideChanged(
 	ctx context.Context,
 	newDockSide int32,

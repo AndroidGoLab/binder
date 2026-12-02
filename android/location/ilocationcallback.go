@@ -40,9 +40,9 @@ func (p *LocationCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ILocationCallback = (*LocationCallbackProxy)(nil)
 
-// OnLocation calls onLocation on the remote Binder endpoint.
+// OnLocation invokes onLocation on the Binder endpoint without a service reply.
 //
-// Example: call OnLocation on the ILocationCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LocationCallbackProxy) OnLocation(
 	ctx context.Context,
 	location *Location,

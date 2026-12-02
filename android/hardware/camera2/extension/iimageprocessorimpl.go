@@ -40,9 +40,9 @@ func (p *ImageProcessorImplProxy) AsBinder() binder.IBinder {
 
 var _ IImageProcessorImpl = (*ImageProcessorImplProxy)(nil)
 
-// OnNextImageAvailable calls onNextImageAvailable on the remote Binder endpoint.
+// OnNextImageAvailable invokes onNextImageAvailable on the Binder endpoint and processes its reply.
 //
-// Example: call OnNextImageAvailable on the IImageProcessorImpl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImageProcessorImplProxy) OnNextImageAvailable(
 	ctx context.Context,
 	outputConfigId OutputConfigId,

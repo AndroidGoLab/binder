@@ -43,9 +43,9 @@ func (p *FeatureProvisioningCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IFeatureProvisioningCallback = (*FeatureProvisioningCallbackProxy)(nil)
 
-// OnFeatureProvisioningChanged calls onFeatureProvisioningChanged on the remote Binder endpoint.
+// OnFeatureProvisioningChanged invokes onFeatureProvisioningChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnFeatureProvisioningChanged on the IFeatureProvisioningCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FeatureProvisioningCallbackProxy) OnFeatureProvisioningChanged(
 	ctx context.Context,
 	capability int32,
@@ -115,9 +115,9 @@ func (p *FeatureProvisioningCallbackProxy) OnFeatureProvisioningChanged(
 	return _err
 }
 
-// OnRcsFeatureProvisioningChanged calls onRcsFeatureProvisioningChanged on the remote Binder endpoint.
+// OnRcsFeatureProvisioningChanged invokes onRcsFeatureProvisioningChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnRcsFeatureProvisioningChanged on the IFeatureProvisioningCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FeatureProvisioningCallbackProxy) OnRcsFeatureProvisioningChanged(
 	ctx context.Context,
 	capability int32,

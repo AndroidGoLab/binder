@@ -52,9 +52,9 @@ func (p *PackageInstallerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IPackageInstallerCallback = (*PackageInstallerCallbackProxy)(nil)
 
-// OnSessionCreated calls onSessionCreated on the remote Binder endpoint.
+// OnSessionCreated invokes onSessionCreated on the Binder endpoint without a service reply.
 //
-// Example: call OnSessionCreated on the IPackageInstallerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PackageInstallerCallbackProxy) OnSessionCreated(
 	ctx context.Context,
 	sessionId int32,
@@ -116,9 +116,9 @@ func (p *PackageInstallerCallbackProxy) OnSessionCreated(
 	return _err
 }
 
-// OnSessionBadgingChanged calls onSessionBadgingChanged on the remote Binder endpoint.
+// OnSessionBadgingChanged invokes onSessionBadgingChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSessionBadgingChanged on the IPackageInstallerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PackageInstallerCallbackProxy) OnSessionBadgingChanged(
 	ctx context.Context,
 	sessionId int32,
@@ -180,9 +180,9 @@ func (p *PackageInstallerCallbackProxy) OnSessionBadgingChanged(
 	return _err
 }
 
-// OnSessionActiveChanged calls onSessionActiveChanged on the remote Binder endpoint.
+// OnSessionActiveChanged invokes onSessionActiveChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSessionActiveChanged on the IPackageInstallerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PackageInstallerCallbackProxy) OnSessionActiveChanged(
 	ctx context.Context,
 	sessionId int32,
@@ -248,9 +248,9 @@ func (p *PackageInstallerCallbackProxy) OnSessionActiveChanged(
 	return _err
 }
 
-// OnSessionProgressChanged calls onSessionProgressChanged on the remote Binder endpoint.
+// OnSessionProgressChanged invokes onSessionProgressChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSessionProgressChanged on the IPackageInstallerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PackageInstallerCallbackProxy) OnSessionProgressChanged(
 	ctx context.Context,
 	sessionId int32,
@@ -316,9 +316,9 @@ func (p *PackageInstallerCallbackProxy) OnSessionProgressChanged(
 	return _err
 }
 
-// OnSessionFinished calls onSessionFinished on the remote Binder endpoint.
+// OnSessionFinished invokes onSessionFinished on the Binder endpoint without a service reply.
 //
-// Example: call OnSessionFinished on the IPackageInstallerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PackageInstallerCallbackProxy) OnSessionFinished(
 	ctx context.Context,
 	sessionId int32,

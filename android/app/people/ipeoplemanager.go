@@ -74,9 +74,9 @@ func (p *PeopleManagerProxy) AsBinder() binder.IBinder {
 
 var _ IPeopleManager = (*PeopleManagerProxy)(nil)
 
-// GetConversation calls getConversation on the remote Binder endpoint.
+// GetConversation invokes getConversation on the Binder endpoint and processes its reply.
 //
-// Example: call GetConversation on the IPeopleManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PeopleManagerProxy) GetConversation(
 	ctx context.Context,
 	packageName string,
@@ -175,9 +175,9 @@ func (p *PeopleManagerProxy) GetConversation(
 	return _result, nil
 }
 
-// GetRecentConversations calls getRecentConversations on the remote Binder endpoint.
+// GetRecentConversations invokes getRecentConversations on the Binder endpoint and processes its reply.
 //
-// Example: call GetRecentConversations on the IPeopleManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PeopleManagerProxy) GetRecentConversations(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -256,9 +256,9 @@ func (p *PeopleManagerProxy) GetRecentConversations(
 	return _result, nil
 }
 
-// RemoveRecentConversation calls removeRecentConversation on the remote Binder endpoint.
+// RemoveRecentConversation invokes removeRecentConversation on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveRecentConversation on the IPeopleManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PeopleManagerProxy) RemoveRecentConversation(
 	ctx context.Context,
 	packageName string,
@@ -339,9 +339,9 @@ func (p *PeopleManagerProxy) RemoveRecentConversation(
 	return nil
 }
 
-// RemoveAllRecentConversations calls removeAllRecentConversations on the remote Binder endpoint.
+// RemoveAllRecentConversations invokes removeAllRecentConversations on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveAllRecentConversations on the IPeopleManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PeopleManagerProxy) RemoveAllRecentConversations(
 	ctx context.Context,
 ) (_err error) {
@@ -410,9 +410,9 @@ func (p *PeopleManagerProxy) RemoveAllRecentConversations(
 	return nil
 }
 
-// IsConversation calls isConversation on the remote Binder endpoint.
+// IsConversation invokes isConversation on the Binder endpoint and processes its reply.
 //
-// Example: call IsConversation on the IPeopleManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PeopleManagerProxy) IsConversation(
 	ctx context.Context,
 	packageName string,
@@ -498,9 +498,9 @@ func (p *PeopleManagerProxy) IsConversation(
 	return _result, nil
 }
 
-// GetLastInteraction calls getLastInteraction on the remote Binder endpoint.
+// GetLastInteraction invokes getLastInteraction on the Binder endpoint and processes its reply.
 //
-// Example: call GetLastInteraction on the IPeopleManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PeopleManagerProxy) GetLastInteraction(
 	ctx context.Context,
 	packageName string,
@@ -586,9 +586,9 @@ func (p *PeopleManagerProxy) GetLastInteraction(
 	return _result, nil
 }
 
-// AddOrUpdateStatus calls addOrUpdateStatus on the remote Binder endpoint.
+// AddOrUpdateStatus invokes addOrUpdateStatus on the Binder endpoint and processes its reply.
 //
-// Example: call AddOrUpdateStatus on the IPeopleManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PeopleManagerProxy) AddOrUpdateStatus(
 	ctx context.Context,
 	packageName string,
@@ -679,9 +679,9 @@ func (p *PeopleManagerProxy) AddOrUpdateStatus(
 	return nil
 }
 
-// ClearStatus calls clearStatus on the remote Binder endpoint.
+// ClearStatus invokes clearStatus on the Binder endpoint and processes its reply.
 //
-// Example: call ClearStatus on the IPeopleManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PeopleManagerProxy) ClearStatus(
 	ctx context.Context,
 	packageName string,
@@ -766,9 +766,9 @@ func (p *PeopleManagerProxy) ClearStatus(
 	return nil
 }
 
-// ClearStatuses calls clearStatuses on the remote Binder endpoint.
+// ClearStatuses invokes clearStatuses on the Binder endpoint and processes its reply.
 //
-// Example: call ClearStatuses on the IPeopleManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PeopleManagerProxy) ClearStatuses(
 	ctx context.Context,
 	packageName string,
@@ -849,9 +849,9 @@ func (p *PeopleManagerProxy) ClearStatuses(
 	return nil
 }
 
-// GetStatuses calls getStatuses on the remote Binder endpoint.
+// GetStatuses invokes getStatuses on the Binder endpoint and processes its reply.
 //
-// Example: call GetStatuses on the IPeopleManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PeopleManagerProxy) GetStatuses(
 	ctx context.Context,
 	packageName string,
@@ -942,9 +942,9 @@ func (p *PeopleManagerProxy) GetStatuses(
 	return _result, nil
 }
 
-// RegisterConversationListener calls registerConversationListener on the remote Binder endpoint.
+// RegisterConversationListener invokes registerConversationListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterConversationListener on the IPeopleManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PeopleManagerProxy) RegisterConversationListener(
 	ctx context.Context,
 	packageName string,
@@ -1041,9 +1041,9 @@ func (p *PeopleManagerProxy) RegisterConversationListener(
 	return nil
 }
 
-// UnregisterConversationListener calls unregisterConversationListener on the remote Binder endpoint.
+// UnregisterConversationListener invokes unregisterConversationListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterConversationListener on the IPeopleManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PeopleManagerProxy) UnregisterConversationListener(
 	ctx context.Context,
 	callback IConversationListener,

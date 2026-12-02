@@ -40,9 +40,9 @@ func (p *InjectModelEventProxy) AsBinder() binder.IBinder {
 
 var _ IInjectModelEvent = (*InjectModelEventProxy)(nil)
 
-// TriggerUnloadModel calls triggerUnloadModel on the remote Binder endpoint.
+// TriggerUnloadModel invokes triggerUnloadModel on the Binder endpoint without a service reply.
 //
-// Example: call TriggerUnloadModel on the IInjectModelEvent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InjectModelEventProxy) TriggerUnloadModel(
 	ctx context.Context,
 ) (_err error) {

@@ -345,9 +345,9 @@ func (p *AudioPolicyServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAudioPolicyService = (*AudioPolicyServiceProxy)(nil)
 
-// OnNewAudioModulesAvailable calls onNewAudioModulesAvailable on the remote Binder endpoint.
+// OnNewAudioModulesAvailable invokes onNewAudioModulesAvailable on the Binder endpoint without a service reply.
 //
-// Example: call OnNewAudioModulesAvailable on the IAudioPolicyService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioPolicyServiceProxy) OnNewAudioModulesAvailable(
 	ctx context.Context,
 ) (_err error) {
@@ -405,9 +405,9 @@ func (p *AudioPolicyServiceProxy) OnNewAudioModulesAvailable(
 	return _err
 }
 
-// SetDeviceConnectionState calls setDeviceConnectionState on the remote Binder endpoint.
+// SetDeviceConnectionState invokes setDeviceConnectionState on the Binder endpoint and processes its reply.
 //
-// Example: call SetDeviceConnectionState on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetDeviceConnectionState(
 	ctx context.Context,
 	state AudioPolicyDeviceState,
@@ -500,9 +500,9 @@ func (p *AudioPolicyServiceProxy) SetDeviceConnectionState(
 	return nil
 }
 
-// GetDeviceConnectionState calls getDeviceConnectionState on the remote Binder endpoint.
+// GetDeviceConnectionState invokes getDeviceConnectionState on the Binder endpoint and processes its reply.
 //
-// Example: call GetDeviceConnectionState on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetDeviceConnectionState(
 	ctx context.Context,
 	device common.AudioDevice,
@@ -587,9 +587,9 @@ func (p *AudioPolicyServiceProxy) GetDeviceConnectionState(
 	return _result, nil
 }
 
-// HandleDeviceConfigChange calls handleDeviceConfigChange on the remote Binder endpoint.
+// HandleDeviceConfigChange invokes handleDeviceConfigChange on the Binder endpoint and processes its reply.
 //
-// Example: call HandleDeviceConfigChange on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) HandleDeviceConfigChange(
 	ctx context.Context,
 	device common.AudioDevice,
@@ -682,9 +682,9 @@ func (p *AudioPolicyServiceProxy) HandleDeviceConfigChange(
 	return nil
 }
 
-// SetPhoneState calls setPhoneState on the remote Binder endpoint.
+// SetPhoneState invokes setPhoneState on the Binder endpoint and processes its reply.
 //
-// Example: call SetPhoneState on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetPhoneState(
 	ctx context.Context,
 	state common.AudioMode,
@@ -761,9 +761,9 @@ func (p *AudioPolicyServiceProxy) SetPhoneState(
 	return nil
 }
 
-// SetForceUse calls setForceUse on the remote Binder endpoint.
+// SetForceUse invokes setForceUse on the Binder endpoint and processes its reply.
 //
-// Example: call SetForceUse on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetForceUse(
 	ctx context.Context,
 	usage AudioPolicyForceUse,
@@ -840,9 +840,9 @@ func (p *AudioPolicyServiceProxy) SetForceUse(
 	return nil
 }
 
-// GetForceUse calls getForceUse on the remote Binder endpoint.
+// GetForceUse invokes getForceUse on the Binder endpoint and processes its reply.
 //
-// Example: call GetForceUse on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetForceUse(
 	ctx context.Context,
 	usage AudioPolicyForceUse,
@@ -921,9 +921,9 @@ func (p *AudioPolicyServiceProxy) GetForceUse(
 	return _result, nil
 }
 
-// GetOutput calls getOutput on the remote Binder endpoint.
+// GetOutput invokes getOutput on the Binder endpoint and processes its reply.
 //
-// Example: call GetOutput on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetOutput(
 	ctx context.Context,
 	stream common.AudioStreamType,
@@ -1001,9 +1001,9 @@ func (p *AudioPolicyServiceProxy) GetOutput(
 	return _result, nil
 }
 
-// GetOutputForAttr calls getOutputForAttr on the remote Binder endpoint.
+// GetOutputForAttr invokes getOutputForAttr on the Binder endpoint and processes its reply.
 //
-// Example: call GetOutputForAttr on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetOutputForAttr(
 	ctx context.Context,
 	attr common.AudioAttributes,
@@ -1132,9 +1132,9 @@ func (p *AudioPolicyServiceProxy) GetOutputForAttr(
 	return _result, nil
 }
 
-// StartOutput calls startOutput on the remote Binder endpoint.
+// StartOutput invokes startOutput on the Binder endpoint and processes its reply.
 //
-// Example: call StartOutput on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) StartOutput(
 	ctx context.Context,
 	portId int32,
@@ -1207,9 +1207,9 @@ func (p *AudioPolicyServiceProxy) StartOutput(
 	return nil
 }
 
-// StopOutput calls stopOutput on the remote Binder endpoint.
+// StopOutput invokes stopOutput on the Binder endpoint and processes its reply.
 //
-// Example: call StopOutput on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) StopOutput(
 	ctx context.Context,
 	portId int32,
@@ -1282,9 +1282,9 @@ func (p *AudioPolicyServiceProxy) StopOutput(
 	return nil
 }
 
-// ReleaseOutput calls releaseOutput on the remote Binder endpoint.
+// ReleaseOutput invokes releaseOutput on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseOutput on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) ReleaseOutput(
 	ctx context.Context,
 	portId int32,
@@ -1357,9 +1357,9 @@ func (p *AudioPolicyServiceProxy) ReleaseOutput(
 	return nil
 }
 
-// GetInputForAttr calls getInputForAttr on the remote Binder endpoint.
+// GetInputForAttr invokes getInputForAttr on the Binder endpoint and processes its reply.
 //
-// Example: call GetInputForAttr on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetInputForAttr(
 	ctx context.Context,
 	attr common.AudioAttributes,
@@ -1496,9 +1496,9 @@ func (p *AudioPolicyServiceProxy) GetInputForAttr(
 	return _result, nil
 }
 
-// StartInput calls startInput on the remote Binder endpoint.
+// StartInput invokes startInput on the Binder endpoint and processes its reply.
 //
-// Example: call StartInput on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) StartInput(
 	ctx context.Context,
 	portId int32,
@@ -1571,9 +1571,9 @@ func (p *AudioPolicyServiceProxy) StartInput(
 	return nil
 }
 
-// StopInput calls stopInput on the remote Binder endpoint.
+// StopInput invokes stopInput on the Binder endpoint and processes its reply.
 //
-// Example: call StopInput on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) StopInput(
 	ctx context.Context,
 	portId int32,
@@ -1646,9 +1646,9 @@ func (p *AudioPolicyServiceProxy) StopInput(
 	return nil
 }
 
-// ReleaseInput calls releaseInput on the remote Binder endpoint.
+// ReleaseInput invokes releaseInput on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseInput on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) ReleaseInput(
 	ctx context.Context,
 	portId int32,
@@ -1721,9 +1721,9 @@ func (p *AudioPolicyServiceProxy) ReleaseInput(
 	return nil
 }
 
-// InitStreamVolume calls initStreamVolume on the remote Binder endpoint.
+// InitStreamVolume invokes initStreamVolume on the Binder endpoint and processes its reply.
 //
-// Example: call InitStreamVolume on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) InitStreamVolume(
 	ctx context.Context,
 	stream common.AudioStreamType,
@@ -1804,9 +1804,9 @@ func (p *AudioPolicyServiceProxy) InitStreamVolume(
 	return nil
 }
 
-// SetStreamVolumeIndex calls setStreamVolumeIndex on the remote Binder endpoint.
+// SetStreamVolumeIndex invokes setStreamVolumeIndex on the Binder endpoint and processes its reply.
 //
-// Example: call SetStreamVolumeIndex on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetStreamVolumeIndex(
 	ctx context.Context,
 	stream common.AudioStreamType,
@@ -1893,9 +1893,9 @@ func (p *AudioPolicyServiceProxy) SetStreamVolumeIndex(
 	return nil
 }
 
-// GetStreamVolumeIndex calls getStreamVolumeIndex on the remote Binder endpoint.
+// GetStreamVolumeIndex invokes getStreamVolumeIndex on the Binder endpoint and processes its reply.
 //
-// Example: call GetStreamVolumeIndex on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetStreamVolumeIndex(
 	ctx context.Context,
 	stream common.AudioStreamType,
@@ -1983,9 +1983,9 @@ func (p *AudioPolicyServiceProxy) GetStreamVolumeIndex(
 	return _result, nil
 }
 
-// SetVolumeIndexForAttributes calls setVolumeIndexForAttributes on the remote Binder endpoint.
+// SetVolumeIndexForAttributes invokes setVolumeIndexForAttributes on the Binder endpoint and processes its reply.
 //
-// Example: call SetVolumeIndexForAttributes on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetVolumeIndexForAttributes(
 	ctx context.Context,
 	attr common.AudioAttributes,
@@ -2078,9 +2078,9 @@ func (p *AudioPolicyServiceProxy) SetVolumeIndexForAttributes(
 	return nil
 }
 
-// GetVolumeIndexForAttributes calls getVolumeIndexForAttributes on the remote Binder endpoint.
+// GetVolumeIndexForAttributes invokes getVolumeIndexForAttributes on the Binder endpoint and processes its reply.
 //
-// Example: call GetVolumeIndexForAttributes on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetVolumeIndexForAttributes(
 	ctx context.Context,
 	attr common.AudioAttributes,
@@ -2174,9 +2174,9 @@ func (p *AudioPolicyServiceProxy) GetVolumeIndexForAttributes(
 	return _result, nil
 }
 
-// GetMaxVolumeIndexForAttributes calls getMaxVolumeIndexForAttributes on the remote Binder endpoint.
+// GetMaxVolumeIndexForAttributes invokes getMaxVolumeIndexForAttributes on the Binder endpoint and processes its reply.
 //
-// Example: call GetMaxVolumeIndexForAttributes on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetMaxVolumeIndexForAttributes(
 	ctx context.Context,
 	attr common.AudioAttributes,
@@ -2260,9 +2260,9 @@ func (p *AudioPolicyServiceProxy) GetMaxVolumeIndexForAttributes(
 	return _result, nil
 }
 
-// GetMinVolumeIndexForAttributes calls getMinVolumeIndexForAttributes on the remote Binder endpoint.
+// GetMinVolumeIndexForAttributes invokes getMinVolumeIndexForAttributes on the Binder endpoint and processes its reply.
 //
-// Example: call GetMinVolumeIndexForAttributes on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetMinVolumeIndexForAttributes(
 	ctx context.Context,
 	attr common.AudioAttributes,
@@ -2346,9 +2346,9 @@ func (p *AudioPolicyServiceProxy) GetMinVolumeIndexForAttributes(
 	return _result, nil
 }
 
-// GetStrategyForStream calls getStrategyForStream on the remote Binder endpoint.
+// GetStrategyForStream invokes getStrategyForStream on the Binder endpoint and processes its reply.
 //
-// Example: call GetStrategyForStream on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetStrategyForStream(
 	ctx context.Context,
 	stream common.AudioStreamType,
@@ -2426,9 +2426,9 @@ func (p *AudioPolicyServiceProxy) GetStrategyForStream(
 	return _result, nil
 }
 
-// GetDevicesForAttributes calls getDevicesForAttributes on the remote Binder endpoint.
+// GetDevicesForAttributes invokes getDevicesForAttributes on the Binder endpoint and processes its reply.
 //
-// Example: call GetDevicesForAttributes on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetDevicesForAttributes(
 	ctx context.Context,
 	attr common.AudioAttributes,
@@ -2534,9 +2534,9 @@ func (p *AudioPolicyServiceProxy) GetDevicesForAttributes(
 	return _result, nil
 }
 
-// GetOutputForEffect calls getOutputForEffect on the remote Binder endpoint.
+// GetOutputForEffect invokes getOutputForEffect on the Binder endpoint and processes its reply.
 //
-// Example: call GetOutputForEffect on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetOutputForEffect(
 	ctx context.Context,
 	desc EffectDescriptor,
@@ -2620,9 +2620,9 @@ func (p *AudioPolicyServiceProxy) GetOutputForEffect(
 	return _result, nil
 }
 
-// RegisterEffect calls registerEffect on the remote Binder endpoint.
+// RegisterEffect invokes registerEffect on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterEffect on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) RegisterEffect(
 	ctx context.Context,
 	desc EffectDescriptor,
@@ -2717,9 +2717,9 @@ func (p *AudioPolicyServiceProxy) RegisterEffect(
 	return nil
 }
 
-// UnregisterEffect calls unregisterEffect on the remote Binder endpoint.
+// UnregisterEffect invokes unregisterEffect on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterEffect on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) UnregisterEffect(
 	ctx context.Context,
 	id int32,
@@ -2792,9 +2792,9 @@ func (p *AudioPolicyServiceProxy) UnregisterEffect(
 	return nil
 }
 
-// SetEffectEnabled calls setEffectEnabled on the remote Binder endpoint.
+// SetEffectEnabled invokes setEffectEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetEffectEnabled on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetEffectEnabled(
 	ctx context.Context,
 	id int32,
@@ -2871,9 +2871,9 @@ func (p *AudioPolicyServiceProxy) SetEffectEnabled(
 	return nil
 }
 
-// MoveEffectsToIo calls moveEffectsToIo on the remote Binder endpoint.
+// MoveEffectsToIo invokes moveEffectsToIo on the Binder endpoint and processes its reply.
 //
-// Example: call MoveEffectsToIo on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) MoveEffectsToIo(
 	ctx context.Context,
 	ids []int32,
@@ -2960,9 +2960,9 @@ func (p *AudioPolicyServiceProxy) MoveEffectsToIo(
 	return nil
 }
 
-// IsStreamActive calls isStreamActive on the remote Binder endpoint.
+// IsStreamActive invokes isStreamActive on the Binder endpoint and processes its reply.
 //
-// Example: call IsStreamActive on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) IsStreamActive(
 	ctx context.Context,
 	stream common.AudioStreamType,
@@ -3044,9 +3044,9 @@ func (p *AudioPolicyServiceProxy) IsStreamActive(
 	return _result, nil
 }
 
-// IsStreamActiveRemotely calls isStreamActiveRemotely on the remote Binder endpoint.
+// IsStreamActiveRemotely invokes isStreamActiveRemotely on the Binder endpoint and processes its reply.
 //
-// Example: call IsStreamActiveRemotely on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) IsStreamActiveRemotely(
 	ctx context.Context,
 	stream common.AudioStreamType,
@@ -3128,9 +3128,9 @@ func (p *AudioPolicyServiceProxy) IsStreamActiveRemotely(
 	return _result, nil
 }
 
-// IsSourceActive calls isSourceActive on the remote Binder endpoint.
+// IsSourceActive invokes isSourceActive on the Binder endpoint and processes its reply.
 //
-// Example: call IsSourceActive on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) IsSourceActive(
 	ctx context.Context,
 	source common.AudioSource,
@@ -3208,9 +3208,9 @@ func (p *AudioPolicyServiceProxy) IsSourceActive(
 	return _result, nil
 }
 
-// QueryDefaultPreProcessing calls queryDefaultPreProcessing on the remote Binder endpoint.
+// QueryDefaultPreProcessing invokes queryDefaultPreProcessing on the Binder endpoint and processes its reply.
 //
-// Example: call QueryDefaultPreProcessing on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 	ctx context.Context,
 	audioSession int32,
@@ -3347,9 +3347,9 @@ func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 	return _result, _outCount, nil
 }
 
-// AddSourceDefaultEffect calls addSourceDefaultEffect on the remote Binder endpoint.
+// AddSourceDefaultEffect invokes addSourceDefaultEffect on the Binder endpoint and processes its reply.
 //
-// Example: call AddSourceDefaultEffect on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) AddSourceDefaultEffect(
 	ctx context.Context,
 	type_ common.AudioUuid,
@@ -3455,9 +3455,9 @@ func (p *AudioPolicyServiceProxy) AddSourceDefaultEffect(
 	return _result, nil
 }
 
-// AddStreamDefaultEffect calls addStreamDefaultEffect on the remote Binder endpoint.
+// AddStreamDefaultEffect invokes addStreamDefaultEffect on the Binder endpoint and processes its reply.
 //
-// Example: call AddStreamDefaultEffect on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) AddStreamDefaultEffect(
 	ctx context.Context,
 	type_ common.AudioUuid,
@@ -3563,9 +3563,9 @@ func (p *AudioPolicyServiceProxy) AddStreamDefaultEffect(
 	return _result, nil
 }
 
-// RemoveSourceDefaultEffect calls removeSourceDefaultEffect on the remote Binder endpoint.
+// RemoveSourceDefaultEffect invokes removeSourceDefaultEffect on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveSourceDefaultEffect on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) RemoveSourceDefaultEffect(
 	ctx context.Context,
 	id int32,
@@ -3638,9 +3638,9 @@ func (p *AudioPolicyServiceProxy) RemoveSourceDefaultEffect(
 	return nil
 }
 
-// RemoveStreamDefaultEffect calls removeStreamDefaultEffect on the remote Binder endpoint.
+// RemoveStreamDefaultEffect invokes removeStreamDefaultEffect on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveStreamDefaultEffect on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) RemoveStreamDefaultEffect(
 	ctx context.Context,
 	id int32,
@@ -3713,9 +3713,9 @@ func (p *AudioPolicyServiceProxy) RemoveStreamDefaultEffect(
 	return nil
 }
 
-// SetSupportedSystemUsages calls setSupportedSystemUsages on the remote Binder endpoint.
+// SetSupportedSystemUsages invokes setSupportedSystemUsages on the Binder endpoint and processes its reply.
 //
-// Example: call SetSupportedSystemUsages on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetSupportedSystemUsages(
 	ctx context.Context,
 	systemUsages []common.AudioUsage,
@@ -3798,9 +3798,9 @@ func (p *AudioPolicyServiceProxy) SetSupportedSystemUsages(
 	return nil
 }
 
-// SetAllowedCapturePolicy calls setAllowedCapturePolicy on the remote Binder endpoint.
+// SetAllowedCapturePolicy invokes setAllowedCapturePolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetAllowedCapturePolicy on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetAllowedCapturePolicy(
 	ctx context.Context,
 	uid int32,
@@ -3877,9 +3877,9 @@ func (p *AudioPolicyServiceProxy) SetAllowedCapturePolicy(
 	return nil
 }
 
-// GetOffloadSupport calls getOffloadSupport on the remote Binder endpoint.
+// GetOffloadSupport invokes getOffloadSupport on the Binder endpoint and processes its reply.
 //
-// Example: call GetOffloadSupport on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetOffloadSupport(
 	ctx context.Context,
 	info common.AudioOffloadInfo,
@@ -3964,9 +3964,9 @@ func (p *AudioPolicyServiceProxy) GetOffloadSupport(
 	return _result, nil
 }
 
-// IsDirectOutputSupported calls isDirectOutputSupported on the remote Binder endpoint.
+// IsDirectOutputSupported invokes isDirectOutputSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsDirectOutputSupported on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) IsDirectOutputSupported(
 	ctx context.Context,
 	config common.AudioConfigBase,
@@ -4060,9 +4060,9 @@ func (p *AudioPolicyServiceProxy) IsDirectOutputSupported(
 	return _result, nil
 }
 
-// ListAudioPorts calls listAudioPorts on the remote Binder endpoint.
+// ListAudioPorts invokes listAudioPorts on the Binder endpoint and processes its reply.
 //
-// Example: call ListAudioPorts on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) ListAudioPorts(
 	ctx context.Context,
 	role AudioPortRole,
@@ -4230,9 +4230,9 @@ func (p *AudioPolicyServiceProxy) ListAudioPorts(
 	return _result, _outCount, _outPorts, nil
 }
 
-// ListDeclaredDevicePorts calls listDeclaredDevicePorts on the remote Binder endpoint.
+// ListDeclaredDevicePorts invokes listDeclaredDevicePorts on the Binder endpoint and processes its reply.
 //
-// Example: call ListDeclaredDevicePorts on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) ListDeclaredDevicePorts(
 	ctx context.Context,
 	role AudioPortRole,
@@ -4328,9 +4328,9 @@ func (p *AudioPolicyServiceProxy) ListDeclaredDevicePorts(
 	return _result, nil
 }
 
-// GetAudioPort calls getAudioPort on the remote Binder endpoint.
+// GetAudioPort invokes getAudioPort on the Binder endpoint and processes its reply.
 //
-// Example: call GetAudioPort on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetAudioPort(
 	ctx context.Context,
 	portId int32,
@@ -4413,9 +4413,9 @@ func (p *AudioPolicyServiceProxy) GetAudioPort(
 	return _result, nil
 }
 
-// CreateAudioPatch calls createAudioPatch on the remote Binder endpoint.
+// CreateAudioPatch invokes createAudioPatch on the Binder endpoint and processes its reply.
 //
-// Example: call CreateAudioPatch on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) CreateAudioPatch(
 	ctx context.Context,
 	patch AudioPatchFw,
@@ -4503,9 +4503,9 @@ func (p *AudioPolicyServiceProxy) CreateAudioPatch(
 	return _result, nil
 }
 
-// ReleaseAudioPatch calls releaseAudioPatch on the remote Binder endpoint.
+// ReleaseAudioPatch invokes releaseAudioPatch on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseAudioPatch on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) ReleaseAudioPatch(
 	ctx context.Context,
 	handle int32,
@@ -4578,9 +4578,9 @@ func (p *AudioPolicyServiceProxy) ReleaseAudioPatch(
 	return nil
 }
 
-// ListAudioPatches calls listAudioPatches on the remote Binder endpoint.
+// ListAudioPatches invokes listAudioPatches on the Binder endpoint and processes its reply.
 //
-// Example: call ListAudioPatches on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) ListAudioPatches(
 	ctx context.Context,
 	count common.Int,
@@ -4740,9 +4740,9 @@ func (p *AudioPolicyServiceProxy) ListAudioPatches(
 	return _result, _outCount, _outPatches, nil
 }
 
-// SetAudioPortConfig calls setAudioPortConfig on the remote Binder endpoint.
+// SetAudioPortConfig invokes setAudioPortConfig on the Binder endpoint and processes its reply.
 //
-// Example: call SetAudioPortConfig on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetAudioPortConfig(
 	ctx context.Context,
 	config AudioPortConfigFw,
@@ -4821,9 +4821,9 @@ func (p *AudioPolicyServiceProxy) SetAudioPortConfig(
 	return nil
 }
 
-// RegisterClient calls registerClient on the remote Binder endpoint.
+// RegisterClient invokes registerClient on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterClient on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) RegisterClient(
 	ctx context.Context,
 	client IAudioPolicyServiceClient,
@@ -4908,9 +4908,9 @@ func (p *AudioPolicyServiceProxy) RegisterClient(
 	return nil
 }
 
-// SetAudioPortCallbacksEnabled calls setAudioPortCallbacksEnabled on the remote Binder endpoint.
+// SetAudioPortCallbacksEnabled invokes setAudioPortCallbacksEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetAudioPortCallbacksEnabled on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetAudioPortCallbacksEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -4983,9 +4983,9 @@ func (p *AudioPolicyServiceProxy) SetAudioPortCallbacksEnabled(
 	return nil
 }
 
-// SetAudioVolumeGroupCallbacksEnabled calls setAudioVolumeGroupCallbacksEnabled on the remote Binder endpoint.
+// SetAudioVolumeGroupCallbacksEnabled invokes setAudioVolumeGroupCallbacksEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetAudioVolumeGroupCallbacksEnabled on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetAudioVolumeGroupCallbacksEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -5058,9 +5058,9 @@ func (p *AudioPolicyServiceProxy) SetAudioVolumeGroupCallbacksEnabled(
 	return nil
 }
 
-// AcquireSoundTriggerSession calls acquireSoundTriggerSession on the remote Binder endpoint.
+// AcquireSoundTriggerSession invokes acquireSoundTriggerSession on the Binder endpoint and processes its reply.
 //
-// Example: call AcquireSoundTriggerSession on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) AcquireSoundTriggerSession(
 	ctx context.Context,
 ) (_result SoundTriggerSession, _err error) {
@@ -5139,9 +5139,9 @@ func (p *AudioPolicyServiceProxy) AcquireSoundTriggerSession(
 	return _result, nil
 }
 
-// ReleaseSoundTriggerSession calls releaseSoundTriggerSession on the remote Binder endpoint.
+// ReleaseSoundTriggerSession invokes releaseSoundTriggerSession on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseSoundTriggerSession on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) ReleaseSoundTriggerSession(
 	ctx context.Context,
 	session int32,
@@ -5214,9 +5214,9 @@ func (p *AudioPolicyServiceProxy) ReleaseSoundTriggerSession(
 	return nil
 }
 
-// GetPhoneState calls getPhoneState on the remote Binder endpoint.
+// GetPhoneState invokes getPhoneState on the Binder endpoint and processes its reply.
 //
-// Example: call GetPhoneState on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetPhoneState(
 	ctx context.Context,
 ) (_result common.AudioMode, _err error) {
@@ -5291,9 +5291,9 @@ func (p *AudioPolicyServiceProxy) GetPhoneState(
 	return _result, nil
 }
 
-// RegisterPolicyMixes calls registerPolicyMixes on the remote Binder endpoint.
+// RegisterPolicyMixes invokes registerPolicyMixes on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterPolicyMixes on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) RegisterPolicyMixes(
 	ctx context.Context,
 	mixes []AudioMix,
@@ -5394,9 +5394,9 @@ func (p *AudioPolicyServiceProxy) RegisterPolicyMixes(
 	return nil
 }
 
-// GetRegisteredPolicyMixes calls getRegisteredPolicyMixes on the remote Binder endpoint.
+// GetRegisteredPolicyMixes invokes getRegisteredPolicyMixes on the Binder endpoint and processes its reply.
 //
-// Example: call GetRegisteredPolicyMixes on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetRegisteredPolicyMixes(
 	ctx context.Context,
 ) (_result []AudioMix, _err error) {
@@ -5496,9 +5496,9 @@ func (p *AudioPolicyServiceProxy) GetRegisteredPolicyMixes(
 	return _result, nil
 }
 
-// UpdatePolicyMixes calls updatePolicyMixes on the remote Binder endpoint.
+// UpdatePolicyMixes invokes updatePolicyMixes on the Binder endpoint and processes its reply.
 //
-// Example: call UpdatePolicyMixes on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) UpdatePolicyMixes(
 	ctx context.Context,
 	updates []AudioMixUpdate,
@@ -5595,9 +5595,9 @@ func (p *AudioPolicyServiceProxy) UpdatePolicyMixes(
 	return nil
 }
 
-// SetUidDeviceAffinities calls setUidDeviceAffinities on the remote Binder endpoint.
+// SetUidDeviceAffinities invokes setUidDeviceAffinities on the Binder endpoint and processes its reply.
 //
-// Example: call SetUidDeviceAffinities on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetUidDeviceAffinities(
 	ctx context.Context,
 	uid int32,
@@ -5690,9 +5690,9 @@ func (p *AudioPolicyServiceProxy) SetUidDeviceAffinities(
 	return nil
 }
 
-// RemoveUidDeviceAffinities calls removeUidDeviceAffinities on the remote Binder endpoint.
+// RemoveUidDeviceAffinities invokes removeUidDeviceAffinities on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveUidDeviceAffinities on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) RemoveUidDeviceAffinities(
 	ctx context.Context,
 	uid int32,
@@ -5765,9 +5765,9 @@ func (p *AudioPolicyServiceProxy) RemoveUidDeviceAffinities(
 	return nil
 }
 
-// SetUserIdDeviceAffinities calls setUserIdDeviceAffinities on the remote Binder endpoint.
+// SetUserIdDeviceAffinities invokes setUserIdDeviceAffinities on the Binder endpoint and processes its reply.
 //
-// Example: call SetUserIdDeviceAffinities on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetUserIdDeviceAffinities(
 	ctx context.Context,
 	devices []common.AudioDevice,
@@ -5860,9 +5860,9 @@ func (p *AudioPolicyServiceProxy) SetUserIdDeviceAffinities(
 	return nil
 }
 
-// RemoveUserIdDeviceAffinities calls removeUserIdDeviceAffinities on the remote Binder endpoint.
+// RemoveUserIdDeviceAffinities invokes removeUserIdDeviceAffinities on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveUserIdDeviceAffinities on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) RemoveUserIdDeviceAffinities(
 	ctx context.Context,
 ) (_err error) {
@@ -5935,9 +5935,9 @@ func (p *AudioPolicyServiceProxy) RemoveUserIdDeviceAffinities(
 	return nil
 }
 
-// StartAudioSource calls startAudioSource on the remote Binder endpoint.
+// StartAudioSource invokes startAudioSource on the Binder endpoint and processes its reply.
 //
-// Example: call StartAudioSource on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) StartAudioSource(
 	ctx context.Context,
 	source AudioPortConfigFw,
@@ -6031,9 +6031,9 @@ func (p *AudioPolicyServiceProxy) StartAudioSource(
 	return _result, nil
 }
 
-// StopAudioSource calls stopAudioSource on the remote Binder endpoint.
+// StopAudioSource invokes stopAudioSource on the Binder endpoint and processes its reply.
 //
-// Example: call StopAudioSource on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) StopAudioSource(
 	ctx context.Context,
 	portId int32,
@@ -6106,9 +6106,9 @@ func (p *AudioPolicyServiceProxy) StopAudioSource(
 	return nil
 }
 
-// SetMasterMono calls setMasterMono on the remote Binder endpoint.
+// SetMasterMono invokes setMasterMono on the Binder endpoint and processes its reply.
 //
-// Example: call SetMasterMono on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetMasterMono(
 	ctx context.Context,
 	mono bool,
@@ -6181,9 +6181,9 @@ func (p *AudioPolicyServiceProxy) SetMasterMono(
 	return nil
 }
 
-// GetMasterMono calls getMasterMono on the remote Binder endpoint.
+// GetMasterMono invokes getMasterMono on the Binder endpoint and processes its reply.
 //
-// Example: call GetMasterMono on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetMasterMono(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -6257,9 +6257,9 @@ func (p *AudioPolicyServiceProxy) GetMasterMono(
 	return _result, nil
 }
 
-// GetStreamVolumeDB calls getStreamVolumeDB on the remote Binder endpoint.
+// GetStreamVolumeDB invokes getStreamVolumeDB on the Binder endpoint and processes its reply.
 //
-// Example: call GetStreamVolumeDB on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetStreamVolumeDB(
 	ctx context.Context,
 	stream common.AudioStreamType,
@@ -6351,9 +6351,9 @@ func (p *AudioPolicyServiceProxy) GetStreamVolumeDB(
 	return _result, nil
 }
 
-// GetSurroundFormats calls getSurroundFormats on the remote Binder endpoint.
+// GetSurroundFormats invokes getSurroundFormats on the Binder endpoint and processes its reply.
 //
-// Example: call GetSurroundFormats on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetSurroundFormats(
 	ctx context.Context,
 	count common.Int,
@@ -6549,9 +6549,9 @@ func (p *AudioPolicyServiceProxy) GetSurroundFormats(
 	return _outCount, _outFormats, _outFormatsEnabled, nil
 }
 
-// GetReportedSurroundFormats calls getReportedSurroundFormats on the remote Binder endpoint.
+// GetReportedSurroundFormats invokes getReportedSurroundFormats on the Binder endpoint and processes its reply.
 //
-// Example: call GetReportedSurroundFormats on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetReportedSurroundFormats(
 	ctx context.Context,
 	count common.Int,
@@ -6706,9 +6706,9 @@ func (p *AudioPolicyServiceProxy) GetReportedSurroundFormats(
 	return _outCount, _outFormats, nil
 }
 
-// GetHwOffloadFormatsSupportedForBluetoothMedia calls getHwOffloadFormatsSupportedForBluetoothMedia on the remote Binder endpoint.
+// GetHwOffloadFormatsSupportedForBluetoothMedia invokes getHwOffloadFormatsSupportedForBluetoothMedia on the Binder endpoint and processes its reply.
 //
-// Example: call GetHwOffloadFormatsSupportedForBluetoothMedia on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetHwOffloadFormatsSupportedForBluetoothMedia(
 	ctx context.Context,
 	device common.AudioDeviceDescription,
@@ -6810,9 +6810,9 @@ func (p *AudioPolicyServiceProxy) GetHwOffloadFormatsSupportedForBluetoothMedia(
 	return _result, nil
 }
 
-// SetSurroundFormatEnabled calls setSurroundFormatEnabled on the remote Binder endpoint.
+// SetSurroundFormatEnabled invokes setSurroundFormatEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetSurroundFormatEnabled on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetSurroundFormatEnabled(
 	ctx context.Context,
 	audioFormat common.AudioFormatDescription,
@@ -6895,9 +6895,9 @@ func (p *AudioPolicyServiceProxy) SetSurroundFormatEnabled(
 	return nil
 }
 
-// SetAssistantServicesUids calls setAssistantServicesUids on the remote Binder endpoint.
+// SetAssistantServicesUids invokes setAssistantServicesUids on the Binder endpoint and processes its reply.
 //
-// Example: call SetAssistantServicesUids on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetAssistantServicesUids(
 	ctx context.Context,
 	uids []int32,
@@ -6980,9 +6980,9 @@ func (p *AudioPolicyServiceProxy) SetAssistantServicesUids(
 	return nil
 }
 
-// SetActiveAssistantServicesUids calls setActiveAssistantServicesUids on the remote Binder endpoint.
+// SetActiveAssistantServicesUids invokes setActiveAssistantServicesUids on the Binder endpoint and processes its reply.
 //
-// Example: call SetActiveAssistantServicesUids on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetActiveAssistantServicesUids(
 	ctx context.Context,
 	activeUids []int32,
@@ -7065,9 +7065,9 @@ func (p *AudioPolicyServiceProxy) SetActiveAssistantServicesUids(
 	return nil
 }
 
-// SetA11yServicesUids calls setA11yServicesUids on the remote Binder endpoint.
+// SetA11yServicesUids invokes setA11yServicesUids on the Binder endpoint and processes its reply.
 //
-// Example: call SetA11yServicesUids on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetA11yServicesUids(
 	ctx context.Context,
 	uids []int32,
@@ -7150,9 +7150,9 @@ func (p *AudioPolicyServiceProxy) SetA11yServicesUids(
 	return nil
 }
 
-// SetCurrentImeUid calls setCurrentImeUid on the remote Binder endpoint.
+// SetCurrentImeUid invokes setCurrentImeUid on the Binder endpoint and processes its reply.
 //
-// Example: call SetCurrentImeUid on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetCurrentImeUid(
 	ctx context.Context,
 	uid int32,
@@ -7225,9 +7225,9 @@ func (p *AudioPolicyServiceProxy) SetCurrentImeUid(
 	return nil
 }
 
-// IsHapticPlaybackSupported calls isHapticPlaybackSupported on the remote Binder endpoint.
+// IsHapticPlaybackSupported invokes isHapticPlaybackSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsHapticPlaybackSupported on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) IsHapticPlaybackSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -7301,9 +7301,9 @@ func (p *AudioPolicyServiceProxy) IsHapticPlaybackSupported(
 	return _result, nil
 }
 
-// IsUltrasoundSupported calls isUltrasoundSupported on the remote Binder endpoint.
+// IsUltrasoundSupported invokes isUltrasoundSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsUltrasoundSupported on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) IsUltrasoundSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -7377,9 +7377,9 @@ func (p *AudioPolicyServiceProxy) IsUltrasoundSupported(
 	return _result, nil
 }
 
-// IsHotwordStreamSupported calls isHotwordStreamSupported on the remote Binder endpoint.
+// IsHotwordStreamSupported invokes isHotwordStreamSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsHotwordStreamSupported on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) IsHotwordStreamSupported(
 	ctx context.Context,
 	lookbackAudio bool,
@@ -7457,9 +7457,9 @@ func (p *AudioPolicyServiceProxy) IsHotwordStreamSupported(
 	return _result, nil
 }
 
-// ListAudioProductStrategies calls listAudioProductStrategies on the remote Binder endpoint.
+// ListAudioProductStrategies invokes listAudioProductStrategies on the Binder endpoint and processes its reply.
 //
-// Example: call ListAudioProductStrategies on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) ListAudioProductStrategies(
 	ctx context.Context,
 ) (_result []AudioProductStrategy, _err error) {
@@ -7551,9 +7551,9 @@ func (p *AudioPolicyServiceProxy) ListAudioProductStrategies(
 	return _result, nil
 }
 
-// GetProductStrategyFromAudioAttributes calls getProductStrategyFromAudioAttributes on the remote Binder endpoint.
+// GetProductStrategyFromAudioAttributes invokes getProductStrategyFromAudioAttributes on the Binder endpoint and processes its reply.
 //
-// Example: call GetProductStrategyFromAudioAttributes on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetProductStrategyFromAudioAttributes(
 	ctx context.Context,
 	aa common.AudioAttributes,
@@ -7641,9 +7641,9 @@ func (p *AudioPolicyServiceProxy) GetProductStrategyFromAudioAttributes(
 	return _result, nil
 }
 
-// ListAudioVolumeGroups calls listAudioVolumeGroups on the remote Binder endpoint.
+// ListAudioVolumeGroups invokes listAudioVolumeGroups on the Binder endpoint and processes its reply.
 //
-// Example: call ListAudioVolumeGroups on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) ListAudioVolumeGroups(
 	ctx context.Context,
 ) (_result []AudioVolumeGroup, _err error) {
@@ -7735,9 +7735,9 @@ func (p *AudioPolicyServiceProxy) ListAudioVolumeGroups(
 	return _result, nil
 }
 
-// GetVolumeGroupFromAudioAttributes calls getVolumeGroupFromAudioAttributes on the remote Binder endpoint.
+// GetVolumeGroupFromAudioAttributes invokes getVolumeGroupFromAudioAttributes on the Binder endpoint and processes its reply.
 //
-// Example: call GetVolumeGroupFromAudioAttributes on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetVolumeGroupFromAudioAttributes(
 	ctx context.Context,
 	aa common.AudioAttributes,
@@ -7825,9 +7825,9 @@ func (p *AudioPolicyServiceProxy) GetVolumeGroupFromAudioAttributes(
 	return _result, nil
 }
 
-// SetRttEnabled calls setRttEnabled on the remote Binder endpoint.
+// SetRttEnabled invokes setRttEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetRttEnabled on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetRttEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -7900,9 +7900,9 @@ func (p *AudioPolicyServiceProxy) SetRttEnabled(
 	return nil
 }
 
-// IsCallScreenModeSupported calls isCallScreenModeSupported on the remote Binder endpoint.
+// IsCallScreenModeSupported invokes isCallScreenModeSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsCallScreenModeSupported on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) IsCallScreenModeSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -7976,9 +7976,9 @@ func (p *AudioPolicyServiceProxy) IsCallScreenModeSupported(
 	return _result, nil
 }
 
-// SetDevicesRoleForStrategy calls setDevicesRoleForStrategy on the remote Binder endpoint.
+// SetDevicesRoleForStrategy invokes setDevicesRoleForStrategy on the Binder endpoint and processes its reply.
 //
-// Example: call SetDevicesRoleForStrategy on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetDevicesRoleForStrategy(
 	ctx context.Context,
 	strategy int32,
@@ -8075,9 +8075,9 @@ func (p *AudioPolicyServiceProxy) SetDevicesRoleForStrategy(
 	return nil
 }
 
-// RemoveDevicesRoleForStrategy calls removeDevicesRoleForStrategy on the remote Binder endpoint.
+// RemoveDevicesRoleForStrategy invokes removeDevicesRoleForStrategy on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveDevicesRoleForStrategy on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) RemoveDevicesRoleForStrategy(
 	ctx context.Context,
 	strategy int32,
@@ -8174,9 +8174,9 @@ func (p *AudioPolicyServiceProxy) RemoveDevicesRoleForStrategy(
 	return nil
 }
 
-// ClearDevicesRoleForStrategy calls clearDevicesRoleForStrategy on the remote Binder endpoint.
+// ClearDevicesRoleForStrategy invokes clearDevicesRoleForStrategy on the Binder endpoint and processes its reply.
 //
-// Example: call ClearDevicesRoleForStrategy on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) ClearDevicesRoleForStrategy(
 	ctx context.Context,
 	strategy int32,
@@ -8253,9 +8253,9 @@ func (p *AudioPolicyServiceProxy) ClearDevicesRoleForStrategy(
 	return nil
 }
 
-// GetDevicesForRoleAndStrategy calls getDevicesForRoleAndStrategy on the remote Binder endpoint.
+// GetDevicesForRoleAndStrategy invokes getDevicesForRoleAndStrategy on the Binder endpoint and processes its reply.
 //
-// Example: call GetDevicesForRoleAndStrategy on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetDevicesForRoleAndStrategy(
 	ctx context.Context,
 	strategy int32,
@@ -8355,9 +8355,9 @@ func (p *AudioPolicyServiceProxy) GetDevicesForRoleAndStrategy(
 	return _result, nil
 }
 
-// SetDevicesRoleForCapturePreset calls setDevicesRoleForCapturePreset on the remote Binder endpoint.
+// SetDevicesRoleForCapturePreset invokes setDevicesRoleForCapturePreset on the Binder endpoint and processes its reply.
 //
-// Example: call SetDevicesRoleForCapturePreset on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetDevicesRoleForCapturePreset(
 	ctx context.Context,
 	audioSource common.AudioSource,
@@ -8454,9 +8454,9 @@ func (p *AudioPolicyServiceProxy) SetDevicesRoleForCapturePreset(
 	return nil
 }
 
-// AddDevicesRoleForCapturePreset calls addDevicesRoleForCapturePreset on the remote Binder endpoint.
+// AddDevicesRoleForCapturePreset invokes addDevicesRoleForCapturePreset on the Binder endpoint and processes its reply.
 //
-// Example: call AddDevicesRoleForCapturePreset on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) AddDevicesRoleForCapturePreset(
 	ctx context.Context,
 	audioSource common.AudioSource,
@@ -8553,9 +8553,9 @@ func (p *AudioPolicyServiceProxy) AddDevicesRoleForCapturePreset(
 	return nil
 }
 
-// RemoveDevicesRoleForCapturePreset calls removeDevicesRoleForCapturePreset on the remote Binder endpoint.
+// RemoveDevicesRoleForCapturePreset invokes removeDevicesRoleForCapturePreset on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveDevicesRoleForCapturePreset on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) RemoveDevicesRoleForCapturePreset(
 	ctx context.Context,
 	audioSource common.AudioSource,
@@ -8652,9 +8652,9 @@ func (p *AudioPolicyServiceProxy) RemoveDevicesRoleForCapturePreset(
 	return nil
 }
 
-// ClearDevicesRoleForCapturePreset calls clearDevicesRoleForCapturePreset on the remote Binder endpoint.
+// ClearDevicesRoleForCapturePreset invokes clearDevicesRoleForCapturePreset on the Binder endpoint and processes its reply.
 //
-// Example: call ClearDevicesRoleForCapturePreset on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) ClearDevicesRoleForCapturePreset(
 	ctx context.Context,
 	audioSource common.AudioSource,
@@ -8731,9 +8731,9 @@ func (p *AudioPolicyServiceProxy) ClearDevicesRoleForCapturePreset(
 	return nil
 }
 
-// GetDevicesForRoleAndCapturePreset calls getDevicesForRoleAndCapturePreset on the remote Binder endpoint.
+// GetDevicesForRoleAndCapturePreset invokes getDevicesForRoleAndCapturePreset on the Binder endpoint and processes its reply.
 //
-// Example: call GetDevicesForRoleAndCapturePreset on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetDevicesForRoleAndCapturePreset(
 	ctx context.Context,
 	audioSource common.AudioSource,
@@ -8833,9 +8833,9 @@ func (p *AudioPolicyServiceProxy) GetDevicesForRoleAndCapturePreset(
 	return _result, nil
 }
 
-// RegisterSoundTriggerCaptureStateListener calls registerSoundTriggerCaptureStateListener on the remote Binder endpoint.
+// RegisterSoundTriggerCaptureStateListener invokes registerSoundTriggerCaptureStateListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterSoundTriggerCaptureStateListener on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) RegisterSoundTriggerCaptureStateListener(
 	ctx context.Context,
 	listener ICaptureStateListener,
@@ -8925,9 +8925,9 @@ func (p *AudioPolicyServiceProxy) RegisterSoundTriggerCaptureStateListener(
 	return _result, nil
 }
 
-// GetSpatializer calls getSpatializer on the remote Binder endpoint.
+// GetSpatializer invokes getSpatializer on the Binder endpoint and processes its reply.
 //
-// Example: call GetSpatializer on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetSpatializer(
 	ctx context.Context,
 	callback INativeSpatializerCallback,
@@ -9022,9 +9022,9 @@ func (p *AudioPolicyServiceProxy) GetSpatializer(
 	return _result, nil
 }
 
-// CanBeSpatialized calls canBeSpatialized on the remote Binder endpoint.
+// CanBeSpatialized invokes canBeSpatialized on the Binder endpoint and processes its reply.
 //
-// Example: call CanBeSpatialized on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) CanBeSpatialized(
 	ctx context.Context,
 	attr *common.AudioAttributes,
@@ -9154,9 +9154,9 @@ func (p *AudioPolicyServiceProxy) CanBeSpatialized(
 	return _result, nil
 }
 
-// GetDirectPlaybackSupport calls getDirectPlaybackSupport on the remote Binder endpoint.
+// GetDirectPlaybackSupport invokes getDirectPlaybackSupport on the Binder endpoint and processes its reply.
 //
-// Example: call GetDirectPlaybackSupport on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetDirectPlaybackSupport(
 	ctx context.Context,
 	attr common.AudioAttributes,
@@ -9251,9 +9251,9 @@ func (p *AudioPolicyServiceProxy) GetDirectPlaybackSupport(
 	return _result, nil
 }
 
-// GetDirectProfilesForAttributes calls getDirectProfilesForAttributes on the remote Binder endpoint.
+// GetDirectProfilesForAttributes invokes getDirectProfilesForAttributes on the Binder endpoint and processes its reply.
 //
-// Example: call GetDirectProfilesForAttributes on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetDirectProfilesForAttributes(
 	ctx context.Context,
 	attr common.AudioAttributes,
@@ -9355,9 +9355,9 @@ func (p *AudioPolicyServiceProxy) GetDirectProfilesForAttributes(
 	return _result, nil
 }
 
-// GetSupportedMixerAttributes calls getSupportedMixerAttributes on the remote Binder endpoint.
+// GetSupportedMixerAttributes invokes getSupportedMixerAttributes on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedMixerAttributes on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetSupportedMixerAttributes(
 	ctx context.Context,
 	portId int32,
@@ -9453,9 +9453,9 @@ func (p *AudioPolicyServiceProxy) GetSupportedMixerAttributes(
 	return _result, nil
 }
 
-// SetPreferredMixerAttributes calls setPreferredMixerAttributes on the remote Binder endpoint.
+// SetPreferredMixerAttributes invokes setPreferredMixerAttributes on the Binder endpoint and processes its reply.
 //
-// Example: call SetPreferredMixerAttributes on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) SetPreferredMixerAttributes(
 	ctx context.Context,
 	attr common.AudioAttributes,
@@ -9552,9 +9552,9 @@ func (p *AudioPolicyServiceProxy) SetPreferredMixerAttributes(
 	return nil
 }
 
-// GetPreferredMixerAttributes calls getPreferredMixerAttributes on the remote Binder endpoint.
+// GetPreferredMixerAttributes invokes getPreferredMixerAttributes on the Binder endpoint and processes its reply.
 //
-// Example: call GetPreferredMixerAttributes on the IAudioPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioPolicyServiceProxy) GetPreferredMixerAttributes(
 	ctx context.Context,
 	attr common.AudioAttributes,
@@ -9647,9 +9647,9 @@ func (p *AudioPolicyServiceProxy) GetPreferredMixerAttributes(
 	return _result, nil
 }
 
-// ClearPreferredMixerAttributes calls clearPreferredMixerAttributes on the remote Binder endpoint.
+// ClearPreferredMixerAttributes invokes clearPreferredMixerAttributes on the Binder endpoint and processes its reply.
 //
-// Example: call ClearPreferredMixerAttributes on the IAudioPolicyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioPolicyServiceProxy) ClearPreferredMixerAttributes(
 	ctx context.Context,
 	attr common.AudioAttributes,

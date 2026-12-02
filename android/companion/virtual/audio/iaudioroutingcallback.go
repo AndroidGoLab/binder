@@ -40,9 +40,9 @@ func (p *AudioRoutingCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAudioRoutingCallback = (*AudioRoutingCallbackProxy)(nil)
 
-// OnAppsNeedingAudioRoutingChanged calls onAppsNeedingAudioRoutingChanged on the remote Binder endpoint.
+// OnAppsNeedingAudioRoutingChanged invokes onAppsNeedingAudioRoutingChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnAppsNeedingAudioRoutingChanged on the IAudioRoutingCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioRoutingCallbackProxy) OnAppsNeedingAudioRoutingChanged(
 	ctx context.Context,
 	appUids []int32,

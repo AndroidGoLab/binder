@@ -55,9 +55,9 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) AsBinder() binder.IBin
 
 var _ IAccessibilityInteractionConnectionCallback = (*AccessibilityInteractionConnectionCallbackProxy)(nil)
 
-// SetFindAccessibilityNodeInfoResult calls setFindAccessibilityNodeInfoResult on the remote Binder endpoint.
+// SetFindAccessibilityNodeInfoResult invokes setFindAccessibilityNodeInfoResult on the Binder endpoint without a service reply.
 //
-// Example: call SetFindAccessibilityNodeInfoResult on the IAccessibilityInteractionConnectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityInteractionConnectionCallbackProxy) SetFindAccessibilityNodeInfoResult(
 	ctx context.Context,
 	info AccessibilityNodeInfo,
@@ -129,9 +129,9 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetFindAccessibilityNo
 	return _err
 }
 
-// SetFindAccessibilityNodeInfosResult calls setFindAccessibilityNodeInfosResult on the remote Binder endpoint.
+// SetFindAccessibilityNodeInfosResult invokes setFindAccessibilityNodeInfosResult on the Binder endpoint without a service reply.
 //
-// Example: call SetFindAccessibilityNodeInfosResult on the IAccessibilityInteractionConnectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityInteractionConnectionCallbackProxy) SetFindAccessibilityNodeInfosResult(
 	ctx context.Context,
 	infos []AccessibilityNodeInfo,
@@ -217,9 +217,9 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetFindAccessibilityNo
 	return _err
 }
 
-// SetPrefetchAccessibilityNodeInfoResult calls setPrefetchAccessibilityNodeInfoResult on the remote Binder endpoint.
+// SetPrefetchAccessibilityNodeInfoResult invokes setPrefetchAccessibilityNodeInfoResult on the Binder endpoint without a service reply.
 //
-// Example: call SetPrefetchAccessibilityNodeInfoResult on the IAccessibilityInteractionConnectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityInteractionConnectionCallbackProxy) SetPrefetchAccessibilityNodeInfoResult(
 	ctx context.Context,
 	infos []AccessibilityNodeInfo,
@@ -305,9 +305,9 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetPrefetchAccessibili
 	return _err
 }
 
-// SetPerformAccessibilityActionResult calls setPerformAccessibilityActionResult on the remote Binder endpoint.
+// SetPerformAccessibilityActionResult invokes setPerformAccessibilityActionResult on the Binder endpoint without a service reply.
 //
-// Example: call SetPerformAccessibilityActionResult on the IAccessibilityInteractionConnectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityInteractionConnectionCallbackProxy) SetPerformAccessibilityActionResult(
 	ctx context.Context,
 	succeeded bool,
@@ -373,9 +373,9 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetPerformAccessibilit
 	return _err
 }
 
-// SendTakeScreenshotOfWindowError calls sendTakeScreenshotOfWindowError on the remote Binder endpoint.
+// SendTakeScreenshotOfWindowError invokes sendTakeScreenshotOfWindowError on the Binder endpoint without a service reply.
 //
-// Example: call SendTakeScreenshotOfWindowError on the IAccessibilityInteractionConnectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityInteractionConnectionCallbackProxy) SendTakeScreenshotOfWindowError(
 	ctx context.Context,
 	errorCode int32,
@@ -441,9 +441,9 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SendTakeScreenshotOfWi
 	return _err
 }
 
-// SendAttachOverlayResult calls sendAttachOverlayResult on the remote Binder endpoint.
+// SendAttachOverlayResult invokes sendAttachOverlayResult on the Binder endpoint without a service reply.
 //
-// Example: call SendAttachOverlayResult on the IAccessibilityInteractionConnectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityInteractionConnectionCallbackProxy) SendAttachOverlayResult(
 	ctx context.Context,
 	result int32,

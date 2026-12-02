@@ -46,9 +46,9 @@ func (p *NoteTaskBubblesServiceProxy) AsBinder() binder.IBinder {
 
 var _ INoteTaskBubblesService = (*NoteTaskBubblesServiceProxy)(nil)
 
-// AreBubblesAvailable calls areBubblesAvailable on the remote Binder endpoint.
+// AreBubblesAvailable invokes areBubblesAvailable on the Binder endpoint and processes its reply.
 //
-// Example: call AreBubblesAvailable on the INoteTaskBubblesService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NoteTaskBubblesServiceProxy) AreBubblesAvailable(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -122,9 +122,9 @@ func (p *NoteTaskBubblesServiceProxy) AreBubblesAvailable(
 	return _result, nil
 }
 
-// ShowOrHideAppBubble calls showOrHideAppBubble on the remote Binder endpoint.
+// ShowOrHideAppBubble invokes showOrHideAppBubble on the Binder endpoint and processes its reply.
 //
-// Example: call ShowOrHideAppBubble on the INoteTaskBubblesService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NoteTaskBubblesServiceProxy) ShowOrHideAppBubble(
 	ctx context.Context,
 	intent content.Intent,

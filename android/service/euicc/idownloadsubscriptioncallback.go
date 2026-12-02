@@ -40,9 +40,9 @@ func (p *DownloadSubscriptionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IDownloadSubscriptionCallback = (*DownloadSubscriptionCallbackProxy)(nil)
 
-// OnComplete calls onComplete on the remote Binder endpoint.
+// OnComplete invokes onComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnComplete on the IDownloadSubscriptionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DownloadSubscriptionCallbackProxy) OnComplete(
 	ctx context.Context,
 	result DownloadSubscriptionResult,

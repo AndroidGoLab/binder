@@ -53,9 +53,9 @@ func (p *NetworkStatsProviderCallbackProxy) AsBinder() binder.IBinder {
 
 var _ INetworkStatsProviderCallback = (*NetworkStatsProviderCallbackProxy)(nil)
 
-// NotifyStatsUpdated calls notifyStatsUpdated on the remote Binder endpoint.
+// NotifyStatsUpdated invokes notifyStatsUpdated on the Binder endpoint without a service reply.
 //
-// Example: call NotifyStatsUpdated on the INetworkStatsProviderCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkStatsProviderCallbackProxy) NotifyStatsUpdated(
 	ctx context.Context,
 	token int32,
@@ -131,9 +131,9 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyStatsUpdated(
 	return _err
 }
 
-// NotifyAlertReached calls notifyAlertReached on the remote Binder endpoint.
+// NotifyAlertReached invokes notifyAlertReached on the Binder endpoint without a service reply.
 //
-// Example: call NotifyAlertReached on the INetworkStatsProviderCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkStatsProviderCallbackProxy) NotifyAlertReached(
 	ctx context.Context,
 ) (_err error) {
@@ -191,9 +191,9 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyAlertReached(
 	return _err
 }
 
-// NotifyWarningReached calls notifyWarningReached on the remote Binder endpoint.
+// NotifyWarningReached invokes notifyWarningReached on the Binder endpoint without a service reply.
 //
-// Example: call NotifyWarningReached on the INetworkStatsProviderCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkStatsProviderCallbackProxy) NotifyWarningReached(
 	ctx context.Context,
 ) (_err error) {
@@ -251,9 +251,9 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyWarningReached(
 	return _err
 }
 
-// NotifyLimitReached calls notifyLimitReached on the remote Binder endpoint.
+// NotifyLimitReached invokes notifyLimitReached on the Binder endpoint without a service reply.
 //
-// Example: call NotifyLimitReached on the INetworkStatsProviderCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkStatsProviderCallbackProxy) NotifyLimitReached(
 	ctx context.Context,
 ) (_err error) {
@@ -311,9 +311,9 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyLimitReached(
 	return _err
 }
 
-// Unregister calls unregister on the remote Binder endpoint.
+// Unregister invokes unregister on the Binder endpoint without a service reply.
 //
-// Example: call Unregister on the INetworkStatsProviderCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkStatsProviderCallbackProxy) Unregister(
 	ctx context.Context,
 ) (_err error) {

@@ -43,9 +43,9 @@ func (p *SystemUpdateManagerProxy) AsBinder() binder.IBinder {
 
 var _ ISystemUpdateManager = (*SystemUpdateManagerProxy)(nil)
 
-// RetrieveSystemUpdateInfo calls retrieveSystemUpdateInfo on the remote Binder endpoint.
+// RetrieveSystemUpdateInfo invokes retrieveSystemUpdateInfo on the Binder endpoint and processes its reply.
 //
-// Example: call RetrieveSystemUpdateInfo on the ISystemUpdateManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SystemUpdateManagerProxy) RetrieveSystemUpdateInfo(
 	ctx context.Context,
 ) (_result Bundle, _err error) {
@@ -132,9 +132,9 @@ func (p *SystemUpdateManagerProxy) RetrieveSystemUpdateInfo(
 	return _result, nil
 }
 
-// UpdateSystemUpdateInfo calls updateSystemUpdateInfo on the remote Binder endpoint.
+// UpdateSystemUpdateInfo invokes updateSystemUpdateInfo on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateSystemUpdateInfo on the ISystemUpdateManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SystemUpdateManagerProxy) UpdateSystemUpdateInfo(
 	ctx context.Context,
 	data PersistableBundle,

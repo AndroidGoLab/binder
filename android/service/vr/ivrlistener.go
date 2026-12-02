@@ -41,9 +41,9 @@ func (p *VrListenerProxy) AsBinder() binder.IBinder {
 
 var _ IVrListener = (*VrListenerProxy)(nil)
 
-// FocusedActivityChanged calls focusedActivityChanged on the remote Binder endpoint.
+// FocusedActivityChanged invokes focusedActivityChanged on the Binder endpoint without a service reply.
 //
-// Example: call FocusedActivityChanged on the IVrListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VrListenerProxy) FocusedActivityChanged(
 	ctx context.Context,
 	component content.ComponentName,

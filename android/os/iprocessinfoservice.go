@@ -43,9 +43,9 @@ func (p *ProcessInfoServiceProxy) AsBinder() binder.IBinder {
 
 var _ IProcessInfoService = (*ProcessInfoServiceProxy)(nil)
 
-// GetProcessStatesFromPids calls getProcessStatesFromPids on the remote Binder endpoint.
+// GetProcessStatesFromPids invokes getProcessStatesFromPids on the Binder endpoint and processes its reply.
 //
-// Example: call GetProcessStatesFromPids on the IProcessInfoService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 	ctx context.Context,
 	pids []int32,
@@ -180,9 +180,9 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 	return _outStates, nil
 }
 
-// GetProcessStatesAndOomScoresFromPids calls getProcessStatesAndOomScoresFromPids on the remote Binder endpoint.
+// GetProcessStatesAndOomScoresFromPids invokes getProcessStatesAndOomScoresFromPids on the Binder endpoint and processes its reply.
 //
-// Example: call GetProcessStatesAndOomScoresFromPids on the IProcessInfoService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 	ctx context.Context,
 	pids []int32,

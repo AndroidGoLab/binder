@@ -46,9 +46,9 @@ func (p *WindowIdProxy) AsBinder() binder.IBinder {
 
 var _ IWindowId = (*WindowIdProxy)(nil)
 
-// RegisterFocusObserver calls registerFocusObserver on the remote Binder endpoint.
+// RegisterFocusObserver invokes registerFocusObserver on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterFocusObserver on the IWindowId service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowIdProxy) RegisterFocusObserver(
 	ctx context.Context,
 	observer IWindowFocusObserver,
@@ -133,9 +133,9 @@ func (p *WindowIdProxy) RegisterFocusObserver(
 	return nil
 }
 
-// UnregisterFocusObserver calls unregisterFocusObserver on the remote Binder endpoint.
+// UnregisterFocusObserver invokes unregisterFocusObserver on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterFocusObserver on the IWindowId service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowIdProxy) UnregisterFocusObserver(
 	ctx context.Context,
 	observer IWindowFocusObserver,
@@ -220,9 +220,9 @@ func (p *WindowIdProxy) UnregisterFocusObserver(
 	return nil
 }
 
-// IsFocused calls isFocused on the remote Binder endpoint.
+// IsFocused invokes isFocused on the Binder endpoint and processes its reply.
 //
-// Example: call IsFocused on the IWindowId service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowIdProxy) IsFocused(
 	ctx context.Context,
 ) (_result bool, _err error) {

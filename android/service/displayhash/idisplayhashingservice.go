@@ -53,9 +53,9 @@ func (p *DisplayHashingServiceProxy) AsBinder() binder.IBinder {
 
 var _ IDisplayHashingService = (*DisplayHashingServiceProxy)(nil)
 
-// GenerateDisplayHash calls generateDisplayHash on the remote Binder endpoint.
+// GenerateDisplayHash invokes generateDisplayHash on the Binder endpoint without a service reply.
 //
-// Example: call GenerateDisplayHash on the IDisplayHashingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayHashingServiceProxy) GenerateDisplayHash(
 	ctx context.Context,
 	salt []byte,
@@ -151,9 +151,9 @@ func (p *DisplayHashingServiceProxy) GenerateDisplayHash(
 	return _err
 }
 
-// VerifyDisplayHash calls verifyDisplayHash on the remote Binder endpoint.
+// VerifyDisplayHash invokes verifyDisplayHash on the Binder endpoint without a service reply.
 //
-// Example: call VerifyDisplayHash on the IDisplayHashingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayHashingServiceProxy) VerifyDisplayHash(
 	ctx context.Context,
 	salt []byte,
@@ -235,9 +235,9 @@ func (p *DisplayHashingServiceProxy) VerifyDisplayHash(
 	return _err
 }
 
-// GetDisplayHashAlgorithms calls getDisplayHashAlgorithms on the remote Binder endpoint.
+// GetDisplayHashAlgorithms invokes getDisplayHashAlgorithms on the Binder endpoint without a service reply.
 //
-// Example: call GetDisplayHashAlgorithms on the IDisplayHashingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayHashingServiceProxy) GetDisplayHashAlgorithms(
 	ctx context.Context,
 	callback os.RemoteCallback,
@@ -305,9 +305,9 @@ func (p *DisplayHashingServiceProxy) GetDisplayHashAlgorithms(
 	return _err
 }
 
-// GetIntervalBetweenRequestsMillis calls getIntervalBetweenRequestsMillis on the remote Binder endpoint.
+// GetIntervalBetweenRequestsMillis invokes getIntervalBetweenRequestsMillis on the Binder endpoint without a service reply.
 //
-// Example: call GetIntervalBetweenRequestsMillis on the IDisplayHashingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayHashingServiceProxy) GetIntervalBetweenRequestsMillis(
 	ctx context.Context,
 	callback os.RemoteCallback,

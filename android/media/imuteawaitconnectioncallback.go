@@ -43,9 +43,9 @@ func (p *MuteAwaitConnectionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IMuteAwaitConnectionCallback = (*MuteAwaitConnectionCallbackProxy)(nil)
 
-// DispatchOnMutedUntilConnection calls dispatchOnMutedUntilConnection on the remote Binder endpoint.
+// DispatchOnMutedUntilConnection invokes dispatchOnMutedUntilConnection on the Binder endpoint without a service reply.
 //
-// Example: call DispatchOnMutedUntilConnection on the IMuteAwaitConnectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MuteAwaitConnectionCallbackProxy) DispatchOnMutedUntilConnection(
 	ctx context.Context,
 	device AudioDeviceAttributes,
@@ -131,9 +131,9 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnMutedUntilConnection(
 	return _err
 }
 
-// DispatchOnUnmutedEvent calls dispatchOnUnmutedEvent on the remote Binder endpoint.
+// DispatchOnUnmutedEvent invokes dispatchOnUnmutedEvent on the Binder endpoint without a service reply.
 //
-// Example: call DispatchOnUnmutedEvent on the IMuteAwaitConnectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MuteAwaitConnectionCallbackProxy) DispatchOnUnmutedEvent(
 	ctx context.Context,
 	event int32,

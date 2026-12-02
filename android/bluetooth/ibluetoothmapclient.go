@@ -64,9 +64,9 @@ func (p *BluetoothMapClientProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothMapClient = (*BluetoothMapClientProxy)(nil)
 
-// Connect calls connect on the remote Binder endpoint.
+// Connect invokes connect on the Binder endpoint and processes its reply.
 //
-// Example: call Connect on the IBluetoothMapClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothMapClientProxy) Connect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -168,9 +168,9 @@ func (p *BluetoothMapClientProxy) Connect(
 	return _result, nil
 }
 
-// Disconnect calls disconnect on the remote Binder endpoint.
+// Disconnect invokes disconnect on the Binder endpoint and processes its reply.
 //
-// Example: call Disconnect on the IBluetoothMapClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothMapClientProxy) Disconnect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -272,9 +272,9 @@ func (p *BluetoothMapClientProxy) Disconnect(
 	return _result, nil
 }
 
-// GetConnectedDevices calls getConnectedDevices on the remote Binder endpoint.
+// GetConnectedDevices invokes getConnectedDevices on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectedDevices on the IBluetoothMapClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothMapClientProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -384,9 +384,9 @@ func (p *BluetoothMapClientProxy) GetConnectedDevices(
 	return _result, nil
 }
 
-// GetDevicesMatchingConnectionStates calls getDevicesMatchingConnectionStates on the remote Binder endpoint.
+// GetDevicesMatchingConnectionStates invokes getDevicesMatchingConnectionStates on the Binder endpoint and processes its reply.
 //
-// Example: call GetDevicesMatchingConnectionStates on the IBluetoothMapClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothMapClientProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
@@ -514,9 +514,9 @@ func (p *BluetoothMapClientProxy) GetDevicesMatchingConnectionStates(
 	return _result, nil
 }
 
-// GetConnectionState calls getConnectionState on the remote Binder endpoint.
+// GetConnectionState invokes getConnectionState on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectionState on the IBluetoothMapClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothMapClientProxy) GetConnectionState(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -618,9 +618,9 @@ func (p *BluetoothMapClientProxy) GetConnectionState(
 	return _result, nil
 }
 
-// SetConnectionPolicy calls setConnectionPolicy on the remote Binder endpoint.
+// SetConnectionPolicy invokes setConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetConnectionPolicy on the IBluetoothMapClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothMapClientProxy) SetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -726,9 +726,9 @@ func (p *BluetoothMapClientProxy) SetConnectionPolicy(
 	return _result, nil
 }
 
-// GetConnectionPolicy calls getConnectionPolicy on the remote Binder endpoint.
+// GetConnectionPolicy invokes getConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectionPolicy on the IBluetoothMapClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothMapClientProxy) GetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -830,9 +830,9 @@ func (p *BluetoothMapClientProxy) GetConnectionPolicy(
 	return _result, nil
 }
 
-// SendMessage calls sendMessage on the remote Binder endpoint.
+// SendMessage invokes sendMessage on the Binder endpoint and processes its reply.
 //
-// Example: call SendMessage on the IBluetoothMapClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothMapClientProxy) SendMessage(
 	ctx context.Context,
 	device BluetoothDevice,

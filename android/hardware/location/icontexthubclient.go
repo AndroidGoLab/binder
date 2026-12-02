@@ -55,9 +55,9 @@ func (p *ContextHubClientProxy) AsBinder() binder.IBinder {
 
 var _ IContextHubClient = (*ContextHubClientProxy)(nil)
 
-// SendMessageToNanoApp calls sendMessageToNanoApp on the remote Binder endpoint.
+// SendMessageToNanoApp invokes sendMessageToNanoApp on the Binder endpoint and processes its reply.
 //
-// Example: call SendMessageToNanoApp on the IContextHubClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContextHubClientProxy) SendMessageToNanoApp(
 	ctx context.Context,
 	message NanoAppMessage,
@@ -141,9 +141,9 @@ func (p *ContextHubClientProxy) SendMessageToNanoApp(
 	return _result, nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the IContextHubClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContextHubClientProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -212,9 +212,9 @@ func (p *ContextHubClientProxy) Close(
 	return nil
 }
 
-// GetId calls getId on the remote Binder endpoint.
+// GetId invokes getId on the Binder endpoint and processes its reply.
 //
-// Example: call GetId on the IContextHubClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContextHubClientProxy) GetId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -288,9 +288,9 @@ func (p *ContextHubClientProxy) GetId(
 	return _result, nil
 }
 
-// CallbackFinished calls callbackFinished on the remote Binder endpoint.
+// CallbackFinished invokes callbackFinished on the Binder endpoint and processes its reply.
 //
-// Example: call CallbackFinished on the IContextHubClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContextHubClientProxy) CallbackFinished(
 	ctx context.Context,
 ) (_err error) {
@@ -359,9 +359,9 @@ func (p *ContextHubClientProxy) CallbackFinished(
 	return nil
 }
 
-// ReliableMessageCallbackFinished calls reliableMessageCallbackFinished on the remote Binder endpoint.
+// ReliableMessageCallbackFinished invokes reliableMessageCallbackFinished on the Binder endpoint and processes its reply.
 //
-// Example: call ReliableMessageCallbackFinished on the IContextHubClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContextHubClientProxy) ReliableMessageCallbackFinished(
 	ctx context.Context,
 	messageSequenceNumber int32,
@@ -438,9 +438,9 @@ func (p *ContextHubClientProxy) ReliableMessageCallbackFinished(
 	return nil
 }
 
-// SendReliableMessageToNanoApp calls sendReliableMessageToNanoApp on the remote Binder endpoint.
+// SendReliableMessageToNanoApp invokes sendReliableMessageToNanoApp on the Binder endpoint and processes its reply.
 //
-// Example: call SendReliableMessageToNanoApp on the IContextHubClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContextHubClientProxy) SendReliableMessageToNanoApp(
 	ctx context.Context,
 	message NanoAppMessage,

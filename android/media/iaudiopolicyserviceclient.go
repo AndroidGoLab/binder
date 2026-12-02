@@ -59,9 +59,9 @@ func (p *AudioPolicyServiceClientProxy) AsBinder() binder.IBinder {
 
 var _ IAudioPolicyServiceClient = (*AudioPolicyServiceClientProxy)(nil)
 
-// OnAudioVolumeGroupChanged calls onAudioVolumeGroupChanged on the remote Binder endpoint.
+// OnAudioVolumeGroupChanged invokes onAudioVolumeGroupChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnAudioVolumeGroupChanged on the IAudioPolicyServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioPolicyServiceClientProxy) OnAudioVolumeGroupChanged(
 	ctx context.Context,
 	group int32,
@@ -127,9 +127,9 @@ func (p *AudioPolicyServiceClientProxy) OnAudioVolumeGroupChanged(
 	return _err
 }
 
-// OnAudioPortListUpdate calls onAudioPortListUpdate on the remote Binder endpoint.
+// OnAudioPortListUpdate invokes onAudioPortListUpdate on the Binder endpoint without a service reply.
 //
-// Example: call OnAudioPortListUpdate on the IAudioPolicyServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioPolicyServiceClientProxy) OnAudioPortListUpdate(
 	ctx context.Context,
 ) (_err error) {
@@ -187,9 +187,9 @@ func (p *AudioPolicyServiceClientProxy) OnAudioPortListUpdate(
 	return _err
 }
 
-// OnAudioPatchListUpdate calls onAudioPatchListUpdate on the remote Binder endpoint.
+// OnAudioPatchListUpdate invokes onAudioPatchListUpdate on the Binder endpoint without a service reply.
 //
-// Example: call OnAudioPatchListUpdate on the IAudioPolicyServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioPolicyServiceClientProxy) OnAudioPatchListUpdate(
 	ctx context.Context,
 ) (_err error) {
@@ -247,9 +247,9 @@ func (p *AudioPolicyServiceClientProxy) OnAudioPatchListUpdate(
 	return _err
 }
 
-// OnDynamicPolicyMixStateUpdate calls onDynamicPolicyMixStateUpdate on the remote Binder endpoint.
+// OnDynamicPolicyMixStateUpdate invokes onDynamicPolicyMixStateUpdate on the Binder endpoint without a service reply.
 //
-// Example: call OnDynamicPolicyMixStateUpdate on the IAudioPolicyServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioPolicyServiceClientProxy) OnDynamicPolicyMixStateUpdate(
 	ctx context.Context,
 	regId string,
@@ -315,9 +315,9 @@ func (p *AudioPolicyServiceClientProxy) OnDynamicPolicyMixStateUpdate(
 	return _err
 }
 
-// OnRecordingConfigurationUpdate calls onRecordingConfigurationUpdate on the remote Binder endpoint.
+// OnRecordingConfigurationUpdate invokes onRecordingConfigurationUpdate on the Binder endpoint without a service reply.
 //
-// Example: call OnRecordingConfigurationUpdate on the IAudioPolicyServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 	ctx context.Context,
 	event int32,
@@ -457,9 +457,9 @@ func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 	return _err
 }
 
-// OnRoutingUpdated calls onRoutingUpdated on the remote Binder endpoint.
+// OnRoutingUpdated invokes onRoutingUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnRoutingUpdated on the IAudioPolicyServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioPolicyServiceClientProxy) OnRoutingUpdated(
 	ctx context.Context,
 ) (_err error) {
@@ -517,9 +517,9 @@ func (p *AudioPolicyServiceClientProxy) OnRoutingUpdated(
 	return _err
 }
 
-// OnVolumeRangeInitRequest calls onVolumeRangeInitRequest on the remote Binder endpoint.
+// OnVolumeRangeInitRequest invokes onVolumeRangeInitRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnVolumeRangeInitRequest on the IAudioPolicyServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioPolicyServiceClientProxy) OnVolumeRangeInitRequest(
 	ctx context.Context,
 ) (_err error) {

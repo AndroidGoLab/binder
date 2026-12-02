@@ -40,9 +40,9 @@ func (p *WakeLockCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IWakeLockCallback = (*WakeLockCallbackProxy)(nil)
 
-// OnStateChanged calls onStateChanged on the remote Binder endpoint.
+// OnStateChanged invokes onStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStateChanged on the IWakeLockCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WakeLockCallbackProxy) OnStateChanged(
 	ctx context.Context,
 	enabled bool,

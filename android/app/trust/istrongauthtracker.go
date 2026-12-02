@@ -43,9 +43,9 @@ func (p *StrongAuthTrackerProxy) AsBinder() binder.IBinder {
 
 var _ IStrongAuthTracker = (*StrongAuthTrackerProxy)(nil)
 
-// OnStrongAuthRequiredChanged calls onStrongAuthRequiredChanged on the remote Binder endpoint.
+// OnStrongAuthRequiredChanged invokes onStrongAuthRequiredChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStrongAuthRequiredChanged on the IStrongAuthTracker service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StrongAuthTrackerProxy) OnStrongAuthRequiredChanged(
 	ctx context.Context,
 	strongAuthRequired int32,
@@ -111,9 +111,9 @@ func (p *StrongAuthTrackerProxy) OnStrongAuthRequiredChanged(
 	return _err
 }
 
-// OnIsNonStrongBiometricAllowedChanged calls onIsNonStrongBiometricAllowedChanged on the remote Binder endpoint.
+// OnIsNonStrongBiometricAllowedChanged invokes onIsNonStrongBiometricAllowedChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnIsNonStrongBiometricAllowedChanged on the IStrongAuthTracker service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StrongAuthTrackerProxy) OnIsNonStrongBiometricAllowedChanged(
 	ctx context.Context,
 	allowed bool,

@@ -50,9 +50,9 @@ func (p *ControlsProviderProxy) AsBinder() binder.IBinder {
 
 var _ IControlsProvider = (*ControlsProviderProxy)(nil)
 
-// Load calls load on the remote Binder endpoint.
+// Load invokes load on the Binder endpoint without a service reply.
 //
-// Example: call Load on the IControlsProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ControlsProviderProxy) Load(
 	ctx context.Context,
 	subscriber IControlsSubscriber,
@@ -118,9 +118,9 @@ func (p *ControlsProviderProxy) Load(
 	return _err
 }
 
-// LoadSuggested calls loadSuggested on the remote Binder endpoint.
+// LoadSuggested invokes loadSuggested on the Binder endpoint without a service reply.
 //
-// Example: call LoadSuggested on the IControlsProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ControlsProviderProxy) LoadSuggested(
 	ctx context.Context,
 	subscriber IControlsSubscriber,
@@ -186,9 +186,9 @@ func (p *ControlsProviderProxy) LoadSuggested(
 	return _err
 }
 
-// Subscribe calls subscribe on the remote Binder endpoint.
+// Subscribe invokes subscribe on the Binder endpoint without a service reply.
 //
-// Example: call Subscribe on the IControlsProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ControlsProviderProxy) Subscribe(
 	ctx context.Context,
 	controlIds []string,
@@ -272,9 +272,9 @@ func (p *ControlsProviderProxy) Subscribe(
 	return _err
 }
 
-// Action calls action on the remote Binder endpoint.
+// Action invokes action on the Binder endpoint without a service reply.
 //
-// Example: call Action on the IControlsProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ControlsProviderProxy) Action(
 	ctx context.Context,
 	controlId string,

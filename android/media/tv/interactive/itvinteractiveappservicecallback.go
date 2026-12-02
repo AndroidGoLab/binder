@@ -40,9 +40,9 @@ func (p *TvInteractiveAppServiceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITvInteractiveAppServiceCallback = (*TvInteractiveAppServiceCallbackProxy)(nil)
 
-// OnStateChanged calls onStateChanged on the remote Binder endpoint.
+// OnStateChanged invokes onStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStateChanged on the ITvInteractiveAppServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppServiceCallbackProxy) OnStateChanged(
 	ctx context.Context,
 	type_ int32,

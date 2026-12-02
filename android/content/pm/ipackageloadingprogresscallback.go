@@ -40,9 +40,9 @@ func (p *PackageLoadingProgressCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IPackageLoadingProgressCallback = (*PackageLoadingProgressCallbackProxy)(nil)
 
-// OnPackageLoadingProgressChanged calls onPackageLoadingProgressChanged on the remote Binder endpoint.
+// OnPackageLoadingProgressChanged invokes onPackageLoadingProgressChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnPackageLoadingProgressChanged on the IPackageLoadingProgressCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PackageLoadingProgressCallbackProxy) OnPackageLoadingProgressChanged(
 	ctx context.Context,
 	progress float32,

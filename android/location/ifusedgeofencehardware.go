@@ -56,9 +56,9 @@ func (p *FusedGeofenceHardwareProxy) AsBinder() binder.IBinder {
 
 var _ IFusedGeofenceHardware = (*FusedGeofenceHardwareProxy)(nil)
 
-// IsSupported calls isSupported on the remote Binder endpoint.
+// IsSupported invokes isSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsSupported on the IFusedGeofenceHardware service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FusedGeofenceHardwareProxy) IsSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -132,9 +132,9 @@ func (p *FusedGeofenceHardwareProxy) IsSupported(
 	return _result, nil
 }
 
-// AddGeofences calls addGeofences on the remote Binder endpoint.
+// AddGeofences invokes addGeofences on the Binder endpoint and processes its reply.
 //
-// Example: call AddGeofences on the IFusedGeofenceHardware service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FusedGeofenceHardwareProxy) AddGeofences(
 	ctx context.Context,
 	geofenceRequestsArray []types.GeofenceHardwareRequestParcelable,
@@ -227,9 +227,9 @@ func (p *FusedGeofenceHardwareProxy) AddGeofences(
 	return nil
 }
 
-// RemoveGeofences calls removeGeofences on the remote Binder endpoint.
+// RemoveGeofences invokes removeGeofences on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveGeofences on the IFusedGeofenceHardware service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FusedGeofenceHardwareProxy) RemoveGeofences(
 	ctx context.Context,
 	geofenceIds []int32,
@@ -316,9 +316,9 @@ func (p *FusedGeofenceHardwareProxy) RemoveGeofences(
 	return nil
 }
 
-// PauseMonitoringGeofence calls pauseMonitoringGeofence on the remote Binder endpoint.
+// PauseMonitoringGeofence invokes pauseMonitoringGeofence on the Binder endpoint and processes its reply.
 //
-// Example: call PauseMonitoringGeofence on the IFusedGeofenceHardware service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FusedGeofenceHardwareProxy) PauseMonitoringGeofence(
 	ctx context.Context,
 	geofenceId int32,
@@ -391,9 +391,9 @@ func (p *FusedGeofenceHardwareProxy) PauseMonitoringGeofence(
 	return nil
 }
 
-// ResumeMonitoringGeofence calls resumeMonitoringGeofence on the remote Binder endpoint.
+// ResumeMonitoringGeofence invokes resumeMonitoringGeofence on the Binder endpoint and processes its reply.
 //
-// Example: call ResumeMonitoringGeofence on the IFusedGeofenceHardware service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FusedGeofenceHardwareProxy) ResumeMonitoringGeofence(
 	ctx context.Context,
 	geofenceId int32,
@@ -470,9 +470,9 @@ func (p *FusedGeofenceHardwareProxy) ResumeMonitoringGeofence(
 	return nil
 }
 
-// ModifyGeofenceOptions calls modifyGeofenceOptions on the remote Binder endpoint.
+// ModifyGeofenceOptions invokes modifyGeofenceOptions on the Binder endpoint and processes its reply.
 //
-// Example: call ModifyGeofenceOptions on the IFusedGeofenceHardware service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FusedGeofenceHardwareProxy) ModifyGeofenceOptions(
 	ctx context.Context,
 	geofenceId int32,

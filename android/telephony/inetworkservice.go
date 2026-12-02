@@ -52,9 +52,9 @@ func (p *NetworkServiceProxy) AsBinder() binder.IBinder {
 
 var _ INetworkService = (*NetworkServiceProxy)(nil)
 
-// CreateNetworkServiceProvider calls createNetworkServiceProvider on the remote Binder endpoint.
+// CreateNetworkServiceProvider invokes createNetworkServiceProvider on the Binder endpoint without a service reply.
 //
-// Example: call CreateNetworkServiceProvider on the INetworkService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkServiceProxy) CreateNetworkServiceProvider(
 	ctx context.Context,
 	slotId int32,
@@ -116,9 +116,9 @@ func (p *NetworkServiceProxy) CreateNetworkServiceProvider(
 	return _err
 }
 
-// RemoveNetworkServiceProvider calls removeNetworkServiceProvider on the remote Binder endpoint.
+// RemoveNetworkServiceProvider invokes removeNetworkServiceProvider on the Binder endpoint without a service reply.
 //
-// Example: call RemoveNetworkServiceProvider on the INetworkService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkServiceProxy) RemoveNetworkServiceProvider(
 	ctx context.Context,
 	slotId int32,
@@ -180,9 +180,9 @@ func (p *NetworkServiceProxy) RemoveNetworkServiceProvider(
 	return _err
 }
 
-// RequestNetworkRegistrationInfo calls requestNetworkRegistrationInfo on the remote Binder endpoint.
+// RequestNetworkRegistrationInfo invokes requestNetworkRegistrationInfo on the Binder endpoint without a service reply.
 //
-// Example: call RequestNetworkRegistrationInfo on the INetworkService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkServiceProxy) RequestNetworkRegistrationInfo(
 	ctx context.Context,
 	slotId int32,
@@ -256,9 +256,9 @@ func (p *NetworkServiceProxy) RequestNetworkRegistrationInfo(
 	return _err
 }
 
-// RegisterForNetworkRegistrationInfoChanged calls registerForNetworkRegistrationInfoChanged on the remote Binder endpoint.
+// RegisterForNetworkRegistrationInfoChanged invokes registerForNetworkRegistrationInfoChanged on the Binder endpoint without a service reply.
 //
-// Example: call RegisterForNetworkRegistrationInfoChanged on the INetworkService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkServiceProxy) RegisterForNetworkRegistrationInfoChanged(
 	ctx context.Context,
 	slotId int32,
@@ -328,9 +328,9 @@ func (p *NetworkServiceProxy) RegisterForNetworkRegistrationInfoChanged(
 	return _err
 }
 
-// UnregisterForNetworkRegistrationInfoChanged calls unregisterForNetworkRegistrationInfoChanged on the remote Binder endpoint.
+// UnregisterForNetworkRegistrationInfoChanged invokes unregisterForNetworkRegistrationInfoChanged on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterForNetworkRegistrationInfoChanged on the INetworkService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkServiceProxy) UnregisterForNetworkRegistrationInfoChanged(
 	ctx context.Context,
 	slotId int32,

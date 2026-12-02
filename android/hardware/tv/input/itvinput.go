@@ -64,9 +64,9 @@ func (p *TvInputProxy) AsBinder() binder.IBinder {
 
 var _ ITvInput = (*TvInputProxy)(nil)
 
-// CloseStream calls closeStream on the remote Binder endpoint.
+// CloseStream invokes closeStream on the Binder endpoint and processes its reply.
 //
-// Example: call CloseStream on the ITvInput service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputProxy) CloseStream(
 	ctx context.Context,
 	deviceId int32,
@@ -143,9 +143,9 @@ func (p *TvInputProxy) CloseStream(
 	return nil
 }
 
-// GetStreamConfigurations calls getStreamConfigurations on the remote Binder endpoint.
+// GetStreamConfigurations invokes getStreamConfigurations on the Binder endpoint and processes its reply.
 //
-// Example: call GetStreamConfigurations on the ITvInput service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputProxy) GetStreamConfigurations(
 	ctx context.Context,
 	deviceId int32,
@@ -241,9 +241,9 @@ func (p *TvInputProxy) GetStreamConfigurations(
 	return _result, nil
 }
 
-// OpenStream calls openStream on the remote Binder endpoint.
+// OpenStream invokes openStream on the Binder endpoint and processes its reply.
 //
-// Example: call OpenStream on the ITvInput service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputProxy) OpenStream(
 	ctx context.Context,
 	deviceId int32,
@@ -330,9 +330,9 @@ func (p *TvInputProxy) OpenStream(
 	return _result, nil
 }
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetCallback on the ITvInput service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputProxy) SetCallback(
 	ctx context.Context,
 	callback ITvInputCallback,
@@ -417,9 +417,9 @@ func (p *TvInputProxy) SetCallback(
 	return nil
 }
 
-// SetTvMessageEnabled calls setTvMessageEnabled on the remote Binder endpoint.
+// SetTvMessageEnabled invokes setTvMessageEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetTvMessageEnabled on the ITvInput service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputProxy) SetTvMessageEnabled(
 	ctx context.Context,
 	deviceId int32,
@@ -504,9 +504,9 @@ func (p *TvInputProxy) SetTvMessageEnabled(
 	return nil
 }
 
-// GetTvMessageQueueDesc calls getTvMessageQueueDesc on the remote Binder endpoint.
+// GetTvMessageQueueDesc invokes getTvMessageQueueDesc on the Binder endpoint and processes its reply.
 //
-// Example: call GetTvMessageQueueDesc on the ITvInput service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputProxy) GetTvMessageQueueDesc(
 	ctx context.Context,
 	deviceId int32,

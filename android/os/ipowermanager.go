@@ -261,9 +261,9 @@ func (p *PowerManagerProxy) AsBinder() binder.IBinder {
 
 var _ IPowerManager = (*PowerManagerProxy)(nil)
 
-// AcquireWakeLock calls acquireWakeLock on the remote Binder endpoint.
+// AcquireWakeLock invokes acquireWakeLock on the Binder endpoint and processes its reply.
 //
-// Example: call AcquireWakeLock on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) AcquireWakeLock(
 	ctx context.Context,
 	lock binder.IBinder,
@@ -386,9 +386,9 @@ func (p *PowerManagerProxy) AcquireWakeLock(
 	return nil
 }
 
-// AcquireWakeLockWithUid calls acquireWakeLockWithUid on the remote Binder endpoint.
+// AcquireWakeLockWithUid invokes acquireWakeLockWithUid on the Binder endpoint and processes its reply.
 //
-// Example: call AcquireWakeLockWithUid on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) AcquireWakeLockWithUid(
 	ctx context.Context,
 	lock binder.IBinder,
@@ -501,9 +501,9 @@ func (p *PowerManagerProxy) AcquireWakeLockWithUid(
 	return nil
 }
 
-// ReleaseWakeLock calls releaseWakeLock on the remote Binder endpoint.
+// ReleaseWakeLock invokes releaseWakeLock on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseWakeLock on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) ReleaseWakeLock(
 	ctx context.Context,
 	lock binder.IBinder,
@@ -592,9 +592,9 @@ func (p *PowerManagerProxy) ReleaseWakeLock(
 	return nil
 }
 
-// UpdateWakeLockUids calls updateWakeLockUids on the remote Binder endpoint.
+// UpdateWakeLockUids invokes updateWakeLockUids on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateWakeLockUids on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) UpdateWakeLockUids(
 	ctx context.Context,
 	lock binder.IBinder,
@@ -697,9 +697,9 @@ func (p *PowerManagerProxy) UpdateWakeLockUids(
 	return nil
 }
 
-// SetPowerBoost calls setPowerBoost on the remote Binder endpoint.
+// SetPowerBoost invokes setPowerBoost on the Binder endpoint without a service reply.
 //
-// Example: call SetPowerBoost on the IPowerManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PowerManagerProxy) SetPowerBoost(
 	ctx context.Context,
 	boost int32,
@@ -765,9 +765,9 @@ func (p *PowerManagerProxy) SetPowerBoost(
 	return _err
 }
 
-// SetPowerMode calls setPowerMode on the remote Binder endpoint.
+// SetPowerMode invokes setPowerMode on the Binder endpoint without a service reply.
 //
-// Example: call SetPowerMode on the IPowerManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PowerManagerProxy) SetPowerMode(
 	ctx context.Context,
 	mode int32,
@@ -833,9 +833,9 @@ func (p *PowerManagerProxy) SetPowerMode(
 	return _err
 }
 
-// SetPowerModeChecked calls setPowerModeChecked on the remote Binder endpoint.
+// SetPowerModeChecked invokes setPowerModeChecked on the Binder endpoint and processes its reply.
 //
-// Example: call SetPowerModeChecked on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) SetPowerModeChecked(
 	ctx context.Context,
 	mode int32,
@@ -917,9 +917,9 @@ func (p *PowerManagerProxy) SetPowerModeChecked(
 	return _result, nil
 }
 
-// UpdateWakeLockWorkSource calls updateWakeLockWorkSource on the remote Binder endpoint.
+// UpdateWakeLockWorkSource invokes updateWakeLockWorkSource on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateWakeLockWorkSource on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) UpdateWakeLockWorkSource(
 	ctx context.Context,
 	lock binder.IBinder,
@@ -1018,9 +1018,9 @@ func (p *PowerManagerProxy) UpdateWakeLockWorkSource(
 	return nil
 }
 
-// UpdateWakeLockCallback calls updateWakeLockCallback on the remote Binder endpoint.
+// UpdateWakeLockCallback invokes updateWakeLockCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateWakeLockCallback on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) UpdateWakeLockCallback(
 	ctx context.Context,
 	lock binder.IBinder,
@@ -1113,9 +1113,9 @@ func (p *PowerManagerProxy) UpdateWakeLockCallback(
 	return nil
 }
 
-// IsWakeLockLevelSupported calls isWakeLockLevelSupported on the remote Binder endpoint.
+// IsWakeLockLevelSupported invokes isWakeLockLevelSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsWakeLockLevelSupported on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) IsWakeLockLevelSupported(
 	ctx context.Context,
 	level int32,
@@ -1193,9 +1193,9 @@ func (p *PowerManagerProxy) IsWakeLockLevelSupported(
 	return _result, nil
 }
 
-// UserActivity calls userActivity on the remote Binder endpoint.
+// UserActivity invokes userActivity on the Binder endpoint and processes its reply.
 //
-// Example: call UserActivity on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) UserActivity(
 	ctx context.Context,
 	displayId int32,
@@ -1280,9 +1280,9 @@ func (p *PowerManagerProxy) UserActivity(
 	return nil
 }
 
-// WakeUp calls wakeUp on the remote Binder endpoint.
+// WakeUp invokes wakeUp on the Binder endpoint and processes its reply.
 //
-// Example: call WakeUp on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) WakeUp(
 	ctx context.Context,
 	time int64,
@@ -1367,9 +1367,9 @@ func (p *PowerManagerProxy) WakeUp(
 	return nil
 }
 
-// GoToSleep calls goToSleep on the remote Binder endpoint.
+// GoToSleep invokes goToSleep on the Binder endpoint and processes its reply.
 //
-// Example: call GoToSleep on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) GoToSleep(
 	ctx context.Context,
 	time int64,
@@ -1450,9 +1450,9 @@ func (p *PowerManagerProxy) GoToSleep(
 	return nil
 }
 
-// GoToSleepWithDisplayId calls goToSleepWithDisplayId on the remote Binder endpoint.
+// GoToSleepWithDisplayId invokes goToSleepWithDisplayId on the Binder endpoint and processes its reply.
 //
-// Example: call GoToSleepWithDisplayId on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) GoToSleepWithDisplayId(
 	ctx context.Context,
 	displayId int32,
@@ -1537,9 +1537,9 @@ func (p *PowerManagerProxy) GoToSleepWithDisplayId(
 	return nil
 }
 
-// Nap calls nap on the remote Binder endpoint.
+// Nap invokes nap on the Binder endpoint and processes its reply.
 //
-// Example: call Nap on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) Nap(
 	ctx context.Context,
 	time int64,
@@ -1612,9 +1612,9 @@ func (p *PowerManagerProxy) Nap(
 	return nil
 }
 
-// GetBrightnessConstraint calls getBrightnessConstraint on the remote Binder endpoint.
+// GetBrightnessConstraint invokes getBrightnessConstraint on the Binder endpoint and processes its reply.
 //
-// Example: call GetBrightnessConstraint on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) GetBrightnessConstraint(
 	ctx context.Context,
 	constraint int32,
@@ -1692,9 +1692,9 @@ func (p *PowerManagerProxy) GetBrightnessConstraint(
 	return _result, nil
 }
 
-// IsInteractive calls isInteractive on the remote Binder endpoint.
+// IsInteractive invokes isInteractive on the Binder endpoint and processes its reply.
 //
-// Example: call IsInteractive on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) IsInteractive(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1768,9 +1768,9 @@ func (p *PowerManagerProxy) IsInteractive(
 	return _result, nil
 }
 
-// IsDisplayInteractive calls isDisplayInteractive on the remote Binder endpoint.
+// IsDisplayInteractive invokes isDisplayInteractive on the Binder endpoint and processes its reply.
 //
-// Example: call IsDisplayInteractive on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) IsDisplayInteractive(
 	ctx context.Context,
 	displayId int32,
@@ -1848,9 +1848,9 @@ func (p *PowerManagerProxy) IsDisplayInteractive(
 	return _result, nil
 }
 
-// AreAutoPowerSaveModesEnabled calls areAutoPowerSaveModesEnabled on the remote Binder endpoint.
+// AreAutoPowerSaveModesEnabled invokes areAutoPowerSaveModesEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call AreAutoPowerSaveModesEnabled on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) AreAutoPowerSaveModesEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1924,9 +1924,9 @@ func (p *PowerManagerProxy) AreAutoPowerSaveModesEnabled(
 	return _result, nil
 }
 
-// IsPowerSaveMode calls isPowerSaveMode on the remote Binder endpoint.
+// IsPowerSaveMode invokes isPowerSaveMode on the Binder endpoint and processes its reply.
 //
-// Example: call IsPowerSaveMode on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) IsPowerSaveMode(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2000,9 +2000,9 @@ func (p *PowerManagerProxy) IsPowerSaveMode(
 	return _result, nil
 }
 
-// GetPowerSaveState calls getPowerSaveState on the remote Binder endpoint.
+// GetPowerSaveState invokes getPowerSaveState on the Binder endpoint and processes its reply.
 //
-// Example: call GetPowerSaveState on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) GetPowerSaveState(
 	ctx context.Context,
 	serviceType int32,
@@ -2085,9 +2085,9 @@ func (p *PowerManagerProxy) GetPowerSaveState(
 	return _result, nil
 }
 
-// SetPowerSaveModeEnabled calls setPowerSaveModeEnabled on the remote Binder endpoint.
+// SetPowerSaveModeEnabled invokes setPowerSaveModeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetPowerSaveModeEnabled on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) SetPowerSaveModeEnabled(
 	ctx context.Context,
 	mode bool,
@@ -2165,9 +2165,9 @@ func (p *PowerManagerProxy) SetPowerSaveModeEnabled(
 	return _result, nil
 }
 
-// IsBatterySaverSupported calls isBatterySaverSupported on the remote Binder endpoint.
+// IsBatterySaverSupported invokes isBatterySaverSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsBatterySaverSupported on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) IsBatterySaverSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2241,9 +2241,9 @@ func (p *PowerManagerProxy) IsBatterySaverSupported(
 	return _result, nil
 }
 
-// GetFullPowerSavePolicy calls getFullPowerSavePolicy on the remote Binder endpoint.
+// GetFullPowerSavePolicy invokes getFullPowerSavePolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetFullPowerSavePolicy on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) GetFullPowerSavePolicy(
 	ctx context.Context,
 ) (_result BatterySaverPolicyConfig, _err error) {
@@ -2322,9 +2322,9 @@ func (p *PowerManagerProxy) GetFullPowerSavePolicy(
 	return _result, nil
 }
 
-// SetFullPowerSavePolicy calls setFullPowerSavePolicy on the remote Binder endpoint.
+// SetFullPowerSavePolicy invokes setFullPowerSavePolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetFullPowerSavePolicy on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) SetFullPowerSavePolicy(
 	ctx context.Context,
 	config BatterySaverPolicyConfig,
@@ -2408,9 +2408,9 @@ func (p *PowerManagerProxy) SetFullPowerSavePolicy(
 	return _result, nil
 }
 
-// SetDynamicPowerSaveHint calls setDynamicPowerSaveHint on the remote Binder endpoint.
+// SetDynamicPowerSaveHint invokes setDynamicPowerSaveHint on the Binder endpoint and processes its reply.
 //
-// Example: call SetDynamicPowerSaveHint on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) SetDynamicPowerSaveHint(
 	ctx context.Context,
 	powerSaveHint bool,
@@ -2492,9 +2492,9 @@ func (p *PowerManagerProxy) SetDynamicPowerSaveHint(
 	return _result, nil
 }
 
-// SetAdaptivePowerSavePolicy calls setAdaptivePowerSavePolicy on the remote Binder endpoint.
+// SetAdaptivePowerSavePolicy invokes setAdaptivePowerSavePolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetAdaptivePowerSavePolicy on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) SetAdaptivePowerSavePolicy(
 	ctx context.Context,
 	config BatterySaverPolicyConfig,
@@ -2578,9 +2578,9 @@ func (p *PowerManagerProxy) SetAdaptivePowerSavePolicy(
 	return _result, nil
 }
 
-// SetAdaptivePowerSaveEnabled calls setAdaptivePowerSaveEnabled on the remote Binder endpoint.
+// SetAdaptivePowerSaveEnabled invokes setAdaptivePowerSaveEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetAdaptivePowerSaveEnabled on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) SetAdaptivePowerSaveEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -2658,9 +2658,9 @@ func (p *PowerManagerProxy) SetAdaptivePowerSaveEnabled(
 	return _result, nil
 }
 
-// GetPowerSaveModeTrigger calls getPowerSaveModeTrigger on the remote Binder endpoint.
+// GetPowerSaveModeTrigger invokes getPowerSaveModeTrigger on the Binder endpoint and processes its reply.
 //
-// Example: call GetPowerSaveModeTrigger on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) GetPowerSaveModeTrigger(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2734,9 +2734,9 @@ func (p *PowerManagerProxy) GetPowerSaveModeTrigger(
 	return _result, nil
 }
 
-// SetBatteryDischargePrediction calls setBatteryDischargePrediction on the remote Binder endpoint.
+// SetBatteryDischargePrediction invokes setBatteryDischargePrediction on the Binder endpoint and processes its reply.
 //
-// Example: call SetBatteryDischargePrediction on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) SetBatteryDischargePrediction(
 	ctx context.Context,
 	timeRemaining ParcelDuration,
@@ -2819,9 +2819,9 @@ func (p *PowerManagerProxy) SetBatteryDischargePrediction(
 	return nil
 }
 
-// GetBatteryDischargePrediction calls getBatteryDischargePrediction on the remote Binder endpoint.
+// GetBatteryDischargePrediction invokes getBatteryDischargePrediction on the Binder endpoint and processes its reply.
 //
-// Example: call GetBatteryDischargePrediction on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) GetBatteryDischargePrediction(
 	ctx context.Context,
 ) (_result ParcelDuration, _err error) {
@@ -2900,9 +2900,9 @@ func (p *PowerManagerProxy) GetBatteryDischargePrediction(
 	return _result, nil
 }
 
-// IsBatteryDischargePredictionPersonalized calls isBatteryDischargePredictionPersonalized on the remote Binder endpoint.
+// IsBatteryDischargePredictionPersonalized invokes isBatteryDischargePredictionPersonalized on the Binder endpoint and processes its reply.
 //
-// Example: call IsBatteryDischargePredictionPersonalized on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) IsBatteryDischargePredictionPersonalized(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2976,9 +2976,9 @@ func (p *PowerManagerProxy) IsBatteryDischargePredictionPersonalized(
 	return _result, nil
 }
 
-// IsDeviceIdleMode calls isDeviceIdleMode on the remote Binder endpoint.
+// IsDeviceIdleMode invokes isDeviceIdleMode on the Binder endpoint and processes its reply.
 //
-// Example: call IsDeviceIdleMode on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) IsDeviceIdleMode(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3052,9 +3052,9 @@ func (p *PowerManagerProxy) IsDeviceIdleMode(
 	return _result, nil
 }
 
-// IsLightDeviceIdleMode calls isLightDeviceIdleMode on the remote Binder endpoint.
+// IsLightDeviceIdleMode invokes isLightDeviceIdleMode on the Binder endpoint and processes its reply.
 //
-// Example: call IsLightDeviceIdleMode on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) IsLightDeviceIdleMode(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3128,9 +3128,9 @@ func (p *PowerManagerProxy) IsLightDeviceIdleMode(
 	return _result, nil
 }
 
-// IsLowPowerStandbySupported calls isLowPowerStandbySupported on the remote Binder endpoint.
+// IsLowPowerStandbySupported invokes isLowPowerStandbySupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsLowPowerStandbySupported on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) IsLowPowerStandbySupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3204,9 +3204,9 @@ func (p *PowerManagerProxy) IsLowPowerStandbySupported(
 	return _result, nil
 }
 
-// IsLowPowerStandbyEnabled calls isLowPowerStandbyEnabled on the remote Binder endpoint.
+// IsLowPowerStandbyEnabled invokes isLowPowerStandbyEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsLowPowerStandbyEnabled on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) IsLowPowerStandbyEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3280,9 +3280,9 @@ func (p *PowerManagerProxy) IsLowPowerStandbyEnabled(
 	return _result, nil
 }
 
-// SetLowPowerStandbyEnabled calls setLowPowerStandbyEnabled on the remote Binder endpoint.
+// SetLowPowerStandbyEnabled invokes setLowPowerStandbyEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetLowPowerStandbyEnabled on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) SetLowPowerStandbyEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -3355,9 +3355,9 @@ func (p *PowerManagerProxy) SetLowPowerStandbyEnabled(
 	return nil
 }
 
-// SetLowPowerStandbyActiveDuringMaintenance calls setLowPowerStandbyActiveDuringMaintenance on the remote Binder endpoint.
+// SetLowPowerStandbyActiveDuringMaintenance invokes setLowPowerStandbyActiveDuringMaintenance on the Binder endpoint and processes its reply.
 //
-// Example: call SetLowPowerStandbyActiveDuringMaintenance on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) SetLowPowerStandbyActiveDuringMaintenance(
 	ctx context.Context,
 	activeDuringMaintenance bool,
@@ -3430,9 +3430,9 @@ func (p *PowerManagerProxy) SetLowPowerStandbyActiveDuringMaintenance(
 	return nil
 }
 
-// ForceLowPowerStandbyActive calls forceLowPowerStandbyActive on the remote Binder endpoint.
+// ForceLowPowerStandbyActive invokes forceLowPowerStandbyActive on the Binder endpoint and processes its reply.
 //
-// Example: call ForceLowPowerStandbyActive on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) ForceLowPowerStandbyActive(
 	ctx context.Context,
 	active bool,
@@ -3505,9 +3505,9 @@ func (p *PowerManagerProxy) ForceLowPowerStandbyActive(
 	return nil
 }
 
-// SetLowPowerStandbyPolicy calls setLowPowerStandbyPolicy on the remote Binder endpoint.
+// SetLowPowerStandbyPolicy invokes setLowPowerStandbyPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetLowPowerStandbyPolicy on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) SetLowPowerStandbyPolicy(
 	ctx context.Context,
 	policy *IPowerManagerLowPowerStandbyPolicy,
@@ -3594,9 +3594,9 @@ func (p *PowerManagerProxy) SetLowPowerStandbyPolicy(
 	return nil
 }
 
-// GetLowPowerStandbyPolicy calls getLowPowerStandbyPolicy on the remote Binder endpoint.
+// GetLowPowerStandbyPolicy invokes getLowPowerStandbyPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetLowPowerStandbyPolicy on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) GetLowPowerStandbyPolicy(
 	ctx context.Context,
 ) (_result IPowerManagerLowPowerStandbyPolicy, _err error) {
@@ -3675,9 +3675,9 @@ func (p *PowerManagerProxy) GetLowPowerStandbyPolicy(
 	return _result, nil
 }
 
-// IsExemptFromLowPowerStandby calls isExemptFromLowPowerStandby on the remote Binder endpoint.
+// IsExemptFromLowPowerStandby invokes isExemptFromLowPowerStandby on the Binder endpoint and processes its reply.
 //
-// Example: call IsExemptFromLowPowerStandby on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) IsExemptFromLowPowerStandby(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3751,9 +3751,9 @@ func (p *PowerManagerProxy) IsExemptFromLowPowerStandby(
 	return _result, nil
 }
 
-// IsReasonAllowedInLowPowerStandby calls isReasonAllowedInLowPowerStandby on the remote Binder endpoint.
+// IsReasonAllowedInLowPowerStandby invokes isReasonAllowedInLowPowerStandby on the Binder endpoint and processes its reply.
 //
-// Example: call IsReasonAllowedInLowPowerStandby on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) IsReasonAllowedInLowPowerStandby(
 	ctx context.Context,
 	reason int32,
@@ -3831,9 +3831,9 @@ func (p *PowerManagerProxy) IsReasonAllowedInLowPowerStandby(
 	return _result, nil
 }
 
-// IsFeatureAllowedInLowPowerStandby calls isFeatureAllowedInLowPowerStandby on the remote Binder endpoint.
+// IsFeatureAllowedInLowPowerStandby invokes isFeatureAllowedInLowPowerStandby on the Binder endpoint and processes its reply.
 //
-// Example: call IsFeatureAllowedInLowPowerStandby on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) IsFeatureAllowedInLowPowerStandby(
 	ctx context.Context,
 	feature string,
@@ -3911,9 +3911,9 @@ func (p *PowerManagerProxy) IsFeatureAllowedInLowPowerStandby(
 	return _result, nil
 }
 
-// AcquireLowPowerStandbyPorts calls acquireLowPowerStandbyPorts on the remote Binder endpoint.
+// AcquireLowPowerStandbyPorts invokes acquireLowPowerStandbyPorts on the Binder endpoint and processes its reply.
 //
-// Example: call AcquireLowPowerStandbyPorts on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) AcquireLowPowerStandbyPorts(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4022,9 +4022,9 @@ func (p *PowerManagerProxy) AcquireLowPowerStandbyPorts(
 	return nil
 }
 
-// ReleaseLowPowerStandbyPorts calls releaseLowPowerStandbyPorts on the remote Binder endpoint.
+// ReleaseLowPowerStandbyPorts invokes releaseLowPowerStandbyPorts on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseLowPowerStandbyPorts on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) ReleaseLowPowerStandbyPorts(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4109,9 +4109,9 @@ func (p *PowerManagerProxy) ReleaseLowPowerStandbyPorts(
 	return nil
 }
 
-// GetActiveLowPowerStandbyPorts calls getActiveLowPowerStandbyPorts on the remote Binder endpoint.
+// GetActiveLowPowerStandbyPorts invokes getActiveLowPowerStandbyPorts on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveLowPowerStandbyPorts on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) GetActiveLowPowerStandbyPorts(
 	ctx context.Context,
 ) (_result []IPowerManagerLowPowerStandbyPortDescription, _err error) {
@@ -4203,9 +4203,9 @@ func (p *PowerManagerProxy) GetActiveLowPowerStandbyPorts(
 	return _result, nil
 }
 
-// Reboot calls reboot on the remote Binder endpoint.
+// Reboot invokes reboot on the Binder endpoint and processes its reply.
 //
-// Example: call Reboot on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) Reboot(
 	ctx context.Context,
 	confirm bool,
@@ -4286,9 +4286,9 @@ func (p *PowerManagerProxy) Reboot(
 	return nil
 }
 
-// RebootSafeMode calls rebootSafeMode on the remote Binder endpoint.
+// RebootSafeMode invokes rebootSafeMode on the Binder endpoint and processes its reply.
 //
-// Example: call RebootSafeMode on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) RebootSafeMode(
 	ctx context.Context,
 	confirm bool,
@@ -4365,9 +4365,9 @@ func (p *PowerManagerProxy) RebootSafeMode(
 	return nil
 }
 
-// Shutdown calls shutdown on the remote Binder endpoint.
+// Shutdown invokes shutdown on the Binder endpoint and processes its reply.
 //
-// Example: call Shutdown on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) Shutdown(
 	ctx context.Context,
 	confirm bool,
@@ -4448,9 +4448,9 @@ func (p *PowerManagerProxy) Shutdown(
 	return nil
 }
 
-// Crash calls crash on the remote Binder endpoint.
+// Crash invokes crash on the Binder endpoint and processes its reply.
 //
-// Example: call Crash on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) Crash(
 	ctx context.Context,
 	message string,
@@ -4523,9 +4523,9 @@ func (p *PowerManagerProxy) Crash(
 	return nil
 }
 
-// GetLastShutdownReason calls getLastShutdownReason on the remote Binder endpoint.
+// GetLastShutdownReason invokes getLastShutdownReason on the Binder endpoint and processes its reply.
 //
-// Example: call GetLastShutdownReason on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) GetLastShutdownReason(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -4599,9 +4599,9 @@ func (p *PowerManagerProxy) GetLastShutdownReason(
 	return _result, nil
 }
 
-// GetLastSleepReason calls getLastSleepReason on the remote Binder endpoint.
+// GetLastSleepReason invokes getLastSleepReason on the Binder endpoint and processes its reply.
 //
-// Example: call GetLastSleepReason on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) GetLastSleepReason(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -4675,9 +4675,9 @@ func (p *PowerManagerProxy) GetLastSleepReason(
 	return _result, nil
 }
 
-// SetStayOnSetting calls setStayOnSetting on the remote Binder endpoint.
+// SetStayOnSetting invokes setStayOnSetting on the Binder endpoint and processes its reply.
 //
-// Example: call SetStayOnSetting on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) SetStayOnSetting(
 	ctx context.Context,
 	val int32,
@@ -4750,9 +4750,9 @@ func (p *PowerManagerProxy) SetStayOnSetting(
 	return nil
 }
 
-// BoostScreenBrightness calls boostScreenBrightness on the remote Binder endpoint.
+// BoostScreenBrightness invokes boostScreenBrightness on the Binder endpoint and processes its reply.
 //
-// Example: call BoostScreenBrightness on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) BoostScreenBrightness(
 	ctx context.Context,
 	time int64,
@@ -4825,9 +4825,9 @@ func (p *PowerManagerProxy) BoostScreenBrightness(
 	return nil
 }
 
-// AcquireWakeLockAsync calls acquireWakeLockAsync on the remote Binder endpoint.
+// AcquireWakeLockAsync invokes acquireWakeLockAsync on the Binder endpoint without a service reply.
 //
-// Example: call AcquireWakeLockAsync on the IPowerManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PowerManagerProxy) AcquireWakeLockAsync(
 	ctx context.Context,
 	lock binder.IBinder,
@@ -4919,9 +4919,9 @@ func (p *PowerManagerProxy) AcquireWakeLockAsync(
 	return _err
 }
 
-// ReleaseWakeLockAsync calls releaseWakeLockAsync on the remote Binder endpoint.
+// ReleaseWakeLockAsync invokes releaseWakeLockAsync on the Binder endpoint without a service reply.
 //
-// Example: call ReleaseWakeLockAsync on the IPowerManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PowerManagerProxy) ReleaseWakeLockAsync(
 	ctx context.Context,
 	lock binder.IBinder,
@@ -4991,9 +4991,9 @@ func (p *PowerManagerProxy) ReleaseWakeLockAsync(
 	return _err
 }
 
-// UpdateWakeLockUidsAsync calls updateWakeLockUidsAsync on the remote Binder endpoint.
+// UpdateWakeLockUidsAsync invokes updateWakeLockUidsAsync on the Binder endpoint without a service reply.
 //
-// Example: call UpdateWakeLockUidsAsync on the IPowerManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PowerManagerProxy) UpdateWakeLockUidsAsync(
 	ctx context.Context,
 	lock binder.IBinder,
@@ -5077,9 +5077,9 @@ func (p *PowerManagerProxy) UpdateWakeLockUidsAsync(
 	return _err
 }
 
-// IsScreenBrightnessBoosted calls isScreenBrightnessBoosted on the remote Binder endpoint.
+// IsScreenBrightnessBoosted invokes isScreenBrightnessBoosted on the Binder endpoint and processes its reply.
 //
-// Example: call IsScreenBrightnessBoosted on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) IsScreenBrightnessBoosted(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5153,9 +5153,9 @@ func (p *PowerManagerProxy) IsScreenBrightnessBoosted(
 	return _result, nil
 }
 
-// SetAttentionLight calls setAttentionLight on the remote Binder endpoint.
+// SetAttentionLight invokes setAttentionLight on the Binder endpoint and processes its reply.
 //
-// Example: call SetAttentionLight on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) SetAttentionLight(
 	ctx context.Context,
 	on bool,
@@ -5232,9 +5232,9 @@ func (p *PowerManagerProxy) SetAttentionLight(
 	return nil
 }
 
-// SetDozeAfterScreenOff calls setDozeAfterScreenOff on the remote Binder endpoint.
+// SetDozeAfterScreenOff invokes setDozeAfterScreenOff on the Binder endpoint and processes its reply.
 //
-// Example: call SetDozeAfterScreenOff on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) SetDozeAfterScreenOff(
 	ctx context.Context,
 	on bool,
@@ -5307,9 +5307,9 @@ func (p *PowerManagerProxy) SetDozeAfterScreenOff(
 	return nil
 }
 
-// IsAmbientDisplayAvailable calls isAmbientDisplayAvailable on the remote Binder endpoint.
+// IsAmbientDisplayAvailable invokes isAmbientDisplayAvailable on the Binder endpoint and processes its reply.
 //
-// Example: call IsAmbientDisplayAvailable on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) IsAmbientDisplayAvailable(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5383,9 +5383,9 @@ func (p *PowerManagerProxy) IsAmbientDisplayAvailable(
 	return _result, nil
 }
 
-// SuppressAmbientDisplay calls suppressAmbientDisplay on the remote Binder endpoint.
+// SuppressAmbientDisplay invokes suppressAmbientDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call SuppressAmbientDisplay on the IPowerManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerManagerProxy) SuppressAmbientDisplay(
 	ctx context.Context,
 	token string,
@@ -5462,9 +5462,9 @@ func (p *PowerManagerProxy) SuppressAmbientDisplay(
 	return nil
 }
 
-// IsAmbientDisplaySuppressedForToken calls isAmbientDisplaySuppressedForToken on the remote Binder endpoint.
+// IsAmbientDisplaySuppressedForToken invokes isAmbientDisplaySuppressedForToken on the Binder endpoint and processes its reply.
 //
-// Example: call IsAmbientDisplaySuppressedForToken on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) IsAmbientDisplaySuppressedForToken(
 	ctx context.Context,
 	token string,
@@ -5542,9 +5542,9 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressedForToken(
 	return _result, nil
 }
 
-// IsAmbientDisplaySuppressed calls isAmbientDisplaySuppressed on the remote Binder endpoint.
+// IsAmbientDisplaySuppressed invokes isAmbientDisplaySuppressed on the Binder endpoint and processes its reply.
 //
-// Example: call IsAmbientDisplaySuppressed on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) IsAmbientDisplaySuppressed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5618,9 +5618,9 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressed(
 	return _result, nil
 }
 
-// IsAmbientDisplaySuppressedForTokenByApp calls isAmbientDisplaySuppressedForTokenByApp on the remote Binder endpoint.
+// IsAmbientDisplaySuppressedForTokenByApp invokes isAmbientDisplaySuppressedForTokenByApp on the Binder endpoint and processes its reply.
 //
-// Example: call IsAmbientDisplaySuppressedForTokenByApp on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) IsAmbientDisplaySuppressedForTokenByApp(
 	ctx context.Context,
 	token string,
@@ -5702,9 +5702,9 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressedForTokenByApp(
 	return _result, nil
 }
 
-// ForceSuspend calls forceSuspend on the remote Binder endpoint.
+// ForceSuspend invokes forceSuspend on the Binder endpoint and processes its reply.
 //
-// Example: call ForceSuspend on the IPowerManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerManagerProxy) ForceSuspend(
 	ctx context.Context,
 ) (_result bool, _err error) {

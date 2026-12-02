@@ -70,9 +70,9 @@ func (p *NsdServiceConnectorProxy) AsBinder() binder.IBinder {
 
 var _ INsdServiceConnector = (*NsdServiceConnectorProxy)(nil)
 
-// RegisterService calls registerService on the remote Binder endpoint.
+// RegisterService invokes registerService on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterService on the INsdServiceConnector service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NsdServiceConnectorProxy) RegisterService(
 	ctx context.Context,
 	listenerKey int32,
@@ -152,9 +152,9 @@ func (p *NsdServiceConnectorProxy) RegisterService(
 	return nil
 }
 
-// UnregisterService calls unregisterService on the remote Binder endpoint.
+// UnregisterService invokes unregisterService on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterService on the INsdServiceConnector service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NsdServiceConnectorProxy) UnregisterService(
 	ctx context.Context,
 	listenerKey int32,
@@ -227,9 +227,9 @@ func (p *NsdServiceConnectorProxy) UnregisterService(
 	return nil
 }
 
-// DiscoverServices calls discoverServices on the remote Binder endpoint.
+// DiscoverServices invokes discoverServices on the Binder endpoint and processes its reply.
 //
-// Example: call DiscoverServices on the INsdServiceConnector service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NsdServiceConnectorProxy) DiscoverServices(
 	ctx context.Context,
 	listenerKey int32,
@@ -309,9 +309,9 @@ func (p *NsdServiceConnectorProxy) DiscoverServices(
 	return nil
 }
 
-// StopDiscovery calls stopDiscovery on the remote Binder endpoint.
+// StopDiscovery invokes stopDiscovery on the Binder endpoint and processes its reply.
 //
-// Example: call StopDiscovery on the INsdServiceConnector service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NsdServiceConnectorProxy) StopDiscovery(
 	ctx context.Context,
 	listenerKey int32,
@@ -384,9 +384,9 @@ func (p *NsdServiceConnectorProxy) StopDiscovery(
 	return nil
 }
 
-// ResolveService calls resolveService on the remote Binder endpoint.
+// ResolveService invokes resolveService on the Binder endpoint and processes its reply.
 //
-// Example: call ResolveService on the INsdServiceConnector service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NsdServiceConnectorProxy) ResolveService(
 	ctx context.Context,
 	listenerKey int32,
@@ -466,9 +466,9 @@ func (p *NsdServiceConnectorProxy) ResolveService(
 	return nil
 }
 
-// StartDaemon calls startDaemon on the remote Binder endpoint.
+// StartDaemon invokes startDaemon on the Binder endpoint and processes its reply.
 //
-// Example: call StartDaemon on the INsdServiceConnector service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NsdServiceConnectorProxy) StartDaemon(
 	ctx context.Context,
 ) (_err error) {
@@ -537,9 +537,9 @@ func (p *NsdServiceConnectorProxy) StartDaemon(
 	return nil
 }
 
-// StopResolution calls stopResolution on the remote Binder endpoint.
+// StopResolution invokes stopResolution on the Binder endpoint and processes its reply.
 //
-// Example: call StopResolution on the INsdServiceConnector service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NsdServiceConnectorProxy) StopResolution(
 	ctx context.Context,
 	listenerKey int32,
@@ -612,9 +612,9 @@ func (p *NsdServiceConnectorProxy) StopResolution(
 	return nil
 }
 
-// RegisterServiceInfoCallback calls registerServiceInfoCallback on the remote Binder endpoint.
+// RegisterServiceInfoCallback invokes registerServiceInfoCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterServiceInfoCallback on the INsdServiceConnector service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NsdServiceConnectorProxy) RegisterServiceInfoCallback(
 	ctx context.Context,
 	listenerKey int32,
@@ -694,9 +694,9 @@ func (p *NsdServiceConnectorProxy) RegisterServiceInfoCallback(
 	return nil
 }
 
-// UnregisterServiceInfoCallback calls unregisterServiceInfoCallback on the remote Binder endpoint.
+// UnregisterServiceInfoCallback invokes unregisterServiceInfoCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterServiceInfoCallback on the INsdServiceConnector service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NsdServiceConnectorProxy) UnregisterServiceInfoCallback(
 	ctx context.Context,
 	listenerKey int32,
@@ -769,9 +769,9 @@ func (p *NsdServiceConnectorProxy) UnregisterServiceInfoCallback(
 	return nil
 }
 
-// RegisterOffloadEngine calls registerOffloadEngine on the remote Binder endpoint.
+// RegisterOffloadEngine invokes registerOffloadEngine on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterOffloadEngine on the INsdServiceConnector service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NsdServiceConnectorProxy) RegisterOffloadEngine(
 	ctx context.Context,
 	ifaceName string,
@@ -868,9 +868,9 @@ func (p *NsdServiceConnectorProxy) RegisterOffloadEngine(
 	return nil
 }
 
-// UnregisterOffloadEngine calls unregisterOffloadEngine on the remote Binder endpoint.
+// UnregisterOffloadEngine invokes unregisterOffloadEngine on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterOffloadEngine on the INsdServiceConnector service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NsdServiceConnectorProxy) UnregisterOffloadEngine(
 	ctx context.Context,
 	cb IOffloadEngine,

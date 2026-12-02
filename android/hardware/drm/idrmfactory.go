@@ -46,9 +46,9 @@ func (p *DrmFactoryProxy) AsBinder() binder.IBinder {
 
 var _ IDrmFactory = (*DrmFactoryProxy)(nil)
 
-// CreateDrmPlugin calls createDrmPlugin on the remote Binder endpoint.
+// CreateDrmPlugin invokes createDrmPlugin on the Binder endpoint and processes its reply.
 //
-// Example: call CreateDrmPlugin on the IDrmFactory service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmFactoryProxy) CreateDrmPlugin(
 	ctx context.Context,
 	uuid Uuid,
@@ -147,9 +147,9 @@ func (p *DrmFactoryProxy) CreateDrmPlugin(
 	return _result, nil
 }
 
-// CreateCryptoPlugin calls createCryptoPlugin on the remote Binder endpoint.
+// CreateCryptoPlugin invokes createCryptoPlugin on the Binder endpoint and processes its reply.
 //
-// Example: call CreateCryptoPlugin on the IDrmFactory service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmFactoryProxy) CreateCryptoPlugin(
 	ctx context.Context,
 	uuid Uuid,
@@ -256,9 +256,9 @@ func (p *DrmFactoryProxy) CreateCryptoPlugin(
 	return _result, nil
 }
 
-// GetSupportedCryptoSchemes calls getSupportedCryptoSchemes on the remote Binder endpoint.
+// GetSupportedCryptoSchemes invokes getSupportedCryptoSchemes on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedCryptoSchemes on the IDrmFactory service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmFactoryProxy) GetSupportedCryptoSchemes(
 	ctx context.Context,
 ) (_result CryptoSchemes, _err error) {

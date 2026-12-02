@@ -40,9 +40,9 @@ func (p *ScreenCaptureObserverProxy) AsBinder() binder.IBinder {
 
 var _ IScreenCaptureObserver = (*ScreenCaptureObserverProxy)(nil)
 
-// OnScreenCaptured calls onScreenCaptured on the remote Binder endpoint.
+// OnScreenCaptured invokes onScreenCaptured on the Binder endpoint without a service reply.
 //
-// Example: call OnScreenCaptured on the IScreenCaptureObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ScreenCaptureObserverProxy) OnScreenCaptured(
 	ctx context.Context,
 ) (_err error) {

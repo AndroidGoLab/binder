@@ -68,9 +68,9 @@ func (p *GnssConfigurationProxy) AsBinder() binder.IBinder {
 
 var _ IGnssConfiguration = (*GnssConfigurationProxy)(nil)
 
-// SetSuplVersion calls setSuplVersion on the remote Binder endpoint.
+// SetSuplVersion invokes setSuplVersion on the Binder endpoint and processes its reply.
 //
-// Example: call SetSuplVersion on the IGnssConfiguration service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssConfigurationProxy) SetSuplVersion(
 	ctx context.Context,
 	version int32,
@@ -143,9 +143,9 @@ func (p *GnssConfigurationProxy) SetSuplVersion(
 	return nil
 }
 
-// SetSuplMode calls setSuplMode on the remote Binder endpoint.
+// SetSuplMode invokes setSuplMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetSuplMode on the IGnssConfiguration service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssConfigurationProxy) SetSuplMode(
 	ctx context.Context,
 	mode int32,
@@ -218,9 +218,9 @@ func (p *GnssConfigurationProxy) SetSuplMode(
 	return nil
 }
 
-// SetLppProfile calls setLppProfile on the remote Binder endpoint.
+// SetLppProfile invokes setLppProfile on the Binder endpoint and processes its reply.
 //
-// Example: call SetLppProfile on the IGnssConfiguration service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssConfigurationProxy) SetLppProfile(
 	ctx context.Context,
 	lppProfile int32,
@@ -293,9 +293,9 @@ func (p *GnssConfigurationProxy) SetLppProfile(
 	return nil
 }
 
-// SetGlonassPositioningProtocol calls setGlonassPositioningProtocol on the remote Binder endpoint.
+// SetGlonassPositioningProtocol invokes setGlonassPositioningProtocol on the Binder endpoint and processes its reply.
 //
-// Example: call SetGlonassPositioningProtocol on the IGnssConfiguration service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssConfigurationProxy) SetGlonassPositioningProtocol(
 	ctx context.Context,
 	protocol int32,
@@ -368,9 +368,9 @@ func (p *GnssConfigurationProxy) SetGlonassPositioningProtocol(
 	return nil
 }
 
-// SetEmergencySuplPdn calls setEmergencySuplPdn on the remote Binder endpoint.
+// SetEmergencySuplPdn invokes setEmergencySuplPdn on the Binder endpoint and processes its reply.
 //
-// Example: call SetEmergencySuplPdn on the IGnssConfiguration service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssConfigurationProxy) SetEmergencySuplPdn(
 	ctx context.Context,
 	enable bool,
@@ -443,9 +443,9 @@ func (p *GnssConfigurationProxy) SetEmergencySuplPdn(
 	return nil
 }
 
-// SetEsExtensionSec calls setEsExtensionSec on the remote Binder endpoint.
+// SetEsExtensionSec invokes setEsExtensionSec on the Binder endpoint and processes its reply.
 //
-// Example: call SetEsExtensionSec on the IGnssConfiguration service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssConfigurationProxy) SetEsExtensionSec(
 	ctx context.Context,
 	emergencyExtensionSeconds int32,
@@ -518,9 +518,9 @@ func (p *GnssConfigurationProxy) SetEsExtensionSec(
 	return nil
 }
 
-// SetBlocklist calls setBlocklist on the remote Binder endpoint.
+// SetBlocklist invokes setBlocklist on the Binder endpoint and processes its reply.
 //
-// Example: call SetBlocklist on the IGnssConfiguration service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssConfigurationProxy) SetBlocklist(
 	ctx context.Context,
 	blocklist []BlocklistedSource,

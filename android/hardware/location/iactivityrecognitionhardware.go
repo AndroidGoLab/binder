@@ -58,9 +58,9 @@ func (p *ActivityRecognitionHardwareProxy) AsBinder() binder.IBinder {
 
 var _ IActivityRecognitionHardware = (*ActivityRecognitionHardwareProxy)(nil)
 
-// GetSupportedActivities calls getSupportedActivities on the remote Binder endpoint.
+// GetSupportedActivities invokes getSupportedActivities on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedActivities on the IActivityRecognitionHardware service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityRecognitionHardwareProxy) GetSupportedActivities(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -147,9 +147,9 @@ func (p *ActivityRecognitionHardwareProxy) GetSupportedActivities(
 	return _result, nil
 }
 
-// IsActivitySupported calls isActivitySupported on the remote Binder endpoint.
+// IsActivitySupported invokes isActivitySupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsActivitySupported on the IActivityRecognitionHardware service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityRecognitionHardwareProxy) IsActivitySupported(
 	ctx context.Context,
 	activityType string,
@@ -227,9 +227,9 @@ func (p *ActivityRecognitionHardwareProxy) IsActivitySupported(
 	return _result, nil
 }
 
-// RegisterSink calls registerSink on the remote Binder endpoint.
+// RegisterSink invokes registerSink on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterSink on the IActivityRecognitionHardware service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityRecognitionHardwareProxy) RegisterSink(
 	ctx context.Context,
 	sink IActivityRecognitionHardwareSink,
@@ -319,9 +319,9 @@ func (p *ActivityRecognitionHardwareProxy) RegisterSink(
 	return _result, nil
 }
 
-// UnregisterSink calls unregisterSink on the remote Binder endpoint.
+// UnregisterSink invokes unregisterSink on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterSink on the IActivityRecognitionHardware service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityRecognitionHardwareProxy) UnregisterSink(
 	ctx context.Context,
 	sink IActivityRecognitionHardwareSink,
@@ -411,9 +411,9 @@ func (p *ActivityRecognitionHardwareProxy) UnregisterSink(
 	return _result, nil
 }
 
-// EnableActivityEvent calls enableActivityEvent on the remote Binder endpoint.
+// EnableActivityEvent invokes enableActivityEvent on the Binder endpoint and processes its reply.
 //
-// Example: call EnableActivityEvent on the IActivityRecognitionHardware service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityRecognitionHardwareProxy) EnableActivityEvent(
 	ctx context.Context,
 	activityType string,
@@ -499,9 +499,9 @@ func (p *ActivityRecognitionHardwareProxy) EnableActivityEvent(
 	return _result, nil
 }
 
-// DisableActivityEvent calls disableActivityEvent on the remote Binder endpoint.
+// DisableActivityEvent invokes disableActivityEvent on the Binder endpoint and processes its reply.
 //
-// Example: call DisableActivityEvent on the IActivityRecognitionHardware service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityRecognitionHardwareProxy) DisableActivityEvent(
 	ctx context.Context,
 	activityType string,
@@ -583,9 +583,9 @@ func (p *ActivityRecognitionHardwareProxy) DisableActivityEvent(
 	return _result, nil
 }
 
-// Flush calls flush on the remote Binder endpoint.
+// Flush invokes flush on the Binder endpoint and processes its reply.
 //
-// Example: call Flush on the IActivityRecognitionHardware service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityRecognitionHardwareProxy) Flush(
 	ctx context.Context,
 ) (_result bool, _err error) {

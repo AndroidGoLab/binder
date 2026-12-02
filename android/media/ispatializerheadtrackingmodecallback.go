@@ -43,9 +43,9 @@ func (p *SpatializerHeadTrackingModeCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISpatializerHeadTrackingModeCallback = (*SpatializerHeadTrackingModeCallbackProxy)(nil)
 
-// DispatchSpatializerActualHeadTrackingModeChanged calls dispatchSpatializerActualHeadTrackingModeChanged on the remote Binder endpoint.
+// DispatchSpatializerActualHeadTrackingModeChanged invokes dispatchSpatializerActualHeadTrackingModeChanged on the Binder endpoint without a service reply.
 //
-// Example: call DispatchSpatializerActualHeadTrackingModeChanged on the ISpatializerHeadTrackingModeCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SpatializerHeadTrackingModeCallbackProxy) DispatchSpatializerActualHeadTrackingModeChanged(
 	ctx context.Context,
 	mode int32,
@@ -107,9 +107,9 @@ func (p *SpatializerHeadTrackingModeCallbackProxy) DispatchSpatializerActualHead
 	return _err
 }
 
-// DispatchSpatializerDesiredHeadTrackingModeChanged calls dispatchSpatializerDesiredHeadTrackingModeChanged on the remote Binder endpoint.
+// DispatchSpatializerDesiredHeadTrackingModeChanged invokes dispatchSpatializerDesiredHeadTrackingModeChanged on the Binder endpoint without a service reply.
 //
-// Example: call DispatchSpatializerDesiredHeadTrackingModeChanged on the ISpatializerHeadTrackingModeCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SpatializerHeadTrackingModeCallbackProxy) DispatchSpatializerDesiredHeadTrackingModeChanged(
 	ctx context.Context,
 	mode int32,

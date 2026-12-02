@@ -41,9 +41,9 @@ func (p *UnsafeIntentStrictModeCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IUnsafeIntentStrictModeCallback = (*UnsafeIntentStrictModeCallbackProxy)(nil)
 
-// OnImplicitIntentMatchedInternalComponent calls onImplicitIntentMatchedInternalComponent on the remote Binder endpoint.
+// OnImplicitIntentMatchedInternalComponent invokes onImplicitIntentMatchedInternalComponent on the Binder endpoint without a service reply.
 //
-// Example: call OnImplicitIntentMatchedInternalComponent on the IUnsafeIntentStrictModeCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UnsafeIntentStrictModeCallbackProxy) OnImplicitIntentMatchedInternalComponent(
 	ctx context.Context,
 	intent content.Intent,

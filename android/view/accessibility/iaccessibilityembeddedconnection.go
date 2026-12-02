@@ -46,9 +46,9 @@ func (p *AccessibilityEmbeddedConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IAccessibilityEmbeddedConnection = (*AccessibilityEmbeddedConnectionProxy)(nil)
 
-// AssociateEmbeddedHierarchy calls associateEmbeddedHierarchy on the remote Binder endpoint.
+// AssociateEmbeddedHierarchy invokes associateEmbeddedHierarchy on the Binder endpoint and processes its reply.
 //
-// Example: call AssociateEmbeddedHierarchy on the IAccessibilityEmbeddedConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityEmbeddedConnectionProxy) AssociateEmbeddedHierarchy(
 	ctx context.Context,
 	hostToken binder.IBinder,
@@ -143,9 +143,9 @@ func (p *AccessibilityEmbeddedConnectionProxy) AssociateEmbeddedHierarchy(
 	return _result, nil
 }
 
-// DisassociateEmbeddedHierarchy calls disassociateEmbeddedHierarchy on the remote Binder endpoint.
+// DisassociateEmbeddedHierarchy invokes disassociateEmbeddedHierarchy on the Binder endpoint and processes its reply.
 //
-// Example: call DisassociateEmbeddedHierarchy on the IAccessibilityEmbeddedConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccessibilityEmbeddedConnectionProxy) DisassociateEmbeddedHierarchy(
 	ctx context.Context,
 ) (_err error) {
@@ -214,9 +214,9 @@ func (p *AccessibilityEmbeddedConnectionProxy) DisassociateEmbeddedHierarchy(
 	return nil
 }
 
-// SetWindowMatrix calls setWindowMatrix on the remote Binder endpoint.
+// SetWindowMatrix invokes setWindowMatrix on the Binder endpoint without a service reply.
 //
-// Example: call SetWindowMatrix on the IAccessibilityEmbeddedConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityEmbeddedConnectionProxy) SetWindowMatrix(
 	ctx context.Context,
 	matrixValues []float32,

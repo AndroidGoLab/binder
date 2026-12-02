@@ -1239,9 +1239,9 @@ func (p *DevicePolicyManagerProxy) AsBinder() binder.IBinder {
 
 var _ IDevicePolicyManager = (*DevicePolicyManagerProxy)(nil)
 
-// SetPasswordQuality calls setPasswordQuality on the remote Binder endpoint.
+// SetPasswordQuality invokes setPasswordQuality on the Binder endpoint and processes its reply.
 //
-// Example: call SetPasswordQuality on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetPasswordQuality(
 	ctx context.Context,
 	who content.ComponentName,
@@ -1328,9 +1328,9 @@ func (p *DevicePolicyManagerProxy) SetPasswordQuality(
 	return nil
 }
 
-// GetPasswordQuality calls getPasswordQuality on the remote Binder endpoint.
+// GetPasswordQuality invokes getPasswordQuality on the Binder endpoint and processes its reply.
 //
-// Example: call GetPasswordQuality on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPasswordQuality(
 	ctx context.Context,
 	who content.ComponentName,
@@ -1422,9 +1422,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordQuality(
 	return _result, nil
 }
 
-// SetPasswordMinimumLength calls setPasswordMinimumLength on the remote Binder endpoint.
+// SetPasswordMinimumLength invokes setPasswordMinimumLength on the Binder endpoint and processes its reply.
 //
-// Example: call SetPasswordMinimumLength on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetPasswordMinimumLength(
 	ctx context.Context,
 	who content.ComponentName,
@@ -1511,9 +1511,9 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLength(
 	return nil
 }
 
-// GetPasswordMinimumLength calls getPasswordMinimumLength on the remote Binder endpoint.
+// GetPasswordMinimumLength invokes getPasswordMinimumLength on the Binder endpoint and processes its reply.
 //
-// Example: call GetPasswordMinimumLength on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPasswordMinimumLength(
 	ctx context.Context,
 	who content.ComponentName,
@@ -1605,9 +1605,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLength(
 	return _result, nil
 }
 
-// SetPasswordMinimumUpperCase calls setPasswordMinimumUpperCase on the remote Binder endpoint.
+// SetPasswordMinimumUpperCase invokes setPasswordMinimumUpperCase on the Binder endpoint and processes its reply.
 //
-// Example: call SetPasswordMinimumUpperCase on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetPasswordMinimumUpperCase(
 	ctx context.Context,
 	who content.ComponentName,
@@ -1694,9 +1694,9 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumUpperCase(
 	return nil
 }
 
-// GetPasswordMinimumUpperCase calls getPasswordMinimumUpperCase on the remote Binder endpoint.
+// GetPasswordMinimumUpperCase invokes getPasswordMinimumUpperCase on the Binder endpoint and processes its reply.
 //
-// Example: call GetPasswordMinimumUpperCase on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPasswordMinimumUpperCase(
 	ctx context.Context,
 	who content.ComponentName,
@@ -1788,9 +1788,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumUpperCase(
 	return _result, nil
 }
 
-// SetPasswordMinimumLowerCase calls setPasswordMinimumLowerCase on the remote Binder endpoint.
+// SetPasswordMinimumLowerCase invokes setPasswordMinimumLowerCase on the Binder endpoint and processes its reply.
 //
-// Example: call SetPasswordMinimumLowerCase on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetPasswordMinimumLowerCase(
 	ctx context.Context,
 	who content.ComponentName,
@@ -1877,9 +1877,9 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLowerCase(
 	return nil
 }
 
-// GetPasswordMinimumLowerCase calls getPasswordMinimumLowerCase on the remote Binder endpoint.
+// GetPasswordMinimumLowerCase invokes getPasswordMinimumLowerCase on the Binder endpoint and processes its reply.
 //
-// Example: call GetPasswordMinimumLowerCase on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPasswordMinimumLowerCase(
 	ctx context.Context,
 	who content.ComponentName,
@@ -1971,9 +1971,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLowerCase(
 	return _result, nil
 }
 
-// SetPasswordMinimumLetters calls setPasswordMinimumLetters on the remote Binder endpoint.
+// SetPasswordMinimumLetters invokes setPasswordMinimumLetters on the Binder endpoint and processes its reply.
 //
-// Example: call SetPasswordMinimumLetters on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetPasswordMinimumLetters(
 	ctx context.Context,
 	who content.ComponentName,
@@ -2060,9 +2060,9 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLetters(
 	return nil
 }
 
-// GetPasswordMinimumLetters calls getPasswordMinimumLetters on the remote Binder endpoint.
+// GetPasswordMinimumLetters invokes getPasswordMinimumLetters on the Binder endpoint and processes its reply.
 //
-// Example: call GetPasswordMinimumLetters on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPasswordMinimumLetters(
 	ctx context.Context,
 	who content.ComponentName,
@@ -2154,9 +2154,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLetters(
 	return _result, nil
 }
 
-// SetPasswordMinimumNumeric calls setPasswordMinimumNumeric on the remote Binder endpoint.
+// SetPasswordMinimumNumeric invokes setPasswordMinimumNumeric on the Binder endpoint and processes its reply.
 //
-// Example: call SetPasswordMinimumNumeric on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetPasswordMinimumNumeric(
 	ctx context.Context,
 	who content.ComponentName,
@@ -2243,9 +2243,9 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumNumeric(
 	return nil
 }
 
-// GetPasswordMinimumNumeric calls getPasswordMinimumNumeric on the remote Binder endpoint.
+// GetPasswordMinimumNumeric invokes getPasswordMinimumNumeric on the Binder endpoint and processes its reply.
 //
-// Example: call GetPasswordMinimumNumeric on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPasswordMinimumNumeric(
 	ctx context.Context,
 	who content.ComponentName,
@@ -2337,9 +2337,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNumeric(
 	return _result, nil
 }
 
-// SetPasswordMinimumSymbols calls setPasswordMinimumSymbols on the remote Binder endpoint.
+// SetPasswordMinimumSymbols invokes setPasswordMinimumSymbols on the Binder endpoint and processes its reply.
 //
-// Example: call SetPasswordMinimumSymbols on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetPasswordMinimumSymbols(
 	ctx context.Context,
 	who content.ComponentName,
@@ -2426,9 +2426,9 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumSymbols(
 	return nil
 }
 
-// GetPasswordMinimumSymbols calls getPasswordMinimumSymbols on the remote Binder endpoint.
+// GetPasswordMinimumSymbols invokes getPasswordMinimumSymbols on the Binder endpoint and processes its reply.
 //
-// Example: call GetPasswordMinimumSymbols on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPasswordMinimumSymbols(
 	ctx context.Context,
 	who content.ComponentName,
@@ -2520,9 +2520,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumSymbols(
 	return _result, nil
 }
 
-// SetPasswordMinimumNonLetter calls setPasswordMinimumNonLetter on the remote Binder endpoint.
+// SetPasswordMinimumNonLetter invokes setPasswordMinimumNonLetter on the Binder endpoint and processes its reply.
 //
-// Example: call SetPasswordMinimumNonLetter on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetPasswordMinimumNonLetter(
 	ctx context.Context,
 	who content.ComponentName,
@@ -2609,9 +2609,9 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumNonLetter(
 	return nil
 }
 
-// GetPasswordMinimumNonLetter calls getPasswordMinimumNonLetter on the remote Binder endpoint.
+// GetPasswordMinimumNonLetter invokes getPasswordMinimumNonLetter on the Binder endpoint and processes its reply.
 //
-// Example: call GetPasswordMinimumNonLetter on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPasswordMinimumNonLetter(
 	ctx context.Context,
 	who content.ComponentName,
@@ -2703,9 +2703,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNonLetter(
 	return _result, nil
 }
 
-// GetPasswordMinimumMetrics calls getPasswordMinimumMetrics on the remote Binder endpoint.
+// GetPasswordMinimumMetrics invokes getPasswordMinimumMetrics on the Binder endpoint and processes its reply.
 //
-// Example: call GetPasswordMinimumMetrics on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPasswordMinimumMetrics(
 	ctx context.Context,
 	deviceWideOnly bool,
@@ -2792,9 +2792,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumMetrics(
 	return _result, nil
 }
 
-// SetPasswordHistoryLength calls setPasswordHistoryLength on the remote Binder endpoint.
+// SetPasswordHistoryLength invokes setPasswordHistoryLength on the Binder endpoint and processes its reply.
 //
-// Example: call SetPasswordHistoryLength on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetPasswordHistoryLength(
 	ctx context.Context,
 	who content.ComponentName,
@@ -2881,9 +2881,9 @@ func (p *DevicePolicyManagerProxy) SetPasswordHistoryLength(
 	return nil
 }
 
-// GetPasswordHistoryLength calls getPasswordHistoryLength on the remote Binder endpoint.
+// GetPasswordHistoryLength invokes getPasswordHistoryLength on the Binder endpoint and processes its reply.
 //
-// Example: call GetPasswordHistoryLength on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPasswordHistoryLength(
 	ctx context.Context,
 	who content.ComponentName,
@@ -2975,9 +2975,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordHistoryLength(
 	return _result, nil
 }
 
-// SetPasswordExpirationTimeout calls setPasswordExpirationTimeout on the remote Binder endpoint.
+// SetPasswordExpirationTimeout invokes setPasswordExpirationTimeout on the Binder endpoint and processes its reply.
 //
-// Example: call SetPasswordExpirationTimeout on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetPasswordExpirationTimeout(
 	ctx context.Context,
 	who content.ComponentName,
@@ -3068,9 +3068,9 @@ func (p *DevicePolicyManagerProxy) SetPasswordExpirationTimeout(
 	return nil
 }
 
-// GetPasswordExpirationTimeout calls getPasswordExpirationTimeout on the remote Binder endpoint.
+// GetPasswordExpirationTimeout invokes getPasswordExpirationTimeout on the Binder endpoint and processes its reply.
 //
-// Example: call GetPasswordExpirationTimeout on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPasswordExpirationTimeout(
 	ctx context.Context,
 	who content.ComponentName,
@@ -3162,9 +3162,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordExpirationTimeout(
 	return _result, nil
 }
 
-// GetPasswordExpiration calls getPasswordExpiration on the remote Binder endpoint.
+// GetPasswordExpiration invokes getPasswordExpiration on the Binder endpoint and processes its reply.
 //
-// Example: call GetPasswordExpiration on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPasswordExpiration(
 	ctx context.Context,
 	who content.ComponentName,
@@ -3256,9 +3256,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordExpiration(
 	return _result, nil
 }
 
-// IsActivePasswordSufficient calls isActivePasswordSufficient on the remote Binder endpoint.
+// IsActivePasswordSufficient invokes isActivePasswordSufficient on the Binder endpoint and processes its reply.
 //
-// Example: call IsActivePasswordSufficient on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsActivePasswordSufficient(
 	ctx context.Context,
 	callerPackageName string,
@@ -3344,9 +3344,9 @@ func (p *DevicePolicyManagerProxy) IsActivePasswordSufficient(
 	return _result, nil
 }
 
-// IsActivePasswordSufficientForDeviceRequirement calls isActivePasswordSufficientForDeviceRequirement on the remote Binder endpoint.
+// IsActivePasswordSufficientForDeviceRequirement invokes isActivePasswordSufficientForDeviceRequirement on the Binder endpoint and processes its reply.
 //
-// Example: call IsActivePasswordSufficientForDeviceRequirement on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsActivePasswordSufficientForDeviceRequirement(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3420,9 +3420,9 @@ func (p *DevicePolicyManagerProxy) IsActivePasswordSufficientForDeviceRequiremen
 	return _result, nil
 }
 
-// IsPasswordSufficientAfterProfileUnification calls isPasswordSufficientAfterProfileUnification on the remote Binder endpoint.
+// IsPasswordSufficientAfterProfileUnification invokes isPasswordSufficientAfterProfileUnification on the Binder endpoint and processes its reply.
 //
-// Example: call IsPasswordSufficientAfterProfileUnification on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsPasswordSufficientAfterProfileUnification(
 	ctx context.Context,
 	profileUser int32,
@@ -3504,9 +3504,9 @@ func (p *DevicePolicyManagerProxy) IsPasswordSufficientAfterProfileUnification(
 	return _result, nil
 }
 
-// GetPasswordComplexity calls getPasswordComplexity on the remote Binder endpoint.
+// GetPasswordComplexity invokes getPasswordComplexity on the Binder endpoint and processes its reply.
 //
-// Example: call GetPasswordComplexity on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPasswordComplexity(
 	ctx context.Context,
 	parent bool,
@@ -3584,9 +3584,9 @@ func (p *DevicePolicyManagerProxy) GetPasswordComplexity(
 	return _result, nil
 }
 
-// SetRequiredPasswordComplexity calls setRequiredPasswordComplexity on the remote Binder endpoint.
+// SetRequiredPasswordComplexity invokes setRequiredPasswordComplexity on the Binder endpoint and processes its reply.
 //
-// Example: call SetRequiredPasswordComplexity on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetRequiredPasswordComplexity(
 	ctx context.Context,
 	callerPackageName string,
@@ -3667,9 +3667,9 @@ func (p *DevicePolicyManagerProxy) SetRequiredPasswordComplexity(
 	return nil
 }
 
-// GetRequiredPasswordComplexity calls getRequiredPasswordComplexity on the remote Binder endpoint.
+// GetRequiredPasswordComplexity invokes getRequiredPasswordComplexity on the Binder endpoint and processes its reply.
 //
-// Example: call GetRequiredPasswordComplexity on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetRequiredPasswordComplexity(
 	ctx context.Context,
 	callerPackageName string,
@@ -3751,9 +3751,9 @@ func (p *DevicePolicyManagerProxy) GetRequiredPasswordComplexity(
 	return _result, nil
 }
 
-// GetAggregatedPasswordComplexityForUser calls getAggregatedPasswordComplexityForUser on the remote Binder endpoint.
+// GetAggregatedPasswordComplexityForUser invokes getAggregatedPasswordComplexityForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetAggregatedPasswordComplexityForUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetAggregatedPasswordComplexityForUser(
 	ctx context.Context,
 	deviceWideOnly bool,
@@ -3835,9 +3835,9 @@ func (p *DevicePolicyManagerProxy) GetAggregatedPasswordComplexityForUser(
 	return _result, nil
 }
 
-// IsUsingUnifiedPassword calls isUsingUnifiedPassword on the remote Binder endpoint.
+// IsUsingUnifiedPassword invokes isUsingUnifiedPassword on the Binder endpoint and processes its reply.
 //
-// Example: call IsUsingUnifiedPassword on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsUsingUnifiedPassword(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -3921,9 +3921,9 @@ func (p *DevicePolicyManagerProxy) IsUsingUnifiedPassword(
 	return _result, nil
 }
 
-// GetCurrentFailedPasswordAttempts calls getCurrentFailedPasswordAttempts on the remote Binder endpoint.
+// GetCurrentFailedPasswordAttempts invokes getCurrentFailedPasswordAttempts on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentFailedPasswordAttempts on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetCurrentFailedPasswordAttempts(
 	ctx context.Context,
 	callerPackageName string,
@@ -4009,9 +4009,9 @@ func (p *DevicePolicyManagerProxy) GetCurrentFailedPasswordAttempts(
 	return _result, nil
 }
 
-// GetProfileWithMinimumFailedPasswordsForWipe calls getProfileWithMinimumFailedPasswordsForWipe on the remote Binder endpoint.
+// GetProfileWithMinimumFailedPasswordsForWipe invokes getProfileWithMinimumFailedPasswordsForWipe on the Binder endpoint and processes its reply.
 //
-// Example: call GetProfileWithMinimumFailedPasswordsForWipe on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetProfileWithMinimumFailedPasswordsForWipe(
 	ctx context.Context,
 	parent bool,
@@ -4093,9 +4093,9 @@ func (p *DevicePolicyManagerProxy) GetProfileWithMinimumFailedPasswordsForWipe(
 	return _result, nil
 }
 
-// SetMaximumFailedPasswordsForWipe calls setMaximumFailedPasswordsForWipe on the remote Binder endpoint.
+// SetMaximumFailedPasswordsForWipe invokes setMaximumFailedPasswordsForWipe on the Binder endpoint and processes its reply.
 //
-// Example: call SetMaximumFailedPasswordsForWipe on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetMaximumFailedPasswordsForWipe(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -4186,9 +4186,9 @@ func (p *DevicePolicyManagerProxy) SetMaximumFailedPasswordsForWipe(
 	return nil
 }
 
-// GetMaximumFailedPasswordsForWipe calls getMaximumFailedPasswordsForWipe on the remote Binder endpoint.
+// GetMaximumFailedPasswordsForWipe invokes getMaximumFailedPasswordsForWipe on the Binder endpoint and processes its reply.
 //
-// Example: call GetMaximumFailedPasswordsForWipe on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetMaximumFailedPasswordsForWipe(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -4280,9 +4280,9 @@ func (p *DevicePolicyManagerProxy) GetMaximumFailedPasswordsForWipe(
 	return _result, nil
 }
 
-// ResetPassword calls resetPassword on the remote Binder endpoint.
+// ResetPassword invokes resetPassword on the Binder endpoint and processes its reply.
 //
-// Example: call ResetPassword on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) ResetPassword(
 	ctx context.Context,
 	password string,
@@ -4364,9 +4364,9 @@ func (p *DevicePolicyManagerProxy) ResetPassword(
 	return _result, nil
 }
 
-// SetMaximumTimeToLock calls setMaximumTimeToLock on the remote Binder endpoint.
+// SetMaximumTimeToLock invokes setMaximumTimeToLock on the Binder endpoint and processes its reply.
 //
-// Example: call SetMaximumTimeToLock on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetMaximumTimeToLock(
 	ctx context.Context,
 	who content.ComponentName,
@@ -4457,9 +4457,9 @@ func (p *DevicePolicyManagerProxy) SetMaximumTimeToLock(
 	return nil
 }
 
-// GetMaximumTimeToLock calls getMaximumTimeToLock on the remote Binder endpoint.
+// GetMaximumTimeToLock invokes getMaximumTimeToLock on the Binder endpoint and processes its reply.
 //
-// Example: call GetMaximumTimeToLock on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetMaximumTimeToLock(
 	ctx context.Context,
 	who content.ComponentName,
@@ -4551,9 +4551,9 @@ func (p *DevicePolicyManagerProxy) GetMaximumTimeToLock(
 	return _result, nil
 }
 
-// SetRequiredStrongAuthTimeout calls setRequiredStrongAuthTimeout on the remote Binder endpoint.
+// SetRequiredStrongAuthTimeout invokes setRequiredStrongAuthTimeout on the Binder endpoint and processes its reply.
 //
-// Example: call SetRequiredStrongAuthTimeout on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetRequiredStrongAuthTimeout(
 	ctx context.Context,
 	who content.ComponentName,
@@ -4644,9 +4644,9 @@ func (p *DevicePolicyManagerProxy) SetRequiredStrongAuthTimeout(
 	return nil
 }
 
-// GetRequiredStrongAuthTimeout calls getRequiredStrongAuthTimeout on the remote Binder endpoint.
+// GetRequiredStrongAuthTimeout invokes getRequiredStrongAuthTimeout on the Binder endpoint and processes its reply.
 //
-// Example: call GetRequiredStrongAuthTimeout on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetRequiredStrongAuthTimeout(
 	ctx context.Context,
 	who content.ComponentName,
@@ -4738,9 +4738,9 @@ func (p *DevicePolicyManagerProxy) GetRequiredStrongAuthTimeout(
 	return _result, nil
 }
 
-// LockNow calls lockNow on the remote Binder endpoint.
+// LockNow invokes lockNow on the Binder endpoint and processes its reply.
 //
-// Example: call LockNow on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) LockNow(
 	ctx context.Context,
 	flags int32,
@@ -4821,9 +4821,9 @@ func (p *DevicePolicyManagerProxy) LockNow(
 	return nil
 }
 
-// WipeDataWithReason calls wipeDataWithReason on the remote Binder endpoint.
+// WipeDataWithReason invokes wipeDataWithReason on the Binder endpoint and processes its reply.
 //
-// Example: call WipeDataWithReason on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) WipeDataWithReason(
 	ctx context.Context,
 	callerPackageName string,
@@ -4912,9 +4912,9 @@ func (p *DevicePolicyManagerProxy) WipeDataWithReason(
 	return nil
 }
 
-// SetFactoryResetProtectionPolicy calls setFactoryResetProtectionPolicy on the remote Binder endpoint.
+// SetFactoryResetProtectionPolicy invokes setFactoryResetProtectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetFactoryResetProtectionPolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetFactoryResetProtectionPolicy(
 	ctx context.Context,
 	who content.ComponentName,
@@ -5007,9 +5007,9 @@ func (p *DevicePolicyManagerProxy) SetFactoryResetProtectionPolicy(
 	return nil
 }
 
-// GetFactoryResetProtectionPolicy calls getFactoryResetProtectionPolicy on the remote Binder endpoint.
+// GetFactoryResetProtectionPolicy invokes getFactoryResetProtectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetFactoryResetProtectionPolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetFactoryResetProtectionPolicy(
 	ctx context.Context,
 	who content.ComponentName,
@@ -5098,9 +5098,9 @@ func (p *DevicePolicyManagerProxy) GetFactoryResetProtectionPolicy(
 	return _result, nil
 }
 
-// IsFactoryResetProtectionPolicySupported calls isFactoryResetProtectionPolicySupported on the remote Binder endpoint.
+// IsFactoryResetProtectionPolicySupported invokes isFactoryResetProtectionPolicySupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsFactoryResetProtectionPolicySupported on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsFactoryResetProtectionPolicySupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5174,9 +5174,9 @@ func (p *DevicePolicyManagerProxy) IsFactoryResetProtectionPolicySupported(
 	return _result, nil
 }
 
-// SendLostModeLocationUpdate calls sendLostModeLocationUpdate on the remote Binder endpoint.
+// SendLostModeLocationUpdate invokes sendLostModeLocationUpdate on the Binder endpoint and processes its reply.
 //
-// Example: call SendLostModeLocationUpdate on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SendLostModeLocationUpdate(
 	ctx context.Context,
 	future infra.AndroidFuture,
@@ -5255,9 +5255,9 @@ func (p *DevicePolicyManagerProxy) SendLostModeLocationUpdate(
 	return nil
 }
 
-// SetGlobalProxy calls setGlobalProxy on the remote Binder endpoint.
+// SetGlobalProxy invokes setGlobalProxy on the Binder endpoint and processes its reply.
 //
-// Example: call SetGlobalProxy on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) SetGlobalProxy(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -5354,9 +5354,9 @@ func (p *DevicePolicyManagerProxy) SetGlobalProxy(
 	return _result, nil
 }
 
-// GetGlobalProxyAdmin calls getGlobalProxyAdmin on the remote Binder endpoint.
+// GetGlobalProxyAdmin invokes getGlobalProxyAdmin on the Binder endpoint and processes its reply.
 //
-// Example: call GetGlobalProxyAdmin on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetGlobalProxyAdmin(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -5439,9 +5439,9 @@ func (p *DevicePolicyManagerProxy) GetGlobalProxyAdmin(
 	return _result, nil
 }
 
-// SetRecommendedGlobalProxy calls setRecommendedGlobalProxy on the remote Binder endpoint.
+// SetRecommendedGlobalProxy invokes setRecommendedGlobalProxy on the Binder endpoint and processes its reply.
 //
-// Example: call SetRecommendedGlobalProxy on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetRecommendedGlobalProxy(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -5535,9 +5535,9 @@ func (p *DevicePolicyManagerProxy) SetRecommendedGlobalProxy(
 	return nil
 }
 
-// SetStorageEncryption calls setStorageEncryption on the remote Binder endpoint.
+// SetStorageEncryption invokes setStorageEncryption on the Binder endpoint and processes its reply.
 //
-// Example: call SetStorageEncryption on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) SetStorageEncryption(
 	ctx context.Context,
 	who content.ComponentName,
@@ -5625,9 +5625,9 @@ func (p *DevicePolicyManagerProxy) SetStorageEncryption(
 	return _result, nil
 }
 
-// GetStorageEncryption calls getStorageEncryption on the remote Binder endpoint.
+// GetStorageEncryption invokes getStorageEncryption on the Binder endpoint and processes its reply.
 //
-// Example: call GetStorageEncryption on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetStorageEncryption(
 	ctx context.Context,
 	who content.ComponentName,
@@ -5715,9 +5715,9 @@ func (p *DevicePolicyManagerProxy) GetStorageEncryption(
 	return _result, nil
 }
 
-// GetStorageEncryptionStatus calls getStorageEncryptionStatus on the remote Binder endpoint.
+// GetStorageEncryptionStatus invokes getStorageEncryptionStatus on the Binder endpoint and processes its reply.
 //
-// Example: call GetStorageEncryptionStatus on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetStorageEncryptionStatus(
 	ctx context.Context,
 	callerPackage string,
@@ -5799,9 +5799,9 @@ func (p *DevicePolicyManagerProxy) GetStorageEncryptionStatus(
 	return _result, nil
 }
 
-// RequestBugreport calls requestBugreport on the remote Binder endpoint.
+// RequestBugreport invokes requestBugreport on the Binder endpoint and processes its reply.
 //
-// Example: call RequestBugreport on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) RequestBugreport(
 	ctx context.Context,
 	who content.ComponentName,
@@ -5885,9 +5885,9 @@ func (p *DevicePolicyManagerProxy) RequestBugreport(
 	return _result, nil
 }
 
-// SetCameraDisabled calls setCameraDisabled on the remote Binder endpoint.
+// SetCameraDisabled invokes setCameraDisabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetCameraDisabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetCameraDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -5978,9 +5978,9 @@ func (p *DevicePolicyManagerProxy) SetCameraDisabled(
 	return nil
 }
 
-// GetCameraDisabled calls getCameraDisabled on the remote Binder endpoint.
+// GetCameraDisabled invokes getCameraDisabled on the Binder endpoint and processes its reply.
 //
-// Example: call GetCameraDisabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetCameraDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -6076,9 +6076,9 @@ func (p *DevicePolicyManagerProxy) GetCameraDisabled(
 	return _result, nil
 }
 
-// SetScreenCaptureDisabled calls setScreenCaptureDisabled on the remote Binder endpoint.
+// SetScreenCaptureDisabled invokes setScreenCaptureDisabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetScreenCaptureDisabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetScreenCaptureDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -6169,9 +6169,9 @@ func (p *DevicePolicyManagerProxy) SetScreenCaptureDisabled(
 	return nil
 }
 
-// GetScreenCaptureDisabled calls getScreenCaptureDisabled on the remote Binder endpoint.
+// GetScreenCaptureDisabled invokes getScreenCaptureDisabled on the Binder endpoint and processes its reply.
 //
-// Example: call GetScreenCaptureDisabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetScreenCaptureDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -6263,9 +6263,9 @@ func (p *DevicePolicyManagerProxy) GetScreenCaptureDisabled(
 	return _result, nil
 }
 
-// SetNearbyNotificationStreamingPolicy calls setNearbyNotificationStreamingPolicy on the remote Binder endpoint.
+// SetNearbyNotificationStreamingPolicy invokes setNearbyNotificationStreamingPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetNearbyNotificationStreamingPolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetNearbyNotificationStreamingPolicy(
 	ctx context.Context,
 	policy int32,
@@ -6338,9 +6338,9 @@ func (p *DevicePolicyManagerProxy) SetNearbyNotificationStreamingPolicy(
 	return nil
 }
 
-// GetNearbyNotificationStreamingPolicy calls getNearbyNotificationStreamingPolicy on the remote Binder endpoint.
+// GetNearbyNotificationStreamingPolicy invokes getNearbyNotificationStreamingPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetNearbyNotificationStreamingPolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetNearbyNotificationStreamingPolicy(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -6418,9 +6418,9 @@ func (p *DevicePolicyManagerProxy) GetNearbyNotificationStreamingPolicy(
 	return _result, nil
 }
 
-// SetNearbyAppStreamingPolicy calls setNearbyAppStreamingPolicy on the remote Binder endpoint.
+// SetNearbyAppStreamingPolicy invokes setNearbyAppStreamingPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetNearbyAppStreamingPolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetNearbyAppStreamingPolicy(
 	ctx context.Context,
 	policy int32,
@@ -6493,9 +6493,9 @@ func (p *DevicePolicyManagerProxy) SetNearbyAppStreamingPolicy(
 	return nil
 }
 
-// GetNearbyAppStreamingPolicy calls getNearbyAppStreamingPolicy on the remote Binder endpoint.
+// GetNearbyAppStreamingPolicy invokes getNearbyAppStreamingPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetNearbyAppStreamingPolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetNearbyAppStreamingPolicy(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -6573,9 +6573,9 @@ func (p *DevicePolicyManagerProxy) GetNearbyAppStreamingPolicy(
 	return _result, nil
 }
 
-// SetKeyguardDisabledFeatures calls setKeyguardDisabledFeatures on the remote Binder endpoint.
+// SetKeyguardDisabledFeatures invokes setKeyguardDisabledFeatures on the Binder endpoint and processes its reply.
 //
-// Example: call SetKeyguardDisabledFeatures on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetKeyguardDisabledFeatures(
 	ctx context.Context,
 	who content.ComponentName,
@@ -6666,9 +6666,9 @@ func (p *DevicePolicyManagerProxy) SetKeyguardDisabledFeatures(
 	return nil
 }
 
-// GetKeyguardDisabledFeatures calls getKeyguardDisabledFeatures on the remote Binder endpoint.
+// GetKeyguardDisabledFeatures invokes getKeyguardDisabledFeatures on the Binder endpoint and processes its reply.
 //
-// Example: call GetKeyguardDisabledFeatures on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetKeyguardDisabledFeatures(
 	ctx context.Context,
 	who content.ComponentName,
@@ -6760,9 +6760,9 @@ func (p *DevicePolicyManagerProxy) GetKeyguardDisabledFeatures(
 	return _result, nil
 }
 
-// SetActiveAdmin calls setActiveAdmin on the remote Binder endpoint.
+// SetActiveAdmin invokes setActiveAdmin on the Binder endpoint and processes its reply.
 //
-// Example: call SetActiveAdmin on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetActiveAdmin(
 	ctx context.Context,
 	policyReceiver content.ComponentName,
@@ -6849,9 +6849,9 @@ func (p *DevicePolicyManagerProxy) SetActiveAdmin(
 	return nil
 }
 
-// IsAdminActive calls isAdminActive on the remote Binder endpoint.
+// IsAdminActive invokes isAdminActive on the Binder endpoint and processes its reply.
 //
-// Example: call IsAdminActive on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsAdminActive(
 	ctx context.Context,
 	policyReceiver content.ComponentName,
@@ -6939,9 +6939,9 @@ func (p *DevicePolicyManagerProxy) IsAdminActive(
 	return _result, nil
 }
 
-// GetActiveAdmins calls getActiveAdmins on the remote Binder endpoint.
+// GetActiveAdmins invokes getActiveAdmins on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveAdmins on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetActiveAdmins(
 	ctx context.Context,
 ) (_result []content.ComponentName, _err error) {
@@ -7037,9 +7037,9 @@ func (p *DevicePolicyManagerProxy) GetActiveAdmins(
 	return _result, nil
 }
 
-// PackageHasActiveAdmins calls packageHasActiveAdmins on the remote Binder endpoint.
+// PackageHasActiveAdmins invokes packageHasActiveAdmins on the Binder endpoint and processes its reply.
 //
-// Example: call PackageHasActiveAdmins on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) PackageHasActiveAdmins(
 	ctx context.Context,
 	packageName string,
@@ -7121,9 +7121,9 @@ func (p *DevicePolicyManagerProxy) PackageHasActiveAdmins(
 	return _result, nil
 }
 
-// GetRemoveWarning calls getRemoveWarning on the remote Binder endpoint.
+// GetRemoveWarning invokes getRemoveWarning on the Binder endpoint and processes its reply.
 //
-// Example: call GetRemoveWarning on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) GetRemoveWarning(
 	ctx context.Context,
 	policyReceiver content.ComponentName,
@@ -7224,9 +7224,9 @@ func (p *DevicePolicyManagerProxy) GetRemoveWarning(
 	return nil
 }
 
-// RemoveActiveAdmin calls removeActiveAdmin on the remote Binder endpoint.
+// RemoveActiveAdmin invokes removeActiveAdmin on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveActiveAdmin on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) RemoveActiveAdmin(
 	ctx context.Context,
 	policyReceiver content.ComponentName,
@@ -7309,9 +7309,9 @@ func (p *DevicePolicyManagerProxy) RemoveActiveAdmin(
 	return nil
 }
 
-// ForceRemoveActiveAdmin calls forceRemoveActiveAdmin on the remote Binder endpoint.
+// ForceRemoveActiveAdmin invokes forceRemoveActiveAdmin on the Binder endpoint and processes its reply.
 //
-// Example: call ForceRemoveActiveAdmin on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) ForceRemoveActiveAdmin(
 	ctx context.Context,
 	policyReceiver content.ComponentName,
@@ -7394,9 +7394,9 @@ func (p *DevicePolicyManagerProxy) ForceRemoveActiveAdmin(
 	return nil
 }
 
-// HasGrantedPolicy calls hasGrantedPolicy on the remote Binder endpoint.
+// HasGrantedPolicy invokes hasGrantedPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call HasGrantedPolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) HasGrantedPolicy(
 	ctx context.Context,
 	policyReceiver content.ComponentName,
@@ -7488,9 +7488,9 @@ func (p *DevicePolicyManagerProxy) HasGrantedPolicy(
 	return _result, nil
 }
 
-// ReportPasswordChanged calls reportPasswordChanged on the remote Binder endpoint.
+// ReportPasswordChanged invokes reportPasswordChanged on the Binder endpoint and processes its reply.
 //
-// Example: call ReportPasswordChanged on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) ReportPasswordChanged(
 	ctx context.Context,
 	metrics PasswordMetrics,
@@ -7573,9 +7573,9 @@ func (p *DevicePolicyManagerProxy) ReportPasswordChanged(
 	return nil
 }
 
-// ReportFailedPasswordAttempt calls reportFailedPasswordAttempt on the remote Binder endpoint.
+// ReportFailedPasswordAttempt invokes reportFailedPasswordAttempt on the Binder endpoint and processes its reply.
 //
-// Example: call ReportFailedPasswordAttempt on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) ReportFailedPasswordAttempt(
 	ctx context.Context,
 	parent bool,
@@ -7652,9 +7652,9 @@ func (p *DevicePolicyManagerProxy) ReportFailedPasswordAttempt(
 	return nil
 }
 
-// ReportSuccessfulPasswordAttempt calls reportSuccessfulPasswordAttempt on the remote Binder endpoint.
+// ReportSuccessfulPasswordAttempt invokes reportSuccessfulPasswordAttempt on the Binder endpoint and processes its reply.
 //
-// Example: call ReportSuccessfulPasswordAttempt on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) ReportSuccessfulPasswordAttempt(
 	ctx context.Context,
 ) (_err error) {
@@ -7727,9 +7727,9 @@ func (p *DevicePolicyManagerProxy) ReportSuccessfulPasswordAttempt(
 	return nil
 }
 
-// ReportFailedBiometricAttempt calls reportFailedBiometricAttempt on the remote Binder endpoint.
+// ReportFailedBiometricAttempt invokes reportFailedBiometricAttempt on the Binder endpoint and processes its reply.
 //
-// Example: call ReportFailedBiometricAttempt on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) ReportFailedBiometricAttempt(
 	ctx context.Context,
 ) (_err error) {
@@ -7802,9 +7802,9 @@ func (p *DevicePolicyManagerProxy) ReportFailedBiometricAttempt(
 	return nil
 }
 
-// ReportSuccessfulBiometricAttempt calls reportSuccessfulBiometricAttempt on the remote Binder endpoint.
+// ReportSuccessfulBiometricAttempt invokes reportSuccessfulBiometricAttempt on the Binder endpoint and processes its reply.
 //
-// Example: call ReportSuccessfulBiometricAttempt on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) ReportSuccessfulBiometricAttempt(
 	ctx context.Context,
 ) (_err error) {
@@ -7877,9 +7877,9 @@ func (p *DevicePolicyManagerProxy) ReportSuccessfulBiometricAttempt(
 	return nil
 }
 
-// ReportKeyguardDismissed calls reportKeyguardDismissed on the remote Binder endpoint.
+// ReportKeyguardDismissed invokes reportKeyguardDismissed on the Binder endpoint and processes its reply.
 //
-// Example: call ReportKeyguardDismissed on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) ReportKeyguardDismissed(
 	ctx context.Context,
 ) (_err error) {
@@ -7952,9 +7952,9 @@ func (p *DevicePolicyManagerProxy) ReportKeyguardDismissed(
 	return nil
 }
 
-// ReportKeyguardSecured calls reportKeyguardSecured on the remote Binder endpoint.
+// ReportKeyguardSecured invokes reportKeyguardSecured on the Binder endpoint and processes its reply.
 //
-// Example: call ReportKeyguardSecured on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) ReportKeyguardSecured(
 	ctx context.Context,
 ) (_err error) {
@@ -8027,9 +8027,9 @@ func (p *DevicePolicyManagerProxy) ReportKeyguardSecured(
 	return nil
 }
 
-// SetDeviceOwner calls setDeviceOwner on the remote Binder endpoint.
+// SetDeviceOwner invokes setDeviceOwner on the Binder endpoint and processes its reply.
 //
-// Example: call SetDeviceOwner on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) SetDeviceOwner(
 	ctx context.Context,
 	who content.ComponentName,
@@ -8121,9 +8121,9 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwner(
 	return _result, nil
 }
 
-// GetDeviceOwnerComponent calls getDeviceOwnerComponent on the remote Binder endpoint.
+// GetDeviceOwnerComponent invokes getDeviceOwnerComponent on the Binder endpoint and processes its reply.
 //
-// Example: call GetDeviceOwnerComponent on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponent(
 	ctx context.Context,
 	callingUserOnly bool,
@@ -8206,9 +8206,9 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponent(
 	return _result, nil
 }
 
-// GetDeviceOwnerComponentOnUser calls getDeviceOwnerComponentOnUser on the remote Binder endpoint.
+// GetDeviceOwnerComponentOnUser invokes getDeviceOwnerComponentOnUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetDeviceOwnerComponentOnUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponentOnUser(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -8291,9 +8291,9 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponentOnUser(
 	return _result, nil
 }
 
-// HasDeviceOwner calls hasDeviceOwner on the remote Binder endpoint.
+// HasDeviceOwner invokes hasDeviceOwner on the Binder endpoint and processes its reply.
 //
-// Example: call HasDeviceOwner on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) HasDeviceOwner(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -8367,9 +8367,9 @@ func (p *DevicePolicyManagerProxy) HasDeviceOwner(
 	return _result, nil
 }
 
-// GetDeviceOwnerName calls getDeviceOwnerName on the remote Binder endpoint.
+// GetDeviceOwnerName invokes getDeviceOwnerName on the Binder endpoint and processes its reply.
 //
-// Example: call GetDeviceOwnerName on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetDeviceOwnerName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -8443,9 +8443,9 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerName(
 	return _result, nil
 }
 
-// ClearDeviceOwner calls clearDeviceOwner on the remote Binder endpoint.
+// ClearDeviceOwner invokes clearDeviceOwner on the Binder endpoint and processes its reply.
 //
-// Example: call ClearDeviceOwner on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) ClearDeviceOwner(
 	ctx context.Context,
 	packageName string,
@@ -8518,9 +8518,9 @@ func (p *DevicePolicyManagerProxy) ClearDeviceOwner(
 	return nil
 }
 
-// GetDeviceOwnerUserId calls getDeviceOwnerUserId on the remote Binder endpoint.
+// GetDeviceOwnerUserId invokes getDeviceOwnerUserId on the Binder endpoint and processes its reply.
 //
-// Example: call GetDeviceOwnerUserId on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetDeviceOwnerUserId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -8594,9 +8594,9 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerUserId(
 	return _result, nil
 }
 
-// SetProfileOwner calls setProfileOwner on the remote Binder endpoint.
+// SetProfileOwner invokes setProfileOwner on the Binder endpoint and processes its reply.
 //
-// Example: call SetProfileOwner on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) SetProfileOwner(
 	ctx context.Context,
 	who content.ComponentName,
@@ -8684,9 +8684,9 @@ func (p *DevicePolicyManagerProxy) SetProfileOwner(
 	return _result, nil
 }
 
-// GetProfileOwnerAsUser calls getProfileOwnerAsUser on the remote Binder endpoint.
+// GetProfileOwnerAsUser invokes getProfileOwnerAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetProfileOwnerAsUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetProfileOwnerAsUser(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -8769,9 +8769,9 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerAsUser(
 	return _result, nil
 }
 
-// GetProfileOwnerOrDeviceOwnerSupervisionComponent calls getProfileOwnerOrDeviceOwnerSupervisionComponent on the remote Binder endpoint.
+// GetProfileOwnerOrDeviceOwnerSupervisionComponent invokes getProfileOwnerOrDeviceOwnerSupervisionComponent on the Binder endpoint and processes its reply.
 //
-// Example: call GetProfileOwnerOrDeviceOwnerSupervisionComponent on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetProfileOwnerOrDeviceOwnerSupervisionComponent(
 	ctx context.Context,
 	userHandle os.UserHandle,
@@ -8860,9 +8860,9 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerOrDeviceOwnerSupervisionCompon
 	return _result, nil
 }
 
-// IsSupervisionComponent calls isSupervisionComponent on the remote Binder endpoint.
+// IsSupervisionComponent invokes isSupervisionComponent on the Binder endpoint and processes its reply.
 //
-// Example: call IsSupervisionComponent on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsSupervisionComponent(
 	ctx context.Context,
 	who content.ComponentName,
@@ -8946,9 +8946,9 @@ func (p *DevicePolicyManagerProxy) IsSupervisionComponent(
 	return _result, nil
 }
 
-// GetProfileOwnerName calls getProfileOwnerName on the remote Binder endpoint.
+// GetProfileOwnerName invokes getProfileOwnerName on the Binder endpoint and processes its reply.
 //
-// Example: call GetProfileOwnerName on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetProfileOwnerName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -9026,9 +9026,9 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerName(
 	return _result, nil
 }
 
-// SetProfileEnabled calls setProfileEnabled on the remote Binder endpoint.
+// SetProfileEnabled invokes setProfileEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetProfileEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetProfileEnabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -9107,9 +9107,9 @@ func (p *DevicePolicyManagerProxy) SetProfileEnabled(
 	return nil
 }
 
-// SetProfileName calls setProfileName on the remote Binder endpoint.
+// SetProfileName invokes setProfileName on the Binder endpoint and processes its reply.
 //
-// Example: call SetProfileName on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetProfileName(
 	ctx context.Context,
 	who content.ComponentName,
@@ -9192,9 +9192,9 @@ func (p *DevicePolicyManagerProxy) SetProfileName(
 	return nil
 }
 
-// ClearProfileOwner calls clearProfileOwner on the remote Binder endpoint.
+// ClearProfileOwner invokes clearProfileOwner on the Binder endpoint and processes its reply.
 //
-// Example: call ClearProfileOwner on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) ClearProfileOwner(
 	ctx context.Context,
 	who content.ComponentName,
@@ -9273,9 +9273,9 @@ func (p *DevicePolicyManagerProxy) ClearProfileOwner(
 	return nil
 }
 
-// HasUserSetupCompleted calls hasUserSetupCompleted on the remote Binder endpoint.
+// HasUserSetupCompleted invokes hasUserSetupCompleted on the Binder endpoint and processes its reply.
 //
-// Example: call HasUserSetupCompleted on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) HasUserSetupCompleted(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -9349,9 +9349,9 @@ func (p *DevicePolicyManagerProxy) HasUserSetupCompleted(
 	return _result, nil
 }
 
-// IsOrganizationOwnedDeviceWithManagedProfile calls isOrganizationOwnedDeviceWithManagedProfile on the remote Binder endpoint.
+// IsOrganizationOwnedDeviceWithManagedProfile invokes isOrganizationOwnedDeviceWithManagedProfile on the Binder endpoint and processes its reply.
 //
-// Example: call IsOrganizationOwnedDeviceWithManagedProfile on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsOrganizationOwnedDeviceWithManagedProfile(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -9425,9 +9425,9 @@ func (p *DevicePolicyManagerProxy) IsOrganizationOwnedDeviceWithManagedProfile(
 	return _result, nil
 }
 
-// CheckDeviceIdentifierAccess calls checkDeviceIdentifierAccess on the remote Binder endpoint.
+// CheckDeviceIdentifierAccess invokes checkDeviceIdentifierAccess on the Binder endpoint and processes its reply.
 //
-// Example: call CheckDeviceIdentifierAccess on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) CheckDeviceIdentifierAccess(
 	ctx context.Context,
 	packageName string,
@@ -9513,9 +9513,9 @@ func (p *DevicePolicyManagerProxy) CheckDeviceIdentifierAccess(
 	return _result, nil
 }
 
-// SetDeviceOwnerLockScreenInfo calls setDeviceOwnerLockScreenInfo on the remote Binder endpoint.
+// SetDeviceOwnerLockScreenInfo invokes setDeviceOwnerLockScreenInfo on the Binder endpoint and processes its reply.
 //
-// Example: call SetDeviceOwnerLockScreenInfo on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetDeviceOwnerLockScreenInfo(
 	ctx context.Context,
 	who content.ComponentName,
@@ -9606,9 +9606,9 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwnerLockScreenInfo(
 	return nil
 }
 
-// GetDeviceOwnerLockScreenInfo calls getDeviceOwnerLockScreenInfo on the remote Binder endpoint.
+// GetDeviceOwnerLockScreenInfo invokes getDeviceOwnerLockScreenInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetDeviceOwnerLockScreenInfo on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetDeviceOwnerLockScreenInfo(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -9690,9 +9690,9 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerLockScreenInfo(
 	return _result, nil
 }
 
-// SetPackagesSuspended calls setPackagesSuspended on the remote Binder endpoint.
+// SetPackagesSuspended invokes setPackagesSuspended on the Binder endpoint and processes its reply.
 //
-// Example: call SetPackagesSuspended on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) SetPackagesSuspended(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -9815,9 +9815,9 @@ func (p *DevicePolicyManagerProxy) SetPackagesSuspended(
 	return _result, nil
 }
 
-// IsPackageSuspended calls isPackageSuspended on the remote Binder endpoint.
+// IsPackageSuspended invokes isPackageSuspended on the Binder endpoint and processes its reply.
 //
-// Example: call IsPackageSuspended on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsPackageSuspended(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -9909,9 +9909,9 @@ func (p *DevicePolicyManagerProxy) IsPackageSuspended(
 	return _result, nil
 }
 
-// ListPolicyExemptApps calls listPolicyExemptApps on the remote Binder endpoint.
+// ListPolicyExemptApps invokes listPolicyExemptApps on the Binder endpoint and processes its reply.
 //
-// Example: call ListPolicyExemptApps on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) ListPolicyExemptApps(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -9998,9 +9998,9 @@ func (p *DevicePolicyManagerProxy) ListPolicyExemptApps(
 	return _result, nil
 }
 
-// InstallCaCert calls installCaCert on the remote Binder endpoint.
+// InstallCaCert invokes installCaCert on the Binder endpoint and processes its reply.
 //
-// Example: call InstallCaCert on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) InstallCaCert(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -10092,9 +10092,9 @@ func (p *DevicePolicyManagerProxy) InstallCaCert(
 	return _result, nil
 }
 
-// UninstallCaCerts calls uninstallCaCerts on the remote Binder endpoint.
+// UninstallCaCerts invokes uninstallCaCerts on the Binder endpoint and processes its reply.
 //
-// Example: call UninstallCaCerts on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) UninstallCaCerts(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -10195,9 +10195,9 @@ func (p *DevicePolicyManagerProxy) UninstallCaCerts(
 	return nil
 }
 
-// EnforceCanManageCaCerts calls enforceCanManageCaCerts on the remote Binder endpoint.
+// EnforceCanManageCaCerts invokes enforceCanManageCaCerts on the Binder endpoint and processes its reply.
 //
-// Example: call EnforceCanManageCaCerts on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) EnforceCanManageCaCerts(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -10280,9 +10280,9 @@ func (p *DevicePolicyManagerProxy) EnforceCanManageCaCerts(
 	return nil
 }
 
-// ApproveCaCert calls approveCaCert on the remote Binder endpoint.
+// ApproveCaCert invokes approveCaCert on the Binder endpoint and processes its reply.
 //
-// Example: call ApproveCaCert on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) ApproveCaCert(
 	ctx context.Context,
 	alias string,
@@ -10368,9 +10368,9 @@ func (p *DevicePolicyManagerProxy) ApproveCaCert(
 	return _result, nil
 }
 
-// IsCaCertApproved calls isCaCertApproved on the remote Binder endpoint.
+// IsCaCertApproved invokes isCaCertApproved on the Binder endpoint and processes its reply.
 //
-// Example: call IsCaCertApproved on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsCaCertApproved(
 	ctx context.Context,
 	alias string,
@@ -10452,9 +10452,9 @@ func (p *DevicePolicyManagerProxy) IsCaCertApproved(
 	return _result, nil
 }
 
-// InstallKeyPair calls installKeyPair on the remote Binder endpoint.
+// InstallKeyPair invokes installKeyPair on the Binder endpoint and processes its reply.
 //
-// Example: call InstallKeyPair on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) InstallKeyPair(
 	ctx context.Context,
 	who content.ComponentName,
@@ -10566,9 +10566,9 @@ func (p *DevicePolicyManagerProxy) InstallKeyPair(
 	return _result, nil
 }
 
-// RemoveKeyPair calls removeKeyPair on the remote Binder endpoint.
+// RemoveKeyPair invokes removeKeyPair on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveKeyPair on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) RemoveKeyPair(
 	ctx context.Context,
 	who content.ComponentName,
@@ -10660,9 +10660,9 @@ func (p *DevicePolicyManagerProxy) RemoveKeyPair(
 	return _result, nil
 }
 
-// HasKeyPair calls hasKeyPair on the remote Binder endpoint.
+// HasKeyPair invokes hasKeyPair on the Binder endpoint and processes its reply.
 //
-// Example: call HasKeyPair on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) HasKeyPair(
 	ctx context.Context,
 	callerPackage string,
@@ -10744,9 +10744,9 @@ func (p *DevicePolicyManagerProxy) HasKeyPair(
 	return _result, nil
 }
 
-// GenerateKeyPair calls generateKeyPair on the remote Binder endpoint.
+// GenerateKeyPair invokes generateKeyPair on the Binder endpoint and processes its reply.
 //
-// Example: call GenerateKeyPair on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 	ctx context.Context,
 	who content.ComponentName,
@@ -10883,9 +10883,9 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 	return _result, _outAttestationChain, nil
 }
 
-// SetKeyPairCertificate calls setKeyPairCertificate on the remote Binder endpoint.
+// SetKeyPairCertificate invokes setKeyPairCertificate on the Binder endpoint and processes its reply.
 //
-// Example: call SetKeyPairCertificate on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) SetKeyPairCertificate(
 	ctx context.Context,
 	who content.ComponentName,
@@ -10989,9 +10989,9 @@ func (p *DevicePolicyManagerProxy) SetKeyPairCertificate(
 	return _result, nil
 }
 
-// ChoosePrivateKeyAlias calls choosePrivateKeyAlias on the remote Binder endpoint.
+// ChoosePrivateKeyAlias invokes choosePrivateKeyAlias on the Binder endpoint and processes its reply.
 //
-// Example: call ChoosePrivateKeyAlias on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) ChoosePrivateKeyAlias(
 	ctx context.Context,
 	uid int32,
@@ -11094,9 +11094,9 @@ func (p *DevicePolicyManagerProxy) ChoosePrivateKeyAlias(
 	return nil
 }
 
-// SetDelegatedScopes calls setDelegatedScopes on the remote Binder endpoint.
+// SetDelegatedScopes invokes setDelegatedScopes on the Binder endpoint and processes its reply.
 //
-// Example: call SetDelegatedScopes on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetDelegatedScopes(
 	ctx context.Context,
 	who content.ComponentName,
@@ -11197,9 +11197,9 @@ func (p *DevicePolicyManagerProxy) SetDelegatedScopes(
 	return nil
 }
 
-// GetDelegatedScopes calls getDelegatedScopes on the remote Binder endpoint.
+// GetDelegatedScopes invokes getDelegatedScopes on the Binder endpoint and processes its reply.
 //
-// Example: call GetDelegatedScopes on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetDelegatedScopes(
 	ctx context.Context,
 	who content.ComponentName,
@@ -11300,9 +11300,9 @@ func (p *DevicePolicyManagerProxy) GetDelegatedScopes(
 	return _result, nil
 }
 
-// GetDelegatePackages calls getDelegatePackages on the remote Binder endpoint.
+// GetDelegatePackages invokes getDelegatePackages on the Binder endpoint and processes its reply.
 //
-// Example: call GetDelegatePackages on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetDelegatePackages(
 	ctx context.Context,
 	who content.ComponentName,
@@ -11403,9 +11403,9 @@ func (p *DevicePolicyManagerProxy) GetDelegatePackages(
 	return _result, nil
 }
 
-// SetCertInstallerPackage calls setCertInstallerPackage on the remote Binder endpoint.
+// SetCertInstallerPackage invokes setCertInstallerPackage on the Binder endpoint and processes its reply.
 //
-// Example: call SetCertInstallerPackage on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetCertInstallerPackage(
 	ctx context.Context,
 	who content.ComponentName,
@@ -11488,9 +11488,9 @@ func (p *DevicePolicyManagerProxy) SetCertInstallerPackage(
 	return nil
 }
 
-// GetCertInstallerPackage calls getCertInstallerPackage on the remote Binder endpoint.
+// GetCertInstallerPackage invokes getCertInstallerPackage on the Binder endpoint and processes its reply.
 //
-// Example: call GetCertInstallerPackage on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetCertInstallerPackage(
 	ctx context.Context,
 	who content.ComponentName,
@@ -11574,9 +11574,9 @@ func (p *DevicePolicyManagerProxy) GetCertInstallerPackage(
 	return _result, nil
 }
 
-// SetAlwaysOnVpnPackage calls setAlwaysOnVpnPackage on the remote Binder endpoint.
+// SetAlwaysOnVpnPackage invokes setAlwaysOnVpnPackage on the Binder endpoint and processes its reply.
 //
-// Example: call SetAlwaysOnVpnPackage on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) SetAlwaysOnVpnPackage(
 	ctx context.Context,
 	who content.ComponentName,
@@ -11686,9 +11686,9 @@ func (p *DevicePolicyManagerProxy) SetAlwaysOnVpnPackage(
 	return _result, nil
 }
 
-// GetAlwaysOnVpnPackage calls getAlwaysOnVpnPackage on the remote Binder endpoint.
+// GetAlwaysOnVpnPackage invokes getAlwaysOnVpnPackage on the Binder endpoint and processes its reply.
 //
-// Example: call GetAlwaysOnVpnPackage on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnPackage(
 	ctx context.Context,
 	who content.ComponentName,
@@ -11772,9 +11772,9 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnPackage(
 	return _result, nil
 }
 
-// GetAlwaysOnVpnPackageForUser calls getAlwaysOnVpnPackageForUser on the remote Binder endpoint.
+// GetAlwaysOnVpnPackageForUser invokes getAlwaysOnVpnPackageForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetAlwaysOnVpnPackageForUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnPackageForUser(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -11852,9 +11852,9 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnPackageForUser(
 	return _result, nil
 }
 
-// IsAlwaysOnVpnLockdownEnabled calls isAlwaysOnVpnLockdownEnabled on the remote Binder endpoint.
+// IsAlwaysOnVpnLockdownEnabled invokes isAlwaysOnVpnLockdownEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsAlwaysOnVpnLockdownEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsAlwaysOnVpnLockdownEnabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -11938,9 +11938,9 @@ func (p *DevicePolicyManagerProxy) IsAlwaysOnVpnLockdownEnabled(
 	return _result, nil
 }
 
-// IsAlwaysOnVpnLockdownEnabledForUser calls isAlwaysOnVpnLockdownEnabledForUser on the remote Binder endpoint.
+// IsAlwaysOnVpnLockdownEnabledForUser invokes isAlwaysOnVpnLockdownEnabledForUser on the Binder endpoint and processes its reply.
 //
-// Example: call IsAlwaysOnVpnLockdownEnabledForUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsAlwaysOnVpnLockdownEnabledForUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -12018,9 +12018,9 @@ func (p *DevicePolicyManagerProxy) IsAlwaysOnVpnLockdownEnabledForUser(
 	return _result, nil
 }
 
-// GetAlwaysOnVpnLockdownAllowlist calls getAlwaysOnVpnLockdownAllowlist on the remote Binder endpoint.
+// GetAlwaysOnVpnLockdownAllowlist invokes getAlwaysOnVpnLockdownAllowlist on the Binder endpoint and processes its reply.
 //
-// Example: call GetAlwaysOnVpnLockdownAllowlist on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnLockdownAllowlist(
 	ctx context.Context,
 	who content.ComponentName,
@@ -12117,9 +12117,9 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnLockdownAllowlist(
 	return _result, nil
 }
 
-// AddPersistentPreferredActivity calls addPersistentPreferredActivity on the remote Binder endpoint.
+// AddPersistentPreferredActivity invokes addPersistentPreferredActivity on the Binder endpoint and processes its reply.
 //
-// Example: call AddPersistentPreferredActivity on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) AddPersistentPreferredActivity(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -12222,9 +12222,9 @@ func (p *DevicePolicyManagerProxy) AddPersistentPreferredActivity(
 	return nil
 }
 
-// ClearPackagePersistentPreferredActivities calls clearPackagePersistentPreferredActivities on the remote Binder endpoint.
+// ClearPackagePersistentPreferredActivities invokes clearPackagePersistentPreferredActivities on the Binder endpoint and processes its reply.
 //
-// Example: call ClearPackagePersistentPreferredActivities on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) ClearPackagePersistentPreferredActivities(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -12311,9 +12311,9 @@ func (p *DevicePolicyManagerProxy) ClearPackagePersistentPreferredActivities(
 	return nil
 }
 
-// SetDefaultSmsApplication calls setDefaultSmsApplication on the remote Binder endpoint.
+// SetDefaultSmsApplication invokes setDefaultSmsApplication on the Binder endpoint and processes its reply.
 //
-// Example: call SetDefaultSmsApplication on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetDefaultSmsApplication(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -12404,9 +12404,9 @@ func (p *DevicePolicyManagerProxy) SetDefaultSmsApplication(
 	return nil
 }
 
-// SetDefaultDialerApplication calls setDefaultDialerApplication on the remote Binder endpoint.
+// SetDefaultDialerApplication invokes setDefaultDialerApplication on the Binder endpoint and processes its reply.
 //
-// Example: call SetDefaultDialerApplication on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetDefaultDialerApplication(
 	ctx context.Context,
 	packageName string,
@@ -12479,9 +12479,9 @@ func (p *DevicePolicyManagerProxy) SetDefaultDialerApplication(
 	return nil
 }
 
-// SetApplicationRestrictions calls setApplicationRestrictions on the remote Binder endpoint.
+// SetApplicationRestrictions invokes setApplicationRestrictions on the Binder endpoint and processes its reply.
 //
-// Example: call SetApplicationRestrictions on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetApplicationRestrictions(
 	ctx context.Context,
 	who content.ComponentName,
@@ -12586,9 +12586,9 @@ func (p *DevicePolicyManagerProxy) SetApplicationRestrictions(
 	return nil
 }
 
-// GetApplicationRestrictions calls getApplicationRestrictions on the remote Binder endpoint.
+// GetApplicationRestrictions invokes getApplicationRestrictions on the Binder endpoint and processes its reply.
 //
-// Example: call GetApplicationRestrictions on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetApplicationRestrictions(
 	ctx context.Context,
 	who content.ComponentName,
@@ -12693,9 +12693,9 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictions(
 	return _result, nil
 }
 
-// SetApplicationRestrictionsManagingPackage calls setApplicationRestrictionsManagingPackage on the remote Binder endpoint.
+// SetApplicationRestrictionsManagingPackage invokes setApplicationRestrictionsManagingPackage on the Binder endpoint and processes its reply.
 //
-// Example: call SetApplicationRestrictionsManagingPackage on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) SetApplicationRestrictionsManagingPackage(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -12783,9 +12783,9 @@ func (p *DevicePolicyManagerProxy) SetApplicationRestrictionsManagingPackage(
 	return _result, nil
 }
 
-// GetApplicationRestrictionsManagingPackage calls getApplicationRestrictionsManagingPackage on the remote Binder endpoint.
+// GetApplicationRestrictionsManagingPackage invokes getApplicationRestrictionsManagingPackage on the Binder endpoint and processes its reply.
 //
-// Example: call GetApplicationRestrictionsManagingPackage on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetApplicationRestrictionsManagingPackage(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -12869,9 +12869,9 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictionsManagingPackage(
 	return _result, nil
 }
 
-// IsCallerApplicationRestrictionsManagingPackage calls isCallerApplicationRestrictionsManagingPackage on the remote Binder endpoint.
+// IsCallerApplicationRestrictionsManagingPackage invokes isCallerApplicationRestrictionsManagingPackage on the Binder endpoint and processes its reply.
 //
-// Example: call IsCallerApplicationRestrictionsManagingPackage on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsCallerApplicationRestrictionsManagingPackage(
 	ctx context.Context,
 	callerPackage string,
@@ -12949,9 +12949,9 @@ func (p *DevicePolicyManagerProxy) IsCallerApplicationRestrictionsManagingPackag
 	return _result, nil
 }
 
-// SetRestrictionsProvider calls setRestrictionsProvider on the remote Binder endpoint.
+// SetRestrictionsProvider invokes setRestrictionsProvider on the Binder endpoint and processes its reply.
 //
-// Example: call SetRestrictionsProvider on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetRestrictionsProvider(
 	ctx context.Context,
 	who content.ComponentName,
@@ -13040,9 +13040,9 @@ func (p *DevicePolicyManagerProxy) SetRestrictionsProvider(
 	return nil
 }
 
-// GetRestrictionsProvider calls getRestrictionsProvider on the remote Binder endpoint.
+// GetRestrictionsProvider invokes getRestrictionsProvider on the Binder endpoint and processes its reply.
 //
-// Example: call GetRestrictionsProvider on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetRestrictionsProvider(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -13125,9 +13125,9 @@ func (p *DevicePolicyManagerProxy) GetRestrictionsProvider(
 	return _result, nil
 }
 
-// SetUserRestriction calls setUserRestriction on the remote Binder endpoint.
+// SetUserRestriction invokes setUserRestriction on the Binder endpoint and processes its reply.
 //
-// Example: call SetUserRestriction on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetUserRestriction(
 	ctx context.Context,
 	who content.ComponentName,
@@ -13222,9 +13222,9 @@ func (p *DevicePolicyManagerProxy) SetUserRestriction(
 	return nil
 }
 
-// SetUserRestrictionGlobally calls setUserRestrictionGlobally on the remote Binder endpoint.
+// SetUserRestrictionGlobally invokes setUserRestrictionGlobally on the Binder endpoint and processes its reply.
 //
-// Example: call SetUserRestrictionGlobally on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetUserRestrictionGlobally(
 	ctx context.Context,
 	callerPackage string,
@@ -13301,9 +13301,9 @@ func (p *DevicePolicyManagerProxy) SetUserRestrictionGlobally(
 	return nil
 }
 
-// GetUserRestrictions calls getUserRestrictions on the remote Binder endpoint.
+// GetUserRestrictions invokes getUserRestrictions on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserRestrictions on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetUserRestrictions(
 	ctx context.Context,
 	who content.ComponentName,
@@ -13408,9 +13408,9 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictions(
 	return _result, nil
 }
 
-// GetUserRestrictionsGlobally calls getUserRestrictionsGlobally on the remote Binder endpoint.
+// GetUserRestrictionsGlobally invokes getUserRestrictionsGlobally on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserRestrictionsGlobally on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetUserRestrictionsGlobally(
 	ctx context.Context,
 	callerPackage string,
@@ -13501,9 +13501,9 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictionsGlobally(
 	return _result, nil
 }
 
-// AddCrossProfileIntentFilter calls addCrossProfileIntentFilter on the remote Binder endpoint.
+// AddCrossProfileIntentFilter invokes addCrossProfileIntentFilter on the Binder endpoint and processes its reply.
 //
-// Example: call AddCrossProfileIntentFilter on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) AddCrossProfileIntentFilter(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -13600,9 +13600,9 @@ func (p *DevicePolicyManagerProxy) AddCrossProfileIntentFilter(
 	return nil
 }
 
-// ClearCrossProfileIntentFilters calls clearCrossProfileIntentFilters on the remote Binder endpoint.
+// ClearCrossProfileIntentFilters invokes clearCrossProfileIntentFilters on the Binder endpoint and processes its reply.
 //
-// Example: call ClearCrossProfileIntentFilters on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) ClearCrossProfileIntentFilters(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -13685,9 +13685,9 @@ func (p *DevicePolicyManagerProxy) ClearCrossProfileIntentFilters(
 	return nil
 }
 
-// SetPermittedAccessibilityServices calls setPermittedAccessibilityServices on the remote Binder endpoint.
+// SetPermittedAccessibilityServices invokes setPermittedAccessibilityServices on the Binder endpoint and processes its reply.
 //
-// Example: call SetPermittedAccessibilityServices on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) SetPermittedAccessibilityServices(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -13789,9 +13789,9 @@ func (p *DevicePolicyManagerProxy) SetPermittedAccessibilityServices(
 	return _result, nil
 }
 
-// GetPermittedAccessibilityServices calls getPermittedAccessibilityServices on the remote Binder endpoint.
+// GetPermittedAccessibilityServices invokes getPermittedAccessibilityServices on the Binder endpoint and processes its reply.
 //
-// Example: call GetPermittedAccessibilityServices on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServices(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -13888,9 +13888,9 @@ func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServices(
 	return _result, nil
 }
 
-// GetPermittedAccessibilityServicesForUser calls getPermittedAccessibilityServicesForUser on the remote Binder endpoint.
+// GetPermittedAccessibilityServicesForUser invokes getPermittedAccessibilityServicesForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetPermittedAccessibilityServicesForUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServicesForUser(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -13981,9 +13981,9 @@ func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServicesForUser(
 	return _result, nil
 }
 
-// IsAccessibilityServicePermittedByAdmin calls isAccessibilityServicePermittedByAdmin on the remote Binder endpoint.
+// IsAccessibilityServicePermittedByAdmin invokes isAccessibilityServicePermittedByAdmin on the Binder endpoint and processes its reply.
 //
-// Example: call IsAccessibilityServicePermittedByAdmin on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsAccessibilityServicePermittedByAdmin(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -14075,9 +14075,9 @@ func (p *DevicePolicyManagerProxy) IsAccessibilityServicePermittedByAdmin(
 	return _result, nil
 }
 
-// SetPermittedInputMethods calls setPermittedInputMethods on the remote Binder endpoint.
+// SetPermittedInputMethods invokes setPermittedInputMethods on the Binder endpoint and processes its reply.
 //
-// Example: call SetPermittedInputMethods on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) SetPermittedInputMethods(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -14187,9 +14187,9 @@ func (p *DevicePolicyManagerProxy) SetPermittedInputMethods(
 	return _result, nil
 }
 
-// GetPermittedInputMethods calls getPermittedInputMethods on the remote Binder endpoint.
+// GetPermittedInputMethods invokes getPermittedInputMethods on the Binder endpoint and processes its reply.
 //
-// Example: call GetPermittedInputMethods on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPermittedInputMethods(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -14294,9 +14294,9 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethods(
 	return _result, nil
 }
 
-// GetPermittedInputMethodsAsUser calls getPermittedInputMethodsAsUser on the remote Binder endpoint.
+// GetPermittedInputMethodsAsUser invokes getPermittedInputMethodsAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetPermittedInputMethodsAsUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPermittedInputMethodsAsUser(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -14387,9 +14387,9 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethodsAsUser(
 	return _result, nil
 }
 
-// IsInputMethodPermittedByAdmin calls isInputMethodPermittedByAdmin on the remote Binder endpoint.
+// IsInputMethodPermittedByAdmin invokes isInputMethodPermittedByAdmin on the Binder endpoint and processes its reply.
 //
-// Example: call IsInputMethodPermittedByAdmin on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsInputMethodPermittedByAdmin(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -14485,9 +14485,9 @@ func (p *DevicePolicyManagerProxy) IsInputMethodPermittedByAdmin(
 	return _result, nil
 }
 
-// SetPermittedCrossProfileNotificationListeners calls setPermittedCrossProfileNotificationListeners on the remote Binder endpoint.
+// SetPermittedCrossProfileNotificationListeners invokes setPermittedCrossProfileNotificationListeners on the Binder endpoint and processes its reply.
 //
-// Example: call SetPermittedCrossProfileNotificationListeners on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) SetPermittedCrossProfileNotificationListeners(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -14589,9 +14589,9 @@ func (p *DevicePolicyManagerProxy) SetPermittedCrossProfileNotificationListeners
 	return _result, nil
 }
 
-// GetPermittedCrossProfileNotificationListeners calls getPermittedCrossProfileNotificationListeners on the remote Binder endpoint.
+// GetPermittedCrossProfileNotificationListeners invokes getPermittedCrossProfileNotificationListeners on the Binder endpoint and processes its reply.
 //
-// Example: call GetPermittedCrossProfileNotificationListeners on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPermittedCrossProfileNotificationListeners(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -14688,9 +14688,9 @@ func (p *DevicePolicyManagerProxy) GetPermittedCrossProfileNotificationListeners
 	return _result, nil
 }
 
-// IsNotificationListenerServicePermitted calls isNotificationListenerServicePermitted on the remote Binder endpoint.
+// IsNotificationListenerServicePermitted invokes isNotificationListenerServicePermitted on the Binder endpoint and processes its reply.
 //
-// Example: call IsNotificationListenerServicePermitted on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsNotificationListenerServicePermitted(
 	ctx context.Context,
 	packageName string,
@@ -14772,9 +14772,9 @@ func (p *DevicePolicyManagerProxy) IsNotificationListenerServicePermitted(
 	return _result, nil
 }
 
-// CreateAdminSupportIntent calls createAdminSupportIntent on the remote Binder endpoint.
+// CreateAdminSupportIntent invokes createAdminSupportIntent on the Binder endpoint and processes its reply.
 //
-// Example: call CreateAdminSupportIntent on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) CreateAdminSupportIntent(
 	ctx context.Context,
 	restriction string,
@@ -14865,9 +14865,9 @@ func (p *DevicePolicyManagerProxy) CreateAdminSupportIntent(
 	return _result, nil
 }
 
-// GetEnforcingAdminAndUserDetails calls getEnforcingAdminAndUserDetails on the remote Binder endpoint.
+// GetEnforcingAdminAndUserDetails invokes getEnforcingAdminAndUserDetails on the Binder endpoint and processes its reply.
 //
-// Example: call GetEnforcingAdminAndUserDetails on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetEnforcingAdminAndUserDetails(
 	ctx context.Context,
 	restriction string,
@@ -14962,9 +14962,9 @@ func (p *DevicePolicyManagerProxy) GetEnforcingAdminAndUserDetails(
 	return _result, nil
 }
 
-// GetEnforcingAdminsForRestriction calls getEnforcingAdminsForRestriction on the remote Binder endpoint.
+// GetEnforcingAdminsForRestriction invokes getEnforcingAdminsForRestriction on the Binder endpoint and processes its reply.
 //
-// Example: call GetEnforcingAdminsForRestriction on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetEnforcingAdminsForRestriction(
 	ctx context.Context,
 	restriction string,
@@ -15064,9 +15064,9 @@ func (p *DevicePolicyManagerProxy) GetEnforcingAdminsForRestriction(
 	return _result, nil
 }
 
-// SetApplicationHidden calls setApplicationHidden on the remote Binder endpoint.
+// SetApplicationHidden invokes setApplicationHidden on the Binder endpoint and processes its reply.
 //
-// Example: call SetApplicationHidden on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) SetApplicationHidden(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -15166,9 +15166,9 @@ func (p *DevicePolicyManagerProxy) SetApplicationHidden(
 	return _result, nil
 }
 
-// IsApplicationHidden calls isApplicationHidden on the remote Binder endpoint.
+// IsApplicationHidden invokes isApplicationHidden on the Binder endpoint and processes its reply.
 //
-// Example: call IsApplicationHidden on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsApplicationHidden(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -15264,9 +15264,9 @@ func (p *DevicePolicyManagerProxy) IsApplicationHidden(
 	return _result, nil
 }
 
-// CreateAndManageUser calls createAndManageUser on the remote Binder endpoint.
+// CreateAndManageUser invokes createAndManageUser on the Binder endpoint and processes its reply.
 //
-// Example: call CreateAndManageUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) CreateAndManageUser(
 	ctx context.Context,
 	who content.ComponentName,
@@ -15383,9 +15383,9 @@ func (p *DevicePolicyManagerProxy) CreateAndManageUser(
 	return _result, nil
 }
 
-// RemoveUser calls removeUser on the remote Binder endpoint.
+// RemoveUser invokes removeUser on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) RemoveUser(
 	ctx context.Context,
 	who content.ComponentName,
@@ -15479,9 +15479,9 @@ func (p *DevicePolicyManagerProxy) RemoveUser(
 	return _result, nil
 }
 
-// SwitchUser calls switchUser on the remote Binder endpoint.
+// SwitchUser invokes switchUser on the Binder endpoint and processes its reply.
 //
-// Example: call SwitchUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) SwitchUser(
 	ctx context.Context,
 	who content.ComponentName,
@@ -15575,9 +15575,9 @@ func (p *DevicePolicyManagerProxy) SwitchUser(
 	return _result, nil
 }
 
-// StartUserInBackground calls startUserInBackground on the remote Binder endpoint.
+// StartUserInBackground invokes startUserInBackground on the Binder endpoint and processes its reply.
 //
-// Example: call StartUserInBackground on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) StartUserInBackground(
 	ctx context.Context,
 	who content.ComponentName,
@@ -15671,9 +15671,9 @@ func (p *DevicePolicyManagerProxy) StartUserInBackground(
 	return _result, nil
 }
 
-// StopUser calls stopUser on the remote Binder endpoint.
+// StopUser invokes stopUser on the Binder endpoint and processes its reply.
 //
-// Example: call StopUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) StopUser(
 	ctx context.Context,
 	who content.ComponentName,
@@ -15767,9 +15767,9 @@ func (p *DevicePolicyManagerProxy) StopUser(
 	return _result, nil
 }
 
-// LogoutUser calls logoutUser on the remote Binder endpoint.
+// LogoutUser invokes logoutUser on the Binder endpoint and processes its reply.
 //
-// Example: call LogoutUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) LogoutUser(
 	ctx context.Context,
 	who content.ComponentName,
@@ -15853,9 +15853,9 @@ func (p *DevicePolicyManagerProxy) LogoutUser(
 	return _result, nil
 }
 
-// LogoutUserInternal calls logoutUserInternal on the remote Binder endpoint.
+// LogoutUserInternal invokes logoutUserInternal on the Binder endpoint and processes its reply.
 //
-// Example: call LogoutUserInternal on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) LogoutUserInternal(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -15929,9 +15929,9 @@ func (p *DevicePolicyManagerProxy) LogoutUserInternal(
 	return _result, nil
 }
 
-// GetLogoutUserId calls getLogoutUserId on the remote Binder endpoint.
+// GetLogoutUserId invokes getLogoutUserId on the Binder endpoint and processes its reply.
 //
-// Example: call GetLogoutUserId on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetLogoutUserId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -16005,9 +16005,9 @@ func (p *DevicePolicyManagerProxy) GetLogoutUserId(
 	return _result, nil
 }
 
-// GetSecondaryUsers calls getSecondaryUsers on the remote Binder endpoint.
+// GetSecondaryUsers invokes getSecondaryUsers on the Binder endpoint and processes its reply.
 //
-// Example: call GetSecondaryUsers on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetSecondaryUsers(
 	ctx context.Context,
 	who content.ComponentName,
@@ -16109,9 +16109,9 @@ func (p *DevicePolicyManagerProxy) GetSecondaryUsers(
 	return _result, nil
 }
 
-// AcknowledgeNewUserDisclaimer calls acknowledgeNewUserDisclaimer on the remote Binder endpoint.
+// AcknowledgeNewUserDisclaimer invokes acknowledgeNewUserDisclaimer on the Binder endpoint and processes its reply.
 //
-// Example: call AcknowledgeNewUserDisclaimer on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) AcknowledgeNewUserDisclaimer(
 	ctx context.Context,
 ) (_err error) {
@@ -16184,9 +16184,9 @@ func (p *DevicePolicyManagerProxy) AcknowledgeNewUserDisclaimer(
 	return nil
 }
 
-// IsNewUserDisclaimerAcknowledged calls isNewUserDisclaimerAcknowledged on the remote Binder endpoint.
+// IsNewUserDisclaimerAcknowledged invokes isNewUserDisclaimerAcknowledged on the Binder endpoint and processes its reply.
 //
-// Example: call IsNewUserDisclaimerAcknowledged on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsNewUserDisclaimerAcknowledged(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -16264,9 +16264,9 @@ func (p *DevicePolicyManagerProxy) IsNewUserDisclaimerAcknowledged(
 	return _result, nil
 }
 
-// EnableSystemApp calls enableSystemApp on the remote Binder endpoint.
+// EnableSystemApp invokes enableSystemApp on the Binder endpoint and processes its reply.
 //
-// Example: call EnableSystemApp on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) EnableSystemApp(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -16353,9 +16353,9 @@ func (p *DevicePolicyManagerProxy) EnableSystemApp(
 	return nil
 }
 
-// EnableSystemAppWithIntent calls enableSystemAppWithIntent on the remote Binder endpoint.
+// EnableSystemAppWithIntent invokes enableSystemAppWithIntent on the Binder endpoint and processes its reply.
 //
-// Example: call EnableSystemAppWithIntent on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) EnableSystemAppWithIntent(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -16461,9 +16461,9 @@ func (p *DevicePolicyManagerProxy) EnableSystemAppWithIntent(
 	return _result, nil
 }
 
-// InstallExistingPackage calls installExistingPackage on the remote Binder endpoint.
+// InstallExistingPackage invokes installExistingPackage on the Binder endpoint and processes its reply.
 //
-// Example: call InstallExistingPackage on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) InstallExistingPackage(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -16555,9 +16555,9 @@ func (p *DevicePolicyManagerProxy) InstallExistingPackage(
 	return _result, nil
 }
 
-// SetAccountManagementDisabled calls setAccountManagementDisabled on the remote Binder endpoint.
+// SetAccountManagementDisabled invokes setAccountManagementDisabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetAccountManagementDisabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetAccountManagementDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -16652,9 +16652,9 @@ func (p *DevicePolicyManagerProxy) SetAccountManagementDisabled(
 	return nil
 }
 
-// GetAccountTypesWithManagementDisabled calls getAccountTypesWithManagementDisabled on the remote Binder endpoint.
+// GetAccountTypesWithManagementDisabled invokes getAccountTypesWithManagementDisabled on the Binder endpoint and processes its reply.
 //
-// Example: call GetAccountTypesWithManagementDisabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabled(
 	ctx context.Context,
 	callerPackageName string,
@@ -16745,9 +16745,9 @@ func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabled(
 	return _result, nil
 }
 
-// GetAccountTypesWithManagementDisabledAsUser calls getAccountTypesWithManagementDisabledAsUser on the remote Binder endpoint.
+// GetAccountTypesWithManagementDisabledAsUser invokes getAccountTypesWithManagementDisabledAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetAccountTypesWithManagementDisabledAsUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabledAsUser(
 	ctx context.Context,
 	callerPackageName string,
@@ -16846,9 +16846,9 @@ func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabledAsUser(
 	return _result, nil
 }
 
-// SetSecondaryLockscreenEnabled calls setSecondaryLockscreenEnabled on the remote Binder endpoint.
+// SetSecondaryLockscreenEnabled invokes setSecondaryLockscreenEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetSecondaryLockscreenEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetSecondaryLockscreenEnabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -16931,9 +16931,9 @@ func (p *DevicePolicyManagerProxy) SetSecondaryLockscreenEnabled(
 	return nil
 }
 
-// IsSecondaryLockscreenEnabled calls isSecondaryLockscreenEnabled on the remote Binder endpoint.
+// IsSecondaryLockscreenEnabled invokes isSecondaryLockscreenEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsSecondaryLockscreenEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsSecondaryLockscreenEnabled(
 	ctx context.Context,
 	userHandle os.UserHandle,
@@ -17017,9 +17017,9 @@ func (p *DevicePolicyManagerProxy) IsSecondaryLockscreenEnabled(
 	return _result, nil
 }
 
-// SetPreferentialNetworkServiceConfigs calls setPreferentialNetworkServiceConfigs on the remote Binder endpoint.
+// SetPreferentialNetworkServiceConfigs invokes setPreferentialNetworkServiceConfigs on the Binder endpoint and processes its reply.
 //
-// Example: call SetPreferentialNetworkServiceConfigs on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetPreferentialNetworkServiceConfigs(
 	ctx context.Context,
 	preferentialNetworkServiceConfigs []PreferentialNetworkServiceConfig,
@@ -17112,9 +17112,9 @@ func (p *DevicePolicyManagerProxy) SetPreferentialNetworkServiceConfigs(
 	return nil
 }
 
-// GetPreferentialNetworkServiceConfigs calls getPreferentialNetworkServiceConfigs on the remote Binder endpoint.
+// GetPreferentialNetworkServiceConfigs invokes getPreferentialNetworkServiceConfigs on the Binder endpoint and processes its reply.
 //
-// Example: call GetPreferentialNetworkServiceConfigs on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPreferentialNetworkServiceConfigs(
 	ctx context.Context,
 ) (_result []PreferentialNetworkServiceConfig, _err error) {
@@ -17206,9 +17206,9 @@ func (p *DevicePolicyManagerProxy) GetPreferentialNetworkServiceConfigs(
 	return _result, nil
 }
 
-// SetLockTaskPackages calls setLockTaskPackages on the remote Binder endpoint.
+// SetLockTaskPackages invokes setLockTaskPackages on the Binder endpoint and processes its reply.
 //
-// Example: call SetLockTaskPackages on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetLockTaskPackages(
 	ctx context.Context,
 	who content.ComponentName,
@@ -17309,9 +17309,9 @@ func (p *DevicePolicyManagerProxy) SetLockTaskPackages(
 	return nil
 }
 
-// GetLockTaskPackages calls getLockTaskPackages on the remote Binder endpoint.
+// GetLockTaskPackages invokes getLockTaskPackages on the Binder endpoint and processes its reply.
 //
-// Example: call GetLockTaskPackages on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetLockTaskPackages(
 	ctx context.Context,
 	who content.ComponentName,
@@ -17412,9 +17412,9 @@ func (p *DevicePolicyManagerProxy) GetLockTaskPackages(
 	return _result, nil
 }
 
-// IsLockTaskPermitted calls isLockTaskPermitted on the remote Binder endpoint.
+// IsLockTaskPermitted invokes isLockTaskPermitted on the Binder endpoint and processes its reply.
 //
-// Example: call IsLockTaskPermitted on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsLockTaskPermitted(
 	ctx context.Context,
 	pkg string,
@@ -17492,9 +17492,9 @@ func (p *DevicePolicyManagerProxy) IsLockTaskPermitted(
 	return _result, nil
 }
 
-// SetLockTaskFeatures calls setLockTaskFeatures on the remote Binder endpoint.
+// SetLockTaskFeatures invokes setLockTaskFeatures on the Binder endpoint and processes its reply.
 //
-// Example: call SetLockTaskFeatures on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetLockTaskFeatures(
 	ctx context.Context,
 	who content.ComponentName,
@@ -17581,9 +17581,9 @@ func (p *DevicePolicyManagerProxy) SetLockTaskFeatures(
 	return nil
 }
 
-// GetLockTaskFeatures calls getLockTaskFeatures on the remote Binder endpoint.
+// GetLockTaskFeatures invokes getLockTaskFeatures on the Binder endpoint and processes its reply.
 //
-// Example: call GetLockTaskFeatures on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetLockTaskFeatures(
 	ctx context.Context,
 	who content.ComponentName,
@@ -17671,9 +17671,9 @@ func (p *DevicePolicyManagerProxy) GetLockTaskFeatures(
 	return _result, nil
 }
 
-// SetGlobalSetting calls setGlobalSetting on the remote Binder endpoint.
+// SetGlobalSetting invokes setGlobalSetting on the Binder endpoint and processes its reply.
 //
-// Example: call SetGlobalSetting on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetGlobalSetting(
 	ctx context.Context,
 	who content.ComponentName,
@@ -17760,9 +17760,9 @@ func (p *DevicePolicyManagerProxy) SetGlobalSetting(
 	return nil
 }
 
-// SetSystemSetting calls setSystemSetting on the remote Binder endpoint.
+// SetSystemSetting invokes setSystemSetting on the Binder endpoint and processes its reply.
 //
-// Example: call SetSystemSetting on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetSystemSetting(
 	ctx context.Context,
 	who content.ComponentName,
@@ -17849,9 +17849,9 @@ func (p *DevicePolicyManagerProxy) SetSystemSetting(
 	return nil
 }
 
-// SetSecureSetting calls setSecureSetting on the remote Binder endpoint.
+// SetSecureSetting invokes setSecureSetting on the Binder endpoint and processes its reply.
 //
-// Example: call SetSecureSetting on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetSecureSetting(
 	ctx context.Context,
 	who content.ComponentName,
@@ -17938,9 +17938,9 @@ func (p *DevicePolicyManagerProxy) SetSecureSetting(
 	return nil
 }
 
-// SetConfiguredNetworksLockdownState calls setConfiguredNetworksLockdownState on the remote Binder endpoint.
+// SetConfiguredNetworksLockdownState invokes setConfiguredNetworksLockdownState on the Binder endpoint and processes its reply.
 //
-// Example: call SetConfiguredNetworksLockdownState on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetConfiguredNetworksLockdownState(
 	ctx context.Context,
 	who content.ComponentName,
@@ -18027,9 +18027,9 @@ func (p *DevicePolicyManagerProxy) SetConfiguredNetworksLockdownState(
 	return nil
 }
 
-// HasLockdownAdminConfiguredNetworks calls hasLockdownAdminConfiguredNetworks on the remote Binder endpoint.
+// HasLockdownAdminConfiguredNetworks invokes hasLockdownAdminConfiguredNetworks on the Binder endpoint and processes its reply.
 //
-// Example: call HasLockdownAdminConfiguredNetworks on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) HasLockdownAdminConfiguredNetworks(
 	ctx context.Context,
 	who content.ComponentName,
@@ -18113,9 +18113,9 @@ func (p *DevicePolicyManagerProxy) HasLockdownAdminConfiguredNetworks(
 	return _result, nil
 }
 
-// SetLocationEnabled calls setLocationEnabled on the remote Binder endpoint.
+// SetLocationEnabled invokes setLocationEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetLocationEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetLocationEnabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -18198,9 +18198,9 @@ func (p *DevicePolicyManagerProxy) SetLocationEnabled(
 	return nil
 }
 
-// SetTime calls setTime on the remote Binder endpoint.
+// SetTime invokes setTime on the Binder endpoint and processes its reply.
 //
-// Example: call SetTime on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) SetTime(
 	ctx context.Context,
 	who content.ComponentName,
@@ -18292,9 +18292,9 @@ func (p *DevicePolicyManagerProxy) SetTime(
 	return _result, nil
 }
 
-// SetTimeZone calls setTimeZone on the remote Binder endpoint.
+// SetTimeZone invokes setTimeZone on the Binder endpoint and processes its reply.
 //
-// Example: call SetTimeZone on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) SetTimeZone(
 	ctx context.Context,
 	who content.ComponentName,
@@ -18386,9 +18386,9 @@ func (p *DevicePolicyManagerProxy) SetTimeZone(
 	return _result, nil
 }
 
-// SetMasterVolumeMuted calls setMasterVolumeMuted on the remote Binder endpoint.
+// SetMasterVolumeMuted invokes setMasterVolumeMuted on the Binder endpoint and processes its reply.
 //
-// Example: call SetMasterVolumeMuted on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetMasterVolumeMuted(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -18471,9 +18471,9 @@ func (p *DevicePolicyManagerProxy) SetMasterVolumeMuted(
 	return nil
 }
 
-// IsMasterVolumeMuted calls isMasterVolumeMuted on the remote Binder endpoint.
+// IsMasterVolumeMuted invokes isMasterVolumeMuted on the Binder endpoint and processes its reply.
 //
-// Example: call IsMasterVolumeMuted on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsMasterVolumeMuted(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -18557,9 +18557,9 @@ func (p *DevicePolicyManagerProxy) IsMasterVolumeMuted(
 	return _result, nil
 }
 
-// NotifyLockTaskModeChanged calls notifyLockTaskModeChanged on the remote Binder endpoint.
+// NotifyLockTaskModeChanged invokes notifyLockTaskModeChanged on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyLockTaskModeChanged on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) NotifyLockTaskModeChanged(
 	ctx context.Context,
 	isEnabled bool,
@@ -18640,9 +18640,9 @@ func (p *DevicePolicyManagerProxy) NotifyLockTaskModeChanged(
 	return nil
 }
 
-// SetUninstallBlocked calls setUninstallBlocked on the remote Binder endpoint.
+// SetUninstallBlocked invokes setUninstallBlocked on the Binder endpoint and processes its reply.
 //
-// Example: call SetUninstallBlocked on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetUninstallBlocked(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -18733,9 +18733,9 @@ func (p *DevicePolicyManagerProxy) SetUninstallBlocked(
 	return nil
 }
 
-// IsUninstallBlocked calls isUninstallBlocked on the remote Binder endpoint.
+// IsUninstallBlocked invokes isUninstallBlocked on the Binder endpoint and processes its reply.
 //
-// Example: call IsUninstallBlocked on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsUninstallBlocked(
 	ctx context.Context,
 	packageName string,
@@ -18813,9 +18813,9 @@ func (p *DevicePolicyManagerProxy) IsUninstallBlocked(
 	return _result, nil
 }
 
-// SetCrossProfileCallerIdDisabled calls setCrossProfileCallerIdDisabled on the remote Binder endpoint.
+// SetCrossProfileCallerIdDisabled invokes setCrossProfileCallerIdDisabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetCrossProfileCallerIdDisabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetCrossProfileCallerIdDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -18898,9 +18898,9 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileCallerIdDisabled(
 	return nil
 }
 
-// GetCrossProfileCallerIdDisabled calls getCrossProfileCallerIdDisabled on the remote Binder endpoint.
+// GetCrossProfileCallerIdDisabled invokes getCrossProfileCallerIdDisabled on the Binder endpoint and processes its reply.
 //
-// Example: call GetCrossProfileCallerIdDisabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetCrossProfileCallerIdDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -18984,9 +18984,9 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCallerIdDisabled(
 	return _result, nil
 }
 
-// GetCrossProfileCallerIdDisabledForUser calls getCrossProfileCallerIdDisabledForUser on the remote Binder endpoint.
+// GetCrossProfileCallerIdDisabledForUser invokes getCrossProfileCallerIdDisabledForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetCrossProfileCallerIdDisabledForUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetCrossProfileCallerIdDisabledForUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -19064,9 +19064,9 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCallerIdDisabledForUser(
 	return _result, nil
 }
 
-// SetCrossProfileContactsSearchDisabled calls setCrossProfileContactsSearchDisabled on the remote Binder endpoint.
+// SetCrossProfileContactsSearchDisabled invokes setCrossProfileContactsSearchDisabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetCrossProfileContactsSearchDisabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetCrossProfileContactsSearchDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -19149,9 +19149,9 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileContactsSearchDisabled(
 	return nil
 }
 
-// GetCrossProfileContactsSearchDisabled calls getCrossProfileContactsSearchDisabled on the remote Binder endpoint.
+// GetCrossProfileContactsSearchDisabled invokes getCrossProfileContactsSearchDisabled on the Binder endpoint and processes its reply.
 //
-// Example: call GetCrossProfileContactsSearchDisabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetCrossProfileContactsSearchDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -19235,9 +19235,9 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileContactsSearchDisabled(
 	return _result, nil
 }
 
-// GetCrossProfileContactsSearchDisabledForUser calls getCrossProfileContactsSearchDisabledForUser on the remote Binder endpoint.
+// GetCrossProfileContactsSearchDisabledForUser invokes getCrossProfileContactsSearchDisabledForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetCrossProfileContactsSearchDisabledForUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetCrossProfileContactsSearchDisabledForUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -19315,9 +19315,9 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileContactsSearchDisabledForUser(
 	return _result, nil
 }
 
-// StartManagedQuickContact calls startManagedQuickContact on the remote Binder endpoint.
+// StartManagedQuickContact invokes startManagedQuickContact on the Binder endpoint and processes its reply.
 //
-// Example: call StartManagedQuickContact on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) StartManagedQuickContact(
 	ctx context.Context,
 	lookupKey string,
@@ -19420,9 +19420,9 @@ func (p *DevicePolicyManagerProxy) StartManagedQuickContact(
 	return nil
 }
 
-// SetManagedProfileCallerIdAccessPolicy calls setManagedProfileCallerIdAccessPolicy on the remote Binder endpoint.
+// SetManagedProfileCallerIdAccessPolicy invokes setManagedProfileCallerIdAccessPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetManagedProfileCallerIdAccessPolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetManagedProfileCallerIdAccessPolicy(
 	ctx context.Context,
 	policy PackagePolicy,
@@ -19501,9 +19501,9 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileCallerIdAccessPolicy(
 	return nil
 }
 
-// GetManagedProfileCallerIdAccessPolicy calls getManagedProfileCallerIdAccessPolicy on the remote Binder endpoint.
+// GetManagedProfileCallerIdAccessPolicy invokes getManagedProfileCallerIdAccessPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetManagedProfileCallerIdAccessPolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetManagedProfileCallerIdAccessPolicy(
 	ctx context.Context,
 ) (_result PackagePolicy, _err error) {
@@ -19582,9 +19582,9 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileCallerIdAccessPolicy(
 	return _result, nil
 }
 
-// HasManagedProfileCallerIdAccess calls hasManagedProfileCallerIdAccess on the remote Binder endpoint.
+// HasManagedProfileCallerIdAccess invokes hasManagedProfileCallerIdAccess on the Binder endpoint and processes its reply.
 //
-// Example: call HasManagedProfileCallerIdAccess on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) HasManagedProfileCallerIdAccess(
 	ctx context.Context,
 	packageName string,
@@ -19666,9 +19666,9 @@ func (p *DevicePolicyManagerProxy) HasManagedProfileCallerIdAccess(
 	return _result, nil
 }
 
-// SetCredentialManagerPolicy calls setCredentialManagerPolicy on the remote Binder endpoint.
+// SetCredentialManagerPolicy invokes setCredentialManagerPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetCredentialManagerPolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetCredentialManagerPolicy(
 	ctx context.Context,
 	policy PackagePolicy,
@@ -19747,9 +19747,9 @@ func (p *DevicePolicyManagerProxy) SetCredentialManagerPolicy(
 	return nil
 }
 
-// GetCredentialManagerPolicy calls getCredentialManagerPolicy on the remote Binder endpoint.
+// GetCredentialManagerPolicy invokes getCredentialManagerPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetCredentialManagerPolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetCredentialManagerPolicy(
 	ctx context.Context,
 ) (_result PackagePolicy, _err error) {
@@ -19832,9 +19832,9 @@ func (p *DevicePolicyManagerProxy) GetCredentialManagerPolicy(
 	return _result, nil
 }
 
-// SetManagedProfileContactsAccessPolicy calls setManagedProfileContactsAccessPolicy on the remote Binder endpoint.
+// SetManagedProfileContactsAccessPolicy invokes setManagedProfileContactsAccessPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetManagedProfileContactsAccessPolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetManagedProfileContactsAccessPolicy(
 	ctx context.Context,
 	policy PackagePolicy,
@@ -19913,9 +19913,9 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileContactsAccessPolicy(
 	return nil
 }
 
-// GetManagedProfileContactsAccessPolicy calls getManagedProfileContactsAccessPolicy on the remote Binder endpoint.
+// GetManagedProfileContactsAccessPolicy invokes getManagedProfileContactsAccessPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetManagedProfileContactsAccessPolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetManagedProfileContactsAccessPolicy(
 	ctx context.Context,
 ) (_result PackagePolicy, _err error) {
@@ -19994,9 +19994,9 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileContactsAccessPolicy(
 	return _result, nil
 }
 
-// HasManagedProfileContactsAccess calls hasManagedProfileContactsAccess on the remote Binder endpoint.
+// HasManagedProfileContactsAccess invokes hasManagedProfileContactsAccess on the Binder endpoint and processes its reply.
 //
-// Example: call HasManagedProfileContactsAccess on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) HasManagedProfileContactsAccess(
 	ctx context.Context,
 	packageName string,
@@ -20078,9 +20078,9 @@ func (p *DevicePolicyManagerProxy) HasManagedProfileContactsAccess(
 	return _result, nil
 }
 
-// SetBluetoothContactSharingDisabled calls setBluetoothContactSharingDisabled on the remote Binder endpoint.
+// SetBluetoothContactSharingDisabled invokes setBluetoothContactSharingDisabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetBluetoothContactSharingDisabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetBluetoothContactSharingDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -20163,9 +20163,9 @@ func (p *DevicePolicyManagerProxy) SetBluetoothContactSharingDisabled(
 	return nil
 }
 
-// GetBluetoothContactSharingDisabled calls getBluetoothContactSharingDisabled on the remote Binder endpoint.
+// GetBluetoothContactSharingDisabled invokes getBluetoothContactSharingDisabled on the Binder endpoint and processes its reply.
 //
-// Example: call GetBluetoothContactSharingDisabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetBluetoothContactSharingDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -20249,9 +20249,9 @@ func (p *DevicePolicyManagerProxy) GetBluetoothContactSharingDisabled(
 	return _result, nil
 }
 
-// GetBluetoothContactSharingDisabledForUser calls getBluetoothContactSharingDisabledForUser on the remote Binder endpoint.
+// GetBluetoothContactSharingDisabledForUser invokes getBluetoothContactSharingDisabledForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetBluetoothContactSharingDisabledForUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetBluetoothContactSharingDisabledForUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -20329,9 +20329,9 @@ func (p *DevicePolicyManagerProxy) GetBluetoothContactSharingDisabledForUser(
 	return _result, nil
 }
 
-// SetTrustAgentConfiguration calls setTrustAgentConfiguration on the remote Binder endpoint.
+// SetTrustAgentConfiguration invokes setTrustAgentConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: call SetTrustAgentConfiguration on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetTrustAgentConfiguration(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -20438,9 +20438,9 @@ func (p *DevicePolicyManagerProxy) SetTrustAgentConfiguration(
 	return nil
 }
 
-// GetTrustAgentConfiguration calls getTrustAgentConfiguration on the remote Binder endpoint.
+// GetTrustAgentConfiguration invokes getTrustAgentConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: call GetTrustAgentConfiguration on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetTrustAgentConfiguration(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -20560,9 +20560,9 @@ func (p *DevicePolicyManagerProxy) GetTrustAgentConfiguration(
 	return _result, nil
 }
 
-// AddCrossProfileWidgetProvider calls addCrossProfileWidgetProvider on the remote Binder endpoint.
+// AddCrossProfileWidgetProvider invokes addCrossProfileWidgetProvider on the Binder endpoint and processes its reply.
 //
-// Example: call AddCrossProfileWidgetProvider on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) AddCrossProfileWidgetProvider(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -20654,9 +20654,9 @@ func (p *DevicePolicyManagerProxy) AddCrossProfileWidgetProvider(
 	return _result, nil
 }
 
-// RemoveCrossProfileWidgetProvider calls removeCrossProfileWidgetProvider on the remote Binder endpoint.
+// RemoveCrossProfileWidgetProvider invokes removeCrossProfileWidgetProvider on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveCrossProfileWidgetProvider on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) RemoveCrossProfileWidgetProvider(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -20748,9 +20748,9 @@ func (p *DevicePolicyManagerProxy) RemoveCrossProfileWidgetProvider(
 	return _result, nil
 }
 
-// GetCrossProfileWidgetProviders calls getCrossProfileWidgetProviders on the remote Binder endpoint.
+// GetCrossProfileWidgetProviders invokes getCrossProfileWidgetProviders on the Binder endpoint and processes its reply.
 //
-// Example: call GetCrossProfileWidgetProviders on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetCrossProfileWidgetProviders(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -20851,9 +20851,9 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileWidgetProviders(
 	return _result, nil
 }
 
-// SetAutoTimeRequired calls setAutoTimeRequired on the remote Binder endpoint.
+// SetAutoTimeRequired invokes setAutoTimeRequired on the Binder endpoint and processes its reply.
 //
-// Example: call SetAutoTimeRequired on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetAutoTimeRequired(
 	ctx context.Context,
 	who content.ComponentName,
@@ -20936,9 +20936,9 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeRequired(
 	return nil
 }
 
-// GetAutoTimeRequired calls getAutoTimeRequired on the remote Binder endpoint.
+// GetAutoTimeRequired invokes getAutoTimeRequired on the Binder endpoint and processes its reply.
 //
-// Example: call GetAutoTimeRequired on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetAutoTimeRequired(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -21012,9 +21012,9 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeRequired(
 	return _result, nil
 }
 
-// SetAutoTimeEnabled calls setAutoTimeEnabled on the remote Binder endpoint.
+// SetAutoTimeEnabled invokes setAutoTimeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetAutoTimeEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetAutoTimeEnabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -21101,9 +21101,9 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeEnabled(
 	return nil
 }
 
-// GetAutoTimeEnabled calls getAutoTimeEnabled on the remote Binder endpoint.
+// GetAutoTimeEnabled invokes getAutoTimeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call GetAutoTimeEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetAutoTimeEnabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -21191,9 +21191,9 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeEnabled(
 	return _result, nil
 }
 
-// SetAutoTimeZoneEnabled calls setAutoTimeZoneEnabled on the remote Binder endpoint.
+// SetAutoTimeZoneEnabled invokes setAutoTimeZoneEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetAutoTimeZoneEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetAutoTimeZoneEnabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -21280,9 +21280,9 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeZoneEnabled(
 	return nil
 }
 
-// GetAutoTimeZoneEnabled calls getAutoTimeZoneEnabled on the remote Binder endpoint.
+// GetAutoTimeZoneEnabled invokes getAutoTimeZoneEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call GetAutoTimeZoneEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetAutoTimeZoneEnabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -21370,9 +21370,9 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeZoneEnabled(
 	return _result, nil
 }
 
-// SetForceEphemeralUsers calls setForceEphemeralUsers on the remote Binder endpoint.
+// SetForceEphemeralUsers invokes setForceEphemeralUsers on the Binder endpoint and processes its reply.
 //
-// Example: call SetForceEphemeralUsers on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetForceEphemeralUsers(
 	ctx context.Context,
 	who content.ComponentName,
@@ -21455,9 +21455,9 @@ func (p *DevicePolicyManagerProxy) SetForceEphemeralUsers(
 	return nil
 }
 
-// GetForceEphemeralUsers calls getForceEphemeralUsers on the remote Binder endpoint.
+// GetForceEphemeralUsers invokes getForceEphemeralUsers on the Binder endpoint and processes its reply.
 //
-// Example: call GetForceEphemeralUsers on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetForceEphemeralUsers(
 	ctx context.Context,
 	who content.ComponentName,
@@ -21541,9 +21541,9 @@ func (p *DevicePolicyManagerProxy) GetForceEphemeralUsers(
 	return _result, nil
 }
 
-// IsRemovingAdmin calls isRemovingAdmin on the remote Binder endpoint.
+// IsRemovingAdmin invokes isRemovingAdmin on the Binder endpoint and processes its reply.
 //
-// Example: call IsRemovingAdmin on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsRemovingAdmin(
 	ctx context.Context,
 	adminReceiver content.ComponentName,
@@ -21631,9 +21631,9 @@ func (p *DevicePolicyManagerProxy) IsRemovingAdmin(
 	return _result, nil
 }
 
-// SetUserIcon calls setUserIcon on the remote Binder endpoint.
+// SetUserIcon invokes setUserIcon on the Binder endpoint and processes its reply.
 //
-// Example: call SetUserIcon on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetUserIcon(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -21719,9 +21719,9 @@ func (p *DevicePolicyManagerProxy) SetUserIcon(
 	return nil
 }
 
-// SetSystemUpdatePolicy calls setSystemUpdatePolicy on the remote Binder endpoint.
+// SetSystemUpdatePolicy invokes setSystemUpdatePolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetSystemUpdatePolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetSystemUpdatePolicy(
 	ctx context.Context,
 	who content.ComponentName,
@@ -21814,9 +21814,9 @@ func (p *DevicePolicyManagerProxy) SetSystemUpdatePolicy(
 	return nil
 }
 
-// GetSystemUpdatePolicy calls getSystemUpdatePolicy on the remote Binder endpoint.
+// GetSystemUpdatePolicy invokes getSystemUpdatePolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetSystemUpdatePolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetSystemUpdatePolicy(
 	ctx context.Context,
 ) (_result SystemUpdatePolicy, _err error) {
@@ -21895,9 +21895,9 @@ func (p *DevicePolicyManagerProxy) GetSystemUpdatePolicy(
 	return _result, nil
 }
 
-// ClearSystemUpdatePolicyFreezePeriodRecord calls clearSystemUpdatePolicyFreezePeriodRecord on the remote Binder endpoint.
+// ClearSystemUpdatePolicyFreezePeriodRecord invokes clearSystemUpdatePolicyFreezePeriodRecord on the Binder endpoint and processes its reply.
 //
-// Example: call ClearSystemUpdatePolicyFreezePeriodRecord on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) ClearSystemUpdatePolicyFreezePeriodRecord(
 	ctx context.Context,
 ) (_err error) {
@@ -21966,9 +21966,9 @@ func (p *DevicePolicyManagerProxy) ClearSystemUpdatePolicyFreezePeriodRecord(
 	return nil
 }
 
-// SetKeyguardDisabled calls setKeyguardDisabled on the remote Binder endpoint.
+// SetKeyguardDisabled invokes setKeyguardDisabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetKeyguardDisabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) SetKeyguardDisabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -22056,9 +22056,9 @@ func (p *DevicePolicyManagerProxy) SetKeyguardDisabled(
 	return _result, nil
 }
 
-// SetStatusBarDisabled calls setStatusBarDisabled on the remote Binder endpoint.
+// SetStatusBarDisabled invokes setStatusBarDisabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetStatusBarDisabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) SetStatusBarDisabled(
 	ctx context.Context,
 	who content.ComponentName,
@@ -22150,9 +22150,9 @@ func (p *DevicePolicyManagerProxy) SetStatusBarDisabled(
 	return _result, nil
 }
 
-// IsStatusBarDisabled calls isStatusBarDisabled on the remote Binder endpoint.
+// IsStatusBarDisabled invokes isStatusBarDisabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsStatusBarDisabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsStatusBarDisabled(
 	ctx context.Context,
 	callerPackage string,
@@ -22230,9 +22230,9 @@ func (p *DevicePolicyManagerProxy) IsStatusBarDisabled(
 	return _result, nil
 }
 
-// GetDoNotAskCredentialsOnBoot calls getDoNotAskCredentialsOnBoot on the remote Binder endpoint.
+// GetDoNotAskCredentialsOnBoot invokes getDoNotAskCredentialsOnBoot on the Binder endpoint and processes its reply.
 //
-// Example: call GetDoNotAskCredentialsOnBoot on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetDoNotAskCredentialsOnBoot(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -22306,9 +22306,9 @@ func (p *DevicePolicyManagerProxy) GetDoNotAskCredentialsOnBoot(
 	return _result, nil
 }
 
-// NotifyPendingSystemUpdate calls notifyPendingSystemUpdate on the remote Binder endpoint.
+// NotifyPendingSystemUpdate invokes notifyPendingSystemUpdate on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyPendingSystemUpdate on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) NotifyPendingSystemUpdate(
 	ctx context.Context,
 	info SystemUpdateInfo,
@@ -22387,9 +22387,9 @@ func (p *DevicePolicyManagerProxy) NotifyPendingSystemUpdate(
 	return nil
 }
 
-// GetPendingSystemUpdate calls getPendingSystemUpdate on the remote Binder endpoint.
+// GetPendingSystemUpdate invokes getPendingSystemUpdate on the Binder endpoint and processes its reply.
 //
-// Example: call GetPendingSystemUpdate on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPendingSystemUpdate(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -22482,9 +22482,9 @@ func (p *DevicePolicyManagerProxy) GetPendingSystemUpdate(
 	return _result, nil
 }
 
-// SetPermissionPolicy calls setPermissionPolicy on the remote Binder endpoint.
+// SetPermissionPolicy invokes setPermissionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetPermissionPolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetPermissionPolicy(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -22571,9 +22571,9 @@ func (p *DevicePolicyManagerProxy) SetPermissionPolicy(
 	return nil
 }
 
-// GetPermissionPolicy calls getPermissionPolicy on the remote Binder endpoint.
+// GetPermissionPolicy invokes getPermissionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetPermissionPolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPermissionPolicy(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -22657,9 +22657,9 @@ func (p *DevicePolicyManagerProxy) GetPermissionPolicy(
 	return _result, nil
 }
 
-// SetPermissionGrantState calls setPermissionGrantState on the remote Binder endpoint.
+// SetPermissionGrantState invokes setPermissionGrantState on the Binder endpoint and processes its reply.
 //
-// Example: call SetPermissionGrantState on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetPermissionGrantState(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -22772,9 +22772,9 @@ func (p *DevicePolicyManagerProxy) SetPermissionGrantState(
 	return nil
 }
 
-// GetPermissionGrantState calls getPermissionGrantState on the remote Binder endpoint.
+// GetPermissionGrantState invokes getPermissionGrantState on the Binder endpoint and processes its reply.
 //
-// Example: call GetPermissionGrantState on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPermissionGrantState(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -22870,9 +22870,9 @@ func (p *DevicePolicyManagerProxy) GetPermissionGrantState(
 	return _result, nil
 }
 
-// IsProvisioningAllowed calls isProvisioningAllowed on the remote Binder endpoint.
+// IsProvisioningAllowed invokes isProvisioningAllowed on the Binder endpoint and processes its reply.
 //
-// Example: call IsProvisioningAllowed on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsProvisioningAllowed(
 	ctx context.Context,
 	action string,
@@ -22954,9 +22954,9 @@ func (p *DevicePolicyManagerProxy) IsProvisioningAllowed(
 	return _result, nil
 }
 
-// CheckProvisioningPrecondition calls checkProvisioningPrecondition on the remote Binder endpoint.
+// CheckProvisioningPrecondition invokes checkProvisioningPrecondition on the Binder endpoint and processes its reply.
 //
-// Example: call CheckProvisioningPrecondition on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) CheckProvisioningPrecondition(
 	ctx context.Context,
 	action string,
@@ -23038,9 +23038,9 @@ func (p *DevicePolicyManagerProxy) CheckProvisioningPrecondition(
 	return _result, nil
 }
 
-// SetKeepUninstalledPackages calls setKeepUninstalledPackages on the remote Binder endpoint.
+// SetKeepUninstalledPackages invokes setKeepUninstalledPackages on the Binder endpoint and processes its reply.
 //
-// Example: call SetKeepUninstalledPackages on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetKeepUninstalledPackages(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -23141,9 +23141,9 @@ func (p *DevicePolicyManagerProxy) SetKeepUninstalledPackages(
 	return nil
 }
 
-// GetKeepUninstalledPackages calls getKeepUninstalledPackages on the remote Binder endpoint.
+// GetKeepUninstalledPackages invokes getKeepUninstalledPackages on the Binder endpoint and processes its reply.
 //
-// Example: call GetKeepUninstalledPackages on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetKeepUninstalledPackages(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -23244,9 +23244,9 @@ func (p *DevicePolicyManagerProxy) GetKeepUninstalledPackages(
 	return _result, nil
 }
 
-// IsManagedProfile calls isManagedProfile on the remote Binder endpoint.
+// IsManagedProfile invokes isManagedProfile on the Binder endpoint and processes its reply.
 //
-// Example: call IsManagedProfile on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsManagedProfile(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -23330,9 +23330,9 @@ func (p *DevicePolicyManagerProxy) IsManagedProfile(
 	return _result, nil
 }
 
-// GetWifiMacAddress calls getWifiMacAddress on the remote Binder endpoint.
+// GetWifiMacAddress invokes getWifiMacAddress on the Binder endpoint and processes its reply.
 //
-// Example: call GetWifiMacAddress on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetWifiMacAddress(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -23420,9 +23420,9 @@ func (p *DevicePolicyManagerProxy) GetWifiMacAddress(
 	return _result, nil
 }
 
-// Reboot calls reboot on the remote Binder endpoint.
+// Reboot invokes reboot on the Binder endpoint and processes its reply.
 //
-// Example: call Reboot on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) Reboot(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -23501,9 +23501,9 @@ func (p *DevicePolicyManagerProxy) Reboot(
 	return nil
 }
 
-// SetShortSupportMessage calls setShortSupportMessage on the remote Binder endpoint.
+// SetShortSupportMessage invokes setShortSupportMessage on the Binder endpoint and processes its reply.
 //
-// Example: call SetShortSupportMessage on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetShortSupportMessage(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -23598,9 +23598,9 @@ func (p *DevicePolicyManagerProxy) SetShortSupportMessage(
 	return nil
 }
 
-// GetShortSupportMessage calls getShortSupportMessage on the remote Binder endpoint.
+// GetShortSupportMessage invokes getShortSupportMessage on the Binder endpoint and processes its reply.
 //
-// Example: call GetShortSupportMessage on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetShortSupportMessage(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -23696,9 +23696,9 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessage(
 	return _result, nil
 }
 
-// SetLongSupportMessage calls setLongSupportMessage on the remote Binder endpoint.
+// SetLongSupportMessage invokes setLongSupportMessage on the Binder endpoint and processes its reply.
 //
-// Example: call SetLongSupportMessage on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetLongSupportMessage(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -23789,9 +23789,9 @@ func (p *DevicePolicyManagerProxy) SetLongSupportMessage(
 	return nil
 }
 
-// GetLongSupportMessage calls getLongSupportMessage on the remote Binder endpoint.
+// GetLongSupportMessage invokes getLongSupportMessage on the Binder endpoint and processes its reply.
 //
-// Example: call GetLongSupportMessage on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetLongSupportMessage(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -23883,9 +23883,9 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessage(
 	return _result, nil
 }
 
-// GetShortSupportMessageForUser calls getShortSupportMessageForUser on the remote Binder endpoint.
+// GetShortSupportMessageForUser invokes getShortSupportMessageForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetShortSupportMessageForUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetShortSupportMessageForUser(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -23981,9 +23981,9 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessageForUser(
 	return _result, nil
 }
 
-// GetLongSupportMessageForUser calls getLongSupportMessageForUser on the remote Binder endpoint.
+// GetLongSupportMessageForUser invokes getLongSupportMessageForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetLongSupportMessageForUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetLongSupportMessageForUser(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -24079,9 +24079,9 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessageForUser(
 	return _result, nil
 }
 
-// SetOrganizationColor calls setOrganizationColor on the remote Binder endpoint.
+// SetOrganizationColor invokes setOrganizationColor on the Binder endpoint and processes its reply.
 //
-// Example: call SetOrganizationColor on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetOrganizationColor(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -24164,9 +24164,9 @@ func (p *DevicePolicyManagerProxy) SetOrganizationColor(
 	return nil
 }
 
-// SetOrganizationColorForUser calls setOrganizationColorForUser on the remote Binder endpoint.
+// SetOrganizationColorForUser invokes setOrganizationColorForUser on the Binder endpoint and processes its reply.
 //
-// Example: call SetOrganizationColorForUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetOrganizationColorForUser(
 	ctx context.Context,
 	color int32,
@@ -24243,9 +24243,9 @@ func (p *DevicePolicyManagerProxy) SetOrganizationColorForUser(
 	return nil
 }
 
-// ClearOrganizationIdForUser calls clearOrganizationIdForUser on the remote Binder endpoint.
+// ClearOrganizationIdForUser invokes clearOrganizationIdForUser on the Binder endpoint and processes its reply.
 //
-// Example: call ClearOrganizationIdForUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) ClearOrganizationIdForUser(
 	ctx context.Context,
 ) (_err error) {
@@ -24318,9 +24318,9 @@ func (p *DevicePolicyManagerProxy) ClearOrganizationIdForUser(
 	return nil
 }
 
-// GetOrganizationColor calls getOrganizationColor on the remote Binder endpoint.
+// GetOrganizationColor invokes getOrganizationColor on the Binder endpoint and processes its reply.
 //
-// Example: call GetOrganizationColor on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetOrganizationColor(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -24404,9 +24404,9 @@ func (p *DevicePolicyManagerProxy) GetOrganizationColor(
 	return _result, nil
 }
 
-// GetOrganizationColorForUser calls getOrganizationColorForUser on the remote Binder endpoint.
+// GetOrganizationColorForUser invokes getOrganizationColorForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetOrganizationColorForUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetOrganizationColorForUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -24484,9 +24484,9 @@ func (p *DevicePolicyManagerProxy) GetOrganizationColorForUser(
 	return _result, nil
 }
 
-// SetOrganizationName calls setOrganizationName on the remote Binder endpoint.
+// SetOrganizationName invokes setOrganizationName on the Binder endpoint and processes its reply.
 //
-// Example: call SetOrganizationName on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetOrganizationName(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -24581,9 +24581,9 @@ func (p *DevicePolicyManagerProxy) SetOrganizationName(
 	return nil
 }
 
-// GetOrganizationName calls getOrganizationName on the remote Binder endpoint.
+// GetOrganizationName invokes getOrganizationName on the Binder endpoint and processes its reply.
 //
-// Example: call GetOrganizationName on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetOrganizationName(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -24679,9 +24679,9 @@ func (p *DevicePolicyManagerProxy) GetOrganizationName(
 	return _result, nil
 }
 
-// GetDeviceOwnerOrganizationName calls getDeviceOwnerOrganizationName on the remote Binder endpoint.
+// GetDeviceOwnerOrganizationName invokes getDeviceOwnerOrganizationName on the Binder endpoint and processes its reply.
 //
-// Example: call GetDeviceOwnerOrganizationName on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetDeviceOwnerOrganizationName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -24763,9 +24763,9 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerOrganizationName(
 	return _result, nil
 }
 
-// GetOrganizationNameForUser calls getOrganizationNameForUser on the remote Binder endpoint.
+// GetOrganizationNameForUser invokes getOrganizationNameForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetOrganizationNameForUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetOrganizationNameForUser(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -24851,9 +24851,9 @@ func (p *DevicePolicyManagerProxy) GetOrganizationNameForUser(
 	return _result, nil
 }
 
-// GetUserProvisioningState calls getUserProvisioningState on the remote Binder endpoint.
+// GetUserProvisioningState invokes getUserProvisioningState on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserProvisioningState on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetUserProvisioningState(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -24931,9 +24931,9 @@ func (p *DevicePolicyManagerProxy) GetUserProvisioningState(
 	return _result, nil
 }
 
-// SetUserProvisioningState calls setUserProvisioningState on the remote Binder endpoint.
+// SetUserProvisioningState invokes setUserProvisioningState on the Binder endpoint and processes its reply.
 //
-// Example: call SetUserProvisioningState on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetUserProvisioningState(
 	ctx context.Context,
 	state int32,
@@ -25010,9 +25010,9 @@ func (p *DevicePolicyManagerProxy) SetUserProvisioningState(
 	return nil
 }
 
-// SetAffiliationIds calls setAffiliationIds on the remote Binder endpoint.
+// SetAffiliationIds invokes setAffiliationIds on the Binder endpoint and processes its reply.
 //
-// Example: call SetAffiliationIds on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetAffiliationIds(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -25109,9 +25109,9 @@ func (p *DevicePolicyManagerProxy) SetAffiliationIds(
 	return nil
 }
 
-// GetAffiliationIds calls getAffiliationIds on the remote Binder endpoint.
+// GetAffiliationIds invokes getAffiliationIds on the Binder endpoint and processes its reply.
 //
-// Example: call GetAffiliationIds on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetAffiliationIds(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -25208,9 +25208,9 @@ func (p *DevicePolicyManagerProxy) GetAffiliationIds(
 	return _result, nil
 }
 
-// IsCallingUserAffiliated calls isCallingUserAffiliated on the remote Binder endpoint.
+// IsCallingUserAffiliated invokes isCallingUserAffiliated on the Binder endpoint and processes its reply.
 //
-// Example: call IsCallingUserAffiliated on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsCallingUserAffiliated(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -25284,9 +25284,9 @@ func (p *DevicePolicyManagerProxy) IsCallingUserAffiliated(
 	return _result, nil
 }
 
-// IsAffiliatedUser calls isAffiliatedUser on the remote Binder endpoint.
+// IsAffiliatedUser invokes isAffiliatedUser on the Binder endpoint and processes its reply.
 //
-// Example: call IsAffiliatedUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsAffiliatedUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -25364,9 +25364,9 @@ func (p *DevicePolicyManagerProxy) IsAffiliatedUser(
 	return _result, nil
 }
 
-// SetSecurityLoggingEnabled calls setSecurityLoggingEnabled on the remote Binder endpoint.
+// SetSecurityLoggingEnabled invokes setSecurityLoggingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetSecurityLoggingEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetSecurityLoggingEnabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -25453,9 +25453,9 @@ func (p *DevicePolicyManagerProxy) SetSecurityLoggingEnabled(
 	return nil
 }
 
-// IsSecurityLoggingEnabled calls isSecurityLoggingEnabled on the remote Binder endpoint.
+// IsSecurityLoggingEnabled invokes isSecurityLoggingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsSecurityLoggingEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsSecurityLoggingEnabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -25543,9 +25543,9 @@ func (p *DevicePolicyManagerProxy) IsSecurityLoggingEnabled(
 	return _result, nil
 }
 
-// RetrieveSecurityLogs calls retrieveSecurityLogs on the remote Binder endpoint.
+// RetrieveSecurityLogs invokes retrieveSecurityLogs on the Binder endpoint and processes its reply.
 //
-// Example: call RetrieveSecurityLogs on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) RetrieveSecurityLogs(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -25638,9 +25638,9 @@ func (p *DevicePolicyManagerProxy) RetrieveSecurityLogs(
 	return _result, nil
 }
 
-// RetrievePreRebootSecurityLogs calls retrievePreRebootSecurityLogs on the remote Binder endpoint.
+// RetrievePreRebootSecurityLogs invokes retrievePreRebootSecurityLogs on the Binder endpoint and processes its reply.
 //
-// Example: call RetrievePreRebootSecurityLogs on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) RetrievePreRebootSecurityLogs(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -25733,9 +25733,9 @@ func (p *DevicePolicyManagerProxy) RetrievePreRebootSecurityLogs(
 	return _result, nil
 }
 
-// ForceNetworkLogs calls forceNetworkLogs on the remote Binder endpoint.
+// ForceNetworkLogs invokes forceNetworkLogs on the Binder endpoint and processes its reply.
 //
-// Example: call ForceNetworkLogs on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) ForceNetworkLogs(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -25809,9 +25809,9 @@ func (p *DevicePolicyManagerProxy) ForceNetworkLogs(
 	return _result, nil
 }
 
-// ForceSecurityLogs calls forceSecurityLogs on the remote Binder endpoint.
+// ForceSecurityLogs invokes forceSecurityLogs on the Binder endpoint and processes its reply.
 //
-// Example: call ForceSecurityLogs on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) ForceSecurityLogs(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -25885,9 +25885,9 @@ func (p *DevicePolicyManagerProxy) ForceSecurityLogs(
 	return _result, nil
 }
 
-// SetAuditLogEnabled calls setAuditLogEnabled on the remote Binder endpoint.
+// SetAuditLogEnabled invokes setAuditLogEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetAuditLogEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetAuditLogEnabled(
 	ctx context.Context,
 	callerPackage string,
@@ -25964,9 +25964,9 @@ func (p *DevicePolicyManagerProxy) SetAuditLogEnabled(
 	return nil
 }
 
-// IsAuditLogEnabled calls isAuditLogEnabled on the remote Binder endpoint.
+// IsAuditLogEnabled invokes isAuditLogEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsAuditLogEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsAuditLogEnabled(
 	ctx context.Context,
 	callerPackage string,
@@ -26044,9 +26044,9 @@ func (p *DevicePolicyManagerProxy) IsAuditLogEnabled(
 	return _result, nil
 }
 
-// SetAuditLogEventsCallback calls setAuditLogEventsCallback on the remote Binder endpoint.
+// SetAuditLogEventsCallback invokes setAuditLogEventsCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetAuditLogEventsCallback on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetAuditLogEventsCallback(
 	ctx context.Context,
 	callerPackage string,
@@ -26135,9 +26135,9 @@ func (p *DevicePolicyManagerProxy) SetAuditLogEventsCallback(
 	return nil
 }
 
-// IsUninstallInQueue calls isUninstallInQueue on the remote Binder endpoint.
+// IsUninstallInQueue invokes isUninstallInQueue on the Binder endpoint and processes its reply.
 //
-// Example: call IsUninstallInQueue on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsUninstallInQueue(
 	ctx context.Context,
 	packageName string,
@@ -26215,9 +26215,9 @@ func (p *DevicePolicyManagerProxy) IsUninstallInQueue(
 	return _result, nil
 }
 
-// UninstallPackageWithActiveAdmins calls uninstallPackageWithActiveAdmins on the remote Binder endpoint.
+// UninstallPackageWithActiveAdmins invokes uninstallPackageWithActiveAdmins on the Binder endpoint and processes its reply.
 //
-// Example: call UninstallPackageWithActiveAdmins on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) UninstallPackageWithActiveAdmins(
 	ctx context.Context,
 	packageName string,
@@ -26290,9 +26290,9 @@ func (p *DevicePolicyManagerProxy) UninstallPackageWithActiveAdmins(
 	return nil
 }
 
-// IsDeviceProvisioned calls isDeviceProvisioned on the remote Binder endpoint.
+// IsDeviceProvisioned invokes isDeviceProvisioned on the Binder endpoint and processes its reply.
 //
-// Example: call IsDeviceProvisioned on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsDeviceProvisioned(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -26366,9 +26366,9 @@ func (p *DevicePolicyManagerProxy) IsDeviceProvisioned(
 	return _result, nil
 }
 
-// IsDeviceProvisioningConfigApplied calls isDeviceProvisioningConfigApplied on the remote Binder endpoint.
+// IsDeviceProvisioningConfigApplied invokes isDeviceProvisioningConfigApplied on the Binder endpoint and processes its reply.
 //
-// Example: call IsDeviceProvisioningConfigApplied on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsDeviceProvisioningConfigApplied(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -26442,9 +26442,9 @@ func (p *DevicePolicyManagerProxy) IsDeviceProvisioningConfigApplied(
 	return _result, nil
 }
 
-// SetDeviceProvisioningConfigApplied calls setDeviceProvisioningConfigApplied on the remote Binder endpoint.
+// SetDeviceProvisioningConfigApplied invokes setDeviceProvisioningConfigApplied on the Binder endpoint and processes its reply.
 //
-// Example: call SetDeviceProvisioningConfigApplied on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetDeviceProvisioningConfigApplied(
 	ctx context.Context,
 ) (_err error) {
@@ -26513,9 +26513,9 @@ func (p *DevicePolicyManagerProxy) SetDeviceProvisioningConfigApplied(
 	return nil
 }
 
-// ForceUpdateUserSetupComplete calls forceUpdateUserSetupComplete on the remote Binder endpoint.
+// ForceUpdateUserSetupComplete invokes forceUpdateUserSetupComplete on the Binder endpoint and processes its reply.
 //
-// Example: call ForceUpdateUserSetupComplete on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) ForceUpdateUserSetupComplete(
 	ctx context.Context,
 ) (_err error) {
@@ -26588,9 +26588,9 @@ func (p *DevicePolicyManagerProxy) ForceUpdateUserSetupComplete(
 	return nil
 }
 
-// SetBackupServiceEnabled calls setBackupServiceEnabled on the remote Binder endpoint.
+// SetBackupServiceEnabled invokes setBackupServiceEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetBackupServiceEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetBackupServiceEnabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -26673,9 +26673,9 @@ func (p *DevicePolicyManagerProxy) SetBackupServiceEnabled(
 	return nil
 }
 
-// IsBackupServiceEnabled calls isBackupServiceEnabled on the remote Binder endpoint.
+// IsBackupServiceEnabled invokes isBackupServiceEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsBackupServiceEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsBackupServiceEnabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -26759,9 +26759,9 @@ func (p *DevicePolicyManagerProxy) IsBackupServiceEnabled(
 	return _result, nil
 }
 
-// SetNetworkLoggingEnabled calls setNetworkLoggingEnabled on the remote Binder endpoint.
+// SetNetworkLoggingEnabled invokes setNetworkLoggingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetNetworkLoggingEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetNetworkLoggingEnabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -26848,9 +26848,9 @@ func (p *DevicePolicyManagerProxy) SetNetworkLoggingEnabled(
 	return nil
 }
 
-// IsNetworkLoggingEnabled calls isNetworkLoggingEnabled on the remote Binder endpoint.
+// IsNetworkLoggingEnabled invokes isNetworkLoggingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsNetworkLoggingEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsNetworkLoggingEnabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -26938,9 +26938,9 @@ func (p *DevicePolicyManagerProxy) IsNetworkLoggingEnabled(
 	return _result, nil
 }
 
-// RetrieveNetworkLogs calls retrieveNetworkLogs on the remote Binder endpoint.
+// RetrieveNetworkLogs invokes retrieveNetworkLogs on the Binder endpoint and processes its reply.
 //
-// Example: call RetrieveNetworkLogs on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) RetrieveNetworkLogs(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -27050,9 +27050,9 @@ func (p *DevicePolicyManagerProxy) RetrieveNetworkLogs(
 	return _result, nil
 }
 
-// BindDeviceAdminServiceAsUser calls bindDeviceAdminServiceAsUser on the remote Binder endpoint.
+// BindDeviceAdminServiceAsUser invokes bindDeviceAdminServiceAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call BindDeviceAdminServiceAsUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) BindDeviceAdminServiceAsUser(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -27186,9 +27186,9 @@ func (p *DevicePolicyManagerProxy) BindDeviceAdminServiceAsUser(
 	return _result, nil
 }
 
-// GetBindDeviceAdminTargetUsers calls getBindDeviceAdminTargetUsers on the remote Binder endpoint.
+// GetBindDeviceAdminTargetUsers invokes getBindDeviceAdminTargetUsers on the Binder endpoint and processes its reply.
 //
-// Example: call GetBindDeviceAdminTargetUsers on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetBindDeviceAdminTargetUsers(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -27290,9 +27290,9 @@ func (p *DevicePolicyManagerProxy) GetBindDeviceAdminTargetUsers(
 	return _result, nil
 }
 
-// IsEphemeralUser calls isEphemeralUser on the remote Binder endpoint.
+// IsEphemeralUser invokes isEphemeralUser on the Binder endpoint and processes its reply.
 //
-// Example: call IsEphemeralUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsEphemeralUser(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -27376,9 +27376,9 @@ func (p *DevicePolicyManagerProxy) IsEphemeralUser(
 	return _result, nil
 }
 
-// GetLastSecurityLogRetrievalTime calls getLastSecurityLogRetrievalTime on the remote Binder endpoint.
+// GetLastSecurityLogRetrievalTime invokes getLastSecurityLogRetrievalTime on the Binder endpoint and processes its reply.
 //
-// Example: call GetLastSecurityLogRetrievalTime on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetLastSecurityLogRetrievalTime(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -27452,9 +27452,9 @@ func (p *DevicePolicyManagerProxy) GetLastSecurityLogRetrievalTime(
 	return _result, nil
 }
 
-// GetLastBugReportRequestTime calls getLastBugReportRequestTime on the remote Binder endpoint.
+// GetLastBugReportRequestTime invokes getLastBugReportRequestTime on the Binder endpoint and processes its reply.
 //
-// Example: call GetLastBugReportRequestTime on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetLastBugReportRequestTime(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -27528,9 +27528,9 @@ func (p *DevicePolicyManagerProxy) GetLastBugReportRequestTime(
 	return _result, nil
 }
 
-// GetLastNetworkLogRetrievalTime calls getLastNetworkLogRetrievalTime on the remote Binder endpoint.
+// GetLastNetworkLogRetrievalTime invokes getLastNetworkLogRetrievalTime on the Binder endpoint and processes its reply.
 //
-// Example: call GetLastNetworkLogRetrievalTime on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetLastNetworkLogRetrievalTime(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -27604,9 +27604,9 @@ func (p *DevicePolicyManagerProxy) GetLastNetworkLogRetrievalTime(
 	return _result, nil
 }
 
-// SetResetPasswordToken calls setResetPasswordToken on the remote Binder endpoint.
+// SetResetPasswordToken invokes setResetPasswordToken on the Binder endpoint and processes its reply.
 //
-// Example: call SetResetPasswordToken on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) SetResetPasswordToken(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -27698,9 +27698,9 @@ func (p *DevicePolicyManagerProxy) SetResetPasswordToken(
 	return _result, nil
 }
 
-// ClearResetPasswordToken calls clearResetPasswordToken on the remote Binder endpoint.
+// ClearResetPasswordToken invokes clearResetPasswordToken on the Binder endpoint and processes its reply.
 //
-// Example: call ClearResetPasswordToken on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) ClearResetPasswordToken(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -27788,9 +27788,9 @@ func (p *DevicePolicyManagerProxy) ClearResetPasswordToken(
 	return _result, nil
 }
 
-// IsResetPasswordTokenActive calls isResetPasswordTokenActive on the remote Binder endpoint.
+// IsResetPasswordTokenActive invokes isResetPasswordTokenActive on the Binder endpoint and processes its reply.
 //
-// Example: call IsResetPasswordTokenActive on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsResetPasswordTokenActive(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -27878,9 +27878,9 @@ func (p *DevicePolicyManagerProxy) IsResetPasswordTokenActive(
 	return _result, nil
 }
 
-// ResetPasswordWithToken calls resetPasswordWithToken on the remote Binder endpoint.
+// ResetPasswordWithToken invokes resetPasswordWithToken on the Binder endpoint and processes its reply.
 //
-// Example: call ResetPasswordWithToken on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) ResetPasswordWithToken(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -27980,9 +27980,9 @@ func (p *DevicePolicyManagerProxy) ResetPasswordWithToken(
 	return _result, nil
 }
 
-// IsCurrentInputMethodSetByOwner calls isCurrentInputMethodSetByOwner on the remote Binder endpoint.
+// IsCurrentInputMethodSetByOwner invokes isCurrentInputMethodSetByOwner on the Binder endpoint and processes its reply.
 //
-// Example: call IsCurrentInputMethodSetByOwner on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsCurrentInputMethodSetByOwner(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -28056,9 +28056,9 @@ func (p *DevicePolicyManagerProxy) IsCurrentInputMethodSetByOwner(
 	return _result, nil
 }
 
-// GetOwnerInstalledCaCerts calls getOwnerInstalledCaCerts on the remote Binder endpoint.
+// GetOwnerInstalledCaCerts invokes getOwnerInstalledCaCerts on the Binder endpoint and processes its reply.
 //
-// Example: call GetOwnerInstalledCaCerts on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetOwnerInstalledCaCerts(
 	ctx context.Context,
 	user os.UserHandle,
@@ -28147,9 +28147,9 @@ func (p *DevicePolicyManagerProxy) GetOwnerInstalledCaCerts(
 	return _result, nil
 }
 
-// ClearApplicationUserData calls clearApplicationUserData on the remote Binder endpoint.
+// ClearApplicationUserData invokes clearApplicationUserData on the Binder endpoint and processes its reply.
 //
-// Example: call ClearApplicationUserData on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) ClearApplicationUserData(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -28248,9 +28248,9 @@ func (p *DevicePolicyManagerProxy) ClearApplicationUserData(
 	return nil
 }
 
-// SetLogoutEnabled calls setLogoutEnabled on the remote Binder endpoint.
+// SetLogoutEnabled invokes setLogoutEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetLogoutEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetLogoutEnabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -28333,9 +28333,9 @@ func (p *DevicePolicyManagerProxy) SetLogoutEnabled(
 	return nil
 }
 
-// IsLogoutEnabled calls isLogoutEnabled on the remote Binder endpoint.
+// IsLogoutEnabled invokes isLogoutEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsLogoutEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsLogoutEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -28409,9 +28409,9 @@ func (p *DevicePolicyManagerProxy) IsLogoutEnabled(
 	return _result, nil
 }
 
-// GetDisallowedSystemApps calls getDisallowedSystemApps on the remote Binder endpoint.
+// GetDisallowedSystemApps invokes getDisallowedSystemApps on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisallowedSystemApps on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetDisallowedSystemApps(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -28516,9 +28516,9 @@ func (p *DevicePolicyManagerProxy) GetDisallowedSystemApps(
 	return _result, nil
 }
 
-// TransferOwnership calls transferOwnership on the remote Binder endpoint.
+// TransferOwnership invokes transferOwnership on the Binder endpoint and processes its reply.
 //
-// Example: call TransferOwnership on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) TransferOwnership(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -28617,9 +28617,9 @@ func (p *DevicePolicyManagerProxy) TransferOwnership(
 	return nil
 }
 
-// GetTransferOwnershipBundle calls getTransferOwnershipBundle on the remote Binder endpoint.
+// GetTransferOwnershipBundle invokes getTransferOwnershipBundle on the Binder endpoint and processes its reply.
 //
-// Example: call GetTransferOwnershipBundle on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetTransferOwnershipBundle(
 	ctx context.Context,
 ) (_result os.PersistableBundle, _err error) {
@@ -28698,9 +28698,9 @@ func (p *DevicePolicyManagerProxy) GetTransferOwnershipBundle(
 	return _result, nil
 }
 
-// SetStartUserSessionMessage calls setStartUserSessionMessage on the remote Binder endpoint.
+// SetStartUserSessionMessage invokes setStartUserSessionMessage on the Binder endpoint and processes its reply.
 //
-// Example: call SetStartUserSessionMessage on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetStartUserSessionMessage(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -28791,9 +28791,9 @@ func (p *DevicePolicyManagerProxy) SetStartUserSessionMessage(
 	return nil
 }
 
-// SetEndUserSessionMessage calls setEndUserSessionMessage on the remote Binder endpoint.
+// SetEndUserSessionMessage invokes setEndUserSessionMessage on the Binder endpoint and processes its reply.
 //
-// Example: call SetEndUserSessionMessage on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetEndUserSessionMessage(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -28884,9 +28884,9 @@ func (p *DevicePolicyManagerProxy) SetEndUserSessionMessage(
 	return nil
 }
 
-// GetStartUserSessionMessage calls getStartUserSessionMessage on the remote Binder endpoint.
+// GetStartUserSessionMessage invokes getStartUserSessionMessage on the Binder endpoint and processes its reply.
 //
-// Example: call GetStartUserSessionMessage on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetStartUserSessionMessage(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -28978,9 +28978,9 @@ func (p *DevicePolicyManagerProxy) GetStartUserSessionMessage(
 	return _result, nil
 }
 
-// GetEndUserSessionMessage calls getEndUserSessionMessage on the remote Binder endpoint.
+// GetEndUserSessionMessage invokes getEndUserSessionMessage on the Binder endpoint and processes its reply.
 //
-// Example: call GetEndUserSessionMessage on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetEndUserSessionMessage(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -29072,9 +29072,9 @@ func (p *DevicePolicyManagerProxy) GetEndUserSessionMessage(
 	return _result, nil
 }
 
-// SetMeteredDataDisabledPackages calls setMeteredDataDisabledPackages on the remote Binder endpoint.
+// SetMeteredDataDisabledPackages invokes setMeteredDataDisabledPackages on the Binder endpoint and processes its reply.
 //
-// Example: call SetMeteredDataDisabledPackages on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) SetMeteredDataDisabledPackages(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -29189,9 +29189,9 @@ func (p *DevicePolicyManagerProxy) SetMeteredDataDisabledPackages(
 	return _result, nil
 }
 
-// GetMeteredDataDisabledPackages calls getMeteredDataDisabledPackages on the remote Binder endpoint.
+// GetMeteredDataDisabledPackages invokes getMeteredDataDisabledPackages on the Binder endpoint and processes its reply.
 //
-// Example: call GetMeteredDataDisabledPackages on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetMeteredDataDisabledPackages(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -29288,9 +29288,9 @@ func (p *DevicePolicyManagerProxy) GetMeteredDataDisabledPackages(
 	return _result, nil
 }
 
-// AddOverrideApn calls addOverrideApn on the remote Binder endpoint.
+// AddOverrideApn invokes addOverrideApn on the Binder endpoint and processes its reply.
 //
-// Example: call AddOverrideApn on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) AddOverrideApn(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -29384,9 +29384,9 @@ func (p *DevicePolicyManagerProxy) AddOverrideApn(
 	return _result, nil
 }
 
-// UpdateOverrideApn calls updateOverrideApn on the remote Binder endpoint.
+// UpdateOverrideApn invokes updateOverrideApn on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateOverrideApn on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) UpdateOverrideApn(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -29484,9 +29484,9 @@ func (p *DevicePolicyManagerProxy) UpdateOverrideApn(
 	return _result, nil
 }
 
-// RemoveOverrideApn calls removeOverrideApn on the remote Binder endpoint.
+// RemoveOverrideApn invokes removeOverrideApn on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveOverrideApn on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) RemoveOverrideApn(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -29574,9 +29574,9 @@ func (p *DevicePolicyManagerProxy) RemoveOverrideApn(
 	return _result, nil
 }
 
-// GetOverrideApns calls getOverrideApns on the remote Binder endpoint.
+// GetOverrideApns invokes getOverrideApns on the Binder endpoint and processes its reply.
 //
-// Example: call GetOverrideApns on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetOverrideApns(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -29678,9 +29678,9 @@ func (p *DevicePolicyManagerProxy) GetOverrideApns(
 	return _result, nil
 }
 
-// SetOverrideApnsEnabled calls setOverrideApnsEnabled on the remote Binder endpoint.
+// SetOverrideApnsEnabled invokes setOverrideApnsEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetOverrideApnsEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetOverrideApnsEnabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -29763,9 +29763,9 @@ func (p *DevicePolicyManagerProxy) SetOverrideApnsEnabled(
 	return nil
 }
 
-// IsOverrideApnEnabled calls isOverrideApnEnabled on the remote Binder endpoint.
+// IsOverrideApnEnabled invokes isOverrideApnEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsOverrideApnEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsOverrideApnEnabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -29849,9 +29849,9 @@ func (p *DevicePolicyManagerProxy) IsOverrideApnEnabled(
 	return _result, nil
 }
 
-// IsMeteredDataDisabledPackageForUser calls isMeteredDataDisabledPackageForUser on the remote Binder endpoint.
+// IsMeteredDataDisabledPackageForUser invokes isMeteredDataDisabledPackageForUser on the Binder endpoint and processes its reply.
 //
-// Example: call IsMeteredDataDisabledPackageForUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsMeteredDataDisabledPackageForUser(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -29943,9 +29943,9 @@ func (p *DevicePolicyManagerProxy) IsMeteredDataDisabledPackageForUser(
 	return _result, nil
 }
 
-// SetGlobalPrivateDns calls setGlobalPrivateDns on the remote Binder endpoint.
+// SetGlobalPrivateDns invokes setGlobalPrivateDns on the Binder endpoint and processes its reply.
 //
-// Example: call SetGlobalPrivateDns on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) SetGlobalPrivateDns(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -30037,9 +30037,9 @@ func (p *DevicePolicyManagerProxy) SetGlobalPrivateDns(
 	return _result, nil
 }
 
-// GetGlobalPrivateDnsMode calls getGlobalPrivateDnsMode on the remote Binder endpoint.
+// GetGlobalPrivateDnsMode invokes getGlobalPrivateDnsMode on the Binder endpoint and processes its reply.
 //
-// Example: call GetGlobalPrivateDnsMode on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetGlobalPrivateDnsMode(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -30123,9 +30123,9 @@ func (p *DevicePolicyManagerProxy) GetGlobalPrivateDnsMode(
 	return _result, nil
 }
 
-// GetGlobalPrivateDnsHost calls getGlobalPrivateDnsHost on the remote Binder endpoint.
+// GetGlobalPrivateDnsHost invokes getGlobalPrivateDnsHost on the Binder endpoint and processes its reply.
 //
-// Example: call GetGlobalPrivateDnsHost on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetGlobalPrivateDnsHost(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -30209,9 +30209,9 @@ func (p *DevicePolicyManagerProxy) GetGlobalPrivateDnsHost(
 	return _result, nil
 }
 
-// SetProfileOwnerOnOrganizationOwnedDevice calls setProfileOwnerOnOrganizationOwnedDevice on the remote Binder endpoint.
+// SetProfileOwnerOnOrganizationOwnedDevice invokes setProfileOwnerOnOrganizationOwnedDevice on the Binder endpoint and processes its reply.
 //
-// Example: call SetProfileOwnerOnOrganizationOwnedDevice on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetProfileOwnerOnOrganizationOwnedDevice(
 	ctx context.Context,
 	who content.ComponentName,
@@ -30298,9 +30298,9 @@ func (p *DevicePolicyManagerProxy) SetProfileOwnerOnOrganizationOwnedDevice(
 	return nil
 }
 
-// InstallUpdateFromFile calls installUpdateFromFile on the remote Binder endpoint.
+// InstallUpdateFromFile invokes installUpdateFromFile on the Binder endpoint and processes its reply.
 //
-// Example: call InstallUpdateFromFile on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) InstallUpdateFromFile(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -30403,9 +30403,9 @@ func (p *DevicePolicyManagerProxy) InstallUpdateFromFile(
 	return nil
 }
 
-// SetCrossProfileCalendarPackages calls setCrossProfileCalendarPackages on the remote Binder endpoint.
+// SetCrossProfileCalendarPackages invokes setCrossProfileCalendarPackages on the Binder endpoint and processes its reply.
 //
-// Example: call SetCrossProfileCalendarPackages on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetCrossProfileCalendarPackages(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -30502,9 +30502,9 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileCalendarPackages(
 	return nil
 }
 
-// GetCrossProfileCalendarPackages calls getCrossProfileCalendarPackages on the remote Binder endpoint.
+// GetCrossProfileCalendarPackages invokes getCrossProfileCalendarPackages on the Binder endpoint and processes its reply.
 //
-// Example: call GetCrossProfileCalendarPackages on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackages(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -30601,9 +30601,9 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackages(
 	return _result, nil
 }
 
-// IsPackageAllowedToAccessCalendarForUser calls isPackageAllowedToAccessCalendarForUser on the remote Binder endpoint.
+// IsPackageAllowedToAccessCalendarForUser invokes isPackageAllowedToAccessCalendarForUser on the Binder endpoint and processes its reply.
 //
-// Example: call IsPackageAllowedToAccessCalendarForUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsPackageAllowedToAccessCalendarForUser(
 	ctx context.Context,
 	packageName string,
@@ -30685,9 +30685,9 @@ func (p *DevicePolicyManagerProxy) IsPackageAllowedToAccessCalendarForUser(
 	return _result, nil
 }
 
-// GetCrossProfileCalendarPackagesForUser calls getCrossProfileCalendarPackagesForUser on the remote Binder endpoint.
+// GetCrossProfileCalendarPackagesForUser invokes getCrossProfileCalendarPackagesForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetCrossProfileCalendarPackagesForUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackagesForUser(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -30778,9 +30778,9 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackagesForUser(
 	return _result, nil
 }
 
-// SetCrossProfilePackages calls setCrossProfilePackages on the remote Binder endpoint.
+// SetCrossProfilePackages invokes setCrossProfilePackages on the Binder endpoint and processes its reply.
 //
-// Example: call SetCrossProfilePackages on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetCrossProfilePackages(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -30877,9 +30877,9 @@ func (p *DevicePolicyManagerProxy) SetCrossProfilePackages(
 	return nil
 }
 
-// GetCrossProfilePackages calls getCrossProfilePackages on the remote Binder endpoint.
+// GetCrossProfilePackages invokes getCrossProfilePackages on the Binder endpoint and processes its reply.
 //
-// Example: call GetCrossProfilePackages on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetCrossProfilePackages(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -30976,9 +30976,9 @@ func (p *DevicePolicyManagerProxy) GetCrossProfilePackages(
 	return _result, nil
 }
 
-// GetAllCrossProfilePackages calls getAllCrossProfilePackages on the remote Binder endpoint.
+// GetAllCrossProfilePackages invokes getAllCrossProfilePackages on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllCrossProfilePackages on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetAllCrossProfilePackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -31069,9 +31069,9 @@ func (p *DevicePolicyManagerProxy) GetAllCrossProfilePackages(
 	return _result, nil
 }
 
-// GetDefaultCrossProfilePackages calls getDefaultCrossProfilePackages on the remote Binder endpoint.
+// GetDefaultCrossProfilePackages invokes getDefaultCrossProfilePackages on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultCrossProfilePackages on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetDefaultCrossProfilePackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -31158,9 +31158,9 @@ func (p *DevicePolicyManagerProxy) GetDefaultCrossProfilePackages(
 	return _result, nil
 }
 
-// IsManagedKiosk calls isManagedKiosk on the remote Binder endpoint.
+// IsManagedKiosk invokes isManagedKiosk on the Binder endpoint and processes its reply.
 //
-// Example: call IsManagedKiosk on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsManagedKiosk(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -31234,9 +31234,9 @@ func (p *DevicePolicyManagerProxy) IsManagedKiosk(
 	return _result, nil
 }
 
-// IsUnattendedManagedKiosk calls isUnattendedManagedKiosk on the remote Binder endpoint.
+// IsUnattendedManagedKiosk invokes isUnattendedManagedKiosk on the Binder endpoint and processes its reply.
 //
-// Example: call IsUnattendedManagedKiosk on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsUnattendedManagedKiosk(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -31310,9 +31310,9 @@ func (p *DevicePolicyManagerProxy) IsUnattendedManagedKiosk(
 	return _result, nil
 }
 
-// StartViewCalendarEventInManagedProfile calls startViewCalendarEventInManagedProfile on the remote Binder endpoint.
+// StartViewCalendarEventInManagedProfile invokes startViewCalendarEventInManagedProfile on the Binder endpoint and processes its reply.
 //
-// Example: call StartViewCalendarEventInManagedProfile on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) StartViewCalendarEventInManagedProfile(
 	ctx context.Context,
 	packageName string,
@@ -31410,9 +31410,9 @@ func (p *DevicePolicyManagerProxy) StartViewCalendarEventInManagedProfile(
 	return _result, nil
 }
 
-// SetKeyGrantForApp calls setKeyGrantForApp on the remote Binder endpoint.
+// SetKeyGrantForApp invokes setKeyGrantForApp on the Binder endpoint and processes its reply.
 //
-// Example: call SetKeyGrantForApp on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) SetKeyGrantForApp(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -31512,9 +31512,9 @@ func (p *DevicePolicyManagerProxy) SetKeyGrantForApp(
 	return _result, nil
 }
 
-// GetKeyPairGrants calls getKeyPairGrants on the remote Binder endpoint.
+// GetKeyPairGrants invokes getKeyPairGrants on the Binder endpoint and processes its reply.
 //
-// Example: call GetKeyPairGrants on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetKeyPairGrants(
 	ctx context.Context,
 	callerPackage string,
@@ -31601,9 +31601,9 @@ func (p *DevicePolicyManagerProxy) GetKeyPairGrants(
 	return _result, nil
 }
 
-// SetKeyGrantToWifiAuth calls setKeyGrantToWifiAuth on the remote Binder endpoint.
+// SetKeyGrantToWifiAuth invokes setKeyGrantToWifiAuth on the Binder endpoint and processes its reply.
 //
-// Example: call SetKeyGrantToWifiAuth on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) SetKeyGrantToWifiAuth(
 	ctx context.Context,
 	callerPackage string,
@@ -31689,9 +31689,9 @@ func (p *DevicePolicyManagerProxy) SetKeyGrantToWifiAuth(
 	return _result, nil
 }
 
-// IsKeyPairGrantedToWifiAuth calls isKeyPairGrantedToWifiAuth on the remote Binder endpoint.
+// IsKeyPairGrantedToWifiAuth invokes isKeyPairGrantedToWifiAuth on the Binder endpoint and processes its reply.
 //
-// Example: call IsKeyPairGrantedToWifiAuth on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsKeyPairGrantedToWifiAuth(
 	ctx context.Context,
 	callerPackage string,
@@ -31773,9 +31773,9 @@ func (p *DevicePolicyManagerProxy) IsKeyPairGrantedToWifiAuth(
 	return _result, nil
 }
 
-// SetUserControlDisabledPackages calls setUserControlDisabledPackages on the remote Binder endpoint.
+// SetUserControlDisabledPackages invokes setUserControlDisabledPackages on the Binder endpoint and processes its reply.
 //
-// Example: call SetUserControlDisabledPackages on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetUserControlDisabledPackages(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -31876,9 +31876,9 @@ func (p *DevicePolicyManagerProxy) SetUserControlDisabledPackages(
 	return nil
 }
 
-// GetUserControlDisabledPackages calls getUserControlDisabledPackages on the remote Binder endpoint.
+// GetUserControlDisabledPackages invokes getUserControlDisabledPackages on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserControlDisabledPackages on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetUserControlDisabledPackages(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -31979,9 +31979,9 @@ func (p *DevicePolicyManagerProxy) GetUserControlDisabledPackages(
 	return _result, nil
 }
 
-// SetCommonCriteriaModeEnabled calls setCommonCriteriaModeEnabled on the remote Binder endpoint.
+// SetCommonCriteriaModeEnabled invokes setCommonCriteriaModeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetCommonCriteriaModeEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetCommonCriteriaModeEnabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -32068,9 +32068,9 @@ func (p *DevicePolicyManagerProxy) SetCommonCriteriaModeEnabled(
 	return nil
 }
 
-// IsCommonCriteriaModeEnabled calls isCommonCriteriaModeEnabled on the remote Binder endpoint.
+// IsCommonCriteriaModeEnabled invokes isCommonCriteriaModeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsCommonCriteriaModeEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsCommonCriteriaModeEnabled(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -32154,9 +32154,9 @@ func (p *DevicePolicyManagerProxy) IsCommonCriteriaModeEnabled(
 	return _result, nil
 }
 
-// GetPersonalAppsSuspendedReasons calls getPersonalAppsSuspendedReasons on the remote Binder endpoint.
+// GetPersonalAppsSuspendedReasons invokes getPersonalAppsSuspendedReasons on the Binder endpoint and processes its reply.
 //
-// Example: call GetPersonalAppsSuspendedReasons on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPersonalAppsSuspendedReasons(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -32240,9 +32240,9 @@ func (p *DevicePolicyManagerProxy) GetPersonalAppsSuspendedReasons(
 	return _result, nil
 }
 
-// SetPersonalAppsSuspended calls setPersonalAppsSuspended on the remote Binder endpoint.
+// SetPersonalAppsSuspended invokes setPersonalAppsSuspended on the Binder endpoint and processes its reply.
 //
-// Example: call SetPersonalAppsSuspended on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetPersonalAppsSuspended(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -32325,9 +32325,9 @@ func (p *DevicePolicyManagerProxy) SetPersonalAppsSuspended(
 	return nil
 }
 
-// GetManagedProfileMaximumTimeOff calls getManagedProfileMaximumTimeOff on the remote Binder endpoint.
+// GetManagedProfileMaximumTimeOff invokes getManagedProfileMaximumTimeOff on the Binder endpoint and processes its reply.
 //
-// Example: call GetManagedProfileMaximumTimeOff on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetManagedProfileMaximumTimeOff(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -32411,9 +32411,9 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileMaximumTimeOff(
 	return _result, nil
 }
 
-// SetManagedProfileMaximumTimeOff calls setManagedProfileMaximumTimeOff on the remote Binder endpoint.
+// SetManagedProfileMaximumTimeOff invokes setManagedProfileMaximumTimeOff on the Binder endpoint and processes its reply.
 //
-// Example: call SetManagedProfileMaximumTimeOff on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetManagedProfileMaximumTimeOff(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -32496,9 +32496,9 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileMaximumTimeOff(
 	return nil
 }
 
-// AcknowledgeDeviceCompliant calls acknowledgeDeviceCompliant on the remote Binder endpoint.
+// AcknowledgeDeviceCompliant invokes acknowledgeDeviceCompliant on the Binder endpoint and processes its reply.
 //
-// Example: call AcknowledgeDeviceCompliant on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) AcknowledgeDeviceCompliant(
 	ctx context.Context,
 ) (_err error) {
@@ -32567,9 +32567,9 @@ func (p *DevicePolicyManagerProxy) AcknowledgeDeviceCompliant(
 	return nil
 }
 
-// IsComplianceAcknowledgementRequired calls isComplianceAcknowledgementRequired on the remote Binder endpoint.
+// IsComplianceAcknowledgementRequired invokes isComplianceAcknowledgementRequired on the Binder endpoint and processes its reply.
 //
-// Example: call IsComplianceAcknowledgementRequired on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsComplianceAcknowledgementRequired(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -32643,9 +32643,9 @@ func (p *DevicePolicyManagerProxy) IsComplianceAcknowledgementRequired(
 	return _result, nil
 }
 
-// CanProfileOwnerResetPasswordWhenLocked calls canProfileOwnerResetPasswordWhenLocked on the remote Binder endpoint.
+// CanProfileOwnerResetPasswordWhenLocked invokes canProfileOwnerResetPasswordWhenLocked on the Binder endpoint and processes its reply.
 //
-// Example: call CanProfileOwnerResetPasswordWhenLocked on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) CanProfileOwnerResetPasswordWhenLocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -32723,9 +32723,9 @@ func (p *DevicePolicyManagerProxy) CanProfileOwnerResetPasswordWhenLocked(
 	return _result, nil
 }
 
-// SetNextOperationSafety calls setNextOperationSafety on the remote Binder endpoint.
+// SetNextOperationSafety invokes setNextOperationSafety on the Binder endpoint and processes its reply.
 //
-// Example: call SetNextOperationSafety on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetNextOperationSafety(
 	ctx context.Context,
 	operation int32,
@@ -32802,9 +32802,9 @@ func (p *DevicePolicyManagerProxy) SetNextOperationSafety(
 	return nil
 }
 
-// IsSafeOperation calls isSafeOperation on the remote Binder endpoint.
+// IsSafeOperation invokes isSafeOperation on the Binder endpoint and processes its reply.
 //
-// Example: call IsSafeOperation on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsSafeOperation(
 	ctx context.Context,
 	reason int32,
@@ -32882,9 +32882,9 @@ func (p *DevicePolicyManagerProxy) IsSafeOperation(
 	return _result, nil
 }
 
-// GetEnrollmentSpecificId calls getEnrollmentSpecificId on the remote Binder endpoint.
+// GetEnrollmentSpecificId invokes getEnrollmentSpecificId on the Binder endpoint and processes its reply.
 //
-// Example: call GetEnrollmentSpecificId on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetEnrollmentSpecificId(
 	ctx context.Context,
 	callerPackage string,
@@ -32962,9 +32962,9 @@ func (p *DevicePolicyManagerProxy) GetEnrollmentSpecificId(
 	return _result, nil
 }
 
-// SetOrganizationIdForUser calls setOrganizationIdForUser on the remote Binder endpoint.
+// SetOrganizationIdForUser invokes setOrganizationIdForUser on the Binder endpoint and processes its reply.
 //
-// Example: call SetOrganizationIdForUser on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetOrganizationIdForUser(
 	ctx context.Context,
 	callerPackage string,
@@ -33045,9 +33045,9 @@ func (p *DevicePolicyManagerProxy) SetOrganizationIdForUser(
 	return nil
 }
 
-// CreateAndProvisionManagedProfile calls createAndProvisionManagedProfile on the remote Binder endpoint.
+// CreateAndProvisionManagedProfile invokes createAndProvisionManagedProfile on the Binder endpoint and processes its reply.
 //
-// Example: call CreateAndProvisionManagedProfile on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) CreateAndProvisionManagedProfile(
 	ctx context.Context,
 	provisioningParams ManagedProfileProvisioningParams,
@@ -33140,9 +33140,9 @@ func (p *DevicePolicyManagerProxy) CreateAndProvisionManagedProfile(
 	return _result, nil
 }
 
-// ProvisionFullyManagedDevice calls provisionFullyManagedDevice on the remote Binder endpoint.
+// ProvisionFullyManagedDevice invokes provisionFullyManagedDevice on the Binder endpoint and processes its reply.
 //
-// Example: call ProvisionFullyManagedDevice on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) ProvisionFullyManagedDevice(
 	ctx context.Context,
 	provisioningParams FullyManagedDeviceProvisioningParams,
@@ -33225,9 +33225,9 @@ func (p *DevicePolicyManagerProxy) ProvisionFullyManagedDevice(
 	return nil
 }
 
-// FinalizeWorkProfileProvisioning calls finalizeWorkProfileProvisioning on the remote Binder endpoint.
+// FinalizeWorkProfileProvisioning invokes finalizeWorkProfileProvisioning on the Binder endpoint and processes its reply.
 //
-// Example: call FinalizeWorkProfileProvisioning on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) FinalizeWorkProfileProvisioning(
 	ctx context.Context,
 	managedProfileUser os.UserHandle,
@@ -33316,9 +33316,9 @@ func (p *DevicePolicyManagerProxy) FinalizeWorkProfileProvisioning(
 	return nil
 }
 
-// SetDeviceOwnerType calls setDeviceOwnerType on the remote Binder endpoint.
+// SetDeviceOwnerType invokes setDeviceOwnerType on the Binder endpoint and processes its reply.
 //
-// Example: call SetDeviceOwnerType on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetDeviceOwnerType(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -33401,9 +33401,9 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwnerType(
 	return nil
 }
 
-// GetDeviceOwnerType calls getDeviceOwnerType on the remote Binder endpoint.
+// GetDeviceOwnerType invokes getDeviceOwnerType on the Binder endpoint and processes its reply.
 //
-// Example: call GetDeviceOwnerType on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetDeviceOwnerType(
 	ctx context.Context,
 	admin content.ComponentName,
@@ -33487,9 +33487,9 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerType(
 	return _result, nil
 }
 
-// ResetDefaultCrossProfileIntentFilters calls resetDefaultCrossProfileIntentFilters on the remote Binder endpoint.
+// ResetDefaultCrossProfileIntentFilters invokes resetDefaultCrossProfileIntentFilters on the Binder endpoint and processes its reply.
 //
-// Example: call ResetDefaultCrossProfileIntentFilters on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) ResetDefaultCrossProfileIntentFilters(
 	ctx context.Context,
 ) (_err error) {
@@ -33562,9 +33562,9 @@ func (p *DevicePolicyManagerProxy) ResetDefaultCrossProfileIntentFilters(
 	return nil
 }
 
-// CanAdminGrantSensorsPermissions calls canAdminGrantSensorsPermissions on the remote Binder endpoint.
+// CanAdminGrantSensorsPermissions invokes canAdminGrantSensorsPermissions on the Binder endpoint and processes its reply.
 //
-// Example: call CanAdminGrantSensorsPermissions on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) CanAdminGrantSensorsPermissions(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -33638,9 +33638,9 @@ func (p *DevicePolicyManagerProxy) CanAdminGrantSensorsPermissions(
 	return _result, nil
 }
 
-// SetUsbDataSignalingEnabled calls setUsbDataSignalingEnabled on the remote Binder endpoint.
+// SetUsbDataSignalingEnabled invokes setUsbDataSignalingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetUsbDataSignalingEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetUsbDataSignalingEnabled(
 	ctx context.Context,
 	callerPackage string,
@@ -33717,9 +33717,9 @@ func (p *DevicePolicyManagerProxy) SetUsbDataSignalingEnabled(
 	return nil
 }
 
-// IsUsbDataSignalingEnabled calls isUsbDataSignalingEnabled on the remote Binder endpoint.
+// IsUsbDataSignalingEnabled invokes isUsbDataSignalingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsUsbDataSignalingEnabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsUsbDataSignalingEnabled(
 	ctx context.Context,
 	callerPackage string,
@@ -33797,9 +33797,9 @@ func (p *DevicePolicyManagerProxy) IsUsbDataSignalingEnabled(
 	return _result, nil
 }
 
-// CanUsbDataSignalingBeDisabled calls canUsbDataSignalingBeDisabled on the remote Binder endpoint.
+// CanUsbDataSignalingBeDisabled invokes canUsbDataSignalingBeDisabled on the Binder endpoint and processes its reply.
 //
-// Example: call CanUsbDataSignalingBeDisabled on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) CanUsbDataSignalingBeDisabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -33873,9 +33873,9 @@ func (p *DevicePolicyManagerProxy) CanUsbDataSignalingBeDisabled(
 	return _result, nil
 }
 
-// SetMinimumRequiredWifiSecurityLevel calls setMinimumRequiredWifiSecurityLevel on the remote Binder endpoint.
+// SetMinimumRequiredWifiSecurityLevel invokes setMinimumRequiredWifiSecurityLevel on the Binder endpoint and processes its reply.
 //
-// Example: call SetMinimumRequiredWifiSecurityLevel on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetMinimumRequiredWifiSecurityLevel(
 	ctx context.Context,
 	callerPackageName string,
@@ -33952,9 +33952,9 @@ func (p *DevicePolicyManagerProxy) SetMinimumRequiredWifiSecurityLevel(
 	return nil
 }
 
-// GetMinimumRequiredWifiSecurityLevel calls getMinimumRequiredWifiSecurityLevel on the remote Binder endpoint.
+// GetMinimumRequiredWifiSecurityLevel invokes getMinimumRequiredWifiSecurityLevel on the Binder endpoint and processes its reply.
 //
-// Example: call GetMinimumRequiredWifiSecurityLevel on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetMinimumRequiredWifiSecurityLevel(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -34028,9 +34028,9 @@ func (p *DevicePolicyManagerProxy) GetMinimumRequiredWifiSecurityLevel(
 	return _result, nil
 }
 
-// SetWifiSsidPolicy calls setWifiSsidPolicy on the remote Binder endpoint.
+// SetWifiSsidPolicy invokes setWifiSsidPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetWifiSsidPolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetWifiSsidPolicy(
 	ctx context.Context,
 	callerPackageName string,
@@ -34113,9 +34113,9 @@ func (p *DevicePolicyManagerProxy) SetWifiSsidPolicy(
 	return nil
 }
 
-// GetWifiSsidPolicy calls getWifiSsidPolicy on the remote Binder endpoint.
+// GetWifiSsidPolicy invokes getWifiSsidPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetWifiSsidPolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetWifiSsidPolicy(
 	ctx context.Context,
 	callerPackageName string,
@@ -34198,9 +34198,9 @@ func (p *DevicePolicyManagerProxy) GetWifiSsidPolicy(
 	return _result, nil
 }
 
-// IsTheftDetectionTriggered calls isTheftDetectionTriggered on the remote Binder endpoint.
+// IsTheftDetectionTriggered invokes isTheftDetectionTriggered on the Binder endpoint and processes its reply.
 //
-// Example: call IsTheftDetectionTriggered on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsTheftDetectionTriggered(
 	ctx context.Context,
 	callerPackageName string,
@@ -34278,9 +34278,9 @@ func (p *DevicePolicyManagerProxy) IsTheftDetectionTriggered(
 	return _result, nil
 }
 
-// ListForegroundAffiliatedUsers calls listForegroundAffiliatedUsers on the remote Binder endpoint.
+// ListForegroundAffiliatedUsers invokes listForegroundAffiliatedUsers on the Binder endpoint and processes its reply.
 //
-// Example: call ListForegroundAffiliatedUsers on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) ListForegroundAffiliatedUsers(
 	ctx context.Context,
 ) (_result []os.UserHandle, _err error) {
@@ -34372,9 +34372,9 @@ func (p *DevicePolicyManagerProxy) ListForegroundAffiliatedUsers(
 	return _result, nil
 }
 
-// SetDrawables calls setDrawables on the remote Binder endpoint.
+// SetDrawables invokes setDrawables on the Binder endpoint and processes its reply.
 //
-// Example: call SetDrawables on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetDrawables(
 	ctx context.Context,
 	drawables []DevicePolicyDrawableResource,
@@ -34467,9 +34467,9 @@ func (p *DevicePolicyManagerProxy) SetDrawables(
 	return nil
 }
 
-// ResetDrawables calls resetDrawables on the remote Binder endpoint.
+// ResetDrawables invokes resetDrawables on the Binder endpoint and processes its reply.
 //
-// Example: call ResetDrawables on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) ResetDrawables(
 	ctx context.Context,
 	drawableIds []string,
@@ -34556,9 +34556,9 @@ func (p *DevicePolicyManagerProxy) ResetDrawables(
 	return nil
 }
 
-// GetDrawable calls getDrawable on the remote Binder endpoint.
+// GetDrawable invokes getDrawable on the Binder endpoint and processes its reply.
 //
-// Example: call GetDrawable on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetDrawable(
 	ctx context.Context,
 	drawableId string,
@@ -34649,9 +34649,9 @@ func (p *DevicePolicyManagerProxy) GetDrawable(
 	return _result, nil
 }
 
-// IsDpcDownloaded calls isDpcDownloaded on the remote Binder endpoint.
+// IsDpcDownloaded invokes isDpcDownloaded on the Binder endpoint and processes its reply.
 //
-// Example: call IsDpcDownloaded on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsDpcDownloaded(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -34725,9 +34725,9 @@ func (p *DevicePolicyManagerProxy) IsDpcDownloaded(
 	return _result, nil
 }
 
-// SetDpcDownloaded calls setDpcDownloaded on the remote Binder endpoint.
+// SetDpcDownloaded invokes setDpcDownloaded on the Binder endpoint and processes its reply.
 //
-// Example: call SetDpcDownloaded on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetDpcDownloaded(
 	ctx context.Context,
 	downloaded bool,
@@ -34800,9 +34800,9 @@ func (p *DevicePolicyManagerProxy) SetDpcDownloaded(
 	return nil
 }
 
-// SetStrings calls setStrings on the remote Binder endpoint.
+// SetStrings invokes setStrings on the Binder endpoint and processes its reply.
 //
-// Example: call SetStrings on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetStrings(
 	ctx context.Context,
 	strings []DevicePolicyStringResource,
@@ -34895,9 +34895,9 @@ func (p *DevicePolicyManagerProxy) SetStrings(
 	return nil
 }
 
-// ResetStrings calls resetStrings on the remote Binder endpoint.
+// ResetStrings invokes resetStrings on the Binder endpoint and processes its reply.
 //
-// Example: call ResetStrings on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) ResetStrings(
 	ctx context.Context,
 	stringIds []string,
@@ -34984,9 +34984,9 @@ func (p *DevicePolicyManagerProxy) ResetStrings(
 	return nil
 }
 
-// GetString calls getString on the remote Binder endpoint.
+// GetString invokes getString on the Binder endpoint and processes its reply.
 //
-// Example: call GetString on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetString(
 	ctx context.Context,
 	stringId string,
@@ -35069,9 +35069,9 @@ func (p *DevicePolicyManagerProxy) GetString(
 	return _result, nil
 }
 
-// ResetShouldAllowBypassingDevicePolicyManagementRoleQualificationState calls resetShouldAllowBypassingDevicePolicyManagementRoleQualificationState on the remote Binder endpoint.
+// ResetShouldAllowBypassingDevicePolicyManagementRoleQualificationState invokes resetShouldAllowBypassingDevicePolicyManagementRoleQualificationState on the Binder endpoint and processes its reply.
 //
-// Example: call ResetShouldAllowBypassingDevicePolicyManagementRoleQualificationState on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) ResetShouldAllowBypassingDevicePolicyManagementRoleQualificationState(
 	ctx context.Context,
 ) (_err error) {
@@ -35140,9 +35140,9 @@ func (p *DevicePolicyManagerProxy) ResetShouldAllowBypassingDevicePolicyManageme
 	return nil
 }
 
-// ShouldAllowBypassingDevicePolicyManagementRoleQualification calls shouldAllowBypassingDevicePolicyManagementRoleQualification on the remote Binder endpoint.
+// ShouldAllowBypassingDevicePolicyManagementRoleQualification invokes shouldAllowBypassingDevicePolicyManagementRoleQualification on the Binder endpoint and processes its reply.
 //
-// Example: call ShouldAllowBypassingDevicePolicyManagementRoleQualification on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) ShouldAllowBypassingDevicePolicyManagementRoleQualification(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -35216,9 +35216,9 @@ func (p *DevicePolicyManagerProxy) ShouldAllowBypassingDevicePolicyManagementRol
 	return _result, nil
 }
 
-// GetPolicyManagedProfiles calls getPolicyManagedProfiles on the remote Binder endpoint.
+// GetPolicyManagedProfiles invokes getPolicyManagedProfiles on the Binder endpoint and processes its reply.
 //
-// Example: call GetPolicyManagedProfiles on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetPolicyManagedProfiles(
 	ctx context.Context,
 	userHandle os.UserHandle,
@@ -35320,9 +35320,9 @@ func (p *DevicePolicyManagerProxy) GetPolicyManagedProfiles(
 	return _result, nil
 }
 
-// SetApplicationExemptions calls setApplicationExemptions on the remote Binder endpoint.
+// SetApplicationExemptions invokes setApplicationExemptions on the Binder endpoint and processes its reply.
 //
-// Example: call SetApplicationExemptions on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetApplicationExemptions(
 	ctx context.Context,
 	callerPackage string,
@@ -35417,9 +35417,9 @@ func (p *DevicePolicyManagerProxy) SetApplicationExemptions(
 	return nil
 }
 
-// GetApplicationExemptions calls getApplicationExemptions on the remote Binder endpoint.
+// GetApplicationExemptions invokes getApplicationExemptions on the Binder endpoint and processes its reply.
 //
-// Example: call GetApplicationExemptions on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetApplicationExemptions(
 	ctx context.Context,
 	packageName string,
@@ -35510,9 +35510,9 @@ func (p *DevicePolicyManagerProxy) GetApplicationExemptions(
 	return _result, nil
 }
 
-// SetMtePolicy calls setMtePolicy on the remote Binder endpoint.
+// SetMtePolicy invokes setMtePolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetMtePolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetMtePolicy(
 	ctx context.Context,
 	flag int32,
@@ -35589,9 +35589,9 @@ func (p *DevicePolicyManagerProxy) SetMtePolicy(
 	return nil
 }
 
-// GetMtePolicy calls getMtePolicy on the remote Binder endpoint.
+// GetMtePolicy invokes getMtePolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetMtePolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetMtePolicy(
 	ctx context.Context,
 	callerPackageName string,
@@ -35669,9 +35669,9 @@ func (p *DevicePolicyManagerProxy) GetMtePolicy(
 	return _result, nil
 }
 
-// SetManagedSubscriptionsPolicy calls setManagedSubscriptionsPolicy on the remote Binder endpoint.
+// SetManagedSubscriptionsPolicy invokes setManagedSubscriptionsPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetManagedSubscriptionsPolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetManagedSubscriptionsPolicy(
 	ctx context.Context,
 	policy ManagedSubscriptionsPolicy,
@@ -35750,9 +35750,9 @@ func (p *DevicePolicyManagerProxy) SetManagedSubscriptionsPolicy(
 	return nil
 }
 
-// GetManagedSubscriptionsPolicy calls getManagedSubscriptionsPolicy on the remote Binder endpoint.
+// GetManagedSubscriptionsPolicy invokes getManagedSubscriptionsPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetManagedSubscriptionsPolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetManagedSubscriptionsPolicy(
 	ctx context.Context,
 ) (_result ManagedSubscriptionsPolicy, _err error) {
@@ -35831,9 +35831,9 @@ func (p *DevicePolicyManagerProxy) GetManagedSubscriptionsPolicy(
 	return _result, nil
 }
 
-// GetDevicePolicyState calls getDevicePolicyState on the remote Binder endpoint.
+// GetDevicePolicyState invokes getDevicePolicyState on the Binder endpoint and processes its reply.
 //
-// Example: call GetDevicePolicyState on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetDevicePolicyState(
 	ctx context.Context,
 ) (_result DevicePolicyState, _err error) {
@@ -35912,9 +35912,9 @@ func (p *DevicePolicyManagerProxy) GetDevicePolicyState(
 	return _result, nil
 }
 
-// TriggerDevicePolicyEngineMigration calls triggerDevicePolicyEngineMigration on the remote Binder endpoint.
+// TriggerDevicePolicyEngineMigration invokes triggerDevicePolicyEngineMigration on the Binder endpoint and processes its reply.
 //
-// Example: call TriggerDevicePolicyEngineMigration on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) TriggerDevicePolicyEngineMigration(
 	ctx context.Context,
 	forceMigration bool,
@@ -35992,9 +35992,9 @@ func (p *DevicePolicyManagerProxy) TriggerDevicePolicyEngineMigration(
 	return _result, nil
 }
 
-// IsDeviceFinanced calls isDeviceFinanced on the remote Binder endpoint.
+// IsDeviceFinanced invokes isDeviceFinanced on the Binder endpoint and processes its reply.
 //
-// Example: call IsDeviceFinanced on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) IsDeviceFinanced(
 	ctx context.Context,
 	callerPackageName string,
@@ -36072,9 +36072,9 @@ func (p *DevicePolicyManagerProxy) IsDeviceFinanced(
 	return _result, nil
 }
 
-// GetFinancedDeviceKioskRoleHolder calls getFinancedDeviceKioskRoleHolder on the remote Binder endpoint.
+// GetFinancedDeviceKioskRoleHolder invokes getFinancedDeviceKioskRoleHolder on the Binder endpoint and processes its reply.
 //
-// Example: call GetFinancedDeviceKioskRoleHolder on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetFinancedDeviceKioskRoleHolder(
 	ctx context.Context,
 	callerPackageName string,
@@ -36152,9 +36152,9 @@ func (p *DevicePolicyManagerProxy) GetFinancedDeviceKioskRoleHolder(
 	return _result, nil
 }
 
-// CalculateHasIncompatibleAccounts calls calculateHasIncompatibleAccounts on the remote Binder endpoint.
+// CalculateHasIncompatibleAccounts invokes calculateHasIncompatibleAccounts on the Binder endpoint and processes its reply.
 //
-// Example: call CalculateHasIncompatibleAccounts on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) CalculateHasIncompatibleAccounts(
 	ctx context.Context,
 ) (_err error) {
@@ -36223,9 +36223,9 @@ func (p *DevicePolicyManagerProxy) CalculateHasIncompatibleAccounts(
 	return nil
 }
 
-// SetContentProtectionPolicy calls setContentProtectionPolicy on the remote Binder endpoint.
+// SetContentProtectionPolicy invokes setContentProtectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetContentProtectionPolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetContentProtectionPolicy(
 	ctx context.Context,
 	who content.ComponentName,
@@ -36312,9 +36312,9 @@ func (p *DevicePolicyManagerProxy) SetContentProtectionPolicy(
 	return nil
 }
 
-// GetContentProtectionPolicy calls getContentProtectionPolicy on the remote Binder endpoint.
+// GetContentProtectionPolicy invokes getContentProtectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetContentProtectionPolicy on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetContentProtectionPolicy(
 	ctx context.Context,
 	who content.ComponentName,
@@ -36402,9 +36402,9 @@ func (p *DevicePolicyManagerProxy) GetContentProtectionPolicy(
 	return _result, nil
 }
 
-// GetSubscriptionIds calls getSubscriptionIds on the remote Binder endpoint.
+// GetSubscriptionIds invokes getSubscriptionIds on the Binder endpoint and processes its reply.
 //
-// Example: call GetSubscriptionIds on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetSubscriptionIds(
 	ctx context.Context,
 	callerPackageName string,
@@ -36495,9 +36495,9 @@ func (p *DevicePolicyManagerProxy) GetSubscriptionIds(
 	return _result, nil
 }
 
-// SetMaxPolicyStorageLimit calls setMaxPolicyStorageLimit on the remote Binder endpoint.
+// SetMaxPolicyStorageLimit invokes setMaxPolicyStorageLimit on the Binder endpoint and processes its reply.
 //
-// Example: call SetMaxPolicyStorageLimit on the IDevicePolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DevicePolicyManagerProxy) SetMaxPolicyStorageLimit(
 	ctx context.Context,
 	packageName string,
@@ -36574,9 +36574,9 @@ func (p *DevicePolicyManagerProxy) SetMaxPolicyStorageLimit(
 	return nil
 }
 
-// GetMaxPolicyStorageLimit calls getMaxPolicyStorageLimit on the remote Binder endpoint.
+// GetMaxPolicyStorageLimit invokes getMaxPolicyStorageLimit on the Binder endpoint and processes its reply.
 //
-// Example: call GetMaxPolicyStorageLimit on the IDevicePolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DevicePolicyManagerProxy) GetMaxPolicyStorageLimit(
 	ctx context.Context,
 	packageName string,

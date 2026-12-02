@@ -41,9 +41,9 @@ func (p *CarrierServiceProxy) AsBinder() binder.IBinder {
 
 var _ ICarrierService = (*CarrierServiceProxy)(nil)
 
-// GetCarrierConfig calls getCarrierConfig on the remote Binder endpoint.
+// GetCarrierConfig invokes getCarrierConfig on the Binder endpoint without a service reply.
 //
-// Example: call GetCarrierConfig on the ICarrierService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CarrierServiceProxy) GetCarrierConfig(
 	ctx context.Context,
 	phoneId int32,

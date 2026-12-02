@@ -52,9 +52,9 @@ func (p *MacsecPskPluginProxy) AsBinder() binder.IBinder {
 
 var _ IMacsecPskPlugin = (*MacsecPskPluginProxy)(nil)
 
-// AddTestKey calls addTestKey on the remote Binder endpoint.
+// AddTestKey invokes addTestKey on the Binder endpoint and processes its reply.
 //
-// Example: call AddTestKey on the IMacsecPskPlugin service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MacsecPskPluginProxy) AddTestKey(
 	ctx context.Context,
 	keyId []byte,
@@ -159,9 +159,9 @@ func (p *MacsecPskPluginProxy) AddTestKey(
 	return nil
 }
 
-// CalcIcv calls calcIcv on the remote Binder endpoint.
+// CalcIcv invokes calcIcv on the Binder endpoint and processes its reply.
 //
-// Example: call CalcIcv on the IMacsecPskPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MacsecPskPluginProxy) CalcIcv(
 	ctx context.Context,
 	keyId []byte,
@@ -259,9 +259,9 @@ func (p *MacsecPskPluginProxy) CalcIcv(
 	return _result, nil
 }
 
-// GenerateSak calls generateSak on the remote Binder endpoint.
+// GenerateSak invokes generateSak on the Binder endpoint and processes its reply.
 //
-// Example: call GenerateSak on the IMacsecPskPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MacsecPskPluginProxy) GenerateSak(
 	ctx context.Context,
 	keyId []byte,
@@ -363,9 +363,9 @@ func (p *MacsecPskPluginProxy) GenerateSak(
 	return _result, nil
 }
 
-// WrapSak calls wrapSak on the remote Binder endpoint.
+// WrapSak invokes wrapSak on the Binder endpoint and processes its reply.
 //
-// Example: call WrapSak on the IMacsecPskPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MacsecPskPluginProxy) WrapSak(
 	ctx context.Context,
 	keyId []byte,
@@ -463,9 +463,9 @@ func (p *MacsecPskPluginProxy) WrapSak(
 	return _result, nil
 }
 
-// UnwrapSak calls unwrapSak on the remote Binder endpoint.
+// UnwrapSak invokes unwrapSak on the Binder endpoint and processes its reply.
 //
-// Example: call UnwrapSak on the IMacsecPskPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MacsecPskPluginProxy) UnwrapSak(
 	ctx context.Context,
 	keyId []byte,

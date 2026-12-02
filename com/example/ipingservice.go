@@ -43,9 +43,9 @@ func (p *PingServiceProxy) AsBinder() binder.IBinder {
 
 var _ IPingService = (*PingServiceProxy)(nil)
 
-// Ping calls ping on the remote Binder endpoint.
+// Ping invokes ping on the Binder endpoint and processes its reply.
 //
-// Example: call Ping on the IPingService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PingServiceProxy) Ping(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -119,9 +119,9 @@ func (p *PingServiceProxy) Ping(
 	return _result, nil
 }
 
-// Echo calls echo on the remote Binder endpoint.
+// Echo invokes echo on the Binder endpoint and processes its reply.
 //
-// Example: call Echo on the IPingService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PingServiceProxy) Echo(
 	ctx context.Context,
 	message string,

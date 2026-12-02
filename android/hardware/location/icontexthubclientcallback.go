@@ -61,9 +61,9 @@ func (p *ContextHubClientCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IContextHubClientCallback = (*ContextHubClientCallbackProxy)(nil)
 
-// OnMessageFromNanoApp calls onMessageFromNanoApp on the remote Binder endpoint.
+// OnMessageFromNanoApp invokes onMessageFromNanoApp on the Binder endpoint without a service reply.
 //
-// Example: call OnMessageFromNanoApp on the IContextHubClientCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContextHubClientCallbackProxy) OnMessageFromNanoApp(
 	ctx context.Context,
 	message NanoAppMessage,
@@ -131,9 +131,9 @@ func (p *ContextHubClientCallbackProxy) OnMessageFromNanoApp(
 	return _err
 }
 
-// OnHubReset calls onHubReset on the remote Binder endpoint.
+// OnHubReset invokes onHubReset on the Binder endpoint without a service reply.
 //
-// Example: call OnHubReset on the IContextHubClientCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContextHubClientCallbackProxy) OnHubReset(
 	ctx context.Context,
 ) (_err error) {
@@ -191,9 +191,9 @@ func (p *ContextHubClientCallbackProxy) OnHubReset(
 	return _err
 }
 
-// OnNanoAppAborted calls onNanoAppAborted on the remote Binder endpoint.
+// OnNanoAppAborted invokes onNanoAppAborted on the Binder endpoint without a service reply.
 //
-// Example: call OnNanoAppAborted on the IContextHubClientCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContextHubClientCallbackProxy) OnNanoAppAborted(
 	ctx context.Context,
 	nanoAppId int64,
@@ -259,9 +259,9 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppAborted(
 	return _err
 }
 
-// OnNanoAppLoaded calls onNanoAppLoaded on the remote Binder endpoint.
+// OnNanoAppLoaded invokes onNanoAppLoaded on the Binder endpoint without a service reply.
 //
-// Example: call OnNanoAppLoaded on the IContextHubClientCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContextHubClientCallbackProxy) OnNanoAppLoaded(
 	ctx context.Context,
 	nanoAppId int64,
@@ -323,9 +323,9 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppLoaded(
 	return _err
 }
 
-// OnNanoAppUnloaded calls onNanoAppUnloaded on the remote Binder endpoint.
+// OnNanoAppUnloaded invokes onNanoAppUnloaded on the Binder endpoint without a service reply.
 //
-// Example: call OnNanoAppUnloaded on the IContextHubClientCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContextHubClientCallbackProxy) OnNanoAppUnloaded(
 	ctx context.Context,
 	nanoAppId int64,
@@ -387,9 +387,9 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppUnloaded(
 	return _err
 }
 
-// OnNanoAppEnabled calls onNanoAppEnabled on the remote Binder endpoint.
+// OnNanoAppEnabled invokes onNanoAppEnabled on the Binder endpoint without a service reply.
 //
-// Example: call OnNanoAppEnabled on the IContextHubClientCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContextHubClientCallbackProxy) OnNanoAppEnabled(
 	ctx context.Context,
 	nanoAppId int64,
@@ -451,9 +451,9 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppEnabled(
 	return _err
 }
 
-// OnNanoAppDisabled calls onNanoAppDisabled on the remote Binder endpoint.
+// OnNanoAppDisabled invokes onNanoAppDisabled on the Binder endpoint without a service reply.
 //
-// Example: call OnNanoAppDisabled on the IContextHubClientCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContextHubClientCallbackProxy) OnNanoAppDisabled(
 	ctx context.Context,
 	nanoAppId int64,
@@ -515,9 +515,9 @@ func (p *ContextHubClientCallbackProxy) OnNanoAppDisabled(
 	return _err
 }
 
-// OnClientAuthorizationChanged calls onClientAuthorizationChanged on the remote Binder endpoint.
+// OnClientAuthorizationChanged invokes onClientAuthorizationChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnClientAuthorizationChanged on the IContextHubClientCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContextHubClientCallbackProxy) OnClientAuthorizationChanged(
 	ctx context.Context,
 	nanoAppId int64,

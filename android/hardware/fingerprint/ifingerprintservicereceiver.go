@@ -70,9 +70,9 @@ func (p *FingerprintServiceReceiverProxy) AsBinder() binder.IBinder {
 
 var _ IFingerprintServiceReceiver = (*FingerprintServiceReceiverProxy)(nil)
 
-// OnEnrollResult calls onEnrollResult on the remote Binder endpoint.
+// OnEnrollResult invokes onEnrollResult on the Binder endpoint without a service reply.
 //
-// Example: call OnEnrollResult on the IFingerprintServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FingerprintServiceReceiverProxy) OnEnrollResult(
 	ctx context.Context,
 	fp Fingerprint,
@@ -144,9 +144,9 @@ func (p *FingerprintServiceReceiverProxy) OnEnrollResult(
 	return _err
 }
 
-// OnAcquired calls onAcquired on the remote Binder endpoint.
+// OnAcquired invokes onAcquired on the Binder endpoint without a service reply.
 //
-// Example: call OnAcquired on the IFingerprintServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FingerprintServiceReceiverProxy) OnAcquired(
 	ctx context.Context,
 	acquiredInfo int32,
@@ -212,9 +212,9 @@ func (p *FingerprintServiceReceiverProxy) OnAcquired(
 	return _err
 }
 
-// OnAuthenticationSucceeded calls onAuthenticationSucceeded on the remote Binder endpoint.
+// OnAuthenticationSucceeded invokes onAuthenticationSucceeded on the Binder endpoint without a service reply.
 //
-// Example: call OnAuthenticationSucceeded on the IFingerprintServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FingerprintServiceReceiverProxy) OnAuthenticationSucceeded(
 	ctx context.Context,
 	fp Fingerprint,
@@ -290,9 +290,9 @@ func (p *FingerprintServiceReceiverProxy) OnAuthenticationSucceeded(
 	return _err
 }
 
-// OnFingerprintDetected calls onFingerprintDetected on the remote Binder endpoint.
+// OnFingerprintDetected invokes onFingerprintDetected on the Binder endpoint without a service reply.
 //
-// Example: call OnFingerprintDetected on the IFingerprintServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FingerprintServiceReceiverProxy) OnFingerprintDetected(
 	ctx context.Context,
 	sensorId int32,
@@ -362,9 +362,9 @@ func (p *FingerprintServiceReceiverProxy) OnFingerprintDetected(
 	return _err
 }
 
-// OnAuthenticationFailed calls onAuthenticationFailed on the remote Binder endpoint.
+// OnAuthenticationFailed invokes onAuthenticationFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnAuthenticationFailed on the IFingerprintServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FingerprintServiceReceiverProxy) OnAuthenticationFailed(
 	ctx context.Context,
 ) (_err error) {
@@ -422,9 +422,9 @@ func (p *FingerprintServiceReceiverProxy) OnAuthenticationFailed(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IFingerprintServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FingerprintServiceReceiverProxy) OnError(
 	ctx context.Context,
 	error_ int32,
@@ -490,9 +490,9 @@ func (p *FingerprintServiceReceiverProxy) OnError(
 	return _err
 }
 
-// OnRemoved calls onRemoved on the remote Binder endpoint.
+// OnRemoved invokes onRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnRemoved on the IFingerprintServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FingerprintServiceReceiverProxy) OnRemoved(
 	ctx context.Context,
 	fp Fingerprint,
@@ -564,9 +564,9 @@ func (p *FingerprintServiceReceiverProxy) OnRemoved(
 	return _err
 }
 
-// OnChallengeGenerated calls onChallengeGenerated on the remote Binder endpoint.
+// OnChallengeGenerated invokes onChallengeGenerated on the Binder endpoint without a service reply.
 //
-// Example: call OnChallengeGenerated on the IFingerprintServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FingerprintServiceReceiverProxy) OnChallengeGenerated(
 	ctx context.Context,
 	sensorId int32,
@@ -636,9 +636,9 @@ func (p *FingerprintServiceReceiverProxy) OnChallengeGenerated(
 	return _err
 }
 
-// OnUdfpsPointerDown calls onUdfpsPointerDown on the remote Binder endpoint.
+// OnUdfpsPointerDown invokes onUdfpsPointerDown on the Binder endpoint without a service reply.
 //
-// Example: call OnUdfpsPointerDown on the IFingerprintServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FingerprintServiceReceiverProxy) OnUdfpsPointerDown(
 	ctx context.Context,
 	sensorId int32,
@@ -700,9 +700,9 @@ func (p *FingerprintServiceReceiverProxy) OnUdfpsPointerDown(
 	return _err
 }
 
-// OnUdfpsPointerUp calls onUdfpsPointerUp on the remote Binder endpoint.
+// OnUdfpsPointerUp invokes onUdfpsPointerUp on the Binder endpoint without a service reply.
 //
-// Example: call OnUdfpsPointerUp on the IFingerprintServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FingerprintServiceReceiverProxy) OnUdfpsPointerUp(
 	ctx context.Context,
 	sensorId int32,
@@ -764,9 +764,9 @@ func (p *FingerprintServiceReceiverProxy) OnUdfpsPointerUp(
 	return _err
 }
 
-// OnUdfpsOverlayShown calls onUdfpsOverlayShown on the remote Binder endpoint.
+// OnUdfpsOverlayShown invokes onUdfpsOverlayShown on the Binder endpoint without a service reply.
 //
-// Example: call OnUdfpsOverlayShown on the IFingerprintServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FingerprintServiceReceiverProxy) OnUdfpsOverlayShown(
 	ctx context.Context,
 ) (_err error) {

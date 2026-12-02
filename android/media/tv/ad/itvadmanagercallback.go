@@ -46,9 +46,9 @@ func (p *TvAdManagerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITvAdManagerCallback = (*TvAdManagerCallbackProxy)(nil)
 
-// OnAdServiceAdded calls onAdServiceAdded on the remote Binder endpoint.
+// OnAdServiceAdded invokes onAdServiceAdded on the Binder endpoint without a service reply.
 //
-// Example: call OnAdServiceAdded on the ITvAdManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdManagerCallbackProxy) OnAdServiceAdded(
 	ctx context.Context,
 	serviceId string,
@@ -110,9 +110,9 @@ func (p *TvAdManagerCallbackProxy) OnAdServiceAdded(
 	return _err
 }
 
-// OnAdServiceRemoved calls onAdServiceRemoved on the remote Binder endpoint.
+// OnAdServiceRemoved invokes onAdServiceRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnAdServiceRemoved on the ITvAdManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdManagerCallbackProxy) OnAdServiceRemoved(
 	ctx context.Context,
 	serviceId string,
@@ -174,9 +174,9 @@ func (p *TvAdManagerCallbackProxy) OnAdServiceRemoved(
 	return _err
 }
 
-// OnAdServiceUpdated calls onAdServiceUpdated on the remote Binder endpoint.
+// OnAdServiceUpdated invokes onAdServiceUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnAdServiceUpdated on the ITvAdManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdManagerCallbackProxy) OnAdServiceUpdated(
 	ctx context.Context,
 	serviceId string,

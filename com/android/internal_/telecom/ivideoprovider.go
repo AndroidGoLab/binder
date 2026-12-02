@@ -76,9 +76,9 @@ func (p *VideoProviderProxy) AsBinder() binder.IBinder {
 
 var _ IVideoProvider = (*VideoProviderProxy)(nil)
 
-// AddVideoCallback calls addVideoCallback on the remote Binder endpoint.
+// AddVideoCallback invokes addVideoCallback on the Binder endpoint without a service reply.
 //
-// Example: call AddVideoCallback on the IVideoProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VideoProviderProxy) AddVideoCallback(
 	ctx context.Context,
 	videoCallbackBinder binder.IBinder,
@@ -144,9 +144,9 @@ func (p *VideoProviderProxy) AddVideoCallback(
 	return _err
 }
 
-// RemoveVideoCallback calls removeVideoCallback on the remote Binder endpoint.
+// RemoveVideoCallback invokes removeVideoCallback on the Binder endpoint without a service reply.
 //
-// Example: call RemoveVideoCallback on the IVideoProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VideoProviderProxy) RemoveVideoCallback(
 	ctx context.Context,
 	videoCallbackBinder binder.IBinder,
@@ -212,9 +212,9 @@ func (p *VideoProviderProxy) RemoveVideoCallback(
 	return _err
 }
 
-// SetCamera calls setCamera on the remote Binder endpoint.
+// SetCamera invokes setCamera on the Binder endpoint without a service reply.
 //
-// Example: call SetCamera on the IVideoProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VideoProviderProxy) SetCamera(
 	ctx context.Context,
 	cameraId string,
@@ -284,9 +284,9 @@ func (p *VideoProviderProxy) SetCamera(
 	return _err
 }
 
-// SetPreviewSurface calls setPreviewSurface on the remote Binder endpoint.
+// SetPreviewSurface invokes setPreviewSurface on the Binder endpoint without a service reply.
 //
-// Example: call SetPreviewSurface on the IVideoProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VideoProviderProxy) SetPreviewSurface(
 	ctx context.Context,
 	surface view.Surface,
@@ -354,9 +354,9 @@ func (p *VideoProviderProxy) SetPreviewSurface(
 	return _err
 }
 
-// SetDisplaySurface calls setDisplaySurface on the remote Binder endpoint.
+// SetDisplaySurface invokes setDisplaySurface on the Binder endpoint without a service reply.
 //
-// Example: call SetDisplaySurface on the IVideoProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VideoProviderProxy) SetDisplaySurface(
 	ctx context.Context,
 	surface view.Surface,
@@ -424,9 +424,9 @@ func (p *VideoProviderProxy) SetDisplaySurface(
 	return _err
 }
 
-// SetDeviceOrientation calls setDeviceOrientation on the remote Binder endpoint.
+// SetDeviceOrientation invokes setDeviceOrientation on the Binder endpoint without a service reply.
 //
-// Example: call SetDeviceOrientation on the IVideoProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VideoProviderProxy) SetDeviceOrientation(
 	ctx context.Context,
 	rotation int32,
@@ -488,9 +488,9 @@ func (p *VideoProviderProxy) SetDeviceOrientation(
 	return _err
 }
 
-// SetZoom calls setZoom on the remote Binder endpoint.
+// SetZoom invokes setZoom on the Binder endpoint without a service reply.
 //
-// Example: call SetZoom on the IVideoProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VideoProviderProxy) SetZoom(
 	ctx context.Context,
 	value float32,
@@ -552,9 +552,9 @@ func (p *VideoProviderProxy) SetZoom(
 	return _err
 }
 
-// SendSessionModifyRequest calls sendSessionModifyRequest on the remote Binder endpoint.
+// SendSessionModifyRequest invokes sendSessionModifyRequest on the Binder endpoint without a service reply.
 //
-// Example: call SendSessionModifyRequest on the IVideoProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VideoProviderProxy) SendSessionModifyRequest(
 	ctx context.Context,
 	fromProfile androidTelecom.VideoProfile,
@@ -632,9 +632,9 @@ func (p *VideoProviderProxy) SendSessionModifyRequest(
 	return _err
 }
 
-// SendSessionModifyResponse calls sendSessionModifyResponse on the remote Binder endpoint.
+// SendSessionModifyResponse invokes sendSessionModifyResponse on the Binder endpoint without a service reply.
 //
-// Example: call SendSessionModifyResponse on the IVideoProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VideoProviderProxy) SendSessionModifyResponse(
 	ctx context.Context,
 	responseProfile androidTelecom.VideoProfile,
@@ -702,9 +702,9 @@ func (p *VideoProviderProxy) SendSessionModifyResponse(
 	return _err
 }
 
-// RequestCameraCapabilities calls requestCameraCapabilities on the remote Binder endpoint.
+// RequestCameraCapabilities invokes requestCameraCapabilities on the Binder endpoint without a service reply.
 //
-// Example: call RequestCameraCapabilities on the IVideoProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VideoProviderProxy) RequestCameraCapabilities(
 	ctx context.Context,
 ) (_err error) {
@@ -762,9 +762,9 @@ func (p *VideoProviderProxy) RequestCameraCapabilities(
 	return _err
 }
 
-// RequestCallDataUsage calls requestCallDataUsage on the remote Binder endpoint.
+// RequestCallDataUsage invokes requestCallDataUsage on the Binder endpoint without a service reply.
 //
-// Example: call RequestCallDataUsage on the IVideoProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VideoProviderProxy) RequestCallDataUsage(
 	ctx context.Context,
 ) (_err error) {
@@ -822,9 +822,9 @@ func (p *VideoProviderProxy) RequestCallDataUsage(
 	return _err
 }
 
-// SetPauseImage calls setPauseImage on the remote Binder endpoint.
+// SetPauseImage invokes setPauseImage on the Binder endpoint without a service reply.
 //
-// Example: call SetPauseImage on the IVideoProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VideoProviderProxy) SetPauseImage(
 	ctx context.Context,
 	uri net.Uri,

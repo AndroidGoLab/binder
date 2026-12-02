@@ -50,9 +50,9 @@ func (p *LocationProviderProxy) AsBinder() binder.IBinder {
 
 var _ ILocationProvider = (*LocationProviderProxy)(nil)
 
-// SetLocationProviderManager calls setLocationProviderManager on the remote Binder endpoint.
+// SetLocationProviderManager invokes setLocationProviderManager on the Binder endpoint without a service reply.
 //
-// Example: call SetLocationProviderManager on the ILocationProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LocationProviderProxy) SetLocationProviderManager(
 	ctx context.Context,
 	manager ILocationProviderManager,
@@ -118,9 +118,9 @@ func (p *LocationProviderProxy) SetLocationProviderManager(
 	return _err
 }
 
-// SetRequest calls setRequest on the remote Binder endpoint.
+// SetRequest invokes setRequest on the Binder endpoint without a service reply.
 //
-// Example: call SetRequest on the ILocationProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LocationProviderProxy) SetRequest(
 	ctx context.Context,
 	request ProviderRequest,
@@ -188,9 +188,9 @@ func (p *LocationProviderProxy) SetRequest(
 	return _err
 }
 
-// Flush calls flush on the remote Binder endpoint.
+// Flush invokes flush on the Binder endpoint without a service reply.
 //
-// Example: call Flush on the ILocationProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LocationProviderProxy) Flush(
 	ctx context.Context,
 ) (_err error) {
@@ -248,9 +248,9 @@ func (p *LocationProviderProxy) Flush(
 	return _err
 }
 
-// SendExtraCommand calls sendExtraCommand on the remote Binder endpoint.
+// SendExtraCommand invokes sendExtraCommand on the Binder endpoint without a service reply.
 //
-// Example: call SendExtraCommand on the ILocationProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LocationProviderProxy) SendExtraCommand(
 	ctx context.Context,
 	command string,

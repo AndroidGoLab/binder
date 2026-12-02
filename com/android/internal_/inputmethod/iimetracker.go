@@ -59,9 +59,9 @@ func (p *ImeTrackerProxy) AsBinder() binder.IBinder {
 
 var _ IImeTracker = (*ImeTrackerProxy)(nil)
 
-// OnStart calls onStart on the remote Binder endpoint.
+// OnStart invokes onStart on the Binder endpoint and processes its reply.
 //
-// Example: call OnStart on the IImeTracker service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImeTrackerProxy) OnStart(
 	ctx context.Context,
 	tag string,
@@ -164,9 +164,9 @@ func (p *ImeTrackerProxy) OnStart(
 	return _result, nil
 }
 
-// OnProgress calls onProgress on the remote Binder endpoint.
+// OnProgress invokes onProgress on the Binder endpoint without a service reply.
 //
-// Example: call OnProgress on the IImeTracker service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImeTrackerProxy) OnProgress(
 	ctx context.Context,
 	binder_ binder.IBinder,
@@ -236,9 +236,9 @@ func (p *ImeTrackerProxy) OnProgress(
 	return _err
 }
 
-// OnFailed calls onFailed on the remote Binder endpoint.
+// OnFailed invokes onFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnFailed on the IImeTracker service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImeTrackerProxy) OnFailed(
 	ctx context.Context,
 	statsToken viewInputmethod.ImeTrackerToken,
@@ -310,9 +310,9 @@ func (p *ImeTrackerProxy) OnFailed(
 	return _err
 }
 
-// OnCancelled calls onCancelled on the remote Binder endpoint.
+// OnCancelled invokes onCancelled on the Binder endpoint without a service reply.
 //
-// Example: call OnCancelled on the IImeTracker service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImeTrackerProxy) OnCancelled(
 	ctx context.Context,
 	statsToken viewInputmethod.ImeTrackerToken,
@@ -384,9 +384,9 @@ func (p *ImeTrackerProxy) OnCancelled(
 	return _err
 }
 
-// OnShown calls onShown on the remote Binder endpoint.
+// OnShown invokes onShown on the Binder endpoint without a service reply.
 //
-// Example: call OnShown on the IImeTracker service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImeTrackerProxy) OnShown(
 	ctx context.Context,
 	statsToken viewInputmethod.ImeTrackerToken,
@@ -454,9 +454,9 @@ func (p *ImeTrackerProxy) OnShown(
 	return _err
 }
 
-// OnHidden calls onHidden on the remote Binder endpoint.
+// OnHidden invokes onHidden on the Binder endpoint without a service reply.
 //
-// Example: call OnHidden on the IImeTracker service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImeTrackerProxy) OnHidden(
 	ctx context.Context,
 	statsToken viewInputmethod.ImeTrackerToken,
@@ -524,9 +524,9 @@ func (p *ImeTrackerProxy) OnHidden(
 	return _err
 }
 
-// HasPendingImeVisibilityRequests calls hasPendingImeVisibilityRequests on the remote Binder endpoint.
+// HasPendingImeVisibilityRequests invokes hasPendingImeVisibilityRequests on the Binder endpoint and processes its reply.
 //
-// Example: call HasPendingImeVisibilityRequests on the IImeTracker service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImeTrackerProxy) HasPendingImeVisibilityRequests(
 	ctx context.Context,
 ) (_result bool, _err error) {

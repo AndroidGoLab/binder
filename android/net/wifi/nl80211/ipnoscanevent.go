@@ -43,9 +43,9 @@ func (p *PnoScanEventProxy) AsBinder() binder.IBinder {
 
 var _ IPnoScanEvent = (*PnoScanEventProxy)(nil)
 
-// OnPnoNetworkFound calls OnPnoNetworkFound on the remote Binder endpoint.
+// OnPnoNetworkFound invokes OnPnoNetworkFound on the Binder endpoint without a service reply.
 //
-// Example: call OnPnoNetworkFound on the IPnoScanEvent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PnoScanEventProxy) OnPnoNetworkFound(
 	ctx context.Context,
 ) (_err error) {
@@ -103,9 +103,9 @@ func (p *PnoScanEventProxy) OnPnoNetworkFound(
 	return _err
 }
 
-// OnPnoScanFailed calls OnPnoScanFailed on the remote Binder endpoint.
+// OnPnoScanFailed invokes OnPnoScanFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnPnoScanFailed on the IPnoScanEvent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PnoScanEventProxy) OnPnoScanFailed(
 	ctx context.Context,
 ) (_err error) {

@@ -88,9 +88,9 @@ func (p *ServiceManagerProxy) AsBinder() binder.IBinder {
 
 var _ IServiceManager = (*ServiceManagerProxy)(nil)
 
-// GetService calls getService on the remote Binder endpoint.
+// GetService invokes getService on the Binder endpoint and processes its reply.
 //
-// Example: call GetService on the IServiceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ServiceManagerProxy) GetService(
 	ctx context.Context,
 	name string,
@@ -177,9 +177,9 @@ func (p *ServiceManagerProxy) GetService(
 	return _result, nil
 }
 
-// CheckService calls checkService on the remote Binder endpoint.
+// CheckService invokes checkService on the Binder endpoint and processes its reply.
 //
-// Example: call CheckService on the IServiceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ServiceManagerProxy) CheckService(
 	ctx context.Context,
 	name string,
@@ -266,9 +266,9 @@ func (p *ServiceManagerProxy) CheckService(
 	return _result, nil
 }
 
-// AddService calls addService on the remote Binder endpoint.
+// AddService invokes addService on the Binder endpoint and processes its reply.
 //
-// Example: call AddService on the IServiceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ServiceManagerProxy) AddService(
 	ctx context.Context,
 	name string,
@@ -365,9 +365,9 @@ func (p *ServiceManagerProxy) AddService(
 	return nil
 }
 
-// ListServices calls listServices on the remote Binder endpoint.
+// ListServices invokes listServices on the Binder endpoint and processes its reply.
 //
-// Example: call ListServices on the IServiceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ServiceManagerProxy) ListServices(
 	ctx context.Context,
 	dumpPriority int32,
@@ -458,9 +458,9 @@ func (p *ServiceManagerProxy) ListServices(
 	return _result, nil
 }
 
-// RegisterForNotifications calls registerForNotifications on the remote Binder endpoint.
+// RegisterForNotifications invokes registerForNotifications on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterForNotifications on the IServiceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ServiceManagerProxy) RegisterForNotifications(
 	ctx context.Context,
 	name string,
@@ -549,9 +549,9 @@ func (p *ServiceManagerProxy) RegisterForNotifications(
 	return nil
 }
 
-// UnregisterForNotifications calls unregisterForNotifications on the remote Binder endpoint.
+// UnregisterForNotifications invokes unregisterForNotifications on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterForNotifications on the IServiceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ServiceManagerProxy) UnregisterForNotifications(
 	ctx context.Context,
 	name string,
@@ -640,9 +640,9 @@ func (p *ServiceManagerProxy) UnregisterForNotifications(
 	return nil
 }
 
-// IsDeclared calls isDeclared on the remote Binder endpoint.
+// IsDeclared invokes isDeclared on the Binder endpoint and processes its reply.
 //
-// Example: call IsDeclared on the IServiceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ServiceManagerProxy) IsDeclared(
 	ctx context.Context,
 	name string,
@@ -720,9 +720,9 @@ func (p *ServiceManagerProxy) IsDeclared(
 	return _result, nil
 }
 
-// GetDeclaredInstances calls getDeclaredInstances on the remote Binder endpoint.
+// GetDeclaredInstances invokes getDeclaredInstances on the Binder endpoint and processes its reply.
 //
-// Example: call GetDeclaredInstances on the IServiceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ServiceManagerProxy) GetDeclaredInstances(
 	ctx context.Context,
 	iface string,
@@ -813,9 +813,9 @@ func (p *ServiceManagerProxy) GetDeclaredInstances(
 	return _result, nil
 }
 
-// UpdatableViaApex calls updatableViaApex on the remote Binder endpoint.
+// UpdatableViaApex invokes updatableViaApex on the Binder endpoint and processes its reply.
 //
-// Example: call UpdatableViaApex on the IServiceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ServiceManagerProxy) UpdatableViaApex(
 	ctx context.Context,
 	name string,
@@ -893,9 +893,9 @@ func (p *ServiceManagerProxy) UpdatableViaApex(
 	return _result, nil
 }
 
-// GetUpdatableNames calls getUpdatableNames on the remote Binder endpoint.
+// GetUpdatableNames invokes getUpdatableNames on the Binder endpoint and processes its reply.
 //
-// Example: call GetUpdatableNames on the IServiceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ServiceManagerProxy) GetUpdatableNames(
 	ctx context.Context,
 	apexName string,
@@ -986,9 +986,9 @@ func (p *ServiceManagerProxy) GetUpdatableNames(
 	return _result, nil
 }
 
-// GetConnectionInfo calls getConnectionInfo on the remote Binder endpoint.
+// GetConnectionInfo invokes getConnectionInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectionInfo on the IServiceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ServiceManagerProxy) GetConnectionInfo(
 	ctx context.Context,
 	name string,
@@ -1071,9 +1071,9 @@ func (p *ServiceManagerProxy) GetConnectionInfo(
 	return _result, nil
 }
 
-// RegisterClientCallback calls registerClientCallback on the remote Binder endpoint.
+// RegisterClientCallback invokes registerClientCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterClientCallback on the IServiceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ServiceManagerProxy) RegisterClientCallback(
 	ctx context.Context,
 	name string,
@@ -1170,9 +1170,9 @@ func (p *ServiceManagerProxy) RegisterClientCallback(
 	return nil
 }
 
-// TryUnregisterService calls tryUnregisterService on the remote Binder endpoint.
+// TryUnregisterService invokes tryUnregisterService on the Binder endpoint and processes its reply.
 //
-// Example: call TryUnregisterService on the IServiceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ServiceManagerProxy) TryUnregisterService(
 	ctx context.Context,
 	name string,
@@ -1261,9 +1261,9 @@ func (p *ServiceManagerProxy) TryUnregisterService(
 	return nil
 }
 
-// GetServiceDebugInfo calls getServiceDebugInfo on the remote Binder endpoint.
+// GetServiceDebugInfo invokes getServiceDebugInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetServiceDebugInfo on the IServiceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ServiceManagerProxy) GetServiceDebugInfo(
 	ctx context.Context,
 ) (_result []ServiceDebugInfo, _err error) {

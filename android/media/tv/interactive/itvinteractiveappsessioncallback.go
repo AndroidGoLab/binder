@@ -134,9 +134,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITvInteractiveAppSessionCallback = (*TvInteractiveAppSessionCallbackProxy)(nil)
 
-// OnSessionCreated calls onSessionCreated on the remote Binder endpoint.
+// OnSessionCreated invokes onSessionCreated on the Binder endpoint without a service reply.
 //
-// Example: call OnSessionCreated on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnSessionCreated(
 	ctx context.Context,
 	session ITvInteractiveAppSession,
@@ -202,9 +202,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnSessionCreated(
 	return _err
 }
 
-// OnLayoutSurface calls onLayoutSurface on the remote Binder endpoint.
+// OnLayoutSurface invokes onLayoutSurface on the Binder endpoint without a service reply.
 //
-// Example: call OnLayoutSurface on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnLayoutSurface(
 	ctx context.Context,
 	left int32,
@@ -278,9 +278,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnLayoutSurface(
 	return _err
 }
 
-// OnBroadcastInfoRequest calls onBroadcastInfoRequest on the remote Binder endpoint.
+// OnBroadcastInfoRequest invokes onBroadcastInfoRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnBroadcastInfoRequest on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnBroadcastInfoRequest(
 	ctx context.Context,
 	request tv.BroadcastInfoRequest,
@@ -348,9 +348,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnBroadcastInfoRequest(
 	return _err
 }
 
-// OnRemoveBroadcastInfo calls onRemoveBroadcastInfo on the remote Binder endpoint.
+// OnRemoveBroadcastInfo invokes onRemoveBroadcastInfo on the Binder endpoint without a service reply.
 //
-// Example: call OnRemoveBroadcastInfo on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnRemoveBroadcastInfo(
 	ctx context.Context,
 	id int32,
@@ -412,9 +412,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnRemoveBroadcastInfo(
 	return _err
 }
 
-// OnSessionStateChanged calls onSessionStateChanged on the remote Binder endpoint.
+// OnSessionStateChanged invokes onSessionStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSessionStateChanged on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnSessionStateChanged(
 	ctx context.Context,
 	state int32,
@@ -480,9 +480,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnSessionStateChanged(
 	return _err
 }
 
-// OnBiInteractiveAppCreated calls onBiInteractiveAppCreated on the remote Binder endpoint.
+// OnBiInteractiveAppCreated invokes onBiInteractiveAppCreated on the Binder endpoint without a service reply.
 //
-// Example: call OnBiInteractiveAppCreated on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnBiInteractiveAppCreated(
 	ctx context.Context,
 	biIAppUri net.Uri,
@@ -554,9 +554,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnBiInteractiveAppCreated(
 	return _err
 }
 
-// OnTeletextAppStateChanged calls onTeletextAppStateChanged on the remote Binder endpoint.
+// OnTeletextAppStateChanged invokes onTeletextAppStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTeletextAppStateChanged on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnTeletextAppStateChanged(
 	ctx context.Context,
 	state int32,
@@ -618,9 +618,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnTeletextAppStateChanged(
 	return _err
 }
 
-// OnAdBufferReady calls onAdBufferReady on the remote Binder endpoint.
+// OnAdBufferReady invokes onAdBufferReady on the Binder endpoint without a service reply.
 //
-// Example: call OnAdBufferReady on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnAdBufferReady(
 	ctx context.Context,
 	buffer tv.AdBuffer,
@@ -688,9 +688,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnAdBufferReady(
 	return _err
 }
 
-// OnCommandRequest calls onCommandRequest on the remote Binder endpoint.
+// OnCommandRequest invokes onCommandRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnCommandRequest on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnCommandRequest(
 	ctx context.Context,
 	cmdType string,
@@ -762,9 +762,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnCommandRequest(
 	return _err
 }
 
-// OnTimeShiftCommandRequest calls onTimeShiftCommandRequest on the remote Binder endpoint.
+// OnTimeShiftCommandRequest invokes onTimeShiftCommandRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnTimeShiftCommandRequest on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnTimeShiftCommandRequest(
 	ctx context.Context,
 	cmdType string,
@@ -836,9 +836,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnTimeShiftCommandRequest(
 	return _err
 }
 
-// OnSetVideoBounds calls onSetVideoBounds on the remote Binder endpoint.
+// OnSetVideoBounds invokes onSetVideoBounds on the Binder endpoint without a service reply.
 //
-// Example: call OnSetVideoBounds on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnSetVideoBounds(
 	ctx context.Context,
 	rect graphics.Rect,
@@ -906,9 +906,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnSetVideoBounds(
 	return _err
 }
 
-// OnRequestCurrentVideoBounds calls onRequestCurrentVideoBounds on the remote Binder endpoint.
+// OnRequestCurrentVideoBounds invokes onRequestCurrentVideoBounds on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestCurrentVideoBounds on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnRequestCurrentVideoBounds(
 	ctx context.Context,
 ) (_err error) {
@@ -966,9 +966,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnRequestCurrentVideoBounds(
 	return _err
 }
 
-// OnRequestCurrentChannelUri calls onRequestCurrentChannelUri on the remote Binder endpoint.
+// OnRequestCurrentChannelUri invokes onRequestCurrentChannelUri on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestCurrentChannelUri on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnRequestCurrentChannelUri(
 	ctx context.Context,
 ) (_err error) {
@@ -1026,9 +1026,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnRequestCurrentChannelUri(
 	return _err
 }
 
-// OnRequestCurrentChannelLcn calls onRequestCurrentChannelLcn on the remote Binder endpoint.
+// OnRequestCurrentChannelLcn invokes onRequestCurrentChannelLcn on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestCurrentChannelLcn on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnRequestCurrentChannelLcn(
 	ctx context.Context,
 ) (_err error) {
@@ -1086,9 +1086,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnRequestCurrentChannelLcn(
 	return _err
 }
 
-// OnRequestStreamVolume calls onRequestStreamVolume on the remote Binder endpoint.
+// OnRequestStreamVolume invokes onRequestStreamVolume on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestStreamVolume on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnRequestStreamVolume(
 	ctx context.Context,
 ) (_err error) {
@@ -1146,9 +1146,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnRequestStreamVolume(
 	return _err
 }
 
-// OnRequestTrackInfoList calls onRequestTrackInfoList on the remote Binder endpoint.
+// OnRequestTrackInfoList invokes onRequestTrackInfoList on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestTrackInfoList on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnRequestTrackInfoList(
 	ctx context.Context,
 ) (_err error) {
@@ -1206,9 +1206,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnRequestTrackInfoList(
 	return _err
 }
 
-// OnRequestCurrentTvInputId calls onRequestCurrentTvInputId on the remote Binder endpoint.
+// OnRequestCurrentTvInputId invokes onRequestCurrentTvInputId on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestCurrentTvInputId on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnRequestCurrentTvInputId(
 	ctx context.Context,
 ) (_err error) {
@@ -1266,9 +1266,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnRequestCurrentTvInputId(
 	return _err
 }
 
-// OnRequestTimeShiftMode calls onRequestTimeShiftMode on the remote Binder endpoint.
+// OnRequestTimeShiftMode invokes onRequestTimeShiftMode on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestTimeShiftMode on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnRequestTimeShiftMode(
 	ctx context.Context,
 ) (_err error) {
@@ -1326,9 +1326,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnRequestTimeShiftMode(
 	return _err
 }
 
-// OnRequestAvailableSpeeds calls onRequestAvailableSpeeds on the remote Binder endpoint.
+// OnRequestAvailableSpeeds invokes onRequestAvailableSpeeds on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestAvailableSpeeds on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnRequestAvailableSpeeds(
 	ctx context.Context,
 ) (_err error) {
@@ -1386,9 +1386,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnRequestAvailableSpeeds(
 	return _err
 }
 
-// OnRequestSelectedTrackInfo calls onRequestSelectedTrackInfo on the remote Binder endpoint.
+// OnRequestSelectedTrackInfo invokes onRequestSelectedTrackInfo on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestSelectedTrackInfo on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnRequestSelectedTrackInfo(
 	ctx context.Context,
 ) (_err error) {
@@ -1446,9 +1446,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnRequestSelectedTrackInfo(
 	return _err
 }
 
-// OnRequestStartRecording calls onRequestStartRecording on the remote Binder endpoint.
+// OnRequestStartRecording invokes onRequestStartRecording on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestStartRecording on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnRequestStartRecording(
 	ctx context.Context,
 	requestId string,
@@ -1520,9 +1520,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnRequestStartRecording(
 	return _err
 }
 
-// OnRequestStopRecording calls onRequestStopRecording on the remote Binder endpoint.
+// OnRequestStopRecording invokes onRequestStopRecording on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestStopRecording on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnRequestStopRecording(
 	ctx context.Context,
 	recordingId string,
@@ -1584,9 +1584,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnRequestStopRecording(
 	return _err
 }
 
-// OnRequestScheduleRecording calls onRequestScheduleRecording on the remote Binder endpoint.
+// OnRequestScheduleRecording invokes onRequestScheduleRecording on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestScheduleRecording on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnRequestScheduleRecording(
 	ctx context.Context,
 	requestId string,
@@ -1682,9 +1682,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnRequestScheduleRecording(
 	return _err
 }
 
-// OnRequestScheduleRecording2 calls onRequestScheduleRecording2 on the remote Binder endpoint.
+// OnRequestScheduleRecording2 invokes onRequestScheduleRecording2 on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestScheduleRecording2 on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnRequestScheduleRecording2(
 	ctx context.Context,
 	requestId string,
@@ -1782,9 +1782,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnRequestScheduleRecording2(
 	return _err
 }
 
-// OnSetTvRecordingInfo calls onSetTvRecordingInfo on the remote Binder endpoint.
+// OnSetTvRecordingInfo invokes onSetTvRecordingInfo on the Binder endpoint without a service reply.
 //
-// Example: call OnSetTvRecordingInfo on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnSetTvRecordingInfo(
 	ctx context.Context,
 	recordingId string,
@@ -1856,9 +1856,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnSetTvRecordingInfo(
 	return _err
 }
 
-// OnRequestTvRecordingInfo calls onRequestTvRecordingInfo on the remote Binder endpoint.
+// OnRequestTvRecordingInfo invokes onRequestTvRecordingInfo on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestTvRecordingInfo on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnRequestTvRecordingInfo(
 	ctx context.Context,
 	recordingId string,
@@ -1920,9 +1920,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnRequestTvRecordingInfo(
 	return _err
 }
 
-// OnRequestTvRecordingInfoList calls onRequestTvRecordingInfoList on the remote Binder endpoint.
+// OnRequestTvRecordingInfoList invokes onRequestTvRecordingInfoList on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestTvRecordingInfoList on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnRequestTvRecordingInfoList(
 	ctx context.Context,
 	type_ int32,
@@ -1984,9 +1984,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnRequestTvRecordingInfoList(
 	return _err
 }
 
-// OnRequestSigning calls onRequestSigning on the remote Binder endpoint.
+// OnRequestSigning invokes onRequestSigning on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestSigning on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnRequestSigning(
 	ctx context.Context,
 	id string,
@@ -2060,9 +2060,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnRequestSigning(
 	return _err
 }
 
-// OnRequestSigning2 calls onRequestSigning2 on the remote Binder endpoint.
+// OnRequestSigning2 invokes onRequestSigning2 on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestSigning2 on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnRequestSigning2(
 	ctx context.Context,
 	id string,
@@ -2140,9 +2140,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnRequestSigning2(
 	return _err
 }
 
-// OnRequestCertificate calls onRequestCertificate on the remote Binder endpoint.
+// OnRequestCertificate invokes onRequestCertificate on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestCertificate on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnRequestCertificate(
 	ctx context.Context,
 	host string,
@@ -2208,9 +2208,9 @@ func (p *TvInteractiveAppSessionCallbackProxy) OnRequestCertificate(
 	return _err
 }
 
-// OnAdRequest calls onAdRequest on the remote Binder endpoint.
+// OnAdRequest invokes onAdRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnAdRequest on the ITvInteractiveAppSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppSessionCallbackProxy) OnAdRequest(
 	ctx context.Context,
 	request tv.AdRequest,

@@ -52,9 +52,9 @@ func (p *BluetoothChannelSoundingSessionCallbackProxy) AsBinder() binder.IBinder
 
 var _ IBluetoothChannelSoundingSessionCallback = (*BluetoothChannelSoundingSessionCallbackProxy)(nil)
 
-// OnOpened calls onOpened on the remote Binder endpoint.
+// OnOpened invokes onOpened on the Binder endpoint and processes its reply.
 //
-// Example: call OnOpened on the IBluetoothChannelSoundingSessionCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothChannelSoundingSessionCallbackProxy) OnOpened(
 	ctx context.Context,
 	reason Reason,
@@ -127,9 +127,9 @@ func (p *BluetoothChannelSoundingSessionCallbackProxy) OnOpened(
 	return nil
 }
 
-// OnOpenFailed calls onOpenFailed on the remote Binder endpoint.
+// OnOpenFailed invokes onOpenFailed on the Binder endpoint and processes its reply.
 //
-// Example: call OnOpenFailed on the IBluetoothChannelSoundingSessionCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothChannelSoundingSessionCallbackProxy) OnOpenFailed(
 	ctx context.Context,
 	reason Reason,
@@ -202,9 +202,9 @@ func (p *BluetoothChannelSoundingSessionCallbackProxy) OnOpenFailed(
 	return nil
 }
 
-// OnResult calls onResult on the remote Binder endpoint.
+// OnResult invokes onResult on the Binder endpoint and processes its reply.
 //
-// Example: call OnResult on the IBluetoothChannelSoundingSessionCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothChannelSoundingSessionCallbackProxy) OnResult(
 	ctx context.Context,
 	result RangingResult,
@@ -283,9 +283,9 @@ func (p *BluetoothChannelSoundingSessionCallbackProxy) OnResult(
 	return nil
 }
 
-// OnClose calls onClose on the remote Binder endpoint.
+// OnClose invokes onClose on the Binder endpoint and processes its reply.
 //
-// Example: call OnClose on the IBluetoothChannelSoundingSessionCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothChannelSoundingSessionCallbackProxy) OnClose(
 	ctx context.Context,
 	reason Reason,
@@ -358,9 +358,9 @@ func (p *BluetoothChannelSoundingSessionCallbackProxy) OnClose(
 	return nil
 }
 
-// OnCloseFailed calls onCloseFailed on the remote Binder endpoint.
+// OnCloseFailed invokes onCloseFailed on the Binder endpoint and processes its reply.
 //
-// Example: call OnCloseFailed on the IBluetoothChannelSoundingSessionCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothChannelSoundingSessionCallbackProxy) OnCloseFailed(
 	ctx context.Context,
 	reason Reason,

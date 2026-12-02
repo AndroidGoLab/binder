@@ -52,9 +52,9 @@ func (p *CarrierMessagingCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ICarrierMessagingCallback = (*CarrierMessagingCallbackProxy)(nil)
 
-// OnFilterComplete calls onFilterComplete on the remote Binder endpoint.
+// OnFilterComplete invokes onFilterComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnFilterComplete on the ICarrierMessagingCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CarrierMessagingCallbackProxy) OnFilterComplete(
 	ctx context.Context,
 	result int32,
@@ -116,9 +116,9 @@ func (p *CarrierMessagingCallbackProxy) OnFilterComplete(
 	return _err
 }
 
-// OnSendSmsComplete calls onSendSmsComplete on the remote Binder endpoint.
+// OnSendSmsComplete invokes onSendSmsComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnSendSmsComplete on the ICarrierMessagingCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CarrierMessagingCallbackProxy) OnSendSmsComplete(
 	ctx context.Context,
 	result int32,
@@ -184,9 +184,9 @@ func (p *CarrierMessagingCallbackProxy) OnSendSmsComplete(
 	return _err
 }
 
-// OnSendMultipartSmsComplete calls onSendMultipartSmsComplete on the remote Binder endpoint.
+// OnSendMultipartSmsComplete invokes onSendMultipartSmsComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnSendMultipartSmsComplete on the ICarrierMessagingCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CarrierMessagingCallbackProxy) OnSendMultipartSmsComplete(
 	ctx context.Context,
 	result int32,
@@ -266,9 +266,9 @@ func (p *CarrierMessagingCallbackProxy) OnSendMultipartSmsComplete(
 	return _err
 }
 
-// OnSendMmsComplete calls onSendMmsComplete on the remote Binder endpoint.
+// OnSendMmsComplete invokes onSendMmsComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnSendMmsComplete on the ICarrierMessagingCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CarrierMessagingCallbackProxy) OnSendMmsComplete(
 	ctx context.Context,
 	result int32,
@@ -334,9 +334,9 @@ func (p *CarrierMessagingCallbackProxy) OnSendMmsComplete(
 	return _err
 }
 
-// OnDownloadMmsComplete calls onDownloadMmsComplete on the remote Binder endpoint.
+// OnDownloadMmsComplete invokes onDownloadMmsComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnDownloadMmsComplete on the ICarrierMessagingCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CarrierMessagingCallbackProxy) OnDownloadMmsComplete(
 	ctx context.Context,
 	result int32,

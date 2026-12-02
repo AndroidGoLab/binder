@@ -67,9 +67,9 @@ func (p *Idmap2Proxy) AsBinder() binder.IBinder {
 
 var _ IIdmap2 = (*Idmap2Proxy)(nil)
 
-// GetIdmapPath calls getIdmapPath on the remote Binder endpoint.
+// GetIdmapPath invokes getIdmapPath on the Binder endpoint and processes its reply.
 //
-// Example: call GetIdmapPath on the IIdmap2 service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *Idmap2Proxy) GetIdmapPath(
 	ctx context.Context,
 	overlayApkPath string,
@@ -151,9 +151,9 @@ func (p *Idmap2Proxy) GetIdmapPath(
 	return _result, nil
 }
 
-// RemoveIdmap calls removeIdmap on the remote Binder endpoint.
+// RemoveIdmap invokes removeIdmap on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveIdmap on the IIdmap2 service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *Idmap2Proxy) RemoveIdmap(
 	ctx context.Context,
 	overlayApkPath string,
@@ -235,9 +235,9 @@ func (p *Idmap2Proxy) RemoveIdmap(
 	return _result, nil
 }
 
-// VerifyIdmap calls verifyIdmap on the remote Binder endpoint.
+// VerifyIdmap invokes verifyIdmap on the Binder endpoint and processes its reply.
 //
-// Example: call VerifyIdmap on the IIdmap2 service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *Idmap2Proxy) VerifyIdmap(
 	ctx context.Context,
 	targetApkPath string,
@@ -335,9 +335,9 @@ func (p *Idmap2Proxy) VerifyIdmap(
 	return _result, nil
 }
 
-// CreateIdmap calls createIdmap on the remote Binder endpoint.
+// CreateIdmap invokes createIdmap on the Binder endpoint and processes its reply.
 //
-// Example: call CreateIdmap on the IIdmap2 service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *Idmap2Proxy) CreateIdmap(
 	ctx context.Context,
 	targetApkPath string,
@@ -435,9 +435,9 @@ func (p *Idmap2Proxy) CreateIdmap(
 	return _result, nil
 }
 
-// CreateFabricatedOverlay calls createFabricatedOverlay on the remote Binder endpoint.
+// CreateFabricatedOverlay invokes createFabricatedOverlay on the Binder endpoint and processes its reply.
 //
-// Example: call CreateFabricatedOverlay on the IIdmap2 service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *Idmap2Proxy) CreateFabricatedOverlay(
 	ctx context.Context,
 	overlay FabricatedOverlayInternal,
@@ -526,9 +526,9 @@ func (p *Idmap2Proxy) CreateFabricatedOverlay(
 	return _result, nil
 }
 
-// DeleteFabricatedOverlay calls deleteFabricatedOverlay on the remote Binder endpoint.
+// DeleteFabricatedOverlay invokes deleteFabricatedOverlay on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteFabricatedOverlay on the IIdmap2 service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *Idmap2Proxy) DeleteFabricatedOverlay(
 	ctx context.Context,
 	path string,
@@ -606,9 +606,9 @@ func (p *Idmap2Proxy) DeleteFabricatedOverlay(
 	return _result, nil
 }
 
-// AcquireFabricatedOverlayIterator calls acquireFabricatedOverlayIterator on the remote Binder endpoint.
+// AcquireFabricatedOverlayIterator invokes acquireFabricatedOverlayIterator on the Binder endpoint and processes its reply.
 //
-// Example: call AcquireFabricatedOverlayIterator on the IIdmap2 service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *Idmap2Proxy) AcquireFabricatedOverlayIterator(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -682,9 +682,9 @@ func (p *Idmap2Proxy) AcquireFabricatedOverlayIterator(
 	return _result, nil
 }
 
-// ReleaseFabricatedOverlayIterator calls releaseFabricatedOverlayIterator on the remote Binder endpoint.
+// ReleaseFabricatedOverlayIterator invokes releaseFabricatedOverlayIterator on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseFabricatedOverlayIterator on the IIdmap2 service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *Idmap2Proxy) ReleaseFabricatedOverlayIterator(
 	ctx context.Context,
 	iteratorId int32,
@@ -757,9 +757,9 @@ func (p *Idmap2Proxy) ReleaseFabricatedOverlayIterator(
 	return nil
 }
 
-// NextFabricatedOverlayInfos calls nextFabricatedOverlayInfos on the remote Binder endpoint.
+// NextFabricatedOverlayInfos invokes nextFabricatedOverlayInfos on the Binder endpoint and processes its reply.
 //
-// Example: call NextFabricatedOverlayInfos on the IIdmap2 service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 	ctx context.Context,
 	iteratorId int32,
@@ -855,9 +855,9 @@ func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 	return _result, nil
 }
 
-// DumpIdmap calls dumpIdmap on the remote Binder endpoint.
+// DumpIdmap invokes dumpIdmap on the Binder endpoint and processes its reply.
 //
-// Example: call DumpIdmap on the IIdmap2 service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *Idmap2Proxy) DumpIdmap(
 	ctx context.Context,
 	overlayApkPath string,

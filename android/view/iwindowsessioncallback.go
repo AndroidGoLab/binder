@@ -40,9 +40,9 @@ func (p *WindowSessionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IWindowSessionCallback = (*WindowSessionCallbackProxy)(nil)
 
-// OnAnimatorScaleChanged calls onAnimatorScaleChanged on the remote Binder endpoint.
+// OnAnimatorScaleChanged invokes onAnimatorScaleChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnAnimatorScaleChanged on the IWindowSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionCallbackProxy) OnAnimatorScaleChanged(
 	ctx context.Context,
 	scale float32,

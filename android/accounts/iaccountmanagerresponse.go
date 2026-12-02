@@ -44,9 +44,9 @@ func (p *AccountManagerResponseProxy) AsBinder() binder.IBinder {
 
 var _ IAccountManagerResponse = (*AccountManagerResponseProxy)(nil)
 
-// OnResult calls onResult on the remote Binder endpoint.
+// OnResult invokes onResult on the Binder endpoint without a service reply.
 //
-// Example: call OnResult on the IAccountManagerResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccountManagerResponseProxy) OnResult(
 	ctx context.Context,
 	value os.Bundle,
@@ -114,9 +114,9 @@ func (p *AccountManagerResponseProxy) OnResult(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IAccountManagerResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccountManagerResponseProxy) OnError(
 	ctx context.Context,
 	errorCode int32,

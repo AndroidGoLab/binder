@@ -40,9 +40,9 @@ func (p *StatusBarNotificationHolderProxy) AsBinder() binder.IBinder {
 
 var _ IStatusBarNotificationHolder = (*StatusBarNotificationHolderProxy)(nil)
 
-// Get calls get on the remote Binder endpoint.
+// Get invokes get on the Binder endpoint and processes its reply.
 //
-// Example: call Get on the IStatusBarNotificationHolder service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StatusBarNotificationHolderProxy) Get(
 	ctx context.Context,
 ) (_result StatusBarNotification, _err error) {

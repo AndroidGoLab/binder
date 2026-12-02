@@ -65,9 +65,9 @@ func (p *OnAppsChangedListenerProxy) AsBinder() binder.IBinder {
 
 var _ IOnAppsChangedListener = (*OnAppsChangedListenerProxy)(nil)
 
-// OnPackageRemoved calls onPackageRemoved on the remote Binder endpoint.
+// OnPackageRemoved invokes onPackageRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnPackageRemoved on the IOnAppsChangedListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnAppsChangedListenerProxy) OnPackageRemoved(
 	ctx context.Context,
 	user os.UserHandle,
@@ -139,9 +139,9 @@ func (p *OnAppsChangedListenerProxy) OnPackageRemoved(
 	return _err
 }
 
-// OnPackageAdded calls onPackageAdded on the remote Binder endpoint.
+// OnPackageAdded invokes onPackageAdded on the Binder endpoint without a service reply.
 //
-// Example: call OnPackageAdded on the IOnAppsChangedListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnAppsChangedListenerProxy) OnPackageAdded(
 	ctx context.Context,
 	user os.UserHandle,
@@ -213,9 +213,9 @@ func (p *OnAppsChangedListenerProxy) OnPackageAdded(
 	return _err
 }
 
-// OnPackageChanged calls onPackageChanged on the remote Binder endpoint.
+// OnPackageChanged invokes onPackageChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnPackageChanged on the IOnAppsChangedListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnAppsChangedListenerProxy) OnPackageChanged(
 	ctx context.Context,
 	user os.UserHandle,
@@ -287,9 +287,9 @@ func (p *OnAppsChangedListenerProxy) OnPackageChanged(
 	return _err
 }
 
-// OnPackagesAvailable calls onPackagesAvailable on the remote Binder endpoint.
+// OnPackagesAvailable invokes onPackagesAvailable on the Binder endpoint without a service reply.
 //
-// Example: call OnPackagesAvailable on the IOnAppsChangedListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnAppsChangedListenerProxy) OnPackagesAvailable(
 	ctx context.Context,
 	user os.UserHandle,
@@ -379,9 +379,9 @@ func (p *OnAppsChangedListenerProxy) OnPackagesAvailable(
 	return _err
 }
 
-// OnPackagesUnavailable calls onPackagesUnavailable on the remote Binder endpoint.
+// OnPackagesUnavailable invokes onPackagesUnavailable on the Binder endpoint without a service reply.
 //
-// Example: call OnPackagesUnavailable on the IOnAppsChangedListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnAppsChangedListenerProxy) OnPackagesUnavailable(
 	ctx context.Context,
 	user os.UserHandle,
@@ -471,9 +471,9 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnavailable(
 	return _err
 }
 
-// OnPackagesSuspended calls onPackagesSuspended on the remote Binder endpoint.
+// OnPackagesSuspended invokes onPackagesSuspended on the Binder endpoint without a service reply.
 //
-// Example: call OnPackagesSuspended on the IOnAppsChangedListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnAppsChangedListenerProxy) OnPackagesSuspended(
 	ctx context.Context,
 	user os.UserHandle,
@@ -569,9 +569,9 @@ func (p *OnAppsChangedListenerProxy) OnPackagesSuspended(
 	return _err
 }
 
-// OnPackagesUnsuspended calls onPackagesUnsuspended on the remote Binder endpoint.
+// OnPackagesUnsuspended invokes onPackagesUnsuspended on the Binder endpoint without a service reply.
 //
-// Example: call OnPackagesUnsuspended on the IOnAppsChangedListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnAppsChangedListenerProxy) OnPackagesUnsuspended(
 	ctx context.Context,
 	user os.UserHandle,
@@ -657,9 +657,9 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnsuspended(
 	return _err
 }
 
-// OnShortcutChanged calls onShortcutChanged on the remote Binder endpoint.
+// OnShortcutChanged invokes onShortcutChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnShortcutChanged on the IOnAppsChangedListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnAppsChangedListenerProxy) OnShortcutChanged(
 	ctx context.Context,
 	user os.UserHandle,
@@ -741,9 +741,9 @@ func (p *OnAppsChangedListenerProxy) OnShortcutChanged(
 	return _err
 }
 
-// OnPackageLoadingProgressChanged calls onPackageLoadingProgressChanged on the remote Binder endpoint.
+// OnPackageLoadingProgressChanged invokes onPackageLoadingProgressChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnPackageLoadingProgressChanged on the IOnAppsChangedListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnAppsChangedListenerProxy) OnPackageLoadingProgressChanged(
 	ctx context.Context,
 	user os.UserHandle,

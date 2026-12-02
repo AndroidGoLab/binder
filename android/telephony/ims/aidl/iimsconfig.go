@@ -84,9 +84,9 @@ func (p *ImsConfigProxy) AsBinder() binder.IBinder {
 
 var _ IImsConfig = (*ImsConfigProxy)(nil)
 
-// AddImsConfigCallback calls addImsConfigCallback on the remote Binder endpoint.
+// AddImsConfigCallback invokes addImsConfigCallback on the Binder endpoint and processes its reply.
 //
-// Example: call AddImsConfigCallback on the IImsConfig service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsConfigProxy) AddImsConfigCallback(
 	ctx context.Context,
 	c IImsConfigCallback,
@@ -171,9 +171,9 @@ func (p *ImsConfigProxy) AddImsConfigCallback(
 	return nil
 }
 
-// RemoveImsConfigCallback calls removeImsConfigCallback on the remote Binder endpoint.
+// RemoveImsConfigCallback invokes removeImsConfigCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveImsConfigCallback on the IImsConfig service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsConfigProxy) RemoveImsConfigCallback(
 	ctx context.Context,
 	c IImsConfigCallback,
@@ -258,9 +258,9 @@ func (p *ImsConfigProxy) RemoveImsConfigCallback(
 	return nil
 }
 
-// GetConfigInt calls getConfigInt on the remote Binder endpoint.
+// GetConfigInt invokes getConfigInt on the Binder endpoint and processes its reply.
 //
-// Example: call GetConfigInt on the IImsConfig service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsConfigProxy) GetConfigInt(
 	ctx context.Context,
 	item int32,
@@ -338,9 +338,9 @@ func (p *ImsConfigProxy) GetConfigInt(
 	return _result, nil
 }
 
-// GetConfigString calls getConfigString on the remote Binder endpoint.
+// GetConfigString invokes getConfigString on the Binder endpoint and processes its reply.
 //
-// Example: call GetConfigString on the IImsConfig service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsConfigProxy) GetConfigString(
 	ctx context.Context,
 	item int32,
@@ -418,9 +418,9 @@ func (p *ImsConfigProxy) GetConfigString(
 	return _result, nil
 }
 
-// SetConfigInt calls setConfigInt on the remote Binder endpoint.
+// SetConfigInt invokes setConfigInt on the Binder endpoint and processes its reply.
 //
-// Example: call SetConfigInt on the IImsConfig service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsConfigProxy) SetConfigInt(
 	ctx context.Context,
 	item int32,
@@ -502,9 +502,9 @@ func (p *ImsConfigProxy) SetConfigInt(
 	return _result, nil
 }
 
-// SetConfigString calls setConfigString on the remote Binder endpoint.
+// SetConfigString invokes setConfigString on the Binder endpoint and processes its reply.
 //
-// Example: call SetConfigString on the IImsConfig service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsConfigProxy) SetConfigString(
 	ctx context.Context,
 	item int32,
@@ -586,9 +586,9 @@ func (p *ImsConfigProxy) SetConfigString(
 	return _result, nil
 }
 
-// UpdateImsCarrierConfigs calls updateImsCarrierConfigs on the remote Binder endpoint.
+// UpdateImsCarrierConfigs invokes updateImsCarrierConfigs on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateImsCarrierConfigs on the IImsConfig service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsConfigProxy) UpdateImsCarrierConfigs(
 	ctx context.Context,
 	bundle types.PersistableBundle,
@@ -667,9 +667,9 @@ func (p *ImsConfigProxy) UpdateImsCarrierConfigs(
 	return nil
 }
 
-// NotifyRcsAutoConfigurationReceived calls notifyRcsAutoConfigurationReceived on the remote Binder endpoint.
+// NotifyRcsAutoConfigurationReceived invokes notifyRcsAutoConfigurationReceived on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyRcsAutoConfigurationReceived on the IImsConfig service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsConfigProxy) NotifyRcsAutoConfigurationReceived(
 	ctx context.Context,
 	config []byte,
@@ -746,9 +746,9 @@ func (p *ImsConfigProxy) NotifyRcsAutoConfigurationReceived(
 	return nil
 }
 
-// NotifyRcsAutoConfigurationRemoved calls notifyRcsAutoConfigurationRemoved on the remote Binder endpoint.
+// NotifyRcsAutoConfigurationRemoved invokes notifyRcsAutoConfigurationRemoved on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyRcsAutoConfigurationRemoved on the IImsConfig service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsConfigProxy) NotifyRcsAutoConfigurationRemoved(
 	ctx context.Context,
 ) (_err error) {
@@ -817,9 +817,9 @@ func (p *ImsConfigProxy) NotifyRcsAutoConfigurationRemoved(
 	return nil
 }
 
-// AddRcsConfigCallback calls addRcsConfigCallback on the remote Binder endpoint.
+// AddRcsConfigCallback invokes addRcsConfigCallback on the Binder endpoint and processes its reply.
 //
-// Example: call AddRcsConfigCallback on the IImsConfig service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsConfigProxy) AddRcsConfigCallback(
 	ctx context.Context,
 	c IRcsConfigCallback,
@@ -904,9 +904,9 @@ func (p *ImsConfigProxy) AddRcsConfigCallback(
 	return nil
 }
 
-// RemoveRcsConfigCallback calls removeRcsConfigCallback on the remote Binder endpoint.
+// RemoveRcsConfigCallback invokes removeRcsConfigCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveRcsConfigCallback on the IImsConfig service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsConfigProxy) RemoveRcsConfigCallback(
 	ctx context.Context,
 	c IRcsConfigCallback,
@@ -991,9 +991,9 @@ func (p *ImsConfigProxy) RemoveRcsConfigCallback(
 	return nil
 }
 
-// TriggerRcsReconfiguration calls triggerRcsReconfiguration on the remote Binder endpoint.
+// TriggerRcsReconfiguration invokes triggerRcsReconfiguration on the Binder endpoint and processes its reply.
 //
-// Example: call TriggerRcsReconfiguration on the IImsConfig service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsConfigProxy) TriggerRcsReconfiguration(
 	ctx context.Context,
 ) (_err error) {
@@ -1062,9 +1062,9 @@ func (p *ImsConfigProxy) TriggerRcsReconfiguration(
 	return nil
 }
 
-// SetRcsClientConfiguration calls setRcsClientConfiguration on the remote Binder endpoint.
+// SetRcsClientConfiguration invokes setRcsClientConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: call SetRcsClientConfiguration on the IImsConfig service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsConfigProxy) SetRcsClientConfiguration(
 	ctx context.Context,
 	rcc ims.RcsClientConfiguration,
@@ -1143,9 +1143,9 @@ func (p *ImsConfigProxy) SetRcsClientConfiguration(
 	return nil
 }
 
-// NotifyIntImsConfigChanged calls notifyIntImsConfigChanged on the remote Binder endpoint.
+// NotifyIntImsConfigChanged invokes notifyIntImsConfigChanged on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyIntImsConfigChanged on the IImsConfig service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsConfigProxy) NotifyIntImsConfigChanged(
 	ctx context.Context,
 	item int32,
@@ -1222,9 +1222,9 @@ func (p *ImsConfigProxy) NotifyIntImsConfigChanged(
 	return nil
 }
 
-// NotifyStringImsConfigChanged calls notifyStringImsConfigChanged on the remote Binder endpoint.
+// NotifyStringImsConfigChanged invokes notifyStringImsConfigChanged on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyStringImsConfigChanged on the IImsConfig service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsConfigProxy) NotifyStringImsConfigChanged(
 	ctx context.Context,
 	item int32,

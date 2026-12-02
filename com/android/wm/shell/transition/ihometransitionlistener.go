@@ -40,9 +40,9 @@ func (p *HomeTransitionListenerProxy) AsBinder() binder.IBinder {
 
 var _ IHomeTransitionListener = (*HomeTransitionListenerProxy)(nil)
 
-// OnHomeVisibilityChanged calls onHomeVisibilityChanged on the remote Binder endpoint.
+// OnHomeVisibilityChanged invokes onHomeVisibilityChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnHomeVisibilityChanged on the IHomeTransitionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HomeTransitionListenerProxy) OnHomeVisibilityChanged(
 	ctx context.Context,
 	isVisible bool,

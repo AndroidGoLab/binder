@@ -50,9 +50,9 @@ func (p *QosCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IQosCallback = (*QosCallbackProxy)(nil)
 
-// OnQosEpsBearerSessionAvailable calls onQosEpsBearerSessionAvailable on the remote Binder endpoint.
+// OnQosEpsBearerSessionAvailable invokes onQosEpsBearerSessionAvailable on the Binder endpoint without a service reply.
 //
-// Example: call OnQosEpsBearerSessionAvailable on the IQosCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *QosCallbackProxy) OnQosEpsBearerSessionAvailable(
 	ctx context.Context,
 	session QosSession,
@@ -130,9 +130,9 @@ func (p *QosCallbackProxy) OnQosEpsBearerSessionAvailable(
 	return _err
 }
 
-// OnNrQosSessionAvailable calls onNrQosSessionAvailable on the remote Binder endpoint.
+// OnNrQosSessionAvailable invokes onNrQosSessionAvailable on the Binder endpoint without a service reply.
 //
-// Example: call OnNrQosSessionAvailable on the IQosCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *QosCallbackProxy) OnNrQosSessionAvailable(
 	ctx context.Context,
 	session QosSession,
@@ -210,9 +210,9 @@ func (p *QosCallbackProxy) OnNrQosSessionAvailable(
 	return _err
 }
 
-// OnQosSessionLost calls onQosSessionLost on the remote Binder endpoint.
+// OnQosSessionLost invokes onQosSessionLost on the Binder endpoint without a service reply.
 //
-// Example: call OnQosSessionLost on the IQosCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *QosCallbackProxy) OnQosSessionLost(
 	ctx context.Context,
 	session QosSession,
@@ -280,9 +280,9 @@ func (p *QosCallbackProxy) OnQosSessionLost(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IQosCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *QosCallbackProxy) OnError(
 	ctx context.Context,
 	type_ int32,

@@ -40,9 +40,9 @@ func (p *StorageLoadingProgressListenerProxy) AsBinder() binder.IBinder {
 
 var _ IStorageLoadingProgressListener = (*StorageLoadingProgressListenerProxy)(nil)
 
-// OnStorageLoadingProgressChanged calls onStorageLoadingProgressChanged on the remote Binder endpoint.
+// OnStorageLoadingProgressChanged invokes onStorageLoadingProgressChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStorageLoadingProgressChanged on the IStorageLoadingProgressListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StorageLoadingProgressListenerProxy) OnStorageLoadingProgressChanged(
 	ctx context.Context,
 	storageId int32,

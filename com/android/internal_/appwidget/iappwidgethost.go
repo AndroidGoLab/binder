@@ -54,9 +54,9 @@ func (p *AppWidgetHostProxy) AsBinder() binder.IBinder {
 
 var _ IAppWidgetHost = (*AppWidgetHostProxy)(nil)
 
-// UpdateAppWidget calls updateAppWidget on the remote Binder endpoint.
+// UpdateAppWidget invokes updateAppWidget on the Binder endpoint without a service reply.
 //
-// Example: call UpdateAppWidget on the IAppWidgetHost service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AppWidgetHostProxy) UpdateAppWidget(
 	ctx context.Context,
 	appWidgetId int32,
@@ -128,9 +128,9 @@ func (p *AppWidgetHostProxy) UpdateAppWidget(
 	return _err
 }
 
-// ProviderChanged calls providerChanged on the remote Binder endpoint.
+// ProviderChanged invokes providerChanged on the Binder endpoint without a service reply.
 //
-// Example: call ProviderChanged on the IAppWidgetHost service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AppWidgetHostProxy) ProviderChanged(
 	ctx context.Context,
 	appWidgetId int32,
@@ -202,9 +202,9 @@ func (p *AppWidgetHostProxy) ProviderChanged(
 	return _err
 }
 
-// ProvidersChanged calls providersChanged on the remote Binder endpoint.
+// ProvidersChanged invokes providersChanged on the Binder endpoint without a service reply.
 //
-// Example: call ProvidersChanged on the IAppWidgetHost service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AppWidgetHostProxy) ProvidersChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -262,9 +262,9 @@ func (p *AppWidgetHostProxy) ProvidersChanged(
 	return _err
 }
 
-// ViewDataChanged calls viewDataChanged on the remote Binder endpoint.
+// ViewDataChanged invokes viewDataChanged on the Binder endpoint without a service reply.
 //
-// Example: call ViewDataChanged on the IAppWidgetHost service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AppWidgetHostProxy) ViewDataChanged(
 	ctx context.Context,
 	appWidgetId int32,
@@ -330,9 +330,9 @@ func (p *AppWidgetHostProxy) ViewDataChanged(
 	return _err
 }
 
-// AppWidgetRemoved calls appWidgetRemoved on the remote Binder endpoint.
+// AppWidgetRemoved invokes appWidgetRemoved on the Binder endpoint without a service reply.
 //
-// Example: call AppWidgetRemoved on the IAppWidgetHost service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AppWidgetHostProxy) AppWidgetRemoved(
 	ctx context.Context,
 	appWidgetId int32,

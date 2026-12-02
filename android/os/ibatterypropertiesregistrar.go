@@ -43,9 +43,9 @@ func (p *BatteryPropertiesRegistrarProxy) AsBinder() binder.IBinder {
 
 var _ IBatteryPropertiesRegistrar = (*BatteryPropertiesRegistrarProxy)(nil)
 
-// GetProperty calls getProperty on the remote Binder endpoint.
+// GetProperty invokes getProperty on the Binder endpoint and processes its reply.
 //
-// Example: call GetProperty on the IBatteryPropertiesRegistrar service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 	ctx context.Context,
 	id int32,
@@ -162,9 +162,9 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 	return _result, _outProp, nil
 }
 
-// ScheduleUpdate calls scheduleUpdate on the remote Binder endpoint.
+// ScheduleUpdate invokes scheduleUpdate on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleUpdate on the IBatteryPropertiesRegistrar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BatteryPropertiesRegistrarProxy) ScheduleUpdate(
 	ctx context.Context,
 ) (_err error) {

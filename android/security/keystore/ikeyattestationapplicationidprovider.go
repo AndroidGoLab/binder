@@ -44,9 +44,9 @@ func (p *KeyAttestationApplicationIdProviderProxy) AsBinder() binder.IBinder {
 
 var _ IKeyAttestationApplicationIdProvider = (*KeyAttestationApplicationIdProviderProxy)(nil)
 
-// GetKeyAttestationApplicationId calls getKeyAttestationApplicationId on the remote Binder endpoint.
+// GetKeyAttestationApplicationId invokes getKeyAttestationApplicationId on the Binder endpoint and processes its reply.
 //
-// Example: call GetKeyAttestationApplicationId on the IKeyAttestationApplicationIdProvider service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyAttestationApplicationIdProviderProxy) GetKeyAttestationApplicationId(
 	ctx context.Context,
 	uid int32,

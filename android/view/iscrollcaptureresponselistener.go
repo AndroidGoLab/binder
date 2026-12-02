@@ -40,9 +40,9 @@ func (p *ScrollCaptureResponseListenerProxy) AsBinder() binder.IBinder {
 
 var _ IScrollCaptureResponseListener = (*ScrollCaptureResponseListenerProxy)(nil)
 
-// OnScrollCaptureResponse calls onScrollCaptureResponse on the remote Binder endpoint.
+// OnScrollCaptureResponse invokes onScrollCaptureResponse on the Binder endpoint without a service reply.
 //
-// Example: call OnScrollCaptureResponse on the IScrollCaptureResponseListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ScrollCaptureResponseListenerProxy) OnScrollCaptureResponse(
 	ctx context.Context,
 	response ScrollCaptureResponse,

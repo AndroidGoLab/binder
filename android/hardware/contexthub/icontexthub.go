@@ -86,9 +86,9 @@ func (p *ContextHubProxy) AsBinder() binder.IBinder {
 
 var _ IContextHub = (*ContextHubProxy)(nil)
 
-// GetContextHubs calls getContextHubs on the remote Binder endpoint.
+// GetContextHubs invokes getContextHubs on the Binder endpoint and processes its reply.
 //
-// Example: call GetContextHubs on the IContextHub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContextHubProxy) GetContextHubs(
 	ctx context.Context,
 ) (_result []ContextHubInfo, _err error) {
@@ -180,9 +180,9 @@ func (p *ContextHubProxy) GetContextHubs(
 	return _result, nil
 }
 
-// LoadNanoapp calls loadNanoapp on the remote Binder endpoint.
+// LoadNanoapp invokes loadNanoapp on the Binder endpoint and processes its reply.
 //
-// Example: call LoadNanoapp on the IContextHub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContextHubProxy) LoadNanoapp(
 	ctx context.Context,
 	contextHubId int32,
@@ -269,9 +269,9 @@ func (p *ContextHubProxy) LoadNanoapp(
 	return nil
 }
 
-// UnloadNanoapp calls unloadNanoapp on the remote Binder endpoint.
+// UnloadNanoapp invokes unloadNanoapp on the Binder endpoint and processes its reply.
 //
-// Example: call UnloadNanoapp on the IContextHub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContextHubProxy) UnloadNanoapp(
 	ctx context.Context,
 	contextHubId int32,
@@ -352,9 +352,9 @@ func (p *ContextHubProxy) UnloadNanoapp(
 	return nil
 }
 
-// DisableNanoapp calls disableNanoapp on the remote Binder endpoint.
+// DisableNanoapp invokes disableNanoapp on the Binder endpoint and processes its reply.
 //
-// Example: call DisableNanoapp on the IContextHub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContextHubProxy) DisableNanoapp(
 	ctx context.Context,
 	contextHubId int32,
@@ -435,9 +435,9 @@ func (p *ContextHubProxy) DisableNanoapp(
 	return nil
 }
 
-// EnableNanoapp calls enableNanoapp on the remote Binder endpoint.
+// EnableNanoapp invokes enableNanoapp on the Binder endpoint and processes its reply.
 //
-// Example: call EnableNanoapp on the IContextHub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContextHubProxy) EnableNanoapp(
 	ctx context.Context,
 	contextHubId int32,
@@ -518,9 +518,9 @@ func (p *ContextHubProxy) EnableNanoapp(
 	return nil
 }
 
-// OnSettingChanged calls onSettingChanged on the remote Binder endpoint.
+// OnSettingChanged invokes onSettingChanged on the Binder endpoint and processes its reply.
 //
-// Example: call OnSettingChanged on the IContextHub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContextHubProxy) OnSettingChanged(
 	ctx context.Context,
 	setting Setting,
@@ -597,9 +597,9 @@ func (p *ContextHubProxy) OnSettingChanged(
 	return nil
 }
 
-// QueryNanoapps calls queryNanoapps on the remote Binder endpoint.
+// QueryNanoapps invokes queryNanoapps on the Binder endpoint and processes its reply.
 //
-// Example: call QueryNanoapps on the IContextHub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContextHubProxy) QueryNanoapps(
 	ctx context.Context,
 	contextHubId int32,
@@ -672,9 +672,9 @@ func (p *ContextHubProxy) QueryNanoapps(
 	return nil
 }
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterCallback on the IContextHub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContextHubProxy) RegisterCallback(
 	ctx context.Context,
 	contextHubId int32,
@@ -763,9 +763,9 @@ func (p *ContextHubProxy) RegisterCallback(
 	return nil
 }
 
-// SendMessageToHub calls sendMessageToHub on the remote Binder endpoint.
+// SendMessageToHub invokes sendMessageToHub on the Binder endpoint and processes its reply.
 //
-// Example: call SendMessageToHub on the IContextHub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContextHubProxy) SendMessageToHub(
 	ctx context.Context,
 	contextHubId int32,
@@ -848,9 +848,9 @@ func (p *ContextHubProxy) SendMessageToHub(
 	return nil
 }
 
-// OnHostEndpointConnected calls onHostEndpointConnected on the remote Binder endpoint.
+// OnHostEndpointConnected invokes onHostEndpointConnected on the Binder endpoint and processes its reply.
 //
-// Example: call OnHostEndpointConnected on the IContextHub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContextHubProxy) OnHostEndpointConnected(
 	ctx context.Context,
 	hostEndpointInfo HostEndpointInfo,
@@ -929,9 +929,9 @@ func (p *ContextHubProxy) OnHostEndpointConnected(
 	return nil
 }
 
-// OnHostEndpointDisconnected calls onHostEndpointDisconnected on the remote Binder endpoint.
+// OnHostEndpointDisconnected invokes onHostEndpointDisconnected on the Binder endpoint and processes its reply.
 //
-// Example: call OnHostEndpointDisconnected on the IContextHub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContextHubProxy) OnHostEndpointDisconnected(
 	ctx context.Context,
 	hostEndpointId uint16,
@@ -1004,9 +1004,9 @@ func (p *ContextHubProxy) OnHostEndpointDisconnected(
 	return nil
 }
 
-// GetPreloadedNanoappIds calls getPreloadedNanoappIds on the remote Binder endpoint.
+// GetPreloadedNanoappIds invokes getPreloadedNanoappIds on the Binder endpoint and processes its reply.
 //
-// Example: call GetPreloadedNanoappIds on the IContextHub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContextHubProxy) GetPreloadedNanoappIds(
 	ctx context.Context,
 	contextHubId int32,
@@ -1097,9 +1097,9 @@ func (p *ContextHubProxy) GetPreloadedNanoappIds(
 	return _result, nil
 }
 
-// OnNanSessionStateChanged calls onNanSessionStateChanged on the remote Binder endpoint.
+// OnNanSessionStateChanged invokes onNanSessionStateChanged on the Binder endpoint and processes its reply.
 //
-// Example: call OnNanSessionStateChanged on the IContextHub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContextHubProxy) OnNanSessionStateChanged(
 	ctx context.Context,
 	update NanSessionStateUpdate,
@@ -1178,9 +1178,9 @@ func (p *ContextHubProxy) OnNanSessionStateChanged(
 	return nil
 }
 
-// SetTestMode calls setTestMode on the remote Binder endpoint.
+// SetTestMode invokes setTestMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetTestMode on the IContextHub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContextHubProxy) SetTestMode(
 	ctx context.Context,
 	enable bool,
@@ -1253,9 +1253,9 @@ func (p *ContextHubProxy) SetTestMode(
 	return nil
 }
 
-// SendMessageDeliveryStatusToHub calls sendMessageDeliveryStatusToHub on the remote Binder endpoint.
+// SendMessageDeliveryStatusToHub invokes sendMessageDeliveryStatusToHub on the Binder endpoint and processes its reply.
 //
-// Example: call SendMessageDeliveryStatusToHub on the IContextHub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContextHubProxy) SendMessageDeliveryStatusToHub(
 	ctx context.Context,
 	contextHubId int32,

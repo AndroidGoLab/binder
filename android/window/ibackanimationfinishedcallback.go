@@ -40,9 +40,9 @@ func (p *BackAnimationFinishedCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBackAnimationFinishedCallback = (*BackAnimationFinishedCallbackProxy)(nil)
 
-// OnAnimationFinished calls onAnimationFinished on the remote Binder endpoint.
+// OnAnimationFinished invokes onAnimationFinished on the Binder endpoint and processes its reply.
 //
-// Example: call OnAnimationFinished on the IBackAnimationFinishedCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BackAnimationFinishedCallbackProxy) OnAnimationFinished(
 	ctx context.Context,
 	triggerBack bool,

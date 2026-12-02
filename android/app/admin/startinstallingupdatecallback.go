@@ -40,9 +40,9 @@ func (p *StartInstallingUpdateCallbackProxy) AsBinder() binder.IBinder {
 
 var _ StartInstallingUpdateCallback = (*StartInstallingUpdateCallbackProxy)(nil)
 
-// OnStartInstallingUpdateError calls onStartInstallingUpdateError on the remote Binder endpoint.
+// OnStartInstallingUpdateError invokes onStartInstallingUpdateError on the Binder endpoint without a service reply.
 //
-// Example: call OnStartInstallingUpdateError on the StartInstallingUpdateCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StartInstallingUpdateCallbackProxy) OnStartInstallingUpdateError(
 	ctx context.Context,
 	errorCode int32,

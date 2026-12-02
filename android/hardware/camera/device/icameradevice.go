@@ -74,9 +74,9 @@ func (p *CameraDeviceProxy) AsBinder() binder.IBinder {
 
 var _ ICameraDevice = (*CameraDeviceProxy)(nil)
 
-// GetCameraCharacteristics calls getCameraCharacteristics on the remote Binder endpoint.
+// GetCameraCharacteristics invokes getCameraCharacteristics on the Binder endpoint and processes its reply.
 //
-// Example: call GetCameraCharacteristics on the ICameraDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraDeviceProxy) GetCameraCharacteristics(
 	ctx context.Context,
 ) (_result CameraMetadata, _err error) {
@@ -155,9 +155,9 @@ func (p *CameraDeviceProxy) GetCameraCharacteristics(
 	return _result, nil
 }
 
-// GetPhysicalCameraCharacteristics calls getPhysicalCameraCharacteristics on the remote Binder endpoint.
+// GetPhysicalCameraCharacteristics invokes getPhysicalCameraCharacteristics on the Binder endpoint and processes its reply.
 //
-// Example: call GetPhysicalCameraCharacteristics on the ICameraDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraDeviceProxy) GetPhysicalCameraCharacteristics(
 	ctx context.Context,
 	physicalCameraId string,
@@ -240,9 +240,9 @@ func (p *CameraDeviceProxy) GetPhysicalCameraCharacteristics(
 	return _result, nil
 }
 
-// GetResourceCost calls getResourceCost on the remote Binder endpoint.
+// GetResourceCost invokes getResourceCost on the Binder endpoint and processes its reply.
 //
-// Example: call GetResourceCost on the ICameraDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraDeviceProxy) GetResourceCost(
 	ctx context.Context,
 ) (_result common.CameraResourceCost, _err error) {
@@ -321,9 +321,9 @@ func (p *CameraDeviceProxy) GetResourceCost(
 	return _result, nil
 }
 
-// IsStreamCombinationSupported calls isStreamCombinationSupported on the remote Binder endpoint.
+// IsStreamCombinationSupported invokes isStreamCombinationSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsStreamCombinationSupported on the ICameraDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraDeviceProxy) IsStreamCombinationSupported(
 	ctx context.Context,
 	streams StreamConfiguration,
@@ -407,9 +407,9 @@ func (p *CameraDeviceProxy) IsStreamCombinationSupported(
 	return _result, nil
 }
 
-// Open calls open on the remote Binder endpoint.
+// Open invokes open on the Binder endpoint and processes its reply.
 //
-// Example: call Open on the ICameraDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraDeviceProxy) Open(
 	ctx context.Context,
 	callback ICameraDeviceCallback,
@@ -502,9 +502,9 @@ func (p *CameraDeviceProxy) Open(
 	return _result, nil
 }
 
-// OpenInjectionSession calls openInjectionSession on the remote Binder endpoint.
+// OpenInjectionSession invokes openInjectionSession on the Binder endpoint and processes its reply.
 //
-// Example: call OpenInjectionSession on the ICameraDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraDeviceProxy) OpenInjectionSession(
 	ctx context.Context,
 	callback ICameraDeviceCallback,
@@ -597,9 +597,9 @@ func (p *CameraDeviceProxy) OpenInjectionSession(
 	return _result, nil
 }
 
-// SetTorchMode calls setTorchMode on the remote Binder endpoint.
+// SetTorchMode invokes setTorchMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetTorchMode on the ICameraDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CameraDeviceProxy) SetTorchMode(
 	ctx context.Context,
 	on bool,
@@ -672,9 +672,9 @@ func (p *CameraDeviceProxy) SetTorchMode(
 	return nil
 }
 
-// TurnOnTorchWithStrengthLevel calls turnOnTorchWithStrengthLevel on the remote Binder endpoint.
+// TurnOnTorchWithStrengthLevel invokes turnOnTorchWithStrengthLevel on the Binder endpoint and processes its reply.
 //
-// Example: call TurnOnTorchWithStrengthLevel on the ICameraDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CameraDeviceProxy) TurnOnTorchWithStrengthLevel(
 	ctx context.Context,
 	torchStrength int32,
@@ -747,9 +747,9 @@ func (p *CameraDeviceProxy) TurnOnTorchWithStrengthLevel(
 	return nil
 }
 
-// GetTorchStrengthLevel calls getTorchStrengthLevel on the remote Binder endpoint.
+// GetTorchStrengthLevel invokes getTorchStrengthLevel on the Binder endpoint and processes its reply.
 //
-// Example: call GetTorchStrengthLevel on the ICameraDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraDeviceProxy) GetTorchStrengthLevel(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -823,9 +823,9 @@ func (p *CameraDeviceProxy) GetTorchStrengthLevel(
 	return _result, nil
 }
 
-// ConstructDefaultRequestSettings calls constructDefaultRequestSettings on the remote Binder endpoint.
+// ConstructDefaultRequestSettings invokes constructDefaultRequestSettings on the Binder endpoint and processes its reply.
 //
-// Example: call ConstructDefaultRequestSettings on the ICameraDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraDeviceProxy) ConstructDefaultRequestSettings(
 	ctx context.Context,
 	type_ RequestTemplate,
@@ -908,9 +908,9 @@ func (p *CameraDeviceProxy) ConstructDefaultRequestSettings(
 	return _result, nil
 }
 
-// IsStreamCombinationWithSettingsSupported calls isStreamCombinationWithSettingsSupported on the remote Binder endpoint.
+// IsStreamCombinationWithSettingsSupported invokes isStreamCombinationWithSettingsSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsStreamCombinationWithSettingsSupported on the ICameraDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraDeviceProxy) IsStreamCombinationWithSettingsSupported(
 	ctx context.Context,
 	streams StreamConfiguration,
@@ -994,9 +994,9 @@ func (p *CameraDeviceProxy) IsStreamCombinationWithSettingsSupported(
 	return _result, nil
 }
 
-// GetSessionCharacteristics calls getSessionCharacteristics on the remote Binder endpoint.
+// GetSessionCharacteristics invokes getSessionCharacteristics on the Binder endpoint and processes its reply.
 //
-// Example: call GetSessionCharacteristics on the ICameraDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraDeviceProxy) GetSessionCharacteristics(
 	ctx context.Context,
 	sessionConfig StreamConfiguration,

@@ -40,9 +40,9 @@ func (p *MediaResourceMonitorProxy) AsBinder() binder.IBinder {
 
 var _ IMediaResourceMonitor = (*MediaResourceMonitorProxy)(nil)
 
-// NotifyResourceGranted calls notifyResourceGranted on the remote Binder endpoint.
+// NotifyResourceGranted invokes notifyResourceGranted on the Binder endpoint without a service reply.
 //
-// Example: call NotifyResourceGranted on the IMediaResourceMonitor service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaResourceMonitorProxy) NotifyResourceGranted(
 	ctx context.Context,
 	pid int32,

@@ -117,9 +117,9 @@ func (p *PrintManagerProxy) AsBinder() binder.IBinder {
 
 var _ IPrintManager = (*PrintManagerProxy)(nil)
 
-// GetPrintJobInfos calls getPrintJobInfos on the remote Binder endpoint.
+// GetPrintJobInfos invokes getPrintJobInfos on the Binder endpoint and processes its reply.
 //
-// Example: call GetPrintJobInfos on the IPrintManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PrintManagerProxy) GetPrintJobInfos(
 	ctx context.Context,
 	appId int32,
@@ -219,9 +219,9 @@ func (p *PrintManagerProxy) GetPrintJobInfos(
 	return _result, nil
 }
 
-// GetPrintJobInfo calls getPrintJobInfo on the remote Binder endpoint.
+// GetPrintJobInfo invokes getPrintJobInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetPrintJobInfo on the IPrintManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PrintManagerProxy) GetPrintJobInfo(
 	ctx context.Context,
 	printJobId PrintJobId,
@@ -318,9 +318,9 @@ func (p *PrintManagerProxy) GetPrintJobInfo(
 	return _result, nil
 }
 
-// Print calls print on the remote Binder endpoint.
+// Print invokes print on the Binder endpoint and processes its reply.
 //
-// Example: call Print on the IPrintManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PrintManagerProxy) Print(
 	ctx context.Context,
 	printJobName string,
@@ -441,9 +441,9 @@ func (p *PrintManagerProxy) Print(
 	return _result, nil
 }
 
-// CancelPrintJob calls cancelPrintJob on the remote Binder endpoint.
+// CancelPrintJob invokes cancelPrintJob on the Binder endpoint and processes its reply.
 //
-// Example: call CancelPrintJob on the IPrintManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PrintManagerProxy) CancelPrintJob(
 	ctx context.Context,
 	printJobId PrintJobId,
@@ -530,9 +530,9 @@ func (p *PrintManagerProxy) CancelPrintJob(
 	return nil
 }
 
-// RestartPrintJob calls restartPrintJob on the remote Binder endpoint.
+// RestartPrintJob invokes restartPrintJob on the Binder endpoint and processes its reply.
 //
-// Example: call RestartPrintJob on the IPrintManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PrintManagerProxy) RestartPrintJob(
 	ctx context.Context,
 	printJobId PrintJobId,
@@ -619,9 +619,9 @@ func (p *PrintManagerProxy) RestartPrintJob(
 	return nil
 }
 
-// AddPrintJobStateChangeListener calls addPrintJobStateChangeListener on the remote Binder endpoint.
+// AddPrintJobStateChangeListener invokes addPrintJobStateChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddPrintJobStateChangeListener on the IPrintManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PrintManagerProxy) AddPrintJobStateChangeListener(
 	ctx context.Context,
 	listener IPrintJobStateChangeListener,
@@ -714,9 +714,9 @@ func (p *PrintManagerProxy) AddPrintJobStateChangeListener(
 	return nil
 }
 
-// RemovePrintJobStateChangeListener calls removePrintJobStateChangeListener on the remote Binder endpoint.
+// RemovePrintJobStateChangeListener invokes removePrintJobStateChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemovePrintJobStateChangeListener on the IPrintManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PrintManagerProxy) RemovePrintJobStateChangeListener(
 	ctx context.Context,
 	listener IPrintJobStateChangeListener,
@@ -805,9 +805,9 @@ func (p *PrintManagerProxy) RemovePrintJobStateChangeListener(
 	return nil
 }
 
-// AddPrintServicesChangeListener calls addPrintServicesChangeListener on the remote Binder endpoint.
+// AddPrintServicesChangeListener invokes addPrintServicesChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddPrintServicesChangeListener on the IPrintManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PrintManagerProxy) AddPrintServicesChangeListener(
 	ctx context.Context,
 	listener IPrintServicesChangeListener,
@@ -896,9 +896,9 @@ func (p *PrintManagerProxy) AddPrintServicesChangeListener(
 	return nil
 }
 
-// RemovePrintServicesChangeListener calls removePrintServicesChangeListener on the remote Binder endpoint.
+// RemovePrintServicesChangeListener invokes removePrintServicesChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemovePrintServicesChangeListener on the IPrintManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PrintManagerProxy) RemovePrintServicesChangeListener(
 	ctx context.Context,
 	listener IPrintServicesChangeListener,
@@ -987,9 +987,9 @@ func (p *PrintManagerProxy) RemovePrintServicesChangeListener(
 	return nil
 }
 
-// GetPrintServices calls getPrintServices on the remote Binder endpoint.
+// GetPrintServices invokes getPrintServices on the Binder endpoint and processes its reply.
 //
-// Example: call GetPrintServices on the IPrintManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PrintManagerProxy) GetPrintServices(
 	ctx context.Context,
 	selectionFlags int32,
@@ -1097,9 +1097,9 @@ func (p *PrintManagerProxy) GetPrintServices(
 	return _result, nil
 }
 
-// SetPrintServiceEnabled calls setPrintServiceEnabled on the remote Binder endpoint.
+// SetPrintServiceEnabled invokes setPrintServiceEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetPrintServiceEnabled on the IPrintManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PrintManagerProxy) SetPrintServiceEnabled(
 	ctx context.Context,
 	service content.ComponentName,
@@ -1186,9 +1186,9 @@ func (p *PrintManagerProxy) SetPrintServiceEnabled(
 	return nil
 }
 
-// IsPrintServiceEnabled calls isPrintServiceEnabled on the remote Binder endpoint.
+// IsPrintServiceEnabled invokes isPrintServiceEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsPrintServiceEnabled on the IPrintManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PrintManagerProxy) IsPrintServiceEnabled(
 	ctx context.Context,
 	service content.ComponentName,
@@ -1276,9 +1276,9 @@ func (p *PrintManagerProxy) IsPrintServiceEnabled(
 	return _result, nil
 }
 
-// AddPrintServiceRecommendationsChangeListener calls addPrintServiceRecommendationsChangeListener on the remote Binder endpoint.
+// AddPrintServiceRecommendationsChangeListener invokes addPrintServiceRecommendationsChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddPrintServiceRecommendationsChangeListener on the IPrintManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PrintManagerProxy) AddPrintServiceRecommendationsChangeListener(
 	ctx context.Context,
 	listener recommendation.IRecommendationsChangeListener,
@@ -1367,9 +1367,9 @@ func (p *PrintManagerProxy) AddPrintServiceRecommendationsChangeListener(
 	return nil
 }
 
-// RemovePrintServiceRecommendationsChangeListener calls removePrintServiceRecommendationsChangeListener on the remote Binder endpoint.
+// RemovePrintServiceRecommendationsChangeListener invokes removePrintServiceRecommendationsChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemovePrintServiceRecommendationsChangeListener on the IPrintManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PrintManagerProxy) RemovePrintServiceRecommendationsChangeListener(
 	ctx context.Context,
 	listener recommendation.IRecommendationsChangeListener,
@@ -1458,9 +1458,9 @@ func (p *PrintManagerProxy) RemovePrintServiceRecommendationsChangeListener(
 	return nil
 }
 
-// GetPrintServiceRecommendations calls getPrintServiceRecommendations on the remote Binder endpoint.
+// GetPrintServiceRecommendations invokes getPrintServiceRecommendations on the Binder endpoint and processes its reply.
 //
-// Example: call GetPrintServiceRecommendations on the IPrintManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PrintManagerProxy) GetPrintServiceRecommendations(
 	ctx context.Context,
 ) (_result []recommendation.RecommendationInfo, _err error) {
@@ -1556,9 +1556,9 @@ func (p *PrintManagerProxy) GetPrintServiceRecommendations(
 	return _result, nil
 }
 
-// CreatePrinterDiscoverySession calls createPrinterDiscoverySession on the remote Binder endpoint.
+// CreatePrinterDiscoverySession invokes createPrinterDiscoverySession on the Binder endpoint and processes its reply.
 //
-// Example: call CreatePrinterDiscoverySession on the IPrintManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PrintManagerProxy) CreatePrinterDiscoverySession(
 	ctx context.Context,
 	observer IPrinterDiscoveryObserver,
@@ -1647,9 +1647,9 @@ func (p *PrintManagerProxy) CreatePrinterDiscoverySession(
 	return nil
 }
 
-// StartPrinterDiscovery calls startPrinterDiscovery on the remote Binder endpoint.
+// StartPrinterDiscovery invokes startPrinterDiscovery on the Binder endpoint and processes its reply.
 //
-// Example: call StartPrinterDiscovery on the IPrintManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PrintManagerProxy) StartPrinterDiscovery(
 	ctx context.Context,
 	observer IPrinterDiscoveryObserver,
@@ -1762,9 +1762,9 @@ func (p *PrintManagerProxy) StartPrinterDiscovery(
 	return nil
 }
 
-// StopPrinterDiscovery calls stopPrinterDiscovery on the remote Binder endpoint.
+// StopPrinterDiscovery invokes stopPrinterDiscovery on the Binder endpoint and processes its reply.
 //
-// Example: call StopPrinterDiscovery on the IPrintManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PrintManagerProxy) StopPrinterDiscovery(
 	ctx context.Context,
 	observer IPrinterDiscoveryObserver,
@@ -1853,9 +1853,9 @@ func (p *PrintManagerProxy) StopPrinterDiscovery(
 	return nil
 }
 
-// ValidatePrinters calls validatePrinters on the remote Binder endpoint.
+// ValidatePrinters invokes validatePrinters on the Binder endpoint and processes its reply.
 //
-// Example: call ValidatePrinters on the IPrintManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PrintManagerProxy) ValidatePrinters(
 	ctx context.Context,
 	printerIds []PrinterId,
@@ -1952,9 +1952,9 @@ func (p *PrintManagerProxy) ValidatePrinters(
 	return nil
 }
 
-// StartPrinterStateTracking calls startPrinterStateTracking on the remote Binder endpoint.
+// StartPrinterStateTracking invokes startPrinterStateTracking on the Binder endpoint and processes its reply.
 //
-// Example: call StartPrinterStateTracking on the IPrintManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PrintManagerProxy) StartPrinterStateTracking(
 	ctx context.Context,
 	printerId PrinterId,
@@ -2037,9 +2037,9 @@ func (p *PrintManagerProxy) StartPrinterStateTracking(
 	return nil
 }
 
-// GetCustomPrinterIcon calls getCustomPrinterIcon on the remote Binder endpoint.
+// GetCustomPrinterIcon invokes getCustomPrinterIcon on the Binder endpoint and processes its reply.
 //
-// Example: call GetCustomPrinterIcon on the IPrintManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PrintManagerProxy) GetCustomPrinterIcon(
 	ctx context.Context,
 	printerId PrinterId,
@@ -2132,9 +2132,9 @@ func (p *PrintManagerProxy) GetCustomPrinterIcon(
 	return _result, nil
 }
 
-// StopPrinterStateTracking calls stopPrinterStateTracking on the remote Binder endpoint.
+// StopPrinterStateTracking invokes stopPrinterStateTracking on the Binder endpoint and processes its reply.
 //
-// Example: call StopPrinterStateTracking on the IPrintManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PrintManagerProxy) StopPrinterStateTracking(
 	ctx context.Context,
 	printerId PrinterId,
@@ -2217,9 +2217,9 @@ func (p *PrintManagerProxy) StopPrinterStateTracking(
 	return nil
 }
 
-// DestroyPrinterDiscoverySession calls destroyPrinterDiscoverySession on the remote Binder endpoint.
+// DestroyPrinterDiscoverySession invokes destroyPrinterDiscoverySession on the Binder endpoint and processes its reply.
 //
-// Example: call DestroyPrinterDiscoverySession on the IPrintManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PrintManagerProxy) DestroyPrinterDiscoverySession(
 	ctx context.Context,
 	observer IPrinterDiscoveryObserver,
@@ -2308,9 +2308,9 @@ func (p *PrintManagerProxy) DestroyPrinterDiscoverySession(
 	return nil
 }
 
-// GetBindInstantServiceAllowed calls getBindInstantServiceAllowed on the remote Binder endpoint.
+// GetBindInstantServiceAllowed invokes getBindInstantServiceAllowed on the Binder endpoint and processes its reply.
 //
-// Example: call GetBindInstantServiceAllowed on the IPrintManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PrintManagerProxy) GetBindInstantServiceAllowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2388,9 +2388,9 @@ func (p *PrintManagerProxy) GetBindInstantServiceAllowed(
 	return _result, nil
 }
 
-// SetBindInstantServiceAllowed calls setBindInstantServiceAllowed on the remote Binder endpoint.
+// SetBindInstantServiceAllowed invokes setBindInstantServiceAllowed on the Binder endpoint and processes its reply.
 //
-// Example: call SetBindInstantServiceAllowed on the IPrintManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PrintManagerProxy) SetBindInstantServiceAllowed(
 	ctx context.Context,
 	allowed bool,

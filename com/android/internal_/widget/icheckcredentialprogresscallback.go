@@ -40,9 +40,9 @@ func (p *CheckCredentialProgressCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ICheckCredentialProgressCallback = (*CheckCredentialProgressCallbackProxy)(nil)
 
-// OnCredentialVerified calls onCredentialVerified on the remote Binder endpoint.
+// OnCredentialVerified invokes onCredentialVerified on the Binder endpoint without a service reply.
 //
-// Example: call OnCredentialVerified on the ICheckCredentialProgressCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CheckCredentialProgressCallbackProxy) OnCredentialVerified(
 	ctx context.Context,
 ) (_err error) {

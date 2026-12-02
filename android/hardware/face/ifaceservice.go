@@ -144,9 +144,9 @@ func (p *FaceServiceProxy) AsBinder() binder.IBinder {
 
 var _ IFaceService = (*FaceServiceProxy)(nil)
 
-// CreateTestSession calls createTestSession on the remote Binder endpoint.
+// CreateTestSession invokes createTestSession on the Binder endpoint and processes its reply.
 //
-// Example: call CreateTestSession on the IFaceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FaceServiceProxy) CreateTestSession(
 	ctx context.Context,
 	sensorId int32,
@@ -247,9 +247,9 @@ func (p *FaceServiceProxy) CreateTestSession(
 	return _result, nil
 }
 
-// DumpSensorServiceStateProto calls dumpSensorServiceStateProto on the remote Binder endpoint.
+// DumpSensorServiceStateProto invokes dumpSensorServiceStateProto on the Binder endpoint and processes its reply.
 //
-// Example: call DumpSensorServiceStateProto on the IFaceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FaceServiceProxy) DumpSensorServiceStateProto(
 	ctx context.Context,
 	sensorId int32,
@@ -331,9 +331,9 @@ func (p *FaceServiceProxy) DumpSensorServiceStateProto(
 	return _result, nil
 }
 
-// GetSensorPropertiesInternal calls getSensorPropertiesInternal on the remote Binder endpoint.
+// GetSensorPropertiesInternal invokes getSensorPropertiesInternal on the Binder endpoint and processes its reply.
 //
-// Example: call GetSensorPropertiesInternal on the IFaceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FaceServiceProxy) GetSensorPropertiesInternal(
 	ctx context.Context,
 ) (_result []FaceSensorPropertiesInternal, _err error) {
@@ -429,9 +429,9 @@ func (p *FaceServiceProxy) GetSensorPropertiesInternal(
 	return _result, nil
 }
 
-// GetSensorProperties calls getSensorProperties on the remote Binder endpoint.
+// GetSensorProperties invokes getSensorProperties on the Binder endpoint and processes its reply.
 //
-// Example: call GetSensorProperties on the IFaceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FaceServiceProxy) GetSensorProperties(
 	ctx context.Context,
 	sensorId int32,
@@ -518,9 +518,9 @@ func (p *FaceServiceProxy) GetSensorProperties(
 	return _result, nil
 }
 
-// Authenticate calls authenticate on the remote Binder endpoint.
+// Authenticate invokes authenticate on the Binder endpoint and processes its reply.
 //
-// Example: call Authenticate on the IFaceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FaceServiceProxy) Authenticate(
 	ctx context.Context,
 	token binder.IBinder,
@@ -632,9 +632,9 @@ func (p *FaceServiceProxy) Authenticate(
 	return _result, nil
 }
 
-// DetectFace calls detectFace on the remote Binder endpoint.
+// DetectFace invokes detectFace on the Binder endpoint and processes its reply.
 //
-// Example: call DetectFace on the IFaceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FaceServiceProxy) DetectFace(
 	ctx context.Context,
 	token binder.IBinder,
@@ -742,9 +742,9 @@ func (p *FaceServiceProxy) DetectFace(
 	return _result, nil
 }
 
-// PrepareForAuthentication calls prepareForAuthentication on the remote Binder endpoint.
+// PrepareForAuthentication invokes prepareForAuthentication on the Binder endpoint and processes its reply.
 //
-// Example: call PrepareForAuthentication on the IFaceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FaceServiceProxy) PrepareForAuthentication(
 	ctx context.Context,
 	requireConfirmation bool,
@@ -867,9 +867,9 @@ func (p *FaceServiceProxy) PrepareForAuthentication(
 	return nil
 }
 
-// StartPreparedClient calls startPreparedClient on the remote Binder endpoint.
+// StartPreparedClient invokes startPreparedClient on the Binder endpoint and processes its reply.
 //
-// Example: call StartPreparedClient on the IFaceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FaceServiceProxy) StartPreparedClient(
 	ctx context.Context,
 	sensorId int32,
@@ -946,9 +946,9 @@ func (p *FaceServiceProxy) StartPreparedClient(
 	return nil
 }
 
-// CancelAuthentication calls cancelAuthentication on the remote Binder endpoint.
+// CancelAuthentication invokes cancelAuthentication on the Binder endpoint and processes its reply.
 //
-// Example: call CancelAuthentication on the IFaceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FaceServiceProxy) CancelAuthentication(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1041,9 +1041,9 @@ func (p *FaceServiceProxy) CancelAuthentication(
 	return nil
 }
 
-// CancelFaceDetect calls cancelFaceDetect on the remote Binder endpoint.
+// CancelFaceDetect invokes cancelFaceDetect on the Binder endpoint and processes its reply.
 //
-// Example: call CancelFaceDetect on the IFaceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FaceServiceProxy) CancelFaceDetect(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1136,9 +1136,9 @@ func (p *FaceServiceProxy) CancelFaceDetect(
 	return nil
 }
 
-// CancelAuthenticationFromService calls cancelAuthenticationFromService on the remote Binder endpoint.
+// CancelAuthenticationFromService invokes cancelAuthenticationFromService on the Binder endpoint and processes its reply.
 //
-// Example: call CancelAuthenticationFromService on the IFaceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FaceServiceProxy) CancelAuthenticationFromService(
 	ctx context.Context,
 	sensorId int32,
@@ -1235,9 +1235,9 @@ func (p *FaceServiceProxy) CancelAuthenticationFromService(
 	return nil
 }
 
-// Enroll calls enroll on the remote Binder endpoint.
+// Enroll invokes enroll on the Binder endpoint and processes its reply.
 //
-// Example: call Enroll on the IFaceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FaceServiceProxy) Enroll(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1388,9 +1388,9 @@ func (p *FaceServiceProxy) Enroll(
 	return _result, nil
 }
 
-// EnrollRemotely calls enrollRemotely on the remote Binder endpoint.
+// EnrollRemotely invokes enrollRemotely on the Binder endpoint and processes its reply.
 //
-// Example: call EnrollRemotely on the IFaceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FaceServiceProxy) EnrollRemotely(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1517,9 +1517,9 @@ func (p *FaceServiceProxy) EnrollRemotely(
 	return _result, nil
 }
 
-// CancelEnrollment calls cancelEnrollment on the remote Binder endpoint.
+// CancelEnrollment invokes cancelEnrollment on the Binder endpoint and processes its reply.
 //
-// Example: call CancelEnrollment on the IFaceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FaceServiceProxy) CancelEnrollment(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1608,9 +1608,9 @@ func (p *FaceServiceProxy) CancelEnrollment(
 	return nil
 }
 
-// Remove calls remove on the remote Binder endpoint.
+// Remove invokes remove on the Binder endpoint and processes its reply.
 //
-// Example: call Remove on the IFaceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FaceServiceProxy) Remove(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1714,9 +1714,9 @@ func (p *FaceServiceProxy) Remove(
 	return nil
 }
 
-// RemoveAll calls removeAll on the remote Binder endpoint.
+// RemoveAll invokes removeAll on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveAll on the IFaceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FaceServiceProxy) RemoveAll(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1816,9 +1816,9 @@ func (p *FaceServiceProxy) RemoveAll(
 	return nil
 }
 
-// GetEnrolledFaces calls getEnrolledFaces on the remote Binder endpoint.
+// GetEnrolledFaces invokes getEnrolledFaces on the Binder endpoint and processes its reply.
 //
-// Example: call GetEnrolledFaces on the IFaceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FaceServiceProxy) GetEnrolledFaces(
 	ctx context.Context,
 	sensorId int32,
@@ -1921,9 +1921,9 @@ func (p *FaceServiceProxy) GetEnrolledFaces(
 	return _result, nil
 }
 
-// IsHardwareDetected calls isHardwareDetected on the remote Binder endpoint.
+// IsHardwareDetected invokes isHardwareDetected on the Binder endpoint and processes its reply.
 //
-// Example: call IsHardwareDetected on the IFaceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FaceServiceProxy) IsHardwareDetected(
 	ctx context.Context,
 	sensorId int32,
@@ -2005,9 +2005,9 @@ func (p *FaceServiceProxy) IsHardwareDetected(
 	return _result, nil
 }
 
-// GenerateChallenge calls generateChallenge on the remote Binder endpoint.
+// GenerateChallenge invokes generateChallenge on the Binder endpoint and processes its reply.
 //
-// Example: call GenerateChallenge on the IFaceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FaceServiceProxy) GenerateChallenge(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2111,9 +2111,9 @@ func (p *FaceServiceProxy) GenerateChallenge(
 	return nil
 }
 
-// RevokeChallenge calls revokeChallenge on the remote Binder endpoint.
+// RevokeChallenge invokes revokeChallenge on the Binder endpoint and processes its reply.
 //
-// Example: call RevokeChallenge on the IFaceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FaceServiceProxy) RevokeChallenge(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2213,9 +2213,9 @@ func (p *FaceServiceProxy) RevokeChallenge(
 	return nil
 }
 
-// HasEnrolledFaces calls hasEnrolledFaces on the remote Binder endpoint.
+// HasEnrolledFaces invokes hasEnrolledFaces on the Binder endpoint and processes its reply.
 //
-// Example: call HasEnrolledFaces on the IFaceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FaceServiceProxy) HasEnrolledFaces(
 	ctx context.Context,
 	sensorId int32,
@@ -2300,9 +2300,9 @@ func (p *FaceServiceProxy) HasEnrolledFaces(
 	return _result, nil
 }
 
-// GetLockoutModeForUser calls getLockoutModeForUser on the remote Binder endpoint.
+// GetLockoutModeForUser invokes getLockoutModeForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetLockoutModeForUser on the IFaceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FaceServiceProxy) GetLockoutModeForUser(
 	ctx context.Context,
 	sensorId int32,
@@ -2384,9 +2384,9 @@ func (p *FaceServiceProxy) GetLockoutModeForUser(
 	return _result, nil
 }
 
-// InvalidateAuthenticatorId calls invalidateAuthenticatorId on the remote Binder endpoint.
+// InvalidateAuthenticatorId invokes invalidateAuthenticatorId on the Binder endpoint and processes its reply.
 //
-// Example: call InvalidateAuthenticatorId on the IFaceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FaceServiceProxy) InvalidateAuthenticatorId(
 	ctx context.Context,
 	sensorId int32,
@@ -2479,9 +2479,9 @@ func (p *FaceServiceProxy) InvalidateAuthenticatorId(
 	return nil
 }
 
-// GetAuthenticatorId calls getAuthenticatorId on the remote Binder endpoint.
+// GetAuthenticatorId invokes getAuthenticatorId on the Binder endpoint and processes its reply.
 //
-// Example: call GetAuthenticatorId on the IFaceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FaceServiceProxy) GetAuthenticatorId(
 	ctx context.Context,
 	sensorId int32,
@@ -2563,9 +2563,9 @@ func (p *FaceServiceProxy) GetAuthenticatorId(
 	return _result, nil
 }
 
-// ResetLockout calls resetLockout on the remote Binder endpoint.
+// ResetLockout invokes resetLockout on the Binder endpoint and processes its reply.
 //
-// Example: call ResetLockout on the IFaceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FaceServiceProxy) ResetLockout(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2665,9 +2665,9 @@ func (p *FaceServiceProxy) ResetLockout(
 	return nil
 }
 
-// AddLockoutResetCallback calls addLockoutResetCallback on the remote Binder endpoint.
+// AddLockoutResetCallback invokes addLockoutResetCallback on the Binder endpoint and processes its reply.
 //
-// Example: call AddLockoutResetCallback on the IFaceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FaceServiceProxy) AddLockoutResetCallback(
 	ctx context.Context,
 	callback biometrics.IBiometricServiceLockoutResetCallback,
@@ -2756,9 +2756,9 @@ func (p *FaceServiceProxy) AddLockoutResetCallback(
 	return nil
 }
 
-// SetFeature calls setFeature on the remote Binder endpoint.
+// SetFeature invokes setFeature on the Binder endpoint and processes its reply.
 //
-// Example: call SetFeature on the IFaceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FaceServiceProxy) SetFeature(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2870,9 +2870,9 @@ func (p *FaceServiceProxy) SetFeature(
 	return nil
 }
 
-// GetFeature calls getFeature on the remote Binder endpoint.
+// GetFeature invokes getFeature on the Binder endpoint and processes its reply.
 //
-// Example: call GetFeature on the IFaceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FaceServiceProxy) GetFeature(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2976,9 +2976,9 @@ func (p *FaceServiceProxy) GetFeature(
 	return nil
 }
 
-// RegisterAuthenticators calls registerAuthenticators on the remote Binder endpoint.
+// RegisterAuthenticators invokes registerAuthenticators on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterAuthenticators on the IFaceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FaceServiceProxy) RegisterAuthenticators(
 	ctx context.Context,
 	hidlSensors []FaceSensorPropertiesInternal,
@@ -3071,9 +3071,9 @@ func (p *FaceServiceProxy) RegisterAuthenticators(
 	return nil
 }
 
-// RegisterAuthenticatorsLegacy calls registerAuthenticatorsLegacy on the remote Binder endpoint.
+// RegisterAuthenticatorsLegacy invokes registerAuthenticatorsLegacy on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterAuthenticatorsLegacy on the IFaceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FaceServiceProxy) RegisterAuthenticatorsLegacy(
 	ctx context.Context,
 	faceSensorConfigurations FaceSensorConfigurations,
@@ -3152,9 +3152,9 @@ func (p *FaceServiceProxy) RegisterAuthenticatorsLegacy(
 	return nil
 }
 
-// AddAuthenticatorsRegisteredCallback calls addAuthenticatorsRegisteredCallback on the remote Binder endpoint.
+// AddAuthenticatorsRegisteredCallback invokes addAuthenticatorsRegisteredCallback on the Binder endpoint and processes its reply.
 //
-// Example: call AddAuthenticatorsRegisteredCallback on the IFaceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FaceServiceProxy) AddAuthenticatorsRegisteredCallback(
 	ctx context.Context,
 	callback IFaceAuthenticatorsRegisteredCallback,
@@ -3239,9 +3239,9 @@ func (p *FaceServiceProxy) AddAuthenticatorsRegisteredCallback(
 	return nil
 }
 
-// RegisterAuthenticationStateListener calls registerAuthenticationStateListener on the remote Binder endpoint.
+// RegisterAuthenticationStateListener invokes registerAuthenticationStateListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterAuthenticationStateListener on the IFaceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FaceServiceProxy) RegisterAuthenticationStateListener(
 	ctx context.Context,
 	listener biometrics.AuthenticationStateListener,
@@ -3326,9 +3326,9 @@ func (p *FaceServiceProxy) RegisterAuthenticationStateListener(
 	return nil
 }
 
-// UnregisterAuthenticationStateListener calls unregisterAuthenticationStateListener on the remote Binder endpoint.
+// UnregisterAuthenticationStateListener invokes unregisterAuthenticationStateListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterAuthenticationStateListener on the IFaceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FaceServiceProxy) UnregisterAuthenticationStateListener(
 	ctx context.Context,
 	listener biometrics.AuthenticationStateListener,
@@ -3413,9 +3413,9 @@ func (p *FaceServiceProxy) UnregisterAuthenticationStateListener(
 	return nil
 }
 
-// RegisterBiometricStateListener calls registerBiometricStateListener on the remote Binder endpoint.
+// RegisterBiometricStateListener invokes registerBiometricStateListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterBiometricStateListener on the IFaceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FaceServiceProxy) RegisterBiometricStateListener(
 	ctx context.Context,
 	listener biometrics.IBiometricStateListener,
@@ -3500,9 +3500,9 @@ func (p *FaceServiceProxy) RegisterBiometricStateListener(
 	return nil
 }
 
-// ScheduleWatchdog calls scheduleWatchdog on the remote Binder endpoint.
+// ScheduleWatchdog invokes scheduleWatchdog on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleWatchdog on the IFaceService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FaceServiceProxy) ScheduleWatchdog(
 	ctx context.Context,
 ) (_err error) {

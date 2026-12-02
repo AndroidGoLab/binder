@@ -73,9 +73,9 @@ func (p *BlobStoreSessionProxy) AsBinder() binder.IBinder {
 
 var _ IBlobStoreSession = (*BlobStoreSessionProxy)(nil)
 
-// OpenWrite calls openWrite on the remote Binder endpoint.
+// OpenWrite invokes openWrite on the Binder endpoint and processes its reply.
 //
-// Example: call OpenWrite on the IBlobStoreSession service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *BlobStoreSessionProxy) OpenWrite(
 	ctx context.Context,
 	offsetBytes int64,
@@ -157,9 +157,9 @@ func (p *BlobStoreSessionProxy) OpenWrite(
 	return _result, nil
 }
 
-// OpenRead calls openRead on the remote Binder endpoint.
+// OpenRead invokes openRead on the Binder endpoint and processes its reply.
 //
-// Example: call OpenRead on the IBlobStoreSession service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *BlobStoreSessionProxy) OpenRead(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -233,9 +233,9 @@ func (p *BlobStoreSessionProxy) OpenRead(
 	return _result, nil
 }
 
-// AllowPackageAccess calls allowPackageAccess on the remote Binder endpoint.
+// AllowPackageAccess invokes allowPackageAccess on the Binder endpoint and processes its reply.
 //
-// Example: call AllowPackageAccess on the IBlobStoreSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BlobStoreSessionProxy) AllowPackageAccess(
 	ctx context.Context,
 	packageName string,
@@ -312,9 +312,9 @@ func (p *BlobStoreSessionProxy) AllowPackageAccess(
 	return nil
 }
 
-// AllowSameSignatureAccess calls allowSameSignatureAccess on the remote Binder endpoint.
+// AllowSameSignatureAccess invokes allowSameSignatureAccess on the Binder endpoint and processes its reply.
 //
-// Example: call AllowSameSignatureAccess on the IBlobStoreSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BlobStoreSessionProxy) AllowSameSignatureAccess(
 	ctx context.Context,
 ) (_err error) {
@@ -383,9 +383,9 @@ func (p *BlobStoreSessionProxy) AllowSameSignatureAccess(
 	return nil
 }
 
-// AllowPublicAccess calls allowPublicAccess on the remote Binder endpoint.
+// AllowPublicAccess invokes allowPublicAccess on the Binder endpoint and processes its reply.
 //
-// Example: call AllowPublicAccess on the IBlobStoreSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BlobStoreSessionProxy) AllowPublicAccess(
 	ctx context.Context,
 ) (_err error) {
@@ -454,9 +454,9 @@ func (p *BlobStoreSessionProxy) AllowPublicAccess(
 	return nil
 }
 
-// IsPackageAccessAllowed calls isPackageAccessAllowed on the remote Binder endpoint.
+// IsPackageAccessAllowed invokes isPackageAccessAllowed on the Binder endpoint and processes its reply.
 //
-// Example: call IsPackageAccessAllowed on the IBlobStoreSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BlobStoreSessionProxy) IsPackageAccessAllowed(
 	ctx context.Context,
 	packageName string,
@@ -538,9 +538,9 @@ func (p *BlobStoreSessionProxy) IsPackageAccessAllowed(
 	return _result, nil
 }
 
-// IsSameSignatureAccessAllowed calls isSameSignatureAccessAllowed on the remote Binder endpoint.
+// IsSameSignatureAccessAllowed invokes isSameSignatureAccessAllowed on the Binder endpoint and processes its reply.
 //
-// Example: call IsSameSignatureAccessAllowed on the IBlobStoreSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BlobStoreSessionProxy) IsSameSignatureAccessAllowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -614,9 +614,9 @@ func (p *BlobStoreSessionProxy) IsSameSignatureAccessAllowed(
 	return _result, nil
 }
 
-// IsPublicAccessAllowed calls isPublicAccessAllowed on the remote Binder endpoint.
+// IsPublicAccessAllowed invokes isPublicAccessAllowed on the Binder endpoint and processes its reply.
 //
-// Example: call IsPublicAccessAllowed on the IBlobStoreSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BlobStoreSessionProxy) IsPublicAccessAllowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -690,9 +690,9 @@ func (p *BlobStoreSessionProxy) IsPublicAccessAllowed(
 	return _result, nil
 }
 
-// GetSize calls getSize on the remote Binder endpoint.
+// GetSize invokes getSize on the Binder endpoint and processes its reply.
 //
-// Example: call GetSize on the IBlobStoreSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BlobStoreSessionProxy) GetSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -766,9 +766,9 @@ func (p *BlobStoreSessionProxy) GetSize(
 	return _result, nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the IBlobStoreSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BlobStoreSessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -837,9 +837,9 @@ func (p *BlobStoreSessionProxy) Close(
 	return nil
 }
 
-// Abandon calls abandon on the remote Binder endpoint.
+// Abandon invokes abandon on the Binder endpoint and processes its reply.
 //
-// Example: call Abandon on the IBlobStoreSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BlobStoreSessionProxy) Abandon(
 	ctx context.Context,
 ) (_err error) {
@@ -908,9 +908,9 @@ func (p *BlobStoreSessionProxy) Abandon(
 	return nil
 }
 
-// Commit calls commit on the remote Binder endpoint.
+// Commit invokes commit on the Binder endpoint and processes its reply.
 //
-// Example: call Commit on the IBlobStoreSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BlobStoreSessionProxy) Commit(
 	ctx context.Context,
 	callback IBlobCommitCallback,

@@ -55,9 +55,9 @@ func (p *MediaHTTPConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IMediaHTTPConnection = (*MediaHTTPConnectionProxy)(nil)
 
-// Connect calls connect on the remote Binder endpoint.
+// Connect invokes connect on the Binder endpoint and processes its reply.
 //
-// Example: call Connect on the IMediaHTTPConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaHTTPConnectionProxy) Connect(
 	ctx context.Context,
 	uri string,
@@ -148,9 +148,9 @@ func (p *MediaHTTPConnectionProxy) Connect(
 	return _result, nil
 }
 
-// Disconnect calls disconnect on the remote Binder endpoint.
+// Disconnect invokes disconnect on the Binder endpoint and processes its reply.
 //
-// Example: call Disconnect on the IMediaHTTPConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaHTTPConnectionProxy) Disconnect(
 	ctx context.Context,
 ) (_err error) {
@@ -219,9 +219,9 @@ func (p *MediaHTTPConnectionProxy) Disconnect(
 	return nil
 }
 
-// ReadAt calls readAt on the remote Binder endpoint.
+// ReadAt invokes readAt on the Binder endpoint and processes its reply.
 //
-// Example: call ReadAt on the IMediaHTTPConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaHTTPConnectionProxy) ReadAt(
 	ctx context.Context,
 	offset int64,
@@ -303,9 +303,9 @@ func (p *MediaHTTPConnectionProxy) ReadAt(
 	return _result, nil
 }
 
-// GetSize calls getSize on the remote Binder endpoint.
+// GetSize invokes getSize on the Binder endpoint and processes its reply.
 //
-// Example: call GetSize on the IMediaHTTPConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaHTTPConnectionProxy) GetSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -379,9 +379,9 @@ func (p *MediaHTTPConnectionProxy) GetSize(
 	return _result, nil
 }
 
-// GetMIMEType calls getMIMEType on the remote Binder endpoint.
+// GetMIMEType invokes getMIMEType on the Binder endpoint and processes its reply.
 //
-// Example: call GetMIMEType on the IMediaHTTPConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaHTTPConnectionProxy) GetMIMEType(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -455,9 +455,9 @@ func (p *MediaHTTPConnectionProxy) GetMIMEType(
 	return _result, nil
 }
 
-// GetUri calls getUri on the remote Binder endpoint.
+// GetUri invokes getUri on the Binder endpoint and processes its reply.
 //
-// Example: call GetUri on the IMediaHTTPConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaHTTPConnectionProxy) GetUri(
 	ctx context.Context,
 ) (_result string, _err error) {

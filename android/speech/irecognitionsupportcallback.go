@@ -43,9 +43,9 @@ func (p *RecognitionSupportCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IRecognitionSupportCallback = (*RecognitionSupportCallbackProxy)(nil)
 
-// OnSupportResult calls onSupportResult on the remote Binder endpoint.
+// OnSupportResult invokes onSupportResult on the Binder endpoint without a service reply.
 //
-// Example: call OnSupportResult on the IRecognitionSupportCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionSupportCallbackProxy) OnSupportResult(
 	ctx context.Context,
 	recognitionSupport RecognitionSupport,
@@ -113,9 +113,9 @@ func (p *RecognitionSupportCallbackProxy) OnSupportResult(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IRecognitionSupportCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionSupportCallbackProxy) OnError(
 	ctx context.Context,
 	error_ int32,

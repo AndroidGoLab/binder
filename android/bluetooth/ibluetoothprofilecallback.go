@@ -40,9 +40,9 @@ func (p *BluetoothProfileCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothProfileCallback = (*BluetoothProfileCallbackProxy)(nil)
 
-// GetProfileReply calls getProfileReply on the remote Binder endpoint.
+// GetProfileReply invokes getProfileReply on the Binder endpoint without a service reply.
 //
-// Example: call GetProfileReply on the IBluetoothProfileCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothProfileCallbackProxy) GetProfileReply(
 	ctx context.Context,
 	binder_ binder.IBinder,

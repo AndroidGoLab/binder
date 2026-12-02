@@ -59,9 +59,9 @@ func (p *GnssBatchingProxy) AsBinder() binder.IBinder {
 
 var _ IGnssBatching = (*GnssBatchingProxy)(nil)
 
-// Init calls init on the remote Binder endpoint.
+// Init invokes init on the Binder endpoint and processes its reply.
 //
-// Example: call Init on the IGnssBatching service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssBatchingProxy) Init(
 	ctx context.Context,
 	callback IGnssBatchingCallback,
@@ -146,9 +146,9 @@ func (p *GnssBatchingProxy) Init(
 	return nil
 }
 
-// GetBatchSize calls getBatchSize on the remote Binder endpoint.
+// GetBatchSize invokes getBatchSize on the Binder endpoint and processes its reply.
 //
-// Example: call GetBatchSize on the IGnssBatching service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GnssBatchingProxy) GetBatchSize(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -222,9 +222,9 @@ func (p *GnssBatchingProxy) GetBatchSize(
 	return _result, nil
 }
 
-// Start calls start on the remote Binder endpoint.
+// Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: call Start on the IGnssBatching service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssBatchingProxy) Start(
 	ctx context.Context,
 	options IGnssBatchingOptions,
@@ -303,9 +303,9 @@ func (p *GnssBatchingProxy) Start(
 	return nil
 }
 
-// Flush calls flush on the remote Binder endpoint.
+// Flush invokes flush on the Binder endpoint and processes its reply.
 //
-// Example: call Flush on the IGnssBatching service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssBatchingProxy) Flush(
 	ctx context.Context,
 ) (_err error) {
@@ -374,9 +374,9 @@ func (p *GnssBatchingProxy) Flush(
 	return nil
 }
 
-// Stop calls stop on the remote Binder endpoint.
+// Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: call Stop on the IGnssBatching service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssBatchingProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -445,9 +445,9 @@ func (p *GnssBatchingProxy) Stop(
 	return nil
 }
 
-// Cleanup calls cleanup on the remote Binder endpoint.
+// Cleanup invokes cleanup on the Binder endpoint and processes its reply.
 //
-// Example: call Cleanup on the IGnssBatching service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssBatchingProxy) Cleanup(
 	ctx context.Context,
 ) (_err error) {

@@ -40,9 +40,9 @@ func (p *OnChecksumsReadyListenerProxy) AsBinder() binder.IBinder {
 
 var _ IOnChecksumsReadyListener = (*OnChecksumsReadyListenerProxy)(nil)
 
-// OnChecksumsReady calls onChecksumsReady on the remote Binder endpoint.
+// OnChecksumsReady invokes onChecksumsReady on the Binder endpoint without a service reply.
 //
-// Example: call OnChecksumsReady on the IOnChecksumsReadyListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnChecksumsReadyListenerProxy) OnChecksumsReady(
 	ctx context.Context,
 	checksums []ApkChecksum,

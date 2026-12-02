@@ -55,9 +55,9 @@ func (p *CarPowerPolicyServerProxy) AsBinder() binder.IBinder {
 
 var _ ICarPowerPolicyServer = (*CarPowerPolicyServerProxy)(nil)
 
-// GetCurrentPowerPolicy calls getCurrentPowerPolicy on the remote Binder endpoint.
+// GetCurrentPowerPolicy invokes getCurrentPowerPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentPowerPolicy on the ICarPowerPolicyServer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CarPowerPolicyServerProxy) GetCurrentPowerPolicy(
 	ctx context.Context,
 ) (_result CarPowerPolicy, _err error) {
@@ -136,9 +136,9 @@ func (p *CarPowerPolicyServerProxy) GetCurrentPowerPolicy(
 	return _result, nil
 }
 
-// GetPowerComponentState calls getPowerComponentState on the remote Binder endpoint.
+// GetPowerComponentState invokes getPowerComponentState on the Binder endpoint and processes its reply.
 //
-// Example: call GetPowerComponentState on the ICarPowerPolicyServer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CarPowerPolicyServerProxy) GetPowerComponentState(
 	ctx context.Context,
 	componentId PowerComponent,
@@ -216,9 +216,9 @@ func (p *CarPowerPolicyServerProxy) GetPowerComponentState(
 	return _result, nil
 }
 
-// RegisterPowerPolicyChangeCallback calls registerPowerPolicyChangeCallback on the remote Binder endpoint.
+// RegisterPowerPolicyChangeCallback invokes registerPowerPolicyChangeCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterPowerPolicyChangeCallback on the ICarPowerPolicyServer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CarPowerPolicyServerProxy) RegisterPowerPolicyChangeCallback(
 	ctx context.Context,
 	callback ICarPowerPolicyChangeCallback,
@@ -313,9 +313,9 @@ func (p *CarPowerPolicyServerProxy) RegisterPowerPolicyChangeCallback(
 	return nil
 }
 
-// UnregisterPowerPolicyChangeCallback calls unregisterPowerPolicyChangeCallback on the remote Binder endpoint.
+// UnregisterPowerPolicyChangeCallback invokes unregisterPowerPolicyChangeCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterPowerPolicyChangeCallback on the ICarPowerPolicyServer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CarPowerPolicyServerProxy) UnregisterPowerPolicyChangeCallback(
 	ctx context.Context,
 	callback ICarPowerPolicyChangeCallback,
@@ -400,9 +400,9 @@ func (p *CarPowerPolicyServerProxy) UnregisterPowerPolicyChangeCallback(
 	return nil
 }
 
-// ApplyPowerPolicy calls applyPowerPolicy on the remote Binder endpoint.
+// ApplyPowerPolicy invokes applyPowerPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call ApplyPowerPolicy on the ICarPowerPolicyServer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CarPowerPolicyServerProxy) ApplyPowerPolicy(
 	ctx context.Context,
 	policyId string,
@@ -475,9 +475,9 @@ func (p *CarPowerPolicyServerProxy) ApplyPowerPolicy(
 	return nil
 }
 
-// SetPowerPolicyGroup calls setPowerPolicyGroup on the remote Binder endpoint.
+// SetPowerPolicyGroup invokes setPowerPolicyGroup on the Binder endpoint and processes its reply.
 //
-// Example: call SetPowerPolicyGroup on the ICarPowerPolicyServer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CarPowerPolicyServerProxy) SetPowerPolicyGroup(
 	ctx context.Context,
 	policyGroupId string,

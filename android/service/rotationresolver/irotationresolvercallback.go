@@ -47,9 +47,9 @@ func (p *RotationResolverCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IRotationResolverCallback = (*RotationResolverCallbackProxy)(nil)
 
-// OnCancellable calls onCancellable on the remote Binder endpoint.
+// OnCancellable invokes onCancellable on the Binder endpoint without a service reply.
 //
-// Example: call OnCancellable on the IRotationResolverCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RotationResolverCallbackProxy) OnCancellable(
 	ctx context.Context,
 	cancellation os.ICancellationSignal,
@@ -115,9 +115,9 @@ func (p *RotationResolverCallbackProxy) OnCancellable(
 	return _err
 }
 
-// OnSuccess calls onSuccess on the remote Binder endpoint.
+// OnSuccess invokes onSuccess on the Binder endpoint without a service reply.
 //
-// Example: call OnSuccess on the IRotationResolverCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RotationResolverCallbackProxy) OnSuccess(
 	ctx context.Context,
 	recommendedRotation int32,
@@ -179,9 +179,9 @@ func (p *RotationResolverCallbackProxy) OnSuccess(
 	return _err
 }
 
-// OnFailure calls onFailure on the remote Binder endpoint.
+// OnFailure invokes onFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnFailure on the IRotationResolverCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RotationResolverCallbackProxy) OnFailure(
 	ctx context.Context,
 	error_ int32,

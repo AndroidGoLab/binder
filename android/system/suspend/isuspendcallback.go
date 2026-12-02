@@ -40,9 +40,9 @@ func (p *SuspendCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISuspendCallback = (*SuspendCallbackProxy)(nil)
 
-// NotifyWakeup calls notifyWakeup on the remote Binder endpoint.
+// NotifyWakeup invokes notifyWakeup on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyWakeup on the ISuspendCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SuspendCallbackProxy) NotifyWakeup(
 	ctx context.Context,
 	success bool,

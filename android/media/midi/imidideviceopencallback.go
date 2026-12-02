@@ -40,9 +40,9 @@ func (p *MidiDeviceOpenCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IMidiDeviceOpenCallback = (*MidiDeviceOpenCallbackProxy)(nil)
 
-// OnDeviceOpened calls onDeviceOpened on the remote Binder endpoint.
+// OnDeviceOpened invokes onDeviceOpened on the Binder endpoint without a service reply.
 //
-// Example: call OnDeviceOpened on the IMidiDeviceOpenCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MidiDeviceOpenCallbackProxy) OnDeviceOpened(
 	ctx context.Context,
 	server IMidiDeviceServer,

@@ -40,9 +40,9 @@ func (p *GameManagerProxy) AsBinder() binder.IBinder {
 
 var _ IGameManager = (*GameManagerProxy)(nil)
 
-// GetGameMode calls getGameMode on the remote Binder endpoint.
+// GetGameMode invokes getGameMode on the Binder endpoint and processes its reply.
 //
-// Example: call GetGameMode on the IGameManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GameManagerProxy) GetGameMode(
 	ctx context.Context,
 ) (_result int32, _err error) {

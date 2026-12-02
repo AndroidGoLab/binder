@@ -76,9 +76,9 @@ func (p *PersistentDataBlockServiceProxy) AsBinder() binder.IBinder {
 
 var _ IPersistentDataBlockService = (*PersistentDataBlockServiceProxy)(nil)
 
-// Write calls write on the remote Binder endpoint.
+// Write invokes write on the Binder endpoint and processes its reply.
 //
-// Example: call Write on the IPersistentDataBlockService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PersistentDataBlockServiceProxy) Write(
 	ctx context.Context,
 	data []byte,
@@ -156,9 +156,9 @@ func (p *PersistentDataBlockServiceProxy) Write(
 	return _result, nil
 }
 
-// Read calls read on the remote Binder endpoint.
+// Read invokes read on the Binder endpoint and processes its reply.
 //
-// Example: call Read on the IPersistentDataBlockService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PersistentDataBlockServiceProxy) Read(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -232,9 +232,9 @@ func (p *PersistentDataBlockServiceProxy) Read(
 	return _result, nil
 }
 
-// Wipe calls wipe on the remote Binder endpoint.
+// Wipe invokes wipe on the Binder endpoint and processes its reply.
 //
-// Example: call Wipe on the IPersistentDataBlockService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PersistentDataBlockServiceProxy) Wipe(
 	ctx context.Context,
 ) (_err error) {
@@ -303,9 +303,9 @@ func (p *PersistentDataBlockServiceProxy) Wipe(
 	return nil
 }
 
-// GetDataBlockSize calls getDataBlockSize on the remote Binder endpoint.
+// GetDataBlockSize invokes getDataBlockSize on the Binder endpoint and processes its reply.
 //
-// Example: call GetDataBlockSize on the IPersistentDataBlockService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PersistentDataBlockServiceProxy) GetDataBlockSize(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -379,9 +379,9 @@ func (p *PersistentDataBlockServiceProxy) GetDataBlockSize(
 	return _result, nil
 }
 
-// GetMaximumDataBlockSize calls getMaximumDataBlockSize on the remote Binder endpoint.
+// GetMaximumDataBlockSize invokes getMaximumDataBlockSize on the Binder endpoint and processes its reply.
 //
-// Example: call GetMaximumDataBlockSize on the IPersistentDataBlockService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PersistentDataBlockServiceProxy) GetMaximumDataBlockSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -455,9 +455,9 @@ func (p *PersistentDataBlockServiceProxy) GetMaximumDataBlockSize(
 	return _result, nil
 }
 
-// SetOemUnlockEnabled calls setOemUnlockEnabled on the remote Binder endpoint.
+// SetOemUnlockEnabled invokes setOemUnlockEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetOemUnlockEnabled on the IPersistentDataBlockService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PersistentDataBlockServiceProxy) SetOemUnlockEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -530,9 +530,9 @@ func (p *PersistentDataBlockServiceProxy) SetOemUnlockEnabled(
 	return nil
 }
 
-// GetOemUnlockEnabled calls getOemUnlockEnabled on the remote Binder endpoint.
+// GetOemUnlockEnabled invokes getOemUnlockEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call GetOemUnlockEnabled on the IPersistentDataBlockService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PersistentDataBlockServiceProxy) GetOemUnlockEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -606,9 +606,9 @@ func (p *PersistentDataBlockServiceProxy) GetOemUnlockEnabled(
 	return _result, nil
 }
 
-// GetFlashLockState calls getFlashLockState on the remote Binder endpoint.
+// GetFlashLockState invokes getFlashLockState on the Binder endpoint and processes its reply.
 //
-// Example: call GetFlashLockState on the IPersistentDataBlockService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PersistentDataBlockServiceProxy) GetFlashLockState(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -682,9 +682,9 @@ func (p *PersistentDataBlockServiceProxy) GetFlashLockState(
 	return _result, nil
 }
 
-// HasFrpCredentialHandle calls hasFrpCredentialHandle on the remote Binder endpoint.
+// HasFrpCredentialHandle invokes hasFrpCredentialHandle on the Binder endpoint and processes its reply.
 //
-// Example: call HasFrpCredentialHandle on the IPersistentDataBlockService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PersistentDataBlockServiceProxy) HasFrpCredentialHandle(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -758,9 +758,9 @@ func (p *PersistentDataBlockServiceProxy) HasFrpCredentialHandle(
 	return _result, nil
 }
 
-// GetPersistentDataPackageName calls getPersistentDataPackageName on the remote Binder endpoint.
+// GetPersistentDataPackageName invokes getPersistentDataPackageName on the Binder endpoint and processes its reply.
 //
-// Example: call GetPersistentDataPackageName on the IPersistentDataBlockService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PersistentDataBlockServiceProxy) GetPersistentDataPackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -834,9 +834,9 @@ func (p *PersistentDataBlockServiceProxy) GetPersistentDataPackageName(
 	return _result, nil
 }
 
-// IsFactoryResetProtectionActive calls isFactoryResetProtectionActive on the remote Binder endpoint.
+// IsFactoryResetProtectionActive invokes isFactoryResetProtectionActive on the Binder endpoint and processes its reply.
 //
-// Example: call IsFactoryResetProtectionActive on the IPersistentDataBlockService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PersistentDataBlockServiceProxy) IsFactoryResetProtectionActive(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -910,9 +910,9 @@ func (p *PersistentDataBlockServiceProxy) IsFactoryResetProtectionActive(
 	return _result, nil
 }
 
-// DeactivateFactoryResetProtection calls deactivateFactoryResetProtection on the remote Binder endpoint.
+// DeactivateFactoryResetProtection invokes deactivateFactoryResetProtection on the Binder endpoint and processes its reply.
 //
-// Example: call DeactivateFactoryResetProtection on the IPersistentDataBlockService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PersistentDataBlockServiceProxy) DeactivateFactoryResetProtection(
 	ctx context.Context,
 	secret []byte,
@@ -990,9 +990,9 @@ func (p *PersistentDataBlockServiceProxy) DeactivateFactoryResetProtection(
 	return _result, nil
 }
 
-// SetFactoryResetProtectionSecret calls setFactoryResetProtectionSecret on the remote Binder endpoint.
+// SetFactoryResetProtectionSecret invokes setFactoryResetProtectionSecret on the Binder endpoint and processes its reply.
 //
-// Example: call SetFactoryResetProtectionSecret on the IPersistentDataBlockService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PersistentDataBlockServiceProxy) SetFactoryResetProtectionSecret(
 	ctx context.Context,
 	secret []byte,

@@ -52,9 +52,9 @@ func (p *PermissionControllerProxy) AsBinder() binder.IBinder {
 
 var _ IPermissionController = (*PermissionControllerProxy)(nil)
 
-// CheckPermission calls checkPermission on the remote Binder endpoint.
+// CheckPermission invokes checkPermission on the Binder endpoint and processes its reply.
 //
-// Example: call CheckPermission on the IPermissionController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionControllerProxy) CheckPermission(
 	ctx context.Context,
 	permission string,
@@ -140,9 +140,9 @@ func (p *PermissionControllerProxy) CheckPermission(
 	return _result, nil
 }
 
-// NoteOp calls noteOp on the remote Binder endpoint.
+// NoteOp invokes noteOp on the Binder endpoint and processes its reply.
 //
-// Example: call NoteOp on the IPermissionController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionControllerProxy) NoteOp(
 	ctx context.Context,
 	op string,
@@ -228,9 +228,9 @@ func (p *PermissionControllerProxy) NoteOp(
 	return _result, nil
 }
 
-// GetPackagesForUid calls getPackagesForUid on the remote Binder endpoint.
+// GetPackagesForUid invokes getPackagesForUid on the Binder endpoint and processes its reply.
 //
-// Example: call GetPackagesForUid on the IPermissionController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionControllerProxy) GetPackagesForUid(
 	ctx context.Context,
 	uid int32,
@@ -321,9 +321,9 @@ func (p *PermissionControllerProxy) GetPackagesForUid(
 	return _result, nil
 }
 
-// IsRuntimePermission calls isRuntimePermission on the remote Binder endpoint.
+// IsRuntimePermission invokes isRuntimePermission on the Binder endpoint and processes its reply.
 //
-// Example: call IsRuntimePermission on the IPermissionController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionControllerProxy) IsRuntimePermission(
 	ctx context.Context,
 	permission string,
@@ -401,9 +401,9 @@ func (p *PermissionControllerProxy) IsRuntimePermission(
 	return _result, nil
 }
 
-// GetPackageUid calls getPackageUid on the remote Binder endpoint.
+// GetPackageUid invokes getPackageUid on the Binder endpoint and processes its reply.
 //
-// Example: call GetPackageUid on the IPermissionController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionControllerProxy) GetPackageUid(
 	ctx context.Context,
 	packageName string,

@@ -40,9 +40,9 @@ func (p *BackupCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBackupCallback = (*BackupCallbackProxy)(nil)
 
-// OperationComplete calls operationComplete on the remote Binder endpoint.
+// OperationComplete invokes operationComplete on the Binder endpoint without a service reply.
 //
-// Example: call OperationComplete on the IBackupCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupCallbackProxy) OperationComplete(
 	ctx context.Context,
 	result int64,

@@ -50,9 +50,9 @@ func (p *SpellCheckerSessionProxy) AsBinder() binder.IBinder {
 
 var _ ISpellCheckerSession = (*SpellCheckerSessionProxy)(nil)
 
-// OnGetSuggestionsMultiple calls onGetSuggestionsMultiple on the remote Binder endpoint.
+// OnGetSuggestionsMultiple invokes onGetSuggestionsMultiple on the Binder endpoint without a service reply.
 //
-// Example: call OnGetSuggestionsMultiple on the ISpellCheckerSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SpellCheckerSessionProxy) OnGetSuggestionsMultiple(
 	ctx context.Context,
 	textInfos []viewTextservice.TextInfo,
@@ -142,9 +142,9 @@ func (p *SpellCheckerSessionProxy) OnGetSuggestionsMultiple(
 	return _err
 }
 
-// OnGetSentenceSuggestionsMultiple calls onGetSentenceSuggestionsMultiple on the remote Binder endpoint.
+// OnGetSentenceSuggestionsMultiple invokes onGetSentenceSuggestionsMultiple on the Binder endpoint without a service reply.
 //
-// Example: call OnGetSentenceSuggestionsMultiple on the ISpellCheckerSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SpellCheckerSessionProxy) OnGetSentenceSuggestionsMultiple(
 	ctx context.Context,
 	textInfos []viewTextservice.TextInfo,
@@ -230,9 +230,9 @@ func (p *SpellCheckerSessionProxy) OnGetSentenceSuggestionsMultiple(
 	return _err
 }
 
-// OnCancel calls onCancel on the remote Binder endpoint.
+// OnCancel invokes onCancel on the Binder endpoint without a service reply.
 //
-// Example: call OnCancel on the ISpellCheckerSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SpellCheckerSessionProxy) OnCancel(
 	ctx context.Context,
 ) (_err error) {
@@ -290,9 +290,9 @@ func (p *SpellCheckerSessionProxy) OnCancel(
 	return _err
 }
 
-// OnClose calls onClose on the remote Binder endpoint.
+// OnClose invokes onClose on the Binder endpoint without a service reply.
 //
-// Example: call OnClose on the ISpellCheckerSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SpellCheckerSessionProxy) OnClose(
 	ctx context.Context,
 ) (_err error) {

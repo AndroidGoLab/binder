@@ -43,9 +43,9 @@ func (p *SidefpsControllerProxy) AsBinder() binder.IBinder {
 
 var _ ISidefpsController = (*SidefpsControllerProxy)(nil)
 
-// Show calls show on the remote Binder endpoint.
+// Show invokes show on the Binder endpoint without a service reply.
 //
-// Example: call Show on the ISidefpsController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SidefpsControllerProxy) Show(
 	ctx context.Context,
 	sensorId int32,
@@ -111,9 +111,9 @@ func (p *SidefpsControllerProxy) Show(
 	return _err
 }
 
-// Hide calls hide on the remote Binder endpoint.
+// Hide invokes hide on the Binder endpoint without a service reply.
 //
-// Example: call Hide on the ISidefpsController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SidefpsControllerProxy) Hide(
 	ctx context.Context,
 	sensorId int32,

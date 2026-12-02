@@ -81,9 +81,9 @@ func (p *BluetoothCsipSetCoordinatorProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothCsipSetCoordinator = (*BluetoothCsipSetCoordinatorProxy)(nil)
 
-// GetConnectedDevices calls getConnectedDevices on the remote Binder endpoint.
+// GetConnectedDevices invokes getConnectedDevices on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectedDevices on the IBluetoothCsipSetCoordinator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothCsipSetCoordinatorProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -193,9 +193,9 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectedDevices(
 	return _result, nil
 }
 
-// GetDevicesMatchingConnectionStates calls getDevicesMatchingConnectionStates on the remote Binder endpoint.
+// GetDevicesMatchingConnectionStates invokes getDevicesMatchingConnectionStates on the Binder endpoint and processes its reply.
 //
-// Example: call GetDevicesMatchingConnectionStates on the IBluetoothCsipSetCoordinator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothCsipSetCoordinatorProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
@@ -323,9 +323,9 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetDevicesMatchingConnectionStates(
 	return _result, nil
 }
 
-// GetConnectionState calls getConnectionState on the remote Binder endpoint.
+// GetConnectionState invokes getConnectionState on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectionState on the IBluetoothCsipSetCoordinator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothCsipSetCoordinatorProxy) GetConnectionState(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -427,9 +427,9 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectionState(
 	return _result, nil
 }
 
-// SetConnectionPolicy calls setConnectionPolicy on the remote Binder endpoint.
+// SetConnectionPolicy invokes setConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetConnectionPolicy on the IBluetoothCsipSetCoordinator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothCsipSetCoordinatorProxy) SetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -535,9 +535,9 @@ func (p *BluetoothCsipSetCoordinatorProxy) SetConnectionPolicy(
 	return _result, nil
 }
 
-// GetConnectionPolicy calls getConnectionPolicy on the remote Binder endpoint.
+// GetConnectionPolicy invokes getConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectionPolicy on the IBluetoothCsipSetCoordinator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothCsipSetCoordinatorProxy) GetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -639,9 +639,9 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetConnectionPolicy(
 	return _result, nil
 }
 
-// GetAllGroupIds calls getAllGroupIds on the remote Binder endpoint.
+// GetAllGroupIds invokes getAllGroupIds on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllGroupIds on the IBluetoothCsipSetCoordinator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothCsipSetCoordinatorProxy) GetAllGroupIds(
 	ctx context.Context,
 	uuid os.ParcelUuid,
@@ -752,9 +752,9 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetAllGroupIds(
 	return _result, nil
 }
 
-// GetGroupUuidMapByDevice calls getGroupUuidMapByDevice on the remote Binder endpoint.
+// GetGroupUuidMapByDevice invokes getGroupUuidMapByDevice on the Binder endpoint and processes its reply.
 //
-// Example: call GetGroupUuidMapByDevice on the IBluetoothCsipSetCoordinator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothCsipSetCoordinatorProxy) GetGroupUuidMapByDevice(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -872,9 +872,9 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetGroupUuidMapByDevice(
 	return _result, nil
 }
 
-// GetDesiredGroupSize calls getDesiredGroupSize on the remote Binder endpoint.
+// GetDesiredGroupSize invokes getDesiredGroupSize on the Binder endpoint and processes its reply.
 //
-// Example: call GetDesiredGroupSize on the IBluetoothCsipSetCoordinator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothCsipSetCoordinatorProxy) GetDesiredGroupSize(
 	ctx context.Context,
 	group_id int32,
@@ -970,9 +970,9 @@ func (p *BluetoothCsipSetCoordinatorProxy) GetDesiredGroupSize(
 	return _result, nil
 }
 
-// LockGroup calls lockGroup on the remote Binder endpoint.
+// LockGroup invokes lockGroup on the Binder endpoint and processes its reply.
 //
-// Example: call LockGroup on the IBluetoothCsipSetCoordinator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothCsipSetCoordinatorProxy) LockGroup(
 	ctx context.Context,
 	groupId int32,
@@ -1081,9 +1081,9 @@ func (p *BluetoothCsipSetCoordinatorProxy) LockGroup(
 	return _result, nil
 }
 
-// UnlockGroup calls unlockGroup on the remote Binder endpoint.
+// UnlockGroup invokes unlockGroup on the Binder endpoint and processes its reply.
 //
-// Example: call UnlockGroup on the IBluetoothCsipSetCoordinator service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothCsipSetCoordinatorProxy) UnlockGroup(
 	ctx context.Context,
 	lockUuid os.ParcelUuid,

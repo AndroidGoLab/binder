@@ -53,9 +53,9 @@ func (p *CaptureProcessorImplProxy) AsBinder() binder.IBinder {
 
 var _ ICaptureProcessorImpl = (*CaptureProcessorImplProxy)(nil)
 
-// OnOutputSurface calls onOutputSurface on the remote Binder endpoint.
+// OnOutputSurface invokes onOutputSurface on the Binder endpoint and processes its reply.
 //
-// Example: call OnOutputSurface on the ICaptureProcessorImpl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CaptureProcessorImplProxy) OnOutputSurface(
 	ctx context.Context,
 	surface view.Surface,
@@ -138,9 +138,9 @@ func (p *CaptureProcessorImplProxy) OnOutputSurface(
 	return nil
 }
 
-// OnPostviewOutputSurface calls onPostviewOutputSurface on the remote Binder endpoint.
+// OnPostviewOutputSurface invokes onPostviewOutputSurface on the Binder endpoint and processes its reply.
 //
-// Example: call OnPostviewOutputSurface on the ICaptureProcessorImpl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CaptureProcessorImplProxy) OnPostviewOutputSurface(
 	ctx context.Context,
 	surface view.Surface,
@@ -219,9 +219,9 @@ func (p *CaptureProcessorImplProxy) OnPostviewOutputSurface(
 	return nil
 }
 
-// OnResolutionUpdate calls onResolutionUpdate on the remote Binder endpoint.
+// OnResolutionUpdate invokes onResolutionUpdate on the Binder endpoint and processes its reply.
 //
-// Example: call OnResolutionUpdate on the ICaptureProcessorImpl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CaptureProcessorImplProxy) OnResolutionUpdate(
 	ctx context.Context,
 	size Size,
@@ -310,9 +310,9 @@ func (p *CaptureProcessorImplProxy) OnResolutionUpdate(
 	return nil
 }
 
-// OnImageFormatUpdate calls onImageFormatUpdate on the remote Binder endpoint.
+// OnImageFormatUpdate invokes onImageFormatUpdate on the Binder endpoint and processes its reply.
 //
-// Example: call OnImageFormatUpdate on the ICaptureProcessorImpl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CaptureProcessorImplProxy) OnImageFormatUpdate(
 	ctx context.Context,
 	imageFormat int32,
@@ -385,9 +385,9 @@ func (p *CaptureProcessorImplProxy) OnImageFormatUpdate(
 	return nil
 }
 
-// Process calls process on the remote Binder endpoint.
+// Process invokes process on the Binder endpoint and processes its reply.
 //
-// Example: call Process on the ICaptureProcessorImpl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CaptureProcessorImplProxy) Process(
 	ctx context.Context,
 	capturelist []CaptureBundle,

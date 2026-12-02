@@ -49,9 +49,9 @@ func (p *InterfaceEventCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IInterfaceEventCallback = (*InterfaceEventCallbackProxy)(nil)
 
-// OnClientInterfaceReady calls OnClientInterfaceReady on the remote Binder endpoint.
+// OnClientInterfaceReady invokes OnClientInterfaceReady on the Binder endpoint without a service reply.
 //
-// Example: call OnClientInterfaceReady on the IInterfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InterfaceEventCallbackProxy) OnClientInterfaceReady(
 	ctx context.Context,
 	network_interface IClientInterface,
@@ -117,9 +117,9 @@ func (p *InterfaceEventCallbackProxy) OnClientInterfaceReady(
 	return _err
 }
 
-// OnApInterfaceReady calls OnApInterfaceReady on the remote Binder endpoint.
+// OnApInterfaceReady invokes OnApInterfaceReady on the Binder endpoint without a service reply.
 //
-// Example: call OnApInterfaceReady on the IInterfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InterfaceEventCallbackProxy) OnApInterfaceReady(
 	ctx context.Context,
 	network_interface IApInterface,
@@ -185,9 +185,9 @@ func (p *InterfaceEventCallbackProxy) OnApInterfaceReady(
 	return _err
 }
 
-// OnClientTorndownEvent calls OnClientTorndownEvent on the remote Binder endpoint.
+// OnClientTorndownEvent invokes OnClientTorndownEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnClientTorndownEvent on the IInterfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InterfaceEventCallbackProxy) OnClientTorndownEvent(
 	ctx context.Context,
 	network_interface IClientInterface,
@@ -253,9 +253,9 @@ func (p *InterfaceEventCallbackProxy) OnClientTorndownEvent(
 	return _err
 }
 
-// OnApTorndownEvent calls OnApTorndownEvent on the remote Binder endpoint.
+// OnApTorndownEvent invokes OnApTorndownEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnApTorndownEvent on the IInterfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InterfaceEventCallbackProxy) OnApTorndownEvent(
 	ctx context.Context,
 	network_interface IApInterface,

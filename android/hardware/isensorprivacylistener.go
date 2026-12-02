@@ -43,9 +43,9 @@ func (p *SensorPrivacyListenerProxy) AsBinder() binder.IBinder {
 
 var _ ISensorPrivacyListener = (*SensorPrivacyListenerProxy)(nil)
 
-// OnSensorPrivacyChanged calls onSensorPrivacyChanged on the remote Binder endpoint.
+// OnSensorPrivacyChanged invokes onSensorPrivacyChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSensorPrivacyChanged on the ISensorPrivacyListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SensorPrivacyListenerProxy) OnSensorPrivacyChanged(
 	ctx context.Context,
 	toggleType int32,
@@ -115,9 +115,9 @@ func (p *SensorPrivacyListenerProxy) OnSensorPrivacyChanged(
 	return _err
 }
 
-// OnSensorPrivacyStateChanged calls onSensorPrivacyStateChanged on the remote Binder endpoint.
+// OnSensorPrivacyStateChanged invokes onSensorPrivacyStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSensorPrivacyStateChanged on the ISensorPrivacyListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SensorPrivacyListenerProxy) OnSensorPrivacyStateChanged(
 	ctx context.Context,
 	toggleType int32,

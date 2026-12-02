@@ -52,9 +52,9 @@ func (p *AugmentedAutofillServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAugmentedAutofillService = (*AugmentedAutofillServiceProxy)(nil)
 
-// OnConnected calls onConnected on the remote Binder endpoint.
+// OnConnected invokes onConnected on the Binder endpoint without a service reply.
 //
-// Example: call OnConnected on the IAugmentedAutofillService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AugmentedAutofillServiceProxy) OnConnected(
 	ctx context.Context,
 	debug bool,
@@ -120,9 +120,9 @@ func (p *AugmentedAutofillServiceProxy) OnConnected(
 	return _err
 }
 
-// OnDisconnected calls onDisconnected on the remote Binder endpoint.
+// OnDisconnected invokes onDisconnected on the Binder endpoint without a service reply.
 //
-// Example: call OnDisconnected on the IAugmentedAutofillService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AugmentedAutofillServiceProxy) OnDisconnected(
 	ctx context.Context,
 ) (_err error) {
@@ -180,9 +180,9 @@ func (p *AugmentedAutofillServiceProxy) OnDisconnected(
 	return _err
 }
 
-// OnFillRequest calls onFillRequest on the remote Binder endpoint.
+// OnFillRequest invokes onFillRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnFillRequest on the IAugmentedAutofillService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AugmentedAutofillServiceProxy) OnFillRequest(
 	ctx context.Context,
 	sessionId int32,
@@ -308,9 +308,9 @@ func (p *AugmentedAutofillServiceProxy) OnFillRequest(
 	return _err
 }
 
-// OnDestroyAllFillWindowsRequest calls onDestroyAllFillWindowsRequest on the remote Binder endpoint.
+// OnDestroyAllFillWindowsRequest invokes onDestroyAllFillWindowsRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnDestroyAllFillWindowsRequest on the IAugmentedAutofillService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AugmentedAutofillServiceProxy) OnDestroyAllFillWindowsRequest(
 	ctx context.Context,
 ) (_err error) {

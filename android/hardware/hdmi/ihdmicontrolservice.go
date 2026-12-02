@@ -211,9 +211,9 @@ func (p *HdmiControlServiceProxy) AsBinder() binder.IBinder {
 
 var _ IHdmiControlService = (*HdmiControlServiceProxy)(nil)
 
-// GetSupportedTypes calls getSupportedTypes on the remote Binder endpoint.
+// GetSupportedTypes invokes getSupportedTypes on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedTypes on the IHdmiControlService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiControlServiceProxy) GetSupportedTypes(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -300,9 +300,9 @@ func (p *HdmiControlServiceProxy) GetSupportedTypes(
 	return _result, nil
 }
 
-// GetActiveSource calls getActiveSource on the remote Binder endpoint.
+// GetActiveSource invokes getActiveSource on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveSource on the IHdmiControlService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiControlServiceProxy) GetActiveSource(
 	ctx context.Context,
 ) (_result HdmiDeviceInfo, _err error) {
@@ -381,9 +381,9 @@ func (p *HdmiControlServiceProxy) GetActiveSource(
 	return _result, nil
 }
 
-// OneTouchPlay calls oneTouchPlay on the remote Binder endpoint.
+// OneTouchPlay invokes oneTouchPlay on the Binder endpoint and processes its reply.
 //
-// Example: call OneTouchPlay on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) OneTouchPlay(
 	ctx context.Context,
 	callback IHdmiControlCallback,
@@ -468,9 +468,9 @@ func (p *HdmiControlServiceProxy) OneTouchPlay(
 	return nil
 }
 
-// ToggleAndFollowTvPower calls toggleAndFollowTvPower on the remote Binder endpoint.
+// ToggleAndFollowTvPower invokes toggleAndFollowTvPower on the Binder endpoint and processes its reply.
 //
-// Example: call ToggleAndFollowTvPower on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) ToggleAndFollowTvPower(
 	ctx context.Context,
 ) (_err error) {
@@ -539,9 +539,9 @@ func (p *HdmiControlServiceProxy) ToggleAndFollowTvPower(
 	return nil
 }
 
-// ShouldHandleTvPowerKey calls shouldHandleTvPowerKey on the remote Binder endpoint.
+// ShouldHandleTvPowerKey invokes shouldHandleTvPowerKey on the Binder endpoint and processes its reply.
 //
-// Example: call ShouldHandleTvPowerKey on the IHdmiControlService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiControlServiceProxy) ShouldHandleTvPowerKey(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -615,9 +615,9 @@ func (p *HdmiControlServiceProxy) ShouldHandleTvPowerKey(
 	return _result, nil
 }
 
-// QueryDisplayStatus calls queryDisplayStatus on the remote Binder endpoint.
+// QueryDisplayStatus invokes queryDisplayStatus on the Binder endpoint and processes its reply.
 //
-// Example: call QueryDisplayStatus on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) QueryDisplayStatus(
 	ctx context.Context,
 	callback IHdmiControlCallback,
@@ -702,9 +702,9 @@ func (p *HdmiControlServiceProxy) QueryDisplayStatus(
 	return nil
 }
 
-// AddHdmiControlStatusChangeListener calls addHdmiControlStatusChangeListener on the remote Binder endpoint.
+// AddHdmiControlStatusChangeListener invokes addHdmiControlStatusChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddHdmiControlStatusChangeListener on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) AddHdmiControlStatusChangeListener(
 	ctx context.Context,
 	listener IHdmiControlStatusChangeListener,
@@ -789,9 +789,9 @@ func (p *HdmiControlServiceProxy) AddHdmiControlStatusChangeListener(
 	return nil
 }
 
-// RemoveHdmiControlStatusChangeListener calls removeHdmiControlStatusChangeListener on the remote Binder endpoint.
+// RemoveHdmiControlStatusChangeListener invokes removeHdmiControlStatusChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveHdmiControlStatusChangeListener on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) RemoveHdmiControlStatusChangeListener(
 	ctx context.Context,
 	listener IHdmiControlStatusChangeListener,
@@ -876,9 +876,9 @@ func (p *HdmiControlServiceProxy) RemoveHdmiControlStatusChangeListener(
 	return nil
 }
 
-// AddHdmiCecVolumeControlFeatureListener calls addHdmiCecVolumeControlFeatureListener on the remote Binder endpoint.
+// AddHdmiCecVolumeControlFeatureListener invokes addHdmiCecVolumeControlFeatureListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddHdmiCecVolumeControlFeatureListener on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) AddHdmiCecVolumeControlFeatureListener(
 	ctx context.Context,
 	listener IHdmiCecVolumeControlFeatureListener,
@@ -963,9 +963,9 @@ func (p *HdmiControlServiceProxy) AddHdmiCecVolumeControlFeatureListener(
 	return nil
 }
 
-// RemoveHdmiCecVolumeControlFeatureListener calls removeHdmiCecVolumeControlFeatureListener on the remote Binder endpoint.
+// RemoveHdmiCecVolumeControlFeatureListener invokes removeHdmiCecVolumeControlFeatureListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveHdmiCecVolumeControlFeatureListener on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) RemoveHdmiCecVolumeControlFeatureListener(
 	ctx context.Context,
 	listener IHdmiCecVolumeControlFeatureListener,
@@ -1050,9 +1050,9 @@ func (p *HdmiControlServiceProxy) RemoveHdmiCecVolumeControlFeatureListener(
 	return nil
 }
 
-// AddHotplugEventListener calls addHotplugEventListener on the remote Binder endpoint.
+// AddHotplugEventListener invokes addHotplugEventListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddHotplugEventListener on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) AddHotplugEventListener(
 	ctx context.Context,
 	listener IHdmiHotplugEventListener,
@@ -1137,9 +1137,9 @@ func (p *HdmiControlServiceProxy) AddHotplugEventListener(
 	return nil
 }
 
-// RemoveHotplugEventListener calls removeHotplugEventListener on the remote Binder endpoint.
+// RemoveHotplugEventListener invokes removeHotplugEventListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveHotplugEventListener on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) RemoveHotplugEventListener(
 	ctx context.Context,
 	listener IHdmiHotplugEventListener,
@@ -1224,9 +1224,9 @@ func (p *HdmiControlServiceProxy) RemoveHotplugEventListener(
 	return nil
 }
 
-// AddDeviceEventListener calls addDeviceEventListener on the remote Binder endpoint.
+// AddDeviceEventListener invokes addDeviceEventListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddDeviceEventListener on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) AddDeviceEventListener(
 	ctx context.Context,
 	listener IHdmiDeviceEventListener,
@@ -1311,9 +1311,9 @@ func (p *HdmiControlServiceProxy) AddDeviceEventListener(
 	return nil
 }
 
-// DeviceSelect calls deviceSelect on the remote Binder endpoint.
+// DeviceSelect invokes deviceSelect on the Binder endpoint and processes its reply.
 //
-// Example: call DeviceSelect on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) DeviceSelect(
 	ctx context.Context,
 	deviceId int32,
@@ -1402,9 +1402,9 @@ func (p *HdmiControlServiceProxy) DeviceSelect(
 	return nil
 }
 
-// PortSelect calls portSelect on the remote Binder endpoint.
+// PortSelect invokes portSelect on the Binder endpoint and processes its reply.
 //
-// Example: call PortSelect on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) PortSelect(
 	ctx context.Context,
 	portId int32,
@@ -1493,9 +1493,9 @@ func (p *HdmiControlServiceProxy) PortSelect(
 	return nil
 }
 
-// SendKeyEvent calls sendKeyEvent on the remote Binder endpoint.
+// SendKeyEvent invokes sendKeyEvent on the Binder endpoint and processes its reply.
 //
-// Example: call SendKeyEvent on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) SendKeyEvent(
 	ctx context.Context,
 	deviceType int32,
@@ -1576,9 +1576,9 @@ func (p *HdmiControlServiceProxy) SendKeyEvent(
 	return nil
 }
 
-// SendVolumeKeyEvent calls sendVolumeKeyEvent on the remote Binder endpoint.
+// SendVolumeKeyEvent invokes sendVolumeKeyEvent on the Binder endpoint and processes its reply.
 //
-// Example: call SendVolumeKeyEvent on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) SendVolumeKeyEvent(
 	ctx context.Context,
 	deviceType int32,
@@ -1659,9 +1659,9 @@ func (p *HdmiControlServiceProxy) SendVolumeKeyEvent(
 	return nil
 }
 
-// GetPortInfo calls getPortInfo on the remote Binder endpoint.
+// GetPortInfo invokes getPortInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetPortInfo on the IHdmiControlService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiControlServiceProxy) GetPortInfo(
 	ctx context.Context,
 ) (_result []HdmiPortInfo, _err error) {
@@ -1753,9 +1753,9 @@ func (p *HdmiControlServiceProxy) GetPortInfo(
 	return _result, nil
 }
 
-// CanChangeSystemAudioMode calls canChangeSystemAudioMode on the remote Binder endpoint.
+// CanChangeSystemAudioMode invokes canChangeSystemAudioMode on the Binder endpoint and processes its reply.
 //
-// Example: call CanChangeSystemAudioMode on the IHdmiControlService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiControlServiceProxy) CanChangeSystemAudioMode(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1829,9 +1829,9 @@ func (p *HdmiControlServiceProxy) CanChangeSystemAudioMode(
 	return _result, nil
 }
 
-// GetSystemAudioMode calls getSystemAudioMode on the remote Binder endpoint.
+// GetSystemAudioMode invokes getSystemAudioMode on the Binder endpoint and processes its reply.
 //
-// Example: call GetSystemAudioMode on the IHdmiControlService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiControlServiceProxy) GetSystemAudioMode(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1905,9 +1905,9 @@ func (p *HdmiControlServiceProxy) GetSystemAudioMode(
 	return _result, nil
 }
 
-// GetPhysicalAddress calls getPhysicalAddress on the remote Binder endpoint.
+// GetPhysicalAddress invokes getPhysicalAddress on the Binder endpoint and processes its reply.
 //
-// Example: call GetPhysicalAddress on the IHdmiControlService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiControlServiceProxy) GetPhysicalAddress(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1981,9 +1981,9 @@ func (p *HdmiControlServiceProxy) GetPhysicalAddress(
 	return _result, nil
 }
 
-// SetSystemAudioMode calls setSystemAudioMode on the remote Binder endpoint.
+// SetSystemAudioMode invokes setSystemAudioMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetSystemAudioMode on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) SetSystemAudioMode(
 	ctx context.Context,
 	enabled bool,
@@ -2072,9 +2072,9 @@ func (p *HdmiControlServiceProxy) SetSystemAudioMode(
 	return nil
 }
 
-// AddSystemAudioModeChangeListener calls addSystemAudioModeChangeListener on the remote Binder endpoint.
+// AddSystemAudioModeChangeListener invokes addSystemAudioModeChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddSystemAudioModeChangeListener on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) AddSystemAudioModeChangeListener(
 	ctx context.Context,
 	listener IHdmiSystemAudioModeChangeListener,
@@ -2159,9 +2159,9 @@ func (p *HdmiControlServiceProxy) AddSystemAudioModeChangeListener(
 	return nil
 }
 
-// RemoveSystemAudioModeChangeListener calls removeSystemAudioModeChangeListener on the remote Binder endpoint.
+// RemoveSystemAudioModeChangeListener invokes removeSystemAudioModeChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveSystemAudioModeChangeListener on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) RemoveSystemAudioModeChangeListener(
 	ctx context.Context,
 	listener IHdmiSystemAudioModeChangeListener,
@@ -2246,9 +2246,9 @@ func (p *HdmiControlServiceProxy) RemoveSystemAudioModeChangeListener(
 	return nil
 }
 
-// SetArcMode calls setArcMode on the remote Binder endpoint.
+// SetArcMode invokes setArcMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetArcMode on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) SetArcMode(
 	ctx context.Context,
 	enabled bool,
@@ -2321,9 +2321,9 @@ func (p *HdmiControlServiceProxy) SetArcMode(
 	return nil
 }
 
-// SetProhibitMode calls setProhibitMode on the remote Binder endpoint.
+// SetProhibitMode invokes setProhibitMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetProhibitMode on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) SetProhibitMode(
 	ctx context.Context,
 	enabled bool,
@@ -2396,9 +2396,9 @@ func (p *HdmiControlServiceProxy) SetProhibitMode(
 	return nil
 }
 
-// SetSystemAudioVolume calls setSystemAudioVolume on the remote Binder endpoint.
+// SetSystemAudioVolume invokes setSystemAudioVolume on the Binder endpoint and processes its reply.
 //
-// Example: call SetSystemAudioVolume on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) SetSystemAudioVolume(
 	ctx context.Context,
 	oldIndex int32,
@@ -2479,9 +2479,9 @@ func (p *HdmiControlServiceProxy) SetSystemAudioVolume(
 	return nil
 }
 
-// SetSystemAudioMute calls setSystemAudioMute on the remote Binder endpoint.
+// SetSystemAudioMute invokes setSystemAudioMute on the Binder endpoint and processes its reply.
 //
-// Example: call SetSystemAudioMute on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) SetSystemAudioMute(
 	ctx context.Context,
 	mute bool,
@@ -2554,9 +2554,9 @@ func (p *HdmiControlServiceProxy) SetSystemAudioMute(
 	return nil
 }
 
-// SetInputChangeListener calls setInputChangeListener on the remote Binder endpoint.
+// SetInputChangeListener invokes setInputChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: call SetInputChangeListener on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) SetInputChangeListener(
 	ctx context.Context,
 	listener IHdmiInputChangeListener,
@@ -2641,9 +2641,9 @@ func (p *HdmiControlServiceProxy) SetInputChangeListener(
 	return nil
 }
 
-// GetInputDevices calls getInputDevices on the remote Binder endpoint.
+// GetInputDevices invokes getInputDevices on the Binder endpoint and processes its reply.
 //
-// Example: call GetInputDevices on the IHdmiControlService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiControlServiceProxy) GetInputDevices(
 	ctx context.Context,
 ) (_result []HdmiDeviceInfo, _err error) {
@@ -2735,9 +2735,9 @@ func (p *HdmiControlServiceProxy) GetInputDevices(
 	return _result, nil
 }
 
-// GetDeviceList calls getDeviceList on the remote Binder endpoint.
+// GetDeviceList invokes getDeviceList on the Binder endpoint and processes its reply.
 //
-// Example: call GetDeviceList on the IHdmiControlService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiControlServiceProxy) GetDeviceList(
 	ctx context.Context,
 ) (_result []HdmiDeviceInfo, _err error) {
@@ -2829,9 +2829,9 @@ func (p *HdmiControlServiceProxy) GetDeviceList(
 	return _result, nil
 }
 
-// PowerOffRemoteDevice calls powerOffRemoteDevice on the remote Binder endpoint.
+// PowerOffRemoteDevice invokes powerOffRemoteDevice on the Binder endpoint and processes its reply.
 //
-// Example: call PowerOffRemoteDevice on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) PowerOffRemoteDevice(
 	ctx context.Context,
 	logicalAddress int32,
@@ -2908,9 +2908,9 @@ func (p *HdmiControlServiceProxy) PowerOffRemoteDevice(
 	return nil
 }
 
-// PowerOnRemoteDevice calls powerOnRemoteDevice on the remote Binder endpoint.
+// PowerOnRemoteDevice invokes powerOnRemoteDevice on the Binder endpoint and processes its reply.
 //
-// Example: call PowerOnRemoteDevice on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) PowerOnRemoteDevice(
 	ctx context.Context,
 	logicalAddress int32,
@@ -2987,9 +2987,9 @@ func (p *HdmiControlServiceProxy) PowerOnRemoteDevice(
 	return nil
 }
 
-// AskRemoteDeviceToBecomeActiveSource calls askRemoteDeviceToBecomeActiveSource on the remote Binder endpoint.
+// AskRemoteDeviceToBecomeActiveSource invokes askRemoteDeviceToBecomeActiveSource on the Binder endpoint and processes its reply.
 //
-// Example: call AskRemoteDeviceToBecomeActiveSource on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) AskRemoteDeviceToBecomeActiveSource(
 	ctx context.Context,
 	physicalAddress int32,
@@ -3062,9 +3062,9 @@ func (p *HdmiControlServiceProxy) AskRemoteDeviceToBecomeActiveSource(
 	return nil
 }
 
-// SendVendorCommand calls sendVendorCommand on the remote Binder endpoint.
+// SendVendorCommand invokes sendVendorCommand on the Binder endpoint and processes its reply.
 //
-// Example: call SendVendorCommand on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) SendVendorCommand(
 	ctx context.Context,
 	deviceType int32,
@@ -3149,9 +3149,9 @@ func (p *HdmiControlServiceProxy) SendVendorCommand(
 	return nil
 }
 
-// AddVendorCommandListener calls addVendorCommandListener on the remote Binder endpoint.
+// AddVendorCommandListener invokes addVendorCommandListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddVendorCommandListener on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) AddVendorCommandListener(
 	ctx context.Context,
 	listener IHdmiVendorCommandListener,
@@ -3240,9 +3240,9 @@ func (p *HdmiControlServiceProxy) AddVendorCommandListener(
 	return nil
 }
 
-// SendStandby calls sendStandby on the remote Binder endpoint.
+// SendStandby invokes sendStandby on the Binder endpoint and processes its reply.
 //
-// Example: call SendStandby on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) SendStandby(
 	ctx context.Context,
 	deviceType int32,
@@ -3319,9 +3319,9 @@ func (p *HdmiControlServiceProxy) SendStandby(
 	return nil
 }
 
-// SetHdmiRecordListener calls setHdmiRecordListener on the remote Binder endpoint.
+// SetHdmiRecordListener invokes setHdmiRecordListener on the Binder endpoint and processes its reply.
 //
-// Example: call SetHdmiRecordListener on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) SetHdmiRecordListener(
 	ctx context.Context,
 	callback IHdmiRecordListener,
@@ -3406,9 +3406,9 @@ func (p *HdmiControlServiceProxy) SetHdmiRecordListener(
 	return nil
 }
 
-// StartOneTouchRecord calls startOneTouchRecord on the remote Binder endpoint.
+// StartOneTouchRecord invokes startOneTouchRecord on the Binder endpoint and processes its reply.
 //
-// Example: call StartOneTouchRecord on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) StartOneTouchRecord(
 	ctx context.Context,
 	recorderAddress int32,
@@ -3485,9 +3485,9 @@ func (p *HdmiControlServiceProxy) StartOneTouchRecord(
 	return nil
 }
 
-// StopOneTouchRecord calls stopOneTouchRecord on the remote Binder endpoint.
+// StopOneTouchRecord invokes stopOneTouchRecord on the Binder endpoint and processes its reply.
 //
-// Example: call StopOneTouchRecord on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) StopOneTouchRecord(
 	ctx context.Context,
 	recorderAddress int32,
@@ -3560,9 +3560,9 @@ func (p *HdmiControlServiceProxy) StopOneTouchRecord(
 	return nil
 }
 
-// StartTimerRecording calls startTimerRecording on the remote Binder endpoint.
+// StartTimerRecording invokes startTimerRecording on the Binder endpoint and processes its reply.
 //
-// Example: call StartTimerRecording on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) StartTimerRecording(
 	ctx context.Context,
 	recorderAddress int32,
@@ -3643,9 +3643,9 @@ func (p *HdmiControlServiceProxy) StartTimerRecording(
 	return nil
 }
 
-// ClearTimerRecording calls clearTimerRecording on the remote Binder endpoint.
+// ClearTimerRecording invokes clearTimerRecording on the Binder endpoint and processes its reply.
 //
-// Example: call ClearTimerRecording on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) ClearTimerRecording(
 	ctx context.Context,
 	recorderAddress int32,
@@ -3726,9 +3726,9 @@ func (p *HdmiControlServiceProxy) ClearTimerRecording(
 	return nil
 }
 
-// SendMhlVendorCommand calls sendMhlVendorCommand on the remote Binder endpoint.
+// SendMhlVendorCommand invokes sendMhlVendorCommand on the Binder endpoint and processes its reply.
 //
-// Example: call SendMhlVendorCommand on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) SendMhlVendorCommand(
 	ctx context.Context,
 	portId int32,
@@ -3813,9 +3813,9 @@ func (p *HdmiControlServiceProxy) SendMhlVendorCommand(
 	return nil
 }
 
-// AddHdmiMhlVendorCommandListener calls addHdmiMhlVendorCommandListener on the remote Binder endpoint.
+// AddHdmiMhlVendorCommandListener invokes addHdmiMhlVendorCommandListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddHdmiMhlVendorCommandListener on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) AddHdmiMhlVendorCommandListener(
 	ctx context.Context,
 	listener IHdmiMhlVendorCommandListener,
@@ -3900,9 +3900,9 @@ func (p *HdmiControlServiceProxy) AddHdmiMhlVendorCommandListener(
 	return nil
 }
 
-// SetStandbyMode calls setStandbyMode on the remote Binder endpoint.
+// SetStandbyMode invokes setStandbyMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetStandbyMode on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) SetStandbyMode(
 	ctx context.Context,
 	isStandbyModeOn bool,
@@ -3975,9 +3975,9 @@ func (p *HdmiControlServiceProxy) SetStandbyMode(
 	return nil
 }
 
-// ReportAudioStatus calls reportAudioStatus on the remote Binder endpoint.
+// ReportAudioStatus invokes reportAudioStatus on the Binder endpoint and processes its reply.
 //
-// Example: call ReportAudioStatus on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) ReportAudioStatus(
 	ctx context.Context,
 	deviceType int32,
@@ -4062,9 +4062,9 @@ func (p *HdmiControlServiceProxy) ReportAudioStatus(
 	return nil
 }
 
-// SetSystemAudioModeOnForAudioOnlySource calls setSystemAudioModeOnForAudioOnlySource on the remote Binder endpoint.
+// SetSystemAudioModeOnForAudioOnlySource invokes setSystemAudioModeOnForAudioOnlySource on the Binder endpoint and processes its reply.
 //
-// Example: call SetSystemAudioModeOnForAudioOnlySource on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) SetSystemAudioModeOnForAudioOnlySource(
 	ctx context.Context,
 ) (_err error) {
@@ -4133,9 +4133,9 @@ func (p *HdmiControlServiceProxy) SetSystemAudioModeOnForAudioOnlySource(
 	return nil
 }
 
-// SetMessageHistorySize calls setMessageHistorySize on the remote Binder endpoint.
+// SetMessageHistorySize invokes setMessageHistorySize on the Binder endpoint and processes its reply.
 //
-// Example: call SetMessageHistorySize on the IHdmiControlService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiControlServiceProxy) SetMessageHistorySize(
 	ctx context.Context,
 	newSize int32,
@@ -4213,9 +4213,9 @@ func (p *HdmiControlServiceProxy) SetMessageHistorySize(
 	return _result, nil
 }
 
-// GetMessageHistorySize calls getMessageHistorySize on the remote Binder endpoint.
+// GetMessageHistorySize invokes getMessageHistorySize on the Binder endpoint and processes its reply.
 //
-// Example: call GetMessageHistorySize on the IHdmiControlService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiControlServiceProxy) GetMessageHistorySize(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -4289,9 +4289,9 @@ func (p *HdmiControlServiceProxy) GetMessageHistorySize(
 	return _result, nil
 }
 
-// AddCecSettingChangeListener calls addCecSettingChangeListener on the remote Binder endpoint.
+// AddCecSettingChangeListener invokes addCecSettingChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddCecSettingChangeListener on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) AddCecSettingChangeListener(
 	ctx context.Context,
 	name string,
@@ -4380,9 +4380,9 @@ func (p *HdmiControlServiceProxy) AddCecSettingChangeListener(
 	return nil
 }
 
-// RemoveCecSettingChangeListener calls removeCecSettingChangeListener on the remote Binder endpoint.
+// RemoveCecSettingChangeListener invokes removeCecSettingChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveCecSettingChangeListener on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) RemoveCecSettingChangeListener(
 	ctx context.Context,
 	name string,
@@ -4471,9 +4471,9 @@ func (p *HdmiControlServiceProxy) RemoveCecSettingChangeListener(
 	return nil
 }
 
-// GetUserCecSettings calls getUserCecSettings on the remote Binder endpoint.
+// GetUserCecSettings invokes getUserCecSettings on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserCecSettings on the IHdmiControlService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiControlServiceProxy) GetUserCecSettings(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -4560,9 +4560,9 @@ func (p *HdmiControlServiceProxy) GetUserCecSettings(
 	return _result, nil
 }
 
-// GetAllowedCecSettingStringValues calls getAllowedCecSettingStringValues on the remote Binder endpoint.
+// GetAllowedCecSettingStringValues invokes getAllowedCecSettingStringValues on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllowedCecSettingStringValues on the IHdmiControlService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiControlServiceProxy) GetAllowedCecSettingStringValues(
 	ctx context.Context,
 	name string,
@@ -4653,9 +4653,9 @@ func (p *HdmiControlServiceProxy) GetAllowedCecSettingStringValues(
 	return _result, nil
 }
 
-// GetAllowedCecSettingIntValues calls getAllowedCecSettingIntValues on the remote Binder endpoint.
+// GetAllowedCecSettingIntValues invokes getAllowedCecSettingIntValues on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllowedCecSettingIntValues on the IHdmiControlService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiControlServiceProxy) GetAllowedCecSettingIntValues(
 	ctx context.Context,
 	name string,
@@ -4746,9 +4746,9 @@ func (p *HdmiControlServiceProxy) GetAllowedCecSettingIntValues(
 	return _result, nil
 }
 
-// GetCecSettingStringValue calls getCecSettingStringValue on the remote Binder endpoint.
+// GetCecSettingStringValue invokes getCecSettingStringValue on the Binder endpoint and processes its reply.
 //
-// Example: call GetCecSettingStringValue on the IHdmiControlService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiControlServiceProxy) GetCecSettingStringValue(
 	ctx context.Context,
 	name string,
@@ -4826,9 +4826,9 @@ func (p *HdmiControlServiceProxy) GetCecSettingStringValue(
 	return _result, nil
 }
 
-// SetCecSettingStringValue calls setCecSettingStringValue on the remote Binder endpoint.
+// SetCecSettingStringValue invokes setCecSettingStringValue on the Binder endpoint and processes its reply.
 //
-// Example: call SetCecSettingStringValue on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) SetCecSettingStringValue(
 	ctx context.Context,
 	name string,
@@ -4905,9 +4905,9 @@ func (p *HdmiControlServiceProxy) SetCecSettingStringValue(
 	return nil
 }
 
-// GetCecSettingIntValue calls getCecSettingIntValue on the remote Binder endpoint.
+// GetCecSettingIntValue invokes getCecSettingIntValue on the Binder endpoint and processes its reply.
 //
-// Example: call GetCecSettingIntValue on the IHdmiControlService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiControlServiceProxy) GetCecSettingIntValue(
 	ctx context.Context,
 	name string,
@@ -4985,9 +4985,9 @@ func (p *HdmiControlServiceProxy) GetCecSettingIntValue(
 	return _result, nil
 }
 
-// SetCecSettingIntValue calls setCecSettingIntValue on the remote Binder endpoint.
+// SetCecSettingIntValue invokes setCecSettingIntValue on the Binder endpoint and processes its reply.
 //
-// Example: call SetCecSettingIntValue on the IHdmiControlService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiControlServiceProxy) SetCecSettingIntValue(
 	ctx context.Context,
 	name string,

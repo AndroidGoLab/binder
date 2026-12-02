@@ -71,9 +71,9 @@ func (p *SliceManagerProxy) AsBinder() binder.IBinder {
 
 var _ ISliceManager = (*SliceManagerProxy)(nil)
 
-// PinSlice calls pinSlice on the remote Binder endpoint.
+// PinSlice invokes pinSlice on the Binder endpoint and processes its reply.
 //
-// Example: call PinSlice on the ISliceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SliceManagerProxy) PinSlice(
 	ctx context.Context,
 	pkg string,
@@ -196,9 +196,9 @@ func (p *SliceManagerProxy) PinSlice(
 	return nil
 }
 
-// UnpinSlice calls unpinSlice on the remote Binder endpoint.
+// UnpinSlice invokes unpinSlice on the Binder endpoint and processes its reply.
 //
-// Example: call UnpinSlice on the ISliceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SliceManagerProxy) UnpinSlice(
 	ctx context.Context,
 	pkg string,
@@ -297,9 +297,9 @@ func (p *SliceManagerProxy) UnpinSlice(
 	return nil
 }
 
-// HasSliceAccess calls hasSliceAccess on the remote Binder endpoint.
+// HasSliceAccess invokes hasSliceAccess on the Binder endpoint and processes its reply.
 //
-// Example: call HasSliceAccess on the ISliceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SliceManagerProxy) HasSliceAccess(
 	ctx context.Context,
 	pkg string,
@@ -377,9 +377,9 @@ func (p *SliceManagerProxy) HasSliceAccess(
 	return _result, nil
 }
 
-// GetPinnedSpecs calls getPinnedSpecs on the remote Binder endpoint.
+// GetPinnedSpecs invokes getPinnedSpecs on the Binder endpoint and processes its reply.
 //
-// Example: call GetPinnedSpecs on the ISliceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SliceManagerProxy) GetPinnedSpecs(
 	ctx context.Context,
 	uri net.Uri,
@@ -493,9 +493,9 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 	return _result, nil
 }
 
-// GetPinnedSlices calls getPinnedSlices on the remote Binder endpoint.
+// GetPinnedSlices invokes getPinnedSlices on the Binder endpoint and processes its reply.
 //
-// Example: call GetPinnedSlices on the ISliceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SliceManagerProxy) GetPinnedSlices(
 	ctx context.Context,
 	pkg string,
@@ -599,9 +599,9 @@ func (p *SliceManagerProxy) GetPinnedSlices(
 	return _result, nil
 }
 
-// GetBackupPayload calls getBackupPayload on the remote Binder endpoint.
+// GetBackupPayload invokes getBackupPayload on the Binder endpoint and processes its reply.
 //
-// Example: call GetBackupPayload on the ISliceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SliceManagerProxy) GetBackupPayload(
 	ctx context.Context,
 	user int32,
@@ -679,9 +679,9 @@ func (p *SliceManagerProxy) GetBackupPayload(
 	return _result, nil
 }
 
-// ApplyRestore calls applyRestore on the remote Binder endpoint.
+// ApplyRestore invokes applyRestore on the Binder endpoint and processes its reply.
 //
-// Example: call ApplyRestore on the ISliceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SliceManagerProxy) ApplyRestore(
 	ctx context.Context,
 	payload []byte,
@@ -758,9 +758,9 @@ func (p *SliceManagerProxy) ApplyRestore(
 	return nil
 }
 
-// GrantSlicePermission calls grantSlicePermission on the remote Binder endpoint.
+// GrantSlicePermission invokes grantSlicePermission on the Binder endpoint and processes its reply.
 //
-// Example: call GrantSlicePermission on the ISliceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SliceManagerProxy) GrantSlicePermission(
 	ctx context.Context,
 	callingPkg string,
@@ -855,9 +855,9 @@ func (p *SliceManagerProxy) GrantSlicePermission(
 	return nil
 }
 
-// RevokeSlicePermission calls revokeSlicePermission on the remote Binder endpoint.
+// RevokeSlicePermission invokes revokeSlicePermission on the Binder endpoint and processes its reply.
 //
-// Example: call RevokeSlicePermission on the ISliceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SliceManagerProxy) RevokeSlicePermission(
 	ctx context.Context,
 	callingPkg string,
@@ -952,9 +952,9 @@ func (p *SliceManagerProxy) RevokeSlicePermission(
 	return nil
 }
 
-// CheckSlicePermission calls checkSlicePermission on the remote Binder endpoint.
+// CheckSlicePermission invokes checkSlicePermission on the Binder endpoint and processes its reply.
 //
-// Example: call CheckSlicePermission on the ISliceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SliceManagerProxy) CheckSlicePermission(
 	ctx context.Context,
 	uri net.Uri,
@@ -1076,9 +1076,9 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 	return _result, nil
 }
 
-// GrantPermissionFromUser calls grantPermissionFromUser on the remote Binder endpoint.
+// GrantPermissionFromUser invokes grantPermissionFromUser on the Binder endpoint and processes its reply.
 //
-// Example: call GrantPermissionFromUser on the ISliceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SliceManagerProxy) GrantPermissionFromUser(
 	ctx context.Context,
 	uri net.Uri,

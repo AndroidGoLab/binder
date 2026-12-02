@@ -57,9 +57,9 @@ func (p *AugmentedAutofillManagerClientProxy) AsBinder() binder.IBinder {
 
 var _ IAugmentedAutofillManagerClient = (*AugmentedAutofillManagerClientProxy)(nil)
 
-// GetViewCoordinates calls getViewCoordinates on the remote Binder endpoint.
+// GetViewCoordinates invokes getViewCoordinates on the Binder endpoint and processes its reply.
 //
-// Example: call GetViewCoordinates on the IAugmentedAutofillManagerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AugmentedAutofillManagerClientProxy) GetViewCoordinates(
 	ctx context.Context,
 	id AutofillId,
@@ -148,9 +148,9 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewCoordinates(
 	return _result, nil
 }
 
-// GetViewNodeParcelable calls getViewNodeParcelable on the remote Binder endpoint.
+// GetViewNodeParcelable invokes getViewNodeParcelable on the Binder endpoint and processes its reply.
 //
-// Example: call GetViewNodeParcelable on the IAugmentedAutofillManagerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AugmentedAutofillManagerClientProxy) GetViewNodeParcelable(
 	ctx context.Context,
 	id AutofillId,
@@ -239,9 +239,9 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewNodeParcelable(
 	return _result, nil
 }
 
-// Autofill calls autofill on the remote Binder endpoint.
+// Autofill invokes autofill on the Binder endpoint and processes its reply.
 //
-// Example: call Autofill on the IAugmentedAutofillManagerClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AugmentedAutofillManagerClientProxy) Autofill(
 	ctx context.Context,
 	sessionId int32,
@@ -366,9 +366,9 @@ func (p *AugmentedAutofillManagerClientProxy) Autofill(
 	return nil
 }
 
-// RequestShowFillUi calls requestShowFillUi on the remote Binder endpoint.
+// RequestShowFillUi invokes requestShowFillUi on the Binder endpoint and processes its reply.
 //
-// Example: call RequestShowFillUi on the IAugmentedAutofillManagerClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AugmentedAutofillManagerClientProxy) RequestShowFillUi(
 	ctx context.Context,
 	sessionId int32,
@@ -485,9 +485,9 @@ func (p *AugmentedAutofillManagerClientProxy) RequestShowFillUi(
 	return nil
 }
 
-// RequestHideFillUi calls requestHideFillUi on the remote Binder endpoint.
+// RequestHideFillUi invokes requestHideFillUi on the Binder endpoint and processes its reply.
 //
-// Example: call RequestHideFillUi on the IAugmentedAutofillManagerClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AugmentedAutofillManagerClientProxy) RequestHideFillUi(
 	ctx context.Context,
 	sessionId int32,
@@ -570,9 +570,9 @@ func (p *AugmentedAutofillManagerClientProxy) RequestHideFillUi(
 	return nil
 }
 
-// RequestAutofill calls requestAutofill on the remote Binder endpoint.
+// RequestAutofill invokes requestAutofill on the Binder endpoint and processes its reply.
 //
-// Example: call RequestAutofill on the IAugmentedAutofillManagerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AugmentedAutofillManagerClientProxy) RequestAutofill(
 	ctx context.Context,
 	sessionId int32,

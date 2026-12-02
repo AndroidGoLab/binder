@@ -61,9 +61,9 @@ func (p *TranscodingClientCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITranscodingClientCallback = (*TranscodingClientCallbackProxy)(nil)
 
-// OpenFileDescriptor calls openFileDescriptor on the remote Binder endpoint.
+// OpenFileDescriptor invokes openFileDescriptor on the Binder endpoint and processes its reply.
 //
-// Example: call OpenFileDescriptor on the ITranscodingClientCallback service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *TranscodingClientCallbackProxy) OpenFileDescriptor(
 	ctx context.Context,
 	fileUri string,
@@ -145,9 +145,9 @@ func (p *TranscodingClientCallbackProxy) OpenFileDescriptor(
 	return _result, nil
 }
 
-// OnTranscodingStarted calls onTranscodingStarted on the remote Binder endpoint.
+// OnTranscodingStarted invokes onTranscodingStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnTranscodingStarted on the ITranscodingClientCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranscodingClientCallbackProxy) OnTranscodingStarted(
 	ctx context.Context,
 	sessionId int32,
@@ -209,9 +209,9 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingStarted(
 	return _err
 }
 
-// OnTranscodingPaused calls onTranscodingPaused on the remote Binder endpoint.
+// OnTranscodingPaused invokes onTranscodingPaused on the Binder endpoint without a service reply.
 //
-// Example: call OnTranscodingPaused on the ITranscodingClientCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranscodingClientCallbackProxy) OnTranscodingPaused(
 	ctx context.Context,
 	sessionId int32,
@@ -273,9 +273,9 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingPaused(
 	return _err
 }
 
-// OnTranscodingResumed calls onTranscodingResumed on the remote Binder endpoint.
+// OnTranscodingResumed invokes onTranscodingResumed on the Binder endpoint without a service reply.
 //
-// Example: call OnTranscodingResumed on the ITranscodingClientCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranscodingClientCallbackProxy) OnTranscodingResumed(
 	ctx context.Context,
 	sessionId int32,
@@ -337,9 +337,9 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingResumed(
 	return _err
 }
 
-// OnTranscodingFinished calls onTranscodingFinished on the remote Binder endpoint.
+// OnTranscodingFinished invokes onTranscodingFinished on the Binder endpoint without a service reply.
 //
-// Example: call OnTranscodingFinished on the ITranscodingClientCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranscodingClientCallbackProxy) OnTranscodingFinished(
 	ctx context.Context,
 	sessionId int32,
@@ -411,9 +411,9 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingFinished(
 	return _err
 }
 
-// OnTranscodingFailed calls onTranscodingFailed on the remote Binder endpoint.
+// OnTranscodingFailed invokes onTranscodingFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnTranscodingFailed on the ITranscodingClientCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranscodingClientCallbackProxy) OnTranscodingFailed(
 	ctx context.Context,
 	sessionId int32,
@@ -479,9 +479,9 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingFailed(
 	return _err
 }
 
-// OnAwaitNumberOfSessionsChanged calls onAwaitNumberOfSessionsChanged on the remote Binder endpoint.
+// OnAwaitNumberOfSessionsChanged invokes onAwaitNumberOfSessionsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnAwaitNumberOfSessionsChanged on the ITranscodingClientCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranscodingClientCallbackProxy) OnAwaitNumberOfSessionsChanged(
 	ctx context.Context,
 	sessionId int32,
@@ -551,9 +551,9 @@ func (p *TranscodingClientCallbackProxy) OnAwaitNumberOfSessionsChanged(
 	return _err
 }
 
-// OnProgressUpdate calls onProgressUpdate on the remote Binder endpoint.
+// OnProgressUpdate invokes onProgressUpdate on the Binder endpoint without a service reply.
 //
-// Example: call OnProgressUpdate on the ITranscodingClientCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranscodingClientCallbackProxy) OnProgressUpdate(
 	ctx context.Context,
 	sessionId int32,

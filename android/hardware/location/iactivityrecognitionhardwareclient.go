@@ -40,9 +40,9 @@ func (p *ActivityRecognitionHardwareClientProxy) AsBinder() binder.IBinder {
 
 var _ IActivityRecognitionHardwareClient = (*ActivityRecognitionHardwareClientProxy)(nil)
 
-// OnAvailabilityChanged calls onAvailabilityChanged on the remote Binder endpoint.
+// OnAvailabilityChanged invokes onAvailabilityChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnAvailabilityChanged on the IActivityRecognitionHardwareClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ActivityRecognitionHardwareClientProxy) OnAvailabilityChanged(
 	ctx context.Context,
 	isSupported bool,

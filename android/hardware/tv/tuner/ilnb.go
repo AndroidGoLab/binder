@@ -55,9 +55,9 @@ func (p *LnbProxy) AsBinder() binder.IBinder {
 
 var _ ILnb = (*LnbProxy)(nil)
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetCallback on the ILnb service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LnbProxy) SetCallback(
 	ctx context.Context,
 	callback ILnbCallback,
@@ -142,9 +142,9 @@ func (p *LnbProxy) SetCallback(
 	return nil
 }
 
-// SetVoltage calls setVoltage on the remote Binder endpoint.
+// SetVoltage invokes setVoltage on the Binder endpoint and processes its reply.
 //
-// Example: call SetVoltage on the ILnb service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LnbProxy) SetVoltage(
 	ctx context.Context,
 	voltage LnbVoltage,
@@ -217,9 +217,9 @@ func (p *LnbProxy) SetVoltage(
 	return nil
 }
 
-// SetTone calls setTone on the remote Binder endpoint.
+// SetTone invokes setTone on the Binder endpoint and processes its reply.
 //
-// Example: call SetTone on the ILnb service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LnbProxy) SetTone(
 	ctx context.Context,
 	tone LnbTone,
@@ -292,9 +292,9 @@ func (p *LnbProxy) SetTone(
 	return nil
 }
 
-// SetSatellitePosition calls setSatellitePosition on the remote Binder endpoint.
+// SetSatellitePosition invokes setSatellitePosition on the Binder endpoint and processes its reply.
 //
-// Example: call SetSatellitePosition on the ILnb service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LnbProxy) SetSatellitePosition(
 	ctx context.Context,
 	position LnbPosition,
@@ -367,9 +367,9 @@ func (p *LnbProxy) SetSatellitePosition(
 	return nil
 }
 
-// SendDiseqcMessage calls sendDiseqcMessage on the remote Binder endpoint.
+// SendDiseqcMessage invokes sendDiseqcMessage on the Binder endpoint and processes its reply.
 //
-// Example: call SendDiseqcMessage on the ILnb service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LnbProxy) SendDiseqcMessage(
 	ctx context.Context,
 	diseqcMessage []byte,
@@ -450,9 +450,9 @@ func (p *LnbProxy) SendDiseqcMessage(
 	return nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the ILnb service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LnbProxy) Close(
 	ctx context.Context,
 ) (_err error) {

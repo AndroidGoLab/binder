@@ -41,9 +41,9 @@ func (p *SystemGestureExclusionListenerProxy) AsBinder() binder.IBinder {
 
 var _ ISystemGestureExclusionListener = (*SystemGestureExclusionListenerProxy)(nil)
 
-// OnSystemGestureExclusionChanged calls onSystemGestureExclusionChanged on the remote Binder endpoint.
+// OnSystemGestureExclusionChanged invokes onSystemGestureExclusionChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSystemGestureExclusionChanged on the ISystemGestureExclusionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemGestureExclusionListenerProxy) OnSystemGestureExclusionChanged(
 	ctx context.Context,
 	displayId int32,

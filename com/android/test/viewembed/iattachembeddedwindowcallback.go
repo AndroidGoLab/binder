@@ -41,9 +41,9 @@ func (p *AttachEmbeddedWindowCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAttachEmbeddedWindowCallback = (*AttachEmbeddedWindowCallbackProxy)(nil)
 
-// OnEmbeddedWindowAttached calls onEmbeddedWindowAttached on the remote Binder endpoint.
+// OnEmbeddedWindowAttached invokes onEmbeddedWindowAttached on the Binder endpoint and processes its reply.
 //
-// Example: call OnEmbeddedWindowAttached on the IAttachEmbeddedWindowCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AttachEmbeddedWindowCallbackProxy) OnEmbeddedWindowAttached(
 	ctx context.Context,
 	surfacePackage view.SurfaceControlViewHostSurfacePackage,

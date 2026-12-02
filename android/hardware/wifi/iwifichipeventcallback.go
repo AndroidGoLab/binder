@@ -58,9 +58,9 @@ func (p *WifiChipEventCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IWifiChipEventCallback = (*WifiChipEventCallbackProxy)(nil)
 
-// OnChipReconfigureFailure calls onChipReconfigureFailure on the remote Binder endpoint.
+// OnChipReconfigureFailure invokes onChipReconfigureFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnChipReconfigureFailure on the IWifiChipEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiChipEventCallbackProxy) OnChipReconfigureFailure(
 	ctx context.Context,
 	status WifiStatusCode,
@@ -122,9 +122,9 @@ func (p *WifiChipEventCallbackProxy) OnChipReconfigureFailure(
 	return _err
 }
 
-// OnChipReconfigured calls onChipReconfigured on the remote Binder endpoint.
+// OnChipReconfigured invokes onChipReconfigured on the Binder endpoint without a service reply.
 //
-// Example: call OnChipReconfigured on the IWifiChipEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiChipEventCallbackProxy) OnChipReconfigured(
 	ctx context.Context,
 	modeId int32,
@@ -186,9 +186,9 @@ func (p *WifiChipEventCallbackProxy) OnChipReconfigured(
 	return _err
 }
 
-// OnDebugErrorAlert calls onDebugErrorAlert on the remote Binder endpoint.
+// OnDebugErrorAlert invokes onDebugErrorAlert on the Binder endpoint without a service reply.
 //
-// Example: call OnDebugErrorAlert on the IWifiChipEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiChipEventCallbackProxy) OnDebugErrorAlert(
 	ctx context.Context,
 	errorCode int32,
@@ -262,9 +262,9 @@ func (p *WifiChipEventCallbackProxy) OnDebugErrorAlert(
 	return _err
 }
 
-// OnDebugRingBufferDataAvailable calls onDebugRingBufferDataAvailable on the remote Binder endpoint.
+// OnDebugRingBufferDataAvailable invokes onDebugRingBufferDataAvailable on the Binder endpoint without a service reply.
 //
-// Example: call OnDebugRingBufferDataAvailable on the IWifiChipEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiChipEventCallbackProxy) OnDebugRingBufferDataAvailable(
 	ctx context.Context,
 	status WifiDebugRingBufferStatus,
@@ -344,9 +344,9 @@ func (p *WifiChipEventCallbackProxy) OnDebugRingBufferDataAvailable(
 	return _err
 }
 
-// OnIfaceAdded calls onIfaceAdded on the remote Binder endpoint.
+// OnIfaceAdded invokes onIfaceAdded on the Binder endpoint without a service reply.
 //
-// Example: call OnIfaceAdded on the IWifiChipEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiChipEventCallbackProxy) OnIfaceAdded(
 	ctx context.Context,
 	type_ IfaceType,
@@ -412,9 +412,9 @@ func (p *WifiChipEventCallbackProxy) OnIfaceAdded(
 	return _err
 }
 
-// OnIfaceRemoved calls onIfaceRemoved on the remote Binder endpoint.
+// OnIfaceRemoved invokes onIfaceRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnIfaceRemoved on the IWifiChipEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiChipEventCallbackProxy) OnIfaceRemoved(
 	ctx context.Context,
 	type_ IfaceType,
@@ -480,9 +480,9 @@ func (p *WifiChipEventCallbackProxy) OnIfaceRemoved(
 	return _err
 }
 
-// OnRadioModeChange calls onRadioModeChange on the remote Binder endpoint.
+// OnRadioModeChange invokes onRadioModeChange on the Binder endpoint without a service reply.
 //
-// Example: call OnRadioModeChange on the IWifiChipEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiChipEventCallbackProxy) OnRadioModeChange(
 	ctx context.Context,
 	radioModeInfos []IWifiChipEventCallbackRadioModeInfo,

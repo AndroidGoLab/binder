@@ -41,9 +41,9 @@ func (p *BubblesListenerProxy) AsBinder() binder.IBinder {
 
 var _ IBubblesListener = (*BubblesListenerProxy)(nil)
 
-// OnBubbleStateChange calls onBubbleStateChange on the remote Binder endpoint.
+// OnBubbleStateChange invokes onBubbleStateChange on the Binder endpoint without a service reply.
 //
-// Example: call OnBubbleStateChange on the IBubblesListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BubblesListenerProxy) OnBubbleStateChange(
 	ctx context.Context,
 	update os.Bundle,

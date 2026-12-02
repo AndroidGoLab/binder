@@ -40,9 +40,9 @@ func (p *TransportSelectorResultCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITransportSelectorResultCallback = (*TransportSelectorResultCallbackProxy)(nil)
 
-// OnCompleted calls onCompleted on the remote Binder endpoint.
+// OnCompleted invokes onCompleted on the Binder endpoint without a service reply.
 //
-// Example: call OnCompleted on the ITransportSelectorResultCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TransportSelectorResultCallbackProxy) OnCompleted(
 	ctx context.Context,
 	cb IWwanSelectorCallback,

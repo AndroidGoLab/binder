@@ -58,9 +58,9 @@ func (p *TextToSpeechCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITextToSpeechCallback = (*TextToSpeechCallbackProxy)(nil)
 
-// OnStart calls onStart on the remote Binder endpoint.
+// OnStart invokes onStart on the Binder endpoint without a service reply.
 //
-// Example: call OnStart on the ITextToSpeechCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextToSpeechCallbackProxy) OnStart(
 	ctx context.Context,
 	utteranceId string,
@@ -122,9 +122,9 @@ func (p *TextToSpeechCallbackProxy) OnStart(
 	return _err
 }
 
-// OnSuccess calls onSuccess on the remote Binder endpoint.
+// OnSuccess invokes onSuccess on the Binder endpoint without a service reply.
 //
-// Example: call OnSuccess on the ITextToSpeechCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextToSpeechCallbackProxy) OnSuccess(
 	ctx context.Context,
 	utteranceId string,
@@ -186,9 +186,9 @@ func (p *TextToSpeechCallbackProxy) OnSuccess(
 	return _err
 }
 
-// OnStop calls onStop on the remote Binder endpoint.
+// OnStop invokes onStop on the Binder endpoint without a service reply.
 //
-// Example: call OnStop on the ITextToSpeechCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextToSpeechCallbackProxy) OnStop(
 	ctx context.Context,
 	utteranceId string,
@@ -254,9 +254,9 @@ func (p *TextToSpeechCallbackProxy) OnStop(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the ITextToSpeechCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextToSpeechCallbackProxy) OnError(
 	ctx context.Context,
 	utteranceId string,
@@ -322,9 +322,9 @@ func (p *TextToSpeechCallbackProxy) OnError(
 	return _err
 }
 
-// OnBeginSynthesis calls onBeginSynthesis on the remote Binder endpoint.
+// OnBeginSynthesis invokes onBeginSynthesis on the Binder endpoint without a service reply.
 //
-// Example: call OnBeginSynthesis on the ITextToSpeechCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextToSpeechCallbackProxy) OnBeginSynthesis(
 	ctx context.Context,
 	utteranceId string,
@@ -398,9 +398,9 @@ func (p *TextToSpeechCallbackProxy) OnBeginSynthesis(
 	return _err
 }
 
-// OnAudioAvailable calls onAudioAvailable on the remote Binder endpoint.
+// OnAudioAvailable invokes onAudioAvailable on the Binder endpoint without a service reply.
 //
-// Example: call OnAudioAvailable on the ITextToSpeechCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextToSpeechCallbackProxy) OnAudioAvailable(
 	ctx context.Context,
 	utteranceId string,
@@ -466,9 +466,9 @@ func (p *TextToSpeechCallbackProxy) OnAudioAvailable(
 	return _err
 }
 
-// OnRangeStart calls onRangeStart on the remote Binder endpoint.
+// OnRangeStart invokes onRangeStart on the Binder endpoint without a service reply.
 //
-// Example: call OnRangeStart on the ITextToSpeechCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextToSpeechCallbackProxy) OnRangeStart(
 	ctx context.Context,
 	utteranceId string,

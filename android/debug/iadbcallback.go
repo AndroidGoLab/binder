@@ -40,9 +40,9 @@ func (p *AdbCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAdbCallback = (*AdbCallbackProxy)(nil)
 
-// OnDebuggingChanged calls onDebuggingChanged on the remote Binder endpoint.
+// OnDebuggingChanged invokes onDebuggingChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnDebuggingChanged on the IAdbCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AdbCallbackProxy) OnDebuggingChanged(
 	ctx context.Context,
 	enabled bool,

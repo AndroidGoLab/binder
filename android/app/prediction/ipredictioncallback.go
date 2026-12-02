@@ -41,9 +41,9 @@ func (p *PredictionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IPredictionCallback = (*PredictionCallbackProxy)(nil)
 
-// OnResult calls onResult on the remote Binder endpoint.
+// OnResult invokes onResult on the Binder endpoint without a service reply.
 //
-// Example: call OnResult on the IPredictionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PredictionCallbackProxy) OnResult(
 	ctx context.Context,
 	result pm.ParceledListSlice,

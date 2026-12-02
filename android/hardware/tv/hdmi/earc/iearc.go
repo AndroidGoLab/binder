@@ -52,9 +52,9 @@ func (p *EArcProxy) AsBinder() binder.IBinder {
 
 var _ IEArc = (*EArcProxy)(nil)
 
-// SetEArcEnabled calls setEArcEnabled on the remote Binder endpoint.
+// SetEArcEnabled invokes setEArcEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetEArcEnabled on the IEArc service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *EArcProxy) SetEArcEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -127,9 +127,9 @@ func (p *EArcProxy) SetEArcEnabled(
 	return nil
 }
 
-// IsEArcEnabled calls isEArcEnabled on the remote Binder endpoint.
+// IsEArcEnabled invokes isEArcEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsEArcEnabled on the IEArc service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EArcProxy) IsEArcEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -203,9 +203,9 @@ func (p *EArcProxy) IsEArcEnabled(
 	return _result, nil
 }
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetCallback on the IEArc service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *EArcProxy) SetCallback(
 	ctx context.Context,
 	callback IEArcCallback,
@@ -290,9 +290,9 @@ func (p *EArcProxy) SetCallback(
 	return nil
 }
 
-// GetState calls getState on the remote Binder endpoint.
+// GetState invokes getState on the Binder endpoint and processes its reply.
 //
-// Example: call GetState on the IEArc service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EArcProxy) GetState(
 	ctx context.Context,
 	portId int32,
@@ -371,9 +371,9 @@ func (p *EArcProxy) GetState(
 	return _result, nil
 }
 
-// GetLastReportedAudioCapabilities calls getLastReportedAudioCapabilities on the remote Binder endpoint.
+// GetLastReportedAudioCapabilities invokes getLastReportedAudioCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: call GetLastReportedAudioCapabilities on the IEArc service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EArcProxy) GetLastReportedAudioCapabilities(
 	ctx context.Context,
 	portId int32,

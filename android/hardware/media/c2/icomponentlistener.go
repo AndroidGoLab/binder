@@ -52,9 +52,9 @@ func (p *ComponentListenerProxy) AsBinder() binder.IBinder {
 
 var _ IComponentListener = (*ComponentListenerProxy)(nil)
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IComponentListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ComponentListenerProxy) OnError(
 	ctx context.Context,
 	status Status,
@@ -126,9 +126,9 @@ func (p *ComponentListenerProxy) OnError(
 	return _err
 }
 
-// OnFramesRendered calls onFramesRendered on the remote Binder endpoint.
+// OnFramesRendered invokes onFramesRendered on the Binder endpoint without a service reply.
 //
-// Example: call OnFramesRendered on the IComponentListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ComponentListenerProxy) OnFramesRendered(
 	ctx context.Context,
 	renderedFrames []IComponentListenerRenderedFrame,
@@ -206,9 +206,9 @@ func (p *ComponentListenerProxy) OnFramesRendered(
 	return _err
 }
 
-// OnInputBuffersReleased calls onInputBuffersReleased on the remote Binder endpoint.
+// OnInputBuffersReleased invokes onInputBuffersReleased on the Binder endpoint without a service reply.
 //
-// Example: call OnInputBuffersReleased on the IComponentListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ComponentListenerProxy) OnInputBuffersReleased(
 	ctx context.Context,
 	inputBuffers []IComponentListenerInputBuffer,
@@ -286,9 +286,9 @@ func (p *ComponentListenerProxy) OnInputBuffersReleased(
 	return _err
 }
 
-// OnTripped calls onTripped on the remote Binder endpoint.
+// OnTripped invokes onTripped on the Binder endpoint without a service reply.
 //
-// Example: call OnTripped on the IComponentListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ComponentListenerProxy) OnTripped(
 	ctx context.Context,
 	settingResults []SettingResult,
@@ -366,9 +366,9 @@ func (p *ComponentListenerProxy) OnTripped(
 	return _err
 }
 
-// OnWorkDone calls onWorkDone on the remote Binder endpoint.
+// OnWorkDone invokes onWorkDone on the Binder endpoint without a service reply.
 //
-// Example: call OnWorkDone on the IComponentListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ComponentListenerProxy) OnWorkDone(
 	ctx context.Context,
 	workBundle WorkBundle,

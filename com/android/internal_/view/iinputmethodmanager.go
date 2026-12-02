@@ -143,9 +143,9 @@ func (p *InputMethodManagerProxy) AsBinder() binder.IBinder {
 
 var _ IInputMethodManager = (*InputMethodManagerProxy)(nil)
 
-// AddClient calls addClient on the remote Binder endpoint.
+// AddClient invokes addClient on the Binder endpoint and processes its reply.
 //
-// Example: call AddClient on the IInputMethodManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputMethodManagerProxy) AddClient(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -242,9 +242,9 @@ func (p *InputMethodManagerProxy) AddClient(
 	return nil
 }
 
-// GetCurrentInputMethodInfoAsUser calls getCurrentInputMethodInfoAsUser on the remote Binder endpoint.
+// GetCurrentInputMethodInfoAsUser invokes getCurrentInputMethodInfoAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentInputMethodInfoAsUser on the IInputMethodManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputMethodManagerProxy) GetCurrentInputMethodInfoAsUser(
 	ctx context.Context,
 ) (_result viewInputmethod.InputMethodInfo, _err error) {
@@ -335,9 +335,9 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodInfoAsUser(
 	return _result, nil
 }
 
-// GetInputMethodList calls getInputMethodList on the remote Binder endpoint.
+// GetInputMethodList invokes getInputMethodList on the Binder endpoint and processes its reply.
 //
-// Example: call GetInputMethodList on the IInputMethodManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputMethodManagerProxy) GetInputMethodList(
 	ctx context.Context,
 	directBootAwareness int32,
@@ -445,9 +445,9 @@ func (p *InputMethodManagerProxy) GetInputMethodList(
 	return _result, nil
 }
 
-// GetEnabledInputMethodList calls getEnabledInputMethodList on the remote Binder endpoint.
+// GetEnabledInputMethodList invokes getEnabledInputMethodList on the Binder endpoint and processes its reply.
 //
-// Example: call GetEnabledInputMethodList on the IInputMethodManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputMethodManagerProxy) GetEnabledInputMethodList(
 	ctx context.Context,
 ) (_result []viewInputmethod.InputMethodInfo, _err error) {
@@ -551,9 +551,9 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodList(
 	return _result, nil
 }
 
-// GetEnabledInputMethodSubtypeList calls getEnabledInputMethodSubtypeList on the remote Binder endpoint.
+// GetEnabledInputMethodSubtypeList invokes getEnabledInputMethodSubtypeList on the Binder endpoint and processes its reply.
 //
-// Example: call GetEnabledInputMethodSubtypeList on the IInputMethodManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputMethodManagerProxy) GetEnabledInputMethodSubtypeList(
 	ctx context.Context,
 	imiId string,
@@ -665,9 +665,9 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodSubtypeList(
 	return _result, nil
 }
 
-// GetLastInputMethodSubtype calls getLastInputMethodSubtype on the remote Binder endpoint.
+// GetLastInputMethodSubtype invokes getLastInputMethodSubtype on the Binder endpoint and processes its reply.
 //
-// Example: call GetLastInputMethodSubtype on the IInputMethodManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputMethodManagerProxy) GetLastInputMethodSubtype(
 	ctx context.Context,
 ) (_result viewInputmethod.InputMethodSubtype, _err error) {
@@ -758,9 +758,9 @@ func (p *InputMethodManagerProxy) GetLastInputMethodSubtype(
 	return _result, nil
 }
 
-// ShowSoftInput calls showSoftInput on the remote Binder endpoint.
+// ShowSoftInput invokes showSoftInput on the Binder endpoint and processes its reply.
 //
-// Example: call ShowSoftInput on the IInputMethodManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputMethodManagerProxy) ShowSoftInput(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -898,9 +898,9 @@ func (p *InputMethodManagerProxy) ShowSoftInput(
 	return _result, nil
 }
 
-// HideSoftInput calls hideSoftInput on the remote Binder endpoint.
+// HideSoftInput invokes hideSoftInput on the Binder endpoint and processes its reply.
 //
-// Example: call HideSoftInput on the IInputMethodManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputMethodManagerProxy) HideSoftInput(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -1034,9 +1034,9 @@ func (p *InputMethodManagerProxy) HideSoftInput(
 	return _result, nil
 }
 
-// HideSoftInputFromServerForTest calls hideSoftInputFromServerForTest on the remote Binder endpoint.
+// HideSoftInputFromServerForTest invokes hideSoftInputFromServerForTest on the Binder endpoint and processes its reply.
 //
-// Example: call HideSoftInputFromServerForTest on the IInputMethodManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputMethodManagerProxy) HideSoftInputFromServerForTest(
 	ctx context.Context,
 ) (_err error) {
@@ -1105,9 +1105,9 @@ func (p *InputMethodManagerProxy) HideSoftInputFromServerForTest(
 	return nil
 }
 
-// StartInputOrWindowGainedFocus calls startInputOrWindowGainedFocus on the remote Binder endpoint.
+// StartInputOrWindowGainedFocus invokes startInputOrWindowGainedFocus on the Binder endpoint and processes its reply.
 //
-// Example: call StartInputOrWindowGainedFocus on the IInputMethodManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 	ctx context.Context,
 	startInputReason int32,
@@ -1278,9 +1278,9 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 	return _result, nil
 }
 
-// StartInputOrWindowGainedFocusAsync calls startInputOrWindowGainedFocusAsync on the remote Binder endpoint.
+// StartInputOrWindowGainedFocusAsync invokes startInputOrWindowGainedFocusAsync on the Binder endpoint and processes its reply.
 //
-// Example: call StartInputOrWindowGainedFocusAsync on the IInputMethodManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocusAsync(
 	ctx context.Context,
 	startInputReason int32,
@@ -1445,9 +1445,9 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocusAsync(
 	return nil
 }
 
-// ShowInputMethodPickerFromClient calls showInputMethodPickerFromClient on the remote Binder endpoint.
+// ShowInputMethodPickerFromClient invokes showInputMethodPickerFromClient on the Binder endpoint and processes its reply.
 //
-// Example: call ShowInputMethodPickerFromClient on the IInputMethodManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputMethodManagerProxy) ShowInputMethodPickerFromClient(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -1536,9 +1536,9 @@ func (p *InputMethodManagerProxy) ShowInputMethodPickerFromClient(
 	return nil
 }
 
-// ShowInputMethodPickerFromSystem calls showInputMethodPickerFromSystem on the remote Binder endpoint.
+// ShowInputMethodPickerFromSystem invokes showInputMethodPickerFromSystem on the Binder endpoint and processes its reply.
 //
-// Example: call ShowInputMethodPickerFromSystem on the IInputMethodManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputMethodManagerProxy) ShowInputMethodPickerFromSystem(
 	ctx context.Context,
 	auxiliarySubtypeMode int32,
@@ -1615,9 +1615,9 @@ func (p *InputMethodManagerProxy) ShowInputMethodPickerFromSystem(
 	return nil
 }
 
-// IsInputMethodPickerShownForTest calls isInputMethodPickerShownForTest on the remote Binder endpoint.
+// IsInputMethodPickerShownForTest invokes isInputMethodPickerShownForTest on the Binder endpoint and processes its reply.
 //
-// Example: call IsInputMethodPickerShownForTest on the IInputMethodManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputMethodManagerProxy) IsInputMethodPickerShownForTest(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1691,9 +1691,9 @@ func (p *InputMethodManagerProxy) IsInputMethodPickerShownForTest(
 	return _result, nil
 }
 
-// GetCurrentInputMethodSubtype calls getCurrentInputMethodSubtype on the remote Binder endpoint.
+// GetCurrentInputMethodSubtype invokes getCurrentInputMethodSubtype on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentInputMethodSubtype on the IInputMethodManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputMethodManagerProxy) GetCurrentInputMethodSubtype(
 	ctx context.Context,
 ) (_result viewInputmethod.InputMethodSubtype, _err error) {
@@ -1784,9 +1784,9 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodSubtype(
 	return _result, nil
 }
 
-// SetAdditionalInputMethodSubtypes calls setAdditionalInputMethodSubtypes on the remote Binder endpoint.
+// SetAdditionalInputMethodSubtypes invokes setAdditionalInputMethodSubtypes on the Binder endpoint and processes its reply.
 //
-// Example: call SetAdditionalInputMethodSubtypes on the IInputMethodManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputMethodManagerProxy) SetAdditionalInputMethodSubtypes(
 	ctx context.Context,
 	id string,
@@ -1895,9 +1895,9 @@ func (p *InputMethodManagerProxy) SetAdditionalInputMethodSubtypes(
 	return nil
 }
 
-// SetExplicitlyEnabledInputMethodSubtypes calls setExplicitlyEnabledInputMethodSubtypes on the remote Binder endpoint.
+// SetExplicitlyEnabledInputMethodSubtypes invokes setExplicitlyEnabledInputMethodSubtypes on the Binder endpoint and processes its reply.
 //
-// Example: call SetExplicitlyEnabledInputMethodSubtypes on the IInputMethodManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputMethodManagerProxy) SetExplicitlyEnabledInputMethodSubtypes(
 	ctx context.Context,
 	imeId string,
@@ -1992,9 +1992,9 @@ func (p *InputMethodManagerProxy) SetExplicitlyEnabledInputMethodSubtypes(
 	return nil
 }
 
-// GetInputMethodWindowVisibleHeight calls getInputMethodWindowVisibleHeight on the remote Binder endpoint.
+// GetInputMethodWindowVisibleHeight invokes getInputMethodWindowVisibleHeight on the Binder endpoint and processes its reply.
 //
-// Example: call GetInputMethodWindowVisibleHeight on the IInputMethodManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputMethodManagerProxy) GetInputMethodWindowVisibleHeight(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -2084,9 +2084,9 @@ func (p *InputMethodManagerProxy) GetInputMethodWindowVisibleHeight(
 	return _result, nil
 }
 
-// ReportPerceptibleAsync calls reportPerceptibleAsync on the remote Binder endpoint.
+// ReportPerceptibleAsync invokes reportPerceptibleAsync on the Binder endpoint without a service reply.
 //
-// Example: call ReportPerceptibleAsync on the IInputMethodManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodManagerProxy) ReportPerceptibleAsync(
 	ctx context.Context,
 	windowToken binder.IBinder,
@@ -2156,9 +2156,9 @@ func (p *InputMethodManagerProxy) ReportPerceptibleAsync(
 	return _err
 }
 
-// RemoveImeSurface calls removeImeSurface on the remote Binder endpoint.
+// RemoveImeSurface invokes removeImeSurface on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveImeSurface on the IInputMethodManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputMethodManagerProxy) RemoveImeSurface(
 	ctx context.Context,
 ) (_err error) {
@@ -2227,9 +2227,9 @@ func (p *InputMethodManagerProxy) RemoveImeSurface(
 	return nil
 }
 
-// RemoveImeSurfaceFromWindowAsync calls removeImeSurfaceFromWindowAsync on the remote Binder endpoint.
+// RemoveImeSurfaceFromWindowAsync invokes removeImeSurfaceFromWindowAsync on the Binder endpoint without a service reply.
 //
-// Example: call RemoveImeSurfaceFromWindowAsync on the IInputMethodManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodManagerProxy) RemoveImeSurfaceFromWindowAsync(
 	ctx context.Context,
 	windowToken binder.IBinder,
@@ -2295,9 +2295,9 @@ func (p *InputMethodManagerProxy) RemoveImeSurfaceFromWindowAsync(
 	return _err
 }
 
-// StartProtoDump calls startProtoDump on the remote Binder endpoint.
+// StartProtoDump invokes startProtoDump on the Binder endpoint and processes its reply.
 //
-// Example: call StartProtoDump on the IInputMethodManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputMethodManagerProxy) StartProtoDump(
 	ctx context.Context,
 	protoDump []byte,
@@ -2378,9 +2378,9 @@ func (p *InputMethodManagerProxy) StartProtoDump(
 	return nil
 }
 
-// IsImeTraceEnabled calls isImeTraceEnabled on the remote Binder endpoint.
+// IsImeTraceEnabled invokes isImeTraceEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsImeTraceEnabled on the IInputMethodManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputMethodManagerProxy) IsImeTraceEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2454,9 +2454,9 @@ func (p *InputMethodManagerProxy) IsImeTraceEnabled(
 	return _result, nil
 }
 
-// StartImeTrace calls startImeTrace on the remote Binder endpoint.
+// StartImeTrace invokes startImeTrace on the Binder endpoint and processes its reply.
 //
-// Example: call StartImeTrace on the IInputMethodManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputMethodManagerProxy) StartImeTrace(
 	ctx context.Context,
 ) (_err error) {
@@ -2525,9 +2525,9 @@ func (p *InputMethodManagerProxy) StartImeTrace(
 	return nil
 }
 
-// StopImeTrace calls stopImeTrace on the remote Binder endpoint.
+// StopImeTrace invokes stopImeTrace on the Binder endpoint and processes its reply.
 //
-// Example: call StopImeTrace on the IInputMethodManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputMethodManagerProxy) StopImeTrace(
 	ctx context.Context,
 ) (_err error) {
@@ -2596,9 +2596,9 @@ func (p *InputMethodManagerProxy) StopImeTrace(
 	return nil
 }
 
-// StartStylusHandwriting calls startStylusHandwriting on the remote Binder endpoint.
+// StartStylusHandwriting invokes startStylusHandwriting on the Binder endpoint and processes its reply.
 //
-// Example: call StartStylusHandwriting on the IInputMethodManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputMethodManagerProxy) StartStylusHandwriting(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -2683,9 +2683,9 @@ func (p *InputMethodManagerProxy) StartStylusHandwriting(
 	return nil
 }
 
-// StartConnectionlessStylusHandwriting calls startConnectionlessStylusHandwriting on the remote Binder endpoint.
+// StartConnectionlessStylusHandwriting invokes startConnectionlessStylusHandwriting on the Binder endpoint without a service reply.
 //
-// Example: call StartConnectionlessStylusHandwriting on the IInputMethodManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodManagerProxy) StartConnectionlessStylusHandwriting(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -2781,9 +2781,9 @@ func (p *InputMethodManagerProxy) StartConnectionlessStylusHandwriting(
 	return _err
 }
 
-// PrepareStylusHandwritingDelegation calls prepareStylusHandwritingDelegation on the remote Binder endpoint.
+// PrepareStylusHandwritingDelegation invokes prepareStylusHandwritingDelegation on the Binder endpoint and processes its reply.
 //
-// Example: call PrepareStylusHandwritingDelegation on the IInputMethodManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputMethodManagerProxy) PrepareStylusHandwritingDelegation(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -2880,9 +2880,9 @@ func (p *InputMethodManagerProxy) PrepareStylusHandwritingDelegation(
 	return nil
 }
 
-// AcceptStylusHandwritingDelegation calls acceptStylusHandwritingDelegation on the remote Binder endpoint.
+// AcceptStylusHandwritingDelegation invokes acceptStylusHandwritingDelegation on the Binder endpoint and processes its reply.
 //
-// Example: call AcceptStylusHandwritingDelegation on the IInputMethodManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegation(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -2988,9 +2988,9 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegation(
 	return _result, nil
 }
 
-// AcceptStylusHandwritingDelegationAsync calls acceptStylusHandwritingDelegationAsync on the remote Binder endpoint.
+// AcceptStylusHandwritingDelegationAsync invokes acceptStylusHandwritingDelegationAsync on the Binder endpoint without a service reply.
 //
-// Example: call AcceptStylusHandwritingDelegationAsync on the IInputMethodManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegationAsync(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -3080,9 +3080,9 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegationAsync(
 	return _err
 }
 
-// IsStylusHandwritingAvailableAsUser calls isStylusHandwritingAvailableAsUser on the remote Binder endpoint.
+// IsStylusHandwritingAvailableAsUser invokes isStylusHandwritingAvailableAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call IsStylusHandwritingAvailableAsUser on the IInputMethodManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputMethodManagerProxy) IsStylusHandwritingAvailableAsUser(
 	ctx context.Context,
 	connectionless bool,
@@ -3164,9 +3164,9 @@ func (p *InputMethodManagerProxy) IsStylusHandwritingAvailableAsUser(
 	return _result, nil
 }
 
-// AddVirtualStylusIdForTestSession calls addVirtualStylusIdForTestSession on the remote Binder endpoint.
+// AddVirtualStylusIdForTestSession invokes addVirtualStylusIdForTestSession on the Binder endpoint and processes its reply.
 //
-// Example: call AddVirtualStylusIdForTestSession on the IInputMethodManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputMethodManagerProxy) AddVirtualStylusIdForTestSession(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -3251,9 +3251,9 @@ func (p *InputMethodManagerProxy) AddVirtualStylusIdForTestSession(
 	return nil
 }
 
-// SetStylusWindowIdleTimeoutForTest calls setStylusWindowIdleTimeoutForTest on the remote Binder endpoint.
+// SetStylusWindowIdleTimeoutForTest invokes setStylusWindowIdleTimeoutForTest on the Binder endpoint and processes its reply.
 //
-// Example: call SetStylusWindowIdleTimeoutForTest on the IInputMethodManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputMethodManagerProxy) SetStylusWindowIdleTimeoutForTest(
 	ctx context.Context,
 	client internalInputmethod.IInputMethodClient,
@@ -3342,9 +3342,9 @@ func (p *InputMethodManagerProxy) SetStylusWindowIdleTimeoutForTest(
 	return nil
 }
 
-// GetImeTrackerService calls getImeTrackerService on the remote Binder endpoint.
+// GetImeTrackerService invokes getImeTrackerService on the Binder endpoint and processes its reply.
 //
-// Example: call GetImeTrackerService on the IInputMethodManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputMethodManagerProxy) GetImeTrackerService(
 	ctx context.Context,
 ) (_result internalInputmethod.IImeTracker, _err error) {

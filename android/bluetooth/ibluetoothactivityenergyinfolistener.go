@@ -40,9 +40,9 @@ func (p *BluetoothActivityEnergyInfoListenerProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothActivityEnergyInfoListener = (*BluetoothActivityEnergyInfoListenerProxy)(nil)
 
-// OnBluetoothActivityEnergyInfoAvailable calls onBluetoothActivityEnergyInfoAvailable on the remote Binder endpoint.
+// OnBluetoothActivityEnergyInfoAvailable invokes onBluetoothActivityEnergyInfoAvailable on the Binder endpoint without a service reply.
 //
-// Example: call OnBluetoothActivityEnergyInfoAvailable on the IBluetoothActivityEnergyInfoListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothActivityEnergyInfoListenerProxy) OnBluetoothActivityEnergyInfoAvailable(
 	ctx context.Context,
 	info BluetoothActivityEnergyInfo,

@@ -40,9 +40,9 @@ func (p *ProxyPortListenerProxy) AsBinder() binder.IBinder {
 
 var _ IProxyPortListener = (*ProxyPortListenerProxy)(nil)
 
-// SetProxyPort calls setProxyPort on the remote Binder endpoint.
+// SetProxyPort invokes setProxyPort on the Binder endpoint without a service reply.
 //
-// Example: call SetProxyPort on the IProxyPortListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ProxyPortListenerProxy) SetProxyPort(
 	ctx context.Context,
 	port int32,

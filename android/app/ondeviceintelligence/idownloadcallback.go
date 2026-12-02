@@ -50,9 +50,9 @@ func (p *DownloadCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IDownloadCallback = (*DownloadCallbackProxy)(nil)
 
-// OnDownloadStarted calls onDownloadStarted on the remote Binder endpoint.
+// OnDownloadStarted invokes onDownloadStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnDownloadStarted on the IDownloadCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DownloadCallbackProxy) OnDownloadStarted(
 	ctx context.Context,
 	bytesToDownload int64,
@@ -114,9 +114,9 @@ func (p *DownloadCallbackProxy) OnDownloadStarted(
 	return _err
 }
 
-// OnDownloadProgress calls onDownloadProgress on the remote Binder endpoint.
+// OnDownloadProgress invokes onDownloadProgress on the Binder endpoint without a service reply.
 //
-// Example: call OnDownloadProgress on the IDownloadCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DownloadCallbackProxy) OnDownloadProgress(
 	ctx context.Context,
 	bytesDownloaded int64,
@@ -178,9 +178,9 @@ func (p *DownloadCallbackProxy) OnDownloadProgress(
 	return _err
 }
 
-// OnDownloadFailed calls onDownloadFailed on the remote Binder endpoint.
+// OnDownloadFailed invokes onDownloadFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnDownloadFailed on the IDownloadCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DownloadCallbackProxy) OnDownloadFailed(
 	ctx context.Context,
 	failureStatus int32,
@@ -256,9 +256,9 @@ func (p *DownloadCallbackProxy) OnDownloadFailed(
 	return _err
 }
 
-// OnDownloadCompleted calls onDownloadCompleted on the remote Binder endpoint.
+// OnDownloadCompleted invokes onDownloadCompleted on the Binder endpoint without a service reply.
 //
-// Example: call OnDownloadCompleted on the IDownloadCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DownloadCallbackProxy) OnDownloadCompleted(
 	ctx context.Context,
 	downloadParams os.PersistableBundle,

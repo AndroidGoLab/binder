@@ -41,9 +41,9 @@ func (p *VoiceInteractionSessionServiceProxy) AsBinder() binder.IBinder {
 
 var _ IVoiceInteractionSessionService = (*VoiceInteractionSessionServiceProxy)(nil)
 
-// NewSession calls newSession on the remote Binder endpoint.
+// NewSession invokes newSession on the Binder endpoint without a service reply.
 //
-// Example: call NewSession on the IVoiceInteractionSessionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionSessionServiceProxy) NewSession(
 	ctx context.Context,
 	token binder.IBinder,

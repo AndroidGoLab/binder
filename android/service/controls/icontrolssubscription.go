@@ -43,9 +43,9 @@ func (p *ControlsSubscriptionProxy) AsBinder() binder.IBinder {
 
 var _ IControlsSubscription = (*ControlsSubscriptionProxy)(nil)
 
-// Request calls request on the remote Binder endpoint.
+// Request invokes request on the Binder endpoint without a service reply.
 //
-// Example: call Request on the IControlsSubscription service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ControlsSubscriptionProxy) Request(
 	ctx context.Context,
 	n int64,
@@ -107,9 +107,9 @@ func (p *ControlsSubscriptionProxy) Request(
 	return _err
 }
 
-// Cancel calls cancel on the remote Binder endpoint.
+// Cancel invokes cancel on the Binder endpoint without a service reply.
 //
-// Example: call Cancel on the IControlsSubscription service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ControlsSubscriptionProxy) Cancel(
 	ctx context.Context,
 ) (_err error) {

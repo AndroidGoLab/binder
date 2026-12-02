@@ -40,9 +40,9 @@ func (p *GeofenceHardwareMonitorCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGeofenceHardwareMonitorCallback = (*GeofenceHardwareMonitorCallbackProxy)(nil)
 
-// OnMonitoringSystemChange calls onMonitoringSystemChange on the remote Binder endpoint.
+// OnMonitoringSystemChange invokes onMonitoringSystemChange on the Binder endpoint without a service reply.
 //
-// Example: call OnMonitoringSystemChange on the IGeofenceHardwareMonitorCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GeofenceHardwareMonitorCallbackProxy) OnMonitoringSystemChange(
 	ctx context.Context,
 	event GeofenceHardwareMonitorEvent,

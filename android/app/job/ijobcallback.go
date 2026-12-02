@@ -68,9 +68,9 @@ func (p *JobCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IJobCallback = (*JobCallbackProxy)(nil)
 
-// AcknowledgeGetTransferredDownloadBytesMessage calls acknowledgeGetTransferredDownloadBytesMessage on the remote Binder endpoint.
+// AcknowledgeGetTransferredDownloadBytesMessage invokes acknowledgeGetTransferredDownloadBytesMessage on the Binder endpoint and processes its reply.
 //
-// Example: call AcknowledgeGetTransferredDownloadBytesMessage on the IJobCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *JobCallbackProxy) AcknowledgeGetTransferredDownloadBytesMessage(
 	ctx context.Context,
 	jobId int32,
@@ -151,9 +151,9 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredDownloadBytesMessage(
 	return nil
 }
 
-// AcknowledgeGetTransferredUploadBytesMessage calls acknowledgeGetTransferredUploadBytesMessage on the remote Binder endpoint.
+// AcknowledgeGetTransferredUploadBytesMessage invokes acknowledgeGetTransferredUploadBytesMessage on the Binder endpoint and processes its reply.
 //
-// Example: call AcknowledgeGetTransferredUploadBytesMessage on the IJobCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *JobCallbackProxy) AcknowledgeGetTransferredUploadBytesMessage(
 	ctx context.Context,
 	jobId int32,
@@ -234,9 +234,9 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredUploadBytesMessage(
 	return nil
 }
 
-// AcknowledgeStartMessage calls acknowledgeStartMessage on the remote Binder endpoint.
+// AcknowledgeStartMessage invokes acknowledgeStartMessage on the Binder endpoint and processes its reply.
 //
-// Example: call AcknowledgeStartMessage on the IJobCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *JobCallbackProxy) AcknowledgeStartMessage(
 	ctx context.Context,
 	jobId int32,
@@ -313,9 +313,9 @@ func (p *JobCallbackProxy) AcknowledgeStartMessage(
 	return nil
 }
 
-// AcknowledgeStopMessage calls acknowledgeStopMessage on the remote Binder endpoint.
+// AcknowledgeStopMessage invokes acknowledgeStopMessage on the Binder endpoint and processes its reply.
 //
-// Example: call AcknowledgeStopMessage on the IJobCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *JobCallbackProxy) AcknowledgeStopMessage(
 	ctx context.Context,
 	jobId int32,
@@ -392,9 +392,9 @@ func (p *JobCallbackProxy) AcknowledgeStopMessage(
 	return nil
 }
 
-// DequeueWork calls dequeueWork on the remote Binder endpoint.
+// DequeueWork invokes dequeueWork on the Binder endpoint and processes its reply.
 //
-// Example: call DequeueWork on the IJobCallback service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *JobCallbackProxy) DequeueWork(
 	ctx context.Context,
 	jobId int32,
@@ -485,9 +485,9 @@ func (p *JobCallbackProxy) DequeueWork(
 	return _result, nil
 }
 
-// CompleteWork calls completeWork on the remote Binder endpoint.
+// CompleteWork invokes completeWork on the Binder endpoint and processes its reply.
 //
-// Example: call CompleteWork on the IJobCallback service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *JobCallbackProxy) CompleteWork(
 	ctx context.Context,
 	jobId int32,
@@ -569,9 +569,9 @@ func (p *JobCallbackProxy) CompleteWork(
 	return _result, nil
 }
 
-// JobFinished calls jobFinished on the remote Binder endpoint.
+// JobFinished invokes jobFinished on the Binder endpoint and processes its reply.
 //
-// Example: call JobFinished on the IJobCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *JobCallbackProxy) JobFinished(
 	ctx context.Context,
 	jobId int32,
@@ -648,9 +648,9 @@ func (p *JobCallbackProxy) JobFinished(
 	return nil
 }
 
-// UpdateEstimatedNetworkBytes calls updateEstimatedNetworkBytes on the remote Binder endpoint.
+// UpdateEstimatedNetworkBytes invokes updateEstimatedNetworkBytes on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateEstimatedNetworkBytes on the IJobCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *JobCallbackProxy) UpdateEstimatedNetworkBytes(
 	ctx context.Context,
 	jobId int32,
@@ -749,9 +749,9 @@ func (p *JobCallbackProxy) UpdateEstimatedNetworkBytes(
 	return nil
 }
 
-// UpdateTransferredNetworkBytes calls updateTransferredNetworkBytes on the remote Binder endpoint.
+// UpdateTransferredNetworkBytes invokes updateTransferredNetworkBytes on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateTransferredNetworkBytes on the IJobCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *JobCallbackProxy) UpdateTransferredNetworkBytes(
 	ctx context.Context,
 	jobId int32,
@@ -850,9 +850,9 @@ func (p *JobCallbackProxy) UpdateTransferredNetworkBytes(
 	return nil
 }
 
-// SetNotification calls setNotification on the remote Binder endpoint.
+// SetNotification invokes setNotification on the Binder endpoint and processes its reply.
 //
-// Example: call SetNotification on the IJobCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *JobCallbackProxy) SetNotification(
 	ctx context.Context,
 	jobId int32,

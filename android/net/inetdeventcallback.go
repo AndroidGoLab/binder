@@ -55,9 +55,9 @@ func (p *NetdEventCallbackProxy) AsBinder() binder.IBinder {
 
 var _ INetdEventCallback = (*NetdEventCallbackProxy)(nil)
 
-// OnDnsEvent calls onDnsEvent on the remote Binder endpoint.
+// OnDnsEvent invokes onDnsEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnDnsEvent on the INetdEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetdEventCallbackProxy) OnDnsEvent(
 	ctx context.Context,
 	netId int32,
@@ -161,9 +161,9 @@ func (p *NetdEventCallbackProxy) OnDnsEvent(
 	return _err
 }
 
-// OnNat64PrefixEvent calls onNat64PrefixEvent on the remote Binder endpoint.
+// OnNat64PrefixEvent invokes onNat64PrefixEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnNat64PrefixEvent on the INetdEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetdEventCallbackProxy) OnNat64PrefixEvent(
 	ctx context.Context,
 	netId int32,
@@ -237,9 +237,9 @@ func (p *NetdEventCallbackProxy) OnNat64PrefixEvent(
 	return _err
 }
 
-// OnPrivateDnsValidationEvent calls onPrivateDnsValidationEvent on the remote Binder endpoint.
+// OnPrivateDnsValidationEvent invokes onPrivateDnsValidationEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnPrivateDnsValidationEvent on the INetdEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetdEventCallbackProxy) OnPrivateDnsValidationEvent(
 	ctx context.Context,
 	netId int32,
@@ -313,9 +313,9 @@ func (p *NetdEventCallbackProxy) OnPrivateDnsValidationEvent(
 	return _err
 }
 
-// OnConnectEvent calls onConnectEvent on the remote Binder endpoint.
+// OnConnectEvent invokes onConnectEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnConnectEvent on the INetdEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetdEventCallbackProxy) OnConnectEvent(
 	ctx context.Context,
 	ipAddr string,

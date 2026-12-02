@@ -40,9 +40,9 @@ func (p *VibratorStateListenerProxy) AsBinder() binder.IBinder {
 
 var _ IVibratorStateListener = (*VibratorStateListenerProxy)(nil)
 
-// OnVibrating calls onVibrating on the remote Binder endpoint.
+// OnVibrating invokes onVibrating on the Binder endpoint without a service reply.
 //
-// Example: call OnVibrating on the IVibratorStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VibratorStateListenerProxy) OnVibrating(
 	ctx context.Context,
 	vibrating bool,

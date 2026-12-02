@@ -43,9 +43,9 @@ func (p *OccupantAwarenessClientCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IOccupantAwarenessClientCallback = (*OccupantAwarenessClientCallbackProxy)(nil)
 
-// OnSystemStatusChanged calls onSystemStatusChanged on the remote Binder endpoint.
+// OnSystemStatusChanged invokes onSystemStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSystemStatusChanged on the IOccupantAwarenessClientCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OccupantAwarenessClientCallbackProxy) OnSystemStatusChanged(
 	ctx context.Context,
 	detectionFlags int32,
@@ -111,9 +111,9 @@ func (p *OccupantAwarenessClientCallbackProxy) OnSystemStatusChanged(
 	return _err
 }
 
-// OnDetectionEvent calls onDetectionEvent on the remote Binder endpoint.
+// OnDetectionEvent invokes onDetectionEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnDetectionEvent on the IOccupantAwarenessClientCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OccupantAwarenessClientCallbackProxy) OnDetectionEvent(
 	ctx context.Context,
 	detections OccupantDetections,

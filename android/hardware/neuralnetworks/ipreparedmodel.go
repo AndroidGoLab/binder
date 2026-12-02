@@ -60,9 +60,9 @@ func (p *PreparedModelProxy) AsBinder() binder.IBinder {
 
 var _ IPreparedModel = (*PreparedModelProxy)(nil)
 
-// ExecuteSynchronously calls executeSynchronously on the remote Binder endpoint.
+// ExecuteSynchronously invokes executeSynchronously on the Binder endpoint and processes its reply.
 //
-// Example: call ExecuteSynchronously on the IPreparedModel service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PreparedModelProxy) ExecuteSynchronously(
 	ctx context.Context,
 	request Request,
@@ -163,9 +163,9 @@ func (p *PreparedModelProxy) ExecuteSynchronously(
 	return _result, nil
 }
 
-// ExecuteFenced calls executeFenced on the remote Binder endpoint.
+// ExecuteFenced invokes executeFenced on the Binder endpoint and processes its reply.
 //
-// Example: call ExecuteFenced on the IPreparedModel service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PreparedModelProxy) ExecuteFenced(
 	ctx context.Context,
 	request Request,
@@ -292,9 +292,9 @@ func (p *PreparedModelProxy) ExecuteFenced(
 	return _result, nil
 }
 
-// ConfigureExecutionBurst calls configureExecutionBurst on the remote Binder endpoint.
+// ConfigureExecutionBurst invokes configureExecutionBurst on the Binder endpoint and processes its reply.
 //
-// Example: call ConfigureExecutionBurst on the IPreparedModel service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PreparedModelProxy) ConfigureExecutionBurst(
 	ctx context.Context,
 ) (_result IBurst, _err error) {
@@ -379,9 +379,9 @@ func (p *PreparedModelProxy) ConfigureExecutionBurst(
 	return _result, nil
 }
 
-// CreateReusableExecution calls createReusableExecution on the remote Binder endpoint.
+// CreateReusableExecution invokes createReusableExecution on the Binder endpoint and processes its reply.
 //
-// Example: call CreateReusableExecution on the IPreparedModel service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PreparedModelProxy) CreateReusableExecution(
 	ctx context.Context,
 	request Request,
@@ -486,9 +486,9 @@ func (p *PreparedModelProxy) CreateReusableExecution(
 	return _result, nil
 }
 
-// ExecuteSynchronouslyWithConfig calls executeSynchronouslyWithConfig on the remote Binder endpoint.
+// ExecuteSynchronouslyWithConfig invokes executeSynchronouslyWithConfig on the Binder endpoint and processes its reply.
 //
-// Example: call ExecuteSynchronouslyWithConfig on the IPreparedModel service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PreparedModelProxy) ExecuteSynchronouslyWithConfig(
 	ctx context.Context,
 	request Request,
@@ -591,9 +591,9 @@ func (p *PreparedModelProxy) ExecuteSynchronouslyWithConfig(
 	return _result, nil
 }
 
-// ExecuteFencedWithConfig calls executeFencedWithConfig on the remote Binder endpoint.
+// ExecuteFencedWithConfig invokes executeFencedWithConfig on the Binder endpoint and processes its reply.
 //
-// Example: call ExecuteFencedWithConfig on the IPreparedModel service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PreparedModelProxy) ExecuteFencedWithConfig(
 	ctx context.Context,
 	request Request,

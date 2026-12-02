@@ -40,9 +40,9 @@ func (p *MediaMetricsServiceProxy) AsBinder() binder.IBinder {
 
 var _ IMediaMetricsService = (*MediaMetricsServiceProxy)(nil)
 
-// SubmitBuffer calls submitBuffer on the remote Binder endpoint.
+// SubmitBuffer invokes submitBuffer on the Binder endpoint without a service reply.
 //
-// Example: call SubmitBuffer on the IMediaMetricsService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaMetricsServiceProxy) SubmitBuffer(
 	ctx context.Context,
 	buffer []byte,

@@ -49,9 +49,9 @@ func (p *TransportSelectorCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITransportSelectorCallback = (*TransportSelectorCallbackProxy)(nil)
 
-// OnCreated calls onCreated on the remote Binder endpoint.
+// OnCreated invokes onCreated on the Binder endpoint without a service reply.
 //
-// Example: call OnCreated on the ITransportSelectorCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TransportSelectorCallbackProxy) OnCreated(
 	ctx context.Context,
 	selector IDomainSelector,
@@ -117,9 +117,9 @@ func (p *TransportSelectorCallbackProxy) OnCreated(
 	return _err
 }
 
-// OnWlanSelected calls onWlanSelected on the remote Binder endpoint.
+// OnWlanSelected invokes onWlanSelected on the Binder endpoint without a service reply.
 //
-// Example: call OnWlanSelected on the ITransportSelectorCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TransportSelectorCallbackProxy) OnWlanSelected(
 	ctx context.Context,
 	useEmergencyPdn bool,
@@ -181,9 +181,9 @@ func (p *TransportSelectorCallbackProxy) OnWlanSelected(
 	return _err
 }
 
-// OnWwanSelectedAsync calls onWwanSelectedAsync on the remote Binder endpoint.
+// OnWwanSelectedAsync invokes onWwanSelectedAsync on the Binder endpoint without a service reply.
 //
-// Example: call OnWwanSelectedAsync on the ITransportSelectorCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TransportSelectorCallbackProxy) OnWwanSelectedAsync(
 	ctx context.Context,
 	cb ITransportSelectorResultCallback,
@@ -249,9 +249,9 @@ func (p *TransportSelectorCallbackProxy) OnWwanSelectedAsync(
 	return _err
 }
 
-// OnSelectionTerminated calls onSelectionTerminated on the remote Binder endpoint.
+// OnSelectionTerminated invokes onSelectionTerminated on the Binder endpoint without a service reply.
 //
-// Example: call OnSelectionTerminated on the ITransportSelectorCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TransportSelectorCallbackProxy) OnSelectionTerminated(
 	ctx context.Context,
 	cause int32,

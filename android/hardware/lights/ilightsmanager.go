@@ -52,9 +52,9 @@ func (p *LightsManagerProxy) AsBinder() binder.IBinder {
 
 var _ ILightsManager = (*LightsManagerProxy)(nil)
 
-// GetLights calls getLights on the remote Binder endpoint.
+// GetLights invokes getLights on the Binder endpoint and processes its reply.
 //
-// Example: call GetLights on the ILightsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LightsManagerProxy) GetLights(
 	ctx context.Context,
 ) (_result []Light, _err error) {
@@ -146,9 +146,9 @@ func (p *LightsManagerProxy) GetLights(
 	return _result, nil
 }
 
-// GetLightState calls getLightState on the remote Binder endpoint.
+// GetLightState invokes getLightState on the Binder endpoint and processes its reply.
 //
-// Example: call GetLightState on the ILightsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LightsManagerProxy) GetLightState(
 	ctx context.Context,
 	lightId int32,
@@ -231,9 +231,9 @@ func (p *LightsManagerProxy) GetLightState(
 	return _result, nil
 }
 
-// OpenSession calls openSession on the remote Binder endpoint.
+// OpenSession invokes openSession on the Binder endpoint and processes its reply.
 //
-// Example: call OpenSession on the ILightsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LightsManagerProxy) OpenSession(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -322,9 +322,9 @@ func (p *LightsManagerProxy) OpenSession(
 	return nil
 }
 
-// CloseSession calls closeSession on the remote Binder endpoint.
+// CloseSession invokes closeSession on the Binder endpoint and processes its reply.
 //
-// Example: call CloseSession on the ILightsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LightsManagerProxy) CloseSession(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -409,9 +409,9 @@ func (p *LightsManagerProxy) CloseSession(
 	return nil
 }
 
-// SetLightStates calls setLightStates on the remote Binder endpoint.
+// SetLightStates invokes setLightStates on the Binder endpoint and processes its reply.
 //
-// Example: call SetLightStates on the ILightsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LightsManagerProxy) SetLightStates(
 	ctx context.Context,
 	sessionToken binder.IBinder,

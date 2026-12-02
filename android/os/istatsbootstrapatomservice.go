@@ -40,9 +40,9 @@ func (p *StatsBootstrapAtomServiceProxy) AsBinder() binder.IBinder {
 
 var _ IStatsBootstrapAtomService = (*StatsBootstrapAtomServiceProxy)(nil)
 
-// ReportBootstrapAtom calls reportBootstrapAtom on the remote Binder endpoint.
+// ReportBootstrapAtom invokes reportBootstrapAtom on the Binder endpoint without a service reply.
 //
-// Example: call ReportBootstrapAtom on the IStatsBootstrapAtomService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatsBootstrapAtomServiceProxy) ReportBootstrapAtom(
 	ctx context.Context,
 	atom StatsBootstrapAtom,

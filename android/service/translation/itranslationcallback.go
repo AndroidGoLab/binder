@@ -41,9 +41,9 @@ func (p *TranslationCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITranslationCallback = (*TranslationCallbackProxy)(nil)
 
-// OnTranslationResponse calls onTranslationResponse on the remote Binder endpoint.
+// OnTranslationResponse invokes onTranslationResponse on the Binder endpoint without a service reply.
 //
-// Example: call OnTranslationResponse on the ITranslationCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranslationCallbackProxy) OnTranslationResponse(
 	ctx context.Context,
 	translationResponse types.TranslationResponse,

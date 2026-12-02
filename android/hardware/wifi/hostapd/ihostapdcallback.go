@@ -46,9 +46,9 @@ func (p *HostapdCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IHostapdCallback = (*HostapdCallbackProxy)(nil)
 
-// OnApInstanceInfoChanged calls onApInstanceInfoChanged on the remote Binder endpoint.
+// OnApInstanceInfoChanged invokes onApInstanceInfoChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnApInstanceInfoChanged on the IHostapdCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HostapdCallbackProxy) OnApInstanceInfoChanged(
 	ctx context.Context,
 	apInfo ApInfo,
@@ -116,9 +116,9 @@ func (p *HostapdCallbackProxy) OnApInstanceInfoChanged(
 	return _err
 }
 
-// OnConnectedClientsChanged calls onConnectedClientsChanged on the remote Binder endpoint.
+// OnConnectedClientsChanged invokes onConnectedClientsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnConnectedClientsChanged on the IHostapdCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HostapdCallbackProxy) OnConnectedClientsChanged(
 	ctx context.Context,
 	clientInfo ClientInfo,
@@ -186,9 +186,9 @@ func (p *HostapdCallbackProxy) OnConnectedClientsChanged(
 	return _err
 }
 
-// OnFailure calls onFailure on the remote Binder endpoint.
+// OnFailure invokes onFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnFailure on the IHostapdCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HostapdCallbackProxy) OnFailure(
 	ctx context.Context,
 	ifaceName string,

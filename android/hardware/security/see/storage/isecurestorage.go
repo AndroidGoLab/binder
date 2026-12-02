@@ -50,9 +50,9 @@ func (p *SecureStorageProxy) AsBinder() binder.IBinder {
 
 var _ ISecureStorage = (*SecureStorageProxy)(nil)
 
-// StartSession calls startSession on the remote Binder endpoint.
+// StartSession invokes startSession on the Binder endpoint and processes its reply.
 //
-// Example: call StartSession on the ISecureStorage service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SecureStorageProxy) StartSession(
 	ctx context.Context,
 	properties FileProperties,

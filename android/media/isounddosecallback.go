@@ -43,9 +43,9 @@ func (p *SoundDoseCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISoundDoseCallback = (*SoundDoseCallbackProxy)(nil)
 
-// OnMomentaryExposure calls onMomentaryExposure on the remote Binder endpoint.
+// OnMomentaryExposure invokes onMomentaryExposure on the Binder endpoint without a service reply.
 //
-// Example: call OnMomentaryExposure on the ISoundDoseCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundDoseCallbackProxy) OnMomentaryExposure(
 	ctx context.Context,
 	currentMel float32,
@@ -111,9 +111,9 @@ func (p *SoundDoseCallbackProxy) OnMomentaryExposure(
 	return _err
 }
 
-// OnNewCsdValue calls onNewCsdValue on the remote Binder endpoint.
+// OnNewCsdValue invokes onNewCsdValue on the Binder endpoint without a service reply.
 //
-// Example: call OnNewCsdValue on the ISoundDoseCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundDoseCallbackProxy) OnNewCsdValue(
 	ctx context.Context,
 	currentCsd float32,

@@ -78,9 +78,9 @@ func (p *WearableSensingServiceProxy) AsBinder() binder.IBinder {
 
 var _ IWearableSensingService = (*WearableSensingServiceProxy)(nil)
 
-// ProvideSecureConnection calls provideSecureConnection on the remote Binder endpoint.
+// ProvideSecureConnection invokes provideSecureConnection on the Binder endpoint without a service reply.
 //
-// Example: call ProvideSecureConnection on the IWearableSensingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WearableSensingServiceProxy) ProvideSecureConnection(
 	ctx context.Context,
 	parcelFileDescriptor int32,
@@ -152,9 +152,9 @@ func (p *WearableSensingServiceProxy) ProvideSecureConnection(
 	return _err
 }
 
-// ProvideDataStream calls provideDataStream on the remote Binder endpoint.
+// ProvideDataStream invokes provideDataStream on the Binder endpoint without a service reply.
 //
-// Example: call ProvideDataStream on the IWearableSensingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WearableSensingServiceProxy) ProvideDataStream(
 	ctx context.Context,
 	parcelFileDescriptor int32,
@@ -226,9 +226,9 @@ func (p *WearableSensingServiceProxy) ProvideDataStream(
 	return _err
 }
 
-// ProvideData calls provideData on the remote Binder endpoint.
+// ProvideData invokes provideData on the Binder endpoint without a service reply.
 //
-// Example: call ProvideData on the IWearableSensingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WearableSensingServiceProxy) ProvideData(
 	ctx context.Context,
 	data os.PersistableBundle,
@@ -316,9 +316,9 @@ func (p *WearableSensingServiceProxy) ProvideData(
 	return _err
 }
 
-// RegisterDataRequestObserver calls registerDataRequestObserver on the remote Binder endpoint.
+// RegisterDataRequestObserver invokes registerDataRequestObserver on the Binder endpoint without a service reply.
 //
-// Example: call RegisterDataRequestObserver on the IWearableSensingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WearableSensingServiceProxy) RegisterDataRequestObserver(
 	ctx context.Context,
 	dataType int32,
@@ -408,9 +408,9 @@ func (p *WearableSensingServiceProxy) RegisterDataRequestObserver(
 	return _err
 }
 
-// UnregisterDataRequestObserver calls unregisterDataRequestObserver on the remote Binder endpoint.
+// UnregisterDataRequestObserver invokes unregisterDataRequestObserver on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterDataRequestObserver on the IWearableSensingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WearableSensingServiceProxy) UnregisterDataRequestObserver(
 	ctx context.Context,
 	dataType int32,
@@ -490,9 +490,9 @@ func (p *WearableSensingServiceProxy) UnregisterDataRequestObserver(
 	return _err
 }
 
-// StartHotwordRecognition calls startHotwordRecognition on the remote Binder endpoint.
+// StartHotwordRecognition invokes startHotwordRecognition on the Binder endpoint without a service reply.
 //
-// Example: call StartHotwordRecognition on the IWearableSensingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WearableSensingServiceProxy) StartHotwordRecognition(
 	ctx context.Context,
 	wearableHotwordCallback os.RemoteCallback,
@@ -570,9 +570,9 @@ func (p *WearableSensingServiceProxy) StartHotwordRecognition(
 	return _err
 }
 
-// StopHotwordRecognition calls stopHotwordRecognition on the remote Binder endpoint.
+// StopHotwordRecognition invokes stopHotwordRecognition on the Binder endpoint without a service reply.
 //
-// Example: call StopHotwordRecognition on the IWearableSensingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WearableSensingServiceProxy) StopHotwordRecognition(
 	ctx context.Context,
 	statusCallback os.RemoteCallback,
@@ -640,9 +640,9 @@ func (p *WearableSensingServiceProxy) StopHotwordRecognition(
 	return _err
 }
 
-// OnValidatedByHotwordDetectionService calls onValidatedByHotwordDetectionService on the remote Binder endpoint.
+// OnValidatedByHotwordDetectionService invokes onValidatedByHotwordDetectionService on the Binder endpoint without a service reply.
 //
-// Example: call OnValidatedByHotwordDetectionService on the IWearableSensingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WearableSensingServiceProxy) OnValidatedByHotwordDetectionService(
 	ctx context.Context,
 ) (_err error) {
@@ -700,9 +700,9 @@ func (p *WearableSensingServiceProxy) OnValidatedByHotwordDetectionService(
 	return _err
 }
 
-// StopActiveHotwordAudio calls stopActiveHotwordAudio on the remote Binder endpoint.
+// StopActiveHotwordAudio invokes stopActiveHotwordAudio on the Binder endpoint without a service reply.
 //
-// Example: call StopActiveHotwordAudio on the IWearableSensingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WearableSensingServiceProxy) StopActiveHotwordAudio(
 	ctx context.Context,
 ) (_err error) {
@@ -760,9 +760,9 @@ func (p *WearableSensingServiceProxy) StopActiveHotwordAudio(
 	return _err
 }
 
-// StartDetection calls startDetection on the remote Binder endpoint.
+// StartDetection invokes startDetection on the Binder endpoint without a service reply.
 //
-// Example: call StartDetection on the IWearableSensingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WearableSensingServiceProxy) StartDetection(
 	ctx context.Context,
 	request ambientcontext.AmbientContextEventRequest,
@@ -854,9 +854,9 @@ func (p *WearableSensingServiceProxy) StartDetection(
 	return _err
 }
 
-// StopDetection calls stopDetection on the remote Binder endpoint.
+// StopDetection invokes stopDetection on the Binder endpoint without a service reply.
 //
-// Example: call StopDetection on the IWearableSensingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WearableSensingServiceProxy) StopDetection(
 	ctx context.Context,
 	packageName string,
@@ -918,9 +918,9 @@ func (p *WearableSensingServiceProxy) StopDetection(
 	return _err
 }
 
-// QueryServiceStatus calls queryServiceStatus on the remote Binder endpoint.
+// QueryServiceStatus invokes queryServiceStatus on the Binder endpoint without a service reply.
 //
-// Example: call QueryServiceStatus on the IWearableSensingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WearableSensingServiceProxy) QueryServiceStatus(
 	ctx context.Context,
 	eventTypes []int32,
@@ -1010,9 +1010,9 @@ func (p *WearableSensingServiceProxy) QueryServiceStatus(
 	return _err
 }
 
-// KillProcess calls killProcess on the remote Binder endpoint.
+// KillProcess invokes killProcess on the Binder endpoint without a service reply.
 //
-// Example: call KillProcess on the IWearableSensingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WearableSensingServiceProxy) KillProcess(
 	ctx context.Context,
 ) (_err error) {

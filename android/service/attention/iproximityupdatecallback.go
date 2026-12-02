@@ -40,9 +40,9 @@ func (p *ProximityUpdateCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IProximityUpdateCallback = (*ProximityUpdateCallbackProxy)(nil)
 
-// OnProximityUpdate calls onProximityUpdate on the remote Binder endpoint.
+// OnProximityUpdate invokes onProximityUpdate on the Binder endpoint without a service reply.
 //
-// Example: call OnProximityUpdate on the IProximityUpdateCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ProximityUpdateCallbackProxy) OnProximityUpdate(
 	ctx context.Context,
 	distance float64,

@@ -40,9 +40,9 @@ func (p *CountryListenerProxy) AsBinder() binder.IBinder {
 
 var _ ICountryListener = (*CountryListenerProxy)(nil)
 
-// OnCountryDetected calls onCountryDetected on the remote Binder endpoint.
+// OnCountryDetected invokes onCountryDetected on the Binder endpoint without a service reply.
 //
-// Example: call OnCountryDetected on the ICountryListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CountryListenerProxy) OnCountryDetected(
 	ctx context.Context,
 	country Country,

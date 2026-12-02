@@ -41,9 +41,9 @@ func (p *DetectorSessionStorageServiceProxy) AsBinder() binder.IBinder {
 
 var _ IDetectorSessionStorageService = (*DetectorSessionStorageServiceProxy)(nil)
 
-// OpenFile calls openFile on the remote Binder endpoint.
+// OpenFile invokes openFile on the Binder endpoint without a service reply.
 //
-// Example: call OpenFile on the IDetectorSessionStorageService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DetectorSessionStorageServiceProxy) OpenFile(
 	ctx context.Context,
 	filename string,

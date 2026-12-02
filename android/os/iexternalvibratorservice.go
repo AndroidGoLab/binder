@@ -43,9 +43,9 @@ func (p *ExternalVibratorServiceProxy) AsBinder() binder.IBinder {
 
 var _ IExternalVibratorService = (*ExternalVibratorServiceProxy)(nil)
 
-// OnExternalVibrationStart calls onExternalVibrationStart on the remote Binder endpoint.
+// OnExternalVibrationStart invokes onExternalVibrationStart on the Binder endpoint and processes its reply.
 //
-// Example: call OnExternalVibrationStart on the IExternalVibratorService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ExternalVibratorServiceProxy) OnExternalVibrationStart(
 	ctx context.Context,
 	vib ExternalVibration,
@@ -142,9 +142,9 @@ func (p *ExternalVibratorServiceProxy) OnExternalVibrationStart(
 	return _result, nil
 }
 
-// OnExternalVibrationStop calls onExternalVibrationStop on the remote Binder endpoint.
+// OnExternalVibrationStop invokes onExternalVibrationStop on the Binder endpoint and processes its reply.
 //
-// Example: call OnExternalVibrationStop on the IExternalVibratorService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ExternalVibratorServiceProxy) OnExternalVibrationStop(
 	ctx context.Context,
 	vib ExternalVibration,

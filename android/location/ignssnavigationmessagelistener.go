@@ -43,9 +43,9 @@ func (p *GnssNavigationMessageListenerProxy) AsBinder() binder.IBinder {
 
 var _ IGnssNavigationMessageListener = (*GnssNavigationMessageListenerProxy)(nil)
 
-// OnGnssNavigationMessageReceived calls onGnssNavigationMessageReceived on the remote Binder endpoint.
+// OnGnssNavigationMessageReceived invokes onGnssNavigationMessageReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnGnssNavigationMessageReceived on the IGnssNavigationMessageListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GnssNavigationMessageListenerProxy) OnGnssNavigationMessageReceived(
 	ctx context.Context,
 	event GnssNavigationMessage,
@@ -113,9 +113,9 @@ func (p *GnssNavigationMessageListenerProxy) OnGnssNavigationMessageReceived(
 	return _err
 }
 
-// OnStatusChanged calls onStatusChanged on the remote Binder endpoint.
+// OnStatusChanged invokes onStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStatusChanged on the IGnssNavigationMessageListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GnssNavigationMessageListenerProxy) OnStatusChanged(
 	ctx context.Context,
 	status int32,

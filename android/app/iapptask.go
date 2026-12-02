@@ -54,9 +54,9 @@ func (p *AppTaskProxy) AsBinder() binder.IBinder {
 
 var _ IAppTask = (*AppTaskProxy)(nil)
 
-// FinishAndRemoveTask calls finishAndRemoveTask on the remote Binder endpoint.
+// FinishAndRemoveTask invokes finishAndRemoveTask on the Binder endpoint and processes its reply.
 //
-// Example: call FinishAndRemoveTask on the IAppTask service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AppTaskProxy) FinishAndRemoveTask(
 	ctx context.Context,
 ) (_err error) {
@@ -125,9 +125,9 @@ func (p *AppTaskProxy) FinishAndRemoveTask(
 	return nil
 }
 
-// GetTaskInfo calls getTaskInfo on the remote Binder endpoint.
+// GetTaskInfo invokes getTaskInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetTaskInfo on the IAppTask service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppTaskProxy) GetTaskInfo(
 	ctx context.Context,
 ) (_result ActivityManagerRecentTaskInfo, _err error) {
@@ -206,9 +206,9 @@ func (p *AppTaskProxy) GetTaskInfo(
 	return _result, nil
 }
 
-// MoveToFront calls moveToFront on the remote Binder endpoint.
+// MoveToFront invokes moveToFront on the Binder endpoint and processes its reply.
 //
-// Example: call MoveToFront on the IAppTask service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AppTaskProxy) MoveToFront(
 	ctx context.Context,
 	appThread IApplicationThread,
@@ -297,9 +297,9 @@ func (p *AppTaskProxy) MoveToFront(
 	return nil
 }
 
-// StartActivity calls startActivity on the remote Binder endpoint.
+// StartActivity invokes startActivity on the Binder endpoint and processes its reply.
 //
-// Example: call StartActivity on the IAppTask service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppTaskProxy) StartActivity(
 	ctx context.Context,
 	whoThread binder.IBinder,
@@ -420,9 +420,9 @@ func (p *AppTaskProxy) StartActivity(
 	return _result, nil
 }
 
-// SetExcludeFromRecents calls setExcludeFromRecents on the remote Binder endpoint.
+// SetExcludeFromRecents invokes setExcludeFromRecents on the Binder endpoint and processes its reply.
 //
-// Example: call SetExcludeFromRecents on the IAppTask service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AppTaskProxy) SetExcludeFromRecents(
 	ctx context.Context,
 	exclude bool,

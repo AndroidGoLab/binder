@@ -46,9 +46,9 @@ func (p *InputFilterIInputFilterCallbacksProxy) AsBinder() binder.IBinder {
 
 var _ IInputFilterIInputFilterCallbacks = (*InputFilterIInputFilterCallbacksProxy)(nil)
 
-// SendKeyEvent calls sendKeyEvent on the remote Binder endpoint.
+// SendKeyEvent invokes sendKeyEvent on the Binder endpoint and processes its reply.
 //
-// Example: call SendKeyEvent on the IInputFilterIInputFilterCallbacks service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputFilterIInputFilterCallbacksProxy) SendKeyEvent(
 	ctx context.Context,
 	event KeyEvent,
@@ -127,9 +127,9 @@ func (p *InputFilterIInputFilterCallbacksProxy) SendKeyEvent(
 	return nil
 }
 
-// OnModifierStateChanged calls onModifierStateChanged on the remote Binder endpoint.
+// OnModifierStateChanged invokes onModifierStateChanged on the Binder endpoint and processes its reply.
 //
-// Example: call OnModifierStateChanged on the IInputFilterIInputFilterCallbacks service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputFilterIInputFilterCallbacksProxy) OnModifierStateChanged(
 	ctx context.Context,
 	modifierState int32,
@@ -206,9 +206,9 @@ func (p *InputFilterIInputFilterCallbacksProxy) OnModifierStateChanged(
 	return nil
 }
 
-// CreateInputFilterThread calls createInputFilterThread on the remote Binder endpoint.
+// CreateInputFilterThread invokes createInputFilterThread on the Binder endpoint and processes its reply.
 //
-// Example: call CreateInputFilterThread on the IInputFilterIInputFilterCallbacks service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputFilterIInputFilterCallbacksProxy) CreateInputFilterThread(
 	ctx context.Context,
 	callback IInputThreadIInputThreadCallback,

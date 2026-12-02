@@ -41,9 +41,9 @@ func (p *DisplayChangeWindowControllerProxy) AsBinder() binder.IBinder {
 
 var _ IDisplayChangeWindowController = (*DisplayChangeWindowControllerProxy)(nil)
 
-// OnDisplayChange calls onDisplayChange on the remote Binder endpoint.
+// OnDisplayChange invokes onDisplayChange on the Binder endpoint without a service reply.
 //
-// Example: call OnDisplayChange on the IDisplayChangeWindowController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayChangeWindowControllerProxy) OnDisplayChange(
 	ctx context.Context,
 	displayId int32,

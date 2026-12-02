@@ -44,9 +44,9 @@ func (p *TunerFilterCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITunerFilterCallback = (*TunerFilterCallbackProxy)(nil)
 
-// OnFilterStatus calls onFilterStatus on the remote Binder endpoint.
+// OnFilterStatus invokes onFilterStatus on the Binder endpoint and processes its reply.
 //
-// Example: call OnFilterStatus on the ITunerFilterCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFilterCallbackProxy) OnFilterStatus(
 	ctx context.Context,
 	status tvTuner.DemuxFilterStatus,
@@ -119,9 +119,9 @@ func (p *TunerFilterCallbackProxy) OnFilterStatus(
 	return nil
 }
 
-// OnFilterEvent calls onFilterEvent on the remote Binder endpoint.
+// OnFilterEvent invokes onFilterEvent on the Binder endpoint and processes its reply.
 //
-// Example: call OnFilterEvent on the ITunerFilterCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFilterCallbackProxy) OnFilterEvent(
 	ctx context.Context,
 	events []tvTuner.DemuxFilterEvent,

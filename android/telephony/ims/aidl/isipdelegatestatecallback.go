@@ -53,9 +53,9 @@ func (p *SipDelegateStateCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISipDelegateStateCallback = (*SipDelegateStateCallbackProxy)(nil)
 
-// OnCreated calls onCreated on the remote Binder endpoint.
+// OnCreated invokes onCreated on the Binder endpoint without a service reply.
 //
-// Example: call OnCreated on the ISipDelegateStateCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SipDelegateStateCallbackProxy) OnCreated(
 	ctx context.Context,
 	c ISipDelegate,
@@ -145,9 +145,9 @@ func (p *SipDelegateStateCallbackProxy) OnCreated(
 	return _err
 }
 
-// OnFeatureTagRegistrationChanged calls onFeatureTagRegistrationChanged on the remote Binder endpoint.
+// OnFeatureTagRegistrationChanged invokes onFeatureTagRegistrationChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnFeatureTagRegistrationChanged on the ISipDelegateStateCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SipDelegateStateCallbackProxy) OnFeatureTagRegistrationChanged(
 	ctx context.Context,
 	registrationState ims.DelegateRegistrationState,
@@ -215,9 +215,9 @@ func (p *SipDelegateStateCallbackProxy) OnFeatureTagRegistrationChanged(
 	return _err
 }
 
-// OnImsConfigurationChanged calls onImsConfigurationChanged on the remote Binder endpoint.
+// OnImsConfigurationChanged invokes onImsConfigurationChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnImsConfigurationChanged on the ISipDelegateStateCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SipDelegateStateCallbackProxy) OnImsConfigurationChanged(
 	ctx context.Context,
 	registeredSipConfig ims.SipDelegateImsConfiguration,
@@ -285,9 +285,9 @@ func (p *SipDelegateStateCallbackProxy) OnImsConfigurationChanged(
 	return _err
 }
 
-// OnConfigurationChanged calls onConfigurationChanged on the remote Binder endpoint.
+// OnConfigurationChanged invokes onConfigurationChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnConfigurationChanged on the ISipDelegateStateCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SipDelegateStateCallbackProxy) OnConfigurationChanged(
 	ctx context.Context,
 	registeredSipConfig ims.SipDelegateConfiguration,
@@ -355,9 +355,9 @@ func (p *SipDelegateStateCallbackProxy) OnConfigurationChanged(
 	return _err
 }
 
-// OnDestroyed calls onDestroyed on the remote Binder endpoint.
+// OnDestroyed invokes onDestroyed on the Binder endpoint without a service reply.
 //
-// Example: call OnDestroyed on the ISipDelegateStateCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SipDelegateStateCallbackProxy) OnDestroyed(
 	ctx context.Context,
 	reason int32,

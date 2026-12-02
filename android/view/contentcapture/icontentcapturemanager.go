@@ -79,9 +79,9 @@ func (p *ContentCaptureManagerProxy) AsBinder() binder.IBinder {
 
 var _ IContentCaptureManager = (*ContentCaptureManagerProxy)(nil)
 
-// StartSession calls startSession on the remote Binder endpoint.
+// StartSession invokes startSession on the Binder endpoint without a service reply.
 //
-// Example: call StartSession on the IContentCaptureManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentCaptureManagerProxy) StartSession(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -181,9 +181,9 @@ func (p *ContentCaptureManagerProxy) StartSession(
 	return _err
 }
 
-// FinishSession calls finishSession on the remote Binder endpoint.
+// FinishSession invokes finishSession on the Binder endpoint without a service reply.
 //
-// Example: call FinishSession on the IContentCaptureManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentCaptureManagerProxy) FinishSession(
 	ctx context.Context,
 	sessionId int32,
@@ -245,9 +245,9 @@ func (p *ContentCaptureManagerProxy) FinishSession(
 	return _err
 }
 
-// GetServiceComponentName calls getServiceComponentName on the remote Binder endpoint.
+// GetServiceComponentName invokes getServiceComponentName on the Binder endpoint without a service reply.
 //
-// Example: call GetServiceComponentName on the IContentCaptureManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentCaptureManagerProxy) GetServiceComponentName(
 	ctx context.Context,
 	result os.IResultReceiver,
@@ -313,9 +313,9 @@ func (p *ContentCaptureManagerProxy) GetServiceComponentName(
 	return _err
 }
 
-// RemoveData calls removeData on the remote Binder endpoint.
+// RemoveData invokes removeData on the Binder endpoint without a service reply.
 //
-// Example: call RemoveData on the IContentCaptureManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentCaptureManagerProxy) RemoveData(
 	ctx context.Context,
 	request DataRemovalRequest,
@@ -383,9 +383,9 @@ func (p *ContentCaptureManagerProxy) RemoveData(
 	return _err
 }
 
-// ShareData calls shareData on the remote Binder endpoint.
+// ShareData invokes shareData on the Binder endpoint without a service reply.
 //
-// Example: call ShareData on the IContentCaptureManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentCaptureManagerProxy) ShareData(
 	ctx context.Context,
 	request DataShareRequest,
@@ -461,9 +461,9 @@ func (p *ContentCaptureManagerProxy) ShareData(
 	return _err
 }
 
-// IsContentCaptureFeatureEnabled calls isContentCaptureFeatureEnabled on the remote Binder endpoint.
+// IsContentCaptureFeatureEnabled invokes isContentCaptureFeatureEnabled on the Binder endpoint without a service reply.
 //
-// Example: call IsContentCaptureFeatureEnabled on the IContentCaptureManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentCaptureManagerProxy) IsContentCaptureFeatureEnabled(
 	ctx context.Context,
 	result os.IResultReceiver,
@@ -529,9 +529,9 @@ func (p *ContentCaptureManagerProxy) IsContentCaptureFeatureEnabled(
 	return _err
 }
 
-// GetServiceSettingsActivity calls getServiceSettingsActivity on the remote Binder endpoint.
+// GetServiceSettingsActivity invokes getServiceSettingsActivity on the Binder endpoint without a service reply.
 //
-// Example: call GetServiceSettingsActivity on the IContentCaptureManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentCaptureManagerProxy) GetServiceSettingsActivity(
 	ctx context.Context,
 	result os.IResultReceiver,
@@ -597,9 +597,9 @@ func (p *ContentCaptureManagerProxy) GetServiceSettingsActivity(
 	return _err
 }
 
-// GetContentCaptureConditions calls getContentCaptureConditions on the remote Binder endpoint.
+// GetContentCaptureConditions invokes getContentCaptureConditions on the Binder endpoint without a service reply.
 //
-// Example: call GetContentCaptureConditions on the IContentCaptureManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentCaptureManagerProxy) GetContentCaptureConditions(
 	ctx context.Context,
 	packageName string,
@@ -669,9 +669,9 @@ func (p *ContentCaptureManagerProxy) GetContentCaptureConditions(
 	return _err
 }
 
-// ResetTemporaryService calls resetTemporaryService on the remote Binder endpoint.
+// ResetTemporaryService invokes resetTemporaryService on the Binder endpoint without a service reply.
 //
-// Example: call ResetTemporaryService on the IContentCaptureManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentCaptureManagerProxy) ResetTemporaryService(
 	ctx context.Context,
 ) (_err error) {
@@ -733,9 +733,9 @@ func (p *ContentCaptureManagerProxy) ResetTemporaryService(
 	return _err
 }
 
-// SetTemporaryService calls setTemporaryService on the remote Binder endpoint.
+// SetTemporaryService invokes setTemporaryService on the Binder endpoint without a service reply.
 //
-// Example: call SetTemporaryService on the IContentCaptureManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentCaptureManagerProxy) SetTemporaryService(
 	ctx context.Context,
 	serviceName string,
@@ -805,9 +805,9 @@ func (p *ContentCaptureManagerProxy) SetTemporaryService(
 	return _err
 }
 
-// SetDefaultServiceEnabled calls setDefaultServiceEnabled on the remote Binder endpoint.
+// SetDefaultServiceEnabled invokes setDefaultServiceEnabled on the Binder endpoint without a service reply.
 //
-// Example: call SetDefaultServiceEnabled on the IContentCaptureManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentCaptureManagerProxy) SetDefaultServiceEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -873,9 +873,9 @@ func (p *ContentCaptureManagerProxy) SetDefaultServiceEnabled(
 	return _err
 }
 
-// RegisterContentCaptureOptionsCallback calls registerContentCaptureOptionsCallback on the remote Binder endpoint.
+// RegisterContentCaptureOptionsCallback invokes registerContentCaptureOptionsCallback on the Binder endpoint without a service reply.
 //
-// Example: call RegisterContentCaptureOptionsCallback on the IContentCaptureManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentCaptureManagerProxy) RegisterContentCaptureOptionsCallback(
 	ctx context.Context,
 	packageName string,
@@ -945,9 +945,9 @@ func (p *ContentCaptureManagerProxy) RegisterContentCaptureOptionsCallback(
 	return _err
 }
 
-// OnLoginDetected calls onLoginDetected on the remote Binder endpoint.
+// OnLoginDetected invokes onLoginDetected on the Binder endpoint without a service reply.
 //
-// Example: call OnLoginDetected on the IContentCaptureManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentCaptureManagerProxy) OnLoginDetected(
 	ctx context.Context,
 	events types.ParceledListSlice,

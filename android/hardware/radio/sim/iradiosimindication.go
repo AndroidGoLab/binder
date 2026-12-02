@@ -71,9 +71,9 @@ func (p *RadioSimIndicationProxy) AsBinder() binder.IBinder {
 
 var _ IRadioSimIndication = (*RadioSimIndicationProxy)(nil)
 
-// CarrierInfoForImsiEncryption calls carrierInfoForImsiEncryption on the remote Binder endpoint.
+// CarrierInfoForImsiEncryption invokes carrierInfoForImsiEncryption on the Binder endpoint without a service reply.
 //
-// Example: call CarrierInfoForImsiEncryption on the IRadioSimIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioSimIndicationProxy) CarrierInfoForImsiEncryption(
 	ctx context.Context,
 	info radio.RadioIndicationType,
@@ -135,9 +135,9 @@ func (p *RadioSimIndicationProxy) CarrierInfoForImsiEncryption(
 	return _err
 }
 
-// CdmaSubscriptionSourceChanged calls cdmaSubscriptionSourceChanged on the remote Binder endpoint.
+// CdmaSubscriptionSourceChanged invokes cdmaSubscriptionSourceChanged on the Binder endpoint without a service reply.
 //
-// Example: call CdmaSubscriptionSourceChanged on the IRadioSimIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioSimIndicationProxy) CdmaSubscriptionSourceChanged(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -203,9 +203,9 @@ func (p *RadioSimIndicationProxy) CdmaSubscriptionSourceChanged(
 	return _err
 }
 
-// SimPhonebookChanged calls simPhonebookChanged on the remote Binder endpoint.
+// SimPhonebookChanged invokes simPhonebookChanged on the Binder endpoint without a service reply.
 //
-// Example: call SimPhonebookChanged on the IRadioSimIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioSimIndicationProxy) SimPhonebookChanged(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -267,9 +267,9 @@ func (p *RadioSimIndicationProxy) SimPhonebookChanged(
 	return _err
 }
 
-// SimPhonebookRecordsReceived calls simPhonebookRecordsReceived on the remote Binder endpoint.
+// SimPhonebookRecordsReceived invokes simPhonebookRecordsReceived on the Binder endpoint without a service reply.
 //
-// Example: call SimPhonebookRecordsReceived on the IRadioSimIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioSimIndicationProxy) SimPhonebookRecordsReceived(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -355,9 +355,9 @@ func (p *RadioSimIndicationProxy) SimPhonebookRecordsReceived(
 	return _err
 }
 
-// SimRefresh calls simRefresh on the remote Binder endpoint.
+// SimRefresh invokes simRefresh on the Binder endpoint without a service reply.
 //
-// Example: call SimRefresh on the IRadioSimIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioSimIndicationProxy) SimRefresh(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -429,9 +429,9 @@ func (p *RadioSimIndicationProxy) SimRefresh(
 	return _err
 }
 
-// SimStatusChanged calls simStatusChanged on the remote Binder endpoint.
+// SimStatusChanged invokes simStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call SimStatusChanged on the IRadioSimIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioSimIndicationProxy) SimStatusChanged(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -493,9 +493,9 @@ func (p *RadioSimIndicationProxy) SimStatusChanged(
 	return _err
 }
 
-// StkEventNotify calls stkEventNotify on the remote Binder endpoint.
+// StkEventNotify invokes stkEventNotify on the Binder endpoint without a service reply.
 //
-// Example: call StkEventNotify on the IRadioSimIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioSimIndicationProxy) StkEventNotify(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -561,9 +561,9 @@ func (p *RadioSimIndicationProxy) StkEventNotify(
 	return _err
 }
 
-// StkProactiveCommand calls stkProactiveCommand on the remote Binder endpoint.
+// StkProactiveCommand invokes stkProactiveCommand on the Binder endpoint without a service reply.
 //
-// Example: call StkProactiveCommand on the IRadioSimIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioSimIndicationProxy) StkProactiveCommand(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -629,9 +629,9 @@ func (p *RadioSimIndicationProxy) StkProactiveCommand(
 	return _err
 }
 
-// StkSessionEnd calls stkSessionEnd on the remote Binder endpoint.
+// StkSessionEnd invokes stkSessionEnd on the Binder endpoint without a service reply.
 //
-// Example: call StkSessionEnd on the IRadioSimIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioSimIndicationProxy) StkSessionEnd(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -693,9 +693,9 @@ func (p *RadioSimIndicationProxy) StkSessionEnd(
 	return _err
 }
 
-// SubscriptionStatusChanged calls subscriptionStatusChanged on the remote Binder endpoint.
+// SubscriptionStatusChanged invokes subscriptionStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call SubscriptionStatusChanged on the IRadioSimIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioSimIndicationProxy) SubscriptionStatusChanged(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -761,9 +761,9 @@ func (p *RadioSimIndicationProxy) SubscriptionStatusChanged(
 	return _err
 }
 
-// UiccApplicationsEnablementChanged calls uiccApplicationsEnablementChanged on the remote Binder endpoint.
+// UiccApplicationsEnablementChanged invokes uiccApplicationsEnablementChanged on the Binder endpoint without a service reply.
 //
-// Example: call UiccApplicationsEnablementChanged on the IRadioSimIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioSimIndicationProxy) UiccApplicationsEnablementChanged(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,

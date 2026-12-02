@@ -62,9 +62,9 @@ func (p *BubblesProxy) AsBinder() binder.IBinder {
 
 var _ IBubbles = (*BubblesProxy)(nil)
 
-// RegisterBubbleListener calls registerBubbleListener on the remote Binder endpoint.
+// RegisterBubbleListener invokes registerBubbleListener on the Binder endpoint without a service reply.
 //
-// Example: call RegisterBubbleListener on the IBubbles service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BubblesProxy) RegisterBubbleListener(
 	ctx context.Context,
 	listener IBubblesListener,
@@ -130,9 +130,9 @@ func (p *BubblesProxy) RegisterBubbleListener(
 	return _err
 }
 
-// UnregisterBubbleListener calls unregisterBubbleListener on the remote Binder endpoint.
+// UnregisterBubbleListener invokes unregisterBubbleListener on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterBubbleListener on the IBubbles service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BubblesProxy) UnregisterBubbleListener(
 	ctx context.Context,
 	listener IBubblesListener,
@@ -198,9 +198,9 @@ func (p *BubblesProxy) UnregisterBubbleListener(
 	return _err
 }
 
-// ShowBubble calls showBubble on the remote Binder endpoint.
+// ShowBubble invokes showBubble on the Binder endpoint without a service reply.
 //
-// Example: call ShowBubble on the IBubbles service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BubblesProxy) ShowBubble(
 	ctx context.Context,
 	key string,
@@ -272,9 +272,9 @@ func (p *BubblesProxy) ShowBubble(
 	return _err
 }
 
-// RemoveBubble calls removeBubble on the remote Binder endpoint.
+// RemoveBubble invokes removeBubble on the Binder endpoint without a service reply.
 //
-// Example: call RemoveBubble on the IBubbles service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BubblesProxy) RemoveBubble(
 	ctx context.Context,
 	key string,
@@ -336,9 +336,9 @@ func (p *BubblesProxy) RemoveBubble(
 	return _err
 }
 
-// RemoveAllBubbles calls removeAllBubbles on the remote Binder endpoint.
+// RemoveAllBubbles invokes removeAllBubbles on the Binder endpoint without a service reply.
 //
-// Example: call RemoveAllBubbles on the IBubbles service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BubblesProxy) RemoveAllBubbles(
 	ctx context.Context,
 ) (_err error) {
@@ -396,9 +396,9 @@ func (p *BubblesProxy) RemoveAllBubbles(
 	return _err
 }
 
-// CollapseBubbles calls collapseBubbles on the remote Binder endpoint.
+// CollapseBubbles invokes collapseBubbles on the Binder endpoint without a service reply.
 //
-// Example: call CollapseBubbles on the IBubbles service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BubblesProxy) CollapseBubbles(
 	ctx context.Context,
 ) (_err error) {
@@ -456,9 +456,9 @@ func (p *BubblesProxy) CollapseBubbles(
 	return _err
 }
 
-// OnBubbleDrag calls onBubbleDrag on the remote Binder endpoint.
+// OnBubbleDrag invokes onBubbleDrag on the Binder endpoint without a service reply.
 //
-// Example: call OnBubbleDrag on the IBubbles service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BubblesProxy) OnBubbleDrag(
 	ctx context.Context,
 	key string,
@@ -524,9 +524,9 @@ func (p *BubblesProxy) OnBubbleDrag(
 	return _err
 }
 
-// ShowUserEducation calls showUserEducation on the remote Binder endpoint.
+// ShowUserEducation invokes showUserEducation on the Binder endpoint without a service reply.
 //
-// Example: call ShowUserEducation on the IBubbles service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BubblesProxy) ShowUserEducation(
 	ctx context.Context,
 	positionX int32,

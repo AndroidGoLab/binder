@@ -43,9 +43,9 @@ func (p *TransportStatusCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITransportStatusCallback = (*TransportStatusCallbackProxy)(nil)
 
-// OnOperationCompleteWithStatus calls onOperationCompleteWithStatus on the remote Binder endpoint.
+// OnOperationCompleteWithStatus invokes onOperationCompleteWithStatus on the Binder endpoint without a service reply.
 //
-// Example: call OnOperationCompleteWithStatus on the ITransportStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TransportStatusCallbackProxy) OnOperationCompleteWithStatus(
 	ctx context.Context,
 	status int32,
@@ -107,9 +107,9 @@ func (p *TransportStatusCallbackProxy) OnOperationCompleteWithStatus(
 	return _err
 }
 
-// OnOperationComplete calls onOperationComplete on the remote Binder endpoint.
+// OnOperationComplete invokes onOperationComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnOperationComplete on the ITransportStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TransportStatusCallbackProxy) OnOperationComplete(
 	ctx context.Context,
 ) (_err error) {

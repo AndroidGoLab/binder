@@ -71,9 +71,9 @@ func (p *AccessibilityInteractionConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IAccessibilityInteractionConnection = (*AccessibilityInteractionConnectionProxy)(nil)
 
-// FindAccessibilityNodeInfoByAccessibilityId calls findAccessibilityNodeInfoByAccessibilityId on the remote Binder endpoint.
+// FindAccessibilityNodeInfoByAccessibilityId invokes findAccessibilityNodeInfoByAccessibilityId on the Binder endpoint without a service reply.
 //
-// Example: call FindAccessibilityNodeInfoByAccessibilityId on the IAccessibilityInteractionConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfoByAccessibilityId(
 	ctx context.Context,
 	accessibilityNodeId int64,
@@ -207,9 +207,9 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfoByAcc
 	return _err
 }
 
-// FindAccessibilityNodeInfosByViewId calls findAccessibilityNodeInfosByViewId on the remote Binder endpoint.
+// FindAccessibilityNodeInfosByViewId invokes findAccessibilityNodeInfosByViewId on the Binder endpoint without a service reply.
 //
-// Example: call FindAccessibilityNodeInfosByViewId on the IAccessibilityInteractionConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByViewId(
 	ctx context.Context,
 	accessibilityNodeId int64,
@@ -337,9 +337,9 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByVi
 	return _err
 }
 
-// FindAccessibilityNodeInfosByText calls findAccessibilityNodeInfosByText on the remote Binder endpoint.
+// FindAccessibilityNodeInfosByText invokes findAccessibilityNodeInfosByText on the Binder endpoint without a service reply.
 //
-// Example: call FindAccessibilityNodeInfosByText on the IAccessibilityInteractionConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByText(
 	ctx context.Context,
 	accessibilityNodeId int64,
@@ -467,9 +467,9 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByTe
 	return _err
 }
 
-// FindFocus calls findFocus on the remote Binder endpoint.
+// FindFocus invokes findFocus on the Binder endpoint without a service reply.
 //
-// Example: call FindFocus on the IAccessibilityInteractionConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityInteractionConnectionProxy) FindFocus(
 	ctx context.Context,
 	accessibilityNodeId int64,
@@ -597,9 +597,9 @@ func (p *AccessibilityInteractionConnectionProxy) FindFocus(
 	return _err
 }
 
-// FocusSearch calls focusSearch on the remote Binder endpoint.
+// FocusSearch invokes focusSearch on the Binder endpoint without a service reply.
 //
-// Example: call FocusSearch on the IAccessibilityInteractionConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityInteractionConnectionProxy) FocusSearch(
 	ctx context.Context,
 	accessibilityNodeId int64,
@@ -727,9 +727,9 @@ func (p *AccessibilityInteractionConnectionProxy) FocusSearch(
 	return _err
 }
 
-// PerformAccessibilityAction calls performAccessibilityAction on the remote Binder endpoint.
+// PerformAccessibilityAction invokes performAccessibilityAction on the Binder endpoint without a service reply.
 //
-// Example: call PerformAccessibilityAction on the IAccessibilityInteractionConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityInteractionConnectionProxy) PerformAccessibilityAction(
 	ctx context.Context,
 	accessibilityNodeId int64,
@@ -829,9 +829,9 @@ func (p *AccessibilityInteractionConnectionProxy) PerformAccessibilityAction(
 	return _err
 }
 
-// ClearAccessibilityFocus calls clearAccessibilityFocus on the remote Binder endpoint.
+// ClearAccessibilityFocus invokes clearAccessibilityFocus on the Binder endpoint without a service reply.
 //
-// Example: call ClearAccessibilityFocus on the IAccessibilityInteractionConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityInteractionConnectionProxy) ClearAccessibilityFocus(
 	ctx context.Context,
 ) (_err error) {
@@ -889,9 +889,9 @@ func (p *AccessibilityInteractionConnectionProxy) ClearAccessibilityFocus(
 	return _err
 }
 
-// NotifyOutsideTouch calls notifyOutsideTouch on the remote Binder endpoint.
+// NotifyOutsideTouch invokes notifyOutsideTouch on the Binder endpoint without a service reply.
 //
-// Example: call NotifyOutsideTouch on the IAccessibilityInteractionConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityInteractionConnectionProxy) NotifyOutsideTouch(
 	ctx context.Context,
 ) (_err error) {
@@ -949,9 +949,9 @@ func (p *AccessibilityInteractionConnectionProxy) NotifyOutsideTouch(
 	return _err
 }
 
-// TakeScreenshotOfWindow calls takeScreenshotOfWindow on the remote Binder endpoint.
+// TakeScreenshotOfWindow invokes takeScreenshotOfWindow on the Binder endpoint without a service reply.
 //
-// Example: call TakeScreenshotOfWindow on the IAccessibilityInteractionConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityInteractionConnectionProxy) TakeScreenshotOfWindow(
 	ctx context.Context,
 	interactionId int32,
@@ -1031,9 +1031,9 @@ func (p *AccessibilityInteractionConnectionProxy) TakeScreenshotOfWindow(
 	return _err
 }
 
-// AttachAccessibilityOverlayToWindow calls attachAccessibilityOverlayToWindow on the remote Binder endpoint.
+// AttachAccessibilityOverlayToWindow invokes attachAccessibilityOverlayToWindow on the Binder endpoint without a service reply.
 //
-// Example: call AttachAccessibilityOverlayToWindow on the IAccessibilityInteractionConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityInteractionConnectionProxy) AttachAccessibilityOverlayToWindow(
 	ctx context.Context,
 	sc view.SurfaceControl,

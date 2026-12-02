@@ -45,9 +45,9 @@ func (p *InstantAppResolverProxy) AsBinder() binder.IBinder {
 
 var _ IInstantAppResolver = (*InstantAppResolverProxy)(nil)
 
-// GetInstantAppResolveInfoList calls getInstantAppResolveInfoList on the remote Binder endpoint.
+// GetInstantAppResolveInfoList invokes getInstantAppResolveInfoList on the Binder endpoint without a service reply.
 //
-// Example: call GetInstantAppResolveInfoList on the IInstantAppResolver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InstantAppResolverProxy) GetInstantAppResolveInfoList(
 	ctx context.Context,
 	request types.InstantAppRequestInfo,
@@ -127,9 +127,9 @@ func (p *InstantAppResolverProxy) GetInstantAppResolveInfoList(
 	return _err
 }
 
-// GetInstantAppIntentFilterList calls getInstantAppIntentFilterList on the remote Binder endpoint.
+// GetInstantAppIntentFilterList invokes getInstantAppIntentFilterList on the Binder endpoint without a service reply.
 //
-// Example: call GetInstantAppIntentFilterList on the IInstantAppResolver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InstantAppResolverProxy) GetInstantAppIntentFilterList(
 	ctx context.Context,
 	request types.InstantAppRequestInfo,

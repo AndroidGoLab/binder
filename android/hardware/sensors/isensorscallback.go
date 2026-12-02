@@ -43,9 +43,9 @@ func (p *SensorsCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISensorsCallback = (*SensorsCallbackProxy)(nil)
 
-// OnDynamicSensorsConnected calls onDynamicSensorsConnected on the remote Binder endpoint.
+// OnDynamicSensorsConnected invokes onDynamicSensorsConnected on the Binder endpoint and processes its reply.
 //
-// Example: call OnDynamicSensorsConnected on the ISensorsCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SensorsCallbackProxy) OnDynamicSensorsConnected(
 	ctx context.Context,
 	sensorInfos []SensorInfo,
@@ -134,9 +134,9 @@ func (p *SensorsCallbackProxy) OnDynamicSensorsConnected(
 	return nil
 }
 
-// OnDynamicSensorsDisconnected calls onDynamicSensorsDisconnected on the remote Binder endpoint.
+// OnDynamicSensorsDisconnected invokes onDynamicSensorsDisconnected on the Binder endpoint and processes its reply.
 //
-// Example: call OnDynamicSensorsDisconnected on the ISensorsCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SensorsCallbackProxy) OnDynamicSensorsDisconnected(
 	ctx context.Context,
 	sensorHandles []int32,

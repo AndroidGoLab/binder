@@ -205,9 +205,9 @@ func (p *VoiceInteractionManagerServiceProxy) AsBinder() binder.IBinder {
 
 var _ IVoiceInteractionManagerService = (*VoiceInteractionManagerServiceProxy)(nil)
 
-// ShowSession calls showSession on the remote Binder endpoint.
+// ShowSession invokes showSession on the Binder endpoint and processes its reply.
 //
-// Example: call ShowSession on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) ShowSession(
 	ctx context.Context,
 	sessionArgs os.Bundle,
@@ -302,9 +302,9 @@ func (p *VoiceInteractionManagerServiceProxy) ShowSession(
 	return nil
 }
 
-// DeliverNewSession calls deliverNewSession on the remote Binder endpoint.
+// DeliverNewSession invokes deliverNewSession on the Binder endpoint and processes its reply.
 //
-// Example: call DeliverNewSession on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionManagerServiceProxy) DeliverNewSession(
 	ctx context.Context,
 	token binder.IBinder,
@@ -410,9 +410,9 @@ func (p *VoiceInteractionManagerServiceProxy) DeliverNewSession(
 	return _result, nil
 }
 
-// ShowSessionFromSession calls showSessionFromSession on the remote Binder endpoint.
+// ShowSessionFromSession invokes showSessionFromSession on the Binder endpoint and processes its reply.
 //
-// Example: call ShowSessionFromSession on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionManagerServiceProxy) ShowSessionFromSession(
 	ctx context.Context,
 	token binder.IBinder,
@@ -520,9 +520,9 @@ func (p *VoiceInteractionManagerServiceProxy) ShowSessionFromSession(
 	return _result, nil
 }
 
-// HideSessionFromSession calls hideSessionFromSession on the remote Binder endpoint.
+// HideSessionFromSession invokes hideSessionFromSession on the Binder endpoint and processes its reply.
 //
-// Example: call HideSessionFromSession on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionManagerServiceProxy) HideSessionFromSession(
 	ctx context.Context,
 	token binder.IBinder,
@@ -612,9 +612,9 @@ func (p *VoiceInteractionManagerServiceProxy) HideSessionFromSession(
 	return _result, nil
 }
 
-// StartVoiceActivity calls startVoiceActivity on the remote Binder endpoint.
+// StartVoiceActivity invokes startVoiceActivity on the Binder endpoint and processes its reply.
 //
-// Example: call StartVoiceActivity on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionManagerServiceProxy) StartVoiceActivity(
 	ctx context.Context,
 	token binder.IBinder,
@@ -722,9 +722,9 @@ func (p *VoiceInteractionManagerServiceProxy) StartVoiceActivity(
 	return _result, nil
 }
 
-// StartAssistantActivity calls startAssistantActivity on the remote Binder endpoint.
+// StartAssistantActivity invokes startAssistantActivity on the Binder endpoint and processes its reply.
 //
-// Example: call StartAssistantActivity on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionManagerServiceProxy) StartAssistantActivity(
 	ctx context.Context,
 	token binder.IBinder,
@@ -842,9 +842,9 @@ func (p *VoiceInteractionManagerServiceProxy) StartAssistantActivity(
 	return _result, nil
 }
 
-// SetKeepAwake calls setKeepAwake on the remote Binder endpoint.
+// SetKeepAwake invokes setKeepAwake on the Binder endpoint and processes its reply.
 //
-// Example: call SetKeepAwake on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) SetKeepAwake(
 	ctx context.Context,
 	token binder.IBinder,
@@ -933,9 +933,9 @@ func (p *VoiceInteractionManagerServiceProxy) SetKeepAwake(
 	return nil
 }
 
-// CloseSystemDialogs calls closeSystemDialogs on the remote Binder endpoint.
+// CloseSystemDialogs invokes closeSystemDialogs on the Binder endpoint and processes its reply.
 //
-// Example: call CloseSystemDialogs on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) CloseSystemDialogs(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1020,9 +1020,9 @@ func (p *VoiceInteractionManagerServiceProxy) CloseSystemDialogs(
 	return nil
 }
 
-// Finish calls finish on the remote Binder endpoint.
+// Finish invokes finish on the Binder endpoint and processes its reply.
 //
-// Example: call Finish on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) Finish(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1107,9 +1107,9 @@ func (p *VoiceInteractionManagerServiceProxy) Finish(
 	return nil
 }
 
-// SetDisabledShowContext calls setDisabledShowContext on the remote Binder endpoint.
+// SetDisabledShowContext invokes setDisabledShowContext on the Binder endpoint and processes its reply.
 //
-// Example: call SetDisabledShowContext on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) SetDisabledShowContext(
 	ctx context.Context,
 	flags int32,
@@ -1182,9 +1182,9 @@ func (p *VoiceInteractionManagerServiceProxy) SetDisabledShowContext(
 	return nil
 }
 
-// GetDisabledShowContext calls getDisabledShowContext on the remote Binder endpoint.
+// GetDisabledShowContext invokes getDisabledShowContext on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisabledShowContext on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionManagerServiceProxy) GetDisabledShowContext(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1258,9 +1258,9 @@ func (p *VoiceInteractionManagerServiceProxy) GetDisabledShowContext(
 	return _result, nil
 }
 
-// GetUserDisabledShowContext calls getUserDisabledShowContext on the remote Binder endpoint.
+// GetUserDisabledShowContext invokes getUserDisabledShowContext on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserDisabledShowContext on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionManagerServiceProxy) GetUserDisabledShowContext(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1334,9 +1334,9 @@ func (p *VoiceInteractionManagerServiceProxy) GetUserDisabledShowContext(
 	return _result, nil
 }
 
-// GetKeyphraseSoundModel calls getKeyphraseSoundModel on the remote Binder endpoint.
+// GetKeyphraseSoundModel invokes getKeyphraseSoundModel on the Binder endpoint and processes its reply.
 //
-// Example: call GetKeyphraseSoundModel on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionManagerServiceProxy) GetKeyphraseSoundModel(
 	ctx context.Context,
 	keyphraseId int32,
@@ -1423,9 +1423,9 @@ func (p *VoiceInteractionManagerServiceProxy) GetKeyphraseSoundModel(
 	return _result, nil
 }
 
-// UpdateKeyphraseSoundModel calls updateKeyphraseSoundModel on the remote Binder endpoint.
+// UpdateKeyphraseSoundModel invokes updateKeyphraseSoundModel on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateKeyphraseSoundModel on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionManagerServiceProxy) UpdateKeyphraseSoundModel(
 	ctx context.Context,
 	model soundtrigger.SoundTriggerKeyphraseSoundModel,
@@ -1509,9 +1509,9 @@ func (p *VoiceInteractionManagerServiceProxy) UpdateKeyphraseSoundModel(
 	return _result, nil
 }
 
-// DeleteKeyphraseSoundModel calls deleteKeyphraseSoundModel on the remote Binder endpoint.
+// DeleteKeyphraseSoundModel invokes deleteKeyphraseSoundModel on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteKeyphraseSoundModel on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionManagerServiceProxy) DeleteKeyphraseSoundModel(
 	ctx context.Context,
 	keyphraseId int32,
@@ -1593,9 +1593,9 @@ func (p *VoiceInteractionManagerServiceProxy) DeleteKeyphraseSoundModel(
 	return _result, nil
 }
 
-// SetModelDatabaseForTestEnabled calls setModelDatabaseForTestEnabled on the remote Binder endpoint.
+// SetModelDatabaseForTestEnabled invokes setModelDatabaseForTestEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetModelDatabaseForTestEnabled on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) SetModelDatabaseForTestEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -1684,9 +1684,9 @@ func (p *VoiceInteractionManagerServiceProxy) SetModelDatabaseForTestEnabled(
 	return nil
 }
 
-// IsEnrolledForKeyphrase calls isEnrolledForKeyphrase on the remote Binder endpoint.
+// IsEnrolledForKeyphrase invokes isEnrolledForKeyphrase on the Binder endpoint and processes its reply.
 //
-// Example: call IsEnrolledForKeyphrase on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionManagerServiceProxy) IsEnrolledForKeyphrase(
 	ctx context.Context,
 	keyphraseId int32,
@@ -1768,9 +1768,9 @@ func (p *VoiceInteractionManagerServiceProxy) IsEnrolledForKeyphrase(
 	return _result, nil
 }
 
-// GetEnrolledKeyphraseMetadata calls getEnrolledKeyphraseMetadata on the remote Binder endpoint.
+// GetEnrolledKeyphraseMetadata invokes getEnrolledKeyphraseMetadata on the Binder endpoint and processes its reply.
 //
-// Example: call GetEnrolledKeyphraseMetadata on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionManagerServiceProxy) GetEnrolledKeyphraseMetadata(
 	ctx context.Context,
 	keyphrase string,
@@ -1857,9 +1857,9 @@ func (p *VoiceInteractionManagerServiceProxy) GetEnrolledKeyphraseMetadata(
 	return _result, nil
 }
 
-// GetActiveServiceComponentName calls getActiveServiceComponentName on the remote Binder endpoint.
+// GetActiveServiceComponentName invokes getActiveServiceComponentName on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveServiceComponentName on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionManagerServiceProxy) GetActiveServiceComponentName(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -1938,9 +1938,9 @@ func (p *VoiceInteractionManagerServiceProxy) GetActiveServiceComponentName(
 	return _result, nil
 }
 
-// ShowSessionForActiveService calls showSessionForActiveService on the remote Binder endpoint.
+// ShowSessionForActiveService invokes showSessionForActiveService on the Binder endpoint and processes its reply.
 //
-// Example: call ShowSessionForActiveService on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionManagerServiceProxy) ShowSessionForActiveService(
 	ctx context.Context,
 	args os.Bundle,
@@ -2056,9 +2056,9 @@ func (p *VoiceInteractionManagerServiceProxy) ShowSessionForActiveService(
 	return _result, nil
 }
 
-// HideCurrentSession calls hideCurrentSession on the remote Binder endpoint.
+// HideCurrentSession invokes hideCurrentSession on the Binder endpoint and processes its reply.
 //
-// Example: call HideCurrentSession on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) HideCurrentSession(
 	ctx context.Context,
 ) (_err error) {
@@ -2127,9 +2127,9 @@ func (p *VoiceInteractionManagerServiceProxy) HideCurrentSession(
 	return nil
 }
 
-// LaunchVoiceAssistFromKeyguard calls launchVoiceAssistFromKeyguard on the remote Binder endpoint.
+// LaunchVoiceAssistFromKeyguard invokes launchVoiceAssistFromKeyguard on the Binder endpoint and processes its reply.
 //
-// Example: call LaunchVoiceAssistFromKeyguard on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) LaunchVoiceAssistFromKeyguard(
 	ctx context.Context,
 ) (_err error) {
@@ -2198,9 +2198,9 @@ func (p *VoiceInteractionManagerServiceProxy) LaunchVoiceAssistFromKeyguard(
 	return nil
 }
 
-// IsSessionRunning calls isSessionRunning on the remote Binder endpoint.
+// IsSessionRunning invokes isSessionRunning on the Binder endpoint and processes its reply.
 //
-// Example: call IsSessionRunning on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionManagerServiceProxy) IsSessionRunning(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2274,9 +2274,9 @@ func (p *VoiceInteractionManagerServiceProxy) IsSessionRunning(
 	return _result, nil
 }
 
-// ActiveServiceSupportsAssist calls activeServiceSupportsAssist on the remote Binder endpoint.
+// ActiveServiceSupportsAssist invokes activeServiceSupportsAssist on the Binder endpoint and processes its reply.
 //
-// Example: call ActiveServiceSupportsAssist on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionManagerServiceProxy) ActiveServiceSupportsAssist(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2350,9 +2350,9 @@ func (p *VoiceInteractionManagerServiceProxy) ActiveServiceSupportsAssist(
 	return _result, nil
 }
 
-// ActiveServiceSupportsLaunchFromKeyguard calls activeServiceSupportsLaunchFromKeyguard on the remote Binder endpoint.
+// ActiveServiceSupportsLaunchFromKeyguard invokes activeServiceSupportsLaunchFromKeyguard on the Binder endpoint and processes its reply.
 //
-// Example: call ActiveServiceSupportsLaunchFromKeyguard on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionManagerServiceProxy) ActiveServiceSupportsLaunchFromKeyguard(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2426,9 +2426,9 @@ func (p *VoiceInteractionManagerServiceProxy) ActiveServiceSupportsLaunchFromKey
 	return _result, nil
 }
 
-// OnLockscreenShown calls onLockscreenShown on the remote Binder endpoint.
+// OnLockscreenShown invokes onLockscreenShown on the Binder endpoint and processes its reply.
 //
-// Example: call OnLockscreenShown on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) OnLockscreenShown(
 	ctx context.Context,
 ) (_err error) {
@@ -2497,9 +2497,9 @@ func (p *VoiceInteractionManagerServiceProxy) OnLockscreenShown(
 	return nil
 }
 
-// RegisterVoiceInteractionSessionListener calls registerVoiceInteractionSessionListener on the remote Binder endpoint.
+// RegisterVoiceInteractionSessionListener invokes registerVoiceInteractionSessionListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterVoiceInteractionSessionListener on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) RegisterVoiceInteractionSessionListener(
 	ctx context.Context,
 	listener IVoiceInteractionSessionListener,
@@ -2584,9 +2584,9 @@ func (p *VoiceInteractionManagerServiceProxy) RegisterVoiceInteractionSessionLis
 	return nil
 }
 
-// GetActiveServiceSupportedActions calls getActiveServiceSupportedActions on the remote Binder endpoint.
+// GetActiveServiceSupportedActions invokes getActiveServiceSupportedActions on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveServiceSupportedActions on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) GetActiveServiceSupportedActions(
 	ctx context.Context,
 	voiceActions []string,
@@ -2689,9 +2689,9 @@ func (p *VoiceInteractionManagerServiceProxy) GetActiveServiceSupportedActions(
 	return nil
 }
 
-// SetUiHints calls setUiHints on the remote Binder endpoint.
+// SetUiHints invokes setUiHints on the Binder endpoint and processes its reply.
 //
-// Example: call SetUiHints on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) SetUiHints(
 	ctx context.Context,
 	hints os.Bundle,
@@ -2778,9 +2778,9 @@ func (p *VoiceInteractionManagerServiceProxy) SetUiHints(
 	return nil
 }
 
-// RequestDirectActions calls requestDirectActions on the remote Binder endpoint.
+// RequestDirectActions invokes requestDirectActions on the Binder endpoint and processes its reply.
 //
-// Example: call RequestDirectActions on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) RequestDirectActions(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2897,9 +2897,9 @@ func (p *VoiceInteractionManagerServiceProxy) RequestDirectActions(
 	return nil
 }
 
-// PerformDirectAction calls performDirectAction on the remote Binder endpoint.
+// PerformDirectAction invokes performDirectAction on the Binder endpoint and processes its reply.
 //
-// Example: call PerformDirectAction on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) PerformDirectAction(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3030,9 +3030,9 @@ func (p *VoiceInteractionManagerServiceProxy) PerformDirectAction(
 	return nil
 }
 
-// SetDisabled calls setDisabled on the remote Binder endpoint.
+// SetDisabled invokes setDisabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetDisabled on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) SetDisabled(
 	ctx context.Context,
 	disabled bool,
@@ -3105,9 +3105,9 @@ func (p *VoiceInteractionManagerServiceProxy) SetDisabled(
 	return nil
 }
 
-// CreateSoundTriggerSessionAsOriginator calls createSoundTriggerSessionAsOriginator on the remote Binder endpoint.
+// CreateSoundTriggerSessionAsOriginator invokes createSoundTriggerSessionAsOriginator on the Binder endpoint and processes its reply.
 //
-// Example: call CreateSoundTriggerSessionAsOriginator on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionManagerServiceProxy) CreateSoundTriggerSessionAsOriginator(
 	ctx context.Context,
 	originatorIdentity permission.Identity,
@@ -3220,9 +3220,9 @@ func (p *VoiceInteractionManagerServiceProxy) CreateSoundTriggerSessionAsOrigina
 	return _result, nil
 }
 
-// ListModuleProperties calls listModuleProperties on the remote Binder endpoint.
+// ListModuleProperties invokes listModuleProperties on the Binder endpoint and processes its reply.
 //
-// Example: call ListModuleProperties on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionManagerServiceProxy) ListModuleProperties(
 	ctx context.Context,
 	originatorIdentity permission.Identity,
@@ -3324,9 +3324,9 @@ func (p *VoiceInteractionManagerServiceProxy) ListModuleProperties(
 	return _result, nil
 }
 
-// UpdateState calls updateState on the remote Binder endpoint.
+// UpdateState invokes updateState on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateState on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) UpdateState(
 	ctx context.Context,
 	options os.PersistableBundle,
@@ -3431,9 +3431,9 @@ func (p *VoiceInteractionManagerServiceProxy) UpdateState(
 	return nil
 }
 
-// InitAndVerifyDetector calls initAndVerifyDetector on the remote Binder endpoint.
+// InitAndVerifyDetector invokes initAndVerifyDetector on the Binder endpoint and processes its reply.
 //
-// Example: call InitAndVerifyDetector on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) InitAndVerifyDetector(
 	ctx context.Context,
 	originatorIdentity permission.Identity,
@@ -3560,9 +3560,9 @@ func (p *VoiceInteractionManagerServiceProxy) InitAndVerifyDetector(
 	return nil
 }
 
-// DestroyDetector calls destroyDetector on the remote Binder endpoint.
+// DestroyDetector invokes destroyDetector on the Binder endpoint and processes its reply.
 //
-// Example: call DestroyDetector on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) DestroyDetector(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3647,9 +3647,9 @@ func (p *VoiceInteractionManagerServiceProxy) DestroyDetector(
 	return nil
 }
 
-// ShutdownHotwordDetectionService calls shutdownHotwordDetectionService on the remote Binder endpoint.
+// ShutdownHotwordDetectionService invokes shutdownHotwordDetectionService on the Binder endpoint and processes its reply.
 //
-// Example: call ShutdownHotwordDetectionService on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) ShutdownHotwordDetectionService(
 	ctx context.Context,
 ) (_err error) {
@@ -3718,9 +3718,9 @@ func (p *VoiceInteractionManagerServiceProxy) ShutdownHotwordDetectionService(
 	return nil
 }
 
-// SubscribeVisualQueryRecognitionStatus calls subscribeVisualQueryRecognitionStatus on the remote Binder endpoint.
+// SubscribeVisualQueryRecognitionStatus invokes subscribeVisualQueryRecognitionStatus on the Binder endpoint and processes its reply.
 //
-// Example: call SubscribeVisualQueryRecognitionStatus on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) SubscribeVisualQueryRecognitionStatus(
 	ctx context.Context,
 	listener IVisualQueryRecognitionStatusListener,
@@ -3805,9 +3805,9 @@ func (p *VoiceInteractionManagerServiceProxy) SubscribeVisualQueryRecognitionSta
 	return nil
 }
 
-// EnableVisualQueryDetection calls enableVisualQueryDetection on the remote Binder endpoint.
+// EnableVisualQueryDetection invokes enableVisualQueryDetection on the Binder endpoint and processes its reply.
 //
-// Example: call EnableVisualQueryDetection on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) EnableVisualQueryDetection(
 	ctx context.Context,
 	Listener IVisualQueryDetectionAttentionListener,
@@ -3892,9 +3892,9 @@ func (p *VoiceInteractionManagerServiceProxy) EnableVisualQueryDetection(
 	return nil
 }
 
-// DisableVisualQueryDetection calls disableVisualQueryDetection on the remote Binder endpoint.
+// DisableVisualQueryDetection invokes disableVisualQueryDetection on the Binder endpoint and processes its reply.
 //
-// Example: call DisableVisualQueryDetection on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) DisableVisualQueryDetection(
 	ctx context.Context,
 ) (_err error) {
@@ -3963,9 +3963,9 @@ func (p *VoiceInteractionManagerServiceProxy) DisableVisualQueryDetection(
 	return nil
 }
 
-// StartPerceiving calls startPerceiving on the remote Binder endpoint.
+// StartPerceiving invokes startPerceiving on the Binder endpoint and processes its reply.
 //
-// Example: call StartPerceiving on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) StartPerceiving(
 	ctx context.Context,
 	callback types.IVisualQueryDetectionVoiceInteractionCallback,
@@ -4050,9 +4050,9 @@ func (p *VoiceInteractionManagerServiceProxy) StartPerceiving(
 	return nil
 }
 
-// StopPerceiving calls stopPerceiving on the remote Binder endpoint.
+// StopPerceiving invokes stopPerceiving on the Binder endpoint and processes its reply.
 //
-// Example: call StopPerceiving on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) StopPerceiving(
 	ctx context.Context,
 ) (_err error) {
@@ -4121,9 +4121,9 @@ func (p *VoiceInteractionManagerServiceProxy) StopPerceiving(
 	return nil
 }
 
-// StartListeningFromMic calls startListeningFromMic on the remote Binder endpoint.
+// StartListeningFromMic invokes startListeningFromMic on the Binder endpoint and processes its reply.
 //
-// Example: call StartListeningFromMic on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) StartListeningFromMic(
 	ctx context.Context,
 	audioFormat media.AudioFormat,
@@ -4218,9 +4218,9 @@ func (p *VoiceInteractionManagerServiceProxy) StartListeningFromMic(
 	return nil
 }
 
-// StopListeningFromMic calls stopListeningFromMic on the remote Binder endpoint.
+// StopListeningFromMic invokes stopListeningFromMic on the Binder endpoint and processes its reply.
 //
-// Example: call StopListeningFromMic on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) StopListeningFromMic(
 	ctx context.Context,
 ) (_err error) {
@@ -4289,9 +4289,9 @@ func (p *VoiceInteractionManagerServiceProxy) StopListeningFromMic(
 	return nil
 }
 
-// StartListeningFromExternalSource calls startListeningFromExternalSource on the remote Binder endpoint.
+// StartListeningFromExternalSource invokes startListeningFromExternalSource on the Binder endpoint and processes its reply.
 //
-// Example: call StartListeningFromExternalSource on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) StartListeningFromExternalSource(
 	ctx context.Context,
 	audioStream int32,
@@ -4408,9 +4408,9 @@ func (p *VoiceInteractionManagerServiceProxy) StartListeningFromExternalSource(
 	return nil
 }
 
-// TriggerHardwareRecognitionEventForTest calls triggerHardwareRecognitionEventForTest on the remote Binder endpoint.
+// TriggerHardwareRecognitionEventForTest invokes triggerHardwareRecognitionEventForTest on the Binder endpoint and processes its reply.
 //
-// Example: call TriggerHardwareRecognitionEventForTest on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) TriggerHardwareRecognitionEventForTest(
 	ctx context.Context,
 	event soundtrigger.SoundTriggerKeyphraseRecognitionEvent,
@@ -4505,9 +4505,9 @@ func (p *VoiceInteractionManagerServiceProxy) TriggerHardwareRecognitionEventFor
 	return nil
 }
 
-// StartListeningVisibleActivityChanged calls startListeningVisibleActivityChanged on the remote Binder endpoint.
+// StartListeningVisibleActivityChanged invokes startListeningVisibleActivityChanged on the Binder endpoint and processes its reply.
 //
-// Example: call StartListeningVisibleActivityChanged on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) StartListeningVisibleActivityChanged(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4592,9 +4592,9 @@ func (p *VoiceInteractionManagerServiceProxy) StartListeningVisibleActivityChang
 	return nil
 }
 
-// StopListeningVisibleActivityChanged calls stopListeningVisibleActivityChanged on the remote Binder endpoint.
+// StopListeningVisibleActivityChanged invokes stopListeningVisibleActivityChanged on the Binder endpoint and processes its reply.
 //
-// Example: call StopListeningVisibleActivityChanged on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) StopListeningVisibleActivityChanged(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4679,9 +4679,9 @@ func (p *VoiceInteractionManagerServiceProxy) StopListeningVisibleActivityChange
 	return nil
 }
 
-// SetSessionWindowVisible calls setSessionWindowVisible on the remote Binder endpoint.
+// SetSessionWindowVisible invokes setSessionWindowVisible on the Binder endpoint and processes its reply.
 //
-// Example: call SetSessionWindowVisible on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionManagerServiceProxy) SetSessionWindowVisible(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4770,9 +4770,9 @@ func (p *VoiceInteractionManagerServiceProxy) SetSessionWindowVisible(
 	return nil
 }
 
-// NotifyActivityEventChanged calls notifyActivityEventChanged on the remote Binder endpoint.
+// NotifyActivityEventChanged invokes notifyActivityEventChanged on the Binder endpoint without a service reply.
 //
-// Example: call NotifyActivityEventChanged on the IVoiceInteractionManagerService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionManagerServiceProxy) NotifyActivityEventChanged(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -4842,9 +4842,9 @@ func (p *VoiceInteractionManagerServiceProxy) NotifyActivityEventChanged(
 	return _err
 }
 
-// GetAccessibilityDetectionEnabled calls getAccessibilityDetectionEnabled on the remote Binder endpoint.
+// GetAccessibilityDetectionEnabled invokes getAccessibilityDetectionEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call GetAccessibilityDetectionEnabled on the IVoiceInteractionManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionManagerServiceProxy) GetAccessibilityDetectionEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4918,9 +4918,9 @@ func (p *VoiceInteractionManagerServiceProxy) GetAccessibilityDetectionEnabled(
 	return _result, nil
 }
 
-// RegisterAccessibilityDetectionSettingsListener calls registerAccessibilityDetectionSettingsListener on the remote Binder endpoint.
+// RegisterAccessibilityDetectionSettingsListener invokes registerAccessibilityDetectionSettingsListener on the Binder endpoint without a service reply.
 //
-// Example: call RegisterAccessibilityDetectionSettingsListener on the IVoiceInteractionManagerService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionManagerServiceProxy) RegisterAccessibilityDetectionSettingsListener(
 	ctx context.Context,
 	listener IVoiceInteractionAccessibilitySettingsListener,
@@ -4986,9 +4986,9 @@ func (p *VoiceInteractionManagerServiceProxy) RegisterAccessibilityDetectionSett
 	return _err
 }
 
-// UnregisterAccessibilityDetectionSettingsListener calls unregisterAccessibilityDetectionSettingsListener on the remote Binder endpoint.
+// UnregisterAccessibilityDetectionSettingsListener invokes unregisterAccessibilityDetectionSettingsListener on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterAccessibilityDetectionSettingsListener on the IVoiceInteractionManagerService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionManagerServiceProxy) UnregisterAccessibilityDetectionSettingsListener(
 	ctx context.Context,
 	listener IVoiceInteractionAccessibilitySettingsListener,

@@ -40,9 +40,9 @@ func (p *ShellCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IShellCallback = (*ShellCallbackProxy)(nil)
 
-// OpenFile calls openFile on the remote Binder endpoint.
+// OpenFile invokes openFile on the Binder endpoint and processes its reply.
 //
-// Example: call OpenFile on the IShellCallback service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *ShellCallbackProxy) OpenFile(
 	ctx context.Context,
 	path string,

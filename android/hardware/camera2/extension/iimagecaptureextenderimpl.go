@@ -95,9 +95,9 @@ func (p *ImageCaptureExtenderImplProxy) AsBinder() binder.IBinder {
 
 var _ IImageCaptureExtenderImpl = (*ImageCaptureExtenderImplProxy)(nil)
 
-// OnInit calls onInit on the remote Binder endpoint.
+// OnInit invokes onInit on the Binder endpoint and processes its reply.
 //
-// Example: call OnInit on the IImageCaptureExtenderImpl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImageCaptureExtenderImplProxy) OnInit(
 	ctx context.Context,
 	token binder.IBinder,
@@ -196,9 +196,9 @@ func (p *ImageCaptureExtenderImplProxy) OnInit(
 	return nil
 }
 
-// OnDeInit calls onDeInit on the remote Binder endpoint.
+// OnDeInit invokes onDeInit on the Binder endpoint and processes its reply.
 //
-// Example: call OnDeInit on the IImageCaptureExtenderImpl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImageCaptureExtenderImplProxy) OnDeInit(
 	ctx context.Context,
 	token binder.IBinder,
@@ -283,9 +283,9 @@ func (p *ImageCaptureExtenderImplProxy) OnDeInit(
 	return nil
 }
 
-// OnPresetSession calls onPresetSession on the remote Binder endpoint.
+// OnPresetSession invokes onPresetSession on the Binder endpoint and processes its reply.
 //
-// Example: call OnPresetSession on the IImageCaptureExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageCaptureExtenderImplProxy) OnPresetSession(
 	ctx context.Context,
 ) (_result CaptureStageImpl, _err error) {
@@ -364,9 +364,9 @@ func (p *ImageCaptureExtenderImplProxy) OnPresetSession(
 	return _result, nil
 }
 
-// OnEnableSession calls onEnableSession on the remote Binder endpoint.
+// OnEnableSession invokes onEnableSession on the Binder endpoint and processes its reply.
 //
-// Example: call OnEnableSession on the IImageCaptureExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageCaptureExtenderImplProxy) OnEnableSession(
 	ctx context.Context,
 ) (_result CaptureStageImpl, _err error) {
@@ -445,9 +445,9 @@ func (p *ImageCaptureExtenderImplProxy) OnEnableSession(
 	return _result, nil
 }
 
-// OnDisableSession calls onDisableSession on the remote Binder endpoint.
+// OnDisableSession invokes onDisableSession on the Binder endpoint and processes its reply.
 //
-// Example: call OnDisableSession on the IImageCaptureExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageCaptureExtenderImplProxy) OnDisableSession(
 	ctx context.Context,
 ) (_result CaptureStageImpl, _err error) {
@@ -526,9 +526,9 @@ func (p *ImageCaptureExtenderImplProxy) OnDisableSession(
 	return _result, nil
 }
 
-// GetSessionType calls getSessionType on the remote Binder endpoint.
+// GetSessionType invokes getSessionType on the Binder endpoint and processes its reply.
 //
-// Example: call GetSessionType on the IImageCaptureExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageCaptureExtenderImplProxy) GetSessionType(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -602,9 +602,9 @@ func (p *ImageCaptureExtenderImplProxy) GetSessionType(
 	return _result, nil
 }
 
-// IsExtensionAvailable calls isExtensionAvailable on the remote Binder endpoint.
+// IsExtensionAvailable invokes isExtensionAvailable on the Binder endpoint and processes its reply.
 //
-// Example: call IsExtensionAvailable on the IImageCaptureExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageCaptureExtenderImplProxy) IsExtensionAvailable(
 	ctx context.Context,
 	cameraId string,
@@ -692,9 +692,9 @@ func (p *ImageCaptureExtenderImplProxy) IsExtensionAvailable(
 	return _result, nil
 }
 
-// Init calls init on the remote Binder endpoint.
+// Init invokes init on the Binder endpoint and processes its reply.
 //
-// Example: call Init on the IImageCaptureExtenderImpl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImageCaptureExtenderImplProxy) Init(
 	ctx context.Context,
 	cameraId string,
@@ -777,9 +777,9 @@ func (p *ImageCaptureExtenderImplProxy) Init(
 	return nil
 }
 
-// GetCaptureProcessor calls getCaptureProcessor on the remote Binder endpoint.
+// GetCaptureProcessor invokes getCaptureProcessor on the Binder endpoint and processes its reply.
 //
-// Example: call GetCaptureProcessor on the IImageCaptureExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageCaptureExtenderImplProxy) GetCaptureProcessor(
 	ctx context.Context,
 ) (_result ICaptureProcessorImpl, _err error) {
@@ -864,9 +864,9 @@ func (p *ImageCaptureExtenderImplProxy) GetCaptureProcessor(
 	return _result, nil
 }
 
-// GetCaptureStages calls getCaptureStages on the remote Binder endpoint.
+// GetCaptureStages invokes getCaptureStages on the Binder endpoint and processes its reply.
 //
-// Example: call GetCaptureStages on the IImageCaptureExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageCaptureExtenderImplProxy) GetCaptureStages(
 	ctx context.Context,
 ) (_result []CaptureStageImpl, _err error) {
@@ -958,9 +958,9 @@ func (p *ImageCaptureExtenderImplProxy) GetCaptureStages(
 	return _result, nil
 }
 
-// GetMaxCaptureStage calls getMaxCaptureStage on the remote Binder endpoint.
+// GetMaxCaptureStage invokes getMaxCaptureStage on the Binder endpoint and processes its reply.
 //
-// Example: call GetMaxCaptureStage on the IImageCaptureExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageCaptureExtenderImplProxy) GetMaxCaptureStage(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1034,9 +1034,9 @@ func (p *ImageCaptureExtenderImplProxy) GetMaxCaptureStage(
 	return _result, nil
 }
 
-// GetSupportedResolutions calls getSupportedResolutions on the remote Binder endpoint.
+// GetSupportedResolutions invokes getSupportedResolutions on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedResolutions on the IImageCaptureExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageCaptureExtenderImplProxy) GetSupportedResolutions(
 	ctx context.Context,
 ) (_result []SizeList, _err error) {
@@ -1128,9 +1128,9 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedResolutions(
 	return _result, nil
 }
 
-// GetSupportedPostviewResolutions calls getSupportedPostviewResolutions on the remote Binder endpoint.
+// GetSupportedPostviewResolutions invokes getSupportedPostviewResolutions on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedPostviewResolutions on the IImageCaptureExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageCaptureExtenderImplProxy) GetSupportedPostviewResolutions(
 	ctx context.Context,
 	captureSize Size,
@@ -1232,9 +1232,9 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedPostviewResolutions(
 	return _result, nil
 }
 
-// GetEstimatedCaptureLatencyRange calls getEstimatedCaptureLatencyRange on the remote Binder endpoint.
+// GetEstimatedCaptureLatencyRange invokes getEstimatedCaptureLatencyRange on the Binder endpoint and processes its reply.
 //
-// Example: call GetEstimatedCaptureLatencyRange on the IImageCaptureExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageCaptureExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 	ctx context.Context,
 	outputSize Size,
@@ -1323,9 +1323,9 @@ func (p *ImageCaptureExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 	return _result, nil
 }
 
-// GetAvailableCaptureRequestKeys calls getAvailableCaptureRequestKeys on the remote Binder endpoint.
+// GetAvailableCaptureRequestKeys invokes getAvailableCaptureRequestKeys on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvailableCaptureRequestKeys on the IImageCaptureExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureRequestKeys(
 	ctx context.Context,
 ) (_result impl.CameraMetadataNative, _err error) {
@@ -1404,9 +1404,9 @@ func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureRequestKeys(
 	return _result, nil
 }
 
-// GetAvailableCaptureResultKeys calls getAvailableCaptureResultKeys on the remote Binder endpoint.
+// GetAvailableCaptureResultKeys invokes getAvailableCaptureResultKeys on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvailableCaptureResultKeys on the IImageCaptureExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureResultKeys(
 	ctx context.Context,
 ) (_result impl.CameraMetadataNative, _err error) {
@@ -1485,9 +1485,9 @@ func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureResultKeys(
 	return _result, nil
 }
 
-// IsCaptureProcessProgressAvailable calls isCaptureProcessProgressAvailable on the remote Binder endpoint.
+// IsCaptureProcessProgressAvailable invokes isCaptureProcessProgressAvailable on the Binder endpoint and processes its reply.
 //
-// Example: call IsCaptureProcessProgressAvailable on the IImageCaptureExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageCaptureExtenderImplProxy) IsCaptureProcessProgressAvailable(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1561,9 +1561,9 @@ func (p *ImageCaptureExtenderImplProxy) IsCaptureProcessProgressAvailable(
 	return _result, nil
 }
 
-// GetRealtimeCaptureLatency calls getRealtimeCaptureLatency on the remote Binder endpoint.
+// GetRealtimeCaptureLatency invokes getRealtimeCaptureLatency on the Binder endpoint and processes its reply.
 //
-// Example: call GetRealtimeCaptureLatency on the IImageCaptureExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageCaptureExtenderImplProxy) GetRealtimeCaptureLatency(
 	ctx context.Context,
 ) (_result LatencyPair, _err error) {
@@ -1642,9 +1642,9 @@ func (p *ImageCaptureExtenderImplProxy) GetRealtimeCaptureLatency(
 	return _result, nil
 }
 
-// IsPostviewAvailable calls isPostviewAvailable on the remote Binder endpoint.
+// IsPostviewAvailable invokes isPostviewAvailable on the Binder endpoint and processes its reply.
 //
-// Example: call IsPostviewAvailable on the IImageCaptureExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageCaptureExtenderImplProxy) IsPostviewAvailable(
 	ctx context.Context,
 ) (_result bool, _err error) {

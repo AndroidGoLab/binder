@@ -56,9 +56,9 @@ func (p *PrintDocumentAdapterProxy) AsBinder() binder.IBinder {
 
 var _ IPrintDocumentAdapter = (*PrintDocumentAdapterProxy)(nil)
 
-// SetObserver calls setObserver on the remote Binder endpoint.
+// SetObserver invokes setObserver on the Binder endpoint without a service reply.
 //
-// Example: call SetObserver on the IPrintDocumentAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintDocumentAdapterProxy) SetObserver(
 	ctx context.Context,
 	observer IPrintDocumentAdapterObserver,
@@ -124,9 +124,9 @@ func (p *PrintDocumentAdapterProxy) SetObserver(
 	return _err
 }
 
-// Start calls start on the remote Binder endpoint.
+// Start invokes start on the Binder endpoint without a service reply.
 //
-// Example: call Start on the IPrintDocumentAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintDocumentAdapterProxy) Start(
 	ctx context.Context,
 ) (_err error) {
@@ -184,9 +184,9 @@ func (p *PrintDocumentAdapterProxy) Start(
 	return _err
 }
 
-// Layout calls layout on the remote Binder endpoint.
+// Layout invokes layout on the Binder endpoint without a service reply.
 //
-// Example: call Layout on the IPrintDocumentAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintDocumentAdapterProxy) Layout(
 	ctx context.Context,
 	oldAttributes PrintAttributes,
@@ -286,9 +286,9 @@ func (p *PrintDocumentAdapterProxy) Layout(
 	return _err
 }
 
-// Write calls write on the remote Binder endpoint.
+// Write invokes write on the Binder endpoint without a service reply.
 //
-// Example: call Write on the IPrintDocumentAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintDocumentAdapterProxy) Write(
 	ctx context.Context,
 	pages []PageRange,
@@ -386,9 +386,9 @@ func (p *PrintDocumentAdapterProxy) Write(
 	return _err
 }
 
-// Finish calls finish on the remote Binder endpoint.
+// Finish invokes finish on the Binder endpoint without a service reply.
 //
-// Example: call Finish on the IPrintDocumentAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintDocumentAdapterProxy) Finish(
 	ctx context.Context,
 ) (_err error) {
@@ -446,9 +446,9 @@ func (p *PrintDocumentAdapterProxy) Finish(
 	return _err
 }
 
-// Kill calls kill on the remote Binder endpoint.
+// Kill invokes kill on the Binder endpoint without a service reply.
 //
-// Example: call Kill on the IPrintDocumentAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintDocumentAdapterProxy) Kill(
 	ctx context.Context,
 	reason string,

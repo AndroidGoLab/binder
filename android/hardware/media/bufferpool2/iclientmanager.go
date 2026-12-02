@@ -43,9 +43,9 @@ func (p *ClientManagerProxy) AsBinder() binder.IBinder {
 
 var _ IClientManager = (*ClientManagerProxy)(nil)
 
-// RegisterSender calls registerSender on the remote Binder endpoint.
+// RegisterSender invokes registerSender on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterSender on the IClientManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ClientManagerProxy) RegisterSender(
 	ctx context.Context,
 	bufferPool IAccessor,
@@ -140,9 +140,9 @@ func (p *ClientManagerProxy) RegisterSender(
 	return _result, nil
 }
 
-// RegisterPassiveSender calls registerPassiveSender on the remote Binder endpoint.
+// RegisterPassiveSender invokes registerPassiveSender on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterPassiveSender on the IClientManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ClientManagerProxy) RegisterPassiveSender(
 	ctx context.Context,
 	bufferPool IAccessor,

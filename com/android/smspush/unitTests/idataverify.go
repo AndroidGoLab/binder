@@ -43,9 +43,9 @@ func (p *DataVerifyProxy) AsBinder() binder.IBinder {
 
 var _ IDataVerify = (*DataVerifyProxy)(nil)
 
-// VerifyData calls verifyData on the remote Binder endpoint.
+// VerifyData invokes verifyData on the Binder endpoint and processes its reply.
 //
-// Example: call VerifyData on the IDataVerify service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DataVerifyProxy) VerifyData(
 	ctx context.Context,
 	pdu []byte,
@@ -123,9 +123,9 @@ func (p *DataVerifyProxy) VerifyData(
 	return _result, nil
 }
 
-// ResetData calls resetData on the remote Binder endpoint.
+// ResetData invokes resetData on the Binder endpoint and processes its reply.
 //
-// Example: call ResetData on the IDataVerify service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DataVerifyProxy) ResetData(
 	ctx context.Context,
 ) (_err error) {

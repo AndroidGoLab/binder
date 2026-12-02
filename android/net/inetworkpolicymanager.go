@@ -116,9 +116,9 @@ func (p *NetworkPolicyManagerProxy) AsBinder() binder.IBinder {
 
 var _ INetworkPolicyManager = (*NetworkPolicyManagerProxy)(nil)
 
-// SetUidPolicy calls setUidPolicy on the remote Binder endpoint.
+// SetUidPolicy invokes setUidPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetUidPolicy on the INetworkPolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkPolicyManagerProxy) SetUidPolicy(
 	ctx context.Context,
 	uid int32,
@@ -195,9 +195,9 @@ func (p *NetworkPolicyManagerProxy) SetUidPolicy(
 	return nil
 }
 
-// AddUidPolicy calls addUidPolicy on the remote Binder endpoint.
+// AddUidPolicy invokes addUidPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call AddUidPolicy on the INetworkPolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkPolicyManagerProxy) AddUidPolicy(
 	ctx context.Context,
 	uid int32,
@@ -274,9 +274,9 @@ func (p *NetworkPolicyManagerProxy) AddUidPolicy(
 	return nil
 }
 
-// RemoveUidPolicy calls removeUidPolicy on the remote Binder endpoint.
+// RemoveUidPolicy invokes removeUidPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveUidPolicy on the INetworkPolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkPolicyManagerProxy) RemoveUidPolicy(
 	ctx context.Context,
 	uid int32,
@@ -353,9 +353,9 @@ func (p *NetworkPolicyManagerProxy) RemoveUidPolicy(
 	return nil
 }
 
-// GetUidPolicy calls getUidPolicy on the remote Binder endpoint.
+// GetUidPolicy invokes getUidPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetUidPolicy on the INetworkPolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkPolicyManagerProxy) GetUidPolicy(
 	ctx context.Context,
 	uid int32,
@@ -433,9 +433,9 @@ func (p *NetworkPolicyManagerProxy) GetUidPolicy(
 	return _result, nil
 }
 
-// GetUidsWithPolicy calls getUidsWithPolicy on the remote Binder endpoint.
+// GetUidsWithPolicy invokes getUidsWithPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetUidsWithPolicy on the INetworkPolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkPolicyManagerProxy) GetUidsWithPolicy(
 	ctx context.Context,
 	policy int32,
@@ -526,9 +526,9 @@ func (p *NetworkPolicyManagerProxy) GetUidsWithPolicy(
 	return _result, nil
 }
 
-// RegisterListener calls registerListener on the remote Binder endpoint.
+// RegisterListener invokes registerListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterListener on the INetworkPolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkPolicyManagerProxy) RegisterListener(
 	ctx context.Context,
 	listener INetworkPolicyListener,
@@ -613,9 +613,9 @@ func (p *NetworkPolicyManagerProxy) RegisterListener(
 	return nil
 }
 
-// UnregisterListener calls unregisterListener on the remote Binder endpoint.
+// UnregisterListener invokes unregisterListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterListener on the INetworkPolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkPolicyManagerProxy) UnregisterListener(
 	ctx context.Context,
 	listener INetworkPolicyListener,
@@ -700,9 +700,9 @@ func (p *NetworkPolicyManagerProxy) UnregisterListener(
 	return nil
 }
 
-// SetNetworkPolicies calls setNetworkPolicies on the remote Binder endpoint.
+// SetNetworkPolicies invokes setNetworkPolicies on the Binder endpoint and processes its reply.
 //
-// Example: call SetNetworkPolicies on the INetworkPolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkPolicyManagerProxy) SetNetworkPolicies(
 	ctx context.Context,
 	policies []NetworkPolicy,
@@ -795,9 +795,9 @@ func (p *NetworkPolicyManagerProxy) SetNetworkPolicies(
 	return nil
 }
 
-// GetNetworkPolicies calls getNetworkPolicies on the remote Binder endpoint.
+// GetNetworkPolicies invokes getNetworkPolicies on the Binder endpoint and processes its reply.
 //
-// Example: call GetNetworkPolicies on the INetworkPolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkPolicyManagerProxy) GetNetworkPolicies(
 	ctx context.Context,
 ) (_result []NetworkPolicy, _err error) {
@@ -893,9 +893,9 @@ func (p *NetworkPolicyManagerProxy) GetNetworkPolicies(
 	return _result, nil
 }
 
-// SnoozeLimit calls snoozeLimit on the remote Binder endpoint.
+// SnoozeLimit invokes snoozeLimit on the Binder endpoint and processes its reply.
 //
-// Example: call SnoozeLimit on the INetworkPolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkPolicyManagerProxy) SnoozeLimit(
 	ctx context.Context,
 	template *NetworkTemplate,
@@ -971,9 +971,9 @@ func (p *NetworkPolicyManagerProxy) SnoozeLimit(
 	return nil
 }
 
-// SetRestrictBackground calls setRestrictBackground on the remote Binder endpoint.
+// SetRestrictBackground invokes setRestrictBackground on the Binder endpoint and processes its reply.
 //
-// Example: call SetRestrictBackground on the INetworkPolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkPolicyManagerProxy) SetRestrictBackground(
 	ctx context.Context,
 	restrictBackground bool,
@@ -1046,9 +1046,9 @@ func (p *NetworkPolicyManagerProxy) SetRestrictBackground(
 	return nil
 }
 
-// GetRestrictBackground calls getRestrictBackground on the remote Binder endpoint.
+// GetRestrictBackground invokes getRestrictBackground on the Binder endpoint and processes its reply.
 //
-// Example: call GetRestrictBackground on the INetworkPolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkPolicyManagerProxy) GetRestrictBackground(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1122,9 +1122,9 @@ func (p *NetworkPolicyManagerProxy) GetRestrictBackground(
 	return _result, nil
 }
 
-// GetRestrictBackgroundByCaller calls getRestrictBackgroundByCaller on the remote Binder endpoint.
+// GetRestrictBackgroundByCaller invokes getRestrictBackgroundByCaller on the Binder endpoint and processes its reply.
 //
-// Example: call GetRestrictBackgroundByCaller on the INetworkPolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkPolicyManagerProxy) GetRestrictBackgroundByCaller(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1198,9 +1198,9 @@ func (p *NetworkPolicyManagerProxy) GetRestrictBackgroundByCaller(
 	return _result, nil
 }
 
-// GetRestrictBackgroundStatus calls getRestrictBackgroundStatus on the remote Binder endpoint.
+// GetRestrictBackgroundStatus invokes getRestrictBackgroundStatus on the Binder endpoint and processes its reply.
 //
-// Example: call GetRestrictBackgroundStatus on the INetworkPolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkPolicyManagerProxy) GetRestrictBackgroundStatus(
 	ctx context.Context,
 	uid int32,
@@ -1278,9 +1278,9 @@ func (p *NetworkPolicyManagerProxy) GetRestrictBackgroundStatus(
 	return _result, nil
 }
 
-// SetDeviceIdleMode calls setDeviceIdleMode on the remote Binder endpoint.
+// SetDeviceIdleMode invokes setDeviceIdleMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetDeviceIdleMode on the INetworkPolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkPolicyManagerProxy) SetDeviceIdleMode(
 	ctx context.Context,
 	enabled bool,
@@ -1353,9 +1353,9 @@ func (p *NetworkPolicyManagerProxy) SetDeviceIdleMode(
 	return nil
 }
 
-// SetWifiMeteredOverride calls setWifiMeteredOverride on the remote Binder endpoint.
+// SetWifiMeteredOverride invokes setWifiMeteredOverride on the Binder endpoint and processes its reply.
 //
-// Example: call SetWifiMeteredOverride on the INetworkPolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkPolicyManagerProxy) SetWifiMeteredOverride(
 	ctx context.Context,
 	networkId string,
@@ -1432,9 +1432,9 @@ func (p *NetworkPolicyManagerProxy) SetWifiMeteredOverride(
 	return nil
 }
 
-// GetMultipathPreference calls getMultipathPreference on the remote Binder endpoint.
+// GetMultipathPreference invokes getMultipathPreference on the Binder endpoint and processes its reply.
 //
-// Example: call GetMultipathPreference on the INetworkPolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkPolicyManagerProxy) GetMultipathPreference(
 	ctx context.Context,
 	network Network,
@@ -1518,9 +1518,9 @@ func (p *NetworkPolicyManagerProxy) GetMultipathPreference(
 	return _result, nil
 }
 
-// GetSubscriptionPlan calls getSubscriptionPlan on the remote Binder endpoint.
+// GetSubscriptionPlan invokes getSubscriptionPlan on the Binder endpoint and processes its reply.
 //
-// Example: call GetSubscriptionPlan on the INetworkPolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkPolicyManagerProxy) GetSubscriptionPlan(
 	ctx context.Context,
 	template *NetworkTemplate,
@@ -1606,9 +1606,9 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlan(
 	return _result, nil
 }
 
-// NotifyStatsProviderWarningOrLimitReached calls notifyStatsProviderWarningOrLimitReached on the remote Binder endpoint.
+// NotifyStatsProviderWarningOrLimitReached invokes notifyStatsProviderWarningOrLimitReached on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyStatsProviderWarningOrLimitReached on the INetworkPolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkPolicyManagerProxy) NotifyStatsProviderWarningOrLimitReached(
 	ctx context.Context,
 ) (_err error) {
@@ -1677,9 +1677,9 @@ func (p *NetworkPolicyManagerProxy) NotifyStatsProviderWarningOrLimitReached(
 	return nil
 }
 
-// GetSubscriptionPlans calls getSubscriptionPlans on the remote Binder endpoint.
+// GetSubscriptionPlans invokes getSubscriptionPlans on the Binder endpoint and processes its reply.
 //
-// Example: call GetSubscriptionPlans on the INetworkPolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkPolicyManagerProxy) GetSubscriptionPlans(
 	ctx context.Context,
 	subId int32,
@@ -1779,9 +1779,9 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlans(
 	return _result, nil
 }
 
-// SetSubscriptionPlans calls setSubscriptionPlans on the remote Binder endpoint.
+// SetSubscriptionPlans invokes setSubscriptionPlans on the Binder endpoint and processes its reply.
 //
-// Example: call SetSubscriptionPlans on the INetworkPolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkPolicyManagerProxy) SetSubscriptionPlans(
 	ctx context.Context,
 	subId int32,
@@ -1886,9 +1886,9 @@ func (p *NetworkPolicyManagerProxy) SetSubscriptionPlans(
 	return nil
 }
 
-// GetSubscriptionPlansOwner calls getSubscriptionPlansOwner on the remote Binder endpoint.
+// GetSubscriptionPlansOwner invokes getSubscriptionPlansOwner on the Binder endpoint and processes its reply.
 //
-// Example: call GetSubscriptionPlansOwner on the INetworkPolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkPolicyManagerProxy) GetSubscriptionPlansOwner(
 	ctx context.Context,
 	subId int32,
@@ -1966,9 +1966,9 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlansOwner(
 	return _result, nil
 }
 
-// SetSubscriptionOverride calls setSubscriptionOverride on the remote Binder endpoint.
+// SetSubscriptionOverride invokes setSubscriptionOverride on the Binder endpoint and processes its reply.
 //
-// Example: call SetSubscriptionOverride on the INetworkPolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkPolicyManagerProxy) SetSubscriptionOverride(
 	ctx context.Context,
 	subId int32,
@@ -2075,9 +2075,9 @@ func (p *NetworkPolicyManagerProxy) SetSubscriptionOverride(
 	return nil
 }
 
-// FactoryReset calls factoryReset on the remote Binder endpoint.
+// FactoryReset invokes factoryReset on the Binder endpoint and processes its reply.
 //
-// Example: call FactoryReset on the INetworkPolicyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkPolicyManagerProxy) FactoryReset(
 	ctx context.Context,
 	subscriber string,
@@ -2150,9 +2150,9 @@ func (p *NetworkPolicyManagerProxy) FactoryReset(
 	return nil
 }
 
-// IsUidNetworkingBlocked calls isUidNetworkingBlocked on the remote Binder endpoint.
+// IsUidNetworkingBlocked invokes isUidNetworkingBlocked on the Binder endpoint and processes its reply.
 //
-// Example: call IsUidNetworkingBlocked on the INetworkPolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkPolicyManagerProxy) IsUidNetworkingBlocked(
 	ctx context.Context,
 	uid int32,
@@ -2234,9 +2234,9 @@ func (p *NetworkPolicyManagerProxy) IsUidNetworkingBlocked(
 	return _result, nil
 }
 
-// IsUidRestrictedOnMeteredNetworks calls isUidRestrictedOnMeteredNetworks on the remote Binder endpoint.
+// IsUidRestrictedOnMeteredNetworks invokes isUidRestrictedOnMeteredNetworks on the Binder endpoint and processes its reply.
 //
-// Example: call IsUidRestrictedOnMeteredNetworks on the INetworkPolicyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkPolicyManagerProxy) IsUidRestrictedOnMeteredNetworks(
 	ctx context.Context,
 	uid int32,

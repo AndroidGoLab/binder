@@ -59,9 +59,9 @@ func (p *NfcAdapterExtrasProxy) AsBinder() binder.IBinder {
 
 var _ INfcAdapterExtras = (*NfcAdapterExtrasProxy)(nil)
 
-// Open calls open on the remote Binder endpoint.
+// Open invokes open on the Binder endpoint and processes its reply.
 //
-// Example: call Open on the INfcAdapterExtras service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcAdapterExtrasProxy) Open(
 	ctx context.Context,
 	pkg string,
@@ -160,9 +160,9 @@ func (p *NfcAdapterExtrasProxy) Open(
 	return _result, nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the INfcAdapterExtras service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcAdapterExtrasProxy) Close(
 	ctx context.Context,
 	pkg string,
@@ -261,9 +261,9 @@ func (p *NfcAdapterExtrasProxy) Close(
 	return _result, nil
 }
 
-// Transceive calls transceive on the remote Binder endpoint.
+// Transceive invokes transceive on the Binder endpoint and processes its reply.
 //
-// Example: call Transceive on the INfcAdapterExtras service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcAdapterExtrasProxy) Transceive(
 	ctx context.Context,
 	pkg string,
@@ -358,9 +358,9 @@ func (p *NfcAdapterExtrasProxy) Transceive(
 	return _result, nil
 }
 
-// GetCardEmulationRoute calls getCardEmulationRoute on the remote Binder endpoint.
+// GetCardEmulationRoute invokes getCardEmulationRoute on the Binder endpoint and processes its reply.
 //
-// Example: call GetCardEmulationRoute on the INfcAdapterExtras service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcAdapterExtrasProxy) GetCardEmulationRoute(
 	ctx context.Context,
 	pkg string,
@@ -438,9 +438,9 @@ func (p *NfcAdapterExtrasProxy) GetCardEmulationRoute(
 	return _result, nil
 }
 
-// SetCardEmulationRoute calls setCardEmulationRoute on the remote Binder endpoint.
+// SetCardEmulationRoute invokes setCardEmulationRoute on the Binder endpoint and processes its reply.
 //
-// Example: call SetCardEmulationRoute on the INfcAdapterExtras service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NfcAdapterExtrasProxy) SetCardEmulationRoute(
 	ctx context.Context,
 	pkg string,
@@ -517,9 +517,9 @@ func (p *NfcAdapterExtrasProxy) SetCardEmulationRoute(
 	return nil
 }
 
-// Authenticate calls authenticate on the remote Binder endpoint.
+// Authenticate invokes authenticate on the Binder endpoint and processes its reply.
 //
-// Example: call Authenticate on the INfcAdapterExtras service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NfcAdapterExtrasProxy) Authenticate(
 	ctx context.Context,
 	pkg string,
@@ -596,9 +596,9 @@ func (p *NfcAdapterExtrasProxy) Authenticate(
 	return nil
 }
 
-// GetDriverName calls getDriverName on the remote Binder endpoint.
+// GetDriverName invokes getDriverName on the Binder endpoint and processes its reply.
 //
-// Example: call GetDriverName on the INfcAdapterExtras service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcAdapterExtrasProxy) GetDriverName(
 	ctx context.Context,
 	pkg string,

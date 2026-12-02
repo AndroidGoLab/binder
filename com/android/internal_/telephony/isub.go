@@ -216,9 +216,9 @@ func (p *SubProxy) AsBinder() binder.IBinder {
 
 var _ ISub = (*SubProxy)(nil)
 
-// GetAllSubInfoList calls getAllSubInfoList on the remote Binder endpoint.
+// GetAllSubInfoList invokes getAllSubInfoList on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllSubInfoList on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetAllSubInfoList(
 	ctx context.Context,
 ) (_result []androidTelephony.SubscriptionInfo, _err error) {
@@ -325,9 +325,9 @@ func (p *SubProxy) GetAllSubInfoList(
 	return _result, nil
 }
 
-// GetActiveSubscriptionInfo calls getActiveSubscriptionInfo on the remote Binder endpoint.
+// GetActiveSubscriptionInfo invokes getActiveSubscriptionInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveSubscriptionInfo on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetActiveSubscriptionInfo(
 	ctx context.Context,
 	subId int32,
@@ -425,9 +425,9 @@ func (p *SubProxy) GetActiveSubscriptionInfo(
 	return _result, nil
 }
 
-// GetActiveSubscriptionInfoForIccId calls getActiveSubscriptionInfoForIccId on the remote Binder endpoint.
+// GetActiveSubscriptionInfoForIccId invokes getActiveSubscriptionInfoForIccId on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveSubscriptionInfoForIccId on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetActiveSubscriptionInfoForIccId(
 	ctx context.Context,
 	iccId string,
@@ -525,9 +525,9 @@ func (p *SubProxy) GetActiveSubscriptionInfoForIccId(
 	return _result, nil
 }
 
-// GetActiveSubscriptionInfoForSimSlotIndex calls getActiveSubscriptionInfoForSimSlotIndex on the remote Binder endpoint.
+// GetActiveSubscriptionInfoForSimSlotIndex invokes getActiveSubscriptionInfoForSimSlotIndex on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveSubscriptionInfoForSimSlotIndex on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetActiveSubscriptionInfoForSimSlotIndex(
 	ctx context.Context,
 	slotIndex int32,
@@ -625,9 +625,9 @@ func (p *SubProxy) GetActiveSubscriptionInfoForSimSlotIndex(
 	return _result, nil
 }
 
-// GetActiveSubscriptionInfoList calls getActiveSubscriptionInfoList on the remote Binder endpoint.
+// GetActiveSubscriptionInfoList invokes getActiveSubscriptionInfoList on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveSubscriptionInfoList on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetActiveSubscriptionInfoList(
 	ctx context.Context,
 	isForAllProfiles bool,
@@ -738,9 +738,9 @@ func (p *SubProxy) GetActiveSubscriptionInfoList(
 	return _result, nil
 }
 
-// GetActiveSubInfoCount calls getActiveSubInfoCount on the remote Binder endpoint.
+// GetActiveSubInfoCount invokes getActiveSubInfoCount on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveSubInfoCount on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetActiveSubInfoCount(
 	ctx context.Context,
 	isForAllProfile bool,
@@ -825,9 +825,9 @@ func (p *SubProxy) GetActiveSubInfoCount(
 	return _result, nil
 }
 
-// GetActiveSubInfoCountMax calls getActiveSubInfoCountMax on the remote Binder endpoint.
+// GetActiveSubInfoCountMax invokes getActiveSubInfoCountMax on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveSubInfoCountMax on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetActiveSubInfoCountMax(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -901,9 +901,9 @@ func (p *SubProxy) GetActiveSubInfoCountMax(
 	return _result, nil
 }
 
-// GetAvailableSubscriptionInfoList calls getAvailableSubscriptionInfoList on the remote Binder endpoint.
+// GetAvailableSubscriptionInfoList invokes getAvailableSubscriptionInfoList on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvailableSubscriptionInfoList on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetAvailableSubscriptionInfoList(
 	ctx context.Context,
 ) (_result []androidTelephony.SubscriptionInfo, _err error) {
@@ -1010,9 +1010,9 @@ func (p *SubProxy) GetAvailableSubscriptionInfoList(
 	return _result, nil
 }
 
-// GetAccessibleSubscriptionInfoList calls getAccessibleSubscriptionInfoList on the remote Binder endpoint.
+// GetAccessibleSubscriptionInfoList invokes getAccessibleSubscriptionInfoList on the Binder endpoint and processes its reply.
 //
-// Example: call GetAccessibleSubscriptionInfoList on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetAccessibleSubscriptionInfoList(
 	ctx context.Context,
 ) (_result []androidTelephony.SubscriptionInfo, _err error) {
@@ -1116,9 +1116,9 @@ func (p *SubProxy) GetAccessibleSubscriptionInfoList(
 	return _result, nil
 }
 
-// RequestEmbeddedSubscriptionInfoListRefresh calls requestEmbeddedSubscriptionInfoListRefresh on the remote Binder endpoint.
+// RequestEmbeddedSubscriptionInfoListRefresh invokes requestEmbeddedSubscriptionInfoListRefresh on the Binder endpoint without a service reply.
 //
-// Example: call RequestEmbeddedSubscriptionInfoListRefresh on the ISub service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SubProxy) RequestEmbeddedSubscriptionInfoListRefresh(
 	ctx context.Context,
 	cardId int32,
@@ -1180,9 +1180,9 @@ func (p *SubProxy) RequestEmbeddedSubscriptionInfoListRefresh(
 	return _err
 }
 
-// AddSubInfo calls addSubInfo on the remote Binder endpoint.
+// AddSubInfo invokes addSubInfo on the Binder endpoint and processes its reply.
 //
-// Example: call AddSubInfo on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) AddSubInfo(
 	ctx context.Context,
 	uniqueId string,
@@ -1272,9 +1272,9 @@ func (p *SubProxy) AddSubInfo(
 	return _result, nil
 }
 
-// RemoveSubInfo calls removeSubInfo on the remote Binder endpoint.
+// RemoveSubInfo invokes removeSubInfo on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveSubInfo on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) RemoveSubInfo(
 	ctx context.Context,
 	uniqueId string,
@@ -1356,9 +1356,9 @@ func (p *SubProxy) RemoveSubInfo(
 	return _result, nil
 }
 
-// SetIconTint calls setIconTint on the remote Binder endpoint.
+// SetIconTint invokes setIconTint on the Binder endpoint and processes its reply.
 //
-// Example: call SetIconTint on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) SetIconTint(
 	ctx context.Context,
 	subId int32,
@@ -1440,9 +1440,9 @@ func (p *SubProxy) SetIconTint(
 	return _result, nil
 }
 
-// SetDisplayNameUsingSrc calls setDisplayNameUsingSrc on the remote Binder endpoint.
+// SetDisplayNameUsingSrc invokes setDisplayNameUsingSrc on the Binder endpoint and processes its reply.
 //
-// Example: call SetDisplayNameUsingSrc on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) SetDisplayNameUsingSrc(
 	ctx context.Context,
 	displayName string,
@@ -1528,9 +1528,9 @@ func (p *SubProxy) SetDisplayNameUsingSrc(
 	return _result, nil
 }
 
-// SetDisplayNumber calls setDisplayNumber on the remote Binder endpoint.
+// SetDisplayNumber invokes setDisplayNumber on the Binder endpoint and processes its reply.
 //
-// Example: call SetDisplayNumber on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) SetDisplayNumber(
 	ctx context.Context,
 	number string,
@@ -1612,9 +1612,9 @@ func (p *SubProxy) SetDisplayNumber(
 	return _result, nil
 }
 
-// SetDataRoaming calls setDataRoaming on the remote Binder endpoint.
+// SetDataRoaming invokes setDataRoaming on the Binder endpoint and processes its reply.
 //
-// Example: call SetDataRoaming on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) SetDataRoaming(
 	ctx context.Context,
 	roaming int32,
@@ -1696,9 +1696,9 @@ func (p *SubProxy) SetDataRoaming(
 	return _result, nil
 }
 
-// SetOpportunistic calls setOpportunistic on the remote Binder endpoint.
+// SetOpportunistic invokes setOpportunistic on the Binder endpoint and processes its reply.
 //
-// Example: call SetOpportunistic on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) SetOpportunistic(
 	ctx context.Context,
 	opportunistic bool,
@@ -1784,9 +1784,9 @@ func (p *SubProxy) SetOpportunistic(
 	return _result, nil
 }
 
-// CreateSubscriptionGroup calls createSubscriptionGroup on the remote Binder endpoint.
+// CreateSubscriptionGroup invokes createSubscriptionGroup on the Binder endpoint and processes its reply.
 //
-// Example: call CreateSubscriptionGroup on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) CreateSubscriptionGroup(
 	ctx context.Context,
 	subIdList []int32,
@@ -1887,9 +1887,9 @@ func (p *SubProxy) CreateSubscriptionGroup(
 	return _result, nil
 }
 
-// SetPreferredDataSubscriptionId calls setPreferredDataSubscriptionId on the remote Binder endpoint.
+// SetPreferredDataSubscriptionId invokes setPreferredDataSubscriptionId on the Binder endpoint and processes its reply.
 //
-// Example: call SetPreferredDataSubscriptionId on the ISub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SubProxy) SetPreferredDataSubscriptionId(
 	ctx context.Context,
 	subId int32,
@@ -1982,9 +1982,9 @@ func (p *SubProxy) SetPreferredDataSubscriptionId(
 	return nil
 }
 
-// GetPreferredDataSubscriptionId calls getPreferredDataSubscriptionId on the remote Binder endpoint.
+// GetPreferredDataSubscriptionId invokes getPreferredDataSubscriptionId on the Binder endpoint and processes its reply.
 //
-// Example: call GetPreferredDataSubscriptionId on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetPreferredDataSubscriptionId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2058,9 +2058,9 @@ func (p *SubProxy) GetPreferredDataSubscriptionId(
 	return _result, nil
 }
 
-// GetOpportunisticSubscriptions calls getOpportunisticSubscriptions on the remote Binder endpoint.
+// GetOpportunisticSubscriptions invokes getOpportunisticSubscriptions on the Binder endpoint and processes its reply.
 //
-// Example: call GetOpportunisticSubscriptions on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetOpportunisticSubscriptions(
 	ctx context.Context,
 ) (_result []androidTelephony.SubscriptionInfo, _err error) {
@@ -2167,9 +2167,9 @@ func (p *SubProxy) GetOpportunisticSubscriptions(
 	return _result, nil
 }
 
-// RemoveSubscriptionsFromGroup calls removeSubscriptionsFromGroup on the remote Binder endpoint.
+// RemoveSubscriptionsFromGroup invokes removeSubscriptionsFromGroup on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveSubscriptionsFromGroup on the ISub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SubProxy) RemoveSubscriptionsFromGroup(
 	ctx context.Context,
 	subIdList []int32,
@@ -2270,9 +2270,9 @@ func (p *SubProxy) RemoveSubscriptionsFromGroup(
 	return nil
 }
 
-// AddSubscriptionsIntoGroup calls addSubscriptionsIntoGroup on the remote Binder endpoint.
+// AddSubscriptionsIntoGroup invokes addSubscriptionsIntoGroup on the Binder endpoint and processes its reply.
 //
-// Example: call AddSubscriptionsIntoGroup on the ISub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SubProxy) AddSubscriptionsIntoGroup(
 	ctx context.Context,
 	subIdList []int32,
@@ -2373,9 +2373,9 @@ func (p *SubProxy) AddSubscriptionsIntoGroup(
 	return nil
 }
 
-// GetSubscriptionsInGroup calls getSubscriptionsInGroup on the remote Binder endpoint.
+// GetSubscriptionsInGroup invokes getSubscriptionsInGroup on the Binder endpoint and processes its reply.
 //
-// Example: call GetSubscriptionsInGroup on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetSubscriptionsInGroup(
 	ctx context.Context,
 	groupUuid types.ParcelUuid,
@@ -2492,9 +2492,9 @@ func (p *SubProxy) GetSubscriptionsInGroup(
 	return _result, nil
 }
 
-// GetSlotIndex calls getSlotIndex on the remote Binder endpoint.
+// GetSlotIndex invokes getSlotIndex on the Binder endpoint and processes its reply.
 //
-// Example: call GetSlotIndex on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetSlotIndex(
 	ctx context.Context,
 	subId int32,
@@ -2572,9 +2572,9 @@ func (p *SubProxy) GetSlotIndex(
 	return _result, nil
 }
 
-// GetSubId calls getSubId on the remote Binder endpoint.
+// GetSubId invokes getSubId on the Binder endpoint and processes its reply.
 //
-// Example: call GetSubId on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetSubId(
 	ctx context.Context,
 	slotIndex int32,
@@ -2652,9 +2652,9 @@ func (p *SubProxy) GetSubId(
 	return _result, nil
 }
 
-// GetDefaultSubId calls getDefaultSubId on the remote Binder endpoint.
+// GetDefaultSubId invokes getDefaultSubId on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultSubId on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetDefaultSubId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2728,9 +2728,9 @@ func (p *SubProxy) GetDefaultSubId(
 	return _result, nil
 }
 
-// GetDefaultSubIdAsUser calls getDefaultSubIdAsUser on the remote Binder endpoint.
+// GetDefaultSubIdAsUser invokes getDefaultSubIdAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultSubIdAsUser on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetDefaultSubIdAsUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2808,9 +2808,9 @@ func (p *SubProxy) GetDefaultSubIdAsUser(
 	return _result, nil
 }
 
-// GetPhoneId calls getPhoneId on the remote Binder endpoint.
+// GetPhoneId invokes getPhoneId on the Binder endpoint and processes its reply.
 //
-// Example: call GetPhoneId on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetPhoneId(
 	ctx context.Context,
 	subId int32,
@@ -2888,9 +2888,9 @@ func (p *SubProxy) GetPhoneId(
 	return _result, nil
 }
 
-// GetDefaultDataSubId calls getDefaultDataSubId on the remote Binder endpoint.
+// GetDefaultDataSubId invokes getDefaultDataSubId on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultDataSubId on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetDefaultDataSubId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2964,9 +2964,9 @@ func (p *SubProxy) GetDefaultDataSubId(
 	return _result, nil
 }
 
-// SetDefaultDataSubId calls setDefaultDataSubId on the remote Binder endpoint.
+// SetDefaultDataSubId invokes setDefaultDataSubId on the Binder endpoint and processes its reply.
 //
-// Example: call SetDefaultDataSubId on the ISub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SubProxy) SetDefaultDataSubId(
 	ctx context.Context,
 	subId int32,
@@ -3039,9 +3039,9 @@ func (p *SubProxy) SetDefaultDataSubId(
 	return nil
 }
 
-// GetDefaultVoiceSubId calls getDefaultVoiceSubId on the remote Binder endpoint.
+// GetDefaultVoiceSubId invokes getDefaultVoiceSubId on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultVoiceSubId on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetDefaultVoiceSubId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3115,9 +3115,9 @@ func (p *SubProxy) GetDefaultVoiceSubId(
 	return _result, nil
 }
 
-// GetDefaultVoiceSubIdAsUser calls getDefaultVoiceSubIdAsUser on the remote Binder endpoint.
+// GetDefaultVoiceSubIdAsUser invokes getDefaultVoiceSubIdAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultVoiceSubIdAsUser on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetDefaultVoiceSubIdAsUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3195,9 +3195,9 @@ func (p *SubProxy) GetDefaultVoiceSubIdAsUser(
 	return _result, nil
 }
 
-// SetDefaultVoiceSubId calls setDefaultVoiceSubId on the remote Binder endpoint.
+// SetDefaultVoiceSubId invokes setDefaultVoiceSubId on the Binder endpoint and processes its reply.
 //
-// Example: call SetDefaultVoiceSubId on the ISub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SubProxy) SetDefaultVoiceSubId(
 	ctx context.Context,
 	subId int32,
@@ -3270,9 +3270,9 @@ func (p *SubProxy) SetDefaultVoiceSubId(
 	return nil
 }
 
-// GetDefaultSmsSubId calls getDefaultSmsSubId on the remote Binder endpoint.
+// GetDefaultSmsSubId invokes getDefaultSmsSubId on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultSmsSubId on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetDefaultSmsSubId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3346,9 +3346,9 @@ func (p *SubProxy) GetDefaultSmsSubId(
 	return _result, nil
 }
 
-// GetDefaultSmsSubIdAsUser calls getDefaultSmsSubIdAsUser on the remote Binder endpoint.
+// GetDefaultSmsSubIdAsUser invokes getDefaultSmsSubIdAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultSmsSubIdAsUser on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetDefaultSmsSubIdAsUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3426,9 +3426,9 @@ func (p *SubProxy) GetDefaultSmsSubIdAsUser(
 	return _result, nil
 }
 
-// SetDefaultSmsSubId calls setDefaultSmsSubId on the remote Binder endpoint.
+// SetDefaultSmsSubId invokes setDefaultSmsSubId on the Binder endpoint and processes its reply.
 //
-// Example: call SetDefaultSmsSubId on the ISub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SubProxy) SetDefaultSmsSubId(
 	ctx context.Context,
 	subId int32,
@@ -3501,9 +3501,9 @@ func (p *SubProxy) SetDefaultSmsSubId(
 	return nil
 }
 
-// GetActiveSubIdList calls getActiveSubIdList on the remote Binder endpoint.
+// GetActiveSubIdList invokes getActiveSubIdList on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveSubIdList on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetActiveSubIdList(
 	ctx context.Context,
 	visibleOnly bool,
@@ -3594,9 +3594,9 @@ func (p *SubProxy) GetActiveSubIdList(
 	return _result, nil
 }
 
-// SetSubscriptionProperty calls setSubscriptionProperty on the remote Binder endpoint.
+// SetSubscriptionProperty invokes setSubscriptionProperty on the Binder endpoint and processes its reply.
 //
-// Example: call SetSubscriptionProperty on the ISub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SubProxy) SetSubscriptionProperty(
 	ctx context.Context,
 	subId int32,
@@ -3677,9 +3677,9 @@ func (p *SubProxy) SetSubscriptionProperty(
 	return nil
 }
 
-// GetSubscriptionProperty calls getSubscriptionProperty on the remote Binder endpoint.
+// GetSubscriptionProperty invokes getSubscriptionProperty on the Binder endpoint and processes its reply.
 //
-// Example: call GetSubscriptionProperty on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetSubscriptionProperty(
 	ctx context.Context,
 	subId int32,
@@ -3768,9 +3768,9 @@ func (p *SubProxy) GetSubscriptionProperty(
 	return _result, nil
 }
 
-// IsSubscriptionEnabled calls isSubscriptionEnabled on the remote Binder endpoint.
+// IsSubscriptionEnabled invokes isSubscriptionEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsSubscriptionEnabled on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) IsSubscriptionEnabled(
 	ctx context.Context,
 	subId int32,
@@ -3848,9 +3848,9 @@ func (p *SubProxy) IsSubscriptionEnabled(
 	return _result, nil
 }
 
-// GetEnabledSubscriptionId calls getEnabledSubscriptionId on the remote Binder endpoint.
+// GetEnabledSubscriptionId invokes getEnabledSubscriptionId on the Binder endpoint and processes its reply.
 //
-// Example: call GetEnabledSubscriptionId on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetEnabledSubscriptionId(
 	ctx context.Context,
 	slotIndex int32,
@@ -3928,9 +3928,9 @@ func (p *SubProxy) GetEnabledSubscriptionId(
 	return _result, nil
 }
 
-// IsActiveSubId calls isActiveSubId on the remote Binder endpoint.
+// IsActiveSubId invokes isActiveSubId on the Binder endpoint and processes its reply.
 //
-// Example: call IsActiveSubId on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) IsActiveSubId(
 	ctx context.Context,
 	subId int32,
@@ -4015,9 +4015,9 @@ func (p *SubProxy) IsActiveSubId(
 	return _result, nil
 }
 
-// GetActiveDataSubscriptionId calls getActiveDataSubscriptionId on the remote Binder endpoint.
+// GetActiveDataSubscriptionId invokes getActiveDataSubscriptionId on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveDataSubscriptionId on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetActiveDataSubscriptionId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -4091,9 +4091,9 @@ func (p *SubProxy) GetActiveDataSubscriptionId(
 	return _result, nil
 }
 
-// CanDisablePhysicalSubscription calls canDisablePhysicalSubscription on the remote Binder endpoint.
+// CanDisablePhysicalSubscription invokes canDisablePhysicalSubscription on the Binder endpoint and processes its reply.
 //
-// Example: call CanDisablePhysicalSubscription on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) CanDisablePhysicalSubscription(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4167,9 +4167,9 @@ func (p *SubProxy) CanDisablePhysicalSubscription(
 	return _result, nil
 }
 
-// SetUiccApplicationsEnabled calls setUiccApplicationsEnabled on the remote Binder endpoint.
+// SetUiccApplicationsEnabled invokes setUiccApplicationsEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetUiccApplicationsEnabled on the ISub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SubProxy) SetUiccApplicationsEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -4246,9 +4246,9 @@ func (p *SubProxy) SetUiccApplicationsEnabled(
 	return nil
 }
 
-// SetDeviceToDeviceStatusSharing calls setDeviceToDeviceStatusSharing on the remote Binder endpoint.
+// SetDeviceToDeviceStatusSharing invokes setDeviceToDeviceStatusSharing on the Binder endpoint and processes its reply.
 //
-// Example: call SetDeviceToDeviceStatusSharing on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) SetDeviceToDeviceStatusSharing(
 	ctx context.Context,
 	sharing int32,
@@ -4330,9 +4330,9 @@ func (p *SubProxy) SetDeviceToDeviceStatusSharing(
 	return _result, nil
 }
 
-// SetDeviceToDeviceStatusSharingContacts calls setDeviceToDeviceStatusSharingContacts on the remote Binder endpoint.
+// SetDeviceToDeviceStatusSharingContacts invokes setDeviceToDeviceStatusSharingContacts on the Binder endpoint and processes its reply.
 //
-// Example: call SetDeviceToDeviceStatusSharingContacts on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) SetDeviceToDeviceStatusSharingContacts(
 	ctx context.Context,
 	contacts string,
@@ -4414,9 +4414,9 @@ func (p *SubProxy) SetDeviceToDeviceStatusSharingContacts(
 	return _result, nil
 }
 
-// GetPhoneNumber calls getPhoneNumber on the remote Binder endpoint.
+// GetPhoneNumber invokes getPhoneNumber on the Binder endpoint and processes its reply.
 //
-// Example: call GetPhoneNumber on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetPhoneNumber(
 	ctx context.Context,
 	subId int32,
@@ -4505,9 +4505,9 @@ func (p *SubProxy) GetPhoneNumber(
 	return _result, nil
 }
 
-// GetPhoneNumberFromFirstAvailableSource calls getPhoneNumberFromFirstAvailableSource on the remote Binder endpoint.
+// GetPhoneNumberFromFirstAvailableSource invokes getPhoneNumberFromFirstAvailableSource on the Binder endpoint and processes its reply.
 //
-// Example: call GetPhoneNumberFromFirstAvailableSource on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetPhoneNumberFromFirstAvailableSource(
 	ctx context.Context,
 	subId int32,
@@ -4592,9 +4592,9 @@ func (p *SubProxy) GetPhoneNumberFromFirstAvailableSource(
 	return _result, nil
 }
 
-// SetPhoneNumber calls setPhoneNumber on the remote Binder endpoint.
+// SetPhoneNumber invokes setPhoneNumber on the Binder endpoint and processes its reply.
 //
-// Example: call SetPhoneNumber on the ISub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SubProxy) SetPhoneNumber(
 	ctx context.Context,
 	subId int32,
@@ -4682,9 +4682,9 @@ func (p *SubProxy) SetPhoneNumber(
 	return nil
 }
 
-// SetUsageSetting calls setUsageSetting on the remote Binder endpoint.
+// SetUsageSetting invokes setUsageSetting on the Binder endpoint and processes its reply.
 //
-// Example: call SetUsageSetting on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) SetUsageSetting(
 	ctx context.Context,
 	usageSetting int32,
@@ -4770,9 +4770,9 @@ func (p *SubProxy) SetUsageSetting(
 	return _result, nil
 }
 
-// SetSubscriptionUserHandle calls setSubscriptionUserHandle on the remote Binder endpoint.
+// SetSubscriptionUserHandle invokes setSubscriptionUserHandle on the Binder endpoint and processes its reply.
 //
-// Example: call SetSubscriptionUserHandle on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) SetSubscriptionUserHandle(
 	ctx context.Context,
 	userHandle types.UserHandle,
@@ -4860,9 +4860,9 @@ func (p *SubProxy) SetSubscriptionUserHandle(
 	return _result, nil
 }
 
-// GetSubscriptionUserHandle calls getSubscriptionUserHandle on the remote Binder endpoint.
+// GetSubscriptionUserHandle invokes getSubscriptionUserHandle on the Binder endpoint and processes its reply.
 //
-// Example: call GetSubscriptionUserHandle on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetSubscriptionUserHandle(
 	ctx context.Context,
 	subId int32,
@@ -4945,9 +4945,9 @@ func (p *SubProxy) GetSubscriptionUserHandle(
 	return _result, nil
 }
 
-// IsSubscriptionAssociatedWithCallingUser calls isSubscriptionAssociatedWithCallingUser on the remote Binder endpoint.
+// IsSubscriptionAssociatedWithCallingUser invokes isSubscriptionAssociatedWithCallingUser on the Binder endpoint and processes its reply.
 //
-// Example: call IsSubscriptionAssociatedWithCallingUser on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) IsSubscriptionAssociatedWithCallingUser(
 	ctx context.Context,
 	subscriptionId int32,
@@ -5025,9 +5025,9 @@ func (p *SubProxy) IsSubscriptionAssociatedWithCallingUser(
 	return _result, nil
 }
 
-// IsSubscriptionAssociatedWithUser calls isSubscriptionAssociatedWithUser on the remote Binder endpoint.
+// IsSubscriptionAssociatedWithUser invokes isSubscriptionAssociatedWithUser on the Binder endpoint and processes its reply.
 //
-// Example: call IsSubscriptionAssociatedWithUser on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) IsSubscriptionAssociatedWithUser(
 	ctx context.Context,
 	subscriptionId int32,
@@ -5115,9 +5115,9 @@ func (p *SubProxy) IsSubscriptionAssociatedWithUser(
 	return _result, nil
 }
 
-// GetSubscriptionInfoListAssociatedWithUser calls getSubscriptionInfoListAssociatedWithUser on the remote Binder endpoint.
+// GetSubscriptionInfoListAssociatedWithUser invokes getSubscriptionInfoListAssociatedWithUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetSubscriptionInfoListAssociatedWithUser on the ISub service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SubProxy) GetSubscriptionInfoListAssociatedWithUser(
 	ctx context.Context,
 	userHandle types.UserHandle,
@@ -5227,9 +5227,9 @@ func (p *SubProxy) GetSubscriptionInfoListAssociatedWithUser(
 	return _result, nil
 }
 
-// RestoreAllSimSpecificSettingsFromBackup calls restoreAllSimSpecificSettingsFromBackup on the remote Binder endpoint.
+// RestoreAllSimSpecificSettingsFromBackup invokes restoreAllSimSpecificSettingsFromBackup on the Binder endpoint and processes its reply.
 //
-// Example: call RestoreAllSimSpecificSettingsFromBackup on the ISub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SubProxy) RestoreAllSimSpecificSettingsFromBackup(
 	ctx context.Context,
 	data []byte,
@@ -5302,9 +5302,9 @@ func (p *SubProxy) RestoreAllSimSpecificSettingsFromBackup(
 	return nil
 }
 
-// SetTransferStatus calls setTransferStatus on the remote Binder endpoint.
+// SetTransferStatus invokes setTransferStatus on the Binder endpoint and processes its reply.
 //
-// Example: call SetTransferStatus on the ISub service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SubProxy) SetTransferStatus(
 	ctx context.Context,
 	subId int32,

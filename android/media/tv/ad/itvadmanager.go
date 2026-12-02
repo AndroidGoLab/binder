@@ -108,9 +108,9 @@ func (p *TvAdManagerProxy) AsBinder() binder.IBinder {
 
 var _ ITvAdManager = (*TvAdManagerProxy)(nil)
 
-// GetTvAdServiceList calls getTvAdServiceList on the remote Binder endpoint.
+// GetTvAdServiceList invokes getTvAdServiceList on the Binder endpoint and processes its reply.
 //
-// Example: call GetTvAdServiceList on the ITvAdManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvAdManagerProxy) GetTvAdServiceList(
 	ctx context.Context,
 ) (_result []TvAdServiceInfo, _err error) {
@@ -214,9 +214,9 @@ func (p *TvAdManagerProxy) GetTvAdServiceList(
 	return _result, nil
 }
 
-// SendAppLinkCommand calls sendAppLinkCommand on the remote Binder endpoint.
+// SendAppLinkCommand invokes sendAppLinkCommand on the Binder endpoint and processes its reply.
 //
-// Example: call SendAppLinkCommand on the ITvAdManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvAdManagerProxy) SendAppLinkCommand(
 	ctx context.Context,
 	serviceId string,
@@ -311,9 +311,9 @@ func (p *TvAdManagerProxy) SendAppLinkCommand(
 	return nil
 }
 
-// CreateSession calls createSession on the remote Binder endpoint.
+// CreateSession invokes createSession on the Binder endpoint and processes its reply.
 //
-// Example: call CreateSession on the ITvAdManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvAdManagerProxy) CreateSession(
 	ctx context.Context,
 	client ITvAdClient,
@@ -414,9 +414,9 @@ func (p *TvAdManagerProxy) CreateSession(
 	return nil
 }
 
-// ReleaseSession calls releaseSession on the remote Binder endpoint.
+// ReleaseSession invokes releaseSession on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseSession on the ITvAdManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvAdManagerProxy) ReleaseSession(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -505,9 +505,9 @@ func (p *TvAdManagerProxy) ReleaseSession(
 	return nil
 }
 
-// StartAdService calls startAdService on the remote Binder endpoint.
+// StartAdService invokes startAdService on the Binder endpoint and processes its reply.
 //
-// Example: call StartAdService on the ITvAdManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvAdManagerProxy) StartAdService(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -596,9 +596,9 @@ func (p *TvAdManagerProxy) StartAdService(
 	return nil
 }
 
-// StopAdService calls stopAdService on the remote Binder endpoint.
+// StopAdService invokes stopAdService on the Binder endpoint and processes its reply.
 //
-// Example: call StopAdService on the ITvAdManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvAdManagerProxy) StopAdService(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -687,9 +687,9 @@ func (p *TvAdManagerProxy) StopAdService(
 	return nil
 }
 
-// ResetAdService calls resetAdService on the remote Binder endpoint.
+// ResetAdService invokes resetAdService on the Binder endpoint and processes its reply.
 //
-// Example: call ResetAdService on the ITvAdManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvAdManagerProxy) ResetAdService(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -778,9 +778,9 @@ func (p *TvAdManagerProxy) ResetAdService(
 	return nil
 }
 
-// SetSurface calls setSurface on the remote Binder endpoint.
+// SetSurface invokes setSurface on the Binder endpoint and processes its reply.
 //
-// Example: call SetSurface on the ITvAdManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvAdManagerProxy) SetSurface(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -879,9 +879,9 @@ func (p *TvAdManagerProxy) SetSurface(
 	return nil
 }
 
-// DispatchSurfaceChanged calls dispatchSurfaceChanged on the remote Binder endpoint.
+// DispatchSurfaceChanged invokes dispatchSurfaceChanged on the Binder endpoint and processes its reply.
 //
-// Example: call DispatchSurfaceChanged on the ITvAdManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvAdManagerProxy) DispatchSurfaceChanged(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -982,9 +982,9 @@ func (p *TvAdManagerProxy) DispatchSurfaceChanged(
 	return nil
 }
 
-// SendCurrentVideoBounds calls sendCurrentVideoBounds on the remote Binder endpoint.
+// SendCurrentVideoBounds invokes sendCurrentVideoBounds on the Binder endpoint and processes its reply.
 //
-// Example: call SendCurrentVideoBounds on the ITvAdManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvAdManagerProxy) SendCurrentVideoBounds(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1083,9 +1083,9 @@ func (p *TvAdManagerProxy) SendCurrentVideoBounds(
 	return nil
 }
 
-// SendCurrentChannelUri calls sendCurrentChannelUri on the remote Binder endpoint.
+// SendCurrentChannelUri invokes sendCurrentChannelUri on the Binder endpoint and processes its reply.
 //
-// Example: call SendCurrentChannelUri on the ITvAdManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvAdManagerProxy) SendCurrentChannelUri(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1184,9 +1184,9 @@ func (p *TvAdManagerProxy) SendCurrentChannelUri(
 	return nil
 }
 
-// SendTrackInfoList calls sendTrackInfoList on the remote Binder endpoint.
+// SendTrackInfoList invokes sendTrackInfoList on the Binder endpoint and processes its reply.
 //
-// Example: call SendTrackInfoList on the ITvAdManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvAdManagerProxy) SendTrackInfoList(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1299,9 +1299,9 @@ func (p *TvAdManagerProxy) SendTrackInfoList(
 	return nil
 }
 
-// SendCurrentTvInputId calls sendCurrentTvInputId on the remote Binder endpoint.
+// SendCurrentTvInputId invokes sendCurrentTvInputId on the Binder endpoint and processes its reply.
 //
-// Example: call SendCurrentTvInputId on the ITvAdManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvAdManagerProxy) SendCurrentTvInputId(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1394,9 +1394,9 @@ func (p *TvAdManagerProxy) SendCurrentTvInputId(
 	return nil
 }
 
-// SendSigningResult calls sendSigningResult on the remote Binder endpoint.
+// SendSigningResult invokes sendSigningResult on the Binder endpoint and processes its reply.
 //
-// Example: call SendSigningResult on the ITvAdManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvAdManagerProxy) SendSigningResult(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1493,9 +1493,9 @@ func (p *TvAdManagerProxy) SendSigningResult(
 	return nil
 }
 
-// NotifyError calls notifyError on the remote Binder endpoint.
+// NotifyError invokes notifyError on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyError on the ITvAdManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvAdManagerProxy) NotifyError(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1598,9 +1598,9 @@ func (p *TvAdManagerProxy) NotifyError(
 	return nil
 }
 
-// NotifyTvMessage calls notifyTvMessage on the remote Binder endpoint.
+// NotifyTvMessage invokes notifyTvMessage on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyTvMessage on the ITvAdManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvAdManagerProxy) NotifyTvMessage(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1703,9 +1703,9 @@ func (p *TvAdManagerProxy) NotifyTvMessage(
 	return nil
 }
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterCallback on the ITvAdManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvAdManagerProxy) RegisterCallback(
 	ctx context.Context,
 	callback ITvAdManagerCallback,
@@ -1794,9 +1794,9 @@ func (p *TvAdManagerProxy) RegisterCallback(
 	return nil
 }
 
-// UnregisterCallback calls unregisterCallback on the remote Binder endpoint.
+// UnregisterCallback invokes unregisterCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterCallback on the ITvAdManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvAdManagerProxy) UnregisterCallback(
 	ctx context.Context,
 	callback ITvAdManagerCallback,
@@ -1885,9 +1885,9 @@ func (p *TvAdManagerProxy) UnregisterCallback(
 	return nil
 }
 
-// CreateMediaView calls createMediaView on the remote Binder endpoint.
+// CreateMediaView invokes createMediaView on the Binder endpoint and processes its reply.
 //
-// Example: call CreateMediaView on the ITvAdManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvAdManagerProxy) CreateMediaView(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1994,9 +1994,9 @@ func (p *TvAdManagerProxy) CreateMediaView(
 	return nil
 }
 
-// RelayoutMediaView calls relayoutMediaView on the remote Binder endpoint.
+// RelayoutMediaView invokes relayoutMediaView on the Binder endpoint and processes its reply.
 //
-// Example: call RelayoutMediaView on the ITvAdManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvAdManagerProxy) RelayoutMediaView(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2095,9 +2095,9 @@ func (p *TvAdManagerProxy) RelayoutMediaView(
 	return nil
 }
 
-// RemoveMediaView calls removeMediaView on the remote Binder endpoint.
+// RemoveMediaView invokes removeMediaView on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveMediaView on the ITvAdManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvAdManagerProxy) RemoveMediaView(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2186,9 +2186,9 @@ func (p *TvAdManagerProxy) RemoveMediaView(
 	return nil
 }
 
-// NotifyTvInputSessionData calls notifyTvInputSessionData on the remote Binder endpoint.
+// NotifyTvInputSessionData invokes notifyTvInputSessionData on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyTvInputSessionData on the ITvAdManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvAdManagerProxy) NotifyTvInputSessionData(
 	ctx context.Context,
 	sessionToken binder.IBinder,

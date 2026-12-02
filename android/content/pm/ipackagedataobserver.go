@@ -40,9 +40,9 @@ func (p *PackageDataObserverProxy) AsBinder() binder.IBinder {
 
 var _ IPackageDataObserver = (*PackageDataObserverProxy)(nil)
 
-// OnRemoveCompleted calls onRemoveCompleted on the remote Binder endpoint.
+// OnRemoveCompleted invokes onRemoveCompleted on the Binder endpoint without a service reply.
 //
-// Example: call OnRemoveCompleted on the IPackageDataObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PackageDataObserverProxy) OnRemoveCompleted(
 	ctx context.Context,
 	packageName string,

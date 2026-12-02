@@ -79,9 +79,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IHotwordRecognitionStatusCallback = (*HotwordRecognitionStatusCallbackProxy)(nil)
 
-// OnKeyphraseDetected calls onKeyphraseDetected on the remote Binder endpoint.
+// OnKeyphraseDetected invokes onKeyphraseDetected on the Binder endpoint without a service reply.
 //
-// Example: call OnKeyphraseDetected on the IHotwordRecognitionStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetected(
 	ctx context.Context,
 	recognitionEvent soundtrigger.SoundTriggerKeyphraseRecognitionEvent,
@@ -159,9 +159,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetected(
 	return _err
 }
 
-// OnKeyphraseDetectedFromExternalSource calls onKeyphraseDetectedFromExternalSource on the remote Binder endpoint.
+// OnKeyphraseDetectedFromExternalSource invokes onKeyphraseDetectedFromExternalSource on the Binder endpoint without a service reply.
 //
-// Example: call OnKeyphraseDetectedFromExternalSource on the IHotwordRecognitionStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetectedFromExternalSource(
 	ctx context.Context,
 	result types.HotwordDetectedResult,
@@ -229,9 +229,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetectedFromExternalS
 	return _err
 }
 
-// OnGenericSoundTriggerDetected calls onGenericSoundTriggerDetected on the remote Binder endpoint.
+// OnGenericSoundTriggerDetected invokes onGenericSoundTriggerDetected on the Binder endpoint without a service reply.
 //
-// Example: call OnGenericSoundTriggerDetected on the IHotwordRecognitionStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HotwordRecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 	ctx context.Context,
 	recognitionEvent soundtrigger.SoundTriggerGenericRecognitionEvent,
@@ -299,9 +299,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 	return _err
 }
 
-// OnRejected calls onRejected on the remote Binder endpoint.
+// OnRejected invokes onRejected on the Binder endpoint without a service reply.
 //
-// Example: call OnRejected on the IHotwordRecognitionStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HotwordRecognitionStatusCallbackProxy) OnRejected(
 	ctx context.Context,
 	result types.HotwordRejectedResult,
@@ -369,9 +369,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRejected(
 	return _err
 }
 
-// OnHotwordDetectionServiceFailure calls onHotwordDetectionServiceFailure on the remote Binder endpoint.
+// OnHotwordDetectionServiceFailure invokes onHotwordDetectionServiceFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnHotwordDetectionServiceFailure on the IHotwordRecognitionStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HotwordRecognitionStatusCallbackProxy) OnHotwordDetectionServiceFailure(
 	ctx context.Context,
 	hotwordDetectionServiceFailure types.HotwordDetectionServiceFailure,
@@ -439,9 +439,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnHotwordDetectionServiceFailure
 	return _err
 }
 
-// OnVisualQueryDetectionServiceFailure calls onVisualQueryDetectionServiceFailure on the remote Binder endpoint.
+// OnVisualQueryDetectionServiceFailure invokes onVisualQueryDetectionServiceFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnVisualQueryDetectionServiceFailure on the IHotwordRecognitionStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HotwordRecognitionStatusCallbackProxy) OnVisualQueryDetectionServiceFailure(
 	ctx context.Context,
 	visualQueryDetectionServiceFailure types.VisualQueryDetectionServiceFailure,
@@ -509,9 +509,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnVisualQueryDetectionServiceFai
 	return _err
 }
 
-// OnSoundTriggerFailure calls onSoundTriggerFailure on the remote Binder endpoint.
+// OnSoundTriggerFailure invokes onSoundTriggerFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnSoundTriggerFailure on the IHotwordRecognitionStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HotwordRecognitionStatusCallbackProxy) OnSoundTriggerFailure(
 	ctx context.Context,
 	soundTriggerFailure types.SoundTriggerFailure,
@@ -579,9 +579,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnSoundTriggerFailure(
 	return _err
 }
 
-// OnUnknownFailure calls onUnknownFailure on the remote Binder endpoint.
+// OnUnknownFailure invokes onUnknownFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnUnknownFailure on the IHotwordRecognitionStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HotwordRecognitionStatusCallbackProxy) OnUnknownFailure(
 	ctx context.Context,
 	errorMessage string,
@@ -643,9 +643,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnUnknownFailure(
 	return _err
 }
 
-// OnRecognitionPaused calls onRecognitionPaused on the remote Binder endpoint.
+// OnRecognitionPaused invokes onRecognitionPaused on the Binder endpoint without a service reply.
 //
-// Example: call OnRecognitionPaused on the IHotwordRecognitionStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionPaused(
 	ctx context.Context,
 ) (_err error) {
@@ -703,9 +703,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionPaused(
 	return _err
 }
 
-// OnRecognitionResumed calls onRecognitionResumed on the remote Binder endpoint.
+// OnRecognitionResumed invokes onRecognitionResumed on the Binder endpoint without a service reply.
 //
-// Example: call OnRecognitionResumed on the IHotwordRecognitionStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionResumed(
 	ctx context.Context,
 ) (_err error) {
@@ -763,9 +763,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionResumed(
 	return _err
 }
 
-// OnStatusReported calls onStatusReported on the remote Binder endpoint.
+// OnStatusReported invokes onStatusReported on the Binder endpoint without a service reply.
 //
-// Example: call OnStatusReported on the IHotwordRecognitionStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HotwordRecognitionStatusCallbackProxy) OnStatusReported(
 	ctx context.Context,
 	status int32,
@@ -827,9 +827,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnStatusReported(
 	return _err
 }
 
-// OnProcessRestarted calls onProcessRestarted on the remote Binder endpoint.
+// OnProcessRestarted invokes onProcessRestarted on the Binder endpoint without a service reply.
 //
-// Example: call OnProcessRestarted on the IHotwordRecognitionStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HotwordRecognitionStatusCallbackProxy) OnProcessRestarted(
 	ctx context.Context,
 ) (_err error) {
@@ -887,9 +887,9 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnProcessRestarted(
 	return _err
 }
 
-// OnOpenFile calls onOpenFile on the remote Binder endpoint.
+// OnOpenFile invokes onOpenFile on the Binder endpoint without a service reply.
 //
-// Example: call OnOpenFile on the IHotwordRecognitionStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HotwordRecognitionStatusCallbackProxy) OnOpenFile(
 	ctx context.Context,
 	filename string,

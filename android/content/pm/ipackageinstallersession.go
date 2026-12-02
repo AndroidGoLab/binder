@@ -141,9 +141,9 @@ func (p *PackageInstallerSessionProxy) AsBinder() binder.IBinder {
 
 var _ IPackageInstallerSession = (*PackageInstallerSessionProxy)(nil)
 
-// SetClientProgress calls setClientProgress on the remote Binder endpoint.
+// SetClientProgress invokes setClientProgress on the Binder endpoint and processes its reply.
 //
-// Example: call SetClientProgress on the IPackageInstallerSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PackageInstallerSessionProxy) SetClientProgress(
 	ctx context.Context,
 	progress float32,
@@ -216,9 +216,9 @@ func (p *PackageInstallerSessionProxy) SetClientProgress(
 	return nil
 }
 
-// AddClientProgress calls addClientProgress on the remote Binder endpoint.
+// AddClientProgress invokes addClientProgress on the Binder endpoint and processes its reply.
 //
-// Example: call AddClientProgress on the IPackageInstallerSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PackageInstallerSessionProxy) AddClientProgress(
 	ctx context.Context,
 	progress float32,
@@ -291,9 +291,9 @@ func (p *PackageInstallerSessionProxy) AddClientProgress(
 	return nil
 }
 
-// GetNames calls getNames on the remote Binder endpoint.
+// GetNames invokes getNames on the Binder endpoint and processes its reply.
 //
-// Example: call GetNames on the IPackageInstallerSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageInstallerSessionProxy) GetNames(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -380,9 +380,9 @@ func (p *PackageInstallerSessionProxy) GetNames(
 	return _result, nil
 }
 
-// OpenWrite calls openWrite on the remote Binder endpoint.
+// OpenWrite invokes openWrite on the Binder endpoint and processes its reply.
 //
-// Example: call OpenWrite on the IPackageInstallerSession service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *PackageInstallerSessionProxy) OpenWrite(
 	ctx context.Context,
 	name string,
@@ -468,9 +468,9 @@ func (p *PackageInstallerSessionProxy) OpenWrite(
 	return _result, nil
 }
 
-// OpenRead calls openRead on the remote Binder endpoint.
+// OpenRead invokes openRead on the Binder endpoint and processes its reply.
 //
-// Example: call OpenRead on the IPackageInstallerSession service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *PackageInstallerSessionProxy) OpenRead(
 	ctx context.Context,
 	name string,
@@ -548,9 +548,9 @@ func (p *PackageInstallerSessionProxy) OpenRead(
 	return _result, nil
 }
 
-// Write calls write on the remote Binder endpoint.
+// Write invokes write on the Binder endpoint and processes its reply.
 //
-// Example: call Write on the IPackageInstallerSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PackageInstallerSessionProxy) Write(
 	ctx context.Context,
 	name string,
@@ -635,9 +635,9 @@ func (p *PackageInstallerSessionProxy) Write(
 	return nil
 }
 
-// StageViaHardLink calls stageViaHardLink on the remote Binder endpoint.
+// StageViaHardLink invokes stageViaHardLink on the Binder endpoint and processes its reply.
 //
-// Example: call StageViaHardLink on the IPackageInstallerSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PackageInstallerSessionProxy) StageViaHardLink(
 	ctx context.Context,
 	target string,
@@ -710,9 +710,9 @@ func (p *PackageInstallerSessionProxy) StageViaHardLink(
 	return nil
 }
 
-// SetChecksums calls setChecksums on the remote Binder endpoint.
+// SetChecksums invokes setChecksums on the Binder endpoint and processes its reply.
 //
-// Example: call SetChecksums on the IPackageInstallerSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PackageInstallerSessionProxy) SetChecksums(
 	ctx context.Context,
 	name string,
@@ -813,9 +813,9 @@ func (p *PackageInstallerSessionProxy) SetChecksums(
 	return nil
 }
 
-// RequestChecksums calls requestChecksums on the remote Binder endpoint.
+// RequestChecksums invokes requestChecksums on the Binder endpoint and processes its reply.
 //
-// Example: call RequestChecksums on the IPackageInstallerSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PackageInstallerSessionProxy) RequestChecksums(
 	ctx context.Context,
 	name string,
@@ -924,9 +924,9 @@ func (p *PackageInstallerSessionProxy) RequestChecksums(
 	return nil
 }
 
-// RemoveSplit calls removeSplit on the remote Binder endpoint.
+// RemoveSplit invokes removeSplit on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveSplit on the IPackageInstallerSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PackageInstallerSessionProxy) RemoveSplit(
 	ctx context.Context,
 	splitName string,
@@ -999,9 +999,9 @@ func (p *PackageInstallerSessionProxy) RemoveSplit(
 	return nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the IPackageInstallerSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PackageInstallerSessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -1070,9 +1070,9 @@ func (p *PackageInstallerSessionProxy) Close(
 	return nil
 }
 
-// Commit calls commit on the remote Binder endpoint.
+// Commit invokes commit on the Binder endpoint and processes its reply.
 //
-// Example: call Commit on the IPackageInstallerSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PackageInstallerSessionProxy) Commit(
 	ctx context.Context,
 	statusReceiver content.IntentSender,
@@ -1163,9 +1163,9 @@ func (p *PackageInstallerSessionProxy) Commit(
 	return nil
 }
 
-// Transfer calls transfer on the remote Binder endpoint.
+// Transfer invokes transfer on the Binder endpoint and processes its reply.
 //
-// Example: call Transfer on the IPackageInstallerSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PackageInstallerSessionProxy) Transfer(
 	ctx context.Context,
 	packageName string,
@@ -1238,9 +1238,9 @@ func (p *PackageInstallerSessionProxy) Transfer(
 	return nil
 }
 
-// Abandon calls abandon on the remote Binder endpoint.
+// Abandon invokes abandon on the Binder endpoint and processes its reply.
 //
-// Example: call Abandon on the IPackageInstallerSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PackageInstallerSessionProxy) Abandon(
 	ctx context.Context,
 ) (_err error) {
@@ -1309,9 +1309,9 @@ func (p *PackageInstallerSessionProxy) Abandon(
 	return nil
 }
 
-// Seal calls seal on the remote Binder endpoint.
+// Seal invokes seal on the Binder endpoint and processes its reply.
 //
-// Example: call Seal on the IPackageInstallerSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PackageInstallerSessionProxy) Seal(
 	ctx context.Context,
 ) (_err error) {
@@ -1380,9 +1380,9 @@ func (p *PackageInstallerSessionProxy) Seal(
 	return nil
 }
 
-// FetchPackageNames calls fetchPackageNames on the remote Binder endpoint.
+// FetchPackageNames invokes fetchPackageNames on the Binder endpoint and processes its reply.
 //
-// Example: call FetchPackageNames on the IPackageInstallerSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageInstallerSessionProxy) FetchPackageNames(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -1469,9 +1469,9 @@ func (p *PackageInstallerSessionProxy) FetchPackageNames(
 	return _result, nil
 }
 
-// GetDataLoaderParams calls getDataLoaderParams on the remote Binder endpoint.
+// GetDataLoaderParams invokes getDataLoaderParams on the Binder endpoint and processes its reply.
 //
-// Example: call GetDataLoaderParams on the IPackageInstallerSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageInstallerSessionProxy) GetDataLoaderParams(
 	ctx context.Context,
 ) (_result DataLoaderParamsParcel, _err error) {
@@ -1550,9 +1550,9 @@ func (p *PackageInstallerSessionProxy) GetDataLoaderParams(
 	return _result, nil
 }
 
-// AddFile calls addFile on the remote Binder endpoint.
+// AddFile invokes addFile on the Binder endpoint and processes its reply.
 //
-// Example: call AddFile on the IPackageInstallerSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PackageInstallerSessionProxy) AddFile(
 	ctx context.Context,
 	location int32,
@@ -1641,9 +1641,9 @@ func (p *PackageInstallerSessionProxy) AddFile(
 	return nil
 }
 
-// RemoveFile calls removeFile on the remote Binder endpoint.
+// RemoveFile invokes removeFile on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveFile on the IPackageInstallerSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PackageInstallerSessionProxy) RemoveFile(
 	ctx context.Context,
 	location int32,
@@ -1720,9 +1720,9 @@ func (p *PackageInstallerSessionProxy) RemoveFile(
 	return nil
 }
 
-// IsMultiPackage calls isMultiPackage on the remote Binder endpoint.
+// IsMultiPackage invokes isMultiPackage on the Binder endpoint and processes its reply.
 //
-// Example: call IsMultiPackage on the IPackageInstallerSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageInstallerSessionProxy) IsMultiPackage(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1796,9 +1796,9 @@ func (p *PackageInstallerSessionProxy) IsMultiPackage(
 	return _result, nil
 }
 
-// GetChildSessionIds calls getChildSessionIds on the remote Binder endpoint.
+// GetChildSessionIds invokes getChildSessionIds on the Binder endpoint and processes its reply.
 //
-// Example: call GetChildSessionIds on the IPackageInstallerSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageInstallerSessionProxy) GetChildSessionIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -1885,9 +1885,9 @@ func (p *PackageInstallerSessionProxy) GetChildSessionIds(
 	return _result, nil
 }
 
-// AddChildSessionId calls addChildSessionId on the remote Binder endpoint.
+// AddChildSessionId invokes addChildSessionId on the Binder endpoint and processes its reply.
 //
-// Example: call AddChildSessionId on the IPackageInstallerSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PackageInstallerSessionProxy) AddChildSessionId(
 	ctx context.Context,
 	sessionId int32,
@@ -1960,9 +1960,9 @@ func (p *PackageInstallerSessionProxy) AddChildSessionId(
 	return nil
 }
 
-// RemoveChildSessionId calls removeChildSessionId on the remote Binder endpoint.
+// RemoveChildSessionId invokes removeChildSessionId on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveChildSessionId on the IPackageInstallerSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PackageInstallerSessionProxy) RemoveChildSessionId(
 	ctx context.Context,
 	sessionId int32,
@@ -2035,9 +2035,9 @@ func (p *PackageInstallerSessionProxy) RemoveChildSessionId(
 	return nil
 }
 
-// GetParentSessionId calls getParentSessionId on the remote Binder endpoint.
+// GetParentSessionId invokes getParentSessionId on the Binder endpoint and processes its reply.
 //
-// Example: call GetParentSessionId on the IPackageInstallerSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageInstallerSessionProxy) GetParentSessionId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2111,9 +2111,9 @@ func (p *PackageInstallerSessionProxy) GetParentSessionId(
 	return _result, nil
 }
 
-// IsStaged calls isStaged on the remote Binder endpoint.
+// IsStaged invokes isStaged on the Binder endpoint and processes its reply.
 //
-// Example: call IsStaged on the IPackageInstallerSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageInstallerSessionProxy) IsStaged(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2187,9 +2187,9 @@ func (p *PackageInstallerSessionProxy) IsStaged(
 	return _result, nil
 }
 
-// GetInstallFlags calls getInstallFlags on the remote Binder endpoint.
+// GetInstallFlags invokes getInstallFlags on the Binder endpoint and processes its reply.
 //
-// Example: call GetInstallFlags on the IPackageInstallerSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageInstallerSessionProxy) GetInstallFlags(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2263,9 +2263,9 @@ func (p *PackageInstallerSessionProxy) GetInstallFlags(
 	return _result, nil
 }
 
-// RequestUserPreapproval calls requestUserPreapproval on the remote Binder endpoint.
+// RequestUserPreapproval invokes requestUserPreapproval on the Binder endpoint and processes its reply.
 //
-// Example: call RequestUserPreapproval on the IPackageInstallerSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PackageInstallerSessionProxy) RequestUserPreapproval(
 	ctx context.Context,
 	details PackageInstallerPreapprovalDetails,
@@ -2362,9 +2362,9 @@ func (p *PackageInstallerSessionProxy) RequestUserPreapproval(
 	return nil
 }
 
-// IsApplicationEnabledSettingPersistent calls isApplicationEnabledSettingPersistent on the remote Binder endpoint.
+// IsApplicationEnabledSettingPersistent invokes isApplicationEnabledSettingPersistent on the Binder endpoint and processes its reply.
 //
-// Example: call IsApplicationEnabledSettingPersistent on the IPackageInstallerSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageInstallerSessionProxy) IsApplicationEnabledSettingPersistent(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2438,9 +2438,9 @@ func (p *PackageInstallerSessionProxy) IsApplicationEnabledSettingPersistent(
 	return _result, nil
 }
 
-// IsRequestUpdateOwnership calls isRequestUpdateOwnership on the remote Binder endpoint.
+// IsRequestUpdateOwnership invokes isRequestUpdateOwnership on the Binder endpoint and processes its reply.
 //
-// Example: call IsRequestUpdateOwnership on the IPackageInstallerSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageInstallerSessionProxy) IsRequestUpdateOwnership(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2514,9 +2514,9 @@ func (p *PackageInstallerSessionProxy) IsRequestUpdateOwnership(
 	return _result, nil
 }
 
-// GetAppMetadataFd calls getAppMetadataFd on the remote Binder endpoint.
+// GetAppMetadataFd invokes getAppMetadataFd on the Binder endpoint and processes its reply.
 //
-// Example: call GetAppMetadataFd on the IPackageInstallerSession service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *PackageInstallerSessionProxy) GetAppMetadataFd(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2590,9 +2590,9 @@ func (p *PackageInstallerSessionProxy) GetAppMetadataFd(
 	return _result, nil
 }
 
-// OpenWriteAppMetadata calls openWriteAppMetadata on the remote Binder endpoint.
+// OpenWriteAppMetadata invokes openWriteAppMetadata on the Binder endpoint and processes its reply.
 //
-// Example: call OpenWriteAppMetadata on the IPackageInstallerSession service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *PackageInstallerSessionProxy) OpenWriteAppMetadata(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2666,9 +2666,9 @@ func (p *PackageInstallerSessionProxy) OpenWriteAppMetadata(
 	return _result, nil
 }
 
-// RemoveAppMetadata calls removeAppMetadata on the remote Binder endpoint.
+// RemoveAppMetadata invokes removeAppMetadata on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveAppMetadata on the IPackageInstallerSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PackageInstallerSessionProxy) RemoveAppMetadata(
 	ctx context.Context,
 ) (_err error) {
@@ -2737,9 +2737,9 @@ func (p *PackageInstallerSessionProxy) RemoveAppMetadata(
 	return nil
 }
 
-// SetPreVerifiedDomains calls setPreVerifiedDomains on the remote Binder endpoint.
+// SetPreVerifiedDomains invokes setPreVerifiedDomains on the Binder endpoint and processes its reply.
 //
-// Example: call SetPreVerifiedDomains on the IPackageInstallerSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PackageInstallerSessionProxy) SetPreVerifiedDomains(
 	ctx context.Context,
 	preVerifiedDomains domain.DomainSet,
@@ -2818,9 +2818,9 @@ func (p *PackageInstallerSessionProxy) SetPreVerifiedDomains(
 	return nil
 }
 
-// GetPreVerifiedDomains calls getPreVerifiedDomains on the remote Binder endpoint.
+// GetPreVerifiedDomains invokes getPreVerifiedDomains on the Binder endpoint and processes its reply.
 //
-// Example: call GetPreVerifiedDomains on the IPackageInstallerSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PackageInstallerSessionProxy) GetPreVerifiedDomains(
 	ctx context.Context,
 ) (_result domain.DomainSet, _err error) {

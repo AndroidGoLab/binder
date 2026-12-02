@@ -52,9 +52,9 @@ func (p *BufferSubscriberProxy) AsBinder() binder.IBinder {
 
 var _ IBufferSubscriber = (*BufferSubscriberProxy)(nil)
 
-// OnSubscribe calls onSubscribe on the remote Binder endpoint.
+// OnSubscribe invokes onSubscribe on the Binder endpoint without a service reply.
 //
-// Example: call OnSubscribe on the IBufferSubscriber service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BufferSubscriberProxy) OnSubscribe(
 	ctx context.Context,
 	subscription IBufferSubscription,
@@ -120,9 +120,9 @@ func (p *BufferSubscriberProxy) OnSubscribe(
 	return _err
 }
 
-// OnBufferCacheUpdate calls onBufferCacheUpdate on the remote Binder endpoint.
+// OnBufferCacheUpdate invokes onBufferCacheUpdate on the Binder endpoint without a service reply.
 //
-// Example: call OnBufferCacheUpdate on the IBufferSubscriber service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BufferSubscriberProxy) OnBufferCacheUpdate(
 	ctx context.Context,
 	update BufferCacheUpdate,
@@ -190,9 +190,9 @@ func (p *BufferSubscriberProxy) OnBufferCacheUpdate(
 	return _err
 }
 
-// OnNext calls onNext on the remote Binder endpoint.
+// OnNext invokes onNext on the Binder endpoint without a service reply.
 //
-// Example: call OnNext on the IBufferSubscriber service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BufferSubscriberProxy) OnNext(
 	ctx context.Context,
 	frame Frame,
@@ -260,9 +260,9 @@ func (p *BufferSubscriberProxy) OnNext(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IBufferSubscriber service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BufferSubscriberProxy) OnError(
 	ctx context.Context,
 ) (_err error) {
@@ -320,9 +320,9 @@ func (p *BufferSubscriberProxy) OnError(
 	return _err
 }
 
-// OnComplete calls onComplete on the remote Binder endpoint.
+// OnComplete invokes onComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnComplete on the IBufferSubscriber service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BufferSubscriberProxy) OnComplete(
 	ctx context.Context,
 ) (_err error) {

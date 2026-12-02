@@ -58,9 +58,9 @@ func (p *MidiDeviceServerProxy) AsBinder() binder.IBinder {
 
 var _ IMidiDeviceServer = (*MidiDeviceServerProxy)(nil)
 
-// OpenInputPort calls openInputPort on the remote Binder endpoint.
+// OpenInputPort invokes openInputPort on the Binder endpoint and processes its reply.
 //
-// Example: call OpenInputPort on the IMidiDeviceServer service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *MidiDeviceServerProxy) OpenInputPort(
 	ctx context.Context,
 	token binder.IBinder,
@@ -154,9 +154,9 @@ func (p *MidiDeviceServerProxy) OpenInputPort(
 	return _result, nil
 }
 
-// OpenOutputPort calls openOutputPort on the remote Binder endpoint.
+// OpenOutputPort invokes openOutputPort on the Binder endpoint and processes its reply.
 //
-// Example: call OpenOutputPort on the IMidiDeviceServer service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *MidiDeviceServerProxy) OpenOutputPort(
 	ctx context.Context,
 	token binder.IBinder,
@@ -250,9 +250,9 @@ func (p *MidiDeviceServerProxy) OpenOutputPort(
 	return _result, nil
 }
 
-// ClosePort calls closePort on the remote Binder endpoint.
+// ClosePort invokes closePort on the Binder endpoint and processes its reply.
 //
-// Example: call ClosePort on the IMidiDeviceServer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MidiDeviceServerProxy) ClosePort(
 	ctx context.Context,
 	token binder.IBinder,
@@ -337,9 +337,9 @@ func (p *MidiDeviceServerProxy) ClosePort(
 	return nil
 }
 
-// CloseDevice calls closeDevice on the remote Binder endpoint.
+// CloseDevice invokes closeDevice on the Binder endpoint without a service reply.
 //
-// Example: call CloseDevice on the IMidiDeviceServer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MidiDeviceServerProxy) CloseDevice(
 	ctx context.Context,
 ) (_err error) {
@@ -397,9 +397,9 @@ func (p *MidiDeviceServerProxy) CloseDevice(
 	return _err
 }
 
-// ConnectPorts calls connectPorts on the remote Binder endpoint.
+// ConnectPorts invokes connectPorts on the Binder endpoint and processes its reply.
 //
-// Example: call ConnectPorts on the IMidiDeviceServer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MidiDeviceServerProxy) ConnectPorts(
 	ctx context.Context,
 	token binder.IBinder,
@@ -497,9 +497,9 @@ func (p *MidiDeviceServerProxy) ConnectPorts(
 	return _result, nil
 }
 
-// GetDeviceInfo calls getDeviceInfo on the remote Binder endpoint.
+// GetDeviceInfo invokes getDeviceInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetDeviceInfo on the IMidiDeviceServer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MidiDeviceServerProxy) GetDeviceInfo(
 	ctx context.Context,
 ) (_result MidiDeviceInfo, _err error) {
@@ -578,9 +578,9 @@ func (p *MidiDeviceServerProxy) GetDeviceInfo(
 	return _result, nil
 }
 
-// SetDeviceInfo calls setDeviceInfo on the remote Binder endpoint.
+// SetDeviceInfo invokes setDeviceInfo on the Binder endpoint without a service reply.
 //
-// Example: call SetDeviceInfo on the IMidiDeviceServer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MidiDeviceServerProxy) SetDeviceInfo(
 	ctx context.Context,
 	deviceInfo MidiDeviceInfo,

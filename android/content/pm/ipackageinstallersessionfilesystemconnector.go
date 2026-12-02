@@ -40,9 +40,9 @@ func (p *PackageInstallerSessionFileSystemConnectorProxy) AsBinder() binder.IBin
 
 var _ IPackageInstallerSessionFileSystemConnector = (*PackageInstallerSessionFileSystemConnectorProxy)(nil)
 
-// WriteData calls writeData on the remote Binder endpoint.
+// WriteData invokes writeData on the Binder endpoint and processes its reply.
 //
-// Example: call WriteData on the IPackageInstallerSessionFileSystemConnector service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PackageInstallerSessionFileSystemConnectorProxy) WriteData(
 	ctx context.Context,
 	name string,

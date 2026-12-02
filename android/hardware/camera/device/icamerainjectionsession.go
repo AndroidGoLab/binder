@@ -43,9 +43,9 @@ func (p *CameraInjectionSessionProxy) AsBinder() binder.IBinder {
 
 var _ ICameraInjectionSession = (*CameraInjectionSessionProxy)(nil)
 
-// ConfigureInjectionStreams calls configureInjectionStreams on the remote Binder endpoint.
+// ConfigureInjectionStreams invokes configureInjectionStreams on the Binder endpoint and processes its reply.
 //
-// Example: call ConfigureInjectionStreams on the ICameraInjectionSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CameraInjectionSessionProxy) ConfigureInjectionStreams(
 	ctx context.Context,
 	requestedConfiguration StreamConfiguration,
@@ -134,9 +134,9 @@ func (p *CameraInjectionSessionProxy) ConfigureInjectionStreams(
 	return nil
 }
 
-// GetCameraDeviceSession calls getCameraDeviceSession on the remote Binder endpoint.
+// GetCameraDeviceSession invokes getCameraDeviceSession on the Binder endpoint and processes its reply.
 //
-// Example: call GetCameraDeviceSession on the ICameraInjectionSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraInjectionSessionProxy) GetCameraDeviceSession(
 	ctx context.Context,
 ) (_result ICameraDeviceSession, _err error) {

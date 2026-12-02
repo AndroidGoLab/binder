@@ -46,9 +46,9 @@ func (p *MidiDeviceListenerProxy) AsBinder() binder.IBinder {
 
 var _ IMidiDeviceListener = (*MidiDeviceListenerProxy)(nil)
 
-// OnDeviceAdded calls onDeviceAdded on the remote Binder endpoint.
+// OnDeviceAdded invokes onDeviceAdded on the Binder endpoint without a service reply.
 //
-// Example: call OnDeviceAdded on the IMidiDeviceListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MidiDeviceListenerProxy) OnDeviceAdded(
 	ctx context.Context,
 	device MidiDeviceInfo,
@@ -116,9 +116,9 @@ func (p *MidiDeviceListenerProxy) OnDeviceAdded(
 	return _err
 }
 
-// OnDeviceRemoved calls onDeviceRemoved on the remote Binder endpoint.
+// OnDeviceRemoved invokes onDeviceRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnDeviceRemoved on the IMidiDeviceListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MidiDeviceListenerProxy) OnDeviceRemoved(
 	ctx context.Context,
 	device MidiDeviceInfo,
@@ -186,9 +186,9 @@ func (p *MidiDeviceListenerProxy) OnDeviceRemoved(
 	return _err
 }
 
-// OnDeviceStatusChanged calls onDeviceStatusChanged on the remote Binder endpoint.
+// OnDeviceStatusChanged invokes onDeviceStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnDeviceStatusChanged on the IMidiDeviceListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MidiDeviceListenerProxy) OnDeviceStatusChanged(
 	ctx context.Context,
 	status MidiDeviceStatus,

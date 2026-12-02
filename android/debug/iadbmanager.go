@@ -82,9 +82,9 @@ func (p *AdbManagerProxy) AsBinder() binder.IBinder {
 
 var _ IAdbManager = (*AdbManagerProxy)(nil)
 
-// AllowDebugging calls allowDebugging on the remote Binder endpoint.
+// AllowDebugging invokes allowDebugging on the Binder endpoint and processes its reply.
 //
-// Example: call AllowDebugging on the IAdbManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AdbManagerProxy) AllowDebugging(
 	ctx context.Context,
 	alwaysAllow bool,
@@ -161,9 +161,9 @@ func (p *AdbManagerProxy) AllowDebugging(
 	return nil
 }
 
-// DenyDebugging calls denyDebugging on the remote Binder endpoint.
+// DenyDebugging invokes denyDebugging on the Binder endpoint and processes its reply.
 //
-// Example: call DenyDebugging on the IAdbManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AdbManagerProxy) DenyDebugging(
 	ctx context.Context,
 ) (_err error) {
@@ -232,9 +232,9 @@ func (p *AdbManagerProxy) DenyDebugging(
 	return nil
 }
 
-// ClearDebuggingKeys calls clearDebuggingKeys on the remote Binder endpoint.
+// ClearDebuggingKeys invokes clearDebuggingKeys on the Binder endpoint and processes its reply.
 //
-// Example: call ClearDebuggingKeys on the IAdbManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AdbManagerProxy) ClearDebuggingKeys(
 	ctx context.Context,
 ) (_err error) {
@@ -303,9 +303,9 @@ func (p *AdbManagerProxy) ClearDebuggingKeys(
 	return nil
 }
 
-// AllowWirelessDebugging calls allowWirelessDebugging on the remote Binder endpoint.
+// AllowWirelessDebugging invokes allowWirelessDebugging on the Binder endpoint and processes its reply.
 //
-// Example: call AllowWirelessDebugging on the IAdbManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AdbManagerProxy) AllowWirelessDebugging(
 	ctx context.Context,
 	alwaysAllow bool,
@@ -382,9 +382,9 @@ func (p *AdbManagerProxy) AllowWirelessDebugging(
 	return nil
 }
 
-// DenyWirelessDebugging calls denyWirelessDebugging on the remote Binder endpoint.
+// DenyWirelessDebugging invokes denyWirelessDebugging on the Binder endpoint and processes its reply.
 //
-// Example: call DenyWirelessDebugging on the IAdbManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AdbManagerProxy) DenyWirelessDebugging(
 	ctx context.Context,
 ) (_err error) {
@@ -453,9 +453,9 @@ func (p *AdbManagerProxy) DenyWirelessDebugging(
 	return nil
 }
 
-// GetPairedDevices calls getPairedDevices on the remote Binder endpoint.
+// GetPairedDevices invokes getPairedDevices on the Binder endpoint and processes its reply.
 //
-// Example: call GetPairedDevices on the IAdbManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AdbManagerProxy) GetPairedDevices(
 	ctx context.Context,
 ) (_result []FingerprintAndPairDevice, _err error) {
@@ -547,9 +547,9 @@ func (p *AdbManagerProxy) GetPairedDevices(
 	return _result, nil
 }
 
-// UnpairDevice calls unpairDevice on the remote Binder endpoint.
+// UnpairDevice invokes unpairDevice on the Binder endpoint and processes its reply.
 //
-// Example: call UnpairDevice on the IAdbManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AdbManagerProxy) UnpairDevice(
 	ctx context.Context,
 	fingerprint string,
@@ -622,9 +622,9 @@ func (p *AdbManagerProxy) UnpairDevice(
 	return nil
 }
 
-// EnablePairingByPairingCode calls enablePairingByPairingCode on the remote Binder endpoint.
+// EnablePairingByPairingCode invokes enablePairingByPairingCode on the Binder endpoint and processes its reply.
 //
-// Example: call EnablePairingByPairingCode on the IAdbManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AdbManagerProxy) EnablePairingByPairingCode(
 	ctx context.Context,
 ) (_err error) {
@@ -693,9 +693,9 @@ func (p *AdbManagerProxy) EnablePairingByPairingCode(
 	return nil
 }
 
-// EnablePairingByQrCode calls enablePairingByQrCode on the remote Binder endpoint.
+// EnablePairingByQrCode invokes enablePairingByQrCode on the Binder endpoint and processes its reply.
 //
-// Example: call EnablePairingByQrCode on the IAdbManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AdbManagerProxy) EnablePairingByQrCode(
 	ctx context.Context,
 	serviceName string,
@@ -772,9 +772,9 @@ func (p *AdbManagerProxy) EnablePairingByQrCode(
 	return nil
 }
 
-// GetAdbWirelessPort calls getAdbWirelessPort on the remote Binder endpoint.
+// GetAdbWirelessPort invokes getAdbWirelessPort on the Binder endpoint and processes its reply.
 //
-// Example: call GetAdbWirelessPort on the IAdbManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AdbManagerProxy) GetAdbWirelessPort(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -848,9 +848,9 @@ func (p *AdbManagerProxy) GetAdbWirelessPort(
 	return _result, nil
 }
 
-// DisablePairing calls disablePairing on the remote Binder endpoint.
+// DisablePairing invokes disablePairing on the Binder endpoint and processes its reply.
 //
-// Example: call DisablePairing on the IAdbManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AdbManagerProxy) DisablePairing(
 	ctx context.Context,
 ) (_err error) {
@@ -919,9 +919,9 @@ func (p *AdbManagerProxy) DisablePairing(
 	return nil
 }
 
-// IsAdbWifiSupported calls isAdbWifiSupported on the remote Binder endpoint.
+// IsAdbWifiSupported invokes isAdbWifiSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsAdbWifiSupported on the IAdbManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AdbManagerProxy) IsAdbWifiSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -995,9 +995,9 @@ func (p *AdbManagerProxy) IsAdbWifiSupported(
 	return _result, nil
 }
 
-// IsAdbWifiQrSupported calls isAdbWifiQrSupported on the remote Binder endpoint.
+// IsAdbWifiQrSupported invokes isAdbWifiQrSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsAdbWifiQrSupported on the IAdbManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AdbManagerProxy) IsAdbWifiQrSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1071,9 +1071,9 @@ func (p *AdbManagerProxy) IsAdbWifiQrSupported(
 	return _result, nil
 }
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterCallback on the IAdbManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AdbManagerProxy) RegisterCallback(
 	ctx context.Context,
 	callback IAdbCallback,
@@ -1158,9 +1158,9 @@ func (p *AdbManagerProxy) RegisterCallback(
 	return nil
 }
 
-// UnregisterCallback calls unregisterCallback on the remote Binder endpoint.
+// UnregisterCallback invokes unregisterCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterCallback on the IAdbManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AdbManagerProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IAdbCallback,

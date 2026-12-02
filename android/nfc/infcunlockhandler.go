@@ -40,9 +40,9 @@ func (p *NfcUnlockHandlerProxy) AsBinder() binder.IBinder {
 
 var _ INfcUnlockHandler = (*NfcUnlockHandlerProxy)(nil)
 
-// OnUnlockAttempted calls onUnlockAttempted on the remote Binder endpoint.
+// OnUnlockAttempted invokes onUnlockAttempted on the Binder endpoint and processes its reply.
 //
-// Example: call OnUnlockAttempted on the INfcUnlockHandler service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcUnlockHandlerProxy) OnUnlockAttempted(
 	ctx context.Context,
 	tag Tag,

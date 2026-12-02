@@ -52,9 +52,9 @@ func (p *VibratorControlServiceProxy) AsBinder() binder.IBinder {
 
 var _ IVibratorControlService = (*VibratorControlServiceProxy)(nil)
 
-// RegisterVibratorController calls registerVibratorController on the remote Binder endpoint.
+// RegisterVibratorController invokes registerVibratorController on the Binder endpoint without a service reply.
 //
-// Example: call RegisterVibratorController on the IVibratorControlService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VibratorControlServiceProxy) RegisterVibratorController(
 	ctx context.Context,
 	controller IVibratorController,
@@ -120,9 +120,9 @@ func (p *VibratorControlServiceProxy) RegisterVibratorController(
 	return _err
 }
 
-// UnregisterVibratorController calls unregisterVibratorController on the remote Binder endpoint.
+// UnregisterVibratorController invokes unregisterVibratorController on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterVibratorController on the IVibratorControlService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VibratorControlServiceProxy) UnregisterVibratorController(
 	ctx context.Context,
 	controller IVibratorController,
@@ -188,9 +188,9 @@ func (p *VibratorControlServiceProxy) UnregisterVibratorController(
 	return _err
 }
 
-// SetVibrationParams calls setVibrationParams on the remote Binder endpoint.
+// SetVibrationParams invokes setVibrationParams on the Binder endpoint without a service reply.
 //
-// Example: call SetVibrationParams on the IVibratorControlService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VibratorControlServiceProxy) SetVibrationParams(
 	ctx context.Context,
 	params []VibrationParam,
@@ -276,9 +276,9 @@ func (p *VibratorControlServiceProxy) SetVibrationParams(
 	return _err
 }
 
-// ClearVibrationParams calls clearVibrationParams on the remote Binder endpoint.
+// ClearVibrationParams invokes clearVibrationParams on the Binder endpoint without a service reply.
 //
-// Example: call ClearVibrationParams on the IVibratorControlService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VibratorControlServiceProxy) ClearVibrationParams(
 	ctx context.Context,
 	typesMask int32,
@@ -348,9 +348,9 @@ func (p *VibratorControlServiceProxy) ClearVibrationParams(
 	return _err
 }
 
-// OnRequestVibrationParamsComplete calls onRequestVibrationParamsComplete on the remote Binder endpoint.
+// OnRequestVibrationParamsComplete invokes onRequestVibrationParamsComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestVibrationParamsComplete on the IVibratorControlService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VibratorControlServiceProxy) OnRequestVibrationParamsComplete(
 	ctx context.Context,
 	requestToken binder.IBinder,

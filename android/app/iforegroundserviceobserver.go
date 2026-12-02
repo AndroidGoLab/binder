@@ -40,9 +40,9 @@ func (p *ForegroundServiceObserverProxy) AsBinder() binder.IBinder {
 
 var _ IForegroundServiceObserver = (*ForegroundServiceObserverProxy)(nil)
 
-// OnForegroundStateChanged calls onForegroundStateChanged on the remote Binder endpoint.
+// OnForegroundStateChanged invokes onForegroundStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnForegroundStateChanged on the IForegroundServiceObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ForegroundServiceObserverProxy) OnForegroundStateChanged(
 	ctx context.Context,
 	serviceToken binder.IBinder,

@@ -43,9 +43,9 @@ func (p *DataShareCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IDataShareCallback = (*DataShareCallbackProxy)(nil)
 
-// Accept calls accept on the remote Binder endpoint.
+// Accept invokes accept on the Binder endpoint without a service reply.
 //
-// Example: call Accept on the IDataShareCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataShareCallbackProxy) Accept(
 	ctx context.Context,
 	adapter IDataShareReadAdapter,
@@ -111,9 +111,9 @@ func (p *DataShareCallbackProxy) Accept(
 	return _err
 }
 
-// Reject calls reject on the remote Binder endpoint.
+// Reject invokes reject on the Binder endpoint without a service reply.
 //
-// Example: call Reject on the IDataShareCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataShareCallbackProxy) Reject(
 	ctx context.Context,
 ) (_err error) {

@@ -61,9 +61,9 @@ func (p *ImsMediaSessionListenerProxy) AsBinder() binder.IBinder {
 
 var _ IImsMediaSessionListener = (*ImsMediaSessionListenerProxy)(nil)
 
-// OnModifySessionResponse calls onModifySessionResponse on the remote Binder endpoint.
+// OnModifySessionResponse invokes onModifySessionResponse on the Binder endpoint without a service reply.
 //
-// Example: call OnModifySessionResponse on the IImsMediaSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaSessionListenerProxy) OnModifySessionResponse(
 	ctx context.Context,
 	config RtpConfig,
@@ -135,9 +135,9 @@ func (p *ImsMediaSessionListenerProxy) OnModifySessionResponse(
 	return _err
 }
 
-// OnFirstMediaPacketReceived calls onFirstMediaPacketReceived on the remote Binder endpoint.
+// OnFirstMediaPacketReceived invokes onFirstMediaPacketReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnFirstMediaPacketReceived on the IImsMediaSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaSessionListenerProxy) OnFirstMediaPacketReceived(
 	ctx context.Context,
 	config RtpConfig,
@@ -205,9 +205,9 @@ func (p *ImsMediaSessionListenerProxy) OnFirstMediaPacketReceived(
 	return _err
 }
 
-// OnHeaderExtensionReceived calls onHeaderExtensionReceived on the remote Binder endpoint.
+// OnHeaderExtensionReceived invokes onHeaderExtensionReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnHeaderExtensionReceived on the IImsMediaSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaSessionListenerProxy) OnHeaderExtensionReceived(
 	ctx context.Context,
 	extensions []RtpHeaderExtension,
@@ -285,9 +285,9 @@ func (p *ImsMediaSessionListenerProxy) OnHeaderExtensionReceived(
 	return _err
 }
 
-// NotifyMediaQualityStatus calls notifyMediaQualityStatus on the remote Binder endpoint.
+// NotifyMediaQualityStatus invokes notifyMediaQualityStatus on the Binder endpoint without a service reply.
 //
-// Example: call NotifyMediaQualityStatus on the IImsMediaSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaSessionListenerProxy) NotifyMediaQualityStatus(
 	ctx context.Context,
 	quality MediaQualityStatus,
@@ -355,9 +355,9 @@ func (p *ImsMediaSessionListenerProxy) NotifyMediaQualityStatus(
 	return _err
 }
 
-// TriggerAnbrQuery calls triggerAnbrQuery on the remote Binder endpoint.
+// TriggerAnbrQuery invokes triggerAnbrQuery on the Binder endpoint without a service reply.
 //
-// Example: call TriggerAnbrQuery on the IImsMediaSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaSessionListenerProxy) TriggerAnbrQuery(
 	ctx context.Context,
 	config RtpConfig,
@@ -425,9 +425,9 @@ func (p *ImsMediaSessionListenerProxy) TriggerAnbrQuery(
 	return _err
 }
 
-// OnDtmfReceived calls onDtmfReceived on the remote Binder endpoint.
+// OnDtmfReceived invokes onDtmfReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnDtmfReceived on the IImsMediaSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaSessionListenerProxy) OnDtmfReceived(
 	ctx context.Context,
 	dtmfDigit uint16,
@@ -493,9 +493,9 @@ func (p *ImsMediaSessionListenerProxy) OnDtmfReceived(
 	return _err
 }
 
-// OnCallQualityChanged calls onCallQualityChanged on the remote Binder endpoint.
+// OnCallQualityChanged invokes onCallQualityChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCallQualityChanged on the IImsMediaSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaSessionListenerProxy) OnCallQualityChanged(
 	ctx context.Context,
 	callQuality CallQuality,
@@ -563,9 +563,9 @@ func (p *ImsMediaSessionListenerProxy) OnCallQualityChanged(
 	return _err
 }
 
-// NotifyRtpReceptionStats calls notifyRtpReceptionStats on the remote Binder endpoint.
+// NotifyRtpReceptionStats invokes notifyRtpReceptionStats on the Binder endpoint without a service reply.
 //
-// Example: call NotifyRtpReceptionStats on the IImsMediaSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaSessionListenerProxy) NotifyRtpReceptionStats(
 	ctx context.Context,
 	stats RtpReceptionStats,

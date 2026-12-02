@@ -49,9 +49,9 @@ func (p *BrailleDisplayControllerProxy) AsBinder() binder.IBinder {
 
 var _ IBrailleDisplayController = (*BrailleDisplayControllerProxy)(nil)
 
-// OnConnected calls onConnected on the remote Binder endpoint.
+// OnConnected invokes onConnected on the Binder endpoint without a service reply.
 //
-// Example: call OnConnected on the IBrailleDisplayController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BrailleDisplayControllerProxy) OnConnected(
 	ctx context.Context,
 	connection IBrailleDisplayConnection,
@@ -121,9 +121,9 @@ func (p *BrailleDisplayControllerProxy) OnConnected(
 	return _err
 }
 
-// OnConnectionFailed calls onConnectionFailed on the remote Binder endpoint.
+// OnConnectionFailed invokes onConnectionFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnConnectionFailed on the IBrailleDisplayController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BrailleDisplayControllerProxy) OnConnectionFailed(
 	ctx context.Context,
 	error_ int32,
@@ -185,9 +185,9 @@ func (p *BrailleDisplayControllerProxy) OnConnectionFailed(
 	return _err
 }
 
-// OnInput calls onInput on the remote Binder endpoint.
+// OnInput invokes onInput on the Binder endpoint without a service reply.
 //
-// Example: call OnInput on the IBrailleDisplayController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BrailleDisplayControllerProxy) OnInput(
 	ctx context.Context,
 	input []byte,
@@ -249,9 +249,9 @@ func (p *BrailleDisplayControllerProxy) OnInput(
 	return _err
 }
 
-// OnDisconnected calls onDisconnected on the remote Binder endpoint.
+// OnDisconnected invokes onDisconnected on the Binder endpoint without a service reply.
 //
-// Example: call OnDisconnected on the IBrailleDisplayController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BrailleDisplayControllerProxy) OnDisconnected(
 	ctx context.Context,
 ) (_err error) {

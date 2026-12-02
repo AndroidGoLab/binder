@@ -43,9 +43,9 @@ func (p *AmbientContextObserverProxy) AsBinder() binder.IBinder {
 
 var _ IAmbientContextObserver = (*AmbientContextObserverProxy)(nil)
 
-// OnEvents calls onEvents on the remote Binder endpoint.
+// OnEvents invokes onEvents on the Binder endpoint without a service reply.
 //
-// Example: call OnEvents on the IAmbientContextObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AmbientContextObserverProxy) OnEvents(
 	ctx context.Context,
 	events []AmbientContextEvent,
@@ -127,9 +127,9 @@ func (p *AmbientContextObserverProxy) OnEvents(
 	return _err
 }
 
-// OnRegistrationComplete calls onRegistrationComplete on the remote Binder endpoint.
+// OnRegistrationComplete invokes onRegistrationComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnRegistrationComplete on the IAmbientContextObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AmbientContextObserverProxy) OnRegistrationComplete(
 	ctx context.Context,
 	statusCode int32,

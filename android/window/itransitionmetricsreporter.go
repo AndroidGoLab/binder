@@ -40,9 +40,9 @@ func (p *TransitionMetricsReporterProxy) AsBinder() binder.IBinder {
 
 var _ ITransitionMetricsReporter = (*TransitionMetricsReporterProxy)(nil)
 
-// ReportAnimationStart calls reportAnimationStart on the remote Binder endpoint.
+// ReportAnimationStart invokes reportAnimationStart on the Binder endpoint without a service reply.
 //
-// Example: call ReportAnimationStart on the ITransitionMetricsReporter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TransitionMetricsReporterProxy) ReportAnimationStart(
 	ctx context.Context,
 	transitionToken binder.IBinder,

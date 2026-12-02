@@ -49,9 +49,9 @@ func (p *ControlsSubscriberProxy) AsBinder() binder.IBinder {
 
 var _ IControlsSubscriber = (*ControlsSubscriberProxy)(nil)
 
-// OnSubscribe calls onSubscribe on the remote Binder endpoint.
+// OnSubscribe invokes onSubscribe on the Binder endpoint without a service reply.
 //
-// Example: call OnSubscribe on the IControlsSubscriber service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ControlsSubscriberProxy) OnSubscribe(
 	ctx context.Context,
 	token binder.IBinder,
@@ -125,9 +125,9 @@ func (p *ControlsSubscriberProxy) OnSubscribe(
 	return _err
 }
 
-// OnNext calls onNext on the remote Binder endpoint.
+// OnNext invokes onNext on the Binder endpoint without a service reply.
 //
-// Example: call OnNext on the IControlsSubscriber service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ControlsSubscriberProxy) OnNext(
 	ctx context.Context,
 	token binder.IBinder,
@@ -203,9 +203,9 @@ func (p *ControlsSubscriberProxy) OnNext(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IControlsSubscriber service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ControlsSubscriberProxy) OnError(
 	ctx context.Context,
 	token binder.IBinder,
@@ -275,9 +275,9 @@ func (p *ControlsSubscriberProxy) OnError(
 	return _err
 }
 
-// OnComplete calls onComplete on the remote Binder endpoint.
+// OnComplete invokes onComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnComplete on the IControlsSubscriber service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ControlsSubscriberProxy) OnComplete(
 	ctx context.Context,
 	token binder.IBinder,

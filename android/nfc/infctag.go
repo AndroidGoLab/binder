@@ -94,9 +94,9 @@ func (p *NfcTagProxy) AsBinder() binder.IBinder {
 
 var _ INfcTag = (*NfcTagProxy)(nil)
 
-// Connect calls connect on the remote Binder endpoint.
+// Connect invokes connect on the Binder endpoint and processes its reply.
 //
-// Example: call Connect on the INfcTag service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcTagProxy) Connect(
 	ctx context.Context,
 	nativeHandle int32,
@@ -178,9 +178,9 @@ func (p *NfcTagProxy) Connect(
 	return _result, nil
 }
 
-// Reconnect calls reconnect on the remote Binder endpoint.
+// Reconnect invokes reconnect on the Binder endpoint and processes its reply.
 //
-// Example: call Reconnect on the INfcTag service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcTagProxy) Reconnect(
 	ctx context.Context,
 	nativeHandle int32,
@@ -258,9 +258,9 @@ func (p *NfcTagProxy) Reconnect(
 	return _result, nil
 }
 
-// GetTechList calls getTechList on the remote Binder endpoint.
+// GetTechList invokes getTechList on the Binder endpoint and processes its reply.
 //
-// Example: call GetTechList on the INfcTag service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcTagProxy) GetTechList(
 	ctx context.Context,
 	nativeHandle int32,
@@ -351,9 +351,9 @@ func (p *NfcTagProxy) GetTechList(
 	return _result, nil
 }
 
-// IsNdef calls isNdef on the remote Binder endpoint.
+// IsNdef invokes isNdef on the Binder endpoint and processes its reply.
 //
-// Example: call IsNdef on the INfcTag service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcTagProxy) IsNdef(
 	ctx context.Context,
 	nativeHandle int32,
@@ -431,9 +431,9 @@ func (p *NfcTagProxy) IsNdef(
 	return _result, nil
 }
 
-// IsPresent calls isPresent on the remote Binder endpoint.
+// IsPresent invokes isPresent on the Binder endpoint and processes its reply.
 //
-// Example: call IsPresent on the INfcTag service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcTagProxy) IsPresent(
 	ctx context.Context,
 	nativeHandle int32,
@@ -511,9 +511,9 @@ func (p *NfcTagProxy) IsPresent(
 	return _result, nil
 }
 
-// Transceive calls transceive on the remote Binder endpoint.
+// Transceive invokes transceive on the Binder endpoint and processes its reply.
 //
-// Example: call Transceive on the INfcTag service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcTagProxy) Transceive(
 	ctx context.Context,
 	nativeHandle int32,
@@ -604,9 +604,9 @@ func (p *NfcTagProxy) Transceive(
 	return _result, nil
 }
 
-// NdefRead calls ndefRead on the remote Binder endpoint.
+// NdefRead invokes ndefRead on the Binder endpoint and processes its reply.
 //
-// Example: call NdefRead on the INfcTag service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcTagProxy) NdefRead(
 	ctx context.Context,
 	nativeHandle int32,
@@ -689,9 +689,9 @@ func (p *NfcTagProxy) NdefRead(
 	return _result, nil
 }
 
-// NdefWrite calls ndefWrite on the remote Binder endpoint.
+// NdefWrite invokes ndefWrite on the Binder endpoint and processes its reply.
 //
-// Example: call NdefWrite on the INfcTag service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcTagProxy) NdefWrite(
 	ctx context.Context,
 	nativeHandle int32,
@@ -779,9 +779,9 @@ func (p *NfcTagProxy) NdefWrite(
 	return _result, nil
 }
 
-// NdefMakeReadOnly calls ndefMakeReadOnly on the remote Binder endpoint.
+// NdefMakeReadOnly invokes ndefMakeReadOnly on the Binder endpoint and processes its reply.
 //
-// Example: call NdefMakeReadOnly on the INfcTag service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcTagProxy) NdefMakeReadOnly(
 	ctx context.Context,
 	nativeHandle int32,
@@ -859,9 +859,9 @@ func (p *NfcTagProxy) NdefMakeReadOnly(
 	return _result, nil
 }
 
-// NdefIsWritable calls ndefIsWritable on the remote Binder endpoint.
+// NdefIsWritable invokes ndefIsWritable on the Binder endpoint and processes its reply.
 //
-// Example: call NdefIsWritable on the INfcTag service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcTagProxy) NdefIsWritable(
 	ctx context.Context,
 	nativeHandle int32,
@@ -939,9 +939,9 @@ func (p *NfcTagProxy) NdefIsWritable(
 	return _result, nil
 }
 
-// FormatNdef calls formatNdef on the remote Binder endpoint.
+// FormatNdef invokes formatNdef on the Binder endpoint and processes its reply.
 //
-// Example: call FormatNdef on the INfcTag service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcTagProxy) FormatNdef(
 	ctx context.Context,
 	nativeHandle int32,
@@ -1023,9 +1023,9 @@ func (p *NfcTagProxy) FormatNdef(
 	return _result, nil
 }
 
-// Rediscover calls rediscover on the remote Binder endpoint.
+// Rediscover invokes rediscover on the Binder endpoint and processes its reply.
 //
-// Example: call Rediscover on the INfcTag service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcTagProxy) Rediscover(
 	ctx context.Context,
 	nativehandle int32,
@@ -1116,9 +1116,9 @@ func (p *NfcTagProxy) Rediscover(
 	return _result, nil
 }
 
-// SetTimeout calls setTimeout on the remote Binder endpoint.
+// SetTimeout invokes setTimeout on the Binder endpoint and processes its reply.
 //
-// Example: call SetTimeout on the INfcTag service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcTagProxy) SetTimeout(
 	ctx context.Context,
 	technology int32,
@@ -1200,9 +1200,9 @@ func (p *NfcTagProxy) SetTimeout(
 	return _result, nil
 }
 
-// GetTimeout calls getTimeout on the remote Binder endpoint.
+// GetTimeout invokes getTimeout on the Binder endpoint and processes its reply.
 //
-// Example: call GetTimeout on the INfcTag service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcTagProxy) GetTimeout(
 	ctx context.Context,
 	technology int32,
@@ -1280,9 +1280,9 @@ func (p *NfcTagProxy) GetTimeout(
 	return _result, nil
 }
 
-// ResetTimeouts calls resetTimeouts on the remote Binder endpoint.
+// ResetTimeouts invokes resetTimeouts on the Binder endpoint and processes its reply.
 //
-// Example: call ResetTimeouts on the INfcTag service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NfcTagProxy) ResetTimeouts(
 	ctx context.Context,
 ) (_err error) {
@@ -1351,9 +1351,9 @@ func (p *NfcTagProxy) ResetTimeouts(
 	return nil
 }
 
-// CanMakeReadOnly calls canMakeReadOnly on the remote Binder endpoint.
+// CanMakeReadOnly invokes canMakeReadOnly on the Binder endpoint and processes its reply.
 //
-// Example: call CanMakeReadOnly on the INfcTag service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcTagProxy) CanMakeReadOnly(
 	ctx context.Context,
 	ndefType int32,
@@ -1431,9 +1431,9 @@ func (p *NfcTagProxy) CanMakeReadOnly(
 	return _result, nil
 }
 
-// GetMaxTransceiveLength calls getMaxTransceiveLength on the remote Binder endpoint.
+// GetMaxTransceiveLength invokes getMaxTransceiveLength on the Binder endpoint and processes its reply.
 //
-// Example: call GetMaxTransceiveLength on the INfcTag service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcTagProxy) GetMaxTransceiveLength(
 	ctx context.Context,
 	technology int32,
@@ -1511,9 +1511,9 @@ func (p *NfcTagProxy) GetMaxTransceiveLength(
 	return _result, nil
 }
 
-// GetExtendedLengthApdusSupported calls getExtendedLengthApdusSupported on the remote Binder endpoint.
+// GetExtendedLengthApdusSupported invokes getExtendedLengthApdusSupported on the Binder endpoint and processes its reply.
 //
-// Example: call GetExtendedLengthApdusSupported on the INfcTag service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcTagProxy) GetExtendedLengthApdusSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1587,9 +1587,9 @@ func (p *NfcTagProxy) GetExtendedLengthApdusSupported(
 	return _result, nil
 }
 
-// IsTagUpToDate calls isTagUpToDate on the remote Binder endpoint.
+// IsTagUpToDate invokes isTagUpToDate on the Binder endpoint and processes its reply.
 //
-// Example: call IsTagUpToDate on the INfcTag service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcTagProxy) IsTagUpToDate(
 	ctx context.Context,
 	cookie int64,

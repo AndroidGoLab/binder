@@ -49,9 +49,9 @@ func (p *AccessibilityManagerClientProxy) AsBinder() binder.IBinder {
 
 var _ IAccessibilityManagerClient = (*AccessibilityManagerClientProxy)(nil)
 
-// SetState calls setState on the remote Binder endpoint.
+// SetState invokes setState on the Binder endpoint without a service reply.
 //
-// Example: call SetState on the IAccessibilityManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityManagerClientProxy) SetState(
 	ctx context.Context,
 	stateFlags int32,
@@ -113,9 +113,9 @@ func (p *AccessibilityManagerClientProxy) SetState(
 	return _err
 }
 
-// NotifyServicesStateChanged calls notifyServicesStateChanged on the remote Binder endpoint.
+// NotifyServicesStateChanged invokes notifyServicesStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call NotifyServicesStateChanged on the IAccessibilityManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityManagerClientProxy) NotifyServicesStateChanged(
 	ctx context.Context,
 	updatedUiTimeout int64,
@@ -177,9 +177,9 @@ func (p *AccessibilityManagerClientProxy) NotifyServicesStateChanged(
 	return _err
 }
 
-// SetRelevantEventTypes calls setRelevantEventTypes on the remote Binder endpoint.
+// SetRelevantEventTypes invokes setRelevantEventTypes on the Binder endpoint without a service reply.
 //
-// Example: call SetRelevantEventTypes on the IAccessibilityManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityManagerClientProxy) SetRelevantEventTypes(
 	ctx context.Context,
 	eventTypes int32,
@@ -241,9 +241,9 @@ func (p *AccessibilityManagerClientProxy) SetRelevantEventTypes(
 	return _err
 }
 
-// SetFocusAppearance calls setFocusAppearance on the remote Binder endpoint.
+// SetFocusAppearance invokes setFocusAppearance on the Binder endpoint without a service reply.
 //
-// Example: call SetFocusAppearance on the IAccessibilityManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityManagerClientProxy) SetFocusAppearance(
 	ctx context.Context,
 	strokeWidth int32,

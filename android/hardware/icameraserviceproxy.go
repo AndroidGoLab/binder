@@ -52,9 +52,9 @@ func (p *CameraServiceProxyProxy) AsBinder() binder.IBinder {
 
 var _ ICameraServiceProxy = (*CameraServiceProxyProxy)(nil)
 
-// PingForUserUpdate calls pingForUserUpdate on the remote Binder endpoint.
+// PingForUserUpdate invokes pingForUserUpdate on the Binder endpoint without a service reply.
 //
-// Example: call PingForUserUpdate on the ICameraServiceProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CameraServiceProxyProxy) PingForUserUpdate(
 	ctx context.Context,
 ) (_err error) {
@@ -112,9 +112,9 @@ func (p *CameraServiceProxyProxy) PingForUserUpdate(
 	return _err
 }
 
-// NotifyCameraState calls notifyCameraState on the remote Binder endpoint.
+// NotifyCameraState invokes notifyCameraState on the Binder endpoint without a service reply.
 //
-// Example: call NotifyCameraState on the ICameraServiceProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CameraServiceProxyProxy) NotifyCameraState(
 	ctx context.Context,
 	cameraSessionStats CameraSessionStats,
@@ -182,9 +182,9 @@ func (p *CameraServiceProxyProxy) NotifyCameraState(
 	return _err
 }
 
-// GetRotateAndCropOverride calls getRotateAndCropOverride on the remote Binder endpoint.
+// GetRotateAndCropOverride invokes getRotateAndCropOverride on the Binder endpoint and processes its reply.
 //
-// Example: call GetRotateAndCropOverride on the ICameraServiceProxy service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraServiceProxyProxy) GetRotateAndCropOverride(
 	ctx context.Context,
 	packageName string,
@@ -270,9 +270,9 @@ func (p *CameraServiceProxyProxy) GetRotateAndCropOverride(
 	return _result, nil
 }
 
-// GetAutoframingOverride calls getAutoframingOverride on the remote Binder endpoint.
+// GetAutoframingOverride invokes getAutoframingOverride on the Binder endpoint and processes its reply.
 //
-// Example: call GetAutoframingOverride on the ICameraServiceProxy service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraServiceProxyProxy) GetAutoframingOverride(
 	ctx context.Context,
 	packageName string,
@@ -350,9 +350,9 @@ func (p *CameraServiceProxyProxy) GetAutoframingOverride(
 	return _result, nil
 }
 
-// IsCameraDisabled calls isCameraDisabled on the remote Binder endpoint.
+// IsCameraDisabled invokes isCameraDisabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsCameraDisabled on the ICameraServiceProxy service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraServiceProxyProxy) IsCameraDisabled(
 	ctx context.Context,
 ) (_result bool, _err error) {

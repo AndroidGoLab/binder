@@ -44,9 +44,9 @@ func (p *SipTransportProxy) AsBinder() binder.IBinder {
 
 var _ ISipTransport = (*SipTransportProxy)(nil)
 
-// CreateSipDelegate calls createSipDelegate on the remote Binder endpoint.
+// CreateSipDelegate invokes createSipDelegate on the Binder endpoint without a service reply.
 //
-// Example: call CreateSipDelegate on the ISipTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SipTransportProxy) CreateSipDelegate(
 	ctx context.Context,
 	subId int32,
@@ -134,9 +134,9 @@ func (p *SipTransportProxy) CreateSipDelegate(
 	return _err
 }
 
-// DestroySipDelegate calls destroySipDelegate on the remote Binder endpoint.
+// DestroySipDelegate invokes destroySipDelegate on the Binder endpoint without a service reply.
 //
-// Example: call DestroySipDelegate on the ISipTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SipTransportProxy) DestroySipDelegate(
 	ctx context.Context,
 	delegate ISipDelegate,

@@ -62,9 +62,9 @@ func (p *ComposerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IComposerCallback = (*ComposerCallbackProxy)(nil)
 
-// OnHotplug calls onHotplug on the remote Binder endpoint.
+// OnHotplug invokes onHotplug on the Binder endpoint and processes its reply.
 //
-// Example: call OnHotplug on the IComposerCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComposerCallbackProxy) OnHotplug(
 	ctx context.Context,
 	display int64,
@@ -141,9 +141,9 @@ func (p *ComposerCallbackProxy) OnHotplug(
 	return nil
 }
 
-// OnRefresh calls onRefresh on the remote Binder endpoint.
+// OnRefresh invokes onRefresh on the Binder endpoint without a service reply.
 //
-// Example: call OnRefresh on the IComposerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ComposerCallbackProxy) OnRefresh(
 	ctx context.Context,
 	display int64,
@@ -205,9 +205,9 @@ func (p *ComposerCallbackProxy) OnRefresh(
 	return _err
 }
 
-// OnSeamlessPossible calls onSeamlessPossible on the remote Binder endpoint.
+// OnSeamlessPossible invokes onSeamlessPossible on the Binder endpoint without a service reply.
 //
-// Example: call OnSeamlessPossible on the IComposerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ComposerCallbackProxy) OnSeamlessPossible(
 	ctx context.Context,
 	display int64,
@@ -269,9 +269,9 @@ func (p *ComposerCallbackProxy) OnSeamlessPossible(
 	return _err
 }
 
-// OnVsync calls onVsync on the remote Binder endpoint.
+// OnVsync invokes onVsync on the Binder endpoint without a service reply.
 //
-// Example: call OnVsync on the IComposerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ComposerCallbackProxy) OnVsync(
 	ctx context.Context,
 	display int64,
@@ -341,9 +341,9 @@ func (p *ComposerCallbackProxy) OnVsync(
 	return _err
 }
 
-// OnVsyncPeriodTimingChanged calls onVsyncPeriodTimingChanged on the remote Binder endpoint.
+// OnVsyncPeriodTimingChanged invokes onVsyncPeriodTimingChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnVsyncPeriodTimingChanged on the IComposerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ComposerCallbackProxy) OnVsyncPeriodTimingChanged(
 	ctx context.Context,
 	display int64,
@@ -415,9 +415,9 @@ func (p *ComposerCallbackProxy) OnVsyncPeriodTimingChanged(
 	return _err
 }
 
-// OnVsyncIdle calls onVsyncIdle on the remote Binder endpoint.
+// OnVsyncIdle invokes onVsyncIdle on the Binder endpoint without a service reply.
 //
-// Example: call OnVsyncIdle on the IComposerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ComposerCallbackProxy) OnVsyncIdle(
 	ctx context.Context,
 	display int64,
@@ -479,9 +479,9 @@ func (p *ComposerCallbackProxy) OnVsyncIdle(
 	return _err
 }
 
-// OnRefreshRateChangedDebug calls onRefreshRateChangedDebug on the remote Binder endpoint.
+// OnRefreshRateChangedDebug invokes onRefreshRateChangedDebug on the Binder endpoint without a service reply.
 //
-// Example: call OnRefreshRateChangedDebug on the IComposerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ComposerCallbackProxy) OnRefreshRateChangedDebug(
 	ctx context.Context,
 	data RefreshRateChangedDebugData,
@@ -549,9 +549,9 @@ func (p *ComposerCallbackProxy) OnRefreshRateChangedDebug(
 	return _err
 }
 
-// OnHotplugEvent calls onHotplugEvent on the remote Binder endpoint.
+// OnHotplugEvent invokes onHotplugEvent on the Binder endpoint and processes its reply.
 //
-// Example: call OnHotplugEvent on the IComposerCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComposerCallbackProxy) OnHotplugEvent(
 	ctx context.Context,
 	display int64,

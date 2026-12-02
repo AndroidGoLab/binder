@@ -136,9 +136,9 @@ func (p *TunerResourceManagerProxy) AsBinder() binder.IBinder {
 
 var _ ITunerResourceManager = (*TunerResourceManagerProxy)(nil)
 
-// RegisterClientProfile calls registerClientProfile on the remote Binder endpoint.
+// RegisterClientProfile invokes registerClientProfile on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterClientProfile on the ITunerResourceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerResourceManagerProxy) RegisterClientProfile(
 	ctx context.Context,
 	profile ResourceClientProfile,
@@ -281,9 +281,9 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 	return _outClientId, nil
 }
 
-// UnregisterClientProfile calls unregisterClientProfile on the remote Binder endpoint.
+// UnregisterClientProfile invokes unregisterClientProfile on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterClientProfile on the ITunerResourceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerResourceManagerProxy) UnregisterClientProfile(
 	ctx context.Context,
 	clientId int32,
@@ -356,9 +356,9 @@ func (p *TunerResourceManagerProxy) UnregisterClientProfile(
 	return nil
 }
 
-// UpdateClientPriority calls updateClientPriority on the remote Binder endpoint.
+// UpdateClientPriority invokes updateClientPriority on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateClientPriority on the ITunerResourceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerResourceManagerProxy) UpdateClientPriority(
 	ctx context.Context,
 	clientId int32,
@@ -444,9 +444,9 @@ func (p *TunerResourceManagerProxy) UpdateClientPriority(
 	return _result, nil
 }
 
-// HasUnusedFrontend calls hasUnusedFrontend on the remote Binder endpoint.
+// HasUnusedFrontend invokes hasUnusedFrontend on the Binder endpoint and processes its reply.
 //
-// Example: call HasUnusedFrontend on the ITunerResourceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerResourceManagerProxy) HasUnusedFrontend(
 	ctx context.Context,
 	frontendType int32,
@@ -524,9 +524,9 @@ func (p *TunerResourceManagerProxy) HasUnusedFrontend(
 	return _result, nil
 }
 
-// IsLowestPriority calls isLowestPriority on the remote Binder endpoint.
+// IsLowestPriority invokes isLowestPriority on the Binder endpoint and processes its reply.
 //
-// Example: call IsLowestPriority on the ITunerResourceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerResourceManagerProxy) IsLowestPriority(
 	ctx context.Context,
 	clientId int32,
@@ -608,9 +608,9 @@ func (p *TunerResourceManagerProxy) IsLowestPriority(
 	return _result, nil
 }
 
-// SetFrontendInfoList calls setFrontendInfoList on the remote Binder endpoint.
+// SetFrontendInfoList invokes setFrontendInfoList on the Binder endpoint and processes its reply.
 //
-// Example: call SetFrontendInfoList on the ITunerResourceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerResourceManagerProxy) SetFrontendInfoList(
 	ctx context.Context,
 	infos []TunerFrontendInfo,
@@ -703,9 +703,9 @@ func (p *TunerResourceManagerProxy) SetFrontendInfoList(
 	return nil
 }
 
-// UpdateCasInfo calls updateCasInfo on the remote Binder endpoint.
+// UpdateCasInfo invokes updateCasInfo on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateCasInfo on the ITunerResourceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerResourceManagerProxy) UpdateCasInfo(
 	ctx context.Context,
 	casSystemId int32,
@@ -782,9 +782,9 @@ func (p *TunerResourceManagerProxy) UpdateCasInfo(
 	return nil
 }
 
-// SetDemuxInfoList calls setDemuxInfoList on the remote Binder endpoint.
+// SetDemuxInfoList invokes setDemuxInfoList on the Binder endpoint and processes its reply.
 //
-// Example: call SetDemuxInfoList on the ITunerResourceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerResourceManagerProxy) SetDemuxInfoList(
 	ctx context.Context,
 	infos []TunerDemuxInfo,
@@ -877,9 +877,9 @@ func (p *TunerResourceManagerProxy) SetDemuxInfoList(
 	return nil
 }
 
-// SetLnbInfoList calls setLnbInfoList on the remote Binder endpoint.
+// SetLnbInfoList invokes setLnbInfoList on the Binder endpoint and processes its reply.
 //
-// Example: call SetLnbInfoList on the ITunerResourceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerResourceManagerProxy) SetLnbInfoList(
 	ctx context.Context,
 	lnbIds []int32,
@@ -966,9 +966,9 @@ func (p *TunerResourceManagerProxy) SetLnbInfoList(
 	return nil
 }
 
-// RequestFrontend calls requestFrontend on the remote Binder endpoint.
+// RequestFrontend invokes requestFrontend on the Binder endpoint and processes its reply.
 //
-// Example: call RequestFrontend on the ITunerResourceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerResourceManagerProxy) RequestFrontend(
 	ctx context.Context,
 	request TunerFrontendRequest,
@@ -1100,9 +1100,9 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 	return _result, _outFrontendHandle, nil
 }
 
-// SetMaxNumberOfFrontends calls setMaxNumberOfFrontends on the remote Binder endpoint.
+// SetMaxNumberOfFrontends invokes setMaxNumberOfFrontends on the Binder endpoint and processes its reply.
 //
-// Example: call SetMaxNumberOfFrontends on the ITunerResourceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerResourceManagerProxy) SetMaxNumberOfFrontends(
 	ctx context.Context,
 	frontendType int32,
@@ -1184,9 +1184,9 @@ func (p *TunerResourceManagerProxy) SetMaxNumberOfFrontends(
 	return _result, nil
 }
 
-// GetMaxNumberOfFrontends calls getMaxNumberOfFrontends on the remote Binder endpoint.
+// GetMaxNumberOfFrontends invokes getMaxNumberOfFrontends on the Binder endpoint and processes its reply.
 //
-// Example: call GetMaxNumberOfFrontends on the ITunerResourceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerResourceManagerProxy) GetMaxNumberOfFrontends(
 	ctx context.Context,
 	frontendType int32,
@@ -1264,9 +1264,9 @@ func (p *TunerResourceManagerProxy) GetMaxNumberOfFrontends(
 	return _result, nil
 }
 
-// ShareFrontend calls shareFrontend on the remote Binder endpoint.
+// ShareFrontend invokes shareFrontend on the Binder endpoint and processes its reply.
 //
-// Example: call ShareFrontend on the ITunerResourceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerResourceManagerProxy) ShareFrontend(
 	ctx context.Context,
 	selfClientId int32,
@@ -1343,9 +1343,9 @@ func (p *TunerResourceManagerProxy) ShareFrontend(
 	return nil
 }
 
-// TransferOwner calls transferOwner on the remote Binder endpoint.
+// TransferOwner invokes transferOwner on the Binder endpoint and processes its reply.
 //
-// Example: call TransferOwner on the ITunerResourceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerResourceManagerProxy) TransferOwner(
 	ctx context.Context,
 	resourceType int32,
@@ -1431,9 +1431,9 @@ func (p *TunerResourceManagerProxy) TransferOwner(
 	return _result, nil
 }
 
-// RequestDemux calls requestDemux on the remote Binder endpoint.
+// RequestDemux invokes requestDemux on the Binder endpoint and processes its reply.
 //
-// Example: call RequestDemux on the ITunerResourceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerResourceManagerProxy) RequestDemux(
 	ctx context.Context,
 	request TunerDemuxRequest,
@@ -1565,9 +1565,9 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 	return _result, _outDemuxHandle, nil
 }
 
-// RequestDescrambler calls requestDescrambler on the remote Binder endpoint.
+// RequestDescrambler invokes requestDescrambler on the Binder endpoint and processes its reply.
 //
-// Example: call RequestDescrambler on the ITunerResourceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerResourceManagerProxy) RequestDescrambler(
 	ctx context.Context,
 	request TunerDescramblerRequest,
@@ -1699,9 +1699,9 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 	return _result, _outDescramblerHandle, nil
 }
 
-// RequestCasSession calls requestCasSession on the remote Binder endpoint.
+// RequestCasSession invokes requestCasSession on the Binder endpoint and processes its reply.
 //
-// Example: call RequestCasSession on the ITunerResourceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerResourceManagerProxy) RequestCasSession(
 	ctx context.Context,
 	request CasSessionRequest,
@@ -1833,9 +1833,9 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 	return _result, _outCasSessionHandle, nil
 }
 
-// RequestCiCam calls requestCiCam on the remote Binder endpoint.
+// RequestCiCam invokes requestCiCam on the Binder endpoint and processes its reply.
 //
-// Example: call RequestCiCam on the ITunerResourceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerResourceManagerProxy) RequestCiCam(
 	ctx context.Context,
 	request TunerCiCamRequest,
@@ -1967,9 +1967,9 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 	return _result, _outCiCamHandle, nil
 }
 
-// RequestLnb calls requestLnb on the remote Binder endpoint.
+// RequestLnb invokes requestLnb on the Binder endpoint and processes its reply.
 //
-// Example: call RequestLnb on the ITunerResourceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerResourceManagerProxy) RequestLnb(
 	ctx context.Context,
 	request TunerLnbRequest,
@@ -2101,9 +2101,9 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 	return _result, _outLnbHandle, nil
 }
 
-// ReleaseFrontend calls releaseFrontend on the remote Binder endpoint.
+// ReleaseFrontend invokes releaseFrontend on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseFrontend on the ITunerResourceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerResourceManagerProxy) ReleaseFrontend(
 	ctx context.Context,
 	frontendHandle int32,
@@ -2180,9 +2180,9 @@ func (p *TunerResourceManagerProxy) ReleaseFrontend(
 	return nil
 }
 
-// ReleaseDemux calls releaseDemux on the remote Binder endpoint.
+// ReleaseDemux invokes releaseDemux on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseDemux on the ITunerResourceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerResourceManagerProxy) ReleaseDemux(
 	ctx context.Context,
 	demuxHandle int32,
@@ -2259,9 +2259,9 @@ func (p *TunerResourceManagerProxy) ReleaseDemux(
 	return nil
 }
 
-// ReleaseDescrambler calls releaseDescrambler on the remote Binder endpoint.
+// ReleaseDescrambler invokes releaseDescrambler on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseDescrambler on the ITunerResourceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerResourceManagerProxy) ReleaseDescrambler(
 	ctx context.Context,
 	descramblerHandle int32,
@@ -2338,9 +2338,9 @@ func (p *TunerResourceManagerProxy) ReleaseDescrambler(
 	return nil
 }
 
-// ReleaseCasSession calls releaseCasSession on the remote Binder endpoint.
+// ReleaseCasSession invokes releaseCasSession on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseCasSession on the ITunerResourceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerResourceManagerProxy) ReleaseCasSession(
 	ctx context.Context,
 	casSessionHandle int32,
@@ -2417,9 +2417,9 @@ func (p *TunerResourceManagerProxy) ReleaseCasSession(
 	return nil
 }
 
-// ReleaseCiCam calls releaseCiCam on the remote Binder endpoint.
+// ReleaseCiCam invokes releaseCiCam on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseCiCam on the ITunerResourceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerResourceManagerProxy) ReleaseCiCam(
 	ctx context.Context,
 	ciCamHandle int32,
@@ -2496,9 +2496,9 @@ func (p *TunerResourceManagerProxy) ReleaseCiCam(
 	return nil
 }
 
-// ReleaseLnb calls releaseLnb on the remote Binder endpoint.
+// ReleaseLnb invokes releaseLnb on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseLnb on the ITunerResourceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerResourceManagerProxy) ReleaseLnb(
 	ctx context.Context,
 	lnbHandle int32,
@@ -2575,9 +2575,9 @@ func (p *TunerResourceManagerProxy) ReleaseLnb(
 	return nil
 }
 
-// IsHigherPriority calls isHigherPriority on the remote Binder endpoint.
+// IsHigherPriority invokes isHigherPriority on the Binder endpoint and processes its reply.
 //
-// Example: call IsHigherPriority on the ITunerResourceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerResourceManagerProxy) IsHigherPriority(
 	ctx context.Context,
 	challengerProfile ResourceClientProfile,
@@ -2671,9 +2671,9 @@ func (p *TunerResourceManagerProxy) IsHigherPriority(
 	return _result, nil
 }
 
-// StoreResourceMap calls storeResourceMap on the remote Binder endpoint.
+// StoreResourceMap invokes storeResourceMap on the Binder endpoint and processes its reply.
 //
-// Example: call StoreResourceMap on the ITunerResourceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerResourceManagerProxy) StoreResourceMap(
 	ctx context.Context,
 	resourceType int32,
@@ -2746,9 +2746,9 @@ func (p *TunerResourceManagerProxy) StoreResourceMap(
 	return nil
 }
 
-// ClearResourceMap calls clearResourceMap on the remote Binder endpoint.
+// ClearResourceMap invokes clearResourceMap on the Binder endpoint and processes its reply.
 //
-// Example: call ClearResourceMap on the ITunerResourceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerResourceManagerProxy) ClearResourceMap(
 	ctx context.Context,
 	resourceType int32,
@@ -2821,9 +2821,9 @@ func (p *TunerResourceManagerProxy) ClearResourceMap(
 	return nil
 }
 
-// RestoreResourceMap calls restoreResourceMap on the remote Binder endpoint.
+// RestoreResourceMap invokes restoreResourceMap on the Binder endpoint and processes its reply.
 //
-// Example: call RestoreResourceMap on the ITunerResourceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerResourceManagerProxy) RestoreResourceMap(
 	ctx context.Context,
 	resourceType int32,
@@ -2896,9 +2896,9 @@ func (p *TunerResourceManagerProxy) RestoreResourceMap(
 	return nil
 }
 
-// AcquireLock calls acquireLock on the remote Binder endpoint.
+// AcquireLock invokes acquireLock on the Binder endpoint and processes its reply.
 //
-// Example: call AcquireLock on the ITunerResourceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerResourceManagerProxy) AcquireLock(
 	ctx context.Context,
 	clientId int32,
@@ -2980,9 +2980,9 @@ func (p *TunerResourceManagerProxy) AcquireLock(
 	return _result, nil
 }
 
-// ReleaseLock calls releaseLock on the remote Binder endpoint.
+// ReleaseLock invokes releaseLock on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseLock on the ITunerResourceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerResourceManagerProxy) ReleaseLock(
 	ctx context.Context,
 	clientId int32,
@@ -3060,9 +3060,9 @@ func (p *TunerResourceManagerProxy) ReleaseLock(
 	return _result, nil
 }
 
-// GetClientPriority calls getClientPriority on the remote Binder endpoint.
+// GetClientPriority invokes getClientPriority on the Binder endpoint and processes its reply.
 //
-// Example: call GetClientPriority on the ITunerResourceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerResourceManagerProxy) GetClientPriority(
 	ctx context.Context,
 	useCase int32,
@@ -3144,9 +3144,9 @@ func (p *TunerResourceManagerProxy) GetClientPriority(
 	return _result, nil
 }
 
-// GetConfigPriority calls getConfigPriority on the remote Binder endpoint.
+// GetConfigPriority invokes getConfigPriority on the Binder endpoint and processes its reply.
 //
-// Example: call GetConfigPriority on the ITunerResourceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerResourceManagerProxy) GetConfigPriority(
 	ctx context.Context,
 	useCase int32,

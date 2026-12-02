@@ -44,9 +44,9 @@ func (p *SpatializerHeadTrackingCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISpatializerHeadTrackingCallback = (*SpatializerHeadTrackingCallbackProxy)(nil)
 
-// OnHeadTrackingModeChanged calls onHeadTrackingModeChanged on the remote Binder endpoint.
+// OnHeadTrackingModeChanged invokes onHeadTrackingModeChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnHeadTrackingModeChanged on the ISpatializerHeadTrackingCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SpatializerHeadTrackingCallbackProxy) OnHeadTrackingModeChanged(
 	ctx context.Context,
 	mode common.HeadTrackingMode,
@@ -108,9 +108,9 @@ func (p *SpatializerHeadTrackingCallbackProxy) OnHeadTrackingModeChanged(
 	return _err
 }
 
-// OnHeadToSoundStagePoseUpdated calls onHeadToSoundStagePoseUpdated on the remote Binder endpoint.
+// OnHeadToSoundStagePoseUpdated invokes onHeadToSoundStagePoseUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnHeadToSoundStagePoseUpdated on the ISpatializerHeadTrackingCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SpatializerHeadTrackingCallbackProxy) OnHeadToSoundStagePoseUpdated(
 	ctx context.Context,
 	headToStage []float32,

@@ -70,9 +70,9 @@ func (p *SapCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISapCallback = (*SapCallbackProxy)(nil)
 
-// ApduResponse calls apduResponse on the remote Binder endpoint.
+// ApduResponse invokes apduResponse on the Binder endpoint without a service reply.
 //
-// Example: call ApduResponse on the ISapCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SapCallbackProxy) ApduResponse(
 	ctx context.Context,
 	serial int32,
@@ -150,9 +150,9 @@ func (p *SapCallbackProxy) ApduResponse(
 	return _err
 }
 
-// ConnectResponse calls connectResponse on the remote Binder endpoint.
+// ConnectResponse invokes connectResponse on the Binder endpoint without a service reply.
 //
-// Example: call ConnectResponse on the ISapCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SapCallbackProxy) ConnectResponse(
 	ctx context.Context,
 	serial int32,
@@ -222,9 +222,9 @@ func (p *SapCallbackProxy) ConnectResponse(
 	return _err
 }
 
-// DisconnectIndication calls disconnectIndication on the remote Binder endpoint.
+// DisconnectIndication invokes disconnectIndication on the Binder endpoint without a service reply.
 //
-// Example: call DisconnectIndication on the ISapCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SapCallbackProxy) DisconnectIndication(
 	ctx context.Context,
 	serial int32,
@@ -290,9 +290,9 @@ func (p *SapCallbackProxy) DisconnectIndication(
 	return _err
 }
 
-// DisconnectResponse calls disconnectResponse on the remote Binder endpoint.
+// DisconnectResponse invokes disconnectResponse on the Binder endpoint without a service reply.
 //
-// Example: call DisconnectResponse on the ISapCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SapCallbackProxy) DisconnectResponse(
 	ctx context.Context,
 	serial int32,
@@ -354,9 +354,9 @@ func (p *SapCallbackProxy) DisconnectResponse(
 	return _err
 }
 
-// ErrorResponse calls errorResponse on the remote Binder endpoint.
+// ErrorResponse invokes errorResponse on the Binder endpoint without a service reply.
 //
-// Example: call ErrorResponse on the ISapCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SapCallbackProxy) ErrorResponse(
 	ctx context.Context,
 	serial int32,
@@ -418,9 +418,9 @@ func (p *SapCallbackProxy) ErrorResponse(
 	return _err
 }
 
-// PowerResponse calls powerResponse on the remote Binder endpoint.
+// PowerResponse invokes powerResponse on the Binder endpoint without a service reply.
 //
-// Example: call PowerResponse on the ISapCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SapCallbackProxy) PowerResponse(
 	ctx context.Context,
 	serial int32,
@@ -486,9 +486,9 @@ func (p *SapCallbackProxy) PowerResponse(
 	return _err
 }
 
-// ResetSimResponse calls resetSimResponse on the remote Binder endpoint.
+// ResetSimResponse invokes resetSimResponse on the Binder endpoint without a service reply.
 //
-// Example: call ResetSimResponse on the ISapCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SapCallbackProxy) ResetSimResponse(
 	ctx context.Context,
 	serial int32,
@@ -554,9 +554,9 @@ func (p *SapCallbackProxy) ResetSimResponse(
 	return _err
 }
 
-// StatusIndication calls statusIndication on the remote Binder endpoint.
+// StatusIndication invokes statusIndication on the Binder endpoint without a service reply.
 //
-// Example: call StatusIndication on the ISapCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SapCallbackProxy) StatusIndication(
 	ctx context.Context,
 	serial int32,
@@ -622,9 +622,9 @@ func (p *SapCallbackProxy) StatusIndication(
 	return _err
 }
 
-// TransferAtrResponse calls transferAtrResponse on the remote Binder endpoint.
+// TransferAtrResponse invokes transferAtrResponse on the Binder endpoint without a service reply.
 //
-// Example: call TransferAtrResponse on the ISapCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SapCallbackProxy) TransferAtrResponse(
 	ctx context.Context,
 	serial int32,
@@ -702,9 +702,9 @@ func (p *SapCallbackProxy) TransferAtrResponse(
 	return _err
 }
 
-// TransferCardReaderStatusResponse calls transferCardReaderStatusResponse on the remote Binder endpoint.
+// TransferCardReaderStatusResponse invokes transferCardReaderStatusResponse on the Binder endpoint without a service reply.
 //
-// Example: call TransferCardReaderStatusResponse on the ISapCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SapCallbackProxy) TransferCardReaderStatusResponse(
 	ctx context.Context,
 	serial int32,
@@ -774,9 +774,9 @@ func (p *SapCallbackProxy) TransferCardReaderStatusResponse(
 	return _err
 }
 
-// TransferProtocolResponse calls transferProtocolResponse on the remote Binder endpoint.
+// TransferProtocolResponse invokes transferProtocolResponse on the Binder endpoint without a service reply.
 //
-// Example: call TransferProtocolResponse on the ISapCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SapCallbackProxy) TransferProtocolResponse(
 	ctx context.Context,
 	serial int32,

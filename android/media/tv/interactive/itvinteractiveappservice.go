@@ -57,9 +57,9 @@ func (p *TvInteractiveAppServiceProxy) AsBinder() binder.IBinder {
 
 var _ ITvInteractiveAppService = (*TvInteractiveAppServiceProxy)(nil)
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint without a service reply.
 //
-// Example: call RegisterCallback on the ITvInteractiveAppService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppServiceProxy) RegisterCallback(
 	ctx context.Context,
 	callback ITvInteractiveAppServiceCallback,
@@ -125,9 +125,9 @@ func (p *TvInteractiveAppServiceProxy) RegisterCallback(
 	return _err
 }
 
-// UnregisterCallback calls unregisterCallback on the remote Binder endpoint.
+// UnregisterCallback invokes unregisterCallback on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterCallback on the ITvInteractiveAppService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppServiceProxy) UnregisterCallback(
 	ctx context.Context,
 	callback ITvInteractiveAppServiceCallback,
@@ -193,9 +193,9 @@ func (p *TvInteractiveAppServiceProxy) UnregisterCallback(
 	return _err
 }
 
-// CreateSession calls createSession on the remote Binder endpoint.
+// CreateSession invokes createSession on the Binder endpoint without a service reply.
 //
-// Example: call CreateSession on the ITvInteractiveAppService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppServiceProxy) CreateSession(
 	ctx context.Context,
 	channel view.InputChannel,
@@ -279,9 +279,9 @@ func (p *TvInteractiveAppServiceProxy) CreateSession(
 	return _err
 }
 
-// RegisterAppLinkInfo calls registerAppLinkInfo on the remote Binder endpoint.
+// RegisterAppLinkInfo invokes registerAppLinkInfo on the Binder endpoint without a service reply.
 //
-// Example: call RegisterAppLinkInfo on the ITvInteractiveAppService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppServiceProxy) RegisterAppLinkInfo(
 	ctx context.Context,
 	info AppLinkInfo,
@@ -349,9 +349,9 @@ func (p *TvInteractiveAppServiceProxy) RegisterAppLinkInfo(
 	return _err
 }
 
-// UnregisterAppLinkInfo calls unregisterAppLinkInfo on the remote Binder endpoint.
+// UnregisterAppLinkInfo invokes unregisterAppLinkInfo on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterAppLinkInfo on the ITvInteractiveAppService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppServiceProxy) UnregisterAppLinkInfo(
 	ctx context.Context,
 	info AppLinkInfo,
@@ -419,9 +419,9 @@ func (p *TvInteractiveAppServiceProxy) UnregisterAppLinkInfo(
 	return _err
 }
 
-// SendAppLinkCommand calls sendAppLinkCommand on the remote Binder endpoint.
+// SendAppLinkCommand invokes sendAppLinkCommand on the Binder endpoint without a service reply.
 //
-// Example: call SendAppLinkCommand on the ITvInteractiveAppService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppServiceProxy) SendAppLinkCommand(
 	ctx context.Context,
 	command os.Bundle,

@@ -45,9 +45,9 @@ func (p *TranslationDirectManagerProxy) AsBinder() binder.IBinder {
 
 var _ ITranslationDirectManager = (*TranslationDirectManagerProxy)(nil)
 
-// OnTranslationRequest calls onTranslationRequest on the remote Binder endpoint.
+// OnTranslationRequest invokes onTranslationRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnTranslationRequest on the ITranslationDirectManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranslationDirectManagerProxy) OnTranslationRequest(
 	ctx context.Context,
 	request TranslationRequest,
@@ -135,9 +135,9 @@ func (p *TranslationDirectManagerProxy) OnTranslationRequest(
 	return _err
 }
 
-// OnFinishTranslationSession calls onFinishTranslationSession on the remote Binder endpoint.
+// OnFinishTranslationSession invokes onFinishTranslationSession on the Binder endpoint without a service reply.
 //
-// Example: call OnFinishTranslationSession on the ITranslationDirectManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranslationDirectManagerProxy) OnFinishTranslationSession(
 	ctx context.Context,
 	sessionId int32,

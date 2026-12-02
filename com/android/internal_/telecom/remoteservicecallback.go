@@ -44,9 +44,9 @@ func (p *RemoteServiceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ RemoteServiceCallback = (*RemoteServiceCallbackProxy)(nil)
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the RemoteServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteServiceCallbackProxy) OnError(
 	ctx context.Context,
 ) (_err error) {
@@ -104,9 +104,9 @@ func (p *RemoteServiceCallbackProxy) OnError(
 	return _err
 }
 
-// OnResult calls onResult on the remote Binder endpoint.
+// OnResult invokes onResult on the Binder endpoint without a service reply.
 //
-// Example: call OnResult on the RemoteServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteServiceCallbackProxy) OnResult(
 	ctx context.Context,
 	components []content.ComponentName,

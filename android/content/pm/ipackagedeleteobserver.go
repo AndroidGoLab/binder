@@ -40,9 +40,9 @@ func (p *PackageDeleteObserverProxy) AsBinder() binder.IBinder {
 
 var _ IPackageDeleteObserver = (*PackageDeleteObserverProxy)(nil)
 
-// PackageDeleted calls packageDeleted on the remote Binder endpoint.
+// PackageDeleted invokes packageDeleted on the Binder endpoint without a service reply.
 //
-// Example: call PackageDeleted on the IPackageDeleteObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PackageDeleteObserverProxy) PackageDeleted(
 	ctx context.Context,
 	packageName string,

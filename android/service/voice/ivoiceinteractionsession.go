@@ -72,9 +72,9 @@ func (p *VoiceInteractionSessionProxy) AsBinder() binder.IBinder {
 
 var _ IVoiceInteractionSession = (*VoiceInteractionSessionProxy)(nil)
 
-// Show calls show on the remote Binder endpoint.
+// Show invokes show on the Binder endpoint without a service reply.
 //
-// Example: call Show on the IVoiceInteractionSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionSessionProxy) Show(
 	ctx context.Context,
 	sessionArgs os.Bundle,
@@ -154,9 +154,9 @@ func (p *VoiceInteractionSessionProxy) Show(
 	return _err
 }
 
-// Hide calls hide on the remote Binder endpoint.
+// Hide invokes hide on the Binder endpoint without a service reply.
 //
-// Example: call Hide on the IVoiceInteractionSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionSessionProxy) Hide(
 	ctx context.Context,
 ) (_err error) {
@@ -214,9 +214,9 @@ func (p *VoiceInteractionSessionProxy) Hide(
 	return _err
 }
 
-// HandleAssist calls handleAssist on the remote Binder endpoint.
+// HandleAssist invokes handleAssist on the Binder endpoint without a service reply.
 //
-// Example: call HandleAssist on the IVoiceInteractionSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionSessionProxy) HandleAssist(
 	ctx context.Context,
 	taskId int32,
@@ -324,9 +324,9 @@ func (p *VoiceInteractionSessionProxy) HandleAssist(
 	return _err
 }
 
-// HandleScreenshot calls handleScreenshot on the remote Binder endpoint.
+// HandleScreenshot invokes handleScreenshot on the Binder endpoint without a service reply.
 //
-// Example: call HandleScreenshot on the IVoiceInteractionSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionSessionProxy) HandleScreenshot(
 	ctx context.Context,
 	screenshot graphics.Bitmap,
@@ -391,9 +391,9 @@ func (p *VoiceInteractionSessionProxy) HandleScreenshot(
 	return _err
 }
 
-// TaskStarted calls taskStarted on the remote Binder endpoint.
+// TaskStarted invokes taskStarted on the Binder endpoint without a service reply.
 //
-// Example: call TaskStarted on the IVoiceInteractionSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionSessionProxy) TaskStarted(
 	ctx context.Context,
 	intent androidContent.Intent,
@@ -465,9 +465,9 @@ func (p *VoiceInteractionSessionProxy) TaskStarted(
 	return _err
 }
 
-// TaskFinished calls taskFinished on the remote Binder endpoint.
+// TaskFinished invokes taskFinished on the Binder endpoint without a service reply.
 //
-// Example: call TaskFinished on the IVoiceInteractionSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionSessionProxy) TaskFinished(
 	ctx context.Context,
 	intent androidContent.Intent,
@@ -539,9 +539,9 @@ func (p *VoiceInteractionSessionProxy) TaskFinished(
 	return _err
 }
 
-// CloseSystemDialogs calls closeSystemDialogs on the remote Binder endpoint.
+// CloseSystemDialogs invokes closeSystemDialogs on the Binder endpoint without a service reply.
 //
-// Example: call CloseSystemDialogs on the IVoiceInteractionSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionSessionProxy) CloseSystemDialogs(
 	ctx context.Context,
 ) (_err error) {
@@ -599,9 +599,9 @@ func (p *VoiceInteractionSessionProxy) CloseSystemDialogs(
 	return _err
 }
 
-// OnLockscreenShown calls onLockscreenShown on the remote Binder endpoint.
+// OnLockscreenShown invokes onLockscreenShown on the Binder endpoint without a service reply.
 //
-// Example: call OnLockscreenShown on the IVoiceInteractionSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionSessionProxy) OnLockscreenShown(
 	ctx context.Context,
 ) (_err error) {
@@ -659,9 +659,9 @@ func (p *VoiceInteractionSessionProxy) OnLockscreenShown(
 	return _err
 }
 
-// Destroy calls destroy on the remote Binder endpoint.
+// Destroy invokes destroy on the Binder endpoint without a service reply.
 //
-// Example: call Destroy on the IVoiceInteractionSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionSessionProxy) Destroy(
 	ctx context.Context,
 ) (_err error) {
@@ -719,9 +719,9 @@ func (p *VoiceInteractionSessionProxy) Destroy(
 	return _err
 }
 
-// NotifyVisibleActivityInfoChanged calls notifyVisibleActivityInfoChanged on the remote Binder endpoint.
+// NotifyVisibleActivityInfoChanged invokes notifyVisibleActivityInfoChanged on the Binder endpoint without a service reply.
 //
-// Example: call NotifyVisibleActivityInfoChanged on the IVoiceInteractionSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionSessionProxy) NotifyVisibleActivityInfoChanged(
 	ctx context.Context,
 	visibleActivityInfo VisibleActivityInfo,

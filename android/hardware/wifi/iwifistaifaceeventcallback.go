@@ -70,9 +70,9 @@ func (p *WifiStaIfaceEventCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IWifiStaIfaceEventCallback = (*WifiStaIfaceEventCallbackProxy)(nil)
 
-// OnBackgroundFullScanResult calls onBackgroundFullScanResult on the remote Binder endpoint.
+// OnBackgroundFullScanResult invokes onBackgroundFullScanResult on the Binder endpoint without a service reply.
 //
-// Example: call OnBackgroundFullScanResult on the IWifiStaIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiStaIfaceEventCallbackProxy) OnBackgroundFullScanResult(
 	ctx context.Context,
 	cmdId int32,
@@ -148,9 +148,9 @@ func (p *WifiStaIfaceEventCallbackProxy) OnBackgroundFullScanResult(
 	return _err
 }
 
-// OnBackgroundScanFailure calls onBackgroundScanFailure on the remote Binder endpoint.
+// OnBackgroundScanFailure invokes onBackgroundScanFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnBackgroundScanFailure on the IWifiStaIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiStaIfaceEventCallbackProxy) OnBackgroundScanFailure(
 	ctx context.Context,
 	cmdId int32,
@@ -212,9 +212,9 @@ func (p *WifiStaIfaceEventCallbackProxy) OnBackgroundScanFailure(
 	return _err
 }
 
-// OnBackgroundScanResults calls onBackgroundScanResults on the remote Binder endpoint.
+// OnBackgroundScanResults invokes onBackgroundScanResults on the Binder endpoint without a service reply.
 //
-// Example: call OnBackgroundScanResults on the IWifiStaIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiStaIfaceEventCallbackProxy) OnBackgroundScanResults(
 	ctx context.Context,
 	cmdId int32,
@@ -296,9 +296,9 @@ func (p *WifiStaIfaceEventCallbackProxy) OnBackgroundScanResults(
 	return _err
 }
 
-// OnRssiThresholdBreached calls onRssiThresholdBreached on the remote Binder endpoint.
+// OnRssiThresholdBreached invokes onRssiThresholdBreached on the Binder endpoint without a service reply.
 //
-// Example: call OnRssiThresholdBreached on the IWifiStaIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiStaIfaceEventCallbackProxy) OnRssiThresholdBreached(
 	ctx context.Context,
 	cmdId int32,
@@ -376,9 +376,9 @@ func (p *WifiStaIfaceEventCallbackProxy) OnRssiThresholdBreached(
 	return _err
 }
 
-// OnTwtFailure calls onTwtFailure on the remote Binder endpoint.
+// OnTwtFailure invokes onTwtFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnTwtFailure on the IWifiStaIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiStaIfaceEventCallbackProxy) OnTwtFailure(
 	ctx context.Context,
 	cmdId int32,
@@ -444,9 +444,9 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtFailure(
 	return _err
 }
 
-// OnTwtSessionCreate calls onTwtSessionCreate on the remote Binder endpoint.
+// OnTwtSessionCreate invokes onTwtSessionCreate on the Binder endpoint without a service reply.
 //
-// Example: call OnTwtSessionCreate on the IWifiStaIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionCreate(
 	ctx context.Context,
 	cmdId int32,
@@ -518,9 +518,9 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionCreate(
 	return _err
 }
 
-// OnTwtSessionUpdate calls onTwtSessionUpdate on the remote Binder endpoint.
+// OnTwtSessionUpdate invokes onTwtSessionUpdate on the Binder endpoint without a service reply.
 //
-// Example: call OnTwtSessionUpdate on the IWifiStaIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionUpdate(
 	ctx context.Context,
 	cmdId int32,
@@ -592,9 +592,9 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionUpdate(
 	return _err
 }
 
-// OnTwtSessionTeardown calls onTwtSessionTeardown on the remote Binder endpoint.
+// OnTwtSessionTeardown invokes onTwtSessionTeardown on the Binder endpoint without a service reply.
 //
-// Example: call OnTwtSessionTeardown on the IWifiStaIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionTeardown(
 	ctx context.Context,
 	cmdId int32,
@@ -664,9 +664,9 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionTeardown(
 	return _err
 }
 
-// OnTwtSessionStats calls onTwtSessionStats on the remote Binder endpoint.
+// OnTwtSessionStats invokes onTwtSessionStats on the Binder endpoint without a service reply.
 //
-// Example: call OnTwtSessionStats on the IWifiStaIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionStats(
 	ctx context.Context,
 	cmdId int32,
@@ -742,9 +742,9 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionStats(
 	return _err
 }
 
-// OnTwtSessionSuspend calls onTwtSessionSuspend on the remote Binder endpoint.
+// OnTwtSessionSuspend invokes onTwtSessionSuspend on the Binder endpoint without a service reply.
 //
-// Example: call OnTwtSessionSuspend on the IWifiStaIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionSuspend(
 	ctx context.Context,
 	cmdId int32,
@@ -810,9 +810,9 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionSuspend(
 	return _err
 }
 
-// OnTwtSessionResume calls onTwtSessionResume on the remote Binder endpoint.
+// OnTwtSessionResume invokes onTwtSessionResume on the Binder endpoint without a service reply.
 //
-// Example: call OnTwtSessionResume on the IWifiStaIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionResume(
 	ctx context.Context,
 	cmdId int32,

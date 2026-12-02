@@ -41,9 +41,9 @@ func (p *SpellCheckerServiceProxy) AsBinder() binder.IBinder {
 
 var _ ISpellCheckerService = (*SpellCheckerServiceProxy)(nil)
 
-// GetISpellCheckerSession calls getISpellCheckerSession on the remote Binder endpoint.
+// GetISpellCheckerSession invokes getISpellCheckerSession on the Binder endpoint without a service reply.
 //
-// Example: call GetISpellCheckerSession on the ISpellCheckerService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SpellCheckerServiceProxy) GetISpellCheckerSession(
 	ctx context.Context,
 	locale string,

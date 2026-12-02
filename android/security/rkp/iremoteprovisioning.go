@@ -40,9 +40,9 @@ func (p *RemoteProvisioningProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteProvisioning = (*RemoteProvisioningProxy)(nil)
 
-// GetRegistration calls getRegistration on the remote Binder endpoint.
+// GetRegistration invokes getRegistration on the Binder endpoint without a service reply.
 //
-// Example: call GetRegistration on the IRemoteProvisioning service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteProvisioningProxy) GetRegistration(
 	ctx context.Context,
 	irpcName string,

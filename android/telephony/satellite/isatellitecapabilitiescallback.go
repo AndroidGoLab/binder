@@ -40,9 +40,9 @@ func (p *SatelliteCapabilitiesCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISatelliteCapabilitiesCallback = (*SatelliteCapabilitiesCallbackProxy)(nil)
 
-// OnSatelliteCapabilitiesChanged calls onSatelliteCapabilitiesChanged on the remote Binder endpoint.
+// OnSatelliteCapabilitiesChanged invokes onSatelliteCapabilitiesChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSatelliteCapabilitiesChanged on the ISatelliteCapabilitiesCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SatelliteCapabilitiesCallbackProxy) OnSatelliteCapabilitiesChanged(
 	ctx context.Context,
 	capabilities SatelliteCapabilities,

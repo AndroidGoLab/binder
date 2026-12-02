@@ -44,9 +44,9 @@ func (p *VirtualDeviceActivityListenerProxy) AsBinder() binder.IBinder {
 
 var _ IVirtualDeviceActivityListener = (*VirtualDeviceActivityListenerProxy)(nil)
 
-// OnTopActivityChanged calls onTopActivityChanged on the remote Binder endpoint.
+// OnTopActivityChanged invokes onTopActivityChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTopActivityChanged on the IVirtualDeviceActivityListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VirtualDeviceActivityListenerProxy) OnTopActivityChanged(
 	ctx context.Context,
 	displayId int32,
@@ -122,9 +122,9 @@ func (p *VirtualDeviceActivityListenerProxy) OnTopActivityChanged(
 	return _err
 }
 
-// OnDisplayEmpty calls onDisplayEmpty on the remote Binder endpoint.
+// OnDisplayEmpty invokes onDisplayEmpty on the Binder endpoint without a service reply.
 //
-// Example: call OnDisplayEmpty on the IVirtualDeviceActivityListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VirtualDeviceActivityListenerProxy) OnDisplayEmpty(
 	ctx context.Context,
 	displayId int32,

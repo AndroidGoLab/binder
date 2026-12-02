@@ -40,9 +40,9 @@ func (p *RemoteVolumeObserverProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteVolumeObserver = (*RemoteVolumeObserverProxy)(nil)
 
-// DispatchRemoteVolumeUpdate calls dispatchRemoteVolumeUpdate on the remote Binder endpoint.
+// DispatchRemoteVolumeUpdate invokes dispatchRemoteVolumeUpdate on the Binder endpoint without a service reply.
 //
-// Example: call DispatchRemoteVolumeUpdate on the IRemoteVolumeObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteVolumeObserverProxy) DispatchRemoteVolumeUpdate(
 	ctx context.Context,
 	direction int32,

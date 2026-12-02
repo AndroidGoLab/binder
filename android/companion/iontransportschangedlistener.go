@@ -40,9 +40,9 @@ func (p *OnTransportsChangedListenerProxy) AsBinder() binder.IBinder {
 
 var _ IOnTransportsChangedListener = (*OnTransportsChangedListenerProxy)(nil)
 
-// OnTransportsChanged calls onTransportsChanged on the remote Binder endpoint.
+// OnTransportsChanged invokes onTransportsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTransportsChanged on the IOnTransportsChangedListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnTransportsChangedListenerProxy) OnTransportsChanged(
 	ctx context.Context,
 	associations []AssociationInfo,

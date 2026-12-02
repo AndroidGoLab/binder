@@ -46,9 +46,9 @@ func (p *StreamCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IStreamCallback = (*StreamCallbackProxy)(nil)
 
-// OnTransferReady calls onTransferReady on the remote Binder endpoint.
+// OnTransferReady invokes onTransferReady on the Binder endpoint without a service reply.
 //
-// Example: call OnTransferReady on the IStreamCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StreamCallbackProxy) OnTransferReady(
 	ctx context.Context,
 ) (_err error) {
@@ -106,9 +106,9 @@ func (p *StreamCallbackProxy) OnTransferReady(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IStreamCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StreamCallbackProxy) OnError(
 	ctx context.Context,
 ) (_err error) {
@@ -166,9 +166,9 @@ func (p *StreamCallbackProxy) OnError(
 	return _err
 }
 
-// OnDrainReady calls onDrainReady on the remote Binder endpoint.
+// OnDrainReady invokes onDrainReady on the Binder endpoint without a service reply.
 //
-// Example: call OnDrainReady on the IStreamCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StreamCallbackProxy) OnDrainReady(
 	ctx context.Context,
 ) (_err error) {

@@ -40,9 +40,9 @@ func (p *DragAndDropProxy) AsBinder() binder.IBinder {
 
 var _ IDragAndDrop = (*DragAndDropProxy)(nil)
 
-// IsReadyToHandleDrag calls isReadyToHandleDrag on the remote Binder endpoint.
+// IsReadyToHandleDrag invokes isReadyToHandleDrag on the Binder endpoint and processes its reply.
 //
-// Example: call IsReadyToHandleDrag on the IDragAndDrop service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DragAndDropProxy) IsReadyToHandleDrag(
 	ctx context.Context,
 ) (_result bool, _err error) {

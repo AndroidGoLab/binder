@@ -40,9 +40,9 @@ func (p *VoiceInteractionAccessibilitySettingsListenerProxy) AsBinder() binder.I
 
 var _ IVoiceInteractionAccessibilitySettingsListener = (*VoiceInteractionAccessibilitySettingsListenerProxy)(nil)
 
-// OnAccessibilityDetectionChanged calls onAccessibilityDetectionChanged on the remote Binder endpoint.
+// OnAccessibilityDetectionChanged invokes onAccessibilityDetectionChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnAccessibilityDetectionChanged on the IVoiceInteractionAccessibilitySettingsListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionAccessibilitySettingsListenerProxy) OnAccessibilityDetectionChanged(
 	ctx context.Context,
 	enable bool,

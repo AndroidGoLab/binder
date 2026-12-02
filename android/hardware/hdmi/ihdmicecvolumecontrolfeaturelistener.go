@@ -40,9 +40,9 @@ func (p *HdmiCecVolumeControlFeatureListenerProxy) AsBinder() binder.IBinder {
 
 var _ IHdmiCecVolumeControlFeatureListener = (*HdmiCecVolumeControlFeatureListenerProxy)(nil)
 
-// OnHdmiCecVolumeControlFeature calls onHdmiCecVolumeControlFeature on the remote Binder endpoint.
+// OnHdmiCecVolumeControlFeature invokes onHdmiCecVolumeControlFeature on the Binder endpoint without a service reply.
 //
-// Example: call OnHdmiCecVolumeControlFeature on the IHdmiCecVolumeControlFeatureListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HdmiCecVolumeControlFeatureListenerProxy) OnHdmiCecVolumeControlFeature(
 	ctx context.Context,
 	hdmiCecVolumeControl int32,

@@ -51,9 +51,9 @@ func (p *DumpstateDeviceProxy) AsBinder() binder.IBinder {
 
 var _ IDumpstateDevice = (*DumpstateDeviceProxy)(nil)
 
-// DumpstateBoard calls dumpstateBoard on the remote Binder endpoint.
+// DumpstateBoard invokes dumpstateBoard on the Binder endpoint and processes its reply.
 //
-// Example: call DumpstateBoard on the IDumpstateDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DumpstateDeviceProxy) DumpstateBoard(
 	ctx context.Context,
 	fd []int32,
@@ -144,9 +144,9 @@ func (p *DumpstateDeviceProxy) DumpstateBoard(
 	return nil
 }
 
-// GetVerboseLoggingEnabled calls getVerboseLoggingEnabled on the remote Binder endpoint.
+// GetVerboseLoggingEnabled invokes getVerboseLoggingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call GetVerboseLoggingEnabled on the IDumpstateDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DumpstateDeviceProxy) GetVerboseLoggingEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -220,9 +220,9 @@ func (p *DumpstateDeviceProxy) GetVerboseLoggingEnabled(
 	return _result, nil
 }
 
-// SetVerboseLoggingEnabled calls setVerboseLoggingEnabled on the remote Binder endpoint.
+// SetVerboseLoggingEnabled invokes setVerboseLoggingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetVerboseLoggingEnabled on the IDumpstateDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DumpstateDeviceProxy) SetVerboseLoggingEnabled(
 	ctx context.Context,
 	enable bool,

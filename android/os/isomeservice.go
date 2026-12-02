@@ -40,9 +40,9 @@ func (p *SomeServiceProxy) AsBinder() binder.IBinder {
 
 var _ ISomeService = (*SomeServiceProxy)(nil)
 
-// ReadDisk calls readDisk on the remote Binder endpoint.
+// ReadDisk invokes readDisk on the Binder endpoint and processes its reply.
 //
-// Example: call ReadDisk on the ISomeService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SomeServiceProxy) ReadDisk(
 	ctx context.Context,
 	times int32,

@@ -55,9 +55,9 @@ func (p *EffectProxy) AsBinder() binder.IBinder {
 
 var _ IEffect = (*EffectProxy)(nil)
 
-// Enable calls enable on the remote Binder endpoint.
+// Enable invokes enable on the Binder endpoint and processes its reply.
 //
-// Example: call Enable on the IEffect service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EffectProxy) Enable(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -131,9 +131,9 @@ func (p *EffectProxy) Enable(
 	return _result, nil
 }
 
-// Disable calls disable on the remote Binder endpoint.
+// Disable invokes disable on the Binder endpoint and processes its reply.
 //
-// Example: call Disable on the IEffect service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EffectProxy) Disable(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -207,9 +207,9 @@ func (p *EffectProxy) Disable(
 	return _result, nil
 }
 
-// Command calls command on the remote Binder endpoint.
+// Command invokes command on the Binder endpoint and processes its reply.
 //
-// Example: call Command on the IEffect service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EffectProxy) Command(
 	ctx context.Context,
 	cmdCode int32,
@@ -323,9 +323,9 @@ func (p *EffectProxy) Command(
 	return _result, _outResponse, nil
 }
 
-// Disconnect calls disconnect on the remote Binder endpoint.
+// Disconnect invokes disconnect on the Binder endpoint and processes its reply.
 //
-// Example: call Disconnect on the IEffect service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *EffectProxy) Disconnect(
 	ctx context.Context,
 ) (_err error) {
@@ -394,9 +394,9 @@ func (p *EffectProxy) Disconnect(
 	return nil
 }
 
-// GetCblk calls getCblk on the remote Binder endpoint.
+// GetCblk invokes getCblk on the Binder endpoint and processes its reply.
 //
-// Example: call GetCblk on the IEffect service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EffectProxy) GetCblk(
 	ctx context.Context,
 ) (_result SharedFileRegion, _err error) {
@@ -475,9 +475,9 @@ func (p *EffectProxy) GetCblk(
 	return _result, nil
 }
 
-// GetConfig calls getConfig on the remote Binder endpoint.
+// GetConfig invokes getConfig on the Binder endpoint and processes its reply.
 //
-// Example: call GetConfig on the IEffect service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EffectProxy) GetConfig(
 	ctx context.Context,
 ) (_result int32, _outConfig EffectConfig, _err error) {

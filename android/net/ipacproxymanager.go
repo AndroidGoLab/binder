@@ -46,9 +46,9 @@ func (p *PacProxyManagerProxy) AsBinder() binder.IBinder {
 
 var _ IPacProxyManager = (*PacProxyManagerProxy)(nil)
 
-// AddListener calls addListener on the remote Binder endpoint.
+// AddListener invokes addListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddListener on the IPacProxyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PacProxyManagerProxy) AddListener(
 	ctx context.Context,
 	listener IPacProxyInstalledListener,
@@ -133,9 +133,9 @@ func (p *PacProxyManagerProxy) AddListener(
 	return nil
 }
 
-// RemoveListener calls removeListener on the remote Binder endpoint.
+// RemoveListener invokes removeListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveListener on the IPacProxyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PacProxyManagerProxy) RemoveListener(
 	ctx context.Context,
 	listener IPacProxyInstalledListener,
@@ -220,9 +220,9 @@ func (p *PacProxyManagerProxy) RemoveListener(
 	return nil
 }
 
-// SetCurrentProxyScriptUrl calls setCurrentProxyScriptUrl on the remote Binder endpoint.
+// SetCurrentProxyScriptUrl invokes setCurrentProxyScriptUrl on the Binder endpoint and processes its reply.
 //
-// Example: call SetCurrentProxyScriptUrl on the IPacProxyManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PacProxyManagerProxy) SetCurrentProxyScriptUrl(
 	ctx context.Context,
 	proxyInfo *ProxyInfo,

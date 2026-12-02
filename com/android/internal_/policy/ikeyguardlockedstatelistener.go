@@ -40,9 +40,9 @@ func (p *KeyguardLockedStateListenerProxy) AsBinder() binder.IBinder {
 
 var _ IKeyguardLockedStateListener = (*KeyguardLockedStateListenerProxy)(nil)
 
-// OnKeyguardLockedStateChanged calls onKeyguardLockedStateChanged on the remote Binder endpoint.
+// OnKeyguardLockedStateChanged invokes onKeyguardLockedStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnKeyguardLockedStateChanged on the IKeyguardLockedStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardLockedStateListenerProxy) OnKeyguardLockedStateChanged(
 	ctx context.Context,
 	isKeyguardLocked bool,

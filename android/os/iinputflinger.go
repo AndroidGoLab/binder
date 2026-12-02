@@ -47,9 +47,9 @@ func (p *InputFlingerProxy) AsBinder() binder.IBinder {
 
 var _ IInputFlinger = (*InputFlingerProxy)(nil)
 
-// CreateInputChannel calls createInputChannel on the remote Binder endpoint.
+// CreateInputChannel invokes createInputChannel on the Binder endpoint and processes its reply.
 //
-// Example: call CreateInputChannel on the IInputFlinger service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputFlingerProxy) CreateInputChannel(
 	ctx context.Context,
 	name string,
@@ -140,9 +140,9 @@ func (p *InputFlingerProxy) CreateInputChannel(
 	return _result, nil
 }
 
-// RemoveInputChannel calls removeInputChannel on the remote Binder endpoint.
+// RemoveInputChannel invokes removeInputChannel on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveInputChannel on the IInputFlinger service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputFlingerProxy) RemoveInputChannel(
 	ctx context.Context,
 	connectionToken binder.IBinder,
@@ -227,9 +227,9 @@ func (p *InputFlingerProxy) RemoveInputChannel(
 	return nil
 }
 
-// SetFocusedWindow calls setFocusedWindow on the remote Binder endpoint.
+// SetFocusedWindow invokes setFocusedWindow on the Binder endpoint without a service reply.
 //
-// Example: call SetFocusedWindow on the IInputFlinger service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputFlingerProxy) SetFocusedWindow(
 	ctx context.Context,
 	request gui.FocusRequest,

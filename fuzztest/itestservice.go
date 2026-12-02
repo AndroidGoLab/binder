@@ -40,9 +40,9 @@ func (p *TestServiceProxy) AsBinder() binder.IBinder {
 
 var _ ITestService = (*TestServiceProxy)(nil)
 
-// RepeatData calls repeatData on the remote Binder endpoint.
+// RepeatData invokes repeatData on the Binder endpoint and processes its reply.
 //
-// Example: call RepeatData on the ITestService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TestServiceProxy) RepeatData(
 	ctx context.Context,
 	token bool,

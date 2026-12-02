@@ -40,9 +40,9 @@ func (p *WakeLockProxy) AsBinder() binder.IBinder {
 
 var _ IWakeLock = (*WakeLockProxy)(nil)
 
-// Release calls release on the remote Binder endpoint.
+// Release invokes release on the Binder endpoint without a service reply.
 //
-// Example: call Release on the IWakeLock service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WakeLockProxy) Release(
 	ctx context.Context,
 ) (_err error) {

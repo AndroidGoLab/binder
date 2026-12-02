@@ -46,9 +46,9 @@ func (p *HciProxyCallbacksProxy) AsBinder() binder.IBinder {
 
 var _ IHciProxyCallbacks = (*HciProxyCallbacksProxy)(nil)
 
-// StartStream calls startStream on the remote Binder endpoint.
+// StartStream invokes startStream on the Binder endpoint without a service reply.
 //
-// Example: call StartStream on the IHciProxyCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HciProxyCallbacksProxy) StartStream(
 	ctx context.Context,
 	handle int32,
@@ -120,9 +120,9 @@ func (p *HciProxyCallbacksProxy) StartStream(
 	return _err
 }
 
-// StopStream calls stopStream on the remote Binder endpoint.
+// StopStream invokes stopStream on the Binder endpoint without a service reply.
 //
-// Example: call StopStream on the IHciProxyCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HciProxyCallbacksProxy) StopStream(
 	ctx context.Context,
 	handle int32,
@@ -184,9 +184,9 @@ func (p *HciProxyCallbacksProxy) StopStream(
 	return _err
 }
 
-// LinkFeedback calls linkFeedback on the remote Binder endpoint.
+// LinkFeedback invokes linkFeedback on the Binder endpoint without a service reply.
 //
-// Example: call LinkFeedback on the IHciProxyCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HciProxyCallbacksProxy) LinkFeedback(
 	ctx context.Context,
 	handle int32,

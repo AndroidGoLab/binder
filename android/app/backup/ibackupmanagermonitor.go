@@ -41,9 +41,9 @@ func (p *BackupManagerMonitorProxy) AsBinder() binder.IBinder {
 
 var _ IBackupManagerMonitor = (*BackupManagerMonitorProxy)(nil)
 
-// OnEvent calls onEvent on the remote Binder endpoint.
+// OnEvent invokes onEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnEvent on the IBackupManagerMonitor service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupManagerMonitorProxy) OnEvent(
 	ctx context.Context,
 	event os.Bundle,

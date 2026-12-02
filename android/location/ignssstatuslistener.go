@@ -49,9 +49,9 @@ func (p *GnssStatusListenerProxy) AsBinder() binder.IBinder {
 
 var _ IGnssStatusListener = (*GnssStatusListenerProxy)(nil)
 
-// OnGnssStarted calls onGnssStarted on the remote Binder endpoint.
+// OnGnssStarted invokes onGnssStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnGnssStarted on the IGnssStatusListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GnssStatusListenerProxy) OnGnssStarted(
 	ctx context.Context,
 ) (_err error) {
@@ -109,9 +109,9 @@ func (p *GnssStatusListenerProxy) OnGnssStarted(
 	return _err
 }
 
-// OnGnssStopped calls onGnssStopped on the remote Binder endpoint.
+// OnGnssStopped invokes onGnssStopped on the Binder endpoint without a service reply.
 //
-// Example: call OnGnssStopped on the IGnssStatusListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GnssStatusListenerProxy) OnGnssStopped(
 	ctx context.Context,
 ) (_err error) {
@@ -169,9 +169,9 @@ func (p *GnssStatusListenerProxy) OnGnssStopped(
 	return _err
 }
 
-// OnFirstFix calls onFirstFix on the remote Binder endpoint.
+// OnFirstFix invokes onFirstFix on the Binder endpoint without a service reply.
 //
-// Example: call OnFirstFix on the IGnssStatusListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GnssStatusListenerProxy) OnFirstFix(
 	ctx context.Context,
 	ttff int32,
@@ -233,9 +233,9 @@ func (p *GnssStatusListenerProxy) OnFirstFix(
 	return _err
 }
 
-// OnSvStatusChanged calls onSvStatusChanged on the remote Binder endpoint.
+// OnSvStatusChanged invokes onSvStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSvStatusChanged on the IGnssStatusListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GnssStatusListenerProxy) OnSvStatusChanged(
 	ctx context.Context,
 	gnssStatus GnssStatus,

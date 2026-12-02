@@ -41,9 +41,9 @@ func (p *ImsExternalCallStateListenerProxy) AsBinder() binder.IBinder {
 
 var _ IImsExternalCallStateListener = (*ImsExternalCallStateListenerProxy)(nil)
 
-// OnImsExternalCallStateUpdate calls onImsExternalCallStateUpdate on the remote Binder endpoint.
+// OnImsExternalCallStateUpdate invokes onImsExternalCallStateUpdate on the Binder endpoint without a service reply.
 //
-// Example: call OnImsExternalCallStateUpdate on the IImsExternalCallStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsExternalCallStateListenerProxy) OnImsExternalCallStateUpdate(
 	ctx context.Context,
 	externalCallDialogs []ims.ImsExternalCallState,

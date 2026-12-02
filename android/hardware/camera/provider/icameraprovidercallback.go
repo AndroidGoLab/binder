@@ -47,9 +47,9 @@ func (p *CameraProviderCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ICameraProviderCallback = (*CameraProviderCallbackProxy)(nil)
 
-// CameraDeviceStatusChange calls cameraDeviceStatusChange on the remote Binder endpoint.
+// CameraDeviceStatusChange invokes cameraDeviceStatusChange on the Binder endpoint and processes its reply.
 //
-// Example: call CameraDeviceStatusChange on the ICameraProviderCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CameraProviderCallbackProxy) CameraDeviceStatusChange(
 	ctx context.Context,
 	cameraDeviceName string,
@@ -126,9 +126,9 @@ func (p *CameraProviderCallbackProxy) CameraDeviceStatusChange(
 	return nil
 }
 
-// TorchModeStatusChange calls torchModeStatusChange on the remote Binder endpoint.
+// TorchModeStatusChange invokes torchModeStatusChange on the Binder endpoint and processes its reply.
 //
-// Example: call TorchModeStatusChange on the ICameraProviderCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CameraProviderCallbackProxy) TorchModeStatusChange(
 	ctx context.Context,
 	cameraDeviceName string,
@@ -205,9 +205,9 @@ func (p *CameraProviderCallbackProxy) TorchModeStatusChange(
 	return nil
 }
 
-// PhysicalCameraDeviceStatusChange calls physicalCameraDeviceStatusChange on the remote Binder endpoint.
+// PhysicalCameraDeviceStatusChange invokes physicalCameraDeviceStatusChange on the Binder endpoint and processes its reply.
 //
-// Example: call PhysicalCameraDeviceStatusChange on the ICameraProviderCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CameraProviderCallbackProxy) PhysicalCameraDeviceStatusChange(
 	ctx context.Context,
 	cameraDeviceName string,

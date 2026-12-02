@@ -67,9 +67,9 @@ func (p *NfcProxy) AsBinder() binder.IBinder {
 
 var _ INfc = (*NfcProxy)(nil)
 
-// Open calls open on the remote Binder endpoint.
+// Open invokes open on the Binder endpoint and processes its reply.
 //
-// Example: call Open on the INfc service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NfcProxy) Open(
 	ctx context.Context,
 	clientCallback INfcClientCallback,
@@ -154,9 +154,9 @@ func (p *NfcProxy) Open(
 	return nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the INfc service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NfcProxy) Close(
 	ctx context.Context,
 	type_ NfcCloseType,
@@ -229,9 +229,9 @@ func (p *NfcProxy) Close(
 	return nil
 }
 
-// CoreInitialized calls coreInitialized on the remote Binder endpoint.
+// CoreInitialized invokes coreInitialized on the Binder endpoint and processes its reply.
 //
-// Example: call CoreInitialized on the INfc service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NfcProxy) CoreInitialized(
 	ctx context.Context,
 ) (_err error) {
@@ -300,9 +300,9 @@ func (p *NfcProxy) CoreInitialized(
 	return nil
 }
 
-// FactoryReset calls factoryReset on the remote Binder endpoint.
+// FactoryReset invokes factoryReset on the Binder endpoint and processes its reply.
 //
-// Example: call FactoryReset on the INfc service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NfcProxy) FactoryReset(
 	ctx context.Context,
 ) (_err error) {
@@ -371,9 +371,9 @@ func (p *NfcProxy) FactoryReset(
 	return nil
 }
 
-// GetConfig calls getConfig on the remote Binder endpoint.
+// GetConfig invokes getConfig on the Binder endpoint and processes its reply.
 //
-// Example: call GetConfig on the INfc service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcProxy) GetConfig(
 	ctx context.Context,
 ) (_result NfcConfig, _err error) {
@@ -452,9 +452,9 @@ func (p *NfcProxy) GetConfig(
 	return _result, nil
 }
 
-// PowerCycle calls powerCycle on the remote Binder endpoint.
+// PowerCycle invokes powerCycle on the Binder endpoint and processes its reply.
 //
-// Example: call PowerCycle on the INfc service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NfcProxy) PowerCycle(
 	ctx context.Context,
 ) (_err error) {
@@ -523,9 +523,9 @@ func (p *NfcProxy) PowerCycle(
 	return nil
 }
 
-// PreDiscover calls preDiscover on the remote Binder endpoint.
+// PreDiscover invokes preDiscover on the Binder endpoint and processes its reply.
 //
-// Example: call PreDiscover on the INfc service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NfcProxy) PreDiscover(
 	ctx context.Context,
 ) (_err error) {
@@ -594,9 +594,9 @@ func (p *NfcProxy) PreDiscover(
 	return nil
 }
 
-// Write calls write on the remote Binder endpoint.
+// Write invokes write on the Binder endpoint and processes its reply.
 //
-// Example: call Write on the INfc service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcProxy) Write(
 	ctx context.Context,
 	data []byte,
@@ -682,9 +682,9 @@ func (p *NfcProxy) Write(
 	return _result, nil
 }
 
-// SetEnableVerboseLogging calls setEnableVerboseLogging on the remote Binder endpoint.
+// SetEnableVerboseLogging invokes setEnableVerboseLogging on the Binder endpoint and processes its reply.
 //
-// Example: call SetEnableVerboseLogging on the INfc service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NfcProxy) SetEnableVerboseLogging(
 	ctx context.Context,
 	enable bool,
@@ -757,9 +757,9 @@ func (p *NfcProxy) SetEnableVerboseLogging(
 	return nil
 }
 
-// IsVerboseLoggingEnabled calls isVerboseLoggingEnabled on the remote Binder endpoint.
+// IsVerboseLoggingEnabled invokes isVerboseLoggingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsVerboseLoggingEnabled on the INfc service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcProxy) IsVerboseLoggingEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {

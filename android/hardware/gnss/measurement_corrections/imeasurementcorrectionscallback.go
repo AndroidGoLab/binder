@@ -46,9 +46,9 @@ func (p *MeasurementCorrectionsCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IMeasurementCorrectionsCallback = (*MeasurementCorrectionsCallbackProxy)(nil)
 
-// SetCapabilitiesCb calls setCapabilitiesCb on the remote Binder endpoint.
+// SetCapabilitiesCb invokes setCapabilitiesCb on the Binder endpoint and processes its reply.
 //
-// Example: call SetCapabilitiesCb on the IMeasurementCorrectionsCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MeasurementCorrectionsCallbackProxy) SetCapabilitiesCb(
 	ctx context.Context,
 	capabilities int32,

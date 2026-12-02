@@ -43,9 +43,9 @@ func (p *VisualQueryRecognitionStatusListenerProxy) AsBinder() binder.IBinder {
 
 var _ IVisualQueryRecognitionStatusListener = (*VisualQueryRecognitionStatusListenerProxy)(nil)
 
-// OnStartPerceiving calls onStartPerceiving on the remote Binder endpoint.
+// OnStartPerceiving invokes onStartPerceiving on the Binder endpoint without a service reply.
 //
-// Example: call OnStartPerceiving on the IVisualQueryRecognitionStatusListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VisualQueryRecognitionStatusListenerProxy) OnStartPerceiving(
 	ctx context.Context,
 ) (_err error) {
@@ -103,9 +103,9 @@ func (p *VisualQueryRecognitionStatusListenerProxy) OnStartPerceiving(
 	return _err
 }
 
-// OnStopPerceiving calls onStopPerceiving on the remote Binder endpoint.
+// OnStopPerceiving invokes onStopPerceiving on the Binder endpoint without a service reply.
 //
-// Example: call OnStopPerceiving on the IVisualQueryRecognitionStatusListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VisualQueryRecognitionStatusListenerProxy) OnStopPerceiving(
 	ctx context.Context,
 ) (_err error) {

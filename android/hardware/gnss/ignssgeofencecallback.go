@@ -69,9 +69,9 @@ func (p *GnssGeofenceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGnssGeofenceCallback = (*GnssGeofenceCallbackProxy)(nil)
 
-// GnssGeofenceTransitionCb calls gnssGeofenceTransitionCb on the remote Binder endpoint.
+// GnssGeofenceTransitionCb invokes gnssGeofenceTransitionCb on the Binder endpoint and processes its reply.
 //
-// Example: call GnssGeofenceTransitionCb on the IGnssGeofenceCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssGeofenceCallbackProxy) GnssGeofenceTransitionCb(
 	ctx context.Context,
 	geofenceId int32,
@@ -162,9 +162,9 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceTransitionCb(
 	return nil
 }
 
-// GnssGeofenceStatusCb calls gnssGeofenceStatusCb on the remote Binder endpoint.
+// GnssGeofenceStatusCb invokes gnssGeofenceStatusCb on the Binder endpoint and processes its reply.
 //
-// Example: call GnssGeofenceStatusCb on the IGnssGeofenceCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssGeofenceCallbackProxy) GnssGeofenceStatusCb(
 	ctx context.Context,
 	availability int32,
@@ -247,9 +247,9 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceStatusCb(
 	return nil
 }
 
-// GnssGeofenceAddCb calls gnssGeofenceAddCb on the remote Binder endpoint.
+// GnssGeofenceAddCb invokes gnssGeofenceAddCb on the Binder endpoint and processes its reply.
 //
-// Example: call GnssGeofenceAddCb on the IGnssGeofenceCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssGeofenceCallbackProxy) GnssGeofenceAddCb(
 	ctx context.Context,
 	geofenceId int32,
@@ -326,9 +326,9 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceAddCb(
 	return nil
 }
 
-// GnssGeofenceRemoveCb calls gnssGeofenceRemoveCb on the remote Binder endpoint.
+// GnssGeofenceRemoveCb invokes gnssGeofenceRemoveCb on the Binder endpoint and processes its reply.
 //
-// Example: call GnssGeofenceRemoveCb on the IGnssGeofenceCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssGeofenceCallbackProxy) GnssGeofenceRemoveCb(
 	ctx context.Context,
 	geofenceId int32,
@@ -405,9 +405,9 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceRemoveCb(
 	return nil
 }
 
-// GnssGeofencePauseCb calls gnssGeofencePauseCb on the remote Binder endpoint.
+// GnssGeofencePauseCb invokes gnssGeofencePauseCb on the Binder endpoint and processes its reply.
 //
-// Example: call GnssGeofencePauseCb on the IGnssGeofenceCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssGeofenceCallbackProxy) GnssGeofencePauseCb(
 	ctx context.Context,
 	geofenceId int32,
@@ -484,9 +484,9 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofencePauseCb(
 	return nil
 }
 
-// GnssGeofenceResumeCb calls gnssGeofenceResumeCb on the remote Binder endpoint.
+// GnssGeofenceResumeCb invokes gnssGeofenceResumeCb on the Binder endpoint and processes its reply.
 //
-// Example: call GnssGeofenceResumeCb on the IGnssGeofenceCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssGeofenceCallbackProxy) GnssGeofenceResumeCb(
 	ctx context.Context,
 	geofenceId int32,

@@ -131,9 +131,9 @@ func (p *TvInputClientProxy) AsBinder() binder.IBinder {
 
 var _ ITvInputClient = (*TvInputClientProxy)(nil)
 
-// OnSessionCreated calls onSessionCreated on the remote Binder endpoint.
+// OnSessionCreated invokes onSessionCreated on the Binder endpoint without a service reply.
 //
-// Example: call OnSessionCreated on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnSessionCreated(
 	ctx context.Context,
 	inputId string,
@@ -217,9 +217,9 @@ func (p *TvInputClientProxy) OnSessionCreated(
 	return _err
 }
 
-// OnSessionReleased calls onSessionReleased on the remote Binder endpoint.
+// OnSessionReleased invokes onSessionReleased on the Binder endpoint without a service reply.
 //
-// Example: call OnSessionReleased on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnSessionReleased(
 	ctx context.Context,
 	seq int32,
@@ -281,9 +281,9 @@ func (p *TvInputClientProxy) OnSessionReleased(
 	return _err
 }
 
-// OnSessionEvent calls onSessionEvent on the remote Binder endpoint.
+// OnSessionEvent invokes onSessionEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnSessionEvent on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnSessionEvent(
 	ctx context.Context,
 	name string,
@@ -359,9 +359,9 @@ func (p *TvInputClientProxy) OnSessionEvent(
 	return _err
 }
 
-// OnChannelRetuned calls onChannelRetuned on the remote Binder endpoint.
+// OnChannelRetuned invokes onChannelRetuned on the Binder endpoint without a service reply.
 //
-// Example: call OnChannelRetuned on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnChannelRetuned(
 	ctx context.Context,
 	channelUri net.Uri,
@@ -433,9 +433,9 @@ func (p *TvInputClientProxy) OnChannelRetuned(
 	return _err
 }
 
-// OnAudioPresentationsChanged calls onAudioPresentationsChanged on the remote Binder endpoint.
+// OnAudioPresentationsChanged invokes onAudioPresentationsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnAudioPresentationsChanged on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnAudioPresentationsChanged(
 	ctx context.Context,
 	AudioPresentations []media.AudioPresentation,
@@ -521,9 +521,9 @@ func (p *TvInputClientProxy) OnAudioPresentationsChanged(
 	return _err
 }
 
-// OnAudioPresentationSelected calls onAudioPresentationSelected on the remote Binder endpoint.
+// OnAudioPresentationSelected invokes onAudioPresentationSelected on the Binder endpoint without a service reply.
 //
-// Example: call OnAudioPresentationSelected on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnAudioPresentationSelected(
 	ctx context.Context,
 	presentationId int32,
@@ -593,9 +593,9 @@ func (p *TvInputClientProxy) OnAudioPresentationSelected(
 	return _err
 }
 
-// OnTracksChanged calls onTracksChanged on the remote Binder endpoint.
+// OnTracksChanged invokes onTracksChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTracksChanged on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnTracksChanged(
 	ctx context.Context,
 	tracks []TvTrackInfo,
@@ -681,9 +681,9 @@ func (p *TvInputClientProxy) OnTracksChanged(
 	return _err
 }
 
-// OnTrackSelected calls onTrackSelected on the remote Binder endpoint.
+// OnTrackSelected invokes onTrackSelected on the Binder endpoint without a service reply.
 //
-// Example: call OnTrackSelected on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnTrackSelected(
 	ctx context.Context,
 	type_ int32,
@@ -753,9 +753,9 @@ func (p *TvInputClientProxy) OnTrackSelected(
 	return _err
 }
 
-// OnVideoAvailable calls onVideoAvailable on the remote Binder endpoint.
+// OnVideoAvailable invokes onVideoAvailable on the Binder endpoint without a service reply.
 //
-// Example: call OnVideoAvailable on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnVideoAvailable(
 	ctx context.Context,
 	seq int32,
@@ -817,9 +817,9 @@ func (p *TvInputClientProxy) OnVideoAvailable(
 	return _err
 }
 
-// OnVideoUnavailable calls onVideoUnavailable on the remote Binder endpoint.
+// OnVideoUnavailable invokes onVideoUnavailable on the Binder endpoint without a service reply.
 //
-// Example: call OnVideoUnavailable on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnVideoUnavailable(
 	ctx context.Context,
 	reason int32,
@@ -885,9 +885,9 @@ func (p *TvInputClientProxy) OnVideoUnavailable(
 	return _err
 }
 
-// OnVideoFreezeUpdated calls onVideoFreezeUpdated on the remote Binder endpoint.
+// OnVideoFreezeUpdated invokes onVideoFreezeUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnVideoFreezeUpdated on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnVideoFreezeUpdated(
 	ctx context.Context,
 	isFrozen bool,
@@ -953,9 +953,9 @@ func (p *TvInputClientProxy) OnVideoFreezeUpdated(
 	return _err
 }
 
-// OnContentAllowed calls onContentAllowed on the remote Binder endpoint.
+// OnContentAllowed invokes onContentAllowed on the Binder endpoint without a service reply.
 //
-// Example: call OnContentAllowed on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnContentAllowed(
 	ctx context.Context,
 	seq int32,
@@ -1017,9 +1017,9 @@ func (p *TvInputClientProxy) OnContentAllowed(
 	return _err
 }
 
-// OnContentBlocked calls onContentBlocked on the remote Binder endpoint.
+// OnContentBlocked invokes onContentBlocked on the Binder endpoint without a service reply.
 //
-// Example: call OnContentBlocked on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnContentBlocked(
 	ctx context.Context,
 	rating string,
@@ -1085,9 +1085,9 @@ func (p *TvInputClientProxy) OnContentBlocked(
 	return _err
 }
 
-// OnLayoutSurface calls onLayoutSurface on the remote Binder endpoint.
+// OnLayoutSurface invokes onLayoutSurface on the Binder endpoint without a service reply.
 //
-// Example: call OnLayoutSurface on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnLayoutSurface(
 	ctx context.Context,
 	left int32,
@@ -1165,9 +1165,9 @@ func (p *TvInputClientProxy) OnLayoutSurface(
 	return _err
 }
 
-// OnTimeShiftStatusChanged calls onTimeShiftStatusChanged on the remote Binder endpoint.
+// OnTimeShiftStatusChanged invokes onTimeShiftStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTimeShiftStatusChanged on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnTimeShiftStatusChanged(
 	ctx context.Context,
 	status int32,
@@ -1233,9 +1233,9 @@ func (p *TvInputClientProxy) OnTimeShiftStatusChanged(
 	return _err
 }
 
-// OnTimeShiftStartPositionChanged calls onTimeShiftStartPositionChanged on the remote Binder endpoint.
+// OnTimeShiftStartPositionChanged invokes onTimeShiftStartPositionChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTimeShiftStartPositionChanged on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnTimeShiftStartPositionChanged(
 	ctx context.Context,
 	timeMs int64,
@@ -1301,9 +1301,9 @@ func (p *TvInputClientProxy) OnTimeShiftStartPositionChanged(
 	return _err
 }
 
-// OnTimeShiftCurrentPositionChanged calls onTimeShiftCurrentPositionChanged on the remote Binder endpoint.
+// OnTimeShiftCurrentPositionChanged invokes onTimeShiftCurrentPositionChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTimeShiftCurrentPositionChanged on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnTimeShiftCurrentPositionChanged(
 	ctx context.Context,
 	timeMs int64,
@@ -1369,9 +1369,9 @@ func (p *TvInputClientProxy) OnTimeShiftCurrentPositionChanged(
 	return _err
 }
 
-// OnAitInfoUpdated calls onAitInfoUpdated on the remote Binder endpoint.
+// OnAitInfoUpdated invokes onAitInfoUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnAitInfoUpdated on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnAitInfoUpdated(
 	ctx context.Context,
 	aitInfo AitInfo,
@@ -1443,9 +1443,9 @@ func (p *TvInputClientProxy) OnAitInfoUpdated(
 	return _err
 }
 
-// OnSignalStrength calls onSignalStrength on the remote Binder endpoint.
+// OnSignalStrength invokes onSignalStrength on the Binder endpoint without a service reply.
 //
-// Example: call OnSignalStrength on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnSignalStrength(
 	ctx context.Context,
 	stength int32,
@@ -1511,9 +1511,9 @@ func (p *TvInputClientProxy) OnSignalStrength(
 	return _err
 }
 
-// OnCueingMessageAvailability calls onCueingMessageAvailability on the remote Binder endpoint.
+// OnCueingMessageAvailability invokes onCueingMessageAvailability on the Binder endpoint without a service reply.
 //
-// Example: call OnCueingMessageAvailability on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnCueingMessageAvailability(
 	ctx context.Context,
 	available bool,
@@ -1579,9 +1579,9 @@ func (p *TvInputClientProxy) OnCueingMessageAvailability(
 	return _err
 }
 
-// OnTimeShiftMode calls onTimeShiftMode on the remote Binder endpoint.
+// OnTimeShiftMode invokes onTimeShiftMode on the Binder endpoint without a service reply.
 //
-// Example: call OnTimeShiftMode on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnTimeShiftMode(
 	ctx context.Context,
 	mode int32,
@@ -1647,9 +1647,9 @@ func (p *TvInputClientProxy) OnTimeShiftMode(
 	return _err
 }
 
-// OnAvailableSpeeds calls onAvailableSpeeds on the remote Binder endpoint.
+// OnAvailableSpeeds invokes onAvailableSpeeds on the Binder endpoint without a service reply.
 //
-// Example: call OnAvailableSpeeds on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnAvailableSpeeds(
 	ctx context.Context,
 	speeds []float32,
@@ -1729,9 +1729,9 @@ func (p *TvInputClientProxy) OnAvailableSpeeds(
 	return _err
 }
 
-// OnTvMessage calls onTvMessage on the remote Binder endpoint.
+// OnTvMessage invokes onTvMessage on the Binder endpoint without a service reply.
 //
-// Example: call OnTvMessage on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnTvMessage(
 	ctx context.Context,
 	type_ int32,
@@ -1807,9 +1807,9 @@ func (p *TvInputClientProxy) OnTvMessage(
 	return _err
 }
 
-// OnTuned calls onTuned on the remote Binder endpoint.
+// OnTuned invokes onTuned on the Binder endpoint without a service reply.
 //
-// Example: call OnTuned on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnTuned(
 	ctx context.Context,
 	channelUri net.Uri,
@@ -1881,9 +1881,9 @@ func (p *TvInputClientProxy) OnTuned(
 	return _err
 }
 
-// OnRecordingStopped calls onRecordingStopped on the remote Binder endpoint.
+// OnRecordingStopped invokes onRecordingStopped on the Binder endpoint without a service reply.
 //
-// Example: call OnRecordingStopped on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnRecordingStopped(
 	ctx context.Context,
 	recordedProgramUri net.Uri,
@@ -1955,9 +1955,9 @@ func (p *TvInputClientProxy) OnRecordingStopped(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnError(
 	ctx context.Context,
 	error_ int32,
@@ -2023,9 +2023,9 @@ func (p *TvInputClientProxy) OnError(
 	return _err
 }
 
-// OnBroadcastInfoResponse calls onBroadcastInfoResponse on the remote Binder endpoint.
+// OnBroadcastInfoResponse invokes onBroadcastInfoResponse on the Binder endpoint without a service reply.
 //
-// Example: call OnBroadcastInfoResponse on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnBroadcastInfoResponse(
 	ctx context.Context,
 	response BroadcastInfoResponse,
@@ -2097,9 +2097,9 @@ func (p *TvInputClientProxy) OnBroadcastInfoResponse(
 	return _err
 }
 
-// OnAdResponse calls onAdResponse on the remote Binder endpoint.
+// OnAdResponse invokes onAdResponse on the Binder endpoint without a service reply.
 //
-// Example: call OnAdResponse on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnAdResponse(
 	ctx context.Context,
 	response AdResponse,
@@ -2171,9 +2171,9 @@ func (p *TvInputClientProxy) OnAdResponse(
 	return _err
 }
 
-// OnAdBufferConsumed calls onAdBufferConsumed on the remote Binder endpoint.
+// OnAdBufferConsumed invokes onAdBufferConsumed on the Binder endpoint without a service reply.
 //
-// Example: call OnAdBufferConsumed on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnAdBufferConsumed(
 	ctx context.Context,
 	buffer AdBuffer,
@@ -2245,9 +2245,9 @@ func (p *TvInputClientProxy) OnAdBufferConsumed(
 	return _err
 }
 
-// OnTvInputSessionData calls onTvInputSessionData on the remote Binder endpoint.
+// OnTvInputSessionData invokes onTvInputSessionData on the Binder endpoint without a service reply.
 //
-// Example: call OnTvInputSessionData on the ITvInputClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputClientProxy) OnTvInputSessionData(
 	ctx context.Context,
 	type_ string,

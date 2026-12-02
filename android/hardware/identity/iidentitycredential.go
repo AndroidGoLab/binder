@@ -83,9 +83,9 @@ func (p *IdentityCredentialProxy) AsBinder() binder.IBinder {
 
 var _ IIdentityCredential = (*IdentityCredentialProxy)(nil)
 
-// DeleteCredential calls deleteCredential on the remote Binder endpoint.
+// DeleteCredential invokes deleteCredential on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteCredential on the IIdentityCredential service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IdentityCredentialProxy) DeleteCredential(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -159,9 +159,9 @@ func (p *IdentityCredentialProxy) DeleteCredential(
 	return _result, nil
 }
 
-// CreateEphemeralKeyPair calls createEphemeralKeyPair on the remote Binder endpoint.
+// CreateEphemeralKeyPair invokes createEphemeralKeyPair on the Binder endpoint and processes its reply.
 //
-// Example: call CreateEphemeralKeyPair on the IIdentityCredential service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IdentityCredentialProxy) CreateEphemeralKeyPair(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -235,9 +235,9 @@ func (p *IdentityCredentialProxy) CreateEphemeralKeyPair(
 	return _result, nil
 }
 
-// SetReaderEphemeralPublicKey calls setReaderEphemeralPublicKey on the remote Binder endpoint.
+// SetReaderEphemeralPublicKey invokes setReaderEphemeralPublicKey on the Binder endpoint and processes its reply.
 //
-// Example: call SetReaderEphemeralPublicKey on the IIdentityCredential service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IdentityCredentialProxy) SetReaderEphemeralPublicKey(
 	ctx context.Context,
 	publicKey []byte,
@@ -318,9 +318,9 @@ func (p *IdentityCredentialProxy) SetReaderEphemeralPublicKey(
 	return nil
 }
 
-// CreateAuthChallenge calls createAuthChallenge on the remote Binder endpoint.
+// CreateAuthChallenge invokes createAuthChallenge on the Binder endpoint and processes its reply.
 //
-// Example: call CreateAuthChallenge on the IIdentityCredential service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IdentityCredentialProxy) CreateAuthChallenge(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -394,9 +394,9 @@ func (p *IdentityCredentialProxy) CreateAuthChallenge(
 	return _result, nil
 }
 
-// StartRetrieval calls startRetrieval on the remote Binder endpoint.
+// StartRetrieval invokes startRetrieval on the Binder endpoint and processes its reply.
 //
-// Example: call StartRetrieval on the IIdentityCredential service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IdentityCredentialProxy) StartRetrieval(
 	ctx context.Context,
 	accessControlProfiles []SecureAccessControlProfile,
@@ -557,9 +557,9 @@ func (p *IdentityCredentialProxy) StartRetrieval(
 	return nil
 }
 
-// StartRetrieveEntryValue calls startRetrieveEntryValue on the remote Binder endpoint.
+// StartRetrieveEntryValue invokes startRetrieveEntryValue on the Binder endpoint and processes its reply.
 //
-// Example: call StartRetrieveEntryValue on the IIdentityCredential service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IdentityCredentialProxy) StartRetrieveEntryValue(
 	ctx context.Context,
 	nameSpace string,
@@ -654,9 +654,9 @@ func (p *IdentityCredentialProxy) StartRetrieveEntryValue(
 	return nil
 }
 
-// RetrieveEntryValue calls retrieveEntryValue on the remote Binder endpoint.
+// RetrieveEntryValue invokes retrieveEntryValue on the Binder endpoint and processes its reply.
 //
-// Example: call RetrieveEntryValue on the IIdentityCredential service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IdentityCredentialProxy) RetrieveEntryValue(
 	ctx context.Context,
 	encryptedContent []byte,
@@ -742,9 +742,9 @@ func (p *IdentityCredentialProxy) RetrieveEntryValue(
 	return _result, nil
 }
 
-// FinishRetrieval calls finishRetrieval on the remote Binder endpoint.
+// FinishRetrieval invokes finishRetrieval on the Binder endpoint and processes its reply.
 //
-// Example: call FinishRetrieval on the IIdentityCredential service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IdentityCredentialProxy) FinishRetrieval(
 	ctx context.Context,
 	macLen int,
@@ -846,9 +846,9 @@ func (p *IdentityCredentialProxy) FinishRetrieval(
 	return _outMac, _outDeviceNameSpaces, nil
 }
 
-// GenerateSigningKeyPair calls generateSigningKeyPair on the remote Binder endpoint.
+// GenerateSigningKeyPair invokes generateSigningKeyPair on the Binder endpoint and processes its reply.
 //
-// Example: call GenerateSigningKeyPair on the IIdentityCredential service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IdentityCredentialProxy) GenerateSigningKeyPair(
 	ctx context.Context,
 	signingKeyBlobLen int,
@@ -947,9 +947,9 @@ func (p *IdentityCredentialProxy) GenerateSigningKeyPair(
 	return _result, _outSigningKeyBlob, nil
 }
 
-// SetRequestedNamespaces calls setRequestedNamespaces on the remote Binder endpoint.
+// SetRequestedNamespaces invokes setRequestedNamespaces on the Binder endpoint and processes its reply.
 //
-// Example: call SetRequestedNamespaces on the IIdentityCredential service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IdentityCredentialProxy) SetRequestedNamespaces(
 	ctx context.Context,
 	requestNamespaces []RequestNamespace,
@@ -1038,9 +1038,9 @@ func (p *IdentityCredentialProxy) SetRequestedNamespaces(
 	return nil
 }
 
-// SetVerificationToken calls setVerificationToken on the remote Binder endpoint.
+// SetVerificationToken invokes setVerificationToken on the Binder endpoint and processes its reply.
 //
-// Example: call SetVerificationToken on the IIdentityCredential service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IdentityCredentialProxy) SetVerificationToken(
 	ctx context.Context,
 	verificationToken keymaster.VerificationToken,
@@ -1119,9 +1119,9 @@ func (p *IdentityCredentialProxy) SetVerificationToken(
 	return nil
 }
 
-// DeleteCredentialWithChallenge calls deleteCredentialWithChallenge on the remote Binder endpoint.
+// DeleteCredentialWithChallenge invokes deleteCredentialWithChallenge on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteCredentialWithChallenge on the IIdentityCredential service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IdentityCredentialProxy) DeleteCredentialWithChallenge(
 	ctx context.Context,
 	challenge []byte,
@@ -1207,9 +1207,9 @@ func (p *IdentityCredentialProxy) DeleteCredentialWithChallenge(
 	return _result, nil
 }
 
-// ProveOwnership calls proveOwnership on the remote Binder endpoint.
+// ProveOwnership invokes proveOwnership on the Binder endpoint and processes its reply.
 //
-// Example: call ProveOwnership on the IIdentityCredential service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IdentityCredentialProxy) ProveOwnership(
 	ctx context.Context,
 	challenge []byte,
@@ -1295,9 +1295,9 @@ func (p *IdentityCredentialProxy) ProveOwnership(
 	return _result, nil
 }
 
-// UpdateCredential calls updateCredential on the remote Binder endpoint.
+// UpdateCredential invokes updateCredential on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateCredential on the IIdentityCredential service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IdentityCredentialProxy) UpdateCredential(
 	ctx context.Context,
 ) (_result IWritableIdentityCredential, _err error) {
@@ -1382,9 +1382,9 @@ func (p *IdentityCredentialProxy) UpdateCredential(
 	return _result, nil
 }
 
-// FinishRetrievalWithSignature calls finishRetrievalWithSignature on the remote Binder endpoint.
+// FinishRetrievalWithSignature invokes finishRetrievalWithSignature on the Binder endpoint and processes its reply.
 //
-// Example: call FinishRetrievalWithSignature on the IIdentityCredential service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IdentityCredentialProxy) FinishRetrievalWithSignature(
 	ctx context.Context,
 	macLen int,

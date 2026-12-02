@@ -71,9 +71,9 @@ func (p *PrintServiceProxy) AsBinder() binder.IBinder {
 
 var _ IPrintService = (*PrintServiceProxy)(nil)
 
-// SetClient calls setClient on the remote Binder endpoint.
+// SetClient invokes setClient on the Binder endpoint without a service reply.
 //
-// Example: call SetClient on the IPrintService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintServiceProxy) SetClient(
 	ctx context.Context,
 	client IPrintServiceClient,
@@ -139,9 +139,9 @@ func (p *PrintServiceProxy) SetClient(
 	return _err
 }
 
-// RequestCancelPrintJob calls requestCancelPrintJob on the remote Binder endpoint.
+// RequestCancelPrintJob invokes requestCancelPrintJob on the Binder endpoint without a service reply.
 //
-// Example: call RequestCancelPrintJob on the IPrintService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintServiceProxy) RequestCancelPrintJob(
 	ctx context.Context,
 	printJobInfo types.PrintJobInfo,
@@ -209,9 +209,9 @@ func (p *PrintServiceProxy) RequestCancelPrintJob(
 	return _err
 }
 
-// OnPrintJobQueued calls onPrintJobQueued on the remote Binder endpoint.
+// OnPrintJobQueued invokes onPrintJobQueued on the Binder endpoint without a service reply.
 //
-// Example: call OnPrintJobQueued on the IPrintService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintServiceProxy) OnPrintJobQueued(
 	ctx context.Context,
 	printJobInfo types.PrintJobInfo,
@@ -279,9 +279,9 @@ func (p *PrintServiceProxy) OnPrintJobQueued(
 	return _err
 }
 
-// CreatePrinterDiscoverySession calls createPrinterDiscoverySession on the remote Binder endpoint.
+// CreatePrinterDiscoverySession invokes createPrinterDiscoverySession on the Binder endpoint without a service reply.
 //
-// Example: call CreatePrinterDiscoverySession on the IPrintService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintServiceProxy) CreatePrinterDiscoverySession(
 	ctx context.Context,
 ) (_err error) {
@@ -339,9 +339,9 @@ func (p *PrintServiceProxy) CreatePrinterDiscoverySession(
 	return _err
 }
 
-// StartPrinterDiscovery calls startPrinterDiscovery on the remote Binder endpoint.
+// StartPrinterDiscovery invokes startPrinterDiscovery on the Binder endpoint without a service reply.
 //
-// Example: call StartPrinterDiscovery on the IPrintService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintServiceProxy) StartPrinterDiscovery(
 	ctx context.Context,
 	priorityList []types.PrinterId,
@@ -423,9 +423,9 @@ func (p *PrintServiceProxy) StartPrinterDiscovery(
 	return _err
 }
 
-// StopPrinterDiscovery calls stopPrinterDiscovery on the remote Binder endpoint.
+// StopPrinterDiscovery invokes stopPrinterDiscovery on the Binder endpoint without a service reply.
 //
-// Example: call StopPrinterDiscovery on the IPrintService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintServiceProxy) StopPrinterDiscovery(
 	ctx context.Context,
 ) (_err error) {
@@ -483,9 +483,9 @@ func (p *PrintServiceProxy) StopPrinterDiscovery(
 	return _err
 }
 
-// ValidatePrinters calls validatePrinters on the remote Binder endpoint.
+// ValidatePrinters invokes validatePrinters on the Binder endpoint without a service reply.
 //
-// Example: call ValidatePrinters on the IPrintService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintServiceProxy) ValidatePrinters(
 	ctx context.Context,
 	printerIds []types.PrinterId,
@@ -567,9 +567,9 @@ func (p *PrintServiceProxy) ValidatePrinters(
 	return _err
 }
 
-// StartPrinterStateTracking calls startPrinterStateTracking on the remote Binder endpoint.
+// StartPrinterStateTracking invokes startPrinterStateTracking on the Binder endpoint without a service reply.
 //
-// Example: call StartPrinterStateTracking on the IPrintService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintServiceProxy) StartPrinterStateTracking(
 	ctx context.Context,
 	printerId types.PrinterId,
@@ -637,9 +637,9 @@ func (p *PrintServiceProxy) StartPrinterStateTracking(
 	return _err
 }
 
-// RequestCustomPrinterIcon calls requestCustomPrinterIcon on the remote Binder endpoint.
+// RequestCustomPrinterIcon invokes requestCustomPrinterIcon on the Binder endpoint without a service reply.
 //
-// Example: call RequestCustomPrinterIcon on the IPrintService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintServiceProxy) RequestCustomPrinterIcon(
 	ctx context.Context,
 	printerId types.PrinterId,
@@ -707,9 +707,9 @@ func (p *PrintServiceProxy) RequestCustomPrinterIcon(
 	return _err
 }
 
-// StopPrinterStateTracking calls stopPrinterStateTracking on the remote Binder endpoint.
+// StopPrinterStateTracking invokes stopPrinterStateTracking on the Binder endpoint without a service reply.
 //
-// Example: call StopPrinterStateTracking on the IPrintService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintServiceProxy) StopPrinterStateTracking(
 	ctx context.Context,
 	printerId types.PrinterId,
@@ -777,9 +777,9 @@ func (p *PrintServiceProxy) StopPrinterStateTracking(
 	return _err
 }
 
-// DestroyPrinterDiscoverySession calls destroyPrinterDiscoverySession on the remote Binder endpoint.
+// DestroyPrinterDiscoverySession invokes destroyPrinterDiscoverySession on the Binder endpoint without a service reply.
 //
-// Example: call DestroyPrinterDiscoverySession on the IPrintService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintServiceProxy) DestroyPrinterDiscoverySession(
 	ctx context.Context,
 ) (_err error) {

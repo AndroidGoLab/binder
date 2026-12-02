@@ -43,9 +43,9 @@ func (p *ScreenshotProxyProxy) AsBinder() binder.IBinder {
 
 var _ IScreenshotProxy = (*ScreenshotProxyProxy)(nil)
 
-// IsNotificationShadeExpanded calls isNotificationShadeExpanded on the remote Binder endpoint.
+// IsNotificationShadeExpanded invokes isNotificationShadeExpanded on the Binder endpoint and processes its reply.
 //
-// Example: call IsNotificationShadeExpanded on the IScreenshotProxy service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ScreenshotProxyProxy) IsNotificationShadeExpanded(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -119,9 +119,9 @@ func (p *ScreenshotProxyProxy) IsNotificationShadeExpanded(
 	return _result, nil
 }
 
-// DismissKeyguard calls dismissKeyguard on the remote Binder endpoint.
+// DismissKeyguard invokes dismissKeyguard on the Binder endpoint and processes its reply.
 //
-// Example: call DismissKeyguard on the IScreenshotProxy service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ScreenshotProxyProxy) DismissKeyguard(
 	ctx context.Context,
 	callback IOnDoneCallback,

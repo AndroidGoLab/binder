@@ -53,9 +53,9 @@ func (p *MediaController2Proxy) AsBinder() binder.IBinder {
 
 var _ IMediaController2 = (*MediaController2Proxy)(nil)
 
-// NotifyConnected calls notifyConnected on the remote Binder endpoint.
+// NotifyConnected invokes notifyConnected on the Binder endpoint without a service reply.
 //
-// Example: call NotifyConnected on the IMediaController2 service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaController2Proxy) NotifyConnected(
 	ctx context.Context,
 	seq int32,
@@ -127,9 +127,9 @@ func (p *MediaController2Proxy) NotifyConnected(
 	return _err
 }
 
-// NotifyDisconnected calls notifyDisconnected on the remote Binder endpoint.
+// NotifyDisconnected invokes notifyDisconnected on the Binder endpoint without a service reply.
 //
-// Example: call NotifyDisconnected on the IMediaController2 service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaController2Proxy) NotifyDisconnected(
 	ctx context.Context,
 	seq int32,
@@ -191,9 +191,9 @@ func (p *MediaController2Proxy) NotifyDisconnected(
 	return _err
 }
 
-// NotifyPlaybackActiveChanged calls notifyPlaybackActiveChanged on the remote Binder endpoint.
+// NotifyPlaybackActiveChanged invokes notifyPlaybackActiveChanged on the Binder endpoint without a service reply.
 //
-// Example: call NotifyPlaybackActiveChanged on the IMediaController2 service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaController2Proxy) NotifyPlaybackActiveChanged(
 	ctx context.Context,
 	seq int32,
@@ -259,9 +259,9 @@ func (p *MediaController2Proxy) NotifyPlaybackActiveChanged(
 	return _err
 }
 
-// SendSessionCommand calls sendSessionCommand on the remote Binder endpoint.
+// SendSessionCommand invokes sendSessionCommand on the Binder endpoint without a service reply.
 //
-// Example: call SendSessionCommand on the IMediaController2 service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaController2Proxy) SendSessionCommand(
 	ctx context.Context,
 	seq int32,
@@ -350,9 +350,9 @@ func (p *MediaController2Proxy) SendSessionCommand(
 	return _err
 }
 
-// CancelSessionCommand calls cancelSessionCommand on the remote Binder endpoint.
+// CancelSessionCommand invokes cancelSessionCommand on the Binder endpoint without a service reply.
 //
-// Example: call CancelSessionCommand on the IMediaController2 service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaController2Proxy) CancelSessionCommand(
 	ctx context.Context,
 	seq int32,

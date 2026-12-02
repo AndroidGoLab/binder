@@ -52,9 +52,9 @@ func (p *TrustListenerProxy) AsBinder() binder.IBinder {
 
 var _ ITrustListener = (*TrustListenerProxy)(nil)
 
-// OnEnabledTrustAgentsChanged calls onEnabledTrustAgentsChanged on the remote Binder endpoint.
+// OnEnabledTrustAgentsChanged invokes onEnabledTrustAgentsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnEnabledTrustAgentsChanged on the ITrustListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustListenerProxy) OnEnabledTrustAgentsChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -116,9 +116,9 @@ func (p *TrustListenerProxy) OnEnabledTrustAgentsChanged(
 	return _err
 }
 
-// OnTrustChanged calls onTrustChanged on the remote Binder endpoint.
+// OnTrustChanged invokes onTrustChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTrustChanged on the ITrustListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustListenerProxy) OnTrustChanged(
 	ctx context.Context,
 	enabled bool,
@@ -210,9 +210,9 @@ func (p *TrustListenerProxy) OnTrustChanged(
 	return _err
 }
 
-// OnTrustManagedChanged calls onTrustManagedChanged on the remote Binder endpoint.
+// OnTrustManagedChanged invokes onTrustManagedChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTrustManagedChanged on the ITrustListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustListenerProxy) OnTrustManagedChanged(
 	ctx context.Context,
 	managed bool,
@@ -278,9 +278,9 @@ func (p *TrustListenerProxy) OnTrustManagedChanged(
 	return _err
 }
 
-// OnTrustError calls onTrustError on the remote Binder endpoint.
+// OnTrustError invokes onTrustError on the Binder endpoint without a service reply.
 //
-// Example: call OnTrustError on the ITrustListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustListenerProxy) OnTrustError(
 	ctx context.Context,
 	message string,
@@ -342,9 +342,9 @@ func (p *TrustListenerProxy) OnTrustError(
 	return _err
 }
 
-// OnIsActiveUnlockRunningChanged calls onIsActiveUnlockRunningChanged on the remote Binder endpoint.
+// OnIsActiveUnlockRunningChanged invokes onIsActiveUnlockRunningChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnIsActiveUnlockRunningChanged on the ITrustListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustListenerProxy) OnIsActiveUnlockRunningChanged(
 	ctx context.Context,
 	isRunning bool,

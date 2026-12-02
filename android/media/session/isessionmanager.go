@@ -128,9 +128,9 @@ func (p *SessionManagerProxy) AsBinder() binder.IBinder {
 
 var _ ISessionManager = (*SessionManagerProxy)(nil)
 
-// CreateSession calls createSession on the remote Binder endpoint.
+// CreateSession invokes createSession on the Binder endpoint and processes its reply.
 //
-// Example: call CreateSession on the ISessionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SessionManagerProxy) CreateSession(
 	ctx context.Context,
 	packageName string,
@@ -245,9 +245,9 @@ func (p *SessionManagerProxy) CreateSession(
 	return _result, nil
 }
 
-// GetSessions calls getSessions on the remote Binder endpoint.
+// GetSessions invokes getSessions on the Binder endpoint and processes its reply.
 //
-// Example: call GetSessions on the ISessionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SessionManagerProxy) GetSessions(
 	ctx context.Context,
 	compName content.ComponentName,
@@ -353,9 +353,9 @@ func (p *SessionManagerProxy) GetSessions(
 	return _result, nil
 }
 
-// GetMediaKeyEventSession calls getMediaKeyEventSession on the remote Binder endpoint.
+// GetMediaKeyEventSession invokes getMediaKeyEventSession on the Binder endpoint and processes its reply.
 //
-// Example: call GetMediaKeyEventSession on the ISessionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SessionManagerProxy) GetMediaKeyEventSession(
 	ctx context.Context,
 	packageName string,
@@ -438,9 +438,9 @@ func (p *SessionManagerProxy) GetMediaKeyEventSession(
 	return _result, nil
 }
 
-// GetMediaKeyEventSessionPackageName calls getMediaKeyEventSessionPackageName on the remote Binder endpoint.
+// GetMediaKeyEventSessionPackageName invokes getMediaKeyEventSessionPackageName on the Binder endpoint and processes its reply.
 //
-// Example: call GetMediaKeyEventSessionPackageName on the ISessionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SessionManagerProxy) GetMediaKeyEventSessionPackageName(
 	ctx context.Context,
 	packageName string,
@@ -518,9 +518,9 @@ func (p *SessionManagerProxy) GetMediaKeyEventSessionPackageName(
 	return _result, nil
 }
 
-// DispatchMediaKeyEvent calls dispatchMediaKeyEvent on the remote Binder endpoint.
+// DispatchMediaKeyEvent invokes dispatchMediaKeyEvent on the Binder endpoint and processes its reply.
 //
-// Example: call DispatchMediaKeyEvent on the ISessionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionManagerProxy) DispatchMediaKeyEvent(
 	ctx context.Context,
 	packageName string,
@@ -611,9 +611,9 @@ func (p *SessionManagerProxy) DispatchMediaKeyEvent(
 	return nil
 }
 
-// DispatchMediaKeyEventToSessionAsSystemService calls dispatchMediaKeyEventToSessionAsSystemService on the remote Binder endpoint.
+// DispatchMediaKeyEventToSessionAsSystemService invokes dispatchMediaKeyEventToSessionAsSystemService on the Binder endpoint and processes its reply.
 //
-// Example: call DispatchMediaKeyEventToSessionAsSystemService on the ISessionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SessionManagerProxy) DispatchMediaKeyEventToSessionAsSystemService(
 	ctx context.Context,
 	packageName string,
@@ -711,9 +711,9 @@ func (p *SessionManagerProxy) DispatchMediaKeyEventToSessionAsSystemService(
 	return _result, nil
 }
 
-// DispatchVolumeKeyEvent calls dispatchVolumeKeyEvent on the remote Binder endpoint.
+// DispatchVolumeKeyEvent invokes dispatchVolumeKeyEvent on the Binder endpoint and processes its reply.
 //
-// Example: call DispatchVolumeKeyEvent on the ISessionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionManagerProxy) DispatchVolumeKeyEvent(
 	ctx context.Context,
 	packageName string,
@@ -812,9 +812,9 @@ func (p *SessionManagerProxy) DispatchVolumeKeyEvent(
 	return nil
 }
 
-// DispatchVolumeKeyEventToSessionAsSystemService calls dispatchVolumeKeyEventToSessionAsSystemService on the remote Binder endpoint.
+// DispatchVolumeKeyEventToSessionAsSystemService invokes dispatchVolumeKeyEventToSessionAsSystemService on the Binder endpoint and processes its reply.
 //
-// Example: call DispatchVolumeKeyEventToSessionAsSystemService on the ISessionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionManagerProxy) DispatchVolumeKeyEventToSessionAsSystemService(
 	ctx context.Context,
 	packageName string,
@@ -911,9 +911,9 @@ func (p *SessionManagerProxy) DispatchVolumeKeyEventToSessionAsSystemService(
 	return nil
 }
 
-// DispatchAdjustVolume calls dispatchAdjustVolume on the remote Binder endpoint.
+// DispatchAdjustVolume invokes dispatchAdjustVolume on the Binder endpoint and processes its reply.
 //
-// Example: call DispatchAdjustVolume on the ISessionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionManagerProxy) DispatchAdjustVolume(
 	ctx context.Context,
 	packageName string,
@@ -1002,9 +1002,9 @@ func (p *SessionManagerProxy) DispatchAdjustVolume(
 	return nil
 }
 
-// AddSessionsListener calls addSessionsListener on the remote Binder endpoint.
+// AddSessionsListener invokes addSessionsListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddSessionsListener on the ISessionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionManagerProxy) AddSessionsListener(
 	ctx context.Context,
 	listener IActiveSessionsListener,
@@ -1103,9 +1103,9 @@ func (p *SessionManagerProxy) AddSessionsListener(
 	return nil
 }
 
-// RemoveSessionsListener calls removeSessionsListener on the remote Binder endpoint.
+// RemoveSessionsListener invokes removeSessionsListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveSessionsListener on the ISessionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionManagerProxy) RemoveSessionsListener(
 	ctx context.Context,
 	listener IActiveSessionsListener,
@@ -1190,9 +1190,9 @@ func (p *SessionManagerProxy) RemoveSessionsListener(
 	return nil
 }
 
-// AddSession2TokensListener calls addSession2TokensListener on the remote Binder endpoint.
+// AddSession2TokensListener invokes addSession2TokensListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddSession2TokensListener on the ISessionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionManagerProxy) AddSession2TokensListener(
 	ctx context.Context,
 	listener ISession2TokensListener,
@@ -1281,9 +1281,9 @@ func (p *SessionManagerProxy) AddSession2TokensListener(
 	return nil
 }
 
-// RemoveSession2TokensListener calls removeSession2TokensListener on the remote Binder endpoint.
+// RemoveSession2TokensListener invokes removeSession2TokensListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveSession2TokensListener on the ISessionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionManagerProxy) RemoveSession2TokensListener(
 	ctx context.Context,
 	listener ISession2TokensListener,
@@ -1368,9 +1368,9 @@ func (p *SessionManagerProxy) RemoveSession2TokensListener(
 	return nil
 }
 
-// RegisterRemoteSessionCallback calls registerRemoteSessionCallback on the remote Binder endpoint.
+// RegisterRemoteSessionCallback invokes registerRemoteSessionCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterRemoteSessionCallback on the ISessionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionManagerProxy) RegisterRemoteSessionCallback(
 	ctx context.Context,
 	rvc types.IRemoteSessionCallback,
@@ -1455,9 +1455,9 @@ func (p *SessionManagerProxy) RegisterRemoteSessionCallback(
 	return nil
 }
 
-// UnregisterRemoteSessionCallback calls unregisterRemoteSessionCallback on the remote Binder endpoint.
+// UnregisterRemoteSessionCallback invokes unregisterRemoteSessionCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterRemoteSessionCallback on the ISessionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionManagerProxy) UnregisterRemoteSessionCallback(
 	ctx context.Context,
 	rvc types.IRemoteSessionCallback,
@@ -1542,9 +1542,9 @@ func (p *SessionManagerProxy) UnregisterRemoteSessionCallback(
 	return nil
 }
 
-// IsGlobalPriorityActive calls isGlobalPriorityActive on the remote Binder endpoint.
+// IsGlobalPriorityActive invokes isGlobalPriorityActive on the Binder endpoint and processes its reply.
 //
-// Example: call IsGlobalPriorityActive on the ISessionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SessionManagerProxy) IsGlobalPriorityActive(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1618,9 +1618,9 @@ func (p *SessionManagerProxy) IsGlobalPriorityActive(
 	return _result, nil
 }
 
-// AddOnMediaKeyEventDispatchedListener calls addOnMediaKeyEventDispatchedListener on the remote Binder endpoint.
+// AddOnMediaKeyEventDispatchedListener invokes addOnMediaKeyEventDispatchedListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddOnMediaKeyEventDispatchedListener on the ISessionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionManagerProxy) AddOnMediaKeyEventDispatchedListener(
 	ctx context.Context,
 	listener IOnMediaKeyEventDispatchedListener,
@@ -1705,9 +1705,9 @@ func (p *SessionManagerProxy) AddOnMediaKeyEventDispatchedListener(
 	return nil
 }
 
-// RemoveOnMediaKeyEventDispatchedListener calls removeOnMediaKeyEventDispatchedListener on the remote Binder endpoint.
+// RemoveOnMediaKeyEventDispatchedListener invokes removeOnMediaKeyEventDispatchedListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveOnMediaKeyEventDispatchedListener on the ISessionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionManagerProxy) RemoveOnMediaKeyEventDispatchedListener(
 	ctx context.Context,
 	listener IOnMediaKeyEventDispatchedListener,
@@ -1792,9 +1792,9 @@ func (p *SessionManagerProxy) RemoveOnMediaKeyEventDispatchedListener(
 	return nil
 }
 
-// AddOnMediaKeyEventSessionChangedListener calls addOnMediaKeyEventSessionChangedListener on the remote Binder endpoint.
+// AddOnMediaKeyEventSessionChangedListener invokes addOnMediaKeyEventSessionChangedListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddOnMediaKeyEventSessionChangedListener on the ISessionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionManagerProxy) AddOnMediaKeyEventSessionChangedListener(
 	ctx context.Context,
 	listener IOnMediaKeyEventSessionChangedListener,
@@ -1883,9 +1883,9 @@ func (p *SessionManagerProxy) AddOnMediaKeyEventSessionChangedListener(
 	return nil
 }
 
-// RemoveOnMediaKeyEventSessionChangedListener calls removeOnMediaKeyEventSessionChangedListener on the remote Binder endpoint.
+// RemoveOnMediaKeyEventSessionChangedListener invokes removeOnMediaKeyEventSessionChangedListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveOnMediaKeyEventSessionChangedListener on the ISessionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionManagerProxy) RemoveOnMediaKeyEventSessionChangedListener(
 	ctx context.Context,
 	listener IOnMediaKeyEventSessionChangedListener,
@@ -1970,9 +1970,9 @@ func (p *SessionManagerProxy) RemoveOnMediaKeyEventSessionChangedListener(
 	return nil
 }
 
-// SetOnVolumeKeyLongPressListener calls setOnVolumeKeyLongPressListener on the remote Binder endpoint.
+// SetOnVolumeKeyLongPressListener invokes setOnVolumeKeyLongPressListener on the Binder endpoint and processes its reply.
 //
-// Example: call SetOnVolumeKeyLongPressListener on the ISessionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionManagerProxy) SetOnVolumeKeyLongPressListener(
 	ctx context.Context,
 	listener IOnVolumeKeyLongPressListener,
@@ -2057,9 +2057,9 @@ func (p *SessionManagerProxy) SetOnVolumeKeyLongPressListener(
 	return nil
 }
 
-// SetOnMediaKeyListener calls setOnMediaKeyListener on the remote Binder endpoint.
+// SetOnMediaKeyListener invokes setOnMediaKeyListener on the Binder endpoint and processes its reply.
 //
-// Example: call SetOnMediaKeyListener on the ISessionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionManagerProxy) SetOnMediaKeyListener(
 	ctx context.Context,
 	listener IOnMediaKeyListener,
@@ -2144,9 +2144,9 @@ func (p *SessionManagerProxy) SetOnMediaKeyListener(
 	return nil
 }
 
-// IsTrusted calls isTrusted on the remote Binder endpoint.
+// IsTrusted invokes isTrusted on the Binder endpoint and processes its reply.
 //
-// Example: call IsTrusted on the ISessionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SessionManagerProxy) IsTrusted(
 	ctx context.Context,
 	controllerPackageName string,
@@ -2232,9 +2232,9 @@ func (p *SessionManagerProxy) IsTrusted(
 	return _result, nil
 }
 
-// SetCustomMediaKeyDispatcher calls setCustomMediaKeyDispatcher on the remote Binder endpoint.
+// SetCustomMediaKeyDispatcher invokes setCustomMediaKeyDispatcher on the Binder endpoint and processes its reply.
 //
-// Example: call SetCustomMediaKeyDispatcher on the ISessionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionManagerProxy) SetCustomMediaKeyDispatcher(
 	ctx context.Context,
 	name string,
@@ -2307,9 +2307,9 @@ func (p *SessionManagerProxy) SetCustomMediaKeyDispatcher(
 	return nil
 }
 
-// SetCustomMediaSessionPolicyProvider calls setCustomMediaSessionPolicyProvider on the remote Binder endpoint.
+// SetCustomMediaSessionPolicyProvider invokes setCustomMediaSessionPolicyProvider on the Binder endpoint and processes its reply.
 //
-// Example: call SetCustomMediaSessionPolicyProvider on the ISessionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionManagerProxy) SetCustomMediaSessionPolicyProvider(
 	ctx context.Context,
 	name string,
@@ -2382,9 +2382,9 @@ func (p *SessionManagerProxy) SetCustomMediaSessionPolicyProvider(
 	return nil
 }
 
-// HasCustomMediaKeyDispatcher calls hasCustomMediaKeyDispatcher on the remote Binder endpoint.
+// HasCustomMediaKeyDispatcher invokes hasCustomMediaKeyDispatcher on the Binder endpoint and processes its reply.
 //
-// Example: call HasCustomMediaKeyDispatcher on the ISessionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SessionManagerProxy) HasCustomMediaKeyDispatcher(
 	ctx context.Context,
 	componentName string,
@@ -2462,9 +2462,9 @@ func (p *SessionManagerProxy) HasCustomMediaKeyDispatcher(
 	return _result, nil
 }
 
-// HasCustomMediaSessionPolicyProvider calls hasCustomMediaSessionPolicyProvider on the remote Binder endpoint.
+// HasCustomMediaSessionPolicyProvider invokes hasCustomMediaSessionPolicyProvider on the Binder endpoint and processes its reply.
 //
-// Example: call HasCustomMediaSessionPolicyProvider on the ISessionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SessionManagerProxy) HasCustomMediaSessionPolicyProvider(
 	ctx context.Context,
 	componentName string,
@@ -2542,9 +2542,9 @@ func (p *SessionManagerProxy) HasCustomMediaSessionPolicyProvider(
 	return _result, nil
 }
 
-// GetSessionPolicies calls getSessionPolicies on the remote Binder endpoint.
+// GetSessionPolicies invokes getSessionPolicies on the Binder endpoint and processes its reply.
 //
-// Example: call GetSessionPolicies on the ISessionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SessionManagerProxy) GetSessionPolicies(
 	ctx context.Context,
 	token MediaSessionToken,
@@ -2628,9 +2628,9 @@ func (p *SessionManagerProxy) GetSessionPolicies(
 	return _result, nil
 }
 
-// SetSessionPolicies calls setSessionPolicies on the remote Binder endpoint.
+// SetSessionPolicies invokes setSessionPolicies on the Binder endpoint and processes its reply.
 //
-// Example: call SetSessionPolicies on the ISessionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionManagerProxy) SetSessionPolicies(
 	ctx context.Context,
 	token MediaSessionToken,

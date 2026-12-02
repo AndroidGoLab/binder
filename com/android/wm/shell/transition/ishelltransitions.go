@@ -54,9 +54,9 @@ func (p *ShellTransitionsProxy) AsBinder() binder.IBinder {
 
 var _ IShellTransitions = (*ShellTransitionsProxy)(nil)
 
-// RegisterRemote calls registerRemote on the remote Binder endpoint.
+// RegisterRemote invokes registerRemote on the Binder endpoint without a service reply.
 //
-// Example: call RegisterRemote on the IShellTransitions service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ShellTransitionsProxy) RegisterRemote(
 	ctx context.Context,
 	filter window.TransitionFilter,
@@ -134,9 +134,9 @@ func (p *ShellTransitionsProxy) RegisterRemote(
 	return _err
 }
 
-// UnregisterRemote calls unregisterRemote on the remote Binder endpoint.
+// UnregisterRemote invokes unregisterRemote on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterRemote on the IShellTransitions service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ShellTransitionsProxy) UnregisterRemote(
 	ctx context.Context,
 	remoteTransition window.RemoteTransition,
@@ -204,9 +204,9 @@ func (p *ShellTransitionsProxy) UnregisterRemote(
 	return _err
 }
 
-// GetShellApplyToken calls getShellApplyToken on the remote Binder endpoint.
+// GetShellApplyToken invokes getShellApplyToken on the Binder endpoint and processes its reply.
 //
-// Example: call GetShellApplyToken on the IShellTransitions service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ShellTransitionsProxy) GetShellApplyToken(
 	ctx context.Context,
 ) (_result binder.IBinder, _err error) {
@@ -289,9 +289,9 @@ func (p *ShellTransitionsProxy) GetShellApplyToken(
 	return _result, nil
 }
 
-// SetHomeTransitionListener calls setHomeTransitionListener on the remote Binder endpoint.
+// SetHomeTransitionListener invokes setHomeTransitionListener on the Binder endpoint without a service reply.
 //
-// Example: call SetHomeTransitionListener on the IShellTransitions service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ShellTransitionsProxy) SetHomeTransitionListener(
 	ctx context.Context,
 	listener IHomeTransitionListener,
@@ -357,9 +357,9 @@ func (p *ShellTransitionsProxy) SetHomeTransitionListener(
 	return _err
 }
 
-// GetHomeTaskOverlayContainer calls getHomeTaskOverlayContainer on the remote Binder endpoint.
+// GetHomeTaskOverlayContainer invokes getHomeTaskOverlayContainer on the Binder endpoint and processes its reply.
 //
-// Example: call GetHomeTaskOverlayContainer on the IShellTransitions service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ShellTransitionsProxy) GetHomeTaskOverlayContainer(
 	ctx context.Context,
 ) (_result view.SurfaceControl, _err error) {

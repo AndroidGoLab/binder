@@ -67,9 +67,9 @@ func (p *CameraProviderProxy) AsBinder() binder.IBinder {
 
 var _ ICameraProvider = (*CameraProviderProxy)(nil)
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetCallback on the ICameraProvider service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CameraProviderProxy) SetCallback(
 	ctx context.Context,
 	callback ICameraProviderCallback,
@@ -154,9 +154,9 @@ func (p *CameraProviderProxy) SetCallback(
 	return nil
 }
 
-// GetVendorTags calls getVendorTags on the remote Binder endpoint.
+// GetVendorTags invokes getVendorTags on the Binder endpoint and processes its reply.
 //
-// Example: call GetVendorTags on the ICameraProvider service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraProviderProxy) GetVendorTags(
 	ctx context.Context,
 ) (_result []common.VendorTagSection, _err error) {
@@ -248,9 +248,9 @@ func (p *CameraProviderProxy) GetVendorTags(
 	return _result, nil
 }
 
-// GetCameraIdList calls getCameraIdList on the remote Binder endpoint.
+// GetCameraIdList invokes getCameraIdList on the Binder endpoint and processes its reply.
 //
-// Example: call GetCameraIdList on the ICameraProvider service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraProviderProxy) GetCameraIdList(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -337,9 +337,9 @@ func (p *CameraProviderProxy) GetCameraIdList(
 	return _result, nil
 }
 
-// GetCameraDeviceInterface calls getCameraDeviceInterface on the remote Binder endpoint.
+// GetCameraDeviceInterface invokes getCameraDeviceInterface on the Binder endpoint and processes its reply.
 //
-// Example: call GetCameraDeviceInterface on the ICameraProvider service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraProviderProxy) GetCameraDeviceInterface(
 	ctx context.Context,
 	cameraDeviceName string,
@@ -428,9 +428,9 @@ func (p *CameraProviderProxy) GetCameraDeviceInterface(
 	return _result, nil
 }
 
-// NotifyDeviceStateChange calls notifyDeviceStateChange on the remote Binder endpoint.
+// NotifyDeviceStateChange invokes notifyDeviceStateChange on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyDeviceStateChange on the ICameraProvider service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CameraProviderProxy) NotifyDeviceStateChange(
 	ctx context.Context,
 	deviceState int64,
@@ -503,9 +503,9 @@ func (p *CameraProviderProxy) NotifyDeviceStateChange(
 	return nil
 }
 
-// GetConcurrentCameraIds calls getConcurrentCameraIds on the remote Binder endpoint.
+// GetConcurrentCameraIds invokes getConcurrentCameraIds on the Binder endpoint and processes its reply.
 //
-// Example: call GetConcurrentCameraIds on the ICameraProvider service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraProviderProxy) GetConcurrentCameraIds(
 	ctx context.Context,
 ) (_result []ConcurrentCameraIdCombination, _err error) {
@@ -597,9 +597,9 @@ func (p *CameraProviderProxy) GetConcurrentCameraIds(
 	return _result, nil
 }
 
-// IsConcurrentStreamCombinationSupported calls isConcurrentStreamCombinationSupported on the remote Binder endpoint.
+// IsConcurrentStreamCombinationSupported invokes isConcurrentStreamCombinationSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsConcurrentStreamCombinationSupported on the ICameraProvider service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraProviderProxy) IsConcurrentStreamCombinationSupported(
 	ctx context.Context,
 	configs []CameraIdAndStreamCombination,

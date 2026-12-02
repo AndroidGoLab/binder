@@ -73,9 +73,9 @@ func (p *HdmiCecProxy) AsBinder() binder.IBinder {
 
 var _ IHdmiCec = (*HdmiCecProxy)(nil)
 
-// AddLogicalAddress calls addLogicalAddress on the remote Binder endpoint.
+// AddLogicalAddress invokes addLogicalAddress on the Binder endpoint and processes its reply.
 //
-// Example: call AddLogicalAddress on the IHdmiCec service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiCecProxy) AddLogicalAddress(
 	ctx context.Context,
 	addr CecLogicalAddress,
@@ -154,9 +154,9 @@ func (p *HdmiCecProxy) AddLogicalAddress(
 	return _result, nil
 }
 
-// ClearLogicalAddress calls clearLogicalAddress on the remote Binder endpoint.
+// ClearLogicalAddress invokes clearLogicalAddress on the Binder endpoint and processes its reply.
 //
-// Example: call ClearLogicalAddress on the IHdmiCec service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiCecProxy) ClearLogicalAddress(
 	ctx context.Context,
 ) (_err error) {
@@ -225,9 +225,9 @@ func (p *HdmiCecProxy) ClearLogicalAddress(
 	return nil
 }
 
-// EnableAudioReturnChannel calls enableAudioReturnChannel on the remote Binder endpoint.
+// EnableAudioReturnChannel invokes enableAudioReturnChannel on the Binder endpoint and processes its reply.
 //
-// Example: call EnableAudioReturnChannel on the IHdmiCec service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiCecProxy) EnableAudioReturnChannel(
 	ctx context.Context,
 	portId int32,
@@ -304,9 +304,9 @@ func (p *HdmiCecProxy) EnableAudioReturnChannel(
 	return nil
 }
 
-// GetCecVersion calls getCecVersion on the remote Binder endpoint.
+// GetCecVersion invokes getCecVersion on the Binder endpoint and processes its reply.
 //
-// Example: call GetCecVersion on the IHdmiCec service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiCecProxy) GetCecVersion(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -380,9 +380,9 @@ func (p *HdmiCecProxy) GetCecVersion(
 	return _result, nil
 }
 
-// GetPhysicalAddress calls getPhysicalAddress on the remote Binder endpoint.
+// GetPhysicalAddress invokes getPhysicalAddress on the Binder endpoint and processes its reply.
 //
-// Example: call GetPhysicalAddress on the IHdmiCec service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiCecProxy) GetPhysicalAddress(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -456,9 +456,9 @@ func (p *HdmiCecProxy) GetPhysicalAddress(
 	return _result, nil
 }
 
-// GetVendorId calls getVendorId on the remote Binder endpoint.
+// GetVendorId invokes getVendorId on the Binder endpoint and processes its reply.
 //
-// Example: call GetVendorId on the IHdmiCec service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiCecProxy) GetVendorId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -532,9 +532,9 @@ func (p *HdmiCecProxy) GetVendorId(
 	return _result, nil
 }
 
-// SendMessage calls sendMessage on the remote Binder endpoint.
+// SendMessage invokes sendMessage on the Binder endpoint and processes its reply.
 //
-// Example: call SendMessage on the IHdmiCec service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiCecProxy) SendMessage(
 	ctx context.Context,
 	message CecMessage,
@@ -619,9 +619,9 @@ func (p *HdmiCecProxy) SendMessage(
 	return _result, nil
 }
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetCallback on the IHdmiCec service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiCecProxy) SetCallback(
 	ctx context.Context,
 	callback IHdmiCecCallback,
@@ -706,9 +706,9 @@ func (p *HdmiCecProxy) SetCallback(
 	return nil
 }
 
-// SetLanguage calls setLanguage on the remote Binder endpoint.
+// SetLanguage invokes setLanguage on the Binder endpoint and processes its reply.
 //
-// Example: call SetLanguage on the IHdmiCec service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiCecProxy) SetLanguage(
 	ctx context.Context,
 	language string,
@@ -781,9 +781,9 @@ func (p *HdmiCecProxy) SetLanguage(
 	return nil
 }
 
-// EnableWakeupByOtp calls enableWakeupByOtp on the remote Binder endpoint.
+// EnableWakeupByOtp invokes enableWakeupByOtp on the Binder endpoint and processes its reply.
 //
-// Example: call EnableWakeupByOtp on the IHdmiCec service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiCecProxy) EnableWakeupByOtp(
 	ctx context.Context,
 	value bool,
@@ -856,9 +856,9 @@ func (p *HdmiCecProxy) EnableWakeupByOtp(
 	return nil
 }
 
-// EnableCec calls enableCec on the remote Binder endpoint.
+// EnableCec invokes enableCec on the Binder endpoint and processes its reply.
 //
-// Example: call EnableCec on the IHdmiCec service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiCecProxy) EnableCec(
 	ctx context.Context,
 	value bool,
@@ -931,9 +931,9 @@ func (p *HdmiCecProxy) EnableCec(
 	return nil
 }
 
-// EnableSystemCecControl calls enableSystemCecControl on the remote Binder endpoint.
+// EnableSystemCecControl invokes enableSystemCecControl on the Binder endpoint and processes its reply.
 //
-// Example: call EnableSystemCecControl on the IHdmiCec service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiCecProxy) EnableSystemCecControl(
 	ctx context.Context,
 	value bool,

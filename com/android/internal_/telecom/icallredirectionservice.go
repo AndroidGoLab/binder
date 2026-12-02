@@ -45,9 +45,9 @@ func (p *CallRedirectionServiceProxy) AsBinder() binder.IBinder {
 
 var _ ICallRedirectionService = (*CallRedirectionServiceProxy)(nil)
 
-// PlaceCall calls placeCall on the remote Binder endpoint.
+// PlaceCall invokes placeCall on the Binder endpoint without a service reply.
 //
-// Example: call PlaceCall on the ICallRedirectionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallRedirectionServiceProxy) PlaceCall(
 	ctx context.Context,
 	adapter ICallRedirectionAdapter,
@@ -137,9 +137,9 @@ func (p *CallRedirectionServiceProxy) PlaceCall(
 	return _err
 }
 
-// NotifyTimeout calls notifyTimeout on the remote Binder endpoint.
+// NotifyTimeout invokes notifyTimeout on the Binder endpoint without a service reply.
 //
-// Example: call NotifyTimeout on the ICallRedirectionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallRedirectionServiceProxy) NotifyTimeout(
 	ctx context.Context,
 ) (_err error) {

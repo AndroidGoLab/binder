@@ -84,9 +84,9 @@ func (p *FilterProxy) AsBinder() binder.IBinder {
 
 var _ IFilter = (*FilterProxy)(nil)
 
-// GetQueueDesc calls getQueueDesc on the remote Binder endpoint.
+// GetQueueDesc invokes getQueueDesc on the Binder endpoint and processes its reply.
 //
-// Example: call GetQueueDesc on the IFilter service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FilterProxy) GetQueueDesc(
 	ctx context.Context,
 ) (_outQueue fmq.MQDescriptor, _err error) {
@@ -186,9 +186,9 @@ func (p *FilterProxy) GetQueueDesc(
 	return _outQueue, nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the IFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FilterProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -257,9 +257,9 @@ func (p *FilterProxy) Close(
 	return nil
 }
 
-// Configure calls configure on the remote Binder endpoint.
+// Configure invokes configure on the Binder endpoint and processes its reply.
 //
-// Example: call Configure on the IFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FilterProxy) Configure(
 	ctx context.Context,
 	settings DemuxFilterSettings,
@@ -338,9 +338,9 @@ func (p *FilterProxy) Configure(
 	return nil
 }
 
-// ConfigureAvStreamType calls configureAvStreamType on the remote Binder endpoint.
+// ConfigureAvStreamType invokes configureAvStreamType on the Binder endpoint and processes its reply.
 //
-// Example: call ConfigureAvStreamType on the IFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FilterProxy) ConfigureAvStreamType(
 	ctx context.Context,
 	avStreamType AvStreamType,
@@ -419,9 +419,9 @@ func (p *FilterProxy) ConfigureAvStreamType(
 	return nil
 }
 
-// ConfigureIpCid calls configureIpCid on the remote Binder endpoint.
+// ConfigureIpCid invokes configureIpCid on the Binder endpoint and processes its reply.
 //
-// Example: call ConfigureIpCid on the IFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FilterProxy) ConfigureIpCid(
 	ctx context.Context,
 	ipCid int32,
@@ -494,9 +494,9 @@ func (p *FilterProxy) ConfigureIpCid(
 	return nil
 }
 
-// ConfigureMonitorEvent calls configureMonitorEvent on the remote Binder endpoint.
+// ConfigureMonitorEvent invokes configureMonitorEvent on the Binder endpoint and processes its reply.
 //
-// Example: call ConfigureMonitorEvent on the IFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FilterProxy) ConfigureMonitorEvent(
 	ctx context.Context,
 	monitorEventTypes int32,
@@ -569,9 +569,9 @@ func (p *FilterProxy) ConfigureMonitorEvent(
 	return nil
 }
 
-// Start calls start on the remote Binder endpoint.
+// Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: call Start on the IFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FilterProxy) Start(
 	ctx context.Context,
 ) (_err error) {
@@ -640,9 +640,9 @@ func (p *FilterProxy) Start(
 	return nil
 }
 
-// Stop calls stop on the remote Binder endpoint.
+// Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: call Stop on the IFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FilterProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -711,9 +711,9 @@ func (p *FilterProxy) Stop(
 	return nil
 }
 
-// Flush calls flush on the remote Binder endpoint.
+// Flush invokes flush on the Binder endpoint and processes its reply.
 //
-// Example: call Flush on the IFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FilterProxy) Flush(
 	ctx context.Context,
 ) (_err error) {
@@ -782,9 +782,9 @@ func (p *FilterProxy) Flush(
 	return nil
 }
 
-// GetAvSharedHandle calls getAvSharedHandle on the remote Binder endpoint.
+// GetAvSharedHandle invokes getAvSharedHandle on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvSharedHandle on the IFilter service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FilterProxy) GetAvSharedHandle(
 	ctx context.Context,
 ) (_result int64, _outAvMemory common.NativeHandle, _err error) {
@@ -889,9 +889,9 @@ func (p *FilterProxy) GetAvSharedHandle(
 	return _result, _outAvMemory, nil
 }
 
-// GetId calls getId on the remote Binder endpoint.
+// GetId invokes getId on the Binder endpoint and processes its reply.
 //
-// Example: call GetId on the IFilter service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FilterProxy) GetId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -965,9 +965,9 @@ func (p *FilterProxy) GetId(
 	return _result, nil
 }
 
-// GetId64Bit calls getId64Bit on the remote Binder endpoint.
+// GetId64Bit invokes getId64Bit on the Binder endpoint and processes its reply.
 //
-// Example: call GetId64Bit on the IFilter service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FilterProxy) GetId64Bit(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -1041,9 +1041,9 @@ func (p *FilterProxy) GetId64Bit(
 	return _result, nil
 }
 
-// ReleaseAvHandle calls releaseAvHandle on the remote Binder endpoint.
+// ReleaseAvHandle invokes releaseAvHandle on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseAvHandle on the IFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FilterProxy) ReleaseAvHandle(
 	ctx context.Context,
 	avMemory common.NativeHandle,
@@ -1126,9 +1126,9 @@ func (p *FilterProxy) ReleaseAvHandle(
 	return nil
 }
 
-// SetDataSource calls setDataSource on the remote Binder endpoint.
+// SetDataSource invokes setDataSource on the Binder endpoint and processes its reply.
 //
-// Example: call SetDataSource on the IFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FilterProxy) SetDataSource(
 	ctx context.Context,
 	filter IFilter,
@@ -1213,9 +1213,9 @@ func (p *FilterProxy) SetDataSource(
 	return nil
 }
 
-// SetDelayHint calls setDelayHint on the remote Binder endpoint.
+// SetDelayHint invokes setDelayHint on the Binder endpoint and processes its reply.
 //
-// Example: call SetDelayHint on the IFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FilterProxy) SetDelayHint(
 	ctx context.Context,
 	hint FilterDelayHint,

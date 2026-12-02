@@ -74,9 +74,9 @@ func (p *MediaProjectionProxy) AsBinder() binder.IBinder {
 
 var _ IMediaProjection = (*MediaProjectionProxy)(nil)
 
-// Start calls start on the remote Binder endpoint.
+// Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: call Start on the IMediaProjection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaProjectionProxy) Start(
 	ctx context.Context,
 	callback IMediaProjectionCallback,
@@ -161,9 +161,9 @@ func (p *MediaProjectionProxy) Start(
 	return nil
 }
 
-// Stop calls stop on the remote Binder endpoint.
+// Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: call Stop on the IMediaProjection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaProjectionProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -232,9 +232,9 @@ func (p *MediaProjectionProxy) Stop(
 	return nil
 }
 
-// CanProjectAudio calls canProjectAudio on the remote Binder endpoint.
+// CanProjectAudio invokes canProjectAudio on the Binder endpoint and processes its reply.
 //
-// Example: call CanProjectAudio on the IMediaProjection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaProjectionProxy) CanProjectAudio(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -308,9 +308,9 @@ func (p *MediaProjectionProxy) CanProjectAudio(
 	return _result, nil
 }
 
-// CanProjectVideo calls canProjectVideo on the remote Binder endpoint.
+// CanProjectVideo invokes canProjectVideo on the Binder endpoint and processes its reply.
 //
-// Example: call CanProjectVideo on the IMediaProjection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaProjectionProxy) CanProjectVideo(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -384,9 +384,9 @@ func (p *MediaProjectionProxy) CanProjectVideo(
 	return _result, nil
 }
 
-// CanProjectSecureVideo calls canProjectSecureVideo on the remote Binder endpoint.
+// CanProjectSecureVideo invokes canProjectSecureVideo on the Binder endpoint and processes its reply.
 //
-// Example: call CanProjectSecureVideo on the IMediaProjection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaProjectionProxy) CanProjectSecureVideo(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -460,9 +460,9 @@ func (p *MediaProjectionProxy) CanProjectSecureVideo(
 	return _result, nil
 }
 
-// ApplyVirtualDisplayFlags calls applyVirtualDisplayFlags on the remote Binder endpoint.
+// ApplyVirtualDisplayFlags invokes applyVirtualDisplayFlags on the Binder endpoint and processes its reply.
 //
-// Example: call ApplyVirtualDisplayFlags on the IMediaProjection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaProjectionProxy) ApplyVirtualDisplayFlags(
 	ctx context.Context,
 	flags int32,
@@ -540,9 +540,9 @@ func (p *MediaProjectionProxy) ApplyVirtualDisplayFlags(
 	return _result, nil
 }
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterCallback on the IMediaProjection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaProjectionProxy) RegisterCallback(
 	ctx context.Context,
 	callback IMediaProjectionCallback,
@@ -627,9 +627,9 @@ func (p *MediaProjectionProxy) RegisterCallback(
 	return nil
 }
 
-// UnregisterCallback calls unregisterCallback on the remote Binder endpoint.
+// UnregisterCallback invokes unregisterCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterCallback on the IMediaProjection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaProjectionProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IMediaProjectionCallback,
@@ -714,9 +714,9 @@ func (p *MediaProjectionProxy) UnregisterCallback(
 	return nil
 }
 
-// GetLaunchCookie calls getLaunchCookie on the remote Binder endpoint.
+// GetLaunchCookie invokes getLaunchCookie on the Binder endpoint and processes its reply.
 //
-// Example: call GetLaunchCookie on the IMediaProjection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaProjectionProxy) GetLaunchCookie(
 	ctx context.Context,
 ) (_result types.ActivityOptionsLaunchCookie, _err error) {
@@ -795,9 +795,9 @@ func (p *MediaProjectionProxy) GetLaunchCookie(
 	return _result, nil
 }
 
-// SetLaunchCookie calls setLaunchCookie on the remote Binder endpoint.
+// SetLaunchCookie invokes setLaunchCookie on the Binder endpoint and processes its reply.
 //
-// Example: call SetLaunchCookie on the IMediaProjection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaProjectionProxy) SetLaunchCookie(
 	ctx context.Context,
 	launchCookie types.ActivityOptionsLaunchCookie,
@@ -876,9 +876,9 @@ func (p *MediaProjectionProxy) SetLaunchCookie(
 	return nil
 }
 
-// IsValid calls isValid on the remote Binder endpoint.
+// IsValid invokes isValid on the Binder endpoint and processes its reply.
 //
-// Example: call IsValid on the IMediaProjection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaProjectionProxy) IsValid(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -952,9 +952,9 @@ func (p *MediaProjectionProxy) IsValid(
 	return _result, nil
 }
 
-// NotifyVirtualDisplayCreated calls notifyVirtualDisplayCreated on the remote Binder endpoint.
+// NotifyVirtualDisplayCreated invokes notifyVirtualDisplayCreated on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyVirtualDisplayCreated on the IMediaProjection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaProjectionProxy) NotifyVirtualDisplayCreated(
 	ctx context.Context,
 	displayId int32,

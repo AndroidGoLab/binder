@@ -52,9 +52,9 @@ func (p *OMXBufferSourceProxy) AsBinder() binder.IBinder {
 
 var _ IOMXBufferSource = (*OMXBufferSourceProxy)(nil)
 
-// OnOmxExecuting calls onOmxExecuting on the remote Binder endpoint.
+// OnOmxExecuting invokes onOmxExecuting on the Binder endpoint and processes its reply.
 //
-// Example: call OnOmxExecuting on the IOMXBufferSource service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OMXBufferSourceProxy) OnOmxExecuting(
 	ctx context.Context,
 ) (_err error) {
@@ -123,9 +123,9 @@ func (p *OMXBufferSourceProxy) OnOmxExecuting(
 	return nil
 }
 
-// OnOmxIdle calls onOmxIdle on the remote Binder endpoint.
+// OnOmxIdle invokes onOmxIdle on the Binder endpoint and processes its reply.
 //
-// Example: call OnOmxIdle on the IOMXBufferSource service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OMXBufferSourceProxy) OnOmxIdle(
 	ctx context.Context,
 ) (_err error) {
@@ -194,9 +194,9 @@ func (p *OMXBufferSourceProxy) OnOmxIdle(
 	return nil
 }
 
-// OnOmxLoaded calls onOmxLoaded on the remote Binder endpoint.
+// OnOmxLoaded invokes onOmxLoaded on the Binder endpoint and processes its reply.
 //
-// Example: call OnOmxLoaded on the IOMXBufferSource service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OMXBufferSourceProxy) OnOmxLoaded(
 	ctx context.Context,
 ) (_err error) {
@@ -265,9 +265,9 @@ func (p *OMXBufferSourceProxy) OnOmxLoaded(
 	return nil
 }
 
-// OnInputBufferAdded calls onInputBufferAdded on the remote Binder endpoint.
+// OnInputBufferAdded invokes onInputBufferAdded on the Binder endpoint and processes its reply.
 //
-// Example: call OnInputBufferAdded on the IOMXBufferSource service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OMXBufferSourceProxy) OnInputBufferAdded(
 	ctx context.Context,
 	bufferID int32,
@@ -340,9 +340,9 @@ func (p *OMXBufferSourceProxy) OnInputBufferAdded(
 	return nil
 }
 
-// OnInputBufferEmptied calls onInputBufferEmptied on the remote Binder endpoint.
+// OnInputBufferEmptied invokes onInputBufferEmptied on the Binder endpoint and processes its reply.
 //
-// Example: call OnInputBufferEmptied on the IOMXBufferSource service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OMXBufferSourceProxy) OnInputBufferEmptied(
 	ctx context.Context,
 	bufferID int32,

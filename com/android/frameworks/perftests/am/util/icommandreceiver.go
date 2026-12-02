@@ -41,9 +41,9 @@ func (p *CommandReceiverProxy) AsBinder() binder.IBinder {
 
 var _ ICommandReceiver = (*CommandReceiverProxy)(nil)
 
-// SendCommand calls sendCommand on the remote Binder endpoint.
+// SendCommand invokes sendCommand on the Binder endpoint without a service reply.
 //
-// Example: call SendCommand on the ICommandReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CommandReceiverProxy) SendCommand(
 	ctx context.Context,
 	command int32,

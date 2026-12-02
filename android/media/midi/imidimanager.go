@@ -78,9 +78,9 @@ func (p *MidiManagerProxy) AsBinder() binder.IBinder {
 
 var _ IMidiManager = (*MidiManagerProxy)(nil)
 
-// GetDevices calls getDevices on the remote Binder endpoint.
+// GetDevices invokes getDevices on the Binder endpoint and processes its reply.
 //
-// Example: call GetDevices on the IMidiManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MidiManagerProxy) GetDevices(
 	ctx context.Context,
 ) (_result []MidiDeviceInfo, _err error) {
@@ -172,9 +172,9 @@ func (p *MidiManagerProxy) GetDevices(
 	return _result, nil
 }
 
-// GetDevicesForTransport calls getDevicesForTransport on the remote Binder endpoint.
+// GetDevicesForTransport invokes getDevicesForTransport on the Binder endpoint and processes its reply.
 //
-// Example: call GetDevicesForTransport on the IMidiManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MidiManagerProxy) GetDevicesForTransport(
 	ctx context.Context,
 	transport int32,
@@ -270,9 +270,9 @@ func (p *MidiManagerProxy) GetDevicesForTransport(
 	return _result, nil
 }
 
-// RegisterListener calls registerListener on the remote Binder endpoint.
+// RegisterListener invokes registerListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterListener on the IMidiManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MidiManagerProxy) RegisterListener(
 	ctx context.Context,
 	clientToken binder.IBinder,
@@ -365,9 +365,9 @@ func (p *MidiManagerProxy) RegisterListener(
 	return nil
 }
 
-// UnregisterListener calls unregisterListener on the remote Binder endpoint.
+// UnregisterListener invokes unregisterListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterListener on the IMidiManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MidiManagerProxy) UnregisterListener(
 	ctx context.Context,
 	clientToken binder.IBinder,
@@ -460,9 +460,9 @@ func (p *MidiManagerProxy) UnregisterListener(
 	return nil
 }
 
-// OpenDevice calls openDevice on the remote Binder endpoint.
+// OpenDevice invokes openDevice on the Binder endpoint and processes its reply.
 //
-// Example: call OpenDevice on the IMidiManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MidiManagerProxy) OpenDevice(
 	ctx context.Context,
 	clientToken binder.IBinder,
@@ -565,9 +565,9 @@ func (p *MidiManagerProxy) OpenDevice(
 	return nil
 }
 
-// OpenBluetoothDevice calls openBluetoothDevice on the remote Binder endpoint.
+// OpenBluetoothDevice invokes openBluetoothDevice on the Binder endpoint and processes its reply.
 //
-// Example: call OpenBluetoothDevice on the IMidiManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MidiManagerProxy) OpenBluetoothDevice(
 	ctx context.Context,
 	clientToken binder.IBinder,
@@ -670,9 +670,9 @@ func (p *MidiManagerProxy) OpenBluetoothDevice(
 	return nil
 }
 
-// CloseDevice calls closeDevice on the remote Binder endpoint.
+// CloseDevice invokes closeDevice on the Binder endpoint and processes its reply.
 //
-// Example: call CloseDevice on the IMidiManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MidiManagerProxy) CloseDevice(
 	ctx context.Context,
 	clientToken binder.IBinder,
@@ -765,9 +765,9 @@ func (p *MidiManagerProxy) CloseDevice(
 	return nil
 }
 
-// RegisterDeviceServer calls registerDeviceServer on the remote Binder endpoint.
+// RegisterDeviceServer invokes registerDeviceServer on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterDeviceServer on the IMidiManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MidiManagerProxy) RegisterDeviceServer(
 	ctx context.Context,
 	server IMidiDeviceServer,
@@ -924,9 +924,9 @@ func (p *MidiManagerProxy) RegisterDeviceServer(
 	return _result, nil
 }
 
-// UnregisterDeviceServer calls unregisterDeviceServer on the remote Binder endpoint.
+// UnregisterDeviceServer invokes unregisterDeviceServer on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterDeviceServer on the IMidiManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MidiManagerProxy) UnregisterDeviceServer(
 	ctx context.Context,
 	server IMidiDeviceServer,
@@ -1011,9 +1011,9 @@ func (p *MidiManagerProxy) UnregisterDeviceServer(
 	return nil
 }
 
-// GetServiceDeviceInfo calls getServiceDeviceInfo on the remote Binder endpoint.
+// GetServiceDeviceInfo invokes getServiceDeviceInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetServiceDeviceInfo on the IMidiManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MidiManagerProxy) GetServiceDeviceInfo(
 	ctx context.Context,
 	packageName string,
@@ -1100,9 +1100,9 @@ func (p *MidiManagerProxy) GetServiceDeviceInfo(
 	return _result, nil
 }
 
-// GetDeviceStatus calls getDeviceStatus on the remote Binder endpoint.
+// GetDeviceStatus invokes getDeviceStatus on the Binder endpoint and processes its reply.
 //
-// Example: call GetDeviceStatus on the IMidiManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MidiManagerProxy) GetDeviceStatus(
 	ctx context.Context,
 	deviceInfo MidiDeviceInfo,
@@ -1191,9 +1191,9 @@ func (p *MidiManagerProxy) GetDeviceStatus(
 	return _result, nil
 }
 
-// SetDeviceStatus calls setDeviceStatus on the remote Binder endpoint.
+// SetDeviceStatus invokes setDeviceStatus on the Binder endpoint and processes its reply.
 //
-// Example: call SetDeviceStatus on the IMidiManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MidiManagerProxy) SetDeviceStatus(
 	ctx context.Context,
 	server IMidiDeviceServer,
@@ -1288,9 +1288,9 @@ func (p *MidiManagerProxy) SetDeviceStatus(
 	return nil
 }
 
-// UpdateTotalBytes calls updateTotalBytes on the remote Binder endpoint.
+// UpdateTotalBytes invokes updateTotalBytes on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateTotalBytes on the IMidiManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MidiManagerProxy) UpdateTotalBytes(
 	ctx context.Context,
 	server IMidiDeviceServer,

@@ -87,9 +87,9 @@ func (p *HealthProxy) AsBinder() binder.IBinder {
 
 var _ IHealth = (*HealthProxy)(nil)
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterCallback on the IHealth service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HealthProxy) RegisterCallback(
 	ctx context.Context,
 	callback IHealthInfoCallback,
@@ -174,9 +174,9 @@ func (p *HealthProxy) RegisterCallback(
 	return nil
 }
 
-// UnregisterCallback calls unregisterCallback on the remote Binder endpoint.
+// UnregisterCallback invokes unregisterCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterCallback on the IHealth service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HealthProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IHealthInfoCallback,
@@ -261,9 +261,9 @@ func (p *HealthProxy) UnregisterCallback(
 	return nil
 }
 
-// Update calls update on the remote Binder endpoint.
+// Update invokes update on the Binder endpoint and processes its reply.
 //
-// Example: call Update on the IHealth service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HealthProxy) Update(
 	ctx context.Context,
 ) (_err error) {
@@ -332,9 +332,9 @@ func (p *HealthProxy) Update(
 	return nil
 }
 
-// GetChargeCounterUah calls getChargeCounterUah on the remote Binder endpoint.
+// GetChargeCounterUah invokes getChargeCounterUah on the Binder endpoint and processes its reply.
 //
-// Example: call GetChargeCounterUah on the IHealth service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HealthProxy) GetChargeCounterUah(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -408,9 +408,9 @@ func (p *HealthProxy) GetChargeCounterUah(
 	return _result, nil
 }
 
-// GetCurrentNowMicroamps calls getCurrentNowMicroamps on the remote Binder endpoint.
+// GetCurrentNowMicroamps invokes getCurrentNowMicroamps on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentNowMicroamps on the IHealth service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HealthProxy) GetCurrentNowMicroamps(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -484,9 +484,9 @@ func (p *HealthProxy) GetCurrentNowMicroamps(
 	return _result, nil
 }
 
-// GetCurrentAverageMicroamps calls getCurrentAverageMicroamps on the remote Binder endpoint.
+// GetCurrentAverageMicroamps invokes getCurrentAverageMicroamps on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentAverageMicroamps on the IHealth service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HealthProxy) GetCurrentAverageMicroamps(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -560,9 +560,9 @@ func (p *HealthProxy) GetCurrentAverageMicroamps(
 	return _result, nil
 }
 
-// GetCapacity calls getCapacity on the remote Binder endpoint.
+// GetCapacity invokes getCapacity on the Binder endpoint and processes its reply.
 //
-// Example: call GetCapacity on the IHealth service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HealthProxy) GetCapacity(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -636,9 +636,9 @@ func (p *HealthProxy) GetCapacity(
 	return _result, nil
 }
 
-// GetEnergyCounterNwh calls getEnergyCounterNwh on the remote Binder endpoint.
+// GetEnergyCounterNwh invokes getEnergyCounterNwh on the Binder endpoint and processes its reply.
 //
-// Example: call GetEnergyCounterNwh on the IHealth service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HealthProxy) GetEnergyCounterNwh(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -712,9 +712,9 @@ func (p *HealthProxy) GetEnergyCounterNwh(
 	return _result, nil
 }
 
-// GetChargeStatus calls getChargeStatus on the remote Binder endpoint.
+// GetChargeStatus invokes getChargeStatus on the Binder endpoint and processes its reply.
 //
-// Example: call GetChargeStatus on the IHealth service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HealthProxy) GetChargeStatus(
 	ctx context.Context,
 ) (_result BatteryStatus, _err error) {
@@ -789,9 +789,9 @@ func (p *HealthProxy) GetChargeStatus(
 	return _result, nil
 }
 
-// GetStorageInfo calls getStorageInfo on the remote Binder endpoint.
+// GetStorageInfo invokes getStorageInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetStorageInfo on the IHealth service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HealthProxy) GetStorageInfo(
 	ctx context.Context,
 ) (_result []StorageInfo, _err error) {
@@ -883,9 +883,9 @@ func (p *HealthProxy) GetStorageInfo(
 	return _result, nil
 }
 
-// GetDiskStats calls getDiskStats on the remote Binder endpoint.
+// GetDiskStats invokes getDiskStats on the Binder endpoint and processes its reply.
 //
-// Example: call GetDiskStats on the IHealth service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HealthProxy) GetDiskStats(
 	ctx context.Context,
 ) (_result []DiskStats, _err error) {
@@ -977,9 +977,9 @@ func (p *HealthProxy) GetDiskStats(
 	return _result, nil
 }
 
-// GetHealthInfo calls getHealthInfo on the remote Binder endpoint.
+// GetHealthInfo invokes getHealthInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetHealthInfo on the IHealth service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HealthProxy) GetHealthInfo(
 	ctx context.Context,
 ) (_result HealthInfo, _err error) {
@@ -1058,9 +1058,9 @@ func (p *HealthProxy) GetHealthInfo(
 	return _result, nil
 }
 
-// SetChargingPolicy calls setChargingPolicy on the remote Binder endpoint.
+// SetChargingPolicy invokes setChargingPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetChargingPolicy on the IHealth service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HealthProxy) SetChargingPolicy(
 	ctx context.Context,
 	in_value BatteryChargingPolicy,
@@ -1133,9 +1133,9 @@ func (p *HealthProxy) SetChargingPolicy(
 	return nil
 }
 
-// GetChargingPolicy calls getChargingPolicy on the remote Binder endpoint.
+// GetChargingPolicy invokes getChargingPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetChargingPolicy on the IHealth service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HealthProxy) GetChargingPolicy(
 	ctx context.Context,
 ) (_result BatteryChargingPolicy, _err error) {
@@ -1210,9 +1210,9 @@ func (p *HealthProxy) GetChargingPolicy(
 	return _result, nil
 }
 
-// GetBatteryHealthData calls getBatteryHealthData on the remote Binder endpoint.
+// GetBatteryHealthData invokes getBatteryHealthData on the Binder endpoint and processes its reply.
 //
-// Example: call GetBatteryHealthData on the IHealth service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HealthProxy) GetBatteryHealthData(
 	ctx context.Context,
 ) (_result BatteryHealthData, _err error) {

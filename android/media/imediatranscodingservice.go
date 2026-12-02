@@ -55,9 +55,9 @@ func (p *MediaTranscodingServiceProxy) AsBinder() binder.IBinder {
 
 var _ IMediaTranscodingService = (*MediaTranscodingServiceProxy)(nil)
 
-// RegisterClient calls registerClient on the remote Binder endpoint.
+// RegisterClient invokes registerClient on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterClient on the IMediaTranscodingService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaTranscodingServiceProxy) RegisterClient(
 	ctx context.Context,
 	callback ITranscodingClientCallback,
@@ -158,9 +158,9 @@ func (p *MediaTranscodingServiceProxy) RegisterClient(
 	return _result, nil
 }
 
-// GetNumOfClients calls getNumOfClients on the remote Binder endpoint.
+// GetNumOfClients invokes getNumOfClients on the Binder endpoint and processes its reply.
 //
-// Example: call GetNumOfClients on the IMediaTranscodingService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaTranscodingServiceProxy) GetNumOfClients(
 	ctx context.Context,
 ) (_result int32, _err error) {

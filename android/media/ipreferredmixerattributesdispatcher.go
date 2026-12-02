@@ -40,9 +40,9 @@ func (p *PreferredMixerAttributesDispatcherProxy) AsBinder() binder.IBinder {
 
 var _ IPreferredMixerAttributesDispatcher = (*PreferredMixerAttributesDispatcherProxy)(nil)
 
-// DispatchPrefMixerAttributesChanged calls dispatchPrefMixerAttributesChanged on the remote Binder endpoint.
+// DispatchPrefMixerAttributesChanged invokes dispatchPrefMixerAttributesChanged on the Binder endpoint without a service reply.
 //
-// Example: call DispatchPrefMixerAttributesChanged on the IPreferredMixerAttributesDispatcher service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PreferredMixerAttributesDispatcherProxy) DispatchPrefMixerAttributesChanged(
 	ctx context.Context,
 	attributes AudioAttributes,

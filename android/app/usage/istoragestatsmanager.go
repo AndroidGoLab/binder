@@ -77,9 +77,9 @@ func (p *StorageStatsManagerProxy) AsBinder() binder.IBinder {
 
 var _ IStorageStatsManager = (*StorageStatsManagerProxy)(nil)
 
-// IsQuotaSupported calls isQuotaSupported on the remote Binder endpoint.
+// IsQuotaSupported invokes isQuotaSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsQuotaSupported on the IStorageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StorageStatsManagerProxy) IsQuotaSupported(
 	ctx context.Context,
 	volumeUuid string,
@@ -161,9 +161,9 @@ func (p *StorageStatsManagerProxy) IsQuotaSupported(
 	return _result, nil
 }
 
-// IsReservedSupported calls isReservedSupported on the remote Binder endpoint.
+// IsReservedSupported invokes isReservedSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsReservedSupported on the IStorageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StorageStatsManagerProxy) IsReservedSupported(
 	ctx context.Context,
 	volumeUuid string,
@@ -245,9 +245,9 @@ func (p *StorageStatsManagerProxy) IsReservedSupported(
 	return _result, nil
 }
 
-// GetTotalBytes calls getTotalBytes on the remote Binder endpoint.
+// GetTotalBytes invokes getTotalBytes on the Binder endpoint and processes its reply.
 //
-// Example: call GetTotalBytes on the IStorageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StorageStatsManagerProxy) GetTotalBytes(
 	ctx context.Context,
 	volumeUuid string,
@@ -329,9 +329,9 @@ func (p *StorageStatsManagerProxy) GetTotalBytes(
 	return _result, nil
 }
 
-// GetFreeBytes calls getFreeBytes on the remote Binder endpoint.
+// GetFreeBytes invokes getFreeBytes on the Binder endpoint and processes its reply.
 //
-// Example: call GetFreeBytes on the IStorageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StorageStatsManagerProxy) GetFreeBytes(
 	ctx context.Context,
 	volumeUuid string,
@@ -413,9 +413,9 @@ func (p *StorageStatsManagerProxy) GetFreeBytes(
 	return _result, nil
 }
 
-// GetCacheBytes calls getCacheBytes on the remote Binder endpoint.
+// GetCacheBytes invokes getCacheBytes on the Binder endpoint and processes its reply.
 //
-// Example: call GetCacheBytes on the IStorageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StorageStatsManagerProxy) GetCacheBytes(
 	ctx context.Context,
 	volumeUuid string,
@@ -497,9 +497,9 @@ func (p *StorageStatsManagerProxy) GetCacheBytes(
 	return _result, nil
 }
 
-// GetCacheQuotaBytes calls getCacheQuotaBytes on the remote Binder endpoint.
+// GetCacheQuotaBytes invokes getCacheQuotaBytes on the Binder endpoint and processes its reply.
 //
-// Example: call GetCacheQuotaBytes on the IStorageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StorageStatsManagerProxy) GetCacheQuotaBytes(
 	ctx context.Context,
 	volumeUuid string,
@@ -585,9 +585,9 @@ func (p *StorageStatsManagerProxy) GetCacheQuotaBytes(
 	return _result, nil
 }
 
-// QueryStatsForPackage calls queryStatsForPackage on the remote Binder endpoint.
+// QueryStatsForPackage invokes queryStatsForPackage on the Binder endpoint and processes its reply.
 //
-// Example: call QueryStatsForPackage on the IStorageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StorageStatsManagerProxy) QueryStatsForPackage(
 	ctx context.Context,
 	volumeUuid string,
@@ -681,9 +681,9 @@ func (p *StorageStatsManagerProxy) QueryStatsForPackage(
 	return _result, nil
 }
 
-// QueryStatsForUid calls queryStatsForUid on the remote Binder endpoint.
+// QueryStatsForUid invokes queryStatsForUid on the Binder endpoint and processes its reply.
 //
-// Example: call QueryStatsForUid on the IStorageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StorageStatsManagerProxy) QueryStatsForUid(
 	ctx context.Context,
 	volumeUuid string,
@@ -774,9 +774,9 @@ func (p *StorageStatsManagerProxy) QueryStatsForUid(
 	return _result, nil
 }
 
-// QueryStatsForUser calls queryStatsForUser on the remote Binder endpoint.
+// QueryStatsForUser invokes queryStatsForUser on the Binder endpoint and processes its reply.
 //
-// Example: call QueryStatsForUser on the IStorageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StorageStatsManagerProxy) QueryStatsForUser(
 	ctx context.Context,
 	volumeUuid string,
@@ -866,9 +866,9 @@ func (p *StorageStatsManagerProxy) QueryStatsForUser(
 	return _result, nil
 }
 
-// QueryExternalStatsForUser calls queryExternalStatsForUser on the remote Binder endpoint.
+// QueryExternalStatsForUser invokes queryExternalStatsForUser on the Binder endpoint and processes its reply.
 //
-// Example: call QueryExternalStatsForUser on the IStorageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StorageStatsManagerProxy) QueryExternalStatsForUser(
 	ctx context.Context,
 	volumeUuid string,
@@ -958,9 +958,9 @@ func (p *StorageStatsManagerProxy) QueryExternalStatsForUser(
 	return _result, nil
 }
 
-// QueryCratesForPackage calls queryCratesForPackage on the remote Binder endpoint.
+// QueryCratesForPackage invokes queryCratesForPackage on the Binder endpoint and processes its reply.
 //
-// Example: call QueryCratesForPackage on the IStorageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StorageStatsManagerProxy) QueryCratesForPackage(
 	ctx context.Context,
 	volumeUuid string,
@@ -1054,9 +1054,9 @@ func (p *StorageStatsManagerProxy) QueryCratesForPackage(
 	return _result, nil
 }
 
-// QueryCratesForUid calls queryCratesForUid on the remote Binder endpoint.
+// QueryCratesForUid invokes queryCratesForUid on the Binder endpoint and processes its reply.
 //
-// Example: call QueryCratesForUid on the IStorageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StorageStatsManagerProxy) QueryCratesForUid(
 	ctx context.Context,
 	volumeUuid string,
@@ -1147,9 +1147,9 @@ func (p *StorageStatsManagerProxy) QueryCratesForUid(
 	return _result, nil
 }
 
-// QueryCratesForUser calls queryCratesForUser on the remote Binder endpoint.
+// QueryCratesForUser invokes queryCratesForUser on the Binder endpoint and processes its reply.
 //
-// Example: call QueryCratesForUser on the IStorageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StorageStatsManagerProxy) QueryCratesForUser(
 	ctx context.Context,
 	volumeUuid string,

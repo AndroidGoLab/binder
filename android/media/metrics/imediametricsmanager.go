@@ -77,9 +77,9 @@ func (p *MediaMetricsManagerProxy) AsBinder() binder.IBinder {
 
 var _ IMediaMetricsManager = (*MediaMetricsManagerProxy)(nil)
 
-// ReportPlaybackMetrics calls reportPlaybackMetrics on the remote Binder endpoint.
+// ReportPlaybackMetrics invokes reportPlaybackMetrics on the Binder endpoint and processes its reply.
 //
-// Example: call ReportPlaybackMetrics on the IMediaMetricsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaMetricsManagerProxy) ReportPlaybackMetrics(
 	ctx context.Context,
 	sessionId string,
@@ -166,9 +166,9 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackMetrics(
 	return nil
 }
 
-// GetPlaybackSessionId calls getPlaybackSessionId on the remote Binder endpoint.
+// GetPlaybackSessionId invokes getPlaybackSessionId on the Binder endpoint and processes its reply.
 //
-// Example: call GetPlaybackSessionId on the IMediaMetricsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaMetricsManagerProxy) GetPlaybackSessionId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -246,9 +246,9 @@ func (p *MediaMetricsManagerProxy) GetPlaybackSessionId(
 	return _result, nil
 }
 
-// GetRecordingSessionId calls getRecordingSessionId on the remote Binder endpoint.
+// GetRecordingSessionId invokes getRecordingSessionId on the Binder endpoint and processes its reply.
 //
-// Example: call GetRecordingSessionId on the IMediaMetricsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaMetricsManagerProxy) GetRecordingSessionId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -326,9 +326,9 @@ func (p *MediaMetricsManagerProxy) GetRecordingSessionId(
 	return _result, nil
 }
 
-// ReportNetworkEvent calls reportNetworkEvent on the remote Binder endpoint.
+// ReportNetworkEvent invokes reportNetworkEvent on the Binder endpoint and processes its reply.
 //
-// Example: call ReportNetworkEvent on the IMediaMetricsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaMetricsManagerProxy) ReportNetworkEvent(
 	ctx context.Context,
 	sessionId string,
@@ -415,9 +415,9 @@ func (p *MediaMetricsManagerProxy) ReportNetworkEvent(
 	return nil
 }
 
-// ReportPlaybackErrorEvent calls reportPlaybackErrorEvent on the remote Binder endpoint.
+// ReportPlaybackErrorEvent invokes reportPlaybackErrorEvent on the Binder endpoint and processes its reply.
 //
-// Example: call ReportPlaybackErrorEvent on the IMediaMetricsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaMetricsManagerProxy) ReportPlaybackErrorEvent(
 	ctx context.Context,
 	sessionId string,
@@ -504,9 +504,9 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackErrorEvent(
 	return nil
 }
 
-// ReportPlaybackStateEvent calls reportPlaybackStateEvent on the remote Binder endpoint.
+// ReportPlaybackStateEvent invokes reportPlaybackStateEvent on the Binder endpoint and processes its reply.
 //
-// Example: call ReportPlaybackStateEvent on the IMediaMetricsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaMetricsManagerProxy) ReportPlaybackStateEvent(
 	ctx context.Context,
 	sessionId string,
@@ -593,9 +593,9 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackStateEvent(
 	return nil
 }
 
-// ReportTrackChangeEvent calls reportTrackChangeEvent on the remote Binder endpoint.
+// ReportTrackChangeEvent invokes reportTrackChangeEvent on the Binder endpoint and processes its reply.
 //
-// Example: call ReportTrackChangeEvent on the IMediaMetricsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaMetricsManagerProxy) ReportTrackChangeEvent(
 	ctx context.Context,
 	sessionId string,
@@ -682,9 +682,9 @@ func (p *MediaMetricsManagerProxy) ReportTrackChangeEvent(
 	return nil
 }
 
-// ReportEditingEndedEvent calls reportEditingEndedEvent on the remote Binder endpoint.
+// ReportEditingEndedEvent invokes reportEditingEndedEvent on the Binder endpoint and processes its reply.
 //
-// Example: call ReportEditingEndedEvent on the IMediaMetricsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaMetricsManagerProxy) ReportEditingEndedEvent(
 	ctx context.Context,
 	sessionId string,
@@ -771,9 +771,9 @@ func (p *MediaMetricsManagerProxy) ReportEditingEndedEvent(
 	return nil
 }
 
-// GetTranscodingSessionId calls getTranscodingSessionId on the remote Binder endpoint.
+// GetTranscodingSessionId invokes getTranscodingSessionId on the Binder endpoint and processes its reply.
 //
-// Example: call GetTranscodingSessionId on the IMediaMetricsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaMetricsManagerProxy) GetTranscodingSessionId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -851,9 +851,9 @@ func (p *MediaMetricsManagerProxy) GetTranscodingSessionId(
 	return _result, nil
 }
 
-// GetEditingSessionId calls getEditingSessionId on the remote Binder endpoint.
+// GetEditingSessionId invokes getEditingSessionId on the Binder endpoint and processes its reply.
 //
-// Example: call GetEditingSessionId on the IMediaMetricsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaMetricsManagerProxy) GetEditingSessionId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -931,9 +931,9 @@ func (p *MediaMetricsManagerProxy) GetEditingSessionId(
 	return _result, nil
 }
 
-// GetBundleSessionId calls getBundleSessionId on the remote Binder endpoint.
+// GetBundleSessionId invokes getBundleSessionId on the Binder endpoint and processes its reply.
 //
-// Example: call GetBundleSessionId on the IMediaMetricsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaMetricsManagerProxy) GetBundleSessionId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1011,9 +1011,9 @@ func (p *MediaMetricsManagerProxy) GetBundleSessionId(
 	return _result, nil
 }
 
-// ReportBundleMetrics calls reportBundleMetrics on the remote Binder endpoint.
+// ReportBundleMetrics invokes reportBundleMetrics on the Binder endpoint and processes its reply.
 //
-// Example: call ReportBundleMetrics on the IMediaMetricsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaMetricsManagerProxy) ReportBundleMetrics(
 	ctx context.Context,
 	sessionId string,
@@ -1100,9 +1100,9 @@ func (p *MediaMetricsManagerProxy) ReportBundleMetrics(
 	return nil
 }
 
-// ReleaseSessionId calls releaseSessionId on the remote Binder endpoint.
+// ReleaseSessionId invokes releaseSessionId on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseSessionId on the IMediaMetricsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaMetricsManagerProxy) ReleaseSessionId(
 	ctx context.Context,
 	sessionId string,

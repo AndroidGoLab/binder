@@ -41,9 +41,9 @@ func (p *WalletCardsUpdatedListenerProxy) AsBinder() binder.IBinder {
 
 var _ IWalletCardsUpdatedListener = (*WalletCardsUpdatedListenerProxy)(nil)
 
-// RegisterNewWalletCards calls registerNewWalletCards on the remote Binder endpoint.
+// RegisterNewWalletCards invokes registerNewWalletCards on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterNewWalletCards on the IWalletCardsUpdatedListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WalletCardsUpdatedListenerProxy) RegisterNewWalletCards(
 	ctx context.Context,
 	cards []quickaccesswallet.WalletCard,

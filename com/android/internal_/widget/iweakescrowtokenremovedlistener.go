@@ -40,9 +40,9 @@ func (p *WeakEscrowTokenRemovedListenerProxy) AsBinder() binder.IBinder {
 
 var _ IWeakEscrowTokenRemovedListener = (*WeakEscrowTokenRemovedListenerProxy)(nil)
 
-// OnWeakEscrowTokenRemoved calls onWeakEscrowTokenRemoved on the remote Binder endpoint.
+// OnWeakEscrowTokenRemoved invokes onWeakEscrowTokenRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnWeakEscrowTokenRemoved on the IWeakEscrowTokenRemovedListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WeakEscrowTokenRemovedListenerProxy) OnWeakEscrowTokenRemoved(
 	ctx context.Context,
 	handle int64,

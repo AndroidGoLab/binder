@@ -40,9 +40,9 @@ func (p *WificondEventCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IWificondEventCallback = (*WificondEventCallbackProxy)(nil)
 
-// OnRegDomainChanged calls OnRegDomainChanged on the remote Binder endpoint.
+// OnRegDomainChanged invokes OnRegDomainChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnRegDomainChanged on the IWificondEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WificondEventCallbackProxy) OnRegDomainChanged(
 	ctx context.Context,
 	countryCode string,

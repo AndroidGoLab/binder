@@ -318,9 +318,9 @@ func (p *ConnectivityManagerProxy) AsBinder() binder.IBinder {
 
 var _ IConnectivityManager = (*ConnectivityManagerProxy)(nil)
 
-// GetActiveNetwork calls getActiveNetwork on the remote Binder endpoint.
+// GetActiveNetwork invokes getActiveNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveNetwork on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetActiveNetwork(
 	ctx context.Context,
 ) (_result Network, _err error) {
@@ -399,9 +399,9 @@ func (p *ConnectivityManagerProxy) GetActiveNetwork(
 	return _result, nil
 }
 
-// GetActiveNetworkForUid calls getActiveNetworkForUid on the remote Binder endpoint.
+// GetActiveNetworkForUid invokes getActiveNetworkForUid on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveNetworkForUid on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetActiveNetworkForUid(
 	ctx context.Context,
 	uid int32,
@@ -488,9 +488,9 @@ func (p *ConnectivityManagerProxy) GetActiveNetworkForUid(
 	return _result, nil
 }
 
-// GetActiveNetworkInfo calls getActiveNetworkInfo on the remote Binder endpoint.
+// GetActiveNetworkInfo invokes getActiveNetworkInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveNetworkInfo on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetActiveNetworkInfo(
 	ctx context.Context,
 ) (_result *NetworkInfo, _err error) {
@@ -569,9 +569,9 @@ func (p *ConnectivityManagerProxy) GetActiveNetworkInfo(
 	return _result, nil
 }
 
-// GetActiveNetworkInfoForUid calls getActiveNetworkInfoForUid on the remote Binder endpoint.
+// GetActiveNetworkInfoForUid invokes getActiveNetworkInfoForUid on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveNetworkInfoForUid on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetActiveNetworkInfoForUid(
 	ctx context.Context,
 	uid int32,
@@ -658,9 +658,9 @@ func (p *ConnectivityManagerProxy) GetActiveNetworkInfoForUid(
 	return _result, nil
 }
 
-// GetNetworkInfo calls getNetworkInfo on the remote Binder endpoint.
+// GetNetworkInfo invokes getNetworkInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetNetworkInfo on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetNetworkInfo(
 	ctx context.Context,
 	networkType int32,
@@ -743,9 +743,9 @@ func (p *ConnectivityManagerProxy) GetNetworkInfo(
 	return _result, nil
 }
 
-// GetNetworkInfoForUid calls getNetworkInfoForUid on the remote Binder endpoint.
+// GetNetworkInfoForUid invokes getNetworkInfoForUid on the Binder endpoint and processes its reply.
 //
-// Example: call GetNetworkInfoForUid on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetNetworkInfoForUid(
 	ctx context.Context,
 	network Network,
@@ -842,9 +842,9 @@ func (p *ConnectivityManagerProxy) GetNetworkInfoForUid(
 	return _result, nil
 }
 
-// GetAllNetworkInfo calls getAllNetworkInfo on the remote Binder endpoint.
+// GetAllNetworkInfo invokes getAllNetworkInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllNetworkInfo on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetAllNetworkInfo(
 	ctx context.Context,
 ) (_result []NetworkInfo, _err error) {
@@ -926,9 +926,9 @@ func (p *ConnectivityManagerProxy) GetAllNetworkInfo(
 	return _result, nil
 }
 
-// GetNetworkForType calls getNetworkForType on the remote Binder endpoint.
+// GetNetworkForType invokes getNetworkForType on the Binder endpoint and processes its reply.
 //
-// Example: call GetNetworkForType on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetNetworkForType(
 	ctx context.Context,
 	networkType int32,
@@ -1011,9 +1011,9 @@ func (p *ConnectivityManagerProxy) GetNetworkForType(
 	return _result, nil
 }
 
-// GetAllNetworks calls getAllNetworks on the remote Binder endpoint.
+// GetAllNetworks invokes getAllNetworks on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllNetworks on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetAllNetworks(
 	ctx context.Context,
 ) (_result []Network, _err error) {
@@ -1105,9 +1105,9 @@ func (p *ConnectivityManagerProxy) GetAllNetworks(
 	return _result, nil
 }
 
-// GetDefaultNetworkCapabilitiesForUser calls getDefaultNetworkCapabilitiesForUser on the remote Binder endpoint.
+// GetDefaultNetworkCapabilitiesForUser invokes getDefaultNetworkCapabilitiesForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultNetworkCapabilitiesForUser on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetDefaultNetworkCapabilitiesForUser(
 	ctx context.Context,
 	callingPackageName string,
@@ -1201,9 +1201,9 @@ func (p *ConnectivityManagerProxy) GetDefaultNetworkCapabilitiesForUser(
 	return _result, nil
 }
 
-// IsNetworkSupported calls isNetworkSupported on the remote Binder endpoint.
+// IsNetworkSupported invokes isNetworkSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsNetworkSupported on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) IsNetworkSupported(
 	ctx context.Context,
 	networkType int32,
@@ -1281,9 +1281,9 @@ func (p *ConnectivityManagerProxy) IsNetworkSupported(
 	return _result, nil
 }
 
-// GetActiveLinkProperties calls getActiveLinkProperties on the remote Binder endpoint.
+// GetActiveLinkProperties invokes getActiveLinkProperties on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveLinkProperties on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetActiveLinkProperties(
 	ctx context.Context,
 ) (_result *LinkProperties, _err error) {
@@ -1362,9 +1362,9 @@ func (p *ConnectivityManagerProxy) GetActiveLinkProperties(
 	return _result, nil
 }
 
-// GetLinkPropertiesForType calls getLinkPropertiesForType on the remote Binder endpoint.
+// GetLinkPropertiesForType invokes getLinkPropertiesForType on the Binder endpoint and processes its reply.
 //
-// Example: call GetLinkPropertiesForType on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetLinkPropertiesForType(
 	ctx context.Context,
 	networkType int32,
@@ -1447,9 +1447,9 @@ func (p *ConnectivityManagerProxy) GetLinkPropertiesForType(
 	return _result, nil
 }
 
-// GetLinkProperties calls getLinkProperties on the remote Binder endpoint.
+// GetLinkProperties invokes getLinkProperties on the Binder endpoint and processes its reply.
 //
-// Example: call GetLinkProperties on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetLinkProperties(
 	ctx context.Context,
 	network Network,
@@ -1538,9 +1538,9 @@ func (p *ConnectivityManagerProxy) GetLinkProperties(
 	return _result, nil
 }
 
-// GetRedactedLinkPropertiesForPackage calls getRedactedLinkPropertiesForPackage on the remote Binder endpoint.
+// GetRedactedLinkPropertiesForPackage invokes getRedactedLinkPropertiesForPackage on the Binder endpoint and processes its reply.
 //
-// Example: call GetRedactedLinkPropertiesForPackage on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetRedactedLinkPropertiesForPackage(
 	ctx context.Context,
 	lp *LinkProperties,
@@ -1638,9 +1638,9 @@ func (p *ConnectivityManagerProxy) GetRedactedLinkPropertiesForPackage(
 	return _result, nil
 }
 
-// GetNetworkCapabilities calls getNetworkCapabilities on the remote Binder endpoint.
+// GetNetworkCapabilities invokes getNetworkCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: call GetNetworkCapabilities on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetNetworkCapabilities(
 	ctx context.Context,
 	network Network,
@@ -1737,9 +1737,9 @@ func (p *ConnectivityManagerProxy) GetNetworkCapabilities(
 	return _result, nil
 }
 
-// GetRedactedNetworkCapabilitiesForPackage calls getRedactedNetworkCapabilitiesForPackage on the remote Binder endpoint.
+// GetRedactedNetworkCapabilitiesForPackage invokes getRedactedNetworkCapabilitiesForPackage on the Binder endpoint and processes its reply.
 //
-// Example: call GetRedactedNetworkCapabilitiesForPackage on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetRedactedNetworkCapabilitiesForPackage(
 	ctx context.Context,
 	nc *NetworkCapabilities,
@@ -1837,9 +1837,9 @@ func (p *ConnectivityManagerProxy) GetRedactedNetworkCapabilitiesForPackage(
 	return _result, nil
 }
 
-// GetAllNetworkState calls getAllNetworkState on the remote Binder endpoint.
+// GetAllNetworkState invokes getAllNetworkState on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllNetworkState on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetAllNetworkState(
 	ctx context.Context,
 ) (_result []NetworkState, _err error) {
@@ -1921,9 +1921,9 @@ func (p *ConnectivityManagerProxy) GetAllNetworkState(
 	return _result, nil
 }
 
-// GetAllNetworkStateSnapshots calls getAllNetworkStateSnapshots on the remote Binder endpoint.
+// GetAllNetworkStateSnapshots invokes getAllNetworkStateSnapshots on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllNetworkStateSnapshots on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetAllNetworkStateSnapshots(
 	ctx context.Context,
 ) (_result []NetworkStateSnapshot, _err error) {
@@ -2005,9 +2005,9 @@ func (p *ConnectivityManagerProxy) GetAllNetworkStateSnapshots(
 	return _result, nil
 }
 
-// IsActiveNetworkMetered calls isActiveNetworkMetered on the remote Binder endpoint.
+// IsActiveNetworkMetered invokes isActiveNetworkMetered on the Binder endpoint and processes its reply.
 //
-// Example: call IsActiveNetworkMetered on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) IsActiveNetworkMetered(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2081,9 +2081,9 @@ func (p *ConnectivityManagerProxy) IsActiveNetworkMetered(
 	return _result, nil
 }
 
-// RequestRouteToHostAddress calls requestRouteToHostAddress on the remote Binder endpoint.
+// RequestRouteToHostAddress invokes requestRouteToHostAddress on the Binder endpoint and processes its reply.
 //
-// Example: call RequestRouteToHostAddress on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) RequestRouteToHostAddress(
 	ctx context.Context,
 	networkType int32,
@@ -2173,9 +2173,9 @@ func (p *ConnectivityManagerProxy) RequestRouteToHostAddress(
 	return _result, nil
 }
 
-// GetLastTetherError calls getLastTetherError on the remote Binder endpoint.
+// GetLastTetherError invokes getLastTetherError on the Binder endpoint and processes its reply.
 //
-// Example: call GetLastTetherError on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetLastTetherError(
 	ctx context.Context,
 	iface string,
@@ -2253,9 +2253,9 @@ func (p *ConnectivityManagerProxy) GetLastTetherError(
 	return _result, nil
 }
 
-// GetTetherableIfaces calls getTetherableIfaces on the remote Binder endpoint.
+// GetTetherableIfaces invokes getTetherableIfaces on the Binder endpoint and processes its reply.
 //
-// Example: call GetTetherableIfaces on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetTetherableIfaces(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -2342,9 +2342,9 @@ func (p *ConnectivityManagerProxy) GetTetherableIfaces(
 	return _result, nil
 }
 
-// GetTetheredIfaces calls getTetheredIfaces on the remote Binder endpoint.
+// GetTetheredIfaces invokes getTetheredIfaces on the Binder endpoint and processes its reply.
 //
-// Example: call GetTetheredIfaces on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetTetheredIfaces(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -2431,9 +2431,9 @@ func (p *ConnectivityManagerProxy) GetTetheredIfaces(
 	return _result, nil
 }
 
-// GetTetheringErroredIfaces calls getTetheringErroredIfaces on the remote Binder endpoint.
+// GetTetheringErroredIfaces invokes getTetheringErroredIfaces on the Binder endpoint and processes its reply.
 //
-// Example: call GetTetheringErroredIfaces on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetTetheringErroredIfaces(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -2520,9 +2520,9 @@ func (p *ConnectivityManagerProxy) GetTetheringErroredIfaces(
 	return _result, nil
 }
 
-// GetTetherableUsbRegexs calls getTetherableUsbRegexs on the remote Binder endpoint.
+// GetTetherableUsbRegexs invokes getTetherableUsbRegexs on the Binder endpoint and processes its reply.
 //
-// Example: call GetTetherableUsbRegexs on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetTetherableUsbRegexs(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -2609,9 +2609,9 @@ func (p *ConnectivityManagerProxy) GetTetherableUsbRegexs(
 	return _result, nil
 }
 
-// GetTetherableWifiRegexs calls getTetherableWifiRegexs on the remote Binder endpoint.
+// GetTetherableWifiRegexs invokes getTetherableWifiRegexs on the Binder endpoint and processes its reply.
 //
-// Example: call GetTetherableWifiRegexs on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetTetherableWifiRegexs(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -2698,9 +2698,9 @@ func (p *ConnectivityManagerProxy) GetTetherableWifiRegexs(
 	return _result, nil
 }
 
-// ReportInetCondition calls reportInetCondition on the remote Binder endpoint.
+// ReportInetCondition invokes reportInetCondition on the Binder endpoint and processes its reply.
 //
-// Example: call ReportInetCondition on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) ReportInetCondition(
 	ctx context.Context,
 	networkType int32,
@@ -2777,9 +2777,9 @@ func (p *ConnectivityManagerProxy) ReportInetCondition(
 	return nil
 }
 
-// ReportNetworkConnectivity calls reportNetworkConnectivity on the remote Binder endpoint.
+// ReportNetworkConnectivity invokes reportNetworkConnectivity on the Binder endpoint and processes its reply.
 //
-// Example: call ReportNetworkConnectivity on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) ReportNetworkConnectivity(
 	ctx context.Context,
 	network Network,
@@ -2862,9 +2862,9 @@ func (p *ConnectivityManagerProxy) ReportNetworkConnectivity(
 	return nil
 }
 
-// GetGlobalProxy calls getGlobalProxy on the remote Binder endpoint.
+// GetGlobalProxy invokes getGlobalProxy on the Binder endpoint and processes its reply.
 //
-// Example: call GetGlobalProxy on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetGlobalProxy(
 	ctx context.Context,
 ) (_result *ProxyInfo, _err error) {
@@ -2951,9 +2951,9 @@ func (p *ConnectivityManagerProxy) GetGlobalProxy(
 	return _result, nil
 }
 
-// SetGlobalProxy calls setGlobalProxy on the remote Binder endpoint.
+// SetGlobalProxy invokes setGlobalProxy on the Binder endpoint and processes its reply.
 //
-// Example: call SetGlobalProxy on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) SetGlobalProxy(
 	ctx context.Context,
 	p_ *ProxyInfo,
@@ -3037,9 +3037,9 @@ func (p *ConnectivityManagerProxy) SetGlobalProxy(
 	return nil
 }
 
-// GetProxyForNetwork calls getProxyForNetwork on the remote Binder endpoint.
+// GetProxyForNetwork invokes getProxyForNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call GetProxyForNetwork on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetProxyForNetwork(
 	ctx context.Context,
 	nework Network,
@@ -3136,9 +3136,9 @@ func (p *ConnectivityManagerProxy) GetProxyForNetwork(
 	return _result, nil
 }
 
-// SetRequireVpnForUids calls setRequireVpnForUids on the remote Binder endpoint.
+// SetRequireVpnForUids invokes setRequireVpnForUids on the Binder endpoint and processes its reply.
 //
-// Example: call SetRequireVpnForUids on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) SetRequireVpnForUids(
 	ctx context.Context,
 	requireVpn bool,
@@ -3235,9 +3235,9 @@ func (p *ConnectivityManagerProxy) SetRequireVpnForUids(
 	return nil
 }
 
-// SetLegacyLockdownVpnEnabled calls setLegacyLockdownVpnEnabled on the remote Binder endpoint.
+// SetLegacyLockdownVpnEnabled invokes setLegacyLockdownVpnEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetLegacyLockdownVpnEnabled on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) SetLegacyLockdownVpnEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -3310,9 +3310,9 @@ func (p *ConnectivityManagerProxy) SetLegacyLockdownVpnEnabled(
 	return nil
 }
 
-// SetProvisioningNotificationVisible calls setProvisioningNotificationVisible on the remote Binder endpoint.
+// SetProvisioningNotificationVisible invokes setProvisioningNotificationVisible on the Binder endpoint and processes its reply.
 //
-// Example: call SetProvisioningNotificationVisible on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) SetProvisioningNotificationVisible(
 	ctx context.Context,
 	visible bool,
@@ -3393,9 +3393,9 @@ func (p *ConnectivityManagerProxy) SetProvisioningNotificationVisible(
 	return nil
 }
 
-// SetAirplaneMode calls setAirplaneMode on the remote Binder endpoint.
+// SetAirplaneMode invokes setAirplaneMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetAirplaneMode on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) SetAirplaneMode(
 	ctx context.Context,
 	enable bool,
@@ -3468,9 +3468,9 @@ func (p *ConnectivityManagerProxy) SetAirplaneMode(
 	return nil
 }
 
-// RequestBandwidthUpdate calls requestBandwidthUpdate on the remote Binder endpoint.
+// RequestBandwidthUpdate invokes requestBandwidthUpdate on the Binder endpoint and processes its reply.
 //
-// Example: call RequestBandwidthUpdate on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) RequestBandwidthUpdate(
 	ctx context.Context,
 	network Network,
@@ -3554,9 +3554,9 @@ func (p *ConnectivityManagerProxy) RequestBandwidthUpdate(
 	return _result, nil
 }
 
-// RegisterNetworkProvider calls registerNetworkProvider on the remote Binder endpoint.
+// RegisterNetworkProvider invokes registerNetworkProvider on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterNetworkProvider on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) RegisterNetworkProvider(
 	ctx context.Context,
 	messenger types.Messenger,
@@ -3652,9 +3652,9 @@ func (p *ConnectivityManagerProxy) RegisterNetworkProvider(
 	return _result, nil
 }
 
-// UnregisterNetworkProvider calls unregisterNetworkProvider on the remote Binder endpoint.
+// UnregisterNetworkProvider invokes unregisterNetworkProvider on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterNetworkProvider on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) UnregisterNetworkProvider(
 	ctx context.Context,
 	messenger types.Messenger,
@@ -3741,9 +3741,9 @@ func (p *ConnectivityManagerProxy) UnregisterNetworkProvider(
 	return nil
 }
 
-// DeclareNetworkRequestUnfulfillable calls declareNetworkRequestUnfulfillable on the remote Binder endpoint.
+// DeclareNetworkRequestUnfulfillable invokes declareNetworkRequestUnfulfillable on the Binder endpoint and processes its reply.
 //
-// Example: call DeclareNetworkRequestUnfulfillable on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) DeclareNetworkRequestUnfulfillable(
 	ctx context.Context,
 	request *NetworkRequest,
@@ -3819,9 +3819,9 @@ func (p *ConnectivityManagerProxy) DeclareNetworkRequestUnfulfillable(
 	return nil
 }
 
-// RegisterNetworkAgent calls registerNetworkAgent on the remote Binder endpoint.
+// RegisterNetworkAgent invokes registerNetworkAgent on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterNetworkAgent on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) RegisterNetworkAgent(
 	ctx context.Context,
 	na INetworkAgent,
@@ -3965,9 +3965,9 @@ func (p *ConnectivityManagerProxy) RegisterNetworkAgent(
 	return _result, nil
 }
 
-// RequestNetwork calls requestNetwork on the remote Binder endpoint.
+// RequestNetwork invokes requestNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call RequestNetwork on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) RequestNetwork(
 	ctx context.Context,
 	uid int32,
@@ -4107,9 +4107,9 @@ func (p *ConnectivityManagerProxy) RequestNetwork(
 	return _result, nil
 }
 
-// PendingRequestForNetwork calls pendingRequestForNetwork on the remote Binder endpoint.
+// PendingRequestForNetwork invokes pendingRequestForNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call PendingRequestForNetwork on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) PendingRequestForNetwork(
 	ctx context.Context,
 	networkCapabilities *NetworkCapabilities,
@@ -4221,9 +4221,9 @@ func (p *ConnectivityManagerProxy) PendingRequestForNetwork(
 	return _result, nil
 }
 
-// ReleasePendingNetworkRequest calls releasePendingNetworkRequest on the remote Binder endpoint.
+// ReleasePendingNetworkRequest invokes releasePendingNetworkRequest on the Binder endpoint and processes its reply.
 //
-// Example: call ReleasePendingNetworkRequest on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) ReleasePendingNetworkRequest(
 	ctx context.Context,
 	operation appTypes.PendingIntent,
@@ -4310,9 +4310,9 @@ func (p *ConnectivityManagerProxy) ReleasePendingNetworkRequest(
 	return nil
 }
 
-// ListenForNetwork calls listenForNetwork on the remote Binder endpoint.
+// ListenForNetwork invokes listenForNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call ListenForNetwork on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) ListenForNetwork(
 	ctx context.Context,
 	networkCapabilities *NetworkCapabilities,
@@ -4436,9 +4436,9 @@ func (p *ConnectivityManagerProxy) ListenForNetwork(
 	return _result, nil
 }
 
-// PendingListenForNetwork calls pendingListenForNetwork on the remote Binder endpoint.
+// PendingListenForNetwork invokes pendingListenForNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call PendingListenForNetwork on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) PendingListenForNetwork(
 	ctx context.Context,
 	networkCapabilities *NetworkCapabilities,
@@ -4540,9 +4540,9 @@ func (p *ConnectivityManagerProxy) PendingListenForNetwork(
 	return nil
 }
 
-// ReleaseNetworkRequest calls releaseNetworkRequest on the remote Binder endpoint.
+// ReleaseNetworkRequest invokes releaseNetworkRequest on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseNetworkRequest on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) ReleaseNetworkRequest(
 	ctx context.Context,
 	networkRequest *NetworkRequest,
@@ -4618,9 +4618,9 @@ func (p *ConnectivityManagerProxy) ReleaseNetworkRequest(
 	return nil
 }
 
-// SetAcceptUnvalidated calls setAcceptUnvalidated on the remote Binder endpoint.
+// SetAcceptUnvalidated invokes setAcceptUnvalidated on the Binder endpoint and processes its reply.
 //
-// Example: call SetAcceptUnvalidated on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) SetAcceptUnvalidated(
 	ctx context.Context,
 	network Network,
@@ -4707,9 +4707,9 @@ func (p *ConnectivityManagerProxy) SetAcceptUnvalidated(
 	return nil
 }
 
-// SetAcceptPartialConnectivity calls setAcceptPartialConnectivity on the remote Binder endpoint.
+// SetAcceptPartialConnectivity invokes setAcceptPartialConnectivity on the Binder endpoint and processes its reply.
 //
-// Example: call SetAcceptPartialConnectivity on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) SetAcceptPartialConnectivity(
 	ctx context.Context,
 	network Network,
@@ -4796,9 +4796,9 @@ func (p *ConnectivityManagerProxy) SetAcceptPartialConnectivity(
 	return nil
 }
 
-// SetAvoidUnvalidated calls setAvoidUnvalidated on the remote Binder endpoint.
+// SetAvoidUnvalidated invokes setAvoidUnvalidated on the Binder endpoint and processes its reply.
 //
-// Example: call SetAvoidUnvalidated on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) SetAvoidUnvalidated(
 	ctx context.Context,
 	network Network,
@@ -4877,9 +4877,9 @@ func (p *ConnectivityManagerProxy) SetAvoidUnvalidated(
 	return nil
 }
 
-// StartCaptivePortalApp calls startCaptivePortalApp on the remote Binder endpoint.
+// StartCaptivePortalApp invokes startCaptivePortalApp on the Binder endpoint and processes its reply.
 //
-// Example: call StartCaptivePortalApp on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) StartCaptivePortalApp(
 	ctx context.Context,
 	network Network,
@@ -4958,9 +4958,9 @@ func (p *ConnectivityManagerProxy) StartCaptivePortalApp(
 	return nil
 }
 
-// StartCaptivePortalAppInternal calls startCaptivePortalAppInternal on the remote Binder endpoint.
+// StartCaptivePortalAppInternal invokes startCaptivePortalAppInternal on the Binder endpoint and processes its reply.
 //
-// Example: call StartCaptivePortalAppInternal on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) StartCaptivePortalAppInternal(
 	ctx context.Context,
 	network Network,
@@ -5057,9 +5057,9 @@ func (p *ConnectivityManagerProxy) StartCaptivePortalAppInternal(
 	return nil
 }
 
-// ShouldAvoidBadWifi calls shouldAvoidBadWifi on the remote Binder endpoint.
+// ShouldAvoidBadWifi invokes shouldAvoidBadWifi on the Binder endpoint and processes its reply.
 //
-// Example: call ShouldAvoidBadWifi on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) ShouldAvoidBadWifi(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5133,9 +5133,9 @@ func (p *ConnectivityManagerProxy) ShouldAvoidBadWifi(
 	return _result, nil
 }
 
-// GetMultipathPreference calls getMultipathPreference on the remote Binder endpoint.
+// GetMultipathPreference invokes getMultipathPreference on the Binder endpoint and processes its reply.
 //
-// Example: call GetMultipathPreference on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetMultipathPreference(
 	ctx context.Context,
 	Network Network,
@@ -5219,9 +5219,9 @@ func (p *ConnectivityManagerProxy) GetMultipathPreference(
 	return _result, nil
 }
 
-// GetDefaultRequest calls getDefaultRequest on the remote Binder endpoint.
+// GetDefaultRequest invokes getDefaultRequest on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultRequest on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetDefaultRequest(
 	ctx context.Context,
 ) (_result *NetworkRequest, _err error) {
@@ -5300,9 +5300,9 @@ func (p *ConnectivityManagerProxy) GetDefaultRequest(
 	return _result, nil
 }
 
-// GetRestoreDefaultNetworkDelay calls getRestoreDefaultNetworkDelay on the remote Binder endpoint.
+// GetRestoreDefaultNetworkDelay invokes getRestoreDefaultNetworkDelay on the Binder endpoint and processes its reply.
 //
-// Example: call GetRestoreDefaultNetworkDelay on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetRestoreDefaultNetworkDelay(
 	ctx context.Context,
 	networkType int32,
@@ -5380,9 +5380,9 @@ func (p *ConnectivityManagerProxy) GetRestoreDefaultNetworkDelay(
 	return _result, nil
 }
 
-// FactoryReset calls factoryReset on the remote Binder endpoint.
+// FactoryReset invokes factoryReset on the Binder endpoint and processes its reply.
 //
-// Example: call FactoryReset on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) FactoryReset(
 	ctx context.Context,
 ) (_err error) {
@@ -5451,9 +5451,9 @@ func (p *ConnectivityManagerProxy) FactoryReset(
 	return nil
 }
 
-// StartNattKeepalive calls startNattKeepalive on the remote Binder endpoint.
+// StartNattKeepalive invokes startNattKeepalive on the Binder endpoint and processes its reply.
 //
-// Example: call StartNattKeepalive on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) StartNattKeepalive(
 	ctx context.Context,
 	network Network,
@@ -5564,9 +5564,9 @@ func (p *ConnectivityManagerProxy) StartNattKeepalive(
 	return nil
 }
 
-// StartNattKeepaliveWithFd calls startNattKeepaliveWithFd on the remote Binder endpoint.
+// StartNattKeepaliveWithFd invokes startNattKeepaliveWithFd on the Binder endpoint and processes its reply.
 //
-// Example: call StartNattKeepaliveWithFd on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) StartNattKeepaliveWithFd(
 	ctx context.Context,
 	network Network,
@@ -5695,9 +5695,9 @@ func (p *ConnectivityManagerProxy) StartNattKeepaliveWithFd(
 	return nil
 }
 
-// StartTcpKeepalive calls startTcpKeepalive on the remote Binder endpoint.
+// StartTcpKeepalive invokes startTcpKeepalive on the Binder endpoint and processes its reply.
 //
-// Example: call StartTcpKeepalive on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) StartTcpKeepalive(
 	ctx context.Context,
 	network Network,
@@ -5800,9 +5800,9 @@ func (p *ConnectivityManagerProxy) StartTcpKeepalive(
 	return nil
 }
 
-// StopKeepalive calls stopKeepalive on the remote Binder endpoint.
+// StopKeepalive invokes stopKeepalive on the Binder endpoint and processes its reply.
 //
-// Example: call StopKeepalive on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) StopKeepalive(
 	ctx context.Context,
 	cb ISocketKeepaliveCallback,
@@ -5887,9 +5887,9 @@ func (p *ConnectivityManagerProxy) StopKeepalive(
 	return nil
 }
 
-// GetSupportedKeepalives calls getSupportedKeepalives on the remote Binder endpoint.
+// GetSupportedKeepalives invokes getSupportedKeepalives on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedKeepalives on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetSupportedKeepalives(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -5976,9 +5976,9 @@ func (p *ConnectivityManagerProxy) GetSupportedKeepalives(
 	return _result, nil
 }
 
-// GetCaptivePortalServerUrl calls getCaptivePortalServerUrl on the remote Binder endpoint.
+// GetCaptivePortalServerUrl invokes getCaptivePortalServerUrl on the Binder endpoint and processes its reply.
 //
-// Example: call GetCaptivePortalServerUrl on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetCaptivePortalServerUrl(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -6052,9 +6052,9 @@ func (p *ConnectivityManagerProxy) GetCaptivePortalServerUrl(
 	return _result, nil
 }
 
-// GetNetworkWatchlistConfigHash calls getNetworkWatchlistConfigHash on the remote Binder endpoint.
+// GetNetworkWatchlistConfigHash invokes getNetworkWatchlistConfigHash on the Binder endpoint and processes its reply.
 //
-// Example: call GetNetworkWatchlistConfigHash on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetNetworkWatchlistConfigHash(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -6128,9 +6128,9 @@ func (p *ConnectivityManagerProxy) GetNetworkWatchlistConfigHash(
 	return _result, nil
 }
 
-// GetConnectionOwnerUid calls getConnectionOwnerUid on the remote Binder endpoint.
+// GetConnectionOwnerUid invokes getConnectionOwnerUid on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectionOwnerUid on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetConnectionOwnerUid(
 	ctx context.Context,
 	connectionInfo *ConnectionInfo,
@@ -6211,9 +6211,9 @@ func (p *ConnectivityManagerProxy) GetConnectionOwnerUid(
 	return _result, nil
 }
 
-// RegisterConnectivityDiagnosticsCallback calls registerConnectivityDiagnosticsCallback on the remote Binder endpoint.
+// RegisterConnectivityDiagnosticsCallback invokes registerConnectivityDiagnosticsCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterConnectivityDiagnosticsCallback on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) RegisterConnectivityDiagnosticsCallback(
 	ctx context.Context,
 	callback IConnectivityDiagnosticsCallback,
@@ -6309,9 +6309,9 @@ func (p *ConnectivityManagerProxy) RegisterConnectivityDiagnosticsCallback(
 	return nil
 }
 
-// UnregisterConnectivityDiagnosticsCallback calls unregisterConnectivityDiagnosticsCallback on the remote Binder endpoint.
+// UnregisterConnectivityDiagnosticsCallback invokes unregisterConnectivityDiagnosticsCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterConnectivityDiagnosticsCallback on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) UnregisterConnectivityDiagnosticsCallback(
 	ctx context.Context,
 	callback IConnectivityDiagnosticsCallback,
@@ -6396,9 +6396,9 @@ func (p *ConnectivityManagerProxy) UnregisterConnectivityDiagnosticsCallback(
 	return nil
 }
 
-// StartOrGetTestNetworkService calls startOrGetTestNetworkService on the remote Binder endpoint.
+// StartOrGetTestNetworkService invokes startOrGetTestNetworkService on the Binder endpoint and processes its reply.
 //
-// Example: call StartOrGetTestNetworkService on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) StartOrGetTestNetworkService(
 	ctx context.Context,
 ) (_result binder.IBinder, _err error) {
@@ -6481,9 +6481,9 @@ func (p *ConnectivityManagerProxy) StartOrGetTestNetworkService(
 	return _result, nil
 }
 
-// SimulateDataStall calls simulateDataStall on the remote Binder endpoint.
+// SimulateDataStall invokes simulateDataStall on the Binder endpoint and processes its reply.
 //
-// Example: call SimulateDataStall on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) SimulateDataStall(
 	ctx context.Context,
 	detectionMethod int32,
@@ -6580,9 +6580,9 @@ func (p *ConnectivityManagerProxy) SimulateDataStall(
 	return nil
 }
 
-// SystemReady calls systemReady on the remote Binder endpoint.
+// SystemReady invokes systemReady on the Binder endpoint and processes its reply.
 //
-// Example: call SystemReady on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) SystemReady(
 	ctx context.Context,
 ) (_err error) {
@@ -6651,9 +6651,9 @@ func (p *ConnectivityManagerProxy) SystemReady(
 	return nil
 }
 
-// RegisterNetworkActivityListener calls registerNetworkActivityListener on the remote Binder endpoint.
+// RegisterNetworkActivityListener invokes registerNetworkActivityListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterNetworkActivityListener on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) RegisterNetworkActivityListener(
 	ctx context.Context,
 	l INetworkActivityListener,
@@ -6738,9 +6738,9 @@ func (p *ConnectivityManagerProxy) RegisterNetworkActivityListener(
 	return nil
 }
 
-// UnregisterNetworkActivityListener calls unregisterNetworkActivityListener on the remote Binder endpoint.
+// UnregisterNetworkActivityListener invokes unregisterNetworkActivityListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterNetworkActivityListener on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) UnregisterNetworkActivityListener(
 	ctx context.Context,
 	l INetworkActivityListener,
@@ -6825,9 +6825,9 @@ func (p *ConnectivityManagerProxy) UnregisterNetworkActivityListener(
 	return nil
 }
 
-// IsDefaultNetworkActive calls isDefaultNetworkActive on the remote Binder endpoint.
+// IsDefaultNetworkActive invokes isDefaultNetworkActive on the Binder endpoint and processes its reply.
 //
-// Example: call IsDefaultNetworkActive on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) IsDefaultNetworkActive(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -6901,9 +6901,9 @@ func (p *ConnectivityManagerProxy) IsDefaultNetworkActive(
 	return _result, nil
 }
 
-// RegisterQosSocketCallback calls registerQosSocketCallback on the remote Binder endpoint.
+// RegisterQosSocketCallback invokes registerQosSocketCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterQosSocketCallback on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) RegisterQosSocketCallback(
 	ctx context.Context,
 	socketInfo QosSocketInfo,
@@ -6998,9 +6998,9 @@ func (p *ConnectivityManagerProxy) RegisterQosSocketCallback(
 	return nil
 }
 
-// UnregisterQosCallback calls unregisterQosCallback on the remote Binder endpoint.
+// UnregisterQosCallback invokes unregisterQosCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterQosCallback on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) UnregisterQosCallback(
 	ctx context.Context,
 	callback IQosCallback,
@@ -7085,9 +7085,9 @@ func (p *ConnectivityManagerProxy) UnregisterQosCallback(
 	return nil
 }
 
-// SetOemNetworkPreference calls setOemNetworkPreference on the remote Binder endpoint.
+// SetOemNetworkPreference invokes setOemNetworkPreference on the Binder endpoint and processes its reply.
 //
-// Example: call SetOemNetworkPreference on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) SetOemNetworkPreference(
 	ctx context.Context,
 	preference *OemNetworkPreferences,
@@ -7179,9 +7179,9 @@ func (p *ConnectivityManagerProxy) SetOemNetworkPreference(
 	return nil
 }
 
-// SetProfileNetworkPreferences calls setProfileNetworkPreferences on the remote Binder endpoint.
+// SetProfileNetworkPreferences invokes setProfileNetworkPreferences on the Binder endpoint and processes its reply.
 //
-// Example: call SetProfileNetworkPreferences on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) SetProfileNetworkPreferences(
 	ctx context.Context,
 	profile types.UserHandle,
@@ -7291,9 +7291,9 @@ func (p *ConnectivityManagerProxy) SetProfileNetworkPreferences(
 	return nil
 }
 
-// GetRestrictBackgroundStatusByCaller calls getRestrictBackgroundStatusByCaller on the remote Binder endpoint.
+// GetRestrictBackgroundStatusByCaller invokes getRestrictBackgroundStatusByCaller on the Binder endpoint and processes its reply.
 //
-// Example: call GetRestrictBackgroundStatusByCaller on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetRestrictBackgroundStatusByCaller(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -7367,9 +7367,9 @@ func (p *ConnectivityManagerProxy) GetRestrictBackgroundStatusByCaller(
 	return _result, nil
 }
 
-// OfferNetwork calls offerNetwork on the remote Binder endpoint.
+// OfferNetwork invokes offerNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call OfferNetwork on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) OfferNetwork(
 	ctx context.Context,
 	providerId int32,
@@ -7475,9 +7475,9 @@ func (p *ConnectivityManagerProxy) OfferNetwork(
 	return nil
 }
 
-// UnofferNetwork calls unofferNetwork on the remote Binder endpoint.
+// UnofferNetwork invokes unofferNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call UnofferNetwork on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) UnofferNetwork(
 	ctx context.Context,
 	callback INetworkOfferCallback,
@@ -7562,9 +7562,9 @@ func (p *ConnectivityManagerProxy) UnofferNetwork(
 	return nil
 }
 
-// SetTestAllowBadWifiUntil calls setTestAllowBadWifiUntil on the remote Binder endpoint.
+// SetTestAllowBadWifiUntil invokes setTestAllowBadWifiUntil on the Binder endpoint and processes its reply.
 //
-// Example: call SetTestAllowBadWifiUntil on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) SetTestAllowBadWifiUntil(
 	ctx context.Context,
 	timeMs int64,
@@ -7637,9 +7637,9 @@ func (p *ConnectivityManagerProxy) SetTestAllowBadWifiUntil(
 	return nil
 }
 
-// SetDataSaverEnabled calls setDataSaverEnabled on the remote Binder endpoint.
+// SetDataSaverEnabled invokes setDataSaverEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetDataSaverEnabled on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) SetDataSaverEnabled(
 	ctx context.Context,
 	enable bool,
@@ -7712,9 +7712,9 @@ func (p *ConnectivityManagerProxy) SetDataSaverEnabled(
 	return nil
 }
 
-// UpdateMeteredNetworkAllowList calls updateMeteredNetworkAllowList on the remote Binder endpoint.
+// UpdateMeteredNetworkAllowList invokes updateMeteredNetworkAllowList on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateMeteredNetworkAllowList on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) UpdateMeteredNetworkAllowList(
 	ctx context.Context,
 	uid int32,
@@ -7791,9 +7791,9 @@ func (p *ConnectivityManagerProxy) UpdateMeteredNetworkAllowList(
 	return nil
 }
 
-// UpdateMeteredNetworkDenyList calls updateMeteredNetworkDenyList on the remote Binder endpoint.
+// UpdateMeteredNetworkDenyList invokes updateMeteredNetworkDenyList on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateMeteredNetworkDenyList on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) UpdateMeteredNetworkDenyList(
 	ctx context.Context,
 	uid int32,
@@ -7870,9 +7870,9 @@ func (p *ConnectivityManagerProxy) UpdateMeteredNetworkDenyList(
 	return nil
 }
 
-// SetUidFirewallRule calls setUidFirewallRule on the remote Binder endpoint.
+// SetUidFirewallRule invokes setUidFirewallRule on the Binder endpoint and processes its reply.
 //
-// Example: call SetUidFirewallRule on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) SetUidFirewallRule(
 	ctx context.Context,
 	chain int32,
@@ -7953,9 +7953,9 @@ func (p *ConnectivityManagerProxy) SetUidFirewallRule(
 	return nil
 }
 
-// GetUidFirewallRule calls getUidFirewallRule on the remote Binder endpoint.
+// GetUidFirewallRule invokes getUidFirewallRule on the Binder endpoint and processes its reply.
 //
-// Example: call GetUidFirewallRule on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetUidFirewallRule(
 	ctx context.Context,
 	chain int32,
@@ -8037,9 +8037,9 @@ func (p *ConnectivityManagerProxy) GetUidFirewallRule(
 	return _result, nil
 }
 
-// SetFirewallChainEnabled calls setFirewallChainEnabled on the remote Binder endpoint.
+// SetFirewallChainEnabled invokes setFirewallChainEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetFirewallChainEnabled on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) SetFirewallChainEnabled(
 	ctx context.Context,
 	chain int32,
@@ -8116,9 +8116,9 @@ func (p *ConnectivityManagerProxy) SetFirewallChainEnabled(
 	return nil
 }
 
-// GetFirewallChainEnabled calls getFirewallChainEnabled on the remote Binder endpoint.
+// GetFirewallChainEnabled invokes getFirewallChainEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call GetFirewallChainEnabled on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetFirewallChainEnabled(
 	ctx context.Context,
 	chain int32,
@@ -8196,9 +8196,9 @@ func (p *ConnectivityManagerProxy) GetFirewallChainEnabled(
 	return _result, nil
 }
 
-// ReplaceFirewallChain calls replaceFirewallChain on the remote Binder endpoint.
+// ReplaceFirewallChain invokes replaceFirewallChain on the Binder endpoint and processes its reply.
 //
-// Example: call ReplaceFirewallChain on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) ReplaceFirewallChain(
 	ctx context.Context,
 	chain int32,
@@ -8289,9 +8289,9 @@ func (p *ConnectivityManagerProxy) ReplaceFirewallChain(
 	return nil
 }
 
-// GetCompanionDeviceManagerProxyService calls getCompanionDeviceManagerProxyService on the remote Binder endpoint.
+// GetCompanionDeviceManagerProxyService invokes getCompanionDeviceManagerProxyService on the Binder endpoint and processes its reply.
 //
-// Example: call GetCompanionDeviceManagerProxyService on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetCompanionDeviceManagerProxyService(
 	ctx context.Context,
 ) (_result binder.IBinder, _err error) {
@@ -8374,9 +8374,9 @@ func (p *ConnectivityManagerProxy) GetCompanionDeviceManagerProxyService(
 	return _result, nil
 }
 
-// SetVpnNetworkPreference calls setVpnNetworkPreference on the remote Binder endpoint.
+// SetVpnNetworkPreference invokes setVpnNetworkPreference on the Binder endpoint and processes its reply.
 //
-// Example: call SetVpnNetworkPreference on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) SetVpnNetworkPreference(
 	ctx context.Context,
 	session string,
@@ -8473,9 +8473,9 @@ func (p *ConnectivityManagerProxy) SetVpnNetworkPreference(
 	return nil
 }
 
-// SetTestLowTcpPollingTimerForKeepalive calls setTestLowTcpPollingTimerForKeepalive on the remote Binder endpoint.
+// SetTestLowTcpPollingTimerForKeepalive invokes setTestLowTcpPollingTimerForKeepalive on the Binder endpoint and processes its reply.
 //
-// Example: call SetTestLowTcpPollingTimerForKeepalive on the IConnectivityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConnectivityManagerProxy) SetTestLowTcpPollingTimerForKeepalive(
 	ctx context.Context,
 	timeMs int64,
@@ -8548,9 +8548,9 @@ func (p *ConnectivityManagerProxy) SetTestLowTcpPollingTimerForKeepalive(
 	return nil
 }
 
-// GetRoutingCoordinatorService calls getRoutingCoordinatorService on the remote Binder endpoint.
+// GetRoutingCoordinatorService invokes getRoutingCoordinatorService on the Binder endpoint and processes its reply.
 //
-// Example: call GetRoutingCoordinatorService on the IConnectivityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConnectivityManagerProxy) GetRoutingCoordinatorService(
 	ctx context.Context,
 ) (_result binder.IBinder, _err error) {

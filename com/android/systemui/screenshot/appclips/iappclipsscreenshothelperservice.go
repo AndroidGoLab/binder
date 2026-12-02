@@ -40,9 +40,9 @@ func (p *AppClipsScreenshotHelperServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAppClipsScreenshotHelperService = (*AppClipsScreenshotHelperServiceProxy)(nil)
 
-// TakeScreenshot calls takeScreenshot on the remote Binder endpoint.
+// TakeScreenshot invokes takeScreenshot on the Binder endpoint and processes its reply.
 //
-// Example: call TakeScreenshot on the IAppClipsScreenshotHelperService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppClipsScreenshotHelperServiceProxy) TakeScreenshot(
 	ctx context.Context,
 	displayId int32,

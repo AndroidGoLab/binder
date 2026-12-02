@@ -163,9 +163,9 @@ func (p *PhoneStateListenerProxy) AsBinder() binder.IBinder {
 
 var _ IPhoneStateListener = (*PhoneStateListenerProxy)(nil)
 
-// OnServiceStateChanged calls onServiceStateChanged on the remote Binder endpoint.
+// OnServiceStateChanged invokes onServiceStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnServiceStateChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnServiceStateChanged(
 	ctx context.Context,
 	serviceState androidTelephony.ServiceState,
@@ -233,9 +233,9 @@ func (p *PhoneStateListenerProxy) OnServiceStateChanged(
 	return _err
 }
 
-// OnSignalStrengthChanged calls onSignalStrengthChanged on the remote Binder endpoint.
+// OnSignalStrengthChanged invokes onSignalStrengthChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSignalStrengthChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnSignalStrengthChanged(
 	ctx context.Context,
 	asu int32,
@@ -297,9 +297,9 @@ func (p *PhoneStateListenerProxy) OnSignalStrengthChanged(
 	return _err
 }
 
-// OnMessageWaitingIndicatorChanged calls onMessageWaitingIndicatorChanged on the remote Binder endpoint.
+// OnMessageWaitingIndicatorChanged invokes onMessageWaitingIndicatorChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnMessageWaitingIndicatorChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnMessageWaitingIndicatorChanged(
 	ctx context.Context,
 	mwi bool,
@@ -361,9 +361,9 @@ func (p *PhoneStateListenerProxy) OnMessageWaitingIndicatorChanged(
 	return _err
 }
 
-// OnCallForwardingIndicatorChanged calls onCallForwardingIndicatorChanged on the remote Binder endpoint.
+// OnCallForwardingIndicatorChanged invokes onCallForwardingIndicatorChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCallForwardingIndicatorChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnCallForwardingIndicatorChanged(
 	ctx context.Context,
 	cfi bool,
@@ -425,9 +425,9 @@ func (p *PhoneStateListenerProxy) OnCallForwardingIndicatorChanged(
 	return _err
 }
 
-// OnCellLocationChanged calls onCellLocationChanged on the remote Binder endpoint.
+// OnCellLocationChanged invokes onCellLocationChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCellLocationChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnCellLocationChanged(
 	ctx context.Context,
 	location androidTelephony.CellIdentity,
@@ -495,9 +495,9 @@ func (p *PhoneStateListenerProxy) OnCellLocationChanged(
 	return _err
 }
 
-// OnLegacyCallStateChanged calls onLegacyCallStateChanged on the remote Binder endpoint.
+// OnLegacyCallStateChanged invokes onLegacyCallStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnLegacyCallStateChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnLegacyCallStateChanged(
 	ctx context.Context,
 	state int32,
@@ -563,9 +563,9 @@ func (p *PhoneStateListenerProxy) OnLegacyCallStateChanged(
 	return _err
 }
 
-// OnCallStateChanged calls onCallStateChanged on the remote Binder endpoint.
+// OnCallStateChanged invokes onCallStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCallStateChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnCallStateChanged(
 	ctx context.Context,
 	state int32,
@@ -627,9 +627,9 @@ func (p *PhoneStateListenerProxy) OnCallStateChanged(
 	return _err
 }
 
-// OnDataConnectionStateChanged calls onDataConnectionStateChanged on the remote Binder endpoint.
+// OnDataConnectionStateChanged invokes onDataConnectionStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnDataConnectionStateChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnDataConnectionStateChanged(
 	ctx context.Context,
 	state int32,
@@ -695,9 +695,9 @@ func (p *PhoneStateListenerProxy) OnDataConnectionStateChanged(
 	return _err
 }
 
-// OnDataActivity calls onDataActivity on the remote Binder endpoint.
+// OnDataActivity invokes onDataActivity on the Binder endpoint without a service reply.
 //
-// Example: call OnDataActivity on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnDataActivity(
 	ctx context.Context,
 	direction int32,
@@ -759,9 +759,9 @@ func (p *PhoneStateListenerProxy) OnDataActivity(
 	return _err
 }
 
-// OnSignalStrengthsChanged calls onSignalStrengthsChanged on the remote Binder endpoint.
+// OnSignalStrengthsChanged invokes onSignalStrengthsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSignalStrengthsChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnSignalStrengthsChanged(
 	ctx context.Context,
 	signalStrength androidTelephony.SignalStrength,
@@ -829,9 +829,9 @@ func (p *PhoneStateListenerProxy) OnSignalStrengthsChanged(
 	return _err
 }
 
-// OnCellInfoChanged calls onCellInfoChanged on the remote Binder endpoint.
+// OnCellInfoChanged invokes onCellInfoChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCellInfoChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnCellInfoChanged(
 	ctx context.Context,
 	cellInfo []androidTelephony.CellInfo,
@@ -913,9 +913,9 @@ func (p *PhoneStateListenerProxy) OnCellInfoChanged(
 	return _err
 }
 
-// OnPreciseCallStateChanged calls onPreciseCallStateChanged on the remote Binder endpoint.
+// OnPreciseCallStateChanged invokes onPreciseCallStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnPreciseCallStateChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnPreciseCallStateChanged(
 	ctx context.Context,
 	callState androidTelephony.PreciseCallState,
@@ -983,9 +983,9 @@ func (p *PhoneStateListenerProxy) OnPreciseCallStateChanged(
 	return _err
 }
 
-// OnPreciseDataConnectionStateChanged calls onPreciseDataConnectionStateChanged on the remote Binder endpoint.
+// OnPreciseDataConnectionStateChanged invokes onPreciseDataConnectionStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnPreciseDataConnectionStateChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnPreciseDataConnectionStateChanged(
 	ctx context.Context,
 	dataConnectionState androidTelephony.PreciseDataConnectionState,
@@ -1053,9 +1053,9 @@ func (p *PhoneStateListenerProxy) OnPreciseDataConnectionStateChanged(
 	return _err
 }
 
-// OnDataConnectionRealTimeInfoChanged calls onDataConnectionRealTimeInfoChanged on the remote Binder endpoint.
+// OnDataConnectionRealTimeInfoChanged invokes onDataConnectionRealTimeInfoChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnDataConnectionRealTimeInfoChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnDataConnectionRealTimeInfoChanged(
 	ctx context.Context,
 	dcRtInfo androidTelephony.DataConnectionRealTimeInfo,
@@ -1123,9 +1123,9 @@ func (p *PhoneStateListenerProxy) OnDataConnectionRealTimeInfoChanged(
 	return _err
 }
 
-// OnSrvccStateChanged calls onSrvccStateChanged on the remote Binder endpoint.
+// OnSrvccStateChanged invokes onSrvccStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSrvccStateChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnSrvccStateChanged(
 	ctx context.Context,
 	state int32,
@@ -1187,9 +1187,9 @@ func (p *PhoneStateListenerProxy) OnSrvccStateChanged(
 	return _err
 }
 
-// OnVoiceActivationStateChanged calls onVoiceActivationStateChanged on the remote Binder endpoint.
+// OnVoiceActivationStateChanged invokes onVoiceActivationStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnVoiceActivationStateChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnVoiceActivationStateChanged(
 	ctx context.Context,
 	activationState int32,
@@ -1251,9 +1251,9 @@ func (p *PhoneStateListenerProxy) OnVoiceActivationStateChanged(
 	return _err
 }
 
-// OnDataActivationStateChanged calls onDataActivationStateChanged on the remote Binder endpoint.
+// OnDataActivationStateChanged invokes onDataActivationStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnDataActivationStateChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnDataActivationStateChanged(
 	ctx context.Context,
 	activationState int32,
@@ -1315,9 +1315,9 @@ func (p *PhoneStateListenerProxy) OnDataActivationStateChanged(
 	return _err
 }
 
-// OnOemHookRawEvent calls onOemHookRawEvent on the remote Binder endpoint.
+// OnOemHookRawEvent invokes onOemHookRawEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnOemHookRawEvent on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnOemHookRawEvent(
 	ctx context.Context,
 	rawData []byte,
@@ -1379,9 +1379,9 @@ func (p *PhoneStateListenerProxy) OnOemHookRawEvent(
 	return _err
 }
 
-// OnCarrierNetworkChange calls onCarrierNetworkChange on the remote Binder endpoint.
+// OnCarrierNetworkChange invokes onCarrierNetworkChange on the Binder endpoint without a service reply.
 //
-// Example: call OnCarrierNetworkChange on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnCarrierNetworkChange(
 	ctx context.Context,
 	active bool,
@@ -1443,9 +1443,9 @@ func (p *PhoneStateListenerProxy) OnCarrierNetworkChange(
 	return _err
 }
 
-// OnUserMobileDataStateChanged calls onUserMobileDataStateChanged on the remote Binder endpoint.
+// OnUserMobileDataStateChanged invokes onUserMobileDataStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnUserMobileDataStateChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnUserMobileDataStateChanged(
 	ctx context.Context,
 	enabled bool,
@@ -1507,9 +1507,9 @@ func (p *PhoneStateListenerProxy) OnUserMobileDataStateChanged(
 	return _err
 }
 
-// OnDisplayInfoChanged calls onDisplayInfoChanged on the remote Binder endpoint.
+// OnDisplayInfoChanged invokes onDisplayInfoChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnDisplayInfoChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnDisplayInfoChanged(
 	ctx context.Context,
 	telephonyDisplayInfo androidTelephony.TelephonyDisplayInfo,
@@ -1577,9 +1577,9 @@ func (p *PhoneStateListenerProxy) OnDisplayInfoChanged(
 	return _err
 }
 
-// OnPhoneCapabilityChanged calls onPhoneCapabilityChanged on the remote Binder endpoint.
+// OnPhoneCapabilityChanged invokes onPhoneCapabilityChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnPhoneCapabilityChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnPhoneCapabilityChanged(
 	ctx context.Context,
 	capability androidTelephony.PhoneCapability,
@@ -1647,9 +1647,9 @@ func (p *PhoneStateListenerProxy) OnPhoneCapabilityChanged(
 	return _err
 }
 
-// OnActiveDataSubIdChanged calls onActiveDataSubIdChanged on the remote Binder endpoint.
+// OnActiveDataSubIdChanged invokes onActiveDataSubIdChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnActiveDataSubIdChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnActiveDataSubIdChanged(
 	ctx context.Context,
 	subId int32,
@@ -1711,9 +1711,9 @@ func (p *PhoneStateListenerProxy) OnActiveDataSubIdChanged(
 	return _err
 }
 
-// OnRadioPowerStateChanged calls onRadioPowerStateChanged on the remote Binder endpoint.
+// OnRadioPowerStateChanged invokes onRadioPowerStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnRadioPowerStateChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnRadioPowerStateChanged(
 	ctx context.Context,
 	state int32,
@@ -1775,9 +1775,9 @@ func (p *PhoneStateListenerProxy) OnRadioPowerStateChanged(
 	return _err
 }
 
-// OnCallStatesChanged calls onCallStatesChanged on the remote Binder endpoint.
+// OnCallStatesChanged invokes onCallStatesChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCallStatesChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnCallStatesChanged(
 	ctx context.Context,
 	callStateList []androidTelephony.CallState,
@@ -1859,9 +1859,9 @@ func (p *PhoneStateListenerProxy) OnCallStatesChanged(
 	return _err
 }
 
-// OnEmergencyNumberListChanged calls onEmergencyNumberListChanged on the remote Binder endpoint.
+// OnEmergencyNumberListChanged invokes onEmergencyNumberListChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnEmergencyNumberListChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnEmergencyNumberListChanged(
 	ctx context.Context,
 	emergencyNumberList map[any]any,
@@ -1939,9 +1939,9 @@ func (p *PhoneStateListenerProxy) OnEmergencyNumberListChanged(
 	return _err
 }
 
-// OnOutgoingEmergencyCall calls onOutgoingEmergencyCall on the remote Binder endpoint.
+// OnOutgoingEmergencyCall invokes onOutgoingEmergencyCall on the Binder endpoint without a service reply.
 //
-// Example: call OnOutgoingEmergencyCall on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnOutgoingEmergencyCall(
 	ctx context.Context,
 	placedEmergencyNumber emergency.EmergencyNumber,
@@ -2013,9 +2013,9 @@ func (p *PhoneStateListenerProxy) OnOutgoingEmergencyCall(
 	return _err
 }
 
-// OnOutgoingEmergencySms calls onOutgoingEmergencySms on the remote Binder endpoint.
+// OnOutgoingEmergencySms invokes onOutgoingEmergencySms on the Binder endpoint without a service reply.
 //
-// Example: call OnOutgoingEmergencySms on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnOutgoingEmergencySms(
 	ctx context.Context,
 	sentEmergencyNumber emergency.EmergencyNumber,
@@ -2087,9 +2087,9 @@ func (p *PhoneStateListenerProxy) OnOutgoingEmergencySms(
 	return _err
 }
 
-// OnCallDisconnectCauseChanged calls onCallDisconnectCauseChanged on the remote Binder endpoint.
+// OnCallDisconnectCauseChanged invokes onCallDisconnectCauseChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCallDisconnectCauseChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnCallDisconnectCauseChanged(
 	ctx context.Context,
 	disconnectCause int32,
@@ -2155,9 +2155,9 @@ func (p *PhoneStateListenerProxy) OnCallDisconnectCauseChanged(
 	return _err
 }
 
-// OnImsCallDisconnectCauseChanged calls onImsCallDisconnectCauseChanged on the remote Binder endpoint.
+// OnImsCallDisconnectCauseChanged invokes onImsCallDisconnectCauseChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnImsCallDisconnectCauseChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnImsCallDisconnectCauseChanged(
 	ctx context.Context,
 	imsReasonInfo ims.ImsReasonInfo,
@@ -2225,9 +2225,9 @@ func (p *PhoneStateListenerProxy) OnImsCallDisconnectCauseChanged(
 	return _err
 }
 
-// OnRegistrationFailed calls onRegistrationFailed on the remote Binder endpoint.
+// OnRegistrationFailed invokes onRegistrationFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnRegistrationFailed on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnRegistrationFailed(
 	ctx context.Context,
 	cellIdentity androidTelephony.CellIdentity,
@@ -2311,9 +2311,9 @@ func (p *PhoneStateListenerProxy) OnRegistrationFailed(
 	return _err
 }
 
-// OnBarringInfoChanged calls onBarringInfoChanged on the remote Binder endpoint.
+// OnBarringInfoChanged invokes onBarringInfoChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnBarringInfoChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnBarringInfoChanged(
 	ctx context.Context,
 	barringInfo androidTelephony.BarringInfo,
@@ -2381,9 +2381,9 @@ func (p *PhoneStateListenerProxy) OnBarringInfoChanged(
 	return _err
 }
 
-// OnPhysicalChannelConfigChanged calls onPhysicalChannelConfigChanged on the remote Binder endpoint.
+// OnPhysicalChannelConfigChanged invokes onPhysicalChannelConfigChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnPhysicalChannelConfigChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnPhysicalChannelConfigChanged(
 	ctx context.Context,
 	configs []androidTelephony.PhysicalChannelConfig,
@@ -2465,9 +2465,9 @@ func (p *PhoneStateListenerProxy) OnPhysicalChannelConfigChanged(
 	return _err
 }
 
-// OnDataEnabledChanged calls onDataEnabledChanged on the remote Binder endpoint.
+// OnDataEnabledChanged invokes onDataEnabledChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnDataEnabledChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnDataEnabledChanged(
 	ctx context.Context,
 	enabled bool,
@@ -2533,9 +2533,9 @@ func (p *PhoneStateListenerProxy) OnDataEnabledChanged(
 	return _err
 }
 
-// OnAllowedNetworkTypesChanged calls onAllowedNetworkTypesChanged on the remote Binder endpoint.
+// OnAllowedNetworkTypesChanged invokes onAllowedNetworkTypesChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnAllowedNetworkTypesChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnAllowedNetworkTypesChanged(
 	ctx context.Context,
 	reason int32,
@@ -2601,9 +2601,9 @@ func (p *PhoneStateListenerProxy) OnAllowedNetworkTypesChanged(
 	return _err
 }
 
-// OnLinkCapacityEstimateChanged calls onLinkCapacityEstimateChanged on the remote Binder endpoint.
+// OnLinkCapacityEstimateChanged invokes onLinkCapacityEstimateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnLinkCapacityEstimateChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnLinkCapacityEstimateChanged(
 	ctx context.Context,
 	linkCapacityEstimateList []androidTelephony.LinkCapacityEstimate,
@@ -2685,9 +2685,9 @@ func (p *PhoneStateListenerProxy) OnLinkCapacityEstimateChanged(
 	return _err
 }
 
-// OnMediaQualityStatusChanged calls onMediaQualityStatusChanged on the remote Binder endpoint.
+// OnMediaQualityStatusChanged invokes onMediaQualityStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnMediaQualityStatusChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnMediaQualityStatusChanged(
 	ctx context.Context,
 	mediaQualityStatus ims.MediaQualityStatus,
@@ -2755,9 +2755,9 @@ func (p *PhoneStateListenerProxy) OnMediaQualityStatusChanged(
 	return _err
 }
 
-// OnCallBackModeStarted calls onCallBackModeStarted on the remote Binder endpoint.
+// OnCallBackModeStarted invokes onCallBackModeStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnCallBackModeStarted on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnCallBackModeStarted(
 	ctx context.Context,
 	type_ int32,
@@ -2819,9 +2819,9 @@ func (p *PhoneStateListenerProxy) OnCallBackModeStarted(
 	return _err
 }
 
-// OnCallBackModeStopped calls onCallBackModeStopped on the remote Binder endpoint.
+// OnCallBackModeStopped invokes onCallBackModeStopped on the Binder endpoint without a service reply.
 //
-// Example: call OnCallBackModeStopped on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnCallBackModeStopped(
 	ctx context.Context,
 	type_ int32,
@@ -2887,9 +2887,9 @@ func (p *PhoneStateListenerProxy) OnCallBackModeStopped(
 	return _err
 }
 
-// OnSimultaneousCallingStateChanged calls onSimultaneousCallingStateChanged on the remote Binder endpoint.
+// OnSimultaneousCallingStateChanged invokes onSimultaneousCallingStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSimultaneousCallingStateChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnSimultaneousCallingStateChanged(
 	ctx context.Context,
 	subIds []int32,
@@ -2965,9 +2965,9 @@ func (p *PhoneStateListenerProxy) OnSimultaneousCallingStateChanged(
 	return _err
 }
 
-// OnCarrierRoamingNtnModeChanged calls onCarrierRoamingNtnModeChanged on the remote Binder endpoint.
+// OnCarrierRoamingNtnModeChanged invokes onCarrierRoamingNtnModeChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCarrierRoamingNtnModeChanged on the IPhoneStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneStateListenerProxy) OnCarrierRoamingNtnModeChanged(
 	ctx context.Context,
 	active bool,

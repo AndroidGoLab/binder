@@ -49,9 +49,9 @@ func (p *BluetoothChannelSoundingProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothChannelSounding = (*BluetoothChannelSoundingProxy)(nil)
 
-// GetVendorSpecificData calls getVendorSpecificData on the remote Binder endpoint.
+// GetVendorSpecificData invokes getVendorSpecificData on the Binder endpoint and processes its reply.
 //
-// Example: call GetVendorSpecificData on the IBluetoothChannelSounding service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothChannelSoundingProxy) GetVendorSpecificData(
 	ctx context.Context,
 ) (_result []VendorSpecificData, _err error) {
@@ -143,9 +143,9 @@ func (p *BluetoothChannelSoundingProxy) GetVendorSpecificData(
 	return _result, nil
 }
 
-// GetSupportedSessionTypes calls getSupportedSessionTypes on the remote Binder endpoint.
+// GetSupportedSessionTypes invokes getSupportedSessionTypes on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedSessionTypes on the IBluetoothChannelSounding service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothChannelSoundingProxy) GetSupportedSessionTypes(
 	ctx context.Context,
 ) (_result []SessionType, _err error) {
@@ -233,9 +233,9 @@ func (p *BluetoothChannelSoundingProxy) GetSupportedSessionTypes(
 	return _result, nil
 }
 
-// GetMaxSupportedCsSecurityLevel calls getMaxSupportedCsSecurityLevel on the remote Binder endpoint.
+// GetMaxSupportedCsSecurityLevel invokes getMaxSupportedCsSecurityLevel on the Binder endpoint and processes its reply.
 //
-// Example: call GetMaxSupportedCsSecurityLevel on the IBluetoothChannelSounding service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothChannelSoundingProxy) GetMaxSupportedCsSecurityLevel(
 	ctx context.Context,
 ) (_result CsSecurityLevel, _err error) {
@@ -310,9 +310,9 @@ func (p *BluetoothChannelSoundingProxy) GetMaxSupportedCsSecurityLevel(
 	return _result, nil
 }
 
-// OpenSession calls openSession on the remote Binder endpoint.
+// OpenSession invokes openSession on the Binder endpoint and processes its reply.
 //
-// Example: call OpenSession on the IBluetoothChannelSounding service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothChannelSoundingProxy) OpenSession(
 	ctx context.Context,
 	params BluetoothChannelSoundingParameters,

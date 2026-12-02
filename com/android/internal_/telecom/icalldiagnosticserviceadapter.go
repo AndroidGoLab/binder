@@ -49,9 +49,9 @@ func (p *CallDiagnosticServiceAdapterProxy) AsBinder() binder.IBinder {
 
 var _ ICallDiagnosticServiceAdapter = (*CallDiagnosticServiceAdapterProxy)(nil)
 
-// DisplayDiagnosticMessage calls displayDiagnosticMessage on the remote Binder endpoint.
+// DisplayDiagnosticMessage invokes displayDiagnosticMessage on the Binder endpoint without a service reply.
 //
-// Example: call DisplayDiagnosticMessage on the ICallDiagnosticServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallDiagnosticServiceAdapterProxy) DisplayDiagnosticMessage(
 	ctx context.Context,
 	callId string,
@@ -121,9 +121,9 @@ func (p *CallDiagnosticServiceAdapterProxy) DisplayDiagnosticMessage(
 	return _err
 }
 
-// ClearDiagnosticMessage calls clearDiagnosticMessage on the remote Binder endpoint.
+// ClearDiagnosticMessage invokes clearDiagnosticMessage on the Binder endpoint without a service reply.
 //
-// Example: call ClearDiagnosticMessage on the ICallDiagnosticServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallDiagnosticServiceAdapterProxy) ClearDiagnosticMessage(
 	ctx context.Context,
 	callId string,
@@ -189,9 +189,9 @@ func (p *CallDiagnosticServiceAdapterProxy) ClearDiagnosticMessage(
 	return _err
 }
 
-// SendDeviceToDeviceMessage calls sendDeviceToDeviceMessage on the remote Binder endpoint.
+// SendDeviceToDeviceMessage invokes sendDeviceToDeviceMessage on the Binder endpoint without a service reply.
 //
-// Example: call SendDeviceToDeviceMessage on the ICallDiagnosticServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallDiagnosticServiceAdapterProxy) SendDeviceToDeviceMessage(
 	ctx context.Context,
 	callId string,
@@ -261,9 +261,9 @@ func (p *CallDiagnosticServiceAdapterProxy) SendDeviceToDeviceMessage(
 	return _err
 }
 
-// OverrideDisconnectMessage calls overrideDisconnectMessage on the remote Binder endpoint.
+// OverrideDisconnectMessage invokes overrideDisconnectMessage on the Binder endpoint without a service reply.
 //
-// Example: call OverrideDisconnectMessage on the ICallDiagnosticServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallDiagnosticServiceAdapterProxy) OverrideDisconnectMessage(
 	ctx context.Context,
 	callId string,

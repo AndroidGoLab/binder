@@ -41,9 +41,9 @@ func (p *CallScreeningServiceProxy) AsBinder() binder.IBinder {
 
 var _ ICallScreeningService = (*CallScreeningServiceProxy)(nil)
 
-// ScreenCall calls screenCall on the remote Binder endpoint.
+// ScreenCall invokes screenCall on the Binder endpoint without a service reply.
 //
-// Example: call ScreenCall on the ICallScreeningService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallScreeningServiceProxy) ScreenCall(
 	ctx context.Context,
 	adapter ICallScreeningAdapter,

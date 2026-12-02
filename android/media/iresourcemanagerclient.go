@@ -43,9 +43,9 @@ func (p *ResourceManagerClientProxy) AsBinder() binder.IBinder {
 
 var _ IResourceManagerClient = (*ResourceManagerClientProxy)(nil)
 
-// ReclaimResource calls reclaimResource on the remote Binder endpoint.
+// ReclaimResource invokes reclaimResource on the Binder endpoint and processes its reply.
 //
-// Example: call ReclaimResource on the IResourceManagerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ResourceManagerClientProxy) ReclaimResource(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -119,9 +119,9 @@ func (p *ResourceManagerClientProxy) ReclaimResource(
 	return _result, nil
 }
 
-// GetName calls getName on the remote Binder endpoint.
+// GetName invokes getName on the Binder endpoint and processes its reply.
 //
-// Example: call GetName on the IResourceManagerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ResourceManagerClientProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {

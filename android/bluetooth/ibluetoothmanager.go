@@ -115,9 +115,9 @@ func (p *BluetoothManagerProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothManager = (*BluetoothManagerProxy)(nil)
 
-// RegisterAdapter calls registerAdapter on the remote Binder endpoint.
+// RegisterAdapter invokes registerAdapter on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterAdapter on the IBluetoothManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothManagerProxy) RegisterAdapter(
 	ctx context.Context,
 	callback IBluetoothManagerCallback,
@@ -208,9 +208,9 @@ func (p *BluetoothManagerProxy) RegisterAdapter(
 	return _result, nil
 }
 
-// UnregisterAdapter calls unregisterAdapter on the remote Binder endpoint.
+// UnregisterAdapter invokes unregisterAdapter on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterAdapter on the IBluetoothManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothManagerProxy) UnregisterAdapter(
 	ctx context.Context,
 	callback IBluetoothManagerCallback,
@@ -295,9 +295,9 @@ func (p *BluetoothManagerProxy) UnregisterAdapter(
 	return nil
 }
 
-// GetState calls getState on the remote Binder endpoint.
+// GetState invokes getState on the Binder endpoint and processes its reply.
 //
-// Example: call GetState on the IBluetoothManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothManagerProxy) GetState(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -371,9 +371,9 @@ func (p *BluetoothManagerProxy) GetState(
 	return _result, nil
 }
 
-// GetAddress calls getAddress on the remote Binder endpoint.
+// GetAddress invokes getAddress on the Binder endpoint and processes its reply.
 //
-// Example: call GetAddress on the IBluetoothManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothManagerProxy) GetAddress(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -465,9 +465,9 @@ func (p *BluetoothManagerProxy) GetAddress(
 	return _result, nil
 }
 
-// GetName calls getName on the remote Binder endpoint.
+// GetName invokes getName on the Binder endpoint and processes its reply.
 //
-// Example: call GetName on the IBluetoothManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothManagerProxy) GetName(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -559,9 +559,9 @@ func (p *BluetoothManagerProxy) GetName(
 	return _result, nil
 }
 
-// IsHearingAidProfileSupported calls isHearingAidProfileSupported on the remote Binder endpoint.
+// IsHearingAidProfileSupported invokes isHearingAidProfileSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsHearingAidProfileSupported on the IBluetoothManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothManagerProxy) IsHearingAidProfileSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -635,9 +635,9 @@ func (p *BluetoothManagerProxy) IsHearingAidProfileSupported(
 	return _result, nil
 }
 
-// IsBleScanAvailable calls isBleScanAvailable on the remote Binder endpoint.
+// IsBleScanAvailable invokes isBleScanAvailable on the Binder endpoint and processes its reply.
 //
-// Example: call IsBleScanAvailable on the IBluetoothManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothManagerProxy) IsBleScanAvailable(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -711,9 +711,9 @@ func (p *BluetoothManagerProxy) IsBleScanAvailable(
 	return _result, nil
 }
 
-// Enable calls enable on the remote Binder endpoint.
+// Enable invokes enable on the Binder endpoint and processes its reply.
 //
-// Example: call Enable on the IBluetoothManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothManagerProxy) Enable(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -805,9 +805,9 @@ func (p *BluetoothManagerProxy) Enable(
 	return _result, nil
 }
 
-// EnableBle calls enableBle on the remote Binder endpoint.
+// EnableBle invokes enableBle on the Binder endpoint and processes its reply.
 //
-// Example: call EnableBle on the IBluetoothManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothManagerProxy) EnableBle(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -907,9 +907,9 @@ func (p *BluetoothManagerProxy) EnableBle(
 	return _result, nil
 }
 
-// EnableNoAutoConnect calls enableNoAutoConnect on the remote Binder endpoint.
+// EnableNoAutoConnect invokes enableNoAutoConnect on the Binder endpoint and processes its reply.
 //
-// Example: call EnableNoAutoConnect on the IBluetoothManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothManagerProxy) EnableNoAutoConnect(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1001,9 +1001,9 @@ func (p *BluetoothManagerProxy) EnableNoAutoConnect(
 	return _result, nil
 }
 
-// Disable calls disable on the remote Binder endpoint.
+// Disable invokes disable on the Binder endpoint and processes its reply.
 //
-// Example: call Disable on the IBluetoothManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothManagerProxy) Disable(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1099,9 +1099,9 @@ func (p *BluetoothManagerProxy) Disable(
 	return _result, nil
 }
 
-// DisableBle calls disableBle on the remote Binder endpoint.
+// DisableBle invokes disableBle on the Binder endpoint and processes its reply.
 //
-// Example: call DisableBle on the IBluetoothManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothManagerProxy) DisableBle(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1201,9 +1201,9 @@ func (p *BluetoothManagerProxy) DisableBle(
 	return _result, nil
 }
 
-// FactoryReset calls factoryReset on the remote Binder endpoint.
+// FactoryReset invokes factoryReset on the Binder endpoint and processes its reply.
 //
-// Example: call FactoryReset on the IBluetoothManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothManagerProxy) FactoryReset(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1295,9 +1295,9 @@ func (p *BluetoothManagerProxy) FactoryReset(
 	return _result, nil
 }
 
-// SetBtHciSnoopLogMode calls setBtHciSnoopLogMode on the remote Binder endpoint.
+// SetBtHciSnoopLogMode invokes setBtHciSnoopLogMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetBtHciSnoopLogMode on the IBluetoothManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothManagerProxy) SetBtHciSnoopLogMode(
 	ctx context.Context,
 	mode int32,
@@ -1375,9 +1375,9 @@ func (p *BluetoothManagerProxy) SetBtHciSnoopLogMode(
 	return _result, nil
 }
 
-// GetBtHciSnoopLogMode calls getBtHciSnoopLogMode on the remote Binder endpoint.
+// GetBtHciSnoopLogMode invokes getBtHciSnoopLogMode on the Binder endpoint and processes its reply.
 //
-// Example: call GetBtHciSnoopLogMode on the IBluetoothManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothManagerProxy) GetBtHciSnoopLogMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1451,9 +1451,9 @@ func (p *BluetoothManagerProxy) GetBtHciSnoopLogMode(
 	return _result, nil
 }
 
-// IsAutoOnSupported calls isAutoOnSupported on the remote Binder endpoint.
+// IsAutoOnSupported invokes isAutoOnSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsAutoOnSupported on the IBluetoothManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothManagerProxy) IsAutoOnSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1527,9 +1527,9 @@ func (p *BluetoothManagerProxy) IsAutoOnSupported(
 	return _result, nil
 }
 
-// IsAutoOnEnabled calls isAutoOnEnabled on the remote Binder endpoint.
+// IsAutoOnEnabled invokes isAutoOnEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsAutoOnEnabled on the IBluetoothManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothManagerProxy) IsAutoOnEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1603,9 +1603,9 @@ func (p *BluetoothManagerProxy) IsAutoOnEnabled(
 	return _result, nil
 }
 
-// SetAutoOnEnabled calls setAutoOnEnabled on the remote Binder endpoint.
+// SetAutoOnEnabled invokes setAutoOnEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetAutoOnEnabled on the IBluetoothManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothManagerProxy) SetAutoOnEnabled(
 	ctx context.Context,
 	status bool,
@@ -1678,9 +1678,9 @@ func (p *BluetoothManagerProxy) SetAutoOnEnabled(
 	return nil
 }
 
-// GetServiceMessenger calls getServiceMessenger on the remote Binder endpoint.
+// GetServiceMessenger invokes getServiceMessenger on the Binder endpoint and processes its reply.
 //
-// Example: call GetServiceMessenger on the IBluetoothManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothManagerProxy) GetServiceMessenger(
 	ctx context.Context,
 ) (_result os.Messenger, _err error) {

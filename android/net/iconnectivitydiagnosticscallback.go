@@ -46,9 +46,9 @@ func (p *ConnectivityDiagnosticsCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IConnectivityDiagnosticsCallback = (*ConnectivityDiagnosticsCallbackProxy)(nil)
 
-// OnConnectivityReportAvailable calls onConnectivityReportAvailable on the remote Binder endpoint.
+// OnConnectivityReportAvailable invokes onConnectivityReportAvailable on the Binder endpoint without a service reply.
 //
-// Example: call OnConnectivityReportAvailable on the IConnectivityDiagnosticsCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectivityDiagnosticsCallbackProxy) OnConnectivityReportAvailable(
 	ctx context.Context,
 	report ConnectivityDiagnosticsManagerConnectivityReport,
@@ -116,9 +116,9 @@ func (p *ConnectivityDiagnosticsCallbackProxy) OnConnectivityReportAvailable(
 	return _err
 }
 
-// OnDataStallSuspected calls onDataStallSuspected on the remote Binder endpoint.
+// OnDataStallSuspected invokes onDataStallSuspected on the Binder endpoint without a service reply.
 //
-// Example: call OnDataStallSuspected on the IConnectivityDiagnosticsCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectivityDiagnosticsCallbackProxy) OnDataStallSuspected(
 	ctx context.Context,
 	report ConnectivityDiagnosticsManagerDataStallReport,
@@ -186,9 +186,9 @@ func (p *ConnectivityDiagnosticsCallbackProxy) OnDataStallSuspected(
 	return _err
 }
 
-// OnNetworkConnectivityReported calls onNetworkConnectivityReported on the remote Binder endpoint.
+// OnNetworkConnectivityReported invokes onNetworkConnectivityReported on the Binder endpoint without a service reply.
 //
-// Example: call OnNetworkConnectivityReported on the IConnectivityDiagnosticsCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConnectivityDiagnosticsCallbackProxy) OnNetworkConnectivityReported(
 	ctx context.Context,
 	n Network,

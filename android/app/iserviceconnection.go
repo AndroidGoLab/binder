@@ -41,9 +41,9 @@ func (p *ServiceConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IServiceConnection = (*ServiceConnectionProxy)(nil)
 
-// Connected calls connected on the remote Binder endpoint.
+// Connected invokes connected on the Binder endpoint without a service reply.
 //
-// Example: call Connected on the IServiceConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ServiceConnectionProxy) Connected(
 	ctx context.Context,
 	name content.ComponentName,

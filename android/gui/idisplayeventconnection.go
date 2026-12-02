@@ -52,9 +52,9 @@ func (p *DisplayEventConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IDisplayEventConnection = (*DisplayEventConnectionProxy)(nil)
 
-// StealReceiveChannel calls stealReceiveChannel on the remote Binder endpoint.
+// StealReceiveChannel invokes stealReceiveChannel on the Binder endpoint and processes its reply.
 //
-// Example: call StealReceiveChannel on the IDisplayEventConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 	ctx context.Context,
 ) (_outOutChannel BitTube, _err error) {
@@ -154,9 +154,9 @@ func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 	return _outOutChannel, nil
 }
 
-// SetVsyncRate calls setVsyncRate on the remote Binder endpoint.
+// SetVsyncRate invokes setVsyncRate on the Binder endpoint and processes its reply.
 //
-// Example: call SetVsyncRate on the IDisplayEventConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayEventConnectionProxy) SetVsyncRate(
 	ctx context.Context,
 	count int32,
@@ -229,9 +229,9 @@ func (p *DisplayEventConnectionProxy) SetVsyncRate(
 	return nil
 }
 
-// RequestNextVsync calls requestNextVsync on the remote Binder endpoint.
+// RequestNextVsync invokes requestNextVsync on the Binder endpoint without a service reply.
 //
-// Example: call RequestNextVsync on the IDisplayEventConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayEventConnectionProxy) RequestNextVsync(
 	ctx context.Context,
 ) (_err error) {
@@ -289,9 +289,9 @@ func (p *DisplayEventConnectionProxy) RequestNextVsync(
 	return _err
 }
 
-// GetLatestVsyncEventData calls getLatestVsyncEventData on the remote Binder endpoint.
+// GetLatestVsyncEventData invokes getLatestVsyncEventData on the Binder endpoint and processes its reply.
 //
-// Example: call GetLatestVsyncEventData on the IDisplayEventConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayEventConnectionProxy) GetLatestVsyncEventData(
 	ctx context.Context,
 ) (_result ParcelableVsyncEventData, _err error) {
@@ -370,9 +370,9 @@ func (p *DisplayEventConnectionProxy) GetLatestVsyncEventData(
 	return _result, nil
 }
 
-// GetSchedulingPolicy calls getSchedulingPolicy on the remote Binder endpoint.
+// GetSchedulingPolicy invokes getSchedulingPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetSchedulingPolicy on the IDisplayEventConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayEventConnectionProxy) GetSchedulingPolicy(
 	ctx context.Context,
 ) (_result SchedulingPolicy, _err error) {

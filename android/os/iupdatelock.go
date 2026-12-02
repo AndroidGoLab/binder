@@ -43,9 +43,9 @@ func (p *UpdateLockProxy) AsBinder() binder.IBinder {
 
 var _ IUpdateLock = (*UpdateLockProxy)(nil)
 
-// AcquireUpdateLock calls acquireUpdateLock on the remote Binder endpoint.
+// AcquireUpdateLock invokes acquireUpdateLock on the Binder endpoint and processes its reply.
 //
-// Example: call AcquireUpdateLock on the IUpdateLock service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UpdateLockProxy) AcquireUpdateLock(
 	ctx context.Context,
 	token binder.IBinder,
@@ -134,9 +134,9 @@ func (p *UpdateLockProxy) AcquireUpdateLock(
 	return nil
 }
 
-// ReleaseUpdateLock calls releaseUpdateLock on the remote Binder endpoint.
+// ReleaseUpdateLock invokes releaseUpdateLock on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseUpdateLock on the IUpdateLock service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UpdateLockProxy) ReleaseUpdateLock(
 	ctx context.Context,
 	token binder.IBinder,

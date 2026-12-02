@@ -50,9 +50,9 @@ func (p *LayoutResultCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ILayoutResultCallback = (*LayoutResultCallbackProxy)(nil)
 
-// OnLayoutStarted calls onLayoutStarted on the remote Binder endpoint.
+// OnLayoutStarted invokes onLayoutStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnLayoutStarted on the ILayoutResultCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LayoutResultCallbackProxy) OnLayoutStarted(
 	ctx context.Context,
 	cancellation os.ICancellationSignal,
@@ -122,9 +122,9 @@ func (p *LayoutResultCallbackProxy) OnLayoutStarted(
 	return _err
 }
 
-// OnLayoutFinished calls onLayoutFinished on the remote Binder endpoint.
+// OnLayoutFinished invokes onLayoutFinished on the Binder endpoint without a service reply.
 //
-// Example: call OnLayoutFinished on the ILayoutResultCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LayoutResultCallbackProxy) OnLayoutFinished(
 	ctx context.Context,
 	info PrintDocumentInfo,
@@ -200,9 +200,9 @@ func (p *LayoutResultCallbackProxy) OnLayoutFinished(
 	return _err
 }
 
-// OnLayoutFailed calls onLayoutFailed on the remote Binder endpoint.
+// OnLayoutFailed invokes onLayoutFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnLayoutFailed on the ILayoutResultCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LayoutResultCallbackProxy) OnLayoutFailed(
 	ctx context.Context,
 	error_ string,
@@ -268,9 +268,9 @@ func (p *LayoutResultCallbackProxy) OnLayoutFailed(
 	return _err
 }
 
-// OnLayoutCanceled calls onLayoutCanceled on the remote Binder endpoint.
+// OnLayoutCanceled invokes onLayoutCanceled on the Binder endpoint without a service reply.
 //
-// Example: call OnLayoutCanceled on the ILayoutResultCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LayoutResultCallbackProxy) OnLayoutCanceled(
 	ctx context.Context,
 	sequence int32,

@@ -64,9 +64,9 @@ func (p *ImsRegistrationProxy) AsBinder() binder.IBinder {
 
 var _ IImsRegistration = (*ImsRegistrationProxy)(nil)
 
-// GetRegistrationTechnology calls getRegistrationTechnology on the remote Binder endpoint.
+// GetRegistrationTechnology invokes getRegistrationTechnology on the Binder endpoint and processes its reply.
 //
-// Example: call GetRegistrationTechnology on the IImsRegistration service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsRegistrationProxy) GetRegistrationTechnology(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -140,9 +140,9 @@ func (p *ImsRegistrationProxy) GetRegistrationTechnology(
 	return _result, nil
 }
 
-// AddRegistrationCallback calls addRegistrationCallback on the remote Binder endpoint.
+// AddRegistrationCallback invokes addRegistrationCallback on the Binder endpoint without a service reply.
 //
-// Example: call AddRegistrationCallback on the IImsRegistration service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationProxy) AddRegistrationCallback(
 	ctx context.Context,
 	c IImsRegistrationCallback,
@@ -208,9 +208,9 @@ func (p *ImsRegistrationProxy) AddRegistrationCallback(
 	return _err
 }
 
-// RemoveRegistrationCallback calls removeRegistrationCallback on the remote Binder endpoint.
+// RemoveRegistrationCallback invokes removeRegistrationCallback on the Binder endpoint without a service reply.
 //
-// Example: call RemoveRegistrationCallback on the IImsRegistration service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationProxy) RemoveRegistrationCallback(
 	ctx context.Context,
 	c IImsRegistrationCallback,
@@ -276,9 +276,9 @@ func (p *ImsRegistrationProxy) RemoveRegistrationCallback(
 	return _err
 }
 
-// AddEmergencyRegistrationCallback calls addEmergencyRegistrationCallback on the remote Binder endpoint.
+// AddEmergencyRegistrationCallback invokes addEmergencyRegistrationCallback on the Binder endpoint without a service reply.
 //
-// Example: call AddEmergencyRegistrationCallback on the IImsRegistration service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationProxy) AddEmergencyRegistrationCallback(
 	ctx context.Context,
 	c IImsRegistrationCallback,
@@ -344,9 +344,9 @@ func (p *ImsRegistrationProxy) AddEmergencyRegistrationCallback(
 	return _err
 }
 
-// RemoveEmergencyRegistrationCallback calls removeEmergencyRegistrationCallback on the remote Binder endpoint.
+// RemoveEmergencyRegistrationCallback invokes removeEmergencyRegistrationCallback on the Binder endpoint without a service reply.
 //
-// Example: call RemoveEmergencyRegistrationCallback on the IImsRegistration service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationProxy) RemoveEmergencyRegistrationCallback(
 	ctx context.Context,
 	c IImsRegistrationCallback,
@@ -412,9 +412,9 @@ func (p *ImsRegistrationProxy) RemoveEmergencyRegistrationCallback(
 	return _err
 }
 
-// TriggerFullNetworkRegistration calls triggerFullNetworkRegistration on the remote Binder endpoint.
+// TriggerFullNetworkRegistration invokes triggerFullNetworkRegistration on the Binder endpoint without a service reply.
 //
-// Example: call TriggerFullNetworkRegistration on the IImsRegistration service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationProxy) TriggerFullNetworkRegistration(
 	ctx context.Context,
 	sipCode int32,
@@ -480,9 +480,9 @@ func (p *ImsRegistrationProxy) TriggerFullNetworkRegistration(
 	return _err
 }
 
-// TriggerUpdateSipDelegateRegistration calls triggerUpdateSipDelegateRegistration on the remote Binder endpoint.
+// TriggerUpdateSipDelegateRegistration invokes triggerUpdateSipDelegateRegistration on the Binder endpoint without a service reply.
 //
-// Example: call TriggerUpdateSipDelegateRegistration on the IImsRegistration service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationProxy) TriggerUpdateSipDelegateRegistration(
 	ctx context.Context,
 ) (_err error) {
@@ -540,9 +540,9 @@ func (p *ImsRegistrationProxy) TriggerUpdateSipDelegateRegistration(
 	return _err
 }
 
-// TriggerSipDelegateDeregistration calls triggerSipDelegateDeregistration on the remote Binder endpoint.
+// TriggerSipDelegateDeregistration invokes triggerSipDelegateDeregistration on the Binder endpoint without a service reply.
 //
-// Example: call TriggerSipDelegateDeregistration on the IImsRegistration service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationProxy) TriggerSipDelegateDeregistration(
 	ctx context.Context,
 ) (_err error) {
@@ -600,9 +600,9 @@ func (p *ImsRegistrationProxy) TriggerSipDelegateDeregistration(
 	return _err
 }
 
-// TriggerDeregistration calls triggerDeregistration on the remote Binder endpoint.
+// TriggerDeregistration invokes triggerDeregistration on the Binder endpoint without a service reply.
 //
-// Example: call TriggerDeregistration on the IImsRegistration service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationProxy) TriggerDeregistration(
 	ctx context.Context,
 	reason int32,

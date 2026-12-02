@@ -67,9 +67,9 @@ func (p *VoldListenerProxy) AsBinder() binder.IBinder {
 
 var _ IVoldListener = (*VoldListenerProxy)(nil)
 
-// OnDiskCreated calls onDiskCreated on the remote Binder endpoint.
+// OnDiskCreated invokes onDiskCreated on the Binder endpoint without a service reply.
 //
-// Example: call OnDiskCreated on the IVoldListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoldListenerProxy) OnDiskCreated(
 	ctx context.Context,
 	diskId string,
@@ -135,9 +135,9 @@ func (p *VoldListenerProxy) OnDiskCreated(
 	return _err
 }
 
-// OnDiskScanned calls onDiskScanned on the remote Binder endpoint.
+// OnDiskScanned invokes onDiskScanned on the Binder endpoint without a service reply.
 //
-// Example: call OnDiskScanned on the IVoldListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoldListenerProxy) OnDiskScanned(
 	ctx context.Context,
 	diskId string,
@@ -199,9 +199,9 @@ func (p *VoldListenerProxy) OnDiskScanned(
 	return _err
 }
 
-// OnDiskMetadataChanged calls onDiskMetadataChanged on the remote Binder endpoint.
+// OnDiskMetadataChanged invokes onDiskMetadataChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnDiskMetadataChanged on the IVoldListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoldListenerProxy) OnDiskMetadataChanged(
 	ctx context.Context,
 	diskId string,
@@ -275,9 +275,9 @@ func (p *VoldListenerProxy) OnDiskMetadataChanged(
 	return _err
 }
 
-// OnDiskDestroyed calls onDiskDestroyed on the remote Binder endpoint.
+// OnDiskDestroyed invokes onDiskDestroyed on the Binder endpoint without a service reply.
 //
-// Example: call OnDiskDestroyed on the IVoldListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoldListenerProxy) OnDiskDestroyed(
 	ctx context.Context,
 	diskId string,
@@ -339,9 +339,9 @@ func (p *VoldListenerProxy) OnDiskDestroyed(
 	return _err
 }
 
-// OnVolumeCreated calls onVolumeCreated on the remote Binder endpoint.
+// OnVolumeCreated invokes onVolumeCreated on the Binder endpoint without a service reply.
 //
-// Example: call OnVolumeCreated on the IVoldListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoldListenerProxy) OnVolumeCreated(
 	ctx context.Context,
 	volId string,
@@ -419,9 +419,9 @@ func (p *VoldListenerProxy) OnVolumeCreated(
 	return _err
 }
 
-// OnVolumeStateChanged calls onVolumeStateChanged on the remote Binder endpoint.
+// OnVolumeStateChanged invokes onVolumeStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnVolumeStateChanged on the IVoldListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoldListenerProxy) OnVolumeStateChanged(
 	ctx context.Context,
 	volId string,
@@ -491,9 +491,9 @@ func (p *VoldListenerProxy) OnVolumeStateChanged(
 	return _err
 }
 
-// OnVolumeMetadataChanged calls onVolumeMetadataChanged on the remote Binder endpoint.
+// OnVolumeMetadataChanged invokes onVolumeMetadataChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnVolumeMetadataChanged on the IVoldListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoldListenerProxy) OnVolumeMetadataChanged(
 	ctx context.Context,
 	volId string,
@@ -567,9 +567,9 @@ func (p *VoldListenerProxy) OnVolumeMetadataChanged(
 	return _err
 }
 
-// OnVolumePathChanged calls onVolumePathChanged on the remote Binder endpoint.
+// OnVolumePathChanged invokes onVolumePathChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnVolumePathChanged on the IVoldListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoldListenerProxy) OnVolumePathChanged(
 	ctx context.Context,
 	volId string,
@@ -635,9 +635,9 @@ func (p *VoldListenerProxy) OnVolumePathChanged(
 	return _err
 }
 
-// OnVolumeInternalPathChanged calls onVolumeInternalPathChanged on the remote Binder endpoint.
+// OnVolumeInternalPathChanged invokes onVolumeInternalPathChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnVolumeInternalPathChanged on the IVoldListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoldListenerProxy) OnVolumeInternalPathChanged(
 	ctx context.Context,
 	volId string,
@@ -703,9 +703,9 @@ func (p *VoldListenerProxy) OnVolumeInternalPathChanged(
 	return _err
 }
 
-// OnVolumeDestroyed calls onVolumeDestroyed on the remote Binder endpoint.
+// OnVolumeDestroyed invokes onVolumeDestroyed on the Binder endpoint without a service reply.
 //
-// Example: call OnVolumeDestroyed on the IVoldListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoldListenerProxy) OnVolumeDestroyed(
 	ctx context.Context,
 	volId string,

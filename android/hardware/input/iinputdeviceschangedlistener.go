@@ -40,9 +40,9 @@ func (p *InputDevicesChangedListenerProxy) AsBinder() binder.IBinder {
 
 var _ IInputDevicesChangedListener = (*InputDevicesChangedListenerProxy)(nil)
 
-// OnInputDevicesChanged calls onInputDevicesChanged on the remote Binder endpoint.
+// OnInputDevicesChanged invokes onInputDevicesChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnInputDevicesChanged on the IInputDevicesChangedListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputDevicesChangedListenerProxy) OnInputDevicesChanged(
 	ctx context.Context,
 	deviceIdAndGeneration []int32,

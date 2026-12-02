@@ -43,9 +43,9 @@ func (p *DesktopTaskListenerProxy) AsBinder() binder.IBinder {
 
 var _ IDesktopTaskListener = (*DesktopTaskListenerProxy)(nil)
 
-// OnTasksVisibilityChanged calls onTasksVisibilityChanged on the remote Binder endpoint.
+// OnTasksVisibilityChanged invokes onTasksVisibilityChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTasksVisibilityChanged on the IDesktopTaskListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DesktopTaskListenerProxy) OnTasksVisibilityChanged(
 	ctx context.Context,
 	displayId int32,
@@ -111,9 +111,9 @@ func (p *DesktopTaskListenerProxy) OnTasksVisibilityChanged(
 	return _err
 }
 
-// OnStashedChanged calls onStashedChanged on the remote Binder endpoint.
+// OnStashedChanged invokes onStashedChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStashedChanged on the IDesktopTaskListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DesktopTaskListenerProxy) OnStashedChanged(
 	ctx context.Context,
 	displayId int32,

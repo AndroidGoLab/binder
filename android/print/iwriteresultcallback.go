@@ -50,9 +50,9 @@ func (p *WriteResultCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IWriteResultCallback = (*WriteResultCallbackProxy)(nil)
 
-// OnWriteStarted calls onWriteStarted on the remote Binder endpoint.
+// OnWriteStarted invokes onWriteStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnWriteStarted on the IWriteResultCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WriteResultCallbackProxy) OnWriteStarted(
 	ctx context.Context,
 	cancellation os.ICancellationSignal,
@@ -122,9 +122,9 @@ func (p *WriteResultCallbackProxy) OnWriteStarted(
 	return _err
 }
 
-// OnWriteFinished calls onWriteFinished on the remote Binder endpoint.
+// OnWriteFinished invokes onWriteFinished on the Binder endpoint without a service reply.
 //
-// Example: call OnWriteFinished on the IWriteResultCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WriteResultCallbackProxy) OnWriteFinished(
 	ctx context.Context,
 	pages []PageRange,
@@ -210,9 +210,9 @@ func (p *WriteResultCallbackProxy) OnWriteFinished(
 	return _err
 }
 
-// OnWriteFailed calls onWriteFailed on the remote Binder endpoint.
+// OnWriteFailed invokes onWriteFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnWriteFailed on the IWriteResultCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WriteResultCallbackProxy) OnWriteFailed(
 	ctx context.Context,
 	error_ string,
@@ -278,9 +278,9 @@ func (p *WriteResultCallbackProxy) OnWriteFailed(
 	return _err
 }
 
-// OnWriteCanceled calls onWriteCanceled on the remote Binder endpoint.
+// OnWriteCanceled invokes onWriteCanceled on the Binder endpoint without a service reply.
 //
-// Example: call OnWriteCanceled on the IWriteResultCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WriteResultCallbackProxy) OnWriteCanceled(
 	ctx context.Context,
 	sequence int32,

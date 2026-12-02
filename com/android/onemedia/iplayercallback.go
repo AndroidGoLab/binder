@@ -41,9 +41,9 @@ func (p *PlayerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IPlayerCallback = (*PlayerCallbackProxy)(nil)
 
-// OnSessionChanged calls onSessionChanged on the remote Binder endpoint.
+// OnSessionChanged invokes onSessionChanged on the Binder endpoint and processes its reply.
 //
-// Example: call OnSessionChanged on the IPlayerCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PlayerCallbackProxy) OnSessionChanged(
 	ctx context.Context,
 	session mediaSession.MediaSessionToken,

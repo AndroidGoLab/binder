@@ -44,9 +44,9 @@ func (p *RemoteLockscreenValidationCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteLockscreenValidationCallback = (*RemoteLockscreenValidationCallbackProxy)(nil)
 
-// OnSuccess calls onSuccess on the remote Binder endpoint.
+// OnSuccess invokes onSuccess on the Binder endpoint without a service reply.
 //
-// Example: call OnSuccess on the IRemoteLockscreenValidationCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteLockscreenValidationCallbackProxy) OnSuccess(
 	ctx context.Context,
 	result app.RemoteLockscreenValidationResult,
@@ -114,9 +114,9 @@ func (p *RemoteLockscreenValidationCallbackProxy) OnSuccess(
 	return _err
 }
 
-// OnFailure calls onFailure on the remote Binder endpoint.
+// OnFailure invokes onFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnFailure on the IRemoteLockscreenValidationCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteLockscreenValidationCallbackProxy) OnFailure(
 	ctx context.Context,
 	message string,

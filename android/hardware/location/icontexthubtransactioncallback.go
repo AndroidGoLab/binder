@@ -43,9 +43,9 @@ func (p *ContextHubTransactionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IContextHubTransactionCallback = (*ContextHubTransactionCallbackProxy)(nil)
 
-// OnQueryResponse calls onQueryResponse on the remote Binder endpoint.
+// OnQueryResponse invokes onQueryResponse on the Binder endpoint without a service reply.
 //
-// Example: call OnQueryResponse on the IContextHubTransactionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContextHubTransactionCallbackProxy) OnQueryResponse(
 	ctx context.Context,
 	result int32,
@@ -131,9 +131,9 @@ func (p *ContextHubTransactionCallbackProxy) OnQueryResponse(
 	return _err
 }
 
-// OnTransactionComplete calls onTransactionComplete on the remote Binder endpoint.
+// OnTransactionComplete invokes onTransactionComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnTransactionComplete on the IContextHubTransactionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContextHubTransactionCallbackProxy) OnTransactionComplete(
 	ctx context.Context,
 	result int32,

@@ -45,9 +45,9 @@ func (p *WallpaperServiceProxy) AsBinder() binder.IBinder {
 
 var _ IWallpaperService = (*WallpaperServiceProxy)(nil)
 
-// Attach calls attach on the remote Binder endpoint.
+// Attach invokes attach on the Binder endpoint without a service reply.
 //
-// Example: call Attach on the IWallpaperService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperServiceProxy) Attach(
 	ctx context.Context,
 	connection IWallpaperConnection,
@@ -165,9 +165,9 @@ func (p *WallpaperServiceProxy) Attach(
 	return _err
 }
 
-// Detach calls detach on the remote Binder endpoint.
+// Detach invokes detach on the Binder endpoint without a service reply.
 //
-// Example: call Detach on the IWallpaperService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperServiceProxy) Detach(
 	ctx context.Context,
 	windowToken binder.IBinder,

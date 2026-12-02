@@ -40,9 +40,9 @@ func (p *GarbageCollectCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGarbageCollectCallback = (*GarbageCollectCallbackProxy)(nil)
 
-// OnFinish calls onFinish on the remote Binder endpoint.
+// OnFinish invokes onFinish on the Binder endpoint without a service reply.
 //
-// Example: call OnFinish on the IGarbageCollectCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GarbageCollectCallbackProxy) OnFinish(
 	ctx context.Context,
 	result Result,

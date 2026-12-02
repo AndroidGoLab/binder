@@ -49,9 +49,9 @@ func (p *DescramblerProxy) AsBinder() binder.IBinder {
 
 var _ IDescrambler = (*DescramblerProxy)(nil)
 
-// Descramble calls descramble on the remote Binder endpoint.
+// Descramble invokes descramble on the Binder endpoint and processes its reply.
 //
-// Example: call Descramble on the IDescrambler service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DescramblerProxy) Descramble(
 	ctx context.Context,
 	scramblingControl ScramblingControl,
@@ -177,9 +177,9 @@ func (p *DescramblerProxy) Descramble(
 	return _result, nil
 }
 
-// Release calls release on the remote Binder endpoint.
+// Release invokes release on the Binder endpoint and processes its reply.
 //
-// Example: call Release on the IDescrambler service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DescramblerProxy) Release(
 	ctx context.Context,
 ) (_err error) {
@@ -248,9 +248,9 @@ func (p *DescramblerProxy) Release(
 	return nil
 }
 
-// RequiresSecureDecoderComponent calls requiresSecureDecoderComponent on the remote Binder endpoint.
+// RequiresSecureDecoderComponent invokes requiresSecureDecoderComponent on the Binder endpoint and processes its reply.
 //
-// Example: call RequiresSecureDecoderComponent on the IDescrambler service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DescramblerProxy) RequiresSecureDecoderComponent(
 	ctx context.Context,
 	mime string,
@@ -328,9 +328,9 @@ func (p *DescramblerProxy) RequiresSecureDecoderComponent(
 	return _result, nil
 }
 
-// SetMediaCasSession calls setMediaCasSession on the remote Binder endpoint.
+// SetMediaCasSession invokes setMediaCasSession on the Binder endpoint and processes its reply.
 //
-// Example: call SetMediaCasSession on the IDescrambler service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DescramblerProxy) SetMediaCasSession(
 	ctx context.Context,
 	sessionId []byte,

@@ -58,9 +58,9 @@ func (p *DistanceMeasurementProxy) AsBinder() binder.IBinder {
 
 var _ IDistanceMeasurement = (*DistanceMeasurementProxy)(nil)
 
-// GetSupportedDistanceMeasurementMethods calls getSupportedDistanceMeasurementMethods on the remote Binder endpoint.
+// GetSupportedDistanceMeasurementMethods invokes getSupportedDistanceMeasurementMethods on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedDistanceMeasurementMethods on the IDistanceMeasurement service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DistanceMeasurementProxy) GetSupportedDistanceMeasurementMethods(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -170,9 +170,9 @@ func (p *DistanceMeasurementProxy) GetSupportedDistanceMeasurementMethods(
 	return _result, nil
 }
 
-// StartDistanceMeasurement calls startDistanceMeasurement on the remote Binder endpoint.
+// StartDistanceMeasurement invokes startDistanceMeasurement on the Binder endpoint and processes its reply.
 //
-// Example: call StartDistanceMeasurement on the IDistanceMeasurement service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DistanceMeasurementProxy) StartDistanceMeasurement(
 	ctx context.Context,
 	uuid os.ParcelUuid,
@@ -287,9 +287,9 @@ func (p *DistanceMeasurementProxy) StartDistanceMeasurement(
 	return nil
 }
 
-// StopDistanceMeasurement calls stopDistanceMeasurement on the remote Binder endpoint.
+// StopDistanceMeasurement invokes stopDistanceMeasurement on the Binder endpoint and processes its reply.
 //
-// Example: call StopDistanceMeasurement on the IDistanceMeasurement service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DistanceMeasurementProxy) StopDistanceMeasurement(
 	ctx context.Context,
 	uuid os.ParcelUuid,
@@ -405,9 +405,9 @@ func (p *DistanceMeasurementProxy) StopDistanceMeasurement(
 	return _result, nil
 }
 
-// GetChannelSoundingMaxSupportedSecurityLevel calls getChannelSoundingMaxSupportedSecurityLevel on the remote Binder endpoint.
+// GetChannelSoundingMaxSupportedSecurityLevel invokes getChannelSoundingMaxSupportedSecurityLevel on the Binder endpoint and processes its reply.
 //
-// Example: call GetChannelSoundingMaxSupportedSecurityLevel on the IDistanceMeasurement service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DistanceMeasurementProxy) GetChannelSoundingMaxSupportedSecurityLevel(
 	ctx context.Context,
 	remoteDevice BluetoothDevice,
@@ -509,9 +509,9 @@ func (p *DistanceMeasurementProxy) GetChannelSoundingMaxSupportedSecurityLevel(
 	return _result, nil
 }
 
-// GetLocalChannelSoundingMaxSupportedSecurityLevel calls getLocalChannelSoundingMaxSupportedSecurityLevel on the remote Binder endpoint.
+// GetLocalChannelSoundingMaxSupportedSecurityLevel invokes getLocalChannelSoundingMaxSupportedSecurityLevel on the Binder endpoint and processes its reply.
 //
-// Example: call GetLocalChannelSoundingMaxSupportedSecurityLevel on the IDistanceMeasurement service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DistanceMeasurementProxy) GetLocalChannelSoundingMaxSupportedSecurityLevel(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -603,9 +603,9 @@ func (p *DistanceMeasurementProxy) GetLocalChannelSoundingMaxSupportedSecurityLe
 	return _result, nil
 }
 
-// GetChannelSoundingSupportedSecurityLevels calls getChannelSoundingSupportedSecurityLevels on the remote Binder endpoint.
+// GetChannelSoundingSupportedSecurityLevels invokes getChannelSoundingSupportedSecurityLevels on the Binder endpoint and processes its reply.
 //
-// Example: call GetChannelSoundingSupportedSecurityLevels on the IDistanceMeasurement service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DistanceMeasurementProxy) GetChannelSoundingSupportedSecurityLevels(
 	ctx context.Context,
 	attributionSource content.AttributionSource,

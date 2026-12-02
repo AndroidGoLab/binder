@@ -64,9 +64,9 @@ func (p *SapProxy) AsBinder() binder.IBinder {
 
 var _ ISap = (*SapProxy)(nil)
 
-// ApduReq calls apduReq on the remote Binder endpoint.
+// ApduReq invokes apduReq on the Binder endpoint without a service reply.
 //
-// Example: call ApduReq on the ISap service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SapProxy) ApduReq(
 	ctx context.Context,
 	serial int32,
@@ -144,9 +144,9 @@ func (p *SapProxy) ApduReq(
 	return _err
 }
 
-// ConnectReq calls connectReq on the remote Binder endpoint.
+// ConnectReq invokes connectReq on the Binder endpoint without a service reply.
 //
-// Example: call ConnectReq on the ISap service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SapProxy) ConnectReq(
 	ctx context.Context,
 	serial int32,
@@ -212,9 +212,9 @@ func (p *SapProxy) ConnectReq(
 	return _err
 }
 
-// DisconnectReq calls disconnectReq on the remote Binder endpoint.
+// DisconnectReq invokes disconnectReq on the Binder endpoint without a service reply.
 //
-// Example: call DisconnectReq on the ISap service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SapProxy) DisconnectReq(
 	ctx context.Context,
 	serial int32,
@@ -276,9 +276,9 @@ func (p *SapProxy) DisconnectReq(
 	return _err
 }
 
-// PowerReq calls powerReq on the remote Binder endpoint.
+// PowerReq invokes powerReq on the Binder endpoint without a service reply.
 //
-// Example: call PowerReq on the ISap service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SapProxy) PowerReq(
 	ctx context.Context,
 	serial int32,
@@ -344,9 +344,9 @@ func (p *SapProxy) PowerReq(
 	return _err
 }
 
-// ResetSimReq calls resetSimReq on the remote Binder endpoint.
+// ResetSimReq invokes resetSimReq on the Binder endpoint without a service reply.
 //
-// Example: call ResetSimReq on the ISap service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SapProxy) ResetSimReq(
 	ctx context.Context,
 	serial int32,
@@ -408,9 +408,9 @@ func (p *SapProxy) ResetSimReq(
 	return _err
 }
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint without a service reply.
 //
-// Example: call SetCallback on the ISap service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SapProxy) SetCallback(
 	ctx context.Context,
 	sapCallback ISapCallback,
@@ -476,9 +476,9 @@ func (p *SapProxy) SetCallback(
 	return _err
 }
 
-// SetTransferProtocolReq calls setTransferProtocolReq on the remote Binder endpoint.
+// SetTransferProtocolReq invokes setTransferProtocolReq on the Binder endpoint without a service reply.
 //
-// Example: call SetTransferProtocolReq on the ISap service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SapProxy) SetTransferProtocolReq(
 	ctx context.Context,
 	serial int32,
@@ -544,9 +544,9 @@ func (p *SapProxy) SetTransferProtocolReq(
 	return _err
 }
 
-// TransferAtrReq calls transferAtrReq on the remote Binder endpoint.
+// TransferAtrReq invokes transferAtrReq on the Binder endpoint without a service reply.
 //
-// Example: call TransferAtrReq on the ISap service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SapProxy) TransferAtrReq(
 	ctx context.Context,
 	serial int32,
@@ -608,9 +608,9 @@ func (p *SapProxy) TransferAtrReq(
 	return _err
 }
 
-// TransferCardReaderStatusReq calls transferCardReaderStatusReq on the remote Binder endpoint.
+// TransferCardReaderStatusReq invokes transferCardReaderStatusReq on the Binder endpoint without a service reply.
 //
-// Example: call TransferCardReaderStatusReq on the ISap service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SapProxy) TransferCardReaderStatusReq(
 	ctx context.Context,
 	serial int32,

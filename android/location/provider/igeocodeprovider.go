@@ -43,9 +43,9 @@ func (p *GeocodeProviderProxy) AsBinder() binder.IBinder {
 
 var _ IGeocodeProvider = (*GeocodeProviderProxy)(nil)
 
-// ForwardGeocode calls forwardGeocode on the remote Binder endpoint.
+// ForwardGeocode invokes forwardGeocode on the Binder endpoint without a service reply.
 //
-// Example: call ForwardGeocode on the IGeocodeProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GeocodeProviderProxy) ForwardGeocode(
 	ctx context.Context,
 	request ForwardGeocodeRequest,
@@ -121,9 +121,9 @@ func (p *GeocodeProviderProxy) ForwardGeocode(
 	return _err
 }
 
-// ReverseGeocode calls reverseGeocode on the remote Binder endpoint.
+// ReverseGeocode invokes reverseGeocode on the Binder endpoint without a service reply.
 //
-// Example: call ReverseGeocode on the IGeocodeProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GeocodeProviderProxy) ReverseGeocode(
 	ctx context.Context,
 	request ReverseGeocodeRequest,

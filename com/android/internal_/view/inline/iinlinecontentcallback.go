@@ -47,9 +47,9 @@ func (p *InlineContentCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IInlineContentCallback = (*InlineContentCallbackProxy)(nil)
 
-// OnContent calls onContent on the remote Binder endpoint.
+// OnContent invokes onContent on the Binder endpoint without a service reply.
 //
-// Example: call OnContent on the IInlineContentCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineContentCallbackProxy) OnContent(
 	ctx context.Context,
 	content view.SurfaceControlViewHostSurfacePackage,
@@ -125,9 +125,9 @@ func (p *InlineContentCallbackProxy) OnContent(
 	return _err
 }
 
-// OnClick calls onClick on the remote Binder endpoint.
+// OnClick invokes onClick on the Binder endpoint without a service reply.
 //
-// Example: call OnClick on the IInlineContentCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineContentCallbackProxy) OnClick(
 	ctx context.Context,
 ) (_err error) {
@@ -185,9 +185,9 @@ func (p *InlineContentCallbackProxy) OnClick(
 	return _err
 }
 
-// OnLongClick calls onLongClick on the remote Binder endpoint.
+// OnLongClick invokes onLongClick on the Binder endpoint without a service reply.
 //
-// Example: call OnLongClick on the IInlineContentCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineContentCallbackProxy) OnLongClick(
 	ctx context.Context,
 ) (_err error) {

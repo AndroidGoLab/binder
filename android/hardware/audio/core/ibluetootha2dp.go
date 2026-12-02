@@ -49,9 +49,9 @@ func (p *BluetoothA2dpProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothA2dp = (*BluetoothA2dpProxy)(nil)
 
-// IsEnabled calls isEnabled on the remote Binder endpoint.
+// IsEnabled invokes isEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsEnabled on the IBluetoothA2dp service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothA2dpProxy) IsEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -125,9 +125,9 @@ func (p *BluetoothA2dpProxy) IsEnabled(
 	return _result, nil
 }
 
-// SetEnabled calls setEnabled on the remote Binder endpoint.
+// SetEnabled invokes setEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetEnabled on the IBluetoothA2dp service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothA2dpProxy) SetEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -200,9 +200,9 @@ func (p *BluetoothA2dpProxy) SetEnabled(
 	return nil
 }
 
-// SupportsOffloadReconfiguration calls supportsOffloadReconfiguration on the remote Binder endpoint.
+// SupportsOffloadReconfiguration invokes supportsOffloadReconfiguration on the Binder endpoint and processes its reply.
 //
-// Example: call SupportsOffloadReconfiguration on the IBluetoothA2dp service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothA2dpProxy) SupportsOffloadReconfiguration(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -276,9 +276,9 @@ func (p *BluetoothA2dpProxy) SupportsOffloadReconfiguration(
 	return _result, nil
 }
 
-// ReconfigureOffload calls reconfigureOffload on the remote Binder endpoint.
+// ReconfigureOffload invokes reconfigureOffload on the Binder endpoint and processes its reply.
 //
-// Example: call ReconfigureOffload on the IBluetoothA2dp service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothA2dpProxy) ReconfigureOffload(
 	ctx context.Context,
 	parameters []VendorParameter,

@@ -54,9 +54,9 @@ func (p *OnDeviceTrustedInferenceServiceProxy) AsBinder() binder.IBinder {
 
 var _ IOnDeviceTrustedInferenceService = (*OnDeviceTrustedInferenceServiceProxy)(nil)
 
-// RegisterRemoteStorageService calls registerRemoteStorageService on the remote Binder endpoint.
+// RegisterRemoteStorageService invokes registerRemoteStorageService on the Binder endpoint without a service reply.
 //
-// Example: call RegisterRemoteStorageService on the IOnDeviceTrustedInferenceService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnDeviceTrustedInferenceServiceProxy) RegisterRemoteStorageService(
 	ctx context.Context,
 	storageService IRemoteStorageService,
@@ -122,9 +122,9 @@ func (p *OnDeviceTrustedInferenceServiceProxy) RegisterRemoteStorageService(
 	return _err
 }
 
-// RequestTokenCount calls requestTokenCount on the remote Binder endpoint.
+// RequestTokenCount invokes requestTokenCount on the Binder endpoint without a service reply.
 //
-// Example: call RequestTokenCount on the IOnDeviceTrustedInferenceService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnDeviceTrustedInferenceServiceProxy) RequestTokenCount(
 	ctx context.Context,
 	feature appOndeviceintelligence.Feature,
@@ -218,9 +218,9 @@ func (p *OnDeviceTrustedInferenceServiceProxy) RequestTokenCount(
 	return _err
 }
 
-// ProcessRequest calls processRequest on the remote Binder endpoint.
+// ProcessRequest invokes processRequest on the Binder endpoint without a service reply.
 //
-// Example: call ProcessRequest on the IOnDeviceTrustedInferenceService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnDeviceTrustedInferenceServiceProxy) ProcessRequest(
 	ctx context.Context,
 	feature appOndeviceintelligence.Feature,
@@ -326,9 +326,9 @@ func (p *OnDeviceTrustedInferenceServiceProxy) ProcessRequest(
 	return _err
 }
 
-// ProcessRequestStreaming calls processRequestStreaming on the remote Binder endpoint.
+// ProcessRequestStreaming invokes processRequestStreaming on the Binder endpoint without a service reply.
 //
-// Example: call ProcessRequestStreaming on the IOnDeviceTrustedInferenceService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnDeviceTrustedInferenceServiceProxy) ProcessRequestStreaming(
 	ctx context.Context,
 	feature appOndeviceintelligence.Feature,
@@ -434,9 +434,9 @@ func (p *OnDeviceTrustedInferenceServiceProxy) ProcessRequestStreaming(
 	return _err
 }
 
-// UpdateProcessingState calls updateProcessingState on the remote Binder endpoint.
+// UpdateProcessingState invokes updateProcessingState on the Binder endpoint without a service reply.
 //
-// Example: call UpdateProcessingState on the IOnDeviceTrustedInferenceService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnDeviceTrustedInferenceServiceProxy) UpdateProcessingState(
 	ctx context.Context,
 	processingState os.Bundle,

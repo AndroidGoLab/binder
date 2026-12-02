@@ -40,9 +40,9 @@ func (p *StickyModifierStateListenerProxy) AsBinder() binder.IBinder {
 
 var _ IStickyModifierStateListener = (*StickyModifierStateListenerProxy)(nil)
 
-// OnStickyModifierStateChanged calls onStickyModifierStateChanged on the remote Binder endpoint.
+// OnStickyModifierStateChanged invokes onStickyModifierStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStickyModifierStateChanged on the IStickyModifierStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StickyModifierStateListenerProxy) OnStickyModifierStateChanged(
 	ctx context.Context,
 	modifierState int32,

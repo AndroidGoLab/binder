@@ -43,9 +43,9 @@ func (p *GetAvailableMemoryInBytesCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGetAvailableMemoryInBytesCallback = (*GetAvailableMemoryInBytesCallbackProxy)(nil)
 
-// OnSuccess calls onSuccess on the remote Binder endpoint.
+// OnSuccess invokes onSuccess on the Binder endpoint without a service reply.
 //
-// Example: call OnSuccess on the IGetAvailableMemoryInBytesCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GetAvailableMemoryInBytesCallbackProxy) OnSuccess(
 	ctx context.Context,
 	availableMemoryInBytes int64,
@@ -107,9 +107,9 @@ func (p *GetAvailableMemoryInBytesCallbackProxy) OnSuccess(
 	return _err
 }
 
-// OnUnsupportedOperationException calls onUnsupportedOperationException on the remote Binder endpoint.
+// OnUnsupportedOperationException invokes onUnsupportedOperationException on the Binder endpoint without a service reply.
 //
-// Example: call OnUnsupportedOperationException on the IGetAvailableMemoryInBytesCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GetAvailableMemoryInBytesCallbackProxy) OnUnsupportedOperationException(
 	ctx context.Context,
 	message string,

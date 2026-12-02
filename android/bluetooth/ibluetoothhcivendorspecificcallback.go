@@ -46,9 +46,9 @@ func (p *BluetoothHciVendorSpecificCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothHciVendorSpecificCallback = (*BluetoothHciVendorSpecificCallbackProxy)(nil)
 
-// OnCommandStatus calls onCommandStatus on the remote Binder endpoint.
+// OnCommandStatus invokes onCommandStatus on the Binder endpoint without a service reply.
 //
-// Example: call OnCommandStatus on the IBluetoothHciVendorSpecificCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothHciVendorSpecificCallbackProxy) OnCommandStatus(
 	ctx context.Context,
 	ocf int32,
@@ -114,9 +114,9 @@ func (p *BluetoothHciVendorSpecificCallbackProxy) OnCommandStatus(
 	return _err
 }
 
-// OnCommandComplete calls onCommandComplete on the remote Binder endpoint.
+// OnCommandComplete invokes onCommandComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnCommandComplete on the IBluetoothHciVendorSpecificCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothHciVendorSpecificCallbackProxy) OnCommandComplete(
 	ctx context.Context,
 	ocf int32,
@@ -182,9 +182,9 @@ func (p *BluetoothHciVendorSpecificCallbackProxy) OnCommandComplete(
 	return _err
 }
 
-// OnEvent calls onEvent on the remote Binder endpoint.
+// OnEvent invokes onEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnEvent on the IBluetoothHciVendorSpecificCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothHciVendorSpecificCallbackProxy) OnEvent(
 	ctx context.Context,
 	code int32,

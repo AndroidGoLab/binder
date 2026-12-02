@@ -40,9 +40,9 @@ func (p *WallpaperVisibilityListenerProxy) AsBinder() binder.IBinder {
 
 var _ IWallpaperVisibilityListener = (*WallpaperVisibilityListenerProxy)(nil)
 
-// OnWallpaperVisibilityChanged calls onWallpaperVisibilityChanged on the remote Binder endpoint.
+// OnWallpaperVisibilityChanged invokes onWallpaperVisibilityChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnWallpaperVisibilityChanged on the IWallpaperVisibilityListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperVisibilityListenerProxy) OnWallpaperVisibilityChanged(
 	ctx context.Context,
 	visible bool,

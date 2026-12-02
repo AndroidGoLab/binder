@@ -113,9 +113,9 @@ func (p *SessionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISessionCallback = (*SessionCallbackProxy)(nil)
 
-// OnCommand calls onCommand on the remote Binder endpoint.
+// OnCommand invokes onCommand on the Binder endpoint without a service reply.
 //
-// Example: call OnCommand on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnCommand(
 	ctx context.Context,
 	packageName string,
@@ -209,9 +209,9 @@ func (p *SessionCallbackProxy) OnCommand(
 	return _err
 }
 
-// OnMediaButton calls onMediaButton on the remote Binder endpoint.
+// OnMediaButton invokes onMediaButton on the Binder endpoint without a service reply.
 //
-// Example: call OnMediaButton on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnMediaButton(
 	ctx context.Context,
 	packageName string,
@@ -305,9 +305,9 @@ func (p *SessionCallbackProxy) OnMediaButton(
 	return _err
 }
 
-// OnMediaButtonFromController calls onMediaButtonFromController on the remote Binder endpoint.
+// OnMediaButtonFromController invokes onMediaButtonFromController on the Binder endpoint without a service reply.
 //
-// Example: call OnMediaButtonFromController on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnMediaButtonFromController(
 	ctx context.Context,
 	packageName string,
@@ -387,9 +387,9 @@ func (p *SessionCallbackProxy) OnMediaButtonFromController(
 	return _err
 }
 
-// OnPrepare calls onPrepare on the remote Binder endpoint.
+// OnPrepare invokes onPrepare on the Binder endpoint without a service reply.
 //
-// Example: call OnPrepare on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnPrepare(
 	ctx context.Context,
 	packageName string,
@@ -459,9 +459,9 @@ func (p *SessionCallbackProxy) OnPrepare(
 	return _err
 }
 
-// OnPrepareFromMediaId calls onPrepareFromMediaId on the remote Binder endpoint.
+// OnPrepareFromMediaId invokes onPrepareFromMediaId on the Binder endpoint without a service reply.
 //
-// Example: call OnPrepareFromMediaId on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnPrepareFromMediaId(
 	ctx context.Context,
 	packageName string,
@@ -545,9 +545,9 @@ func (p *SessionCallbackProxy) OnPrepareFromMediaId(
 	return _err
 }
 
-// OnPrepareFromSearch calls onPrepareFromSearch on the remote Binder endpoint.
+// OnPrepareFromSearch invokes onPrepareFromSearch on the Binder endpoint without a service reply.
 //
-// Example: call OnPrepareFromSearch on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnPrepareFromSearch(
 	ctx context.Context,
 	packageName string,
@@ -631,9 +631,9 @@ func (p *SessionCallbackProxy) OnPrepareFromSearch(
 	return _err
 }
 
-// OnPrepareFromUri calls onPrepareFromUri on the remote Binder endpoint.
+// OnPrepareFromUri invokes onPrepareFromUri on the Binder endpoint without a service reply.
 //
-// Example: call OnPrepareFromUri on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnPrepareFromUri(
 	ctx context.Context,
 	packageName string,
@@ -723,9 +723,9 @@ func (p *SessionCallbackProxy) OnPrepareFromUri(
 	return _err
 }
 
-// OnPlay calls onPlay on the remote Binder endpoint.
+// OnPlay invokes onPlay on the Binder endpoint without a service reply.
 //
-// Example: call OnPlay on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnPlay(
 	ctx context.Context,
 	packageName string,
@@ -795,9 +795,9 @@ func (p *SessionCallbackProxy) OnPlay(
 	return _err
 }
 
-// OnPlayFromMediaId calls onPlayFromMediaId on the remote Binder endpoint.
+// OnPlayFromMediaId invokes onPlayFromMediaId on the Binder endpoint without a service reply.
 //
-// Example: call OnPlayFromMediaId on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnPlayFromMediaId(
 	ctx context.Context,
 	packageName string,
@@ -881,9 +881,9 @@ func (p *SessionCallbackProxy) OnPlayFromMediaId(
 	return _err
 }
 
-// OnPlayFromSearch calls onPlayFromSearch on the remote Binder endpoint.
+// OnPlayFromSearch invokes onPlayFromSearch on the Binder endpoint without a service reply.
 //
-// Example: call OnPlayFromSearch on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnPlayFromSearch(
 	ctx context.Context,
 	packageName string,
@@ -967,9 +967,9 @@ func (p *SessionCallbackProxy) OnPlayFromSearch(
 	return _err
 }
 
-// OnPlayFromUri calls onPlayFromUri on the remote Binder endpoint.
+// OnPlayFromUri invokes onPlayFromUri on the Binder endpoint without a service reply.
 //
-// Example: call OnPlayFromUri on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnPlayFromUri(
 	ctx context.Context,
 	packageName string,
@@ -1059,9 +1059,9 @@ func (p *SessionCallbackProxy) OnPlayFromUri(
 	return _err
 }
 
-// OnSkipToTrack calls onSkipToTrack on the remote Binder endpoint.
+// OnSkipToTrack invokes onSkipToTrack on the Binder endpoint without a service reply.
 //
-// Example: call OnSkipToTrack on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnSkipToTrack(
 	ctx context.Context,
 	packageName string,
@@ -1135,9 +1135,9 @@ func (p *SessionCallbackProxy) OnSkipToTrack(
 	return _err
 }
 
-// OnPause calls onPause on the remote Binder endpoint.
+// OnPause invokes onPause on the Binder endpoint without a service reply.
 //
-// Example: call OnPause on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnPause(
 	ctx context.Context,
 	packageName string,
@@ -1207,9 +1207,9 @@ func (p *SessionCallbackProxy) OnPause(
 	return _err
 }
 
-// OnStop calls onStop on the remote Binder endpoint.
+// OnStop invokes onStop on the Binder endpoint without a service reply.
 //
-// Example: call OnStop on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnStop(
 	ctx context.Context,
 	packageName string,
@@ -1279,9 +1279,9 @@ func (p *SessionCallbackProxy) OnStop(
 	return _err
 }
 
-// OnNext calls onNext on the remote Binder endpoint.
+// OnNext invokes onNext on the Binder endpoint without a service reply.
 //
-// Example: call OnNext on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnNext(
 	ctx context.Context,
 	packageName string,
@@ -1351,9 +1351,9 @@ func (p *SessionCallbackProxy) OnNext(
 	return _err
 }
 
-// OnPrevious calls onPrevious on the remote Binder endpoint.
+// OnPrevious invokes onPrevious on the Binder endpoint without a service reply.
 //
-// Example: call OnPrevious on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnPrevious(
 	ctx context.Context,
 	packageName string,
@@ -1423,9 +1423,9 @@ func (p *SessionCallbackProxy) OnPrevious(
 	return _err
 }
 
-// OnFastForward calls onFastForward on the remote Binder endpoint.
+// OnFastForward invokes onFastForward on the Binder endpoint without a service reply.
 //
-// Example: call OnFastForward on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnFastForward(
 	ctx context.Context,
 	packageName string,
@@ -1495,9 +1495,9 @@ func (p *SessionCallbackProxy) OnFastForward(
 	return _err
 }
 
-// OnRewind calls onRewind on the remote Binder endpoint.
+// OnRewind invokes onRewind on the Binder endpoint without a service reply.
 //
-// Example: call OnRewind on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnRewind(
 	ctx context.Context,
 	packageName string,
@@ -1567,9 +1567,9 @@ func (p *SessionCallbackProxy) OnRewind(
 	return _err
 }
 
-// OnSeekTo calls onSeekTo on the remote Binder endpoint.
+// OnSeekTo invokes onSeekTo on the Binder endpoint without a service reply.
 //
-// Example: call OnSeekTo on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnSeekTo(
 	ctx context.Context,
 	packageName string,
@@ -1643,9 +1643,9 @@ func (p *SessionCallbackProxy) OnSeekTo(
 	return _err
 }
 
-// OnRate calls onRate on the remote Binder endpoint.
+// OnRate invokes onRate on the Binder endpoint without a service reply.
 //
-// Example: call OnRate on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnRate(
 	ctx context.Context,
 	packageName string,
@@ -1725,9 +1725,9 @@ func (p *SessionCallbackProxy) OnRate(
 	return _err
 }
 
-// OnSetPlaybackSpeed calls onSetPlaybackSpeed on the remote Binder endpoint.
+// OnSetPlaybackSpeed invokes onSetPlaybackSpeed on the Binder endpoint without a service reply.
 //
-// Example: call OnSetPlaybackSpeed on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnSetPlaybackSpeed(
 	ctx context.Context,
 	packageName string,
@@ -1801,9 +1801,9 @@ func (p *SessionCallbackProxy) OnSetPlaybackSpeed(
 	return _err
 }
 
-// OnCustomAction calls onCustomAction on the remote Binder endpoint.
+// OnCustomAction invokes onCustomAction on the Binder endpoint without a service reply.
 //
-// Example: call OnCustomAction on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnCustomAction(
 	ctx context.Context,
 	packageName string,
@@ -1887,9 +1887,9 @@ func (p *SessionCallbackProxy) OnCustomAction(
 	return _err
 }
 
-// OnAdjustVolume calls onAdjustVolume on the remote Binder endpoint.
+// OnAdjustVolume invokes onAdjustVolume on the Binder endpoint without a service reply.
 //
-// Example: call OnAdjustVolume on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnAdjustVolume(
 	ctx context.Context,
 	packageName string,
@@ -1963,9 +1963,9 @@ func (p *SessionCallbackProxy) OnAdjustVolume(
 	return _err
 }
 
-// OnSetVolumeTo calls onSetVolumeTo on the remote Binder endpoint.
+// OnSetVolumeTo invokes onSetVolumeTo on the Binder endpoint without a service reply.
 //
-// Example: call OnSetVolumeTo on the ISessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionCallbackProxy) OnSetVolumeTo(
 	ctx context.Context,
 	packageName string,

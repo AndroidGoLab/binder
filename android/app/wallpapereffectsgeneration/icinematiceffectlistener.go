@@ -40,9 +40,9 @@ func (p *CinematicEffectListenerProxy) AsBinder() binder.IBinder {
 
 var _ ICinematicEffectListener = (*CinematicEffectListenerProxy)(nil)
 
-// OnCinematicEffectGenerated calls onCinematicEffectGenerated on the remote Binder endpoint.
+// OnCinematicEffectGenerated invokes onCinematicEffectGenerated on the Binder endpoint without a service reply.
 //
-// Example: call OnCinematicEffectGenerated on the ICinematicEffectListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CinematicEffectListenerProxy) OnCinematicEffectGenerated(
 	ctx context.Context,
 	response CinematicEffectResponse,

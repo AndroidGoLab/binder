@@ -90,9 +90,9 @@ func (p *InCallServiceProxy) AsBinder() binder.IBinder {
 
 var _ IInCallService = (*InCallServiceProxy)(nil)
 
-// SetInCallAdapter calls setInCallAdapter on the remote Binder endpoint.
+// SetInCallAdapter invokes setInCallAdapter on the Binder endpoint without a service reply.
 //
-// Example: call SetInCallAdapter on the IInCallService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallServiceProxy) SetInCallAdapter(
 	ctx context.Context,
 	inCallAdapter IInCallAdapter,
@@ -158,9 +158,9 @@ func (p *InCallServiceProxy) SetInCallAdapter(
 	return _err
 }
 
-// AddCall calls addCall on the remote Binder endpoint.
+// AddCall invokes addCall on the Binder endpoint without a service reply.
 //
-// Example: call AddCall on the IInCallService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallServiceProxy) AddCall(
 	ctx context.Context,
 	call androidTelecom.ParcelableCall,
@@ -228,9 +228,9 @@ func (p *InCallServiceProxy) AddCall(
 	return _err
 }
 
-// UpdateCall calls updateCall on the remote Binder endpoint.
+// UpdateCall invokes updateCall on the Binder endpoint without a service reply.
 //
-// Example: call UpdateCall on the IInCallService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallServiceProxy) UpdateCall(
 	ctx context.Context,
 	call androidTelecom.ParcelableCall,
@@ -298,9 +298,9 @@ func (p *InCallServiceProxy) UpdateCall(
 	return _err
 }
 
-// SetPostDial calls setPostDial on the remote Binder endpoint.
+// SetPostDial invokes setPostDial on the Binder endpoint without a service reply.
 //
-// Example: call SetPostDial on the IInCallService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallServiceProxy) SetPostDial(
 	ctx context.Context,
 	callId string,
@@ -366,9 +366,9 @@ func (p *InCallServiceProxy) SetPostDial(
 	return _err
 }
 
-// SetPostDialWait calls setPostDialWait on the remote Binder endpoint.
+// SetPostDialWait invokes setPostDialWait on the Binder endpoint without a service reply.
 //
-// Example: call SetPostDialWait on the IInCallService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallServiceProxy) SetPostDialWait(
 	ctx context.Context,
 	callId string,
@@ -434,9 +434,9 @@ func (p *InCallServiceProxy) SetPostDialWait(
 	return _err
 }
 
-// OnCallAudioStateChanged calls onCallAudioStateChanged on the remote Binder endpoint.
+// OnCallAudioStateChanged invokes onCallAudioStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCallAudioStateChanged on the IInCallService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallServiceProxy) OnCallAudioStateChanged(
 	ctx context.Context,
 	callAudioState androidTelecom.CallAudioState,
@@ -504,9 +504,9 @@ func (p *InCallServiceProxy) OnCallAudioStateChanged(
 	return _err
 }
 
-// OnCallEndpointChanged calls onCallEndpointChanged on the remote Binder endpoint.
+// OnCallEndpointChanged invokes onCallEndpointChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCallEndpointChanged on the IInCallService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallServiceProxy) OnCallEndpointChanged(
 	ctx context.Context,
 	callEndpoint androidTelecom.CallEndpoint,
@@ -574,9 +574,9 @@ func (p *InCallServiceProxy) OnCallEndpointChanged(
 	return _err
 }
 
-// OnAvailableCallEndpointsChanged calls onAvailableCallEndpointsChanged on the remote Binder endpoint.
+// OnAvailableCallEndpointsChanged invokes onAvailableCallEndpointsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnAvailableCallEndpointsChanged on the IInCallService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallServiceProxy) OnAvailableCallEndpointsChanged(
 	ctx context.Context,
 	availableCallEndpoints []androidTelecom.CallEndpoint,
@@ -658,9 +658,9 @@ func (p *InCallServiceProxy) OnAvailableCallEndpointsChanged(
 	return _err
 }
 
-// OnMuteStateChanged calls onMuteStateChanged on the remote Binder endpoint.
+// OnMuteStateChanged invokes onMuteStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnMuteStateChanged on the IInCallService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallServiceProxy) OnMuteStateChanged(
 	ctx context.Context,
 	isMuted bool,
@@ -722,9 +722,9 @@ func (p *InCallServiceProxy) OnMuteStateChanged(
 	return _err
 }
 
-// BringToForeground calls bringToForeground on the remote Binder endpoint.
+// BringToForeground invokes bringToForeground on the Binder endpoint without a service reply.
 //
-// Example: call BringToForeground on the IInCallService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallServiceProxy) BringToForeground(
 	ctx context.Context,
 	showDialpad bool,
@@ -786,9 +786,9 @@ func (p *InCallServiceProxy) BringToForeground(
 	return _err
 }
 
-// OnCanAddCallChanged calls onCanAddCallChanged on the remote Binder endpoint.
+// OnCanAddCallChanged invokes onCanAddCallChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCanAddCallChanged on the IInCallService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallServiceProxy) OnCanAddCallChanged(
 	ctx context.Context,
 	canAddCall bool,
@@ -850,9 +850,9 @@ func (p *InCallServiceProxy) OnCanAddCallChanged(
 	return _err
 }
 
-// SilenceRinger calls silenceRinger on the remote Binder endpoint.
+// SilenceRinger invokes silenceRinger on the Binder endpoint without a service reply.
 //
-// Example: call SilenceRinger on the IInCallService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallServiceProxy) SilenceRinger(
 	ctx context.Context,
 ) (_err error) {
@@ -910,9 +910,9 @@ func (p *InCallServiceProxy) SilenceRinger(
 	return _err
 }
 
-// OnConnectionEvent calls onConnectionEvent on the remote Binder endpoint.
+// OnConnectionEvent invokes onConnectionEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnConnectionEvent on the IInCallService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallServiceProxy) OnConnectionEvent(
 	ctx context.Context,
 	callId string,
@@ -988,9 +988,9 @@ func (p *InCallServiceProxy) OnConnectionEvent(
 	return _err
 }
 
-// OnRttUpgradeRequest calls onRttUpgradeRequest on the remote Binder endpoint.
+// OnRttUpgradeRequest invokes onRttUpgradeRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnRttUpgradeRequest on the IInCallService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallServiceProxy) OnRttUpgradeRequest(
 	ctx context.Context,
 	callId string,
@@ -1056,9 +1056,9 @@ func (p *InCallServiceProxy) OnRttUpgradeRequest(
 	return _err
 }
 
-// OnRttInitiationFailure calls onRttInitiationFailure on the remote Binder endpoint.
+// OnRttInitiationFailure invokes onRttInitiationFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnRttInitiationFailure on the IInCallService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallServiceProxy) OnRttInitiationFailure(
 	ctx context.Context,
 	callId string,
@@ -1124,9 +1124,9 @@ func (p *InCallServiceProxy) OnRttInitiationFailure(
 	return _err
 }
 
-// OnHandoverFailed calls onHandoverFailed on the remote Binder endpoint.
+// OnHandoverFailed invokes onHandoverFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnHandoverFailed on the IInCallService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallServiceProxy) OnHandoverFailed(
 	ctx context.Context,
 	callId string,
@@ -1192,9 +1192,9 @@ func (p *InCallServiceProxy) OnHandoverFailed(
 	return _err
 }
 
-// OnHandoverComplete calls onHandoverComplete on the remote Binder endpoint.
+// OnHandoverComplete invokes onHandoverComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnHandoverComplete on the IInCallService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallServiceProxy) OnHandoverComplete(
 	ctx context.Context,
 	callId string,

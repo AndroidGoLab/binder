@@ -53,9 +53,9 @@ func (p *RecognitionServiceProxy) AsBinder() binder.IBinder {
 
 var _ IRecognitionService = (*RecognitionServiceProxy)(nil)
 
-// StartListening calls startListening on the remote Binder endpoint.
+// StartListening invokes startListening on the Binder endpoint without a service reply.
 //
-// Example: call StartListening on the IRecognitionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionServiceProxy) StartListening(
 	ctx context.Context,
 	recognizerIntent content.Intent,
@@ -141,9 +141,9 @@ func (p *RecognitionServiceProxy) StartListening(
 	return _err
 }
 
-// StopListening calls stopListening on the remote Binder endpoint.
+// StopListening invokes stopListening on the Binder endpoint without a service reply.
 //
-// Example: call StopListening on the IRecognitionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionServiceProxy) StopListening(
 	ctx context.Context,
 	listener IRecognitionListener,
@@ -209,9 +209,9 @@ func (p *RecognitionServiceProxy) StopListening(
 	return _err
 }
 
-// Cancel calls cancel on the remote Binder endpoint.
+// Cancel invokes cancel on the Binder endpoint without a service reply.
 //
-// Example: call Cancel on the IRecognitionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionServiceProxy) Cancel(
 	ctx context.Context,
 	listener IRecognitionListener,
@@ -281,9 +281,9 @@ func (p *RecognitionServiceProxy) Cancel(
 	return _err
 }
 
-// CheckRecognitionSupport calls checkRecognitionSupport on the remote Binder endpoint.
+// CheckRecognitionSupport invokes checkRecognitionSupport on the Binder endpoint without a service reply.
 //
-// Example: call CheckRecognitionSupport on the IRecognitionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionServiceProxy) CheckRecognitionSupport(
 	ctx context.Context,
 	recognizerIntent content.Intent,
@@ -369,9 +369,9 @@ func (p *RecognitionServiceProxy) CheckRecognitionSupport(
 	return _err
 }
 
-// TriggerModelDownload calls triggerModelDownload on the remote Binder endpoint.
+// TriggerModelDownload invokes triggerModelDownload on the Binder endpoint without a service reply.
 //
-// Example: call TriggerModelDownload on the IRecognitionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionServiceProxy) TriggerModelDownload(
 	ctx context.Context,
 	recognizerIntent content.Intent,

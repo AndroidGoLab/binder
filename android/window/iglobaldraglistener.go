@@ -45,9 +45,9 @@ func (p *GlobalDragListenerProxy) AsBinder() binder.IBinder {
 
 var _ IGlobalDragListener = (*GlobalDragListenerProxy)(nil)
 
-// OnCrossWindowDrop calls onCrossWindowDrop on the remote Binder endpoint.
+// OnCrossWindowDrop invokes onCrossWindowDrop on the Binder endpoint without a service reply.
 //
-// Example: call OnCrossWindowDrop on the IGlobalDragListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GlobalDragListenerProxy) OnCrossWindowDrop(
 	ctx context.Context,
 	taskInfo types.ActivityManagerRunningTaskInfo,
@@ -115,9 +115,9 @@ func (p *GlobalDragListenerProxy) OnCrossWindowDrop(
 	return _err
 }
 
-// OnUnhandledDrop calls onUnhandledDrop on the remote Binder endpoint.
+// OnUnhandledDrop invokes onUnhandledDrop on the Binder endpoint without a service reply.
 //
-// Example: call OnUnhandledDrop on the IGlobalDragListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GlobalDragListenerProxy) OnUnhandledDrop(
 	ctx context.Context,
 	event viewTypes.DragEvent,

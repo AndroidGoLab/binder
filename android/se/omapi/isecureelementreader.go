@@ -49,9 +49,9 @@ func (p *SecureElementReaderProxy) AsBinder() binder.IBinder {
 
 var _ ISecureElementReader = (*SecureElementReaderProxy)(nil)
 
-// IsSecureElementPresent calls isSecureElementPresent on the remote Binder endpoint.
+// IsSecureElementPresent invokes isSecureElementPresent on the Binder endpoint and processes its reply.
 //
-// Example: call IsSecureElementPresent on the ISecureElementReader service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SecureElementReaderProxy) IsSecureElementPresent(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -125,9 +125,9 @@ func (p *SecureElementReaderProxy) IsSecureElementPresent(
 	return _result, nil
 }
 
-// OpenSession calls openSession on the remote Binder endpoint.
+// OpenSession invokes openSession on the Binder endpoint and processes its reply.
 //
-// Example: call OpenSession on the ISecureElementReader service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SecureElementReaderProxy) OpenSession(
 	ctx context.Context,
 ) (_result ISecureElementSession, _err error) {
@@ -212,9 +212,9 @@ func (p *SecureElementReaderProxy) OpenSession(
 	return _result, nil
 }
 
-// CloseSessions calls closeSessions on the remote Binder endpoint.
+// CloseSessions invokes closeSessions on the Binder endpoint and processes its reply.
 //
-// Example: call CloseSessions on the ISecureElementReader service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SecureElementReaderProxy) CloseSessions(
 	ctx context.Context,
 ) (_err error) {
@@ -283,9 +283,9 @@ func (p *SecureElementReaderProxy) CloseSessions(
 	return nil
 }
 
-// Reset calls reset on the remote Binder endpoint.
+// Reset invokes reset on the Binder endpoint and processes its reply.
 //
-// Example: call Reset on the ISecureElementReader service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SecureElementReaderProxy) Reset(
 	ctx context.Context,
 ) (_result bool, _err error) {

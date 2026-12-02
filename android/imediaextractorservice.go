@@ -46,9 +46,9 @@ func (p *MediaExtractorServiceProxy) AsBinder() binder.IBinder {
 
 var _ IMediaExtractorService = (*MediaExtractorServiceProxy)(nil)
 
-// MakeExtractor calls makeExtractor on the remote Binder endpoint.
+// MakeExtractor invokes makeExtractor on the Binder endpoint and processes its reply.
 //
-// Example: call MakeExtractor on the IMediaExtractorService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaExtractorServiceProxy) MakeExtractor(
 	ctx context.Context,
 	source IDataSource,
@@ -145,9 +145,9 @@ func (p *MediaExtractorServiceProxy) MakeExtractor(
 	return _result, nil
 }
 
-// MakeIDataSource calls makeIDataSource on the remote Binder endpoint.
+// MakeIDataSource invokes makeIDataSource on the Binder endpoint and processes its reply.
 //
-// Example: call MakeIDataSource on the IMediaExtractorService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaExtractorServiceProxy) MakeIDataSource(
 	ctx context.Context,
 	fd int32,
@@ -244,9 +244,9 @@ func (p *MediaExtractorServiceProxy) MakeIDataSource(
 	return _result, nil
 }
 
-// GetSupportedTypes calls getSupportedTypes on the remote Binder endpoint.
+// GetSupportedTypes invokes getSupportedTypes on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedTypes on the IMediaExtractorService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaExtractorServiceProxy) GetSupportedTypes(
 	ctx context.Context,
 ) (_result []string, _err error) {

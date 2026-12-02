@@ -40,9 +40,9 @@ func (p *ServiceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IServiceCallback = (*ServiceCallbackProxy)(nil)
 
-// OnRegistration calls onRegistration on the remote Binder endpoint.
+// OnRegistration invokes onRegistration on the Binder endpoint without a service reply.
 //
-// Example: call OnRegistration on the IServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ServiceCallbackProxy) OnRegistration(
 	ctx context.Context,
 	name string,

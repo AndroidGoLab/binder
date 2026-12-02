@@ -127,9 +127,9 @@ func (p *KeyChainServiceProxy) AsBinder() binder.IBinder {
 
 var _ IKeyChainService = (*KeyChainServiceProxy)(nil)
 
-// RequestPrivateKey calls requestPrivateKey on the remote Binder endpoint.
+// RequestPrivateKey invokes requestPrivateKey on the Binder endpoint and processes its reply.
 //
-// Example: call RequestPrivateKey on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) RequestPrivateKey(
 	ctx context.Context,
 	alias string,
@@ -207,9 +207,9 @@ func (p *KeyChainServiceProxy) RequestPrivateKey(
 	return _result, nil
 }
 
-// GetCertificate calls getCertificate on the remote Binder endpoint.
+// GetCertificate invokes getCertificate on the Binder endpoint and processes its reply.
 //
-// Example: call GetCertificate on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) GetCertificate(
 	ctx context.Context,
 	alias string,
@@ -287,9 +287,9 @@ func (p *KeyChainServiceProxy) GetCertificate(
 	return _result, nil
 }
 
-// GetCaCertificates calls getCaCertificates on the remote Binder endpoint.
+// GetCaCertificates invokes getCaCertificates on the Binder endpoint and processes its reply.
 //
-// Example: call GetCaCertificates on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) GetCaCertificates(
 	ctx context.Context,
 	alias string,
@@ -367,9 +367,9 @@ func (p *KeyChainServiceProxy) GetCaCertificates(
 	return _result, nil
 }
 
-// IsUserSelectable calls isUserSelectable on the remote Binder endpoint.
+// IsUserSelectable invokes isUserSelectable on the Binder endpoint and processes its reply.
 //
-// Example: call IsUserSelectable on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) IsUserSelectable(
 	ctx context.Context,
 	alias string,
@@ -447,9 +447,9 @@ func (p *KeyChainServiceProxy) IsUserSelectable(
 	return _result, nil
 }
 
-// SetUserSelectable calls setUserSelectable on the remote Binder endpoint.
+// SetUserSelectable invokes setUserSelectable on the Binder endpoint and processes its reply.
 //
-// Example: call SetUserSelectable on the IKeyChainService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *KeyChainServiceProxy) SetUserSelectable(
 	ctx context.Context,
 	alias string,
@@ -526,9 +526,9 @@ func (p *KeyChainServiceProxy) SetUserSelectable(
 	return nil
 }
 
-// GenerateKeyPair calls generateKeyPair on the remote Binder endpoint.
+// GenerateKeyPair invokes generateKeyPair on the Binder endpoint and processes its reply.
 //
-// Example: call GenerateKeyPair on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) GenerateKeyPair(
 	ctx context.Context,
 	algorithm string,
@@ -616,9 +616,9 @@ func (p *KeyChainServiceProxy) GenerateKeyPair(
 	return _result, nil
 }
 
-// SetKeyPairCertificate calls setKeyPairCertificate on the remote Binder endpoint.
+// SetKeyPairCertificate invokes setKeyPairCertificate on the Binder endpoint and processes its reply.
 //
-// Example: call SetKeyPairCertificate on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) SetKeyPairCertificate(
 	ctx context.Context,
 	alias string,
@@ -704,9 +704,9 @@ func (p *KeyChainServiceProxy) SetKeyPairCertificate(
 	return _result, nil
 }
 
-// InstallCaCertificate calls installCaCertificate on the remote Binder endpoint.
+// InstallCaCertificate invokes installCaCertificate on the Binder endpoint and processes its reply.
 //
-// Example: call InstallCaCertificate on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) InstallCaCertificate(
 	ctx context.Context,
 	caCertificate []byte,
@@ -784,9 +784,9 @@ func (p *KeyChainServiceProxy) InstallCaCertificate(
 	return _result, nil
 }
 
-// InstallKeyPair calls installKeyPair on the remote Binder endpoint.
+// InstallKeyPair invokes installKeyPair on the Binder endpoint and processes its reply.
 //
-// Example: call InstallKeyPair on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) InstallKeyPair(
 	ctx context.Context,
 	privateKey []byte,
@@ -880,9 +880,9 @@ func (p *KeyChainServiceProxy) InstallKeyPair(
 	return _result, nil
 }
 
-// RemoveKeyPair calls removeKeyPair on the remote Binder endpoint.
+// RemoveKeyPair invokes removeKeyPair on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveKeyPair on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) RemoveKeyPair(
 	ctx context.Context,
 	alias string,
@@ -960,9 +960,9 @@ func (p *KeyChainServiceProxy) RemoveKeyPair(
 	return _result, nil
 }
 
-// ContainsKeyPair calls containsKeyPair on the remote Binder endpoint.
+// ContainsKeyPair invokes containsKeyPair on the Binder endpoint and processes its reply.
 //
-// Example: call ContainsKeyPair on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) ContainsKeyPair(
 	ctx context.Context,
 	alias string,
@@ -1040,9 +1040,9 @@ func (p *KeyChainServiceProxy) ContainsKeyPair(
 	return _result, nil
 }
 
-// GetGrants calls getGrants on the remote Binder endpoint.
+// GetGrants invokes getGrants on the Binder endpoint and processes its reply.
 //
-// Example: call GetGrants on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) GetGrants(
 	ctx context.Context,
 	alias string,
@@ -1133,9 +1133,9 @@ func (p *KeyChainServiceProxy) GetGrants(
 	return _result, nil
 }
 
-// DeleteCaCertificate calls deleteCaCertificate on the remote Binder endpoint.
+// DeleteCaCertificate invokes deleteCaCertificate on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteCaCertificate on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) DeleteCaCertificate(
 	ctx context.Context,
 	alias string,
@@ -1213,9 +1213,9 @@ func (p *KeyChainServiceProxy) DeleteCaCertificate(
 	return _result, nil
 }
 
-// Reset calls reset on the remote Binder endpoint.
+// Reset invokes reset on the Binder endpoint and processes its reply.
 //
-// Example: call Reset on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) Reset(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1289,9 +1289,9 @@ func (p *KeyChainServiceProxy) Reset(
 	return _result, nil
 }
 
-// GetUserCaAliases calls getUserCaAliases on the remote Binder endpoint.
+// GetUserCaAliases invokes getUserCaAliases on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserCaAliases on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) GetUserCaAliases(
 	ctx context.Context,
 ) (_result pm.StringParceledListSlice, _err error) {
@@ -1370,9 +1370,9 @@ func (p *KeyChainServiceProxy) GetUserCaAliases(
 	return _result, nil
 }
 
-// GetSystemCaAliases calls getSystemCaAliases on the remote Binder endpoint.
+// GetSystemCaAliases invokes getSystemCaAliases on the Binder endpoint and processes its reply.
 //
-// Example: call GetSystemCaAliases on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) GetSystemCaAliases(
 	ctx context.Context,
 ) (_result pm.StringParceledListSlice, _err error) {
@@ -1451,9 +1451,9 @@ func (p *KeyChainServiceProxy) GetSystemCaAliases(
 	return _result, nil
 }
 
-// ContainsCaAlias calls containsCaAlias on the remote Binder endpoint.
+// ContainsCaAlias invokes containsCaAlias on the Binder endpoint and processes its reply.
 //
-// Example: call ContainsCaAlias on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) ContainsCaAlias(
 	ctx context.Context,
 	alias string,
@@ -1531,9 +1531,9 @@ func (p *KeyChainServiceProxy) ContainsCaAlias(
 	return _result, nil
 }
 
-// GetEncodedCaCertificate calls getEncodedCaCertificate on the remote Binder endpoint.
+// GetEncodedCaCertificate invokes getEncodedCaCertificate on the Binder endpoint and processes its reply.
 //
-// Example: call GetEncodedCaCertificate on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) GetEncodedCaCertificate(
 	ctx context.Context,
 	alias string,
@@ -1615,9 +1615,9 @@ func (p *KeyChainServiceProxy) GetEncodedCaCertificate(
 	return _result, nil
 }
 
-// GetCaCertificateChainAliases calls getCaCertificateChainAliases on the remote Binder endpoint.
+// GetCaCertificateChainAliases invokes getCaCertificateChainAliases on the Binder endpoint and processes its reply.
 //
-// Example: call GetCaCertificateChainAliases on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) GetCaCertificateChainAliases(
 	ctx context.Context,
 	rootAlias string,
@@ -1712,9 +1712,9 @@ func (p *KeyChainServiceProxy) GetCaCertificateChainAliases(
 	return _result, nil
 }
 
-// SetCredentialManagementApp calls setCredentialManagementApp on the remote Binder endpoint.
+// SetCredentialManagementApp invokes setCredentialManagementApp on the Binder endpoint and processes its reply.
 //
-// Example: call SetCredentialManagementApp on the IKeyChainService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *KeyChainServiceProxy) SetCredentialManagementApp(
 	ctx context.Context,
 	packageName string,
@@ -1797,9 +1797,9 @@ func (p *KeyChainServiceProxy) SetCredentialManagementApp(
 	return nil
 }
 
-// HasCredentialManagementApp calls hasCredentialManagementApp on the remote Binder endpoint.
+// HasCredentialManagementApp invokes hasCredentialManagementApp on the Binder endpoint and processes its reply.
 //
-// Example: call HasCredentialManagementApp on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) HasCredentialManagementApp(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1873,9 +1873,9 @@ func (p *KeyChainServiceProxy) HasCredentialManagementApp(
 	return _result, nil
 }
 
-// GetCredentialManagementAppPackageName calls getCredentialManagementAppPackageName on the remote Binder endpoint.
+// GetCredentialManagementAppPackageName invokes getCredentialManagementAppPackageName on the Binder endpoint and processes its reply.
 //
-// Example: call GetCredentialManagementAppPackageName on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) GetCredentialManagementAppPackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1949,9 +1949,9 @@ func (p *KeyChainServiceProxy) GetCredentialManagementAppPackageName(
 	return _result, nil
 }
 
-// GetCredentialManagementAppPolicy calls getCredentialManagementAppPolicy on the remote Binder endpoint.
+// GetCredentialManagementAppPolicy invokes getCredentialManagementAppPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetCredentialManagementAppPolicy on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) GetCredentialManagementAppPolicy(
 	ctx context.Context,
 ) (_result AppUriAuthenticationPolicy, _err error) {
@@ -2030,9 +2030,9 @@ func (p *KeyChainServiceProxy) GetCredentialManagementAppPolicy(
 	return _result, nil
 }
 
-// GetPredefinedAliasForPackageAndUri calls getPredefinedAliasForPackageAndUri on the remote Binder endpoint.
+// GetPredefinedAliasForPackageAndUri invokes getPredefinedAliasForPackageAndUri on the Binder endpoint and processes its reply.
 //
-// Example: call GetPredefinedAliasForPackageAndUri on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) GetPredefinedAliasForPackageAndUri(
 	ctx context.Context,
 	packageName string,
@@ -2128,9 +2128,9 @@ func (p *KeyChainServiceProxy) GetPredefinedAliasForPackageAndUri(
 	return _result, nil
 }
 
-// RemoveCredentialManagementApp calls removeCredentialManagementApp on the remote Binder endpoint.
+// RemoveCredentialManagementApp invokes removeCredentialManagementApp on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveCredentialManagementApp on the IKeyChainService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *KeyChainServiceProxy) RemoveCredentialManagementApp(
 	ctx context.Context,
 ) (_err error) {
@@ -2199,9 +2199,9 @@ func (p *KeyChainServiceProxy) RemoveCredentialManagementApp(
 	return nil
 }
 
-// IsCredentialManagementApp calls isCredentialManagementApp on the remote Binder endpoint.
+// IsCredentialManagementApp invokes isCredentialManagementApp on the Binder endpoint and processes its reply.
 //
-// Example: call IsCredentialManagementApp on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) IsCredentialManagementApp(
 	ctx context.Context,
 	packageName string,
@@ -2279,9 +2279,9 @@ func (p *KeyChainServiceProxy) IsCredentialManagementApp(
 	return _result, nil
 }
 
-// SetGrant calls setGrant on the remote Binder endpoint.
+// SetGrant invokes setGrant on the Binder endpoint and processes its reply.
 //
-// Example: call SetGrant on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) SetGrant(
 	ctx context.Context,
 	uid int32,
@@ -2367,9 +2367,9 @@ func (p *KeyChainServiceProxy) SetGrant(
 	return _result, nil
 }
 
-// HasGrant calls hasGrant on the remote Binder endpoint.
+// HasGrant invokes hasGrant on the Binder endpoint and processes its reply.
 //
-// Example: call HasGrant on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) HasGrant(
 	ctx context.Context,
 	uid int32,
@@ -2451,9 +2451,9 @@ func (p *KeyChainServiceProxy) HasGrant(
 	return _result, nil
 }
 
-// GetWifiKeyGrantAsUser calls getWifiKeyGrantAsUser on the remote Binder endpoint.
+// GetWifiKeyGrantAsUser invokes getWifiKeyGrantAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetWifiKeyGrantAsUser on the IKeyChainService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyChainServiceProxy) GetWifiKeyGrantAsUser(
 	ctx context.Context,
 	alias string,

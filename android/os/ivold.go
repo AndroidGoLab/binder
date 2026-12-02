@@ -301,9 +301,9 @@ func (p *VoldProxy) AsBinder() binder.IBinder {
 
 var _ IVold = (*VoldProxy)(nil)
 
-// SetListener calls setListener on the remote Binder endpoint.
+// SetListener invokes setListener on the Binder endpoint and processes its reply.
 //
-// Example: call SetListener on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) SetListener(
 	ctx context.Context,
 	listener IVoldListener,
@@ -388,9 +388,9 @@ func (p *VoldProxy) SetListener(
 	return nil
 }
 
-// AbortFuse calls abortFuse on the remote Binder endpoint.
+// AbortFuse invokes abortFuse on the Binder endpoint and processes its reply.
 //
-// Example: call AbortFuse on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) AbortFuse(
 	ctx context.Context,
 ) (_err error) {
@@ -459,9 +459,9 @@ func (p *VoldProxy) AbortFuse(
 	return nil
 }
 
-// Monitor calls monitor on the remote Binder endpoint.
+// Monitor invokes monitor on the Binder endpoint and processes its reply.
 //
-// Example: call Monitor on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) Monitor(
 	ctx context.Context,
 ) (_err error) {
@@ -530,9 +530,9 @@ func (p *VoldProxy) Monitor(
 	return nil
 }
 
-// Reset calls reset on the remote Binder endpoint.
+// Reset invokes reset on the Binder endpoint and processes its reply.
 //
-// Example: call Reset on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) Reset(
 	ctx context.Context,
 ) (_err error) {
@@ -601,9 +601,9 @@ func (p *VoldProxy) Reset(
 	return nil
 }
 
-// Shutdown calls shutdown on the remote Binder endpoint.
+// Shutdown invokes shutdown on the Binder endpoint and processes its reply.
 //
-// Example: call Shutdown on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) Shutdown(
 	ctx context.Context,
 ) (_err error) {
@@ -672,9 +672,9 @@ func (p *VoldProxy) Shutdown(
 	return nil
 }
 
-// OnUserAdded calls onUserAdded on the remote Binder endpoint.
+// OnUserAdded invokes onUserAdded on the Binder endpoint and processes its reply.
 //
-// Example: call OnUserAdded on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) OnUserAdded(
 	ctx context.Context,
 	userSerial int32,
@@ -755,9 +755,9 @@ func (p *VoldProxy) OnUserAdded(
 	return nil
 }
 
-// OnUserRemoved calls onUserRemoved on the remote Binder endpoint.
+// OnUserRemoved invokes onUserRemoved on the Binder endpoint and processes its reply.
 //
-// Example: call OnUserRemoved on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) OnUserRemoved(
 	ctx context.Context,
 ) (_err error) {
@@ -830,9 +830,9 @@ func (p *VoldProxy) OnUserRemoved(
 	return nil
 }
 
-// OnUserStarted calls onUserStarted on the remote Binder endpoint.
+// OnUserStarted invokes onUserStarted on the Binder endpoint and processes its reply.
 //
-// Example: call OnUserStarted on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) OnUserStarted(
 	ctx context.Context,
 ) (_err error) {
@@ -905,9 +905,9 @@ func (p *VoldProxy) OnUserStarted(
 	return nil
 }
 
-// OnUserStopped calls onUserStopped on the remote Binder endpoint.
+// OnUserStopped invokes onUserStopped on the Binder endpoint and processes its reply.
 //
-// Example: call OnUserStopped on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) OnUserStopped(
 	ctx context.Context,
 ) (_err error) {
@@ -980,9 +980,9 @@ func (p *VoldProxy) OnUserStopped(
 	return nil
 }
 
-// AddAppIds calls addAppIds on the remote Binder endpoint.
+// AddAppIds invokes addAppIds on the Binder endpoint and processes its reply.
 //
-// Example: call AddAppIds on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) AddAppIds(
 	ctx context.Context,
 	packageNames []string,
@@ -1079,9 +1079,9 @@ func (p *VoldProxy) AddAppIds(
 	return nil
 }
 
-// AddSandboxIds calls addSandboxIds on the remote Binder endpoint.
+// AddSandboxIds invokes addSandboxIds on the Binder endpoint and processes its reply.
 //
-// Example: call AddSandboxIds on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) AddSandboxIds(
 	ctx context.Context,
 	appIds []int32,
@@ -1178,9 +1178,9 @@ func (p *VoldProxy) AddSandboxIds(
 	return nil
 }
 
-// OnSecureKeyguardStateChanged calls onSecureKeyguardStateChanged on the remote Binder endpoint.
+// OnSecureKeyguardStateChanged invokes onSecureKeyguardStateChanged on the Binder endpoint and processes its reply.
 //
-// Example: call OnSecureKeyguardStateChanged on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) OnSecureKeyguardStateChanged(
 	ctx context.Context,
 	isShowing bool,
@@ -1253,9 +1253,9 @@ func (p *VoldProxy) OnSecureKeyguardStateChanged(
 	return nil
 }
 
-// Partition calls partition on the remote Binder endpoint.
+// Partition invokes partition on the Binder endpoint and processes its reply.
 //
-// Example: call Partition on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) Partition(
 	ctx context.Context,
 	diskId string,
@@ -1336,9 +1336,9 @@ func (p *VoldProxy) Partition(
 	return nil
 }
 
-// ForgetPartition calls forgetPartition on the remote Binder endpoint.
+// ForgetPartition invokes forgetPartition on the Binder endpoint and processes its reply.
 //
-// Example: call ForgetPartition on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) ForgetPartition(
 	ctx context.Context,
 	partGuid string,
@@ -1415,9 +1415,9 @@ func (p *VoldProxy) ForgetPartition(
 	return nil
 }
 
-// Mount calls mount on the remote Binder endpoint.
+// Mount invokes mount on the Binder endpoint and processes its reply.
 //
-// Example: call Mount on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) Mount(
 	ctx context.Context,
 	volId string,
@@ -1514,9 +1514,9 @@ func (p *VoldProxy) Mount(
 	return nil
 }
 
-// Unmount calls unmount on the remote Binder endpoint.
+// Unmount invokes unmount on the Binder endpoint and processes its reply.
 //
-// Example: call Unmount on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) Unmount(
 	ctx context.Context,
 	volId string,
@@ -1589,9 +1589,9 @@ func (p *VoldProxy) Unmount(
 	return nil
 }
 
-// Format calls format on the remote Binder endpoint.
+// Format invokes format on the Binder endpoint and processes its reply.
 //
-// Example: call Format on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) Format(
 	ctx context.Context,
 	volId string,
@@ -1668,9 +1668,9 @@ func (p *VoldProxy) Format(
 	return nil
 }
 
-// Benchmark calls benchmark on the remote Binder endpoint.
+// Benchmark invokes benchmark on the Binder endpoint and processes its reply.
 //
-// Example: call Benchmark on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) Benchmark(
 	ctx context.Context,
 	volId string,
@@ -1759,9 +1759,9 @@ func (p *VoldProxy) Benchmark(
 	return nil
 }
 
-// MoveStorage calls moveStorage on the remote Binder endpoint.
+// MoveStorage invokes moveStorage on the Binder endpoint and processes its reply.
 //
-// Example: call MoveStorage on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) MoveStorage(
 	ctx context.Context,
 	fromVolId string,
@@ -1854,9 +1854,9 @@ func (p *VoldProxy) MoveStorage(
 	return nil
 }
 
-// RemountUid calls remountUid on the remote Binder endpoint.
+// RemountUid invokes remountUid on the Binder endpoint and processes its reply.
 //
-// Example: call RemountUid on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) RemountUid(
 	ctx context.Context,
 	uid int32,
@@ -1933,9 +1933,9 @@ func (p *VoldProxy) RemountUid(
 	return nil
 }
 
-// RemountAppStorageDirs calls remountAppStorageDirs on the remote Binder endpoint.
+// RemountAppStorageDirs invokes remountAppStorageDirs on the Binder endpoint and processes its reply.
 //
-// Example: call RemountAppStorageDirs on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) RemountAppStorageDirs(
 	ctx context.Context,
 	uid int32,
@@ -2026,9 +2026,9 @@ func (p *VoldProxy) RemountAppStorageDirs(
 	return nil
 }
 
-// UnmountAppStorageDirs calls unmountAppStorageDirs on the remote Binder endpoint.
+// UnmountAppStorageDirs invokes unmountAppStorageDirs on the Binder endpoint and processes its reply.
 //
-// Example: call UnmountAppStorageDirs on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) UnmountAppStorageDirs(
 	ctx context.Context,
 	uid int32,
@@ -2119,9 +2119,9 @@ func (p *VoldProxy) UnmountAppStorageDirs(
 	return nil
 }
 
-// SetupAppDir calls setupAppDir on the remote Binder endpoint.
+// SetupAppDir invokes setupAppDir on the Binder endpoint and processes its reply.
 //
-// Example: call SetupAppDir on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) SetupAppDir(
 	ctx context.Context,
 	path string,
@@ -2198,9 +2198,9 @@ func (p *VoldProxy) SetupAppDir(
 	return nil
 }
 
-// FixupAppDir calls fixupAppDir on the remote Binder endpoint.
+// FixupAppDir invokes fixupAppDir on the Binder endpoint and processes its reply.
 //
-// Example: call FixupAppDir on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) FixupAppDir(
 	ctx context.Context,
 	path string,
@@ -2277,9 +2277,9 @@ func (p *VoldProxy) FixupAppDir(
 	return nil
 }
 
-// EnsureAppDirsCreated calls ensureAppDirsCreated on the remote Binder endpoint.
+// EnsureAppDirsCreated invokes ensureAppDirsCreated on the Binder endpoint and processes its reply.
 //
-// Example: call EnsureAppDirsCreated on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) EnsureAppDirsCreated(
 	ctx context.Context,
 	paths []string,
@@ -2366,9 +2366,9 @@ func (p *VoldProxy) EnsureAppDirsCreated(
 	return nil
 }
 
-// CreateObb calls createObb on the remote Binder endpoint.
+// CreateObb invokes createObb on the Binder endpoint and processes its reply.
 //
-// Example: call CreateObb on the IVold service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoldProxy) CreateObb(
 	ctx context.Context,
 	sourcePath string,
@@ -2450,9 +2450,9 @@ func (p *VoldProxy) CreateObb(
 	return _result, nil
 }
 
-// DestroyObb calls destroyObb on the remote Binder endpoint.
+// DestroyObb invokes destroyObb on the Binder endpoint and processes its reply.
 //
-// Example: call DestroyObb on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) DestroyObb(
 	ctx context.Context,
 	volId string,
@@ -2525,9 +2525,9 @@ func (p *VoldProxy) DestroyObb(
 	return nil
 }
 
-// Fstrim calls fstrim on the remote Binder endpoint.
+// Fstrim invokes fstrim on the Binder endpoint and processes its reply.
 //
-// Example: call Fstrim on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) Fstrim(
 	ctx context.Context,
 	fstrimFlags int32,
@@ -2616,9 +2616,9 @@ func (p *VoldProxy) Fstrim(
 	return nil
 }
 
-// RunIdleMaint calls runIdleMaint on the remote Binder endpoint.
+// RunIdleMaint invokes runIdleMaint on the Binder endpoint and processes its reply.
 //
-// Example: call RunIdleMaint on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) RunIdleMaint(
 	ctx context.Context,
 	needGC bool,
@@ -2707,9 +2707,9 @@ func (p *VoldProxy) RunIdleMaint(
 	return nil
 }
 
-// AbortIdleMaint calls abortIdleMaint on the remote Binder endpoint.
+// AbortIdleMaint invokes abortIdleMaint on the Binder endpoint and processes its reply.
 //
-// Example: call AbortIdleMaint on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) AbortIdleMaint(
 	ctx context.Context,
 	listener IVoldTaskListener,
@@ -2794,9 +2794,9 @@ func (p *VoldProxy) AbortIdleMaint(
 	return nil
 }
 
-// GetStorageLifeTime calls getStorageLifeTime on the remote Binder endpoint.
+// GetStorageLifeTime invokes getStorageLifeTime on the Binder endpoint and processes its reply.
 //
-// Example: call GetStorageLifeTime on the IVold service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoldProxy) GetStorageLifeTime(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2870,9 +2870,9 @@ func (p *VoldProxy) GetStorageLifeTime(
 	return _result, nil
 }
 
-// SetGCUrgentPace calls setGCUrgentPace on the remote Binder endpoint.
+// SetGCUrgentPace invokes setGCUrgentPace on the Binder endpoint and processes its reply.
 //
-// Example: call SetGCUrgentPace on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) SetGCUrgentPace(
 	ctx context.Context,
 	neededSegments int32,
@@ -2969,9 +2969,9 @@ func (p *VoldProxy) SetGCUrgentPace(
 	return nil
 }
 
-// RefreshLatestWrite calls refreshLatestWrite on the remote Binder endpoint.
+// RefreshLatestWrite invokes refreshLatestWrite on the Binder endpoint and processes its reply.
 //
-// Example: call RefreshLatestWrite on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) RefreshLatestWrite(
 	ctx context.Context,
 ) (_err error) {
@@ -3040,9 +3040,9 @@ func (p *VoldProxy) RefreshLatestWrite(
 	return nil
 }
 
-// GetWriteAmount calls getWriteAmount on the remote Binder endpoint.
+// GetWriteAmount invokes getWriteAmount on the Binder endpoint and processes its reply.
 //
-// Example: call GetWriteAmount on the IVold service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoldProxy) GetWriteAmount(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3116,9 +3116,9 @@ func (p *VoldProxy) GetWriteAmount(
 	return _result, nil
 }
 
-// MountAppFuse calls mountAppFuse on the remote Binder endpoint.
+// MountAppFuse invokes mountAppFuse on the Binder endpoint and processes its reply.
 //
-// Example: call MountAppFuse on the IVold service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *VoldProxy) MountAppFuse(
 	ctx context.Context,
 	uid int32,
@@ -3200,9 +3200,9 @@ func (p *VoldProxy) MountAppFuse(
 	return _result, nil
 }
 
-// UnmountAppFuse calls unmountAppFuse on the remote Binder endpoint.
+// UnmountAppFuse invokes unmountAppFuse on the Binder endpoint and processes its reply.
 //
-// Example: call UnmountAppFuse on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) UnmountAppFuse(
 	ctx context.Context,
 	uid int32,
@@ -3279,9 +3279,9 @@ func (p *VoldProxy) UnmountAppFuse(
 	return nil
 }
 
-// FbeEnable calls fbeEnable on the remote Binder endpoint.
+// FbeEnable invokes fbeEnable on the Binder endpoint and processes its reply.
 //
-// Example: call FbeEnable on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) FbeEnable(
 	ctx context.Context,
 ) (_err error) {
@@ -3350,9 +3350,9 @@ func (p *VoldProxy) FbeEnable(
 	return nil
 }
 
-// InitUser0 calls initUser0 on the remote Binder endpoint.
+// InitUser0 invokes initUser0 on the Binder endpoint and processes its reply.
 //
-// Example: call InitUser0 on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) InitUser0(
 	ctx context.Context,
 ) (_err error) {
@@ -3421,9 +3421,9 @@ func (p *VoldProxy) InitUser0(
 	return nil
 }
 
-// MountFstab calls mountFstab on the remote Binder endpoint.
+// MountFstab invokes mountFstab on the Binder endpoint and processes its reply.
 //
-// Example: call MountFstab on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) MountFstab(
 	ctx context.Context,
 	blkDevice string,
@@ -3504,9 +3504,9 @@ func (p *VoldProxy) MountFstab(
 	return nil
 }
 
-// EncryptFstab calls encryptFstab on the remote Binder endpoint.
+// EncryptFstab invokes encryptFstab on the Binder endpoint and processes its reply.
 //
-// Example: call EncryptFstab on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) EncryptFstab(
 	ctx context.Context,
 	blkDevice string,
@@ -3595,9 +3595,9 @@ func (p *VoldProxy) EncryptFstab(
 	return nil
 }
 
-// SetStorageBindingSeed calls setStorageBindingSeed on the remote Binder endpoint.
+// SetStorageBindingSeed invokes setStorageBindingSeed on the Binder endpoint and processes its reply.
 //
-// Example: call SetStorageBindingSeed on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) SetStorageBindingSeed(
 	ctx context.Context,
 	seed []byte,
@@ -3678,9 +3678,9 @@ func (p *VoldProxy) SetStorageBindingSeed(
 	return nil
 }
 
-// CreateUserStorageKeys calls createUserStorageKeys on the remote Binder endpoint.
+// CreateUserStorageKeys invokes createUserStorageKeys on the Binder endpoint and processes its reply.
 //
-// Example: call CreateUserStorageKeys on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) CreateUserStorageKeys(
 	ctx context.Context,
 	ephemeral bool,
@@ -3757,9 +3757,9 @@ func (p *VoldProxy) CreateUserStorageKeys(
 	return nil
 }
 
-// DestroyUserStorageKeys calls destroyUserStorageKeys on the remote Binder endpoint.
+// DestroyUserStorageKeys invokes destroyUserStorageKeys on the Binder endpoint and processes its reply.
 //
-// Example: call DestroyUserStorageKeys on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) DestroyUserStorageKeys(
 	ctx context.Context,
 ) (_err error) {
@@ -3832,9 +3832,9 @@ func (p *VoldProxy) DestroyUserStorageKeys(
 	return nil
 }
 
-// SetCeStorageProtection calls setCeStorageProtection on the remote Binder endpoint.
+// SetCeStorageProtection invokes setCeStorageProtection on the Binder endpoint and processes its reply.
 //
-// Example: call SetCeStorageProtection on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) SetCeStorageProtection(
 	ctx context.Context,
 	secret string,
@@ -3911,9 +3911,9 @@ func (p *VoldProxy) SetCeStorageProtection(
 	return nil
 }
 
-// GetUnlockedUsers calls getUnlockedUsers on the remote Binder endpoint.
+// GetUnlockedUsers invokes getUnlockedUsers on the Binder endpoint and processes its reply.
 //
-// Example: call GetUnlockedUsers on the IVold service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoldProxy) GetUnlockedUsers(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -4000,9 +4000,9 @@ func (p *VoldProxy) GetUnlockedUsers(
 	return _result, nil
 }
 
-// UnlockCeStorage calls unlockCeStorage on the remote Binder endpoint.
+// UnlockCeStorage invokes unlockCeStorage on the Binder endpoint and processes its reply.
 //
-// Example: call UnlockCeStorage on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) UnlockCeStorage(
 	ctx context.Context,
 	secret string,
@@ -4079,9 +4079,9 @@ func (p *VoldProxy) UnlockCeStorage(
 	return nil
 }
 
-// LockCeStorage calls lockCeStorage on the remote Binder endpoint.
+// LockCeStorage invokes lockCeStorage on the Binder endpoint and processes its reply.
 //
-// Example: call LockCeStorage on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) LockCeStorage(
 	ctx context.Context,
 ) (_err error) {
@@ -4154,9 +4154,9 @@ func (p *VoldProxy) LockCeStorage(
 	return nil
 }
 
-// PrepareUserStorage calls prepareUserStorage on the remote Binder endpoint.
+// PrepareUserStorage invokes prepareUserStorage on the Binder endpoint and processes its reply.
 //
-// Example: call PrepareUserStorage on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) PrepareUserStorage(
 	ctx context.Context,
 	uuid string,
@@ -4237,9 +4237,9 @@ func (p *VoldProxy) PrepareUserStorage(
 	return nil
 }
 
-// DestroyUserStorage calls destroyUserStorage on the remote Binder endpoint.
+// DestroyUserStorage invokes destroyUserStorage on the Binder endpoint and processes its reply.
 //
-// Example: call DestroyUserStorage on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) DestroyUserStorage(
 	ctx context.Context,
 	uuid string,
@@ -4320,9 +4320,9 @@ func (p *VoldProxy) DestroyUserStorage(
 	return nil
 }
 
-// PrepareSandboxForApp calls prepareSandboxForApp on the remote Binder endpoint.
+// PrepareSandboxForApp invokes prepareSandboxForApp on the Binder endpoint and processes its reply.
 //
-// Example: call PrepareSandboxForApp on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) PrepareSandboxForApp(
 	ctx context.Context,
 	packageName string,
@@ -4407,9 +4407,9 @@ func (p *VoldProxy) PrepareSandboxForApp(
 	return nil
 }
 
-// DestroySandboxForApp calls destroySandboxForApp on the remote Binder endpoint.
+// DestroySandboxForApp invokes destroySandboxForApp on the Binder endpoint and processes its reply.
 //
-// Example: call DestroySandboxForApp on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) DestroySandboxForApp(
 	ctx context.Context,
 	packageName string,
@@ -4490,9 +4490,9 @@ func (p *VoldProxy) DestroySandboxForApp(
 	return nil
 }
 
-// StartCheckpoint calls startCheckpoint on the remote Binder endpoint.
+// StartCheckpoint invokes startCheckpoint on the Binder endpoint and processes its reply.
 //
-// Example: call StartCheckpoint on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) StartCheckpoint(
 	ctx context.Context,
 	retry int32,
@@ -4565,9 +4565,9 @@ func (p *VoldProxy) StartCheckpoint(
 	return nil
 }
 
-// NeedsCheckpoint calls needsCheckpoint on the remote Binder endpoint.
+// NeedsCheckpoint invokes needsCheckpoint on the Binder endpoint and processes its reply.
 //
-// Example: call NeedsCheckpoint on the IVold service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoldProxy) NeedsCheckpoint(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4641,9 +4641,9 @@ func (p *VoldProxy) NeedsCheckpoint(
 	return _result, nil
 }
 
-// NeedsRollback calls needsRollback on the remote Binder endpoint.
+// NeedsRollback invokes needsRollback on the Binder endpoint and processes its reply.
 //
-// Example: call NeedsRollback on the IVold service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoldProxy) NeedsRollback(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4717,9 +4717,9 @@ func (p *VoldProxy) NeedsRollback(
 	return _result, nil
 }
 
-// IsCheckpointing calls isCheckpointing on the remote Binder endpoint.
+// IsCheckpointing invokes isCheckpointing on the Binder endpoint and processes its reply.
 //
-// Example: call IsCheckpointing on the IVold service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoldProxy) IsCheckpointing(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4793,9 +4793,9 @@ func (p *VoldProxy) IsCheckpointing(
 	return _result, nil
 }
 
-// AbortChanges calls abortChanges on the remote Binder endpoint.
+// AbortChanges invokes abortChanges on the Binder endpoint and processes its reply.
 //
-// Example: call AbortChanges on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) AbortChanges(
 	ctx context.Context,
 	device string,
@@ -4872,9 +4872,9 @@ func (p *VoldProxy) AbortChanges(
 	return nil
 }
 
-// CommitChanges calls commitChanges on the remote Binder endpoint.
+// CommitChanges invokes commitChanges on the Binder endpoint and processes its reply.
 //
-// Example: call CommitChanges on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) CommitChanges(
 	ctx context.Context,
 ) (_err error) {
@@ -4943,9 +4943,9 @@ func (p *VoldProxy) CommitChanges(
 	return nil
 }
 
-// PrepareCheckpoint calls prepareCheckpoint on the remote Binder endpoint.
+// PrepareCheckpoint invokes prepareCheckpoint on the Binder endpoint and processes its reply.
 //
-// Example: call PrepareCheckpoint on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) PrepareCheckpoint(
 	ctx context.Context,
 ) (_err error) {
@@ -5014,9 +5014,9 @@ func (p *VoldProxy) PrepareCheckpoint(
 	return nil
 }
 
-// RestoreCheckpoint calls restoreCheckpoint on the remote Binder endpoint.
+// RestoreCheckpoint invokes restoreCheckpoint on the Binder endpoint and processes its reply.
 //
-// Example: call RestoreCheckpoint on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) RestoreCheckpoint(
 	ctx context.Context,
 	device string,
@@ -5089,9 +5089,9 @@ func (p *VoldProxy) RestoreCheckpoint(
 	return nil
 }
 
-// RestoreCheckpointPart calls restoreCheckpointPart on the remote Binder endpoint.
+// RestoreCheckpointPart invokes restoreCheckpointPart on the Binder endpoint and processes its reply.
 //
-// Example: call RestoreCheckpointPart on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) RestoreCheckpointPart(
 	ctx context.Context,
 	device string,
@@ -5168,9 +5168,9 @@ func (p *VoldProxy) RestoreCheckpointPart(
 	return nil
 }
 
-// MarkBootAttempt calls markBootAttempt on the remote Binder endpoint.
+// MarkBootAttempt invokes markBootAttempt on the Binder endpoint and processes its reply.
 //
-// Example: call MarkBootAttempt on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) MarkBootAttempt(
 	ctx context.Context,
 ) (_err error) {
@@ -5239,9 +5239,9 @@ func (p *VoldProxy) MarkBootAttempt(
 	return nil
 }
 
-// SupportsCheckpoint calls supportsCheckpoint on the remote Binder endpoint.
+// SupportsCheckpoint invokes supportsCheckpoint on the Binder endpoint and processes its reply.
 //
-// Example: call SupportsCheckpoint on the IVold service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoldProxy) SupportsCheckpoint(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5315,9 +5315,9 @@ func (p *VoldProxy) SupportsCheckpoint(
 	return _result, nil
 }
 
-// SupportsBlockCheckpoint calls supportsBlockCheckpoint on the remote Binder endpoint.
+// SupportsBlockCheckpoint invokes supportsBlockCheckpoint on the Binder endpoint and processes its reply.
 //
-// Example: call SupportsBlockCheckpoint on the IVold service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoldProxy) SupportsBlockCheckpoint(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5391,9 +5391,9 @@ func (p *VoldProxy) SupportsBlockCheckpoint(
 	return _result, nil
 }
 
-// SupportsFileCheckpoint calls supportsFileCheckpoint on the remote Binder endpoint.
+// SupportsFileCheckpoint invokes supportsFileCheckpoint on the Binder endpoint and processes its reply.
 //
-// Example: call SupportsFileCheckpoint on the IVold service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoldProxy) SupportsFileCheckpoint(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5467,9 +5467,9 @@ func (p *VoldProxy) SupportsFileCheckpoint(
 	return _result, nil
 }
 
-// ResetCheckpoint calls resetCheckpoint on the remote Binder endpoint.
+// ResetCheckpoint invokes resetCheckpoint on the Binder endpoint and processes its reply.
 //
-// Example: call ResetCheckpoint on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) ResetCheckpoint(
 	ctx context.Context,
 ) (_err error) {
@@ -5538,9 +5538,9 @@ func (p *VoldProxy) ResetCheckpoint(
 	return nil
 }
 
-// EarlyBootEnded calls earlyBootEnded on the remote Binder endpoint.
+// EarlyBootEnded invokes earlyBootEnded on the Binder endpoint and processes its reply.
 //
-// Example: call EarlyBootEnded on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) EarlyBootEnded(
 	ctx context.Context,
 ) (_err error) {
@@ -5609,9 +5609,9 @@ func (p *VoldProxy) EarlyBootEnded(
 	return nil
 }
 
-// CreateStubVolume calls createStubVolume on the remote Binder endpoint.
+// CreateStubVolume invokes createStubVolume on the Binder endpoint and processes its reply.
 //
-// Example: call CreateStubVolume on the IVold service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoldProxy) CreateStubVolume(
 	ctx context.Context,
 	sourcePath string,
@@ -5709,9 +5709,9 @@ func (p *VoldProxy) CreateStubVolume(
 	return _result, nil
 }
 
-// DestroyStubVolume calls destroyStubVolume on the remote Binder endpoint.
+// DestroyStubVolume invokes destroyStubVolume on the Binder endpoint and processes its reply.
 //
-// Example: call DestroyStubVolume on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) DestroyStubVolume(
 	ctx context.Context,
 	volId string,
@@ -5784,9 +5784,9 @@ func (p *VoldProxy) DestroyStubVolume(
 	return nil
 }
 
-// OpenAppFuseFile calls openAppFuseFile on the remote Binder endpoint.
+// OpenAppFuseFile invokes openAppFuseFile on the Binder endpoint and processes its reply.
 //
-// Example: call OpenAppFuseFile on the IVold service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *VoldProxy) OpenAppFuseFile(
 	ctx context.Context,
 	uid int32,
@@ -5876,9 +5876,9 @@ func (p *VoldProxy) OpenAppFuseFile(
 	return _result, nil
 }
 
-// IncFsEnabled calls incFsEnabled on the remote Binder endpoint.
+// IncFsEnabled invokes incFsEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IncFsEnabled on the IVold service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoldProxy) IncFsEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5952,9 +5952,9 @@ func (p *VoldProxy) IncFsEnabled(
 	return _result, nil
 }
 
-// MountIncFs calls mountIncFs on the remote Binder endpoint.
+// MountIncFs invokes mountIncFs on the Binder endpoint and processes its reply.
 //
-// Example: call MountIncFs on the IVold service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoldProxy) MountIncFs(
 	ctx context.Context,
 	backingPath string,
@@ -6049,9 +6049,9 @@ func (p *VoldProxy) MountIncFs(
 	return _result, nil
 }
 
-// UnmountIncFs calls unmountIncFs on the remote Binder endpoint.
+// UnmountIncFs invokes unmountIncFs on the Binder endpoint and processes its reply.
 //
-// Example: call UnmountIncFs on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) UnmountIncFs(
 	ctx context.Context,
 	dir string,
@@ -6124,9 +6124,9 @@ func (p *VoldProxy) UnmountIncFs(
 	return nil
 }
 
-// SetIncFsMountOptions calls setIncFsMountOptions on the remote Binder endpoint.
+// SetIncFsMountOptions invokes setIncFsMountOptions on the Binder endpoint and processes its reply.
 //
-// Example: call SetIncFsMountOptions on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) SetIncFsMountOptions(
 	ctx context.Context,
 	control incremental.IncrementalFileSystemControlParcel,
@@ -6217,9 +6217,9 @@ func (p *VoldProxy) SetIncFsMountOptions(
 	return nil
 }
 
-// BindMount calls bindMount on the remote Binder endpoint.
+// BindMount invokes bindMount on the Binder endpoint and processes its reply.
 //
-// Example: call BindMount on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) BindMount(
 	ctx context.Context,
 	sourceDir string,
@@ -6296,9 +6296,9 @@ func (p *VoldProxy) BindMount(
 	return nil
 }
 
-// DestroyDsuMetadataKey calls destroyDsuMetadataKey on the remote Binder endpoint.
+// DestroyDsuMetadataKey invokes destroyDsuMetadataKey on the Binder endpoint and processes its reply.
 //
-// Example: call DestroyDsuMetadataKey on the IVold service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoldProxy) DestroyDsuMetadataKey(
 	ctx context.Context,
 	dsuSlot string,
@@ -6371,9 +6371,9 @@ func (p *VoldProxy) DestroyDsuMetadataKey(
 	return nil
 }
 
-// GetStorageSize calls getStorageSize on the remote Binder endpoint.
+// GetStorageSize invokes getStorageSize on the Binder endpoint and processes its reply.
 //
-// Example: call GetStorageSize on the IVold service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoldProxy) GetStorageSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -6447,9 +6447,9 @@ func (p *VoldProxy) GetStorageSize(
 	return _result, nil
 }
 
-// GetStorageRemainingLifetime calls getStorageRemainingLifetime on the remote Binder endpoint.
+// GetStorageRemainingLifetime invokes getStorageRemainingLifetime on the Binder endpoint and processes its reply.
 //
-// Example: call GetStorageRemainingLifetime on the IVold service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoldProxy) GetStorageRemainingLifetime(
 	ctx context.Context,
 ) (_result int32, _err error) {

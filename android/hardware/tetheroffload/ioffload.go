@@ -65,9 +65,9 @@ func (p *OffloadProxy) AsBinder() binder.IBinder {
 
 var _ IOffload = (*OffloadProxy)(nil)
 
-// InitOffload calls initOffload on the remote Binder endpoint.
+// InitOffload invokes initOffload on the Binder endpoint and processes its reply.
 //
-// Example: call InitOffload on the IOffload service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OffloadProxy) InitOffload(
 	ctx context.Context,
 	fd1 int32,
@@ -160,9 +160,9 @@ func (p *OffloadProxy) InitOffload(
 	return nil
 }
 
-// StopOffload calls stopOffload on the remote Binder endpoint.
+// StopOffload invokes stopOffload on the Binder endpoint and processes its reply.
 //
-// Example: call StopOffload on the IOffload service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OffloadProxy) StopOffload(
 	ctx context.Context,
 ) (_err error) {
@@ -231,9 +231,9 @@ func (p *OffloadProxy) StopOffload(
 	return nil
 }
 
-// SetLocalPrefixes calls setLocalPrefixes on the remote Binder endpoint.
+// SetLocalPrefixes invokes setLocalPrefixes on the Binder endpoint and processes its reply.
 //
-// Example: call SetLocalPrefixes on the IOffload service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OffloadProxy) SetLocalPrefixes(
 	ctx context.Context,
 	prefixes []string,
@@ -316,9 +316,9 @@ func (p *OffloadProxy) SetLocalPrefixes(
 	return nil
 }
 
-// GetForwardedStats calls getForwardedStats on the remote Binder endpoint.
+// GetForwardedStats invokes getForwardedStats on the Binder endpoint and processes its reply.
 //
-// Example: call GetForwardedStats on the IOffload service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OffloadProxy) GetForwardedStats(
 	ctx context.Context,
 	upstream string,
@@ -401,9 +401,9 @@ func (p *OffloadProxy) GetForwardedStats(
 	return _result, nil
 }
 
-// SetDataWarningAndLimit calls setDataWarningAndLimit on the remote Binder endpoint.
+// SetDataWarningAndLimit invokes setDataWarningAndLimit on the Binder endpoint and processes its reply.
 //
-// Example: call SetDataWarningAndLimit on the IOffload service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OffloadProxy) SetDataWarningAndLimit(
 	ctx context.Context,
 	upstream string,
@@ -484,9 +484,9 @@ func (p *OffloadProxy) SetDataWarningAndLimit(
 	return nil
 }
 
-// SetUpstreamParameters calls setUpstreamParameters on the remote Binder endpoint.
+// SetUpstreamParameters invokes setUpstreamParameters on the Binder endpoint and processes its reply.
 //
-// Example: call SetUpstreamParameters on the IOffload service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OffloadProxy) SetUpstreamParameters(
 	ctx context.Context,
 	iface string,
@@ -581,9 +581,9 @@ func (p *OffloadProxy) SetUpstreamParameters(
 	return nil
 }
 
-// AddDownstream calls addDownstream on the remote Binder endpoint.
+// AddDownstream invokes addDownstream on the Binder endpoint and processes its reply.
 //
-// Example: call AddDownstream on the IOffload service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OffloadProxy) AddDownstream(
 	ctx context.Context,
 	iface string,
@@ -660,9 +660,9 @@ func (p *OffloadProxy) AddDownstream(
 	return nil
 }
 
-// RemoveDownstream calls removeDownstream on the remote Binder endpoint.
+// RemoveDownstream invokes removeDownstream on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveDownstream on the IOffload service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OffloadProxy) RemoveDownstream(
 	ctx context.Context,
 	iface string,

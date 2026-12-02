@@ -64,9 +64,9 @@ func (p *ImsMediaSessionProxy) AsBinder() binder.IBinder {
 
 var _ IImsMediaSession = (*ImsMediaSessionProxy)(nil)
 
-// SetListener calls setListener on the remote Binder endpoint.
+// SetListener invokes setListener on the Binder endpoint without a service reply.
 //
-// Example: call SetListener on the IImsMediaSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaSessionProxy) SetListener(
 	ctx context.Context,
 	sessionListener IImsMediaSessionListener,
@@ -132,9 +132,9 @@ func (p *ImsMediaSessionProxy) SetListener(
 	return _err
 }
 
-// ModifySession calls modifySession on the remote Binder endpoint.
+// ModifySession invokes modifySession on the Binder endpoint without a service reply.
 //
-// Example: call ModifySession on the IImsMediaSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaSessionProxy) ModifySession(
 	ctx context.Context,
 	config RtpConfig,
@@ -202,9 +202,9 @@ func (p *ImsMediaSessionProxy) ModifySession(
 	return _err
 }
 
-// SendDtmf calls sendDtmf on the remote Binder endpoint.
+// SendDtmf invokes sendDtmf on the Binder endpoint without a service reply.
 //
-// Example: call SendDtmf on the IImsMediaSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaSessionProxy) SendDtmf(
 	ctx context.Context,
 	dtmfDigit uint16,
@@ -270,9 +270,9 @@ func (p *ImsMediaSessionProxy) SendDtmf(
 	return _err
 }
 
-// StartDtmf calls startDtmf on the remote Binder endpoint.
+// StartDtmf invokes startDtmf on the Binder endpoint without a service reply.
 //
-// Example: call StartDtmf on the IImsMediaSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaSessionProxy) StartDtmf(
 	ctx context.Context,
 	dtmfDigit uint16,
@@ -334,9 +334,9 @@ func (p *ImsMediaSessionProxy) StartDtmf(
 	return _err
 }
 
-// StopDtmf calls stopDtmf on the remote Binder endpoint.
+// StopDtmf invokes stopDtmf on the Binder endpoint without a service reply.
 //
-// Example: call StopDtmf on the IImsMediaSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaSessionProxy) StopDtmf(
 	ctx context.Context,
 ) (_err error) {
@@ -394,9 +394,9 @@ func (p *ImsMediaSessionProxy) StopDtmf(
 	return _err
 }
 
-// SendHeaderExtension calls sendHeaderExtension on the remote Binder endpoint.
+// SendHeaderExtension invokes sendHeaderExtension on the Binder endpoint without a service reply.
 //
-// Example: call SendHeaderExtension on the IImsMediaSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaSessionProxy) SendHeaderExtension(
 	ctx context.Context,
 	extensions []RtpHeaderExtension,
@@ -474,9 +474,9 @@ func (p *ImsMediaSessionProxy) SendHeaderExtension(
 	return _err
 }
 
-// SetMediaQualityThreshold calls setMediaQualityThreshold on the remote Binder endpoint.
+// SetMediaQualityThreshold invokes setMediaQualityThreshold on the Binder endpoint without a service reply.
 //
-// Example: call SetMediaQualityThreshold on the IImsMediaSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaSessionProxy) SetMediaQualityThreshold(
 	ctx context.Context,
 	threshold MediaQualityThreshold,
@@ -544,9 +544,9 @@ func (p *ImsMediaSessionProxy) SetMediaQualityThreshold(
 	return _err
 }
 
-// RequestRtpReceptionStats calls requestRtpReceptionStats on the remote Binder endpoint.
+// RequestRtpReceptionStats invokes requestRtpReceptionStats on the Binder endpoint without a service reply.
 //
-// Example: call RequestRtpReceptionStats on the IImsMediaSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaSessionProxy) RequestRtpReceptionStats(
 	ctx context.Context,
 	intervalMs int32,
@@ -608,9 +608,9 @@ func (p *ImsMediaSessionProxy) RequestRtpReceptionStats(
 	return _err
 }
 
-// AdjustDelay calls adjustDelay on the remote Binder endpoint.
+// AdjustDelay invokes adjustDelay on the Binder endpoint without a service reply.
 //
-// Example: call AdjustDelay on the IImsMediaSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaSessionProxy) AdjustDelay(
 	ctx context.Context,
 	delayMs int32,

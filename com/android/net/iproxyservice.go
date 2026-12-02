@@ -43,9 +43,9 @@ func (p *ProxyServiceProxy) AsBinder() binder.IBinder {
 
 var _ IProxyService = (*ProxyServiceProxy)(nil)
 
-// ResolvePacFile calls resolvePacFile on the remote Binder endpoint.
+// ResolvePacFile invokes resolvePacFile on the Binder endpoint and processes its reply.
 //
-// Example: call ResolvePacFile on the IProxyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ProxyServiceProxy) ResolvePacFile(
 	ctx context.Context,
 	host string,
@@ -127,9 +127,9 @@ func (p *ProxyServiceProxy) ResolvePacFile(
 	return _result, nil
 }
 
-// SetPacFile calls setPacFile on the remote Binder endpoint.
+// SetPacFile invokes setPacFile on the Binder endpoint without a service reply.
 //
-// Example: call SetPacFile on the IProxyService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ProxyServiceProxy) SetPacFile(
 	ctx context.Context,
 	scriptContents string,

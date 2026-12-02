@@ -40,9 +40,9 @@ func (p *AuthSecretProxy) AsBinder() binder.IBinder {
 
 var _ IAuthSecret = (*AuthSecretProxy)(nil)
 
-// SetPrimaryUserCredential calls setPrimaryUserCredential on the remote Binder endpoint.
+// SetPrimaryUserCredential invokes setPrimaryUserCredential on the Binder endpoint without a service reply.
 //
-// Example: call SetPrimaryUserCredential on the IAuthSecret service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AuthSecretProxy) SetPrimaryUserCredential(
 	ctx context.Context,
 	secret []byte,

@@ -89,9 +89,9 @@ func (p *RadioNetworkIndicationProxy) AsBinder() binder.IBinder {
 
 var _ IRadioNetworkIndication = (*RadioNetworkIndicationProxy)(nil)
 
-// BarringInfoChanged calls barringInfoChanged on the remote Binder endpoint.
+// BarringInfoChanged invokes barringInfoChanged on the Binder endpoint without a service reply.
 //
-// Example: call BarringInfoChanged on the IRadioNetworkIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkIndicationProxy) BarringInfoChanged(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -183,9 +183,9 @@ func (p *RadioNetworkIndicationProxy) BarringInfoChanged(
 	return _err
 }
 
-// CdmaPrlChanged calls cdmaPrlChanged on the remote Binder endpoint.
+// CdmaPrlChanged invokes cdmaPrlChanged on the Binder endpoint without a service reply.
 //
-// Example: call CdmaPrlChanged on the IRadioNetworkIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkIndicationProxy) CdmaPrlChanged(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -251,9 +251,9 @@ func (p *RadioNetworkIndicationProxy) CdmaPrlChanged(
 	return _err
 }
 
-// CellInfoList calls cellInfoList on the remote Binder endpoint.
+// CellInfoList invokes cellInfoList on the Binder endpoint without a service reply.
 //
-// Example: call CellInfoList on the IRadioNetworkIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkIndicationProxy) CellInfoList(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -335,9 +335,9 @@ func (p *RadioNetworkIndicationProxy) CellInfoList(
 	return _err
 }
 
-// CurrentLinkCapacityEstimate calls currentLinkCapacityEstimate on the remote Binder endpoint.
+// CurrentLinkCapacityEstimate invokes currentLinkCapacityEstimate on the Binder endpoint without a service reply.
 //
-// Example: call CurrentLinkCapacityEstimate on the IRadioNetworkIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkIndicationProxy) CurrentLinkCapacityEstimate(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -409,9 +409,9 @@ func (p *RadioNetworkIndicationProxy) CurrentLinkCapacityEstimate(
 	return _err
 }
 
-// CurrentPhysicalChannelConfigs calls currentPhysicalChannelConfigs on the remote Binder endpoint.
+// CurrentPhysicalChannelConfigs invokes currentPhysicalChannelConfigs on the Binder endpoint without a service reply.
 //
-// Example: call CurrentPhysicalChannelConfigs on the IRadioNetworkIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkIndicationProxy) CurrentPhysicalChannelConfigs(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -493,9 +493,9 @@ func (p *RadioNetworkIndicationProxy) CurrentPhysicalChannelConfigs(
 	return _err
 }
 
-// CurrentSignalStrength calls currentSignalStrength on the remote Binder endpoint.
+// CurrentSignalStrength invokes currentSignalStrength on the Binder endpoint without a service reply.
 //
-// Example: call CurrentSignalStrength on the IRadioNetworkIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkIndicationProxy) CurrentSignalStrength(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -567,9 +567,9 @@ func (p *RadioNetworkIndicationProxy) CurrentSignalStrength(
 	return _err
 }
 
-// ImsNetworkStateChanged calls imsNetworkStateChanged on the remote Binder endpoint.
+// ImsNetworkStateChanged invokes imsNetworkStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call ImsNetworkStateChanged on the IRadioNetworkIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkIndicationProxy) ImsNetworkStateChanged(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -631,9 +631,9 @@ func (p *RadioNetworkIndicationProxy) ImsNetworkStateChanged(
 	return _err
 }
 
-// NetworkScanResult calls networkScanResult on the remote Binder endpoint.
+// NetworkScanResult invokes networkScanResult on the Binder endpoint without a service reply.
 //
-// Example: call NetworkScanResult on the IRadioNetworkIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkIndicationProxy) NetworkScanResult(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -705,9 +705,9 @@ func (p *RadioNetworkIndicationProxy) NetworkScanResult(
 	return _err
 }
 
-// NetworkStateChanged calls networkStateChanged on the remote Binder endpoint.
+// NetworkStateChanged invokes networkStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call NetworkStateChanged on the IRadioNetworkIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkIndicationProxy) NetworkStateChanged(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -769,9 +769,9 @@ func (p *RadioNetworkIndicationProxy) NetworkStateChanged(
 	return _err
 }
 
-// NitzTimeReceived calls nitzTimeReceived on the remote Binder endpoint.
+// NitzTimeReceived invokes nitzTimeReceived on the Binder endpoint without a service reply.
 //
-// Example: call NitzTimeReceived on the IRadioNetworkIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkIndicationProxy) NitzTimeReceived(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -845,9 +845,9 @@ func (p *RadioNetworkIndicationProxy) NitzTimeReceived(
 	return _err
 }
 
-// RegistrationFailed calls registrationFailed on the remote Binder endpoint.
+// RegistrationFailed invokes registrationFailed on the Binder endpoint without a service reply.
 //
-// Example: call RegistrationFailed on the IRadioNetworkIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkIndicationProxy) RegistrationFailed(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -935,9 +935,9 @@ func (p *RadioNetworkIndicationProxy) RegistrationFailed(
 	return _err
 }
 
-// RestrictedStateChanged calls restrictedStateChanged on the remote Binder endpoint.
+// RestrictedStateChanged invokes restrictedStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call RestrictedStateChanged on the IRadioNetworkIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkIndicationProxy) RestrictedStateChanged(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -1003,9 +1003,9 @@ func (p *RadioNetworkIndicationProxy) RestrictedStateChanged(
 	return _err
 }
 
-// SuppSvcNotify calls suppSvcNotify on the remote Binder endpoint.
+// SuppSvcNotify invokes suppSvcNotify on the Binder endpoint without a service reply.
 //
-// Example: call SuppSvcNotify on the IRadioNetworkIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkIndicationProxy) SuppSvcNotify(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -1077,9 +1077,9 @@ func (p *RadioNetworkIndicationProxy) SuppSvcNotify(
 	return _err
 }
 
-// VoiceRadioTechChanged calls voiceRadioTechChanged on the remote Binder endpoint.
+// VoiceRadioTechChanged invokes voiceRadioTechChanged on the Binder endpoint without a service reply.
 //
-// Example: call VoiceRadioTechChanged on the IRadioNetworkIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkIndicationProxy) VoiceRadioTechChanged(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -1145,9 +1145,9 @@ func (p *RadioNetworkIndicationProxy) VoiceRadioTechChanged(
 	return _err
 }
 
-// EmergencyNetworkScanResult calls emergencyNetworkScanResult on the remote Binder endpoint.
+// EmergencyNetworkScanResult invokes emergencyNetworkScanResult on the Binder endpoint without a service reply.
 //
-// Example: call EmergencyNetworkScanResult on the IRadioNetworkIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkIndicationProxy) EmergencyNetworkScanResult(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -1219,9 +1219,9 @@ func (p *RadioNetworkIndicationProxy) EmergencyNetworkScanResult(
 	return _err
 }
 
-// CellularIdentifierDisclosed calls cellularIdentifierDisclosed on the remote Binder endpoint.
+// CellularIdentifierDisclosed invokes cellularIdentifierDisclosed on the Binder endpoint without a service reply.
 //
-// Example: call CellularIdentifierDisclosed on the IRadioNetworkIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkIndicationProxy) CellularIdentifierDisclosed(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -1293,9 +1293,9 @@ func (p *RadioNetworkIndicationProxy) CellularIdentifierDisclosed(
 	return _err
 }
 
-// SecurityAlgorithmsUpdated calls securityAlgorithmsUpdated on the remote Binder endpoint.
+// SecurityAlgorithmsUpdated invokes securityAlgorithmsUpdated on the Binder endpoint without a service reply.
 //
-// Example: call SecurityAlgorithmsUpdated on the IRadioNetworkIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkIndicationProxy) SecurityAlgorithmsUpdated(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,

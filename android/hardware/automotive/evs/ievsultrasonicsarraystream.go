@@ -43,9 +43,9 @@ func (p *EvsUltrasonicsArrayStreamProxy) AsBinder() binder.IBinder {
 
 var _ IEvsUltrasonicsArrayStream = (*EvsUltrasonicsArrayStreamProxy)(nil)
 
-// DeliverDataFrame calls deliverDataFrame on the remote Binder endpoint.
+// DeliverDataFrame invokes deliverDataFrame on the Binder endpoint without a service reply.
 //
-// Example: call DeliverDataFrame on the IEvsUltrasonicsArrayStream service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EvsUltrasonicsArrayStreamProxy) DeliverDataFrame(
 	ctx context.Context,
 	dataFrameDesc UltrasonicsDataFrameDesc,
@@ -113,9 +113,9 @@ func (p *EvsUltrasonicsArrayStreamProxy) DeliverDataFrame(
 	return _err
 }
 
-// Notify calls notify on the remote Binder endpoint.
+// Notify invokes notify on the Binder endpoint without a service reply.
 //
-// Example: call Notify on the IEvsUltrasonicsArrayStream service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EvsUltrasonicsArrayStreamProxy) Notify(
 	ctx context.Context,
 	event EvsEventDesc,

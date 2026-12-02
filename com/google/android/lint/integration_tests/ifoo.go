@@ -40,9 +40,9 @@ func (p *FooProxy) AsBinder() binder.IBinder {
 
 var _ IFoo = (*FooProxy)(nil)
 
-// Method calls Method on the remote Binder endpoint.
+// Method invokes Method on the Binder endpoint and processes its reply.
 //
-// Example: call Method on the IFoo service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FooProxy) Method(
 	ctx context.Context,
 ) (_err error) {

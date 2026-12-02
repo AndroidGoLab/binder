@@ -50,9 +50,9 @@ func (p *WapPushManagerProxy) AsBinder() binder.IBinder {
 
 var _ IWapPushManager = (*WapPushManagerProxy)(nil)
 
-// ProcessMessage calls processMessage on the remote Binder endpoint.
+// ProcessMessage invokes processMessage on the Binder endpoint and processes its reply.
 //
-// Example: call ProcessMessage on the IWapPushManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WapPushManagerProxy) ProcessMessage(
 	ctx context.Context,
 	app_id string,
@@ -152,9 +152,9 @@ func (p *WapPushManagerProxy) ProcessMessage(
 	return _result, nil
 }
 
-// AddPackage calls addPackage on the remote Binder endpoint.
+// AddPackage invokes addPackage on the Binder endpoint and processes its reply.
 //
-// Example: call AddPackage on the IWapPushManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WapPushManagerProxy) AddPackage(
 	ctx context.Context,
 	x_app_id string,
@@ -256,9 +256,9 @@ func (p *WapPushManagerProxy) AddPackage(
 	return _result, nil
 }
 
-// UpdatePackage calls updatePackage on the remote Binder endpoint.
+// UpdatePackage invokes updatePackage on the Binder endpoint and processes its reply.
 //
-// Example: call UpdatePackage on the IWapPushManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WapPushManagerProxy) UpdatePackage(
 	ctx context.Context,
 	x_app_id string,
@@ -360,9 +360,9 @@ func (p *WapPushManagerProxy) UpdatePackage(
 	return _result, nil
 }
 
-// DeletePackage calls deletePackage on the remote Binder endpoint.
+// DeletePackage invokes deletePackage on the Binder endpoint and processes its reply.
 //
-// Example: call DeletePackage on the IWapPushManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WapPushManagerProxy) DeletePackage(
 	ctx context.Context,
 	x_app_id string,

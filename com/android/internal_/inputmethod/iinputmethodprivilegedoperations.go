@@ -91,9 +91,9 @@ func (p *InputMethodPrivilegedOperationsProxy) AsBinder() binder.IBinder {
 
 var _ IInputMethodPrivilegedOperations = (*InputMethodPrivilegedOperationsProxy)(nil)
 
-// SetImeWindowStatusAsync calls setImeWindowStatusAsync on the remote Binder endpoint.
+// SetImeWindowStatusAsync invokes setImeWindowStatusAsync on the Binder endpoint without a service reply.
 //
-// Example: call SetImeWindowStatusAsync on the IInputMethodPrivilegedOperations service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodPrivilegedOperationsProxy) SetImeWindowStatusAsync(
 	ctx context.Context,
 	vis int32,
@@ -159,9 +159,9 @@ func (p *InputMethodPrivilegedOperationsProxy) SetImeWindowStatusAsync(
 	return _err
 }
 
-// ReportStartInputAsync calls reportStartInputAsync on the remote Binder endpoint.
+// ReportStartInputAsync invokes reportStartInputAsync on the Binder endpoint without a service reply.
 //
-// Example: call ReportStartInputAsync on the IInputMethodPrivilegedOperations service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodPrivilegedOperationsProxy) ReportStartInputAsync(
 	ctx context.Context,
 	startInputToken binder.IBinder,
@@ -227,9 +227,9 @@ func (p *InputMethodPrivilegedOperationsProxy) ReportStartInputAsync(
 	return _err
 }
 
-// CreateInputContentUriToken calls createInputContentUriToken on the remote Binder endpoint.
+// CreateInputContentUriToken invokes createInputContentUriToken on the Binder endpoint without a service reply.
 //
-// Example: call CreateInputContentUriToken on the IInputMethodPrivilegedOperations service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodPrivilegedOperationsProxy) CreateInputContentUriToken(
 	ctx context.Context,
 	contentUri net.Uri,
@@ -311,9 +311,9 @@ func (p *InputMethodPrivilegedOperationsProxy) CreateInputContentUriToken(
 	return _err
 }
 
-// ReportFullscreenModeAsync calls reportFullscreenModeAsync on the remote Binder endpoint.
+// ReportFullscreenModeAsync invokes reportFullscreenModeAsync on the Binder endpoint without a service reply.
 //
-// Example: call ReportFullscreenModeAsync on the IInputMethodPrivilegedOperations service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodPrivilegedOperationsProxy) ReportFullscreenModeAsync(
 	ctx context.Context,
 	fullscreen bool,
@@ -375,9 +375,9 @@ func (p *InputMethodPrivilegedOperationsProxy) ReportFullscreenModeAsync(
 	return _err
 }
 
-// SetInputMethod calls setInputMethod on the remote Binder endpoint.
+// SetInputMethod invokes setInputMethod on the Binder endpoint without a service reply.
 //
-// Example: call SetInputMethod on the IInputMethodPrivilegedOperations service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodPrivilegedOperationsProxy) SetInputMethod(
 	ctx context.Context,
 	id string,
@@ -449,9 +449,9 @@ func (p *InputMethodPrivilegedOperationsProxy) SetInputMethod(
 	return _err
 }
 
-// SetInputMethodAndSubtype calls setInputMethodAndSubtype on the remote Binder endpoint.
+// SetInputMethodAndSubtype invokes setInputMethodAndSubtype on the Binder endpoint without a service reply.
 //
-// Example: call SetInputMethodAndSubtype on the IInputMethodPrivilegedOperations service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodPrivilegedOperationsProxy) SetInputMethodAndSubtype(
 	ctx context.Context,
 	id string,
@@ -533,9 +533,9 @@ func (p *InputMethodPrivilegedOperationsProxy) SetInputMethodAndSubtype(
 	return _err
 }
 
-// HideMySoftInput calls hideMySoftInput on the remote Binder endpoint.
+// HideMySoftInput invokes hideMySoftInput on the Binder endpoint without a service reply.
 //
-// Example: call HideMySoftInput on the IInputMethodPrivilegedOperations service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodPrivilegedOperationsProxy) HideMySoftInput(
 	ctx context.Context,
 	statsToken viewInputmethod.ImeTrackerToken,
@@ -621,9 +621,9 @@ func (p *InputMethodPrivilegedOperationsProxy) HideMySoftInput(
 	return _err
 }
 
-// ShowMySoftInput calls showMySoftInput on the remote Binder endpoint.
+// ShowMySoftInput invokes showMySoftInput on the Binder endpoint without a service reply.
 //
-// Example: call ShowMySoftInput on the IInputMethodPrivilegedOperations service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodPrivilegedOperationsProxy) ShowMySoftInput(
 	ctx context.Context,
 	statsToken viewInputmethod.ImeTrackerToken,
@@ -709,9 +709,9 @@ func (p *InputMethodPrivilegedOperationsProxy) ShowMySoftInput(
 	return _err
 }
 
-// UpdateStatusIconAsync calls updateStatusIconAsync on the remote Binder endpoint.
+// UpdateStatusIconAsync invokes updateStatusIconAsync on the Binder endpoint without a service reply.
 //
-// Example: call UpdateStatusIconAsync on the IInputMethodPrivilegedOperations service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodPrivilegedOperationsProxy) UpdateStatusIconAsync(
 	ctx context.Context,
 	packageName string,
@@ -777,9 +777,9 @@ func (p *InputMethodPrivilegedOperationsProxy) UpdateStatusIconAsync(
 	return _err
 }
 
-// SwitchToPreviousInputMethod calls switchToPreviousInputMethod on the remote Binder endpoint.
+// SwitchToPreviousInputMethod invokes switchToPreviousInputMethod on the Binder endpoint without a service reply.
 //
-// Example: call SwitchToPreviousInputMethod on the IInputMethodPrivilegedOperations service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodPrivilegedOperationsProxy) SwitchToPreviousInputMethod(
 	ctx context.Context,
 	future infra.AndroidFuture,
@@ -847,9 +847,9 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchToPreviousInputMethod(
 	return _err
 }
 
-// SwitchToNextInputMethod calls switchToNextInputMethod on the remote Binder endpoint.
+// SwitchToNextInputMethod invokes switchToNextInputMethod on the Binder endpoint without a service reply.
 //
-// Example: call SwitchToNextInputMethod on the IInputMethodPrivilegedOperations service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodPrivilegedOperationsProxy) SwitchToNextInputMethod(
 	ctx context.Context,
 	onlyCurrentIme bool,
@@ -921,9 +921,9 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchToNextInputMethod(
 	return _err
 }
 
-// ShouldOfferSwitchingToNextInputMethod calls shouldOfferSwitchingToNextInputMethod on the remote Binder endpoint.
+// ShouldOfferSwitchingToNextInputMethod invokes shouldOfferSwitchingToNextInputMethod on the Binder endpoint without a service reply.
 //
-// Example: call ShouldOfferSwitchingToNextInputMethod on the IInputMethodPrivilegedOperations service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodPrivilegedOperationsProxy) ShouldOfferSwitchingToNextInputMethod(
 	ctx context.Context,
 	future infra.AndroidFuture,
@@ -991,9 +991,9 @@ func (p *InputMethodPrivilegedOperationsProxy) ShouldOfferSwitchingToNextInputMe
 	return _err
 }
 
-// NotifyUserActionAsync calls notifyUserActionAsync on the remote Binder endpoint.
+// NotifyUserActionAsync invokes notifyUserActionAsync on the Binder endpoint without a service reply.
 //
-// Example: call NotifyUserActionAsync on the IInputMethodPrivilegedOperations service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodPrivilegedOperationsProxy) NotifyUserActionAsync(
 	ctx context.Context,
 ) (_err error) {
@@ -1051,9 +1051,9 @@ func (p *InputMethodPrivilegedOperationsProxy) NotifyUserActionAsync(
 	return _err
 }
 
-// ApplyImeVisibilityAsync calls applyImeVisibilityAsync on the remote Binder endpoint.
+// ApplyImeVisibilityAsync invokes applyImeVisibilityAsync on the Binder endpoint without a service reply.
 //
-// Example: call ApplyImeVisibilityAsync on the IInputMethodPrivilegedOperations service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodPrivilegedOperationsProxy) ApplyImeVisibilityAsync(
 	ctx context.Context,
 	showOrHideInputToken binder.IBinder,
@@ -1133,9 +1133,9 @@ func (p *InputMethodPrivilegedOperationsProxy) ApplyImeVisibilityAsync(
 	return _err
 }
 
-// OnStylusHandwritingReady calls onStylusHandwritingReady on the remote Binder endpoint.
+// OnStylusHandwritingReady invokes onStylusHandwritingReady on the Binder endpoint without a service reply.
 //
-// Example: call OnStylusHandwritingReady on the IInputMethodPrivilegedOperations service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodPrivilegedOperationsProxy) OnStylusHandwritingReady(
 	ctx context.Context,
 	requestId int32,
@@ -1201,9 +1201,9 @@ func (p *InputMethodPrivilegedOperationsProxy) OnStylusHandwritingReady(
 	return _err
 }
 
-// ResetStylusHandwriting calls resetStylusHandwriting on the remote Binder endpoint.
+// ResetStylusHandwriting invokes resetStylusHandwriting on the Binder endpoint without a service reply.
 //
-// Example: call ResetStylusHandwriting on the IInputMethodPrivilegedOperations service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodPrivilegedOperationsProxy) ResetStylusHandwriting(
 	ctx context.Context,
 	requestId int32,
@@ -1265,9 +1265,9 @@ func (p *InputMethodPrivilegedOperationsProxy) ResetStylusHandwriting(
 	return _err
 }
 
-// SwitchKeyboardLayoutAsync calls switchKeyboardLayoutAsync on the remote Binder endpoint.
+// SwitchKeyboardLayoutAsync invokes switchKeyboardLayoutAsync on the Binder endpoint without a service reply.
 //
-// Example: call SwitchKeyboardLayoutAsync on the IInputMethodPrivilegedOperations service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodPrivilegedOperationsProxy) SwitchKeyboardLayoutAsync(
 	ctx context.Context,
 	direction int32,

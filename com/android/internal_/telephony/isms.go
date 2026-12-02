@@ -145,9 +145,9 @@ func (p *SmsProxy) AsBinder() binder.IBinder {
 
 var _ ISms = (*SmsProxy)(nil)
 
-// GetAllMessagesFromIccEfForSubscriber calls getAllMessagesFromIccEfForSubscriber on the remote Binder endpoint.
+// GetAllMessagesFromIccEfForSubscriber invokes getAllMessagesFromIccEfForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllMessagesFromIccEfForSubscriber on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) GetAllMessagesFromIccEfForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -247,9 +247,9 @@ func (p *SmsProxy) GetAllMessagesFromIccEfForSubscriber(
 	return _result, nil
 }
 
-// UpdateMessageOnIccEfForSubscriber calls updateMessageOnIccEfForSubscriber on the remote Binder endpoint.
+// UpdateMessageOnIccEfForSubscriber invokes updateMessageOnIccEfForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateMessageOnIccEfForSubscriber on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) UpdateMessageOnIccEfForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -343,9 +343,9 @@ func (p *SmsProxy) UpdateMessageOnIccEfForSubscriber(
 	return _result, nil
 }
 
-// CopyMessageToIccEfForSubscriber calls copyMessageToIccEfForSubscriber on the remote Binder endpoint.
+// CopyMessageToIccEfForSubscriber invokes copyMessageToIccEfForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: call CopyMessageToIccEfForSubscriber on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) CopyMessageToIccEfForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -439,9 +439,9 @@ func (p *SmsProxy) CopyMessageToIccEfForSubscriber(
 	return _result, nil
 }
 
-// SendDataForSubscriber calls sendDataForSubscriber on the remote Binder endpoint.
+// SendDataForSubscriber invokes sendDataForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: call SendDataForSubscriber on the ISms service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SmsProxy) SendDataForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -566,9 +566,9 @@ func (p *SmsProxy) SendDataForSubscriber(
 	return nil
 }
 
-// SendTextForSubscriber calls sendTextForSubscriber on the remote Binder endpoint.
+// SendTextForSubscriber invokes sendTextForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: call SendTextForSubscriber on the ISms service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SmsProxy) SendTextForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -697,9 +697,9 @@ func (p *SmsProxy) SendTextForSubscriber(
 	return nil
 }
 
-// SendTextForSubscriberWithOptions calls sendTextForSubscriberWithOptions on the remote Binder endpoint.
+// SendTextForSubscriberWithOptions invokes sendTextForSubscriberWithOptions on the Binder endpoint and processes its reply.
 //
-// Example: call SendTextForSubscriberWithOptions on the ISms service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SmsProxy) SendTextForSubscriberWithOptions(
 	ctx context.Context,
 	subId int32,
@@ -836,9 +836,9 @@ func (p *SmsProxy) SendTextForSubscriberWithOptions(
 	return nil
 }
 
-// InjectSmsPduForSubscriber calls injectSmsPduForSubscriber on the remote Binder endpoint.
+// InjectSmsPduForSubscriber invokes injectSmsPduForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: call InjectSmsPduForSubscriber on the ISms service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SmsProxy) InjectSmsPduForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -937,9 +937,9 @@ func (p *SmsProxy) InjectSmsPduForSubscriber(
 	return nil
 }
 
-// SendMultipartTextForSubscriber calls sendMultipartTextForSubscriber on the remote Binder endpoint.
+// SendMultipartTextForSubscriber invokes sendMultipartTextForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: call SendMultipartTextForSubscriber on the ISms service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SmsProxy) SendMultipartTextForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1110,9 +1110,9 @@ func (p *SmsProxy) SendMultipartTextForSubscriber(
 	return nil
 }
 
-// SendMultipartTextForSubscriberWithOptions calls sendMultipartTextForSubscriberWithOptions on the remote Binder endpoint.
+// SendMultipartTextForSubscriberWithOptions invokes sendMultipartTextForSubscriberWithOptions on the Binder endpoint and processes its reply.
 //
-// Example: call SendMultipartTextForSubscriberWithOptions on the ISms service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SmsProxy) SendMultipartTextForSubscriberWithOptions(
 	ctx context.Context,
 	subId int32,
@@ -1291,9 +1291,9 @@ func (p *SmsProxy) SendMultipartTextForSubscriberWithOptions(
 	return nil
 }
 
-// EnableCellBroadcastForSubscriber calls enableCellBroadcastForSubscriber on the remote Binder endpoint.
+// EnableCellBroadcastForSubscriber invokes enableCellBroadcastForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: call EnableCellBroadcastForSubscriber on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) EnableCellBroadcastForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1379,9 +1379,9 @@ func (p *SmsProxy) EnableCellBroadcastForSubscriber(
 	return _result, nil
 }
 
-// DisableCellBroadcastForSubscriber calls disableCellBroadcastForSubscriber on the remote Binder endpoint.
+// DisableCellBroadcastForSubscriber invokes disableCellBroadcastForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: call DisableCellBroadcastForSubscriber on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) DisableCellBroadcastForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1467,9 +1467,9 @@ func (p *SmsProxy) DisableCellBroadcastForSubscriber(
 	return _result, nil
 }
 
-// EnableCellBroadcastRangeForSubscriber calls enableCellBroadcastRangeForSubscriber on the remote Binder endpoint.
+// EnableCellBroadcastRangeForSubscriber invokes enableCellBroadcastRangeForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: call EnableCellBroadcastRangeForSubscriber on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) EnableCellBroadcastRangeForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1559,9 +1559,9 @@ func (p *SmsProxy) EnableCellBroadcastRangeForSubscriber(
 	return _result, nil
 }
 
-// DisableCellBroadcastRangeForSubscriber calls disableCellBroadcastRangeForSubscriber on the remote Binder endpoint.
+// DisableCellBroadcastRangeForSubscriber invokes disableCellBroadcastRangeForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: call DisableCellBroadcastRangeForSubscriber on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) DisableCellBroadcastRangeForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1651,9 +1651,9 @@ func (p *SmsProxy) DisableCellBroadcastRangeForSubscriber(
 	return _result, nil
 }
 
-// GetPremiumSmsPermission calls getPremiumSmsPermission on the remote Binder endpoint.
+// GetPremiumSmsPermission invokes getPremiumSmsPermission on the Binder endpoint and processes its reply.
 //
-// Example: call GetPremiumSmsPermission on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) GetPremiumSmsPermission(
 	ctx context.Context,
 	packageName string,
@@ -1731,9 +1731,9 @@ func (p *SmsProxy) GetPremiumSmsPermission(
 	return _result, nil
 }
 
-// GetPremiumSmsPermissionForSubscriber calls getPremiumSmsPermissionForSubscriber on the remote Binder endpoint.
+// GetPremiumSmsPermissionForSubscriber invokes getPremiumSmsPermissionForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: call GetPremiumSmsPermissionForSubscriber on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) GetPremiumSmsPermissionForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1815,9 +1815,9 @@ func (p *SmsProxy) GetPremiumSmsPermissionForSubscriber(
 	return _result, nil
 }
 
-// SetPremiumSmsPermission calls setPremiumSmsPermission on the remote Binder endpoint.
+// SetPremiumSmsPermission invokes setPremiumSmsPermission on the Binder endpoint and processes its reply.
 //
-// Example: call SetPremiumSmsPermission on the ISms service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SmsProxy) SetPremiumSmsPermission(
 	ctx context.Context,
 	packageName string,
@@ -1894,9 +1894,9 @@ func (p *SmsProxy) SetPremiumSmsPermission(
 	return nil
 }
 
-// SetPremiumSmsPermissionForSubscriber calls setPremiumSmsPermissionForSubscriber on the remote Binder endpoint.
+// SetPremiumSmsPermissionForSubscriber invokes setPremiumSmsPermissionForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: call SetPremiumSmsPermissionForSubscriber on the ISms service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SmsProxy) SetPremiumSmsPermissionForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -1977,9 +1977,9 @@ func (p *SmsProxy) SetPremiumSmsPermissionForSubscriber(
 	return nil
 }
 
-// IsImsSmsSupportedForSubscriber calls isImsSmsSupportedForSubscriber on the remote Binder endpoint.
+// IsImsSmsSupportedForSubscriber invokes isImsSmsSupportedForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: call IsImsSmsSupportedForSubscriber on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) IsImsSmsSupportedForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -2057,9 +2057,9 @@ func (p *SmsProxy) IsImsSmsSupportedForSubscriber(
 	return _result, nil
 }
 
-// IsSmsSimPickActivityNeeded calls isSmsSimPickActivityNeeded on the remote Binder endpoint.
+// IsSmsSimPickActivityNeeded invokes isSmsSimPickActivityNeeded on the Binder endpoint and processes its reply.
 //
-// Example: call IsSmsSimPickActivityNeeded on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) IsSmsSimPickActivityNeeded(
 	ctx context.Context,
 	subId int32,
@@ -2137,9 +2137,9 @@ func (p *SmsProxy) IsSmsSimPickActivityNeeded(
 	return _result, nil
 }
 
-// GetPreferredSmsSubscription calls getPreferredSmsSubscription on the remote Binder endpoint.
+// GetPreferredSmsSubscription invokes getPreferredSmsSubscription on the Binder endpoint and processes its reply.
 //
-// Example: call GetPreferredSmsSubscription on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) GetPreferredSmsSubscription(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2213,9 +2213,9 @@ func (p *SmsProxy) GetPreferredSmsSubscription(
 	return _result, nil
 }
 
-// GetImsSmsFormatForSubscriber calls getImsSmsFormatForSubscriber on the remote Binder endpoint.
+// GetImsSmsFormatForSubscriber invokes getImsSmsFormatForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: call GetImsSmsFormatForSubscriber on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) GetImsSmsFormatForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -2293,9 +2293,9 @@ func (p *SmsProxy) GetImsSmsFormatForSubscriber(
 	return _result, nil
 }
 
-// IsSMSPromptEnabled calls isSMSPromptEnabled on the remote Binder endpoint.
+// IsSMSPromptEnabled invokes isSMSPromptEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsSMSPromptEnabled on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) IsSMSPromptEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2369,9 +2369,9 @@ func (p *SmsProxy) IsSMSPromptEnabled(
 	return _result, nil
 }
 
-// SendStoredText calls sendStoredText on the remote Binder endpoint.
+// SendStoredText invokes sendStoredText on the Binder endpoint and processes its reply.
 //
-// Example: call SendStoredText on the ISms service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SmsProxy) SendStoredText(
 	ctx context.Context,
 	subId int32,
@@ -2494,9 +2494,9 @@ func (p *SmsProxy) SendStoredText(
 	return nil
 }
 
-// SendStoredMultipartText calls sendStoredMultipartText on the remote Binder endpoint.
+// SendStoredMultipartText invokes sendStoredMultipartText on the Binder endpoint and processes its reply.
 //
-// Example: call SendStoredMultipartText on the ISms service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SmsProxy) SendStoredMultipartText(
 	ctx context.Context,
 	subId int32,
@@ -2647,9 +2647,9 @@ func (p *SmsProxy) SendStoredMultipartText(
 	return nil
 }
 
-// GetCarrierConfigValuesForSubscriber calls getCarrierConfigValuesForSubscriber on the remote Binder endpoint.
+// GetCarrierConfigValuesForSubscriber invokes getCarrierConfigValuesForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: call GetCarrierConfigValuesForSubscriber on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) GetCarrierConfigValuesForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -2740,9 +2740,9 @@ func (p *SmsProxy) GetCarrierConfigValuesForSubscriber(
 	return _result, nil
 }
 
-// CreateAppSpecificSmsToken calls createAppSpecificSmsToken on the remote Binder endpoint.
+// CreateAppSpecificSmsToken invokes createAppSpecificSmsToken on the Binder endpoint and processes its reply.
 //
-// Example: call CreateAppSpecificSmsToken on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) CreateAppSpecificSmsToken(
 	ctx context.Context,
 	subId int32,
@@ -2842,9 +2842,9 @@ func (p *SmsProxy) CreateAppSpecificSmsToken(
 	return _result, nil
 }
 
-// CreateAppSpecificSmsTokenWithPackageInfo calls createAppSpecificSmsTokenWithPackageInfo on the remote Binder endpoint.
+// CreateAppSpecificSmsTokenWithPackageInfo invokes createAppSpecificSmsTokenWithPackageInfo on the Binder endpoint and processes its reply.
 //
-// Example: call CreateAppSpecificSmsTokenWithPackageInfo on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) CreateAppSpecificSmsTokenWithPackageInfo(
 	ctx context.Context,
 	subId int32,
@@ -2948,9 +2948,9 @@ func (p *SmsProxy) CreateAppSpecificSmsTokenWithPackageInfo(
 	return _result, nil
 }
 
-// SetStorageMonitorMemoryStatusOverride calls setStorageMonitorMemoryStatusOverride on the remote Binder endpoint.
+// SetStorageMonitorMemoryStatusOverride invokes setStorageMonitorMemoryStatusOverride on the Binder endpoint and processes its reply.
 //
-// Example: call SetStorageMonitorMemoryStatusOverride on the ISms service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SmsProxy) SetStorageMonitorMemoryStatusOverride(
 	ctx context.Context,
 	subId int32,
@@ -3027,9 +3027,9 @@ func (p *SmsProxy) SetStorageMonitorMemoryStatusOverride(
 	return nil
 }
 
-// ClearStorageMonitorMemoryStatusOverride calls clearStorageMonitorMemoryStatusOverride on the remote Binder endpoint.
+// ClearStorageMonitorMemoryStatusOverride invokes clearStorageMonitorMemoryStatusOverride on the Binder endpoint and processes its reply.
 //
-// Example: call ClearStorageMonitorMemoryStatusOverride on the ISms service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SmsProxy) ClearStorageMonitorMemoryStatusOverride(
 	ctx context.Context,
 	subId int32,
@@ -3102,9 +3102,9 @@ func (p *SmsProxy) ClearStorageMonitorMemoryStatusOverride(
 	return nil
 }
 
-// CheckSmsShortCodeDestination calls checkSmsShortCodeDestination on the remote Binder endpoint.
+// CheckSmsShortCodeDestination invokes checkSmsShortCodeDestination on the Binder endpoint and processes its reply.
 //
-// Example: call CheckSmsShortCodeDestination on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) CheckSmsShortCodeDestination(
 	ctx context.Context,
 	subId int32,
@@ -3198,9 +3198,9 @@ func (p *SmsProxy) CheckSmsShortCodeDestination(
 	return _result, nil
 }
 
-// GetSmscAddressFromIccEfForSubscriber calls getSmscAddressFromIccEfForSubscriber on the remote Binder endpoint.
+// GetSmscAddressFromIccEfForSubscriber invokes getSmscAddressFromIccEfForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: call GetSmscAddressFromIccEfForSubscriber on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) GetSmscAddressFromIccEfForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -3282,9 +3282,9 @@ func (p *SmsProxy) GetSmscAddressFromIccEfForSubscriber(
 	return _result, nil
 }
 
-// SetSmscAddressOnIccEfForSubscriber calls setSmscAddressOnIccEfForSubscriber on the remote Binder endpoint.
+// SetSmscAddressOnIccEfForSubscriber invokes setSmscAddressOnIccEfForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: call SetSmscAddressOnIccEfForSubscriber on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) SetSmscAddressOnIccEfForSubscriber(
 	ctx context.Context,
 	smsc string,
@@ -3370,9 +3370,9 @@ func (p *SmsProxy) SetSmscAddressOnIccEfForSubscriber(
 	return _result, nil
 }
 
-// GetSmsCapacityOnIccForSubscriber calls getSmsCapacityOnIccForSubscriber on the remote Binder endpoint.
+// GetSmsCapacityOnIccForSubscriber invokes getSmsCapacityOnIccForSubscriber on the Binder endpoint and processes its reply.
 //
-// Example: call GetSmsCapacityOnIccForSubscriber on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) GetSmsCapacityOnIccForSubscriber(
 	ctx context.Context,
 	subId int32,
@@ -3450,9 +3450,9 @@ func (p *SmsProxy) GetSmsCapacityOnIccForSubscriber(
 	return _result, nil
 }
 
-// ResetAllCellBroadcastRanges calls resetAllCellBroadcastRanges on the remote Binder endpoint.
+// ResetAllCellBroadcastRanges invokes resetAllCellBroadcastRanges on the Binder endpoint and processes its reply.
 //
-// Example: call ResetAllCellBroadcastRanges on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) ResetAllCellBroadcastRanges(
 	ctx context.Context,
 	subId int32,
@@ -3530,9 +3530,9 @@ func (p *SmsProxy) ResetAllCellBroadcastRanges(
 	return _result, nil
 }
 
-// GetWapMessageSize calls getWapMessageSize on the remote Binder endpoint.
+// GetWapMessageSize invokes getWapMessageSize on the Binder endpoint and processes its reply.
 //
-// Example: call GetWapMessageSize on the ISms service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SmsProxy) GetWapMessageSize(
 	ctx context.Context,
 	locationUrl string,

@@ -40,9 +40,9 @@ func (p *CmdCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ICmdCallback = (*CmdCallbackProxy)(nil)
 
-// OnLaunched calls onLaunched on the remote Binder endpoint.
+// OnLaunched invokes onLaunched on the Binder endpoint and processes its reply.
 //
-// Example: call OnLaunched on the ICmdCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CmdCallbackProxy) OnLaunched(
 	ctx context.Context,
 	receiver binder.IBinder,

@@ -51,9 +51,9 @@ func (p *SoundDoseProxy) AsBinder() binder.IBinder {
 
 var _ ISoundDose = (*SoundDoseProxy)(nil)
 
-// SetOutputRs2UpperBound calls setOutputRs2UpperBound on the remote Binder endpoint.
+// SetOutputRs2UpperBound invokes setOutputRs2UpperBound on the Binder endpoint and processes its reply.
 //
-// Example: call SetOutputRs2UpperBound on the ISoundDose service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SoundDoseProxy) SetOutputRs2UpperBound(
 	ctx context.Context,
 	rs2ValueDbA float32,
@@ -126,9 +126,9 @@ func (p *SoundDoseProxy) SetOutputRs2UpperBound(
 	return nil
 }
 
-// GetOutputRs2UpperBound calls getOutputRs2UpperBound on the remote Binder endpoint.
+// GetOutputRs2UpperBound invokes getOutputRs2UpperBound on the Binder endpoint and processes its reply.
 //
-// Example: call GetOutputRs2UpperBound on the ISoundDose service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SoundDoseProxy) GetOutputRs2UpperBound(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -202,9 +202,9 @@ func (p *SoundDoseProxy) GetOutputRs2UpperBound(
 	return _result, nil
 }
 
-// RegisterSoundDoseCallback calls registerSoundDoseCallback on the remote Binder endpoint.
+// RegisterSoundDoseCallback invokes registerSoundDoseCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterSoundDoseCallback on the ISoundDose service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SoundDoseProxy) RegisterSoundDoseCallback(
 	ctx context.Context,
 	callback ISoundDoseIHalSoundDoseCallback,

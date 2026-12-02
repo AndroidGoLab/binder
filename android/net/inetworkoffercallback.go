@@ -43,9 +43,9 @@ func (p *NetworkOfferCallbackProxy) AsBinder() binder.IBinder {
 
 var _ INetworkOfferCallback = (*NetworkOfferCallbackProxy)(nil)
 
-// OnNetworkNeeded calls onNetworkNeeded on the remote Binder endpoint.
+// OnNetworkNeeded invokes onNetworkNeeded on the Binder endpoint without a service reply.
 //
-// Example: call OnNetworkNeeded on the INetworkOfferCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkOfferCallbackProxy) OnNetworkNeeded(
 	ctx context.Context,
 	networkRequest *NetworkRequest,
@@ -110,9 +110,9 @@ func (p *NetworkOfferCallbackProxy) OnNetworkNeeded(
 	return _err
 }
 
-// OnNetworkUnneeded calls onNetworkUnneeded on the remote Binder endpoint.
+// OnNetworkUnneeded invokes onNetworkUnneeded on the Binder endpoint without a service reply.
 //
-// Example: call OnNetworkUnneeded on the INetworkOfferCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkOfferCallbackProxy) OnNetworkUnneeded(
 	ctx context.Context,
 	networkRequest *NetworkRequest,

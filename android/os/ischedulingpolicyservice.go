@@ -43,9 +43,9 @@ func (p *SchedulingPolicyServiceProxy) AsBinder() binder.IBinder {
 
 var _ ISchedulingPolicyService = (*SchedulingPolicyServiceProxy)(nil)
 
-// RequestPriority calls requestPriority on the remote Binder endpoint.
+// RequestPriority invokes requestPriority on the Binder endpoint and processes its reply.
 //
-// Example: call RequestPriority on the ISchedulingPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SchedulingPolicyServiceProxy) RequestPriority(
 	ctx context.Context,
 	pid int32,
@@ -135,9 +135,9 @@ func (p *SchedulingPolicyServiceProxy) RequestPriority(
 	return _result, nil
 }
 
-// RequestCpusetBoost calls requestCpusetBoost on the remote Binder endpoint.
+// RequestCpusetBoost invokes requestCpusetBoost on the Binder endpoint and processes its reply.
 //
-// Example: call RequestCpusetBoost on the ISchedulingPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SchedulingPolicyServiceProxy) RequestCpusetBoost(
 	ctx context.Context,
 	enable bool,

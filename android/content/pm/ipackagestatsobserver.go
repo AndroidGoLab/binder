@@ -40,9 +40,9 @@ func (p *PackageStatsObserverProxy) AsBinder() binder.IBinder {
 
 var _ IPackageStatsObserver = (*PackageStatsObserverProxy)(nil)
 
-// OnGetStatsCompleted calls onGetStatsCompleted on the remote Binder endpoint.
+// OnGetStatsCompleted invokes onGetStatsCompleted on the Binder endpoint without a service reply.
 //
-// Example: call OnGetStatsCompleted on the IPackageStatsObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PackageStatsObserverProxy) OnGetStatsCompleted(
 	ctx context.Context,
 	pStats PackageStats,

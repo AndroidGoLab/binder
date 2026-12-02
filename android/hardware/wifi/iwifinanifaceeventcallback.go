@@ -151,9 +151,9 @@ func (p *WifiNanIfaceEventCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IWifiNanIfaceEventCallback = (*WifiNanIfaceEventCallbackProxy)(nil)
 
-// EventClusterEvent calls eventClusterEvent on the remote Binder endpoint.
+// EventClusterEvent invokes eventClusterEvent on the Binder endpoint without a service reply.
 //
-// Example: call EventClusterEvent on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) EventClusterEvent(
 	ctx context.Context,
 	event NanClusterEventInd,
@@ -221,9 +221,9 @@ func (p *WifiNanIfaceEventCallbackProxy) EventClusterEvent(
 	return _err
 }
 
-// EventDataPathConfirm calls eventDataPathConfirm on the remote Binder endpoint.
+// EventDataPathConfirm invokes eventDataPathConfirm on the Binder endpoint without a service reply.
 //
-// Example: call EventDataPathConfirm on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) EventDataPathConfirm(
 	ctx context.Context,
 	event NanDataPathConfirmInd,
@@ -291,9 +291,9 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDataPathConfirm(
 	return _err
 }
 
-// EventDataPathRequest calls eventDataPathRequest on the remote Binder endpoint.
+// EventDataPathRequest invokes eventDataPathRequest on the Binder endpoint without a service reply.
 //
-// Example: call EventDataPathRequest on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) EventDataPathRequest(
 	ctx context.Context,
 	event NanDataPathRequestInd,
@@ -361,9 +361,9 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDataPathRequest(
 	return _err
 }
 
-// EventDataPathScheduleUpdate calls eventDataPathScheduleUpdate on the remote Binder endpoint.
+// EventDataPathScheduleUpdate invokes eventDataPathScheduleUpdate on the Binder endpoint without a service reply.
 //
-// Example: call EventDataPathScheduleUpdate on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) EventDataPathScheduleUpdate(
 	ctx context.Context,
 	event NanDataPathScheduleUpdateInd,
@@ -431,9 +431,9 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDataPathScheduleUpdate(
 	return _err
 }
 
-// EventDataPathTerminated calls eventDataPathTerminated on the remote Binder endpoint.
+// EventDataPathTerminated invokes eventDataPathTerminated on the Binder endpoint without a service reply.
 //
-// Example: call EventDataPathTerminated on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) EventDataPathTerminated(
 	ctx context.Context,
 	ndpInstanceId int32,
@@ -495,9 +495,9 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDataPathTerminated(
 	return _err
 }
 
-// EventDisabled calls eventDisabled on the remote Binder endpoint.
+// EventDisabled invokes eventDisabled on the Binder endpoint without a service reply.
 //
-// Example: call EventDisabled on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) EventDisabled(
 	ctx context.Context,
 	status NanStatus,
@@ -565,9 +565,9 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDisabled(
 	return _err
 }
 
-// EventFollowupReceived calls eventFollowupReceived on the remote Binder endpoint.
+// EventFollowupReceived invokes eventFollowupReceived on the Binder endpoint without a service reply.
 //
-// Example: call EventFollowupReceived on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) EventFollowupReceived(
 	ctx context.Context,
 	event NanFollowupReceivedInd,
@@ -635,9 +635,9 @@ func (p *WifiNanIfaceEventCallbackProxy) EventFollowupReceived(
 	return _err
 }
 
-// EventMatch calls eventMatch on the remote Binder endpoint.
+// EventMatch invokes eventMatch on the Binder endpoint without a service reply.
 //
-// Example: call EventMatch on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) EventMatch(
 	ctx context.Context,
 	event NanMatchInd,
@@ -705,9 +705,9 @@ func (p *WifiNanIfaceEventCallbackProxy) EventMatch(
 	return _err
 }
 
-// EventMatchExpired calls eventMatchExpired on the remote Binder endpoint.
+// EventMatchExpired invokes eventMatchExpired on the Binder endpoint without a service reply.
 //
-// Example: call EventMatchExpired on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) EventMatchExpired(
 	ctx context.Context,
 	discoverySessionId byte,
@@ -773,9 +773,9 @@ func (p *WifiNanIfaceEventCallbackProxy) EventMatchExpired(
 	return _err
 }
 
-// EventPublishTerminated calls eventPublishTerminated on the remote Binder endpoint.
+// EventPublishTerminated invokes eventPublishTerminated on the Binder endpoint without a service reply.
 //
-// Example: call EventPublishTerminated on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) EventPublishTerminated(
 	ctx context.Context,
 	sessionId byte,
@@ -847,9 +847,9 @@ func (p *WifiNanIfaceEventCallbackProxy) EventPublishTerminated(
 	return _err
 }
 
-// EventSubscribeTerminated calls eventSubscribeTerminated on the remote Binder endpoint.
+// EventSubscribeTerminated invokes eventSubscribeTerminated on the Binder endpoint without a service reply.
 //
-// Example: call EventSubscribeTerminated on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) EventSubscribeTerminated(
 	ctx context.Context,
 	sessionId byte,
@@ -921,9 +921,9 @@ func (p *WifiNanIfaceEventCallbackProxy) EventSubscribeTerminated(
 	return _err
 }
 
-// EventTransmitFollowup calls eventTransmitFollowup on the remote Binder endpoint.
+// EventTransmitFollowup invokes eventTransmitFollowup on the Binder endpoint without a service reply.
 //
-// Example: call EventTransmitFollowup on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) EventTransmitFollowup(
 	ctx context.Context,
 	id uint16,
@@ -995,9 +995,9 @@ func (p *WifiNanIfaceEventCallbackProxy) EventTransmitFollowup(
 	return _err
 }
 
-// EventSuspensionModeChanged calls eventSuspensionModeChanged on the remote Binder endpoint.
+// EventSuspensionModeChanged invokes eventSuspensionModeChanged on the Binder endpoint without a service reply.
 //
-// Example: call EventSuspensionModeChanged on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) EventSuspensionModeChanged(
 	ctx context.Context,
 	event NanSuspensionModeChangeInd,
@@ -1065,9 +1065,9 @@ func (p *WifiNanIfaceEventCallbackProxy) EventSuspensionModeChanged(
 	return _err
 }
 
-// NotifyCapabilitiesResponse calls notifyCapabilitiesResponse on the remote Binder endpoint.
+// NotifyCapabilitiesResponse invokes notifyCapabilitiesResponse on the Binder endpoint without a service reply.
 //
-// Example: call NotifyCapabilitiesResponse on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) NotifyCapabilitiesResponse(
 	ctx context.Context,
 	id uint16,
@@ -1149,9 +1149,9 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyCapabilitiesResponse(
 	return _err
 }
 
-// NotifyConfigResponse calls notifyConfigResponse on the remote Binder endpoint.
+// NotifyConfigResponse invokes notifyConfigResponse on the Binder endpoint without a service reply.
 //
-// Example: call NotifyConfigResponse on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) NotifyConfigResponse(
 	ctx context.Context,
 	id uint16,
@@ -1223,9 +1223,9 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyConfigResponse(
 	return _err
 }
 
-// NotifyCreateDataInterfaceResponse calls notifyCreateDataInterfaceResponse on the remote Binder endpoint.
+// NotifyCreateDataInterfaceResponse invokes notifyCreateDataInterfaceResponse on the Binder endpoint without a service reply.
 //
-// Example: call NotifyCreateDataInterfaceResponse on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) NotifyCreateDataInterfaceResponse(
 	ctx context.Context,
 	id uint16,
@@ -1297,9 +1297,9 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyCreateDataInterfaceResponse(
 	return _err
 }
 
-// NotifyDeleteDataInterfaceResponse calls notifyDeleteDataInterfaceResponse on the remote Binder endpoint.
+// NotifyDeleteDataInterfaceResponse invokes notifyDeleteDataInterfaceResponse on the Binder endpoint without a service reply.
 //
-// Example: call NotifyDeleteDataInterfaceResponse on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) NotifyDeleteDataInterfaceResponse(
 	ctx context.Context,
 	id uint16,
@@ -1371,9 +1371,9 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyDeleteDataInterfaceResponse(
 	return _err
 }
 
-// NotifyDisableResponse calls notifyDisableResponse on the remote Binder endpoint.
+// NotifyDisableResponse invokes notifyDisableResponse on the Binder endpoint without a service reply.
 //
-// Example: call NotifyDisableResponse on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) NotifyDisableResponse(
 	ctx context.Context,
 	id uint16,
@@ -1445,9 +1445,9 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyDisableResponse(
 	return _err
 }
 
-// NotifyEnableResponse calls notifyEnableResponse on the remote Binder endpoint.
+// NotifyEnableResponse invokes notifyEnableResponse on the Binder endpoint without a service reply.
 //
-// Example: call NotifyEnableResponse on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) NotifyEnableResponse(
 	ctx context.Context,
 	id uint16,
@@ -1519,9 +1519,9 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyEnableResponse(
 	return _err
 }
 
-// NotifyInitiateDataPathResponse calls notifyInitiateDataPathResponse on the remote Binder endpoint.
+// NotifyInitiateDataPathResponse invokes notifyInitiateDataPathResponse on the Binder endpoint without a service reply.
 //
-// Example: call NotifyInitiateDataPathResponse on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiateDataPathResponse(
 	ctx context.Context,
 	id uint16,
@@ -1597,9 +1597,9 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiateDataPathResponse(
 	return _err
 }
 
-// NotifyRespondToDataPathIndicationResponse calls notifyRespondToDataPathIndicationResponse on the remote Binder endpoint.
+// NotifyRespondToDataPathIndicationResponse invokes notifyRespondToDataPathIndicationResponse on the Binder endpoint without a service reply.
 //
-// Example: call NotifyRespondToDataPathIndicationResponse on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) NotifyRespondToDataPathIndicationResponse(
 	ctx context.Context,
 	id uint16,
@@ -1671,9 +1671,9 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyRespondToDataPathIndicationRespon
 	return _err
 }
 
-// NotifyStartPublishResponse calls notifyStartPublishResponse on the remote Binder endpoint.
+// NotifyStartPublishResponse invokes notifyStartPublishResponse on the Binder endpoint without a service reply.
 //
-// Example: call NotifyStartPublishResponse on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) NotifyStartPublishResponse(
 	ctx context.Context,
 	id uint16,
@@ -1749,9 +1749,9 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStartPublishResponse(
 	return _err
 }
 
-// NotifyStartSubscribeResponse calls notifyStartSubscribeResponse on the remote Binder endpoint.
+// NotifyStartSubscribeResponse invokes notifyStartSubscribeResponse on the Binder endpoint without a service reply.
 //
-// Example: call NotifyStartSubscribeResponse on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) NotifyStartSubscribeResponse(
 	ctx context.Context,
 	id uint16,
@@ -1827,9 +1827,9 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStartSubscribeResponse(
 	return _err
 }
 
-// NotifyStopPublishResponse calls notifyStopPublishResponse on the remote Binder endpoint.
+// NotifyStopPublishResponse invokes notifyStopPublishResponse on the Binder endpoint without a service reply.
 //
-// Example: call NotifyStopPublishResponse on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) NotifyStopPublishResponse(
 	ctx context.Context,
 	id uint16,
@@ -1901,9 +1901,9 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStopPublishResponse(
 	return _err
 }
 
-// NotifyStopSubscribeResponse calls notifyStopSubscribeResponse on the remote Binder endpoint.
+// NotifyStopSubscribeResponse invokes notifyStopSubscribeResponse on the Binder endpoint without a service reply.
 //
-// Example: call NotifyStopSubscribeResponse on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) NotifyStopSubscribeResponse(
 	ctx context.Context,
 	id uint16,
@@ -1975,9 +1975,9 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStopSubscribeResponse(
 	return _err
 }
 
-// NotifyTerminateDataPathResponse calls notifyTerminateDataPathResponse on the remote Binder endpoint.
+// NotifyTerminateDataPathResponse invokes notifyTerminateDataPathResponse on the Binder endpoint without a service reply.
 //
-// Example: call NotifyTerminateDataPathResponse on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) NotifyTerminateDataPathResponse(
 	ctx context.Context,
 	id uint16,
@@ -2049,9 +2049,9 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyTerminateDataPathResponse(
 	return _err
 }
 
-// NotifySuspendResponse calls notifySuspendResponse on the remote Binder endpoint.
+// NotifySuspendResponse invokes notifySuspendResponse on the Binder endpoint without a service reply.
 //
-// Example: call NotifySuspendResponse on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) NotifySuspendResponse(
 	ctx context.Context,
 	id uint16,
@@ -2123,9 +2123,9 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifySuspendResponse(
 	return _err
 }
 
-// NotifyResumeResponse calls notifyResumeResponse on the remote Binder endpoint.
+// NotifyResumeResponse invokes notifyResumeResponse on the Binder endpoint without a service reply.
 //
-// Example: call NotifyResumeResponse on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) NotifyResumeResponse(
 	ctx context.Context,
 	id uint16,
@@ -2197,9 +2197,9 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyResumeResponse(
 	return _err
 }
 
-// NotifyTransmitFollowupResponse calls notifyTransmitFollowupResponse on the remote Binder endpoint.
+// NotifyTransmitFollowupResponse invokes notifyTransmitFollowupResponse on the Binder endpoint without a service reply.
 //
-// Example: call NotifyTransmitFollowupResponse on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) NotifyTransmitFollowupResponse(
 	ctx context.Context,
 	id uint16,
@@ -2271,9 +2271,9 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyTransmitFollowupResponse(
 	return _err
 }
 
-// EventPairingRequest calls eventPairingRequest on the remote Binder endpoint.
+// EventPairingRequest invokes eventPairingRequest on the Binder endpoint without a service reply.
 //
-// Example: call EventPairingRequest on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) EventPairingRequest(
 	ctx context.Context,
 	event NanPairingRequestInd,
@@ -2341,9 +2341,9 @@ func (p *WifiNanIfaceEventCallbackProxy) EventPairingRequest(
 	return _err
 }
 
-// EventPairingConfirm calls eventPairingConfirm on the remote Binder endpoint.
+// EventPairingConfirm invokes eventPairingConfirm on the Binder endpoint without a service reply.
 //
-// Example: call EventPairingConfirm on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) EventPairingConfirm(
 	ctx context.Context,
 	event NanPairingConfirmInd,
@@ -2411,9 +2411,9 @@ func (p *WifiNanIfaceEventCallbackProxy) EventPairingConfirm(
 	return _err
 }
 
-// NotifyInitiatePairingResponse calls notifyInitiatePairingResponse on the remote Binder endpoint.
+// NotifyInitiatePairingResponse invokes notifyInitiatePairingResponse on the Binder endpoint without a service reply.
 //
-// Example: call NotifyInitiatePairingResponse on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiatePairingResponse(
 	ctx context.Context,
 	id uint16,
@@ -2489,9 +2489,9 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiatePairingResponse(
 	return _err
 }
 
-// NotifyRespondToPairingIndicationResponse calls notifyRespondToPairingIndicationResponse on the remote Binder endpoint.
+// NotifyRespondToPairingIndicationResponse invokes notifyRespondToPairingIndicationResponse on the Binder endpoint without a service reply.
 //
-// Example: call NotifyRespondToPairingIndicationResponse on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) NotifyRespondToPairingIndicationResponse(
 	ctx context.Context,
 	id uint16,
@@ -2563,9 +2563,9 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyRespondToPairingIndicationRespons
 	return _err
 }
 
-// EventBootstrappingRequest calls eventBootstrappingRequest on the remote Binder endpoint.
+// EventBootstrappingRequest invokes eventBootstrappingRequest on the Binder endpoint without a service reply.
 //
-// Example: call EventBootstrappingRequest on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) EventBootstrappingRequest(
 	ctx context.Context,
 	event NanBootstrappingRequestInd,
@@ -2633,9 +2633,9 @@ func (p *WifiNanIfaceEventCallbackProxy) EventBootstrappingRequest(
 	return _err
 }
 
-// EventBootstrappingConfirm calls eventBootstrappingConfirm on the remote Binder endpoint.
+// EventBootstrappingConfirm invokes eventBootstrappingConfirm on the Binder endpoint without a service reply.
 //
-// Example: call EventBootstrappingConfirm on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) EventBootstrappingConfirm(
 	ctx context.Context,
 	event NanBootstrappingConfirmInd,
@@ -2703,9 +2703,9 @@ func (p *WifiNanIfaceEventCallbackProxy) EventBootstrappingConfirm(
 	return _err
 }
 
-// NotifyInitiateBootstrappingResponse calls notifyInitiateBootstrappingResponse on the remote Binder endpoint.
+// NotifyInitiateBootstrappingResponse invokes notifyInitiateBootstrappingResponse on the Binder endpoint without a service reply.
 //
-// Example: call NotifyInitiateBootstrappingResponse on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiateBootstrappingResponse(
 	ctx context.Context,
 	id uint16,
@@ -2781,9 +2781,9 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiateBootstrappingResponse(
 	return _err
 }
 
-// NotifyRespondToBootstrappingIndicationResponse calls notifyRespondToBootstrappingIndicationResponse on the remote Binder endpoint.
+// NotifyRespondToBootstrappingIndicationResponse invokes notifyRespondToBootstrappingIndicationResponse on the Binder endpoint without a service reply.
 //
-// Example: call NotifyRespondToBootstrappingIndicationResponse on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) NotifyRespondToBootstrappingIndicationResponse(
 	ctx context.Context,
 	id uint16,
@@ -2855,9 +2855,9 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyRespondToBootstrappingIndicationR
 	return _err
 }
 
-// NotifyTerminatePairingResponse calls notifyTerminatePairingResponse on the remote Binder endpoint.
+// NotifyTerminatePairingResponse invokes notifyTerminatePairingResponse on the Binder endpoint without a service reply.
 //
-// Example: call NotifyTerminatePairingResponse on the IWifiNanIfaceEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiNanIfaceEventCallbackProxy) NotifyTerminatePairingResponse(
 	ctx context.Context,
 	id uint16,

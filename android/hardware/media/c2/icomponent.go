@@ -77,9 +77,9 @@ func (p *ComponentProxy) AsBinder() binder.IBinder {
 
 var _ IComponent = (*ComponentProxy)(nil)
 
-// ConfigureVideoTunnel calls configureVideoTunnel on the remote Binder endpoint.
+// ConfigureVideoTunnel invokes configureVideoTunnel on the Binder endpoint and processes its reply.
 //
-// Example: call ConfigureVideoTunnel on the IComponent service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComponentProxy) ConfigureVideoTunnel(
 	ctx context.Context,
 	avSyncHwId int32,
@@ -162,9 +162,9 @@ func (p *ComponentProxy) ConfigureVideoTunnel(
 	return _result, nil
 }
 
-// CreateBlockPool calls createBlockPool on the remote Binder endpoint.
+// CreateBlockPool invokes createBlockPool on the Binder endpoint and processes its reply.
 //
-// Example: call CreateBlockPool on the IComponent service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComponentProxy) CreateBlockPool(
 	ctx context.Context,
 	allocator IComponentBlockPoolAllocator,
@@ -261,9 +261,9 @@ func (p *ComponentProxy) CreateBlockPool(
 	return _result, nil
 }
 
-// DestroyBlockPool calls destroyBlockPool on the remote Binder endpoint.
+// DestroyBlockPool invokes destroyBlockPool on the Binder endpoint and processes its reply.
 //
-// Example: call DestroyBlockPool on the IComponent service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComponentProxy) DestroyBlockPool(
 	ctx context.Context,
 	blockPoolId int64,
@@ -336,9 +336,9 @@ func (p *ComponentProxy) DestroyBlockPool(
 	return nil
 }
 
-// Drain calls drain on the remote Binder endpoint.
+// Drain invokes drain on the Binder endpoint and processes its reply.
 //
-// Example: call Drain on the IComponent service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComponentProxy) Drain(
 	ctx context.Context,
 	withEos bool,
@@ -411,9 +411,9 @@ func (p *ComponentProxy) Drain(
 	return nil
 }
 
-// Flush calls flush on the remote Binder endpoint.
+// Flush invokes flush on the Binder endpoint and processes its reply.
 //
-// Example: call Flush on the IComponent service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComponentProxy) Flush(
 	ctx context.Context,
 ) (_result WorkBundle, _err error) {
@@ -492,9 +492,9 @@ func (p *ComponentProxy) Flush(
 	return _result, nil
 }
 
-// GetInterface calls getInterface on the remote Binder endpoint.
+// GetInterface invokes getInterface on the Binder endpoint and processes its reply.
 //
-// Example: call GetInterface on the IComponent service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComponentProxy) GetInterface(
 	ctx context.Context,
 ) (_result IComponentInterface, _err error) {
@@ -579,9 +579,9 @@ func (p *ComponentProxy) GetInterface(
 	return _result, nil
 }
 
-// Queue calls queue on the remote Binder endpoint.
+// Queue invokes queue on the Binder endpoint and processes its reply.
 //
-// Example: call Queue on the IComponent service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComponentProxy) Queue(
 	ctx context.Context,
 	workBundle WorkBundle,
@@ -660,9 +660,9 @@ func (p *ComponentProxy) Queue(
 	return nil
 }
 
-// Release calls release on the remote Binder endpoint.
+// Release invokes release on the Binder endpoint and processes its reply.
 //
-// Example: call Release on the IComponent service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComponentProxy) Release(
 	ctx context.Context,
 ) (_err error) {
@@ -731,9 +731,9 @@ func (p *ComponentProxy) Release(
 	return nil
 }
 
-// Reset calls reset on the remote Binder endpoint.
+// Reset invokes reset on the Binder endpoint and processes its reply.
 //
-// Example: call Reset on the IComponent service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComponentProxy) Reset(
 	ctx context.Context,
 ) (_err error) {
@@ -802,9 +802,9 @@ func (p *ComponentProxy) Reset(
 	return nil
 }
 
-// Start calls start on the remote Binder endpoint.
+// Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: call Start on the IComponent service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComponentProxy) Start(
 	ctx context.Context,
 ) (_err error) {
@@ -873,9 +873,9 @@ func (p *ComponentProxy) Start(
 	return nil
 }
 
-// Stop calls stop on the remote Binder endpoint.
+// Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: call Stop on the IComponent service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComponentProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -944,9 +944,9 @@ func (p *ComponentProxy) Stop(
 	return nil
 }
 
-// ConnectToInputSurface calls connectToInputSurface on the remote Binder endpoint.
+// ConnectToInputSurface invokes connectToInputSurface on the Binder endpoint and processes its reply.
 //
-// Example: call ConnectToInputSurface on the IComponent service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComponentProxy) ConnectToInputSurface(
 	ctx context.Context,
 	inputSurface IInputSurface,
@@ -1039,9 +1039,9 @@ func (p *ComponentProxy) ConnectToInputSurface(
 	return _result, nil
 }
 
-// AsInputSink calls asInputSink on the remote Binder endpoint.
+// AsInputSink invokes asInputSink on the Binder endpoint and processes its reply.
 //
-// Example: call AsInputSink on the IComponent service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComponentProxy) AsInputSink(
 	ctx context.Context,
 ) (_result IInputSink, _err error) {

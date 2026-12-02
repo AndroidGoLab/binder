@@ -171,9 +171,9 @@ func (p *FingerprintServiceProxy) AsBinder() binder.IBinder {
 
 var _ IFingerprintService = (*FingerprintServiceProxy)(nil)
 
-// CreateTestSession calls createTestSession on the remote Binder endpoint.
+// CreateTestSession invokes createTestSession on the Binder endpoint and processes its reply.
 //
-// Example: call CreateTestSession on the IFingerprintService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FingerprintServiceProxy) CreateTestSession(
 	ctx context.Context,
 	sensorId int32,
@@ -274,9 +274,9 @@ func (p *FingerprintServiceProxy) CreateTestSession(
 	return _result, nil
 }
 
-// DumpSensorServiceStateProto calls dumpSensorServiceStateProto on the remote Binder endpoint.
+// DumpSensorServiceStateProto invokes dumpSensorServiceStateProto on the Binder endpoint and processes its reply.
 //
-// Example: call DumpSensorServiceStateProto on the IFingerprintService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FingerprintServiceProxy) DumpSensorServiceStateProto(
 	ctx context.Context,
 	sensorId int32,
@@ -358,9 +358,9 @@ func (p *FingerprintServiceProxy) DumpSensorServiceStateProto(
 	return _result, nil
 }
 
-// GetSensorPropertiesInternal calls getSensorPropertiesInternal on the remote Binder endpoint.
+// GetSensorPropertiesInternal invokes getSensorPropertiesInternal on the Binder endpoint and processes its reply.
 //
-// Example: call GetSensorPropertiesInternal on the IFingerprintService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FingerprintServiceProxy) GetSensorPropertiesInternal(
 	ctx context.Context,
 ) (_result []FingerprintSensorPropertiesInternal, _err error) {
@@ -456,9 +456,9 @@ func (p *FingerprintServiceProxy) GetSensorPropertiesInternal(
 	return _result, nil
 }
 
-// GetSensorProperties calls getSensorProperties on the remote Binder endpoint.
+// GetSensorProperties invokes getSensorProperties on the Binder endpoint and processes its reply.
 //
-// Example: call GetSensorProperties on the IFingerprintService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FingerprintServiceProxy) GetSensorProperties(
 	ctx context.Context,
 	sensorId int32,
@@ -545,9 +545,9 @@ func (p *FingerprintServiceProxy) GetSensorProperties(
 	return _result, nil
 }
 
-// Authenticate calls authenticate on the remote Binder endpoint.
+// Authenticate invokes authenticate on the Binder endpoint and processes its reply.
 //
-// Example: call Authenticate on the IFingerprintService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FingerprintServiceProxy) Authenticate(
 	ctx context.Context,
 	token binder.IBinder,
@@ -659,9 +659,9 @@ func (p *FingerprintServiceProxy) Authenticate(
 	return _result, nil
 }
 
-// DetectFingerprint calls detectFingerprint on the remote Binder endpoint.
+// DetectFingerprint invokes detectFingerprint on the Binder endpoint and processes its reply.
 //
-// Example: call DetectFingerprint on the IFingerprintService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FingerprintServiceProxy) DetectFingerprint(
 	ctx context.Context,
 	token binder.IBinder,
@@ -769,9 +769,9 @@ func (p *FingerprintServiceProxy) DetectFingerprint(
 	return _result, nil
 }
 
-// PrepareForAuthentication calls prepareForAuthentication on the remote Binder endpoint.
+// PrepareForAuthentication invokes prepareForAuthentication on the Binder endpoint and processes its reply.
 //
-// Example: call PrepareForAuthentication on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) PrepareForAuthentication(
 	ctx context.Context,
 	token binder.IBinder,
@@ -894,9 +894,9 @@ func (p *FingerprintServiceProxy) PrepareForAuthentication(
 	return nil
 }
 
-// StartPreparedClient calls startPreparedClient on the remote Binder endpoint.
+// StartPreparedClient invokes startPreparedClient on the Binder endpoint and processes its reply.
 //
-// Example: call StartPreparedClient on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) StartPreparedClient(
 	ctx context.Context,
 	sensorId int32,
@@ -973,9 +973,9 @@ func (p *FingerprintServiceProxy) StartPreparedClient(
 	return nil
 }
 
-// CancelAuthentication calls cancelAuthentication on the remote Binder endpoint.
+// CancelAuthentication invokes cancelAuthentication on the Binder endpoint and processes its reply.
 //
-// Example: call CancelAuthentication on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) CancelAuthentication(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1071,9 +1071,9 @@ func (p *FingerprintServiceProxy) CancelAuthentication(
 	return nil
 }
 
-// CancelFingerprintDetect calls cancelFingerprintDetect on the remote Binder endpoint.
+// CancelFingerprintDetect invokes cancelFingerprintDetect on the Binder endpoint and processes its reply.
 //
-// Example: call CancelFingerprintDetect on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) CancelFingerprintDetect(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1166,9 +1166,9 @@ func (p *FingerprintServiceProxy) CancelFingerprintDetect(
 	return nil
 }
 
-// CancelAuthenticationFromService calls cancelAuthenticationFromService on the remote Binder endpoint.
+// CancelAuthenticationFromService invokes cancelAuthenticationFromService on the Binder endpoint and processes its reply.
 //
-// Example: call CancelAuthenticationFromService on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) CancelAuthenticationFromService(
 	ctx context.Context,
 	sensorId int32,
@@ -1265,9 +1265,9 @@ func (p *FingerprintServiceProxy) CancelAuthenticationFromService(
 	return nil
 }
 
-// Enroll calls enroll on the remote Binder endpoint.
+// Enroll invokes enroll on the Binder endpoint and processes its reply.
 //
-// Example: call Enroll on the IFingerprintService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FingerprintServiceProxy) Enroll(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1390,9 +1390,9 @@ func (p *FingerprintServiceProxy) Enroll(
 	return _result, nil
 }
 
-// CancelEnrollment calls cancelEnrollment on the remote Binder endpoint.
+// CancelEnrollment invokes cancelEnrollment on the Binder endpoint and processes its reply.
 //
-// Example: call CancelEnrollment on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) CancelEnrollment(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1481,9 +1481,9 @@ func (p *FingerprintServiceProxy) CancelEnrollment(
 	return nil
 }
 
-// Remove calls remove on the remote Binder endpoint.
+// Remove invokes remove on the Binder endpoint and processes its reply.
 //
-// Example: call Remove on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) Remove(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1587,9 +1587,9 @@ func (p *FingerprintServiceProxy) Remove(
 	return nil
 }
 
-// RemoveAll calls removeAll on the remote Binder endpoint.
+// RemoveAll invokes removeAll on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveAll on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) RemoveAll(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1689,9 +1689,9 @@ func (p *FingerprintServiceProxy) RemoveAll(
 	return nil
 }
 
-// Rename calls rename on the remote Binder endpoint.
+// Rename invokes rename on the Binder endpoint and processes its reply.
 //
-// Example: call Rename on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) Rename(
 	ctx context.Context,
 	fingerId int32,
@@ -1772,9 +1772,9 @@ func (p *FingerprintServiceProxy) Rename(
 	return nil
 }
 
-// GetEnrolledFingerprints calls getEnrolledFingerprints on the remote Binder endpoint.
+// GetEnrolledFingerprints invokes getEnrolledFingerprints on the Binder endpoint and processes its reply.
 //
-// Example: call GetEnrolledFingerprints on the IFingerprintService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FingerprintServiceProxy) GetEnrolledFingerprints(
 	ctx context.Context,
 ) (_result []Fingerprint, _err error) {
@@ -1876,9 +1876,9 @@ func (p *FingerprintServiceProxy) GetEnrolledFingerprints(
 	return _result, nil
 }
 
-// IsHardwareDetectedDeprecated calls isHardwareDetectedDeprecated on the remote Binder endpoint.
+// IsHardwareDetectedDeprecated invokes isHardwareDetectedDeprecated on the Binder endpoint and processes its reply.
 //
-// Example: call IsHardwareDetectedDeprecated on the IFingerprintService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FingerprintServiceProxy) IsHardwareDetectedDeprecated(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1959,9 +1959,9 @@ func (p *FingerprintServiceProxy) IsHardwareDetectedDeprecated(
 	return _result, nil
 }
 
-// IsHardwareDetected calls isHardwareDetected on the remote Binder endpoint.
+// IsHardwareDetected invokes isHardwareDetected on the Binder endpoint and processes its reply.
 //
-// Example: call IsHardwareDetected on the IFingerprintService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FingerprintServiceProxy) IsHardwareDetected(
 	ctx context.Context,
 	sensorId int32,
@@ -2043,9 +2043,9 @@ func (p *FingerprintServiceProxy) IsHardwareDetected(
 	return _result, nil
 }
 
-// GenerateChallenge calls generateChallenge on the remote Binder endpoint.
+// GenerateChallenge invokes generateChallenge on the Binder endpoint and processes its reply.
 //
-// Example: call GenerateChallenge on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) GenerateChallenge(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2149,9 +2149,9 @@ func (p *FingerprintServiceProxy) GenerateChallenge(
 	return nil
 }
 
-// RevokeChallenge calls revokeChallenge on the remote Binder endpoint.
+// RevokeChallenge invokes revokeChallenge on the Binder endpoint and processes its reply.
 //
-// Example: call RevokeChallenge on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) RevokeChallenge(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2251,9 +2251,9 @@ func (p *FingerprintServiceProxy) RevokeChallenge(
 	return nil
 }
 
-// HasEnrolledFingerprintsDeprecated calls hasEnrolledFingerprintsDeprecated on the remote Binder endpoint.
+// HasEnrolledFingerprintsDeprecated invokes hasEnrolledFingerprintsDeprecated on the Binder endpoint and processes its reply.
 //
-// Example: call HasEnrolledFingerprintsDeprecated on the IFingerprintService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FingerprintServiceProxy) HasEnrolledFingerprintsDeprecated(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2337,9 +2337,9 @@ func (p *FingerprintServiceProxy) HasEnrolledFingerprintsDeprecated(
 	return _result, nil
 }
 
-// HasEnrolledFingerprints calls hasEnrolledFingerprints on the remote Binder endpoint.
+// HasEnrolledFingerprints invokes hasEnrolledFingerprints on the Binder endpoint and processes its reply.
 //
-// Example: call HasEnrolledFingerprints on the IFingerprintService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FingerprintServiceProxy) HasEnrolledFingerprints(
 	ctx context.Context,
 	sensorId int32,
@@ -2424,9 +2424,9 @@ func (p *FingerprintServiceProxy) HasEnrolledFingerprints(
 	return _result, nil
 }
 
-// GetLockoutModeForUser calls getLockoutModeForUser on the remote Binder endpoint.
+// GetLockoutModeForUser invokes getLockoutModeForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetLockoutModeForUser on the IFingerprintService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FingerprintServiceProxy) GetLockoutModeForUser(
 	ctx context.Context,
 	sensorId int32,
@@ -2508,9 +2508,9 @@ func (p *FingerprintServiceProxy) GetLockoutModeForUser(
 	return _result, nil
 }
 
-// InvalidateAuthenticatorId calls invalidateAuthenticatorId on the remote Binder endpoint.
+// InvalidateAuthenticatorId invokes invalidateAuthenticatorId on the Binder endpoint and processes its reply.
 //
-// Example: call InvalidateAuthenticatorId on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) InvalidateAuthenticatorId(
 	ctx context.Context,
 	sensorId int32,
@@ -2603,9 +2603,9 @@ func (p *FingerprintServiceProxy) InvalidateAuthenticatorId(
 	return nil
 }
 
-// GetAuthenticatorId calls getAuthenticatorId on the remote Binder endpoint.
+// GetAuthenticatorId invokes getAuthenticatorId on the Binder endpoint and processes its reply.
 //
-// Example: call GetAuthenticatorId on the IFingerprintService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FingerprintServiceProxy) GetAuthenticatorId(
 	ctx context.Context,
 	sensorId int32,
@@ -2687,9 +2687,9 @@ func (p *FingerprintServiceProxy) GetAuthenticatorId(
 	return _result, nil
 }
 
-// ResetLockout calls resetLockout on the remote Binder endpoint.
+// ResetLockout invokes resetLockout on the Binder endpoint and processes its reply.
 //
-// Example: call ResetLockout on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) ResetLockout(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2790,9 +2790,9 @@ func (p *FingerprintServiceProxy) ResetLockout(
 	return nil
 }
 
-// AddLockoutResetCallback calls addLockoutResetCallback on the remote Binder endpoint.
+// AddLockoutResetCallback invokes addLockoutResetCallback on the Binder endpoint and processes its reply.
 //
-// Example: call AddLockoutResetCallback on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) AddLockoutResetCallback(
 	ctx context.Context,
 	callback biometrics.IBiometricServiceLockoutResetCallback,
@@ -2881,9 +2881,9 @@ func (p *FingerprintServiceProxy) AddLockoutResetCallback(
 	return nil
 }
 
-// IsClientActive calls isClientActive on the remote Binder endpoint.
+// IsClientActive invokes isClientActive on the Binder endpoint and processes its reply.
 //
-// Example: call IsClientActive on the IFingerprintService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FingerprintServiceProxy) IsClientActive(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2957,9 +2957,9 @@ func (p *FingerprintServiceProxy) IsClientActive(
 	return _result, nil
 }
 
-// AddClientActiveCallback calls addClientActiveCallback on the remote Binder endpoint.
+// AddClientActiveCallback invokes addClientActiveCallback on the Binder endpoint and processes its reply.
 //
-// Example: call AddClientActiveCallback on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) AddClientActiveCallback(
 	ctx context.Context,
 	callback IFingerprintClientActiveCallback,
@@ -3044,9 +3044,9 @@ func (p *FingerprintServiceProxy) AddClientActiveCallback(
 	return nil
 }
 
-// RemoveClientActiveCallback calls removeClientActiveCallback on the remote Binder endpoint.
+// RemoveClientActiveCallback invokes removeClientActiveCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveClientActiveCallback on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) RemoveClientActiveCallback(
 	ctx context.Context,
 	callback IFingerprintClientActiveCallback,
@@ -3131,9 +3131,9 @@ func (p *FingerprintServiceProxy) RemoveClientActiveCallback(
 	return nil
 }
 
-// RegisterAuthenticatorsLegacy calls registerAuthenticatorsLegacy on the remote Binder endpoint.
+// RegisterAuthenticatorsLegacy invokes registerAuthenticatorsLegacy on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterAuthenticatorsLegacy on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) RegisterAuthenticatorsLegacy(
 	ctx context.Context,
 	fingerprintSensorConfigurations FingerprintSensorConfigurations,
@@ -3212,9 +3212,9 @@ func (p *FingerprintServiceProxy) RegisterAuthenticatorsLegacy(
 	return nil
 }
 
-// RegisterAuthenticators calls registerAuthenticators on the remote Binder endpoint.
+// RegisterAuthenticators invokes registerAuthenticators on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterAuthenticators on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) RegisterAuthenticators(
 	ctx context.Context,
 	hidlSensors []FingerprintSensorPropertiesInternal,
@@ -3307,9 +3307,9 @@ func (p *FingerprintServiceProxy) RegisterAuthenticators(
 	return nil
 }
 
-// AddAuthenticatorsRegisteredCallback calls addAuthenticatorsRegisteredCallback on the remote Binder endpoint.
+// AddAuthenticatorsRegisteredCallback invokes addAuthenticatorsRegisteredCallback on the Binder endpoint and processes its reply.
 //
-// Example: call AddAuthenticatorsRegisteredCallback on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) AddAuthenticatorsRegisteredCallback(
 	ctx context.Context,
 	callback IFingerprintAuthenticatorsRegisteredCallback,
@@ -3394,9 +3394,9 @@ func (p *FingerprintServiceProxy) AddAuthenticatorsRegisteredCallback(
 	return nil
 }
 
-// OnPointerDown calls onPointerDown on the remote Binder endpoint.
+// OnPointerDown invokes onPointerDown on the Binder endpoint and processes its reply.
 //
-// Example: call OnPointerDown on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) OnPointerDown(
 	ctx context.Context,
 	requestId int64,
@@ -3483,9 +3483,9 @@ func (p *FingerprintServiceProxy) OnPointerDown(
 	return nil
 }
 
-// OnPointerUp calls onPointerUp on the remote Binder endpoint.
+// OnPointerUp invokes onPointerUp on the Binder endpoint and processes its reply.
 //
-// Example: call OnPointerUp on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) OnPointerUp(
 	ctx context.Context,
 	requestId int64,
@@ -3572,9 +3572,9 @@ func (p *FingerprintServiceProxy) OnPointerUp(
 	return nil
 }
 
-// OnUdfpsUiEvent calls onUdfpsUiEvent on the remote Binder endpoint.
+// OnUdfpsUiEvent invokes onUdfpsUiEvent on the Binder endpoint and processes its reply.
 //
-// Example: call OnUdfpsUiEvent on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) OnUdfpsUiEvent(
 	ctx context.Context,
 	event int32,
@@ -3655,9 +3655,9 @@ func (p *FingerprintServiceProxy) OnUdfpsUiEvent(
 	return nil
 }
 
-// SetUdfpsOverlayController calls setUdfpsOverlayController on the remote Binder endpoint.
+// SetUdfpsOverlayController invokes setUdfpsOverlayController on the Binder endpoint and processes its reply.
 //
-// Example: call SetUdfpsOverlayController on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) SetUdfpsOverlayController(
 	ctx context.Context,
 	controller IUdfpsOverlayController,
@@ -3742,9 +3742,9 @@ func (p *FingerprintServiceProxy) SetUdfpsOverlayController(
 	return nil
 }
 
-// SetSidefpsController calls setSidefpsController on the remote Binder endpoint.
+// SetSidefpsController invokes setSidefpsController on the Binder endpoint and processes its reply.
 //
-// Example: call SetSidefpsController on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) SetSidefpsController(
 	ctx context.Context,
 	controller ISidefpsController,
@@ -3829,9 +3829,9 @@ func (p *FingerprintServiceProxy) SetSidefpsController(
 	return nil
 }
 
-// RegisterAuthenticationStateListener calls registerAuthenticationStateListener on the remote Binder endpoint.
+// RegisterAuthenticationStateListener invokes registerAuthenticationStateListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterAuthenticationStateListener on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) RegisterAuthenticationStateListener(
 	ctx context.Context,
 	listener biometrics.AuthenticationStateListener,
@@ -3916,9 +3916,9 @@ func (p *FingerprintServiceProxy) RegisterAuthenticationStateListener(
 	return nil
 }
 
-// UnregisterAuthenticationStateListener calls unregisterAuthenticationStateListener on the remote Binder endpoint.
+// UnregisterAuthenticationStateListener invokes unregisterAuthenticationStateListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterAuthenticationStateListener on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) UnregisterAuthenticationStateListener(
 	ctx context.Context,
 	listener biometrics.AuthenticationStateListener,
@@ -4003,9 +4003,9 @@ func (p *FingerprintServiceProxy) UnregisterAuthenticationStateListener(
 	return nil
 }
 
-// RegisterBiometricStateListener calls registerBiometricStateListener on the remote Binder endpoint.
+// RegisterBiometricStateListener invokes registerBiometricStateListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterBiometricStateListener on the IFingerprintService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FingerprintServiceProxy) RegisterBiometricStateListener(
 	ctx context.Context,
 	listener biometrics.IBiometricStateListener,
@@ -4090,9 +4090,9 @@ func (p *FingerprintServiceProxy) RegisterBiometricStateListener(
 	return nil
 }
 
-// OnPowerPressed calls onPowerPressed on the remote Binder endpoint.
+// OnPowerPressed invokes onPowerPressed on the Binder endpoint without a service reply.
 //
-// Example: call OnPowerPressed on the IFingerprintService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FingerprintServiceProxy) OnPowerPressed(
 	ctx context.Context,
 ) (_err error) {
@@ -4150,9 +4150,9 @@ func (p *FingerprintServiceProxy) OnPowerPressed(
 	return _err
 }
 
-// ScheduleWatchdog calls scheduleWatchdog on the remote Binder endpoint.
+// ScheduleWatchdog invokes scheduleWatchdog on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleWatchdog on the IFingerprintService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FingerprintServiceProxy) ScheduleWatchdog(
 	ctx context.Context,
 ) (_err error) {

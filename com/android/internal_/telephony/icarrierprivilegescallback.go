@@ -43,9 +43,9 @@ func (p *CarrierPrivilegesCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ICarrierPrivilegesCallback = (*CarrierPrivilegesCallbackProxy)(nil)
 
-// OnCarrierPrivilegesChanged calls onCarrierPrivilegesChanged on the remote Binder endpoint.
+// OnCarrierPrivilegesChanged invokes onCarrierPrivilegesChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCarrierPrivilegesChanged on the ICarrierPrivilegesCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CarrierPrivilegesCallbackProxy) OnCarrierPrivilegesChanged(
 	ctx context.Context,
 	privilegedPackageNames []string,
@@ -139,9 +139,9 @@ func (p *CarrierPrivilegesCallbackProxy) OnCarrierPrivilegesChanged(
 	return _err
 }
 
-// OnCarrierServiceChanged calls onCarrierServiceChanged on the remote Binder endpoint.
+// OnCarrierServiceChanged invokes onCarrierServiceChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCarrierServiceChanged on the ICarrierPrivilegesCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CarrierPrivilegesCallbackProxy) OnCarrierServiceChanged(
 	ctx context.Context,
 	carrierServicePackageName string,

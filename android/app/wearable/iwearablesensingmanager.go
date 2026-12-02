@@ -61,9 +61,9 @@ func (p *WearableSensingManagerProxy) AsBinder() binder.IBinder {
 
 var _ IWearableSensingManager = (*WearableSensingManagerProxy)(nil)
 
-// ProvideConnection calls provideConnection on the remote Binder endpoint.
+// ProvideConnection invokes provideConnection on the Binder endpoint and processes its reply.
 //
-// Example: call ProvideConnection on the IWearableSensingManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WearableSensingManagerProxy) ProvideConnection(
 	ctx context.Context,
 	parcelFileDescriptor int32,
@@ -154,9 +154,9 @@ func (p *WearableSensingManagerProxy) ProvideConnection(
 	return nil
 }
 
-// ProvideDataStream calls provideDataStream on the remote Binder endpoint.
+// ProvideDataStream invokes provideDataStream on the Binder endpoint and processes its reply.
 //
-// Example: call ProvideDataStream on the IWearableSensingManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WearableSensingManagerProxy) ProvideDataStream(
 	ctx context.Context,
 	parcelFileDescriptor int32,
@@ -247,9 +247,9 @@ func (p *WearableSensingManagerProxy) ProvideDataStream(
 	return nil
 }
 
-// ProvideData calls provideData on the remote Binder endpoint.
+// ProvideData invokes provideData on the Binder endpoint and processes its reply.
 //
-// Example: call ProvideData on the IWearableSensingManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WearableSensingManagerProxy) ProvideData(
 	ctx context.Context,
 	data os.PersistableBundle,
@@ -356,9 +356,9 @@ func (p *WearableSensingManagerProxy) ProvideData(
 	return nil
 }
 
-// RegisterDataRequestObserver calls registerDataRequestObserver on the remote Binder endpoint.
+// RegisterDataRequestObserver invokes registerDataRequestObserver on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterDataRequestObserver on the IWearableSensingManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WearableSensingManagerProxy) RegisterDataRequestObserver(
 	ctx context.Context,
 	dataType int32,
@@ -459,9 +459,9 @@ func (p *WearableSensingManagerProxy) RegisterDataRequestObserver(
 	return nil
 }
 
-// UnregisterDataRequestObserver calls unregisterDataRequestObserver on the remote Binder endpoint.
+// UnregisterDataRequestObserver invokes unregisterDataRequestObserver on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterDataRequestObserver on the IWearableSensingManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WearableSensingManagerProxy) UnregisterDataRequestObserver(
 	ctx context.Context,
 	dataType int32,
@@ -562,9 +562,9 @@ func (p *WearableSensingManagerProxy) UnregisterDataRequestObserver(
 	return nil
 }
 
-// StartHotwordRecognition calls startHotwordRecognition on the remote Binder endpoint.
+// StartHotwordRecognition invokes startHotwordRecognition on the Binder endpoint and processes its reply.
 //
-// Example: call StartHotwordRecognition on the IWearableSensingManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WearableSensingManagerProxy) StartHotwordRecognition(
 	ctx context.Context,
 	targetVisComponentName content.ComponentName,
@@ -661,9 +661,9 @@ func (p *WearableSensingManagerProxy) StartHotwordRecognition(
 	return nil
 }
 
-// StopHotwordRecognition calls stopHotwordRecognition on the remote Binder endpoint.
+// StopHotwordRecognition invokes stopHotwordRecognition on the Binder endpoint and processes its reply.
 //
-// Example: call StopHotwordRecognition on the IWearableSensingManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WearableSensingManagerProxy) StopHotwordRecognition(
 	ctx context.Context,
 	statusCallback os.RemoteCallback,

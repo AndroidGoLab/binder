@@ -80,9 +80,9 @@ func (p *TunerFrontendProxy) AsBinder() binder.IBinder {
 
 var _ ITunerFrontend = (*TunerFrontendProxy)(nil)
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetCallback on the ITunerFrontend service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFrontendProxy) SetCallback(
 	ctx context.Context,
 	tunerFrontendCallback ITunerFrontendCallback,
@@ -167,9 +167,9 @@ func (p *TunerFrontendProxy) SetCallback(
 	return nil
 }
 
-// Tune calls tune on the remote Binder endpoint.
+// Tune invokes tune on the Binder endpoint and processes its reply.
 //
-// Example: call Tune on the ITunerFrontend service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFrontendProxy) Tune(
 	ctx context.Context,
 	settings tvTuner.FrontendSettings,
@@ -248,9 +248,9 @@ func (p *TunerFrontendProxy) Tune(
 	return nil
 }
 
-// StopTune calls stopTune on the remote Binder endpoint.
+// StopTune invokes stopTune on the Binder endpoint and processes its reply.
 //
-// Example: call StopTune on the ITunerFrontend service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFrontendProxy) StopTune(
 	ctx context.Context,
 ) (_err error) {
@@ -319,9 +319,9 @@ func (p *TunerFrontendProxy) StopTune(
 	return nil
 }
 
-// Scan calls scan on the remote Binder endpoint.
+// Scan invokes scan on the Binder endpoint and processes its reply.
 //
-// Example: call Scan on the ITunerFrontend service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFrontendProxy) Scan(
 	ctx context.Context,
 	settings tvTuner.FrontendSettings,
@@ -404,9 +404,9 @@ func (p *TunerFrontendProxy) Scan(
 	return nil
 }
 
-// StopScan calls stopScan on the remote Binder endpoint.
+// StopScan invokes stopScan on the Binder endpoint and processes its reply.
 //
-// Example: call StopScan on the ITunerFrontend service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFrontendProxy) StopScan(
 	ctx context.Context,
 ) (_err error) {
@@ -475,9 +475,9 @@ func (p *TunerFrontendProxy) StopScan(
 	return nil
 }
 
-// SetLnb calls setLnb on the remote Binder endpoint.
+// SetLnb invokes setLnb on the Binder endpoint and processes its reply.
 //
-// Example: call SetLnb on the ITunerFrontend service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFrontendProxy) SetLnb(
 	ctx context.Context,
 	lnb ITunerLnb,
@@ -562,9 +562,9 @@ func (p *TunerFrontendProxy) SetLnb(
 	return nil
 }
 
-// LinkCiCamToFrontend calls linkCiCamToFrontend on the remote Binder endpoint.
+// LinkCiCamToFrontend invokes linkCiCamToFrontend on the Binder endpoint and processes its reply.
 //
-// Example: call LinkCiCamToFrontend on the ITunerFrontend service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerFrontendProxy) LinkCiCamToFrontend(
 	ctx context.Context,
 	ciCamId int32,
@@ -642,9 +642,9 @@ func (p *TunerFrontendProxy) LinkCiCamToFrontend(
 	return _result, nil
 }
 
-// UnlinkCiCamToFrontend calls unlinkCiCamToFrontend on the remote Binder endpoint.
+// UnlinkCiCamToFrontend invokes unlinkCiCamToFrontend on the Binder endpoint and processes its reply.
 //
-// Example: call UnlinkCiCamToFrontend on the ITunerFrontend service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFrontendProxy) UnlinkCiCamToFrontend(
 	ctx context.Context,
 	ciCamId int32,
@@ -717,9 +717,9 @@ func (p *TunerFrontendProxy) UnlinkCiCamToFrontend(
 	return nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the ITunerFrontend service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFrontendProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -788,9 +788,9 @@ func (p *TunerFrontendProxy) Close(
 	return nil
 }
 
-// GetStatus calls getStatus on the remote Binder endpoint.
+// GetStatus invokes getStatus on the Binder endpoint and processes its reply.
 //
-// Example: call GetStatus on the ITunerFrontend service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerFrontendProxy) GetStatus(
 	ctx context.Context,
 	statusTypes []tvTuner.FrontendStatusType,
@@ -896,9 +896,9 @@ func (p *TunerFrontendProxy) GetStatus(
 	return _result, nil
 }
 
-// GetFrontendId calls getFrontendId on the remote Binder endpoint.
+// GetFrontendId invokes getFrontendId on the Binder endpoint and processes its reply.
 //
-// Example: call GetFrontendId on the ITunerFrontend service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerFrontendProxy) GetFrontendId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -972,9 +972,9 @@ func (p *TunerFrontendProxy) GetFrontendId(
 	return _result, nil
 }
 
-// GetHardwareInfo calls getHardwareInfo on the remote Binder endpoint.
+// GetHardwareInfo invokes getHardwareInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetHardwareInfo on the ITunerFrontend service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerFrontendProxy) GetHardwareInfo(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1048,9 +1048,9 @@ func (p *TunerFrontendProxy) GetHardwareInfo(
 	return _result, nil
 }
 
-// RemoveOutputPid calls removeOutputPid on the remote Binder endpoint.
+// RemoveOutputPid invokes removeOutputPid on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveOutputPid on the ITunerFrontend service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerFrontendProxy) RemoveOutputPid(
 	ctx context.Context,
 	pid int32,
@@ -1123,9 +1123,9 @@ func (p *TunerFrontendProxy) RemoveOutputPid(
 	return nil
 }
 
-// GetFrontendStatusReadiness calls getFrontendStatusReadiness on the remote Binder endpoint.
+// GetFrontendStatusReadiness invokes getFrontendStatusReadiness on the Binder endpoint and processes its reply.
 //
-// Example: call GetFrontendStatusReadiness on the ITunerFrontend service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerFrontendProxy) GetFrontendStatusReadiness(
 	ctx context.Context,
 	statusTypes []tvTuner.FrontendStatusType,

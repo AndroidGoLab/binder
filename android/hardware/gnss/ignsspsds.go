@@ -43,9 +43,9 @@ func (p *GnssPsdsProxy) AsBinder() binder.IBinder {
 
 var _ IGnssPsds = (*GnssPsdsProxy)(nil)
 
-// InjectPsdsData calls injectPsdsData on the remote Binder endpoint.
+// InjectPsdsData invokes injectPsdsData on the Binder endpoint and processes its reply.
 //
-// Example: call InjectPsdsData on the IGnssPsds service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssPsdsProxy) InjectPsdsData(
 	ctx context.Context,
 	psdsType PsdsType,
@@ -130,9 +130,9 @@ func (p *GnssPsdsProxy) InjectPsdsData(
 	return nil
 }
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetCallback on the IGnssPsds service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssPsdsProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssPsdsCallback,

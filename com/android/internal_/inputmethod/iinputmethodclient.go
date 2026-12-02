@@ -70,9 +70,9 @@ func (p *InputMethodClientProxy) AsBinder() binder.IBinder {
 
 var _ IInputMethodClient = (*InputMethodClientProxy)(nil)
 
-// OnBindMethod calls onBindMethod on the remote Binder endpoint.
+// OnBindMethod invokes onBindMethod on the Binder endpoint without a service reply.
 //
-// Example: call OnBindMethod on the IInputMethodClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodClientProxy) OnBindMethod(
 	ctx context.Context,
 	res InputBindResult,
@@ -140,9 +140,9 @@ func (p *InputMethodClientProxy) OnBindMethod(
 	return _err
 }
 
-// OnStartInputResult calls onStartInputResult on the remote Binder endpoint.
+// OnStartInputResult invokes onStartInputResult on the Binder endpoint without a service reply.
 //
-// Example: call OnStartInputResult on the IInputMethodClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodClientProxy) OnStartInputResult(
 	ctx context.Context,
 	res InputBindResult,
@@ -214,9 +214,9 @@ func (p *InputMethodClientProxy) OnStartInputResult(
 	return _err
 }
 
-// OnBindAccessibilityService calls onBindAccessibilityService on the remote Binder endpoint.
+// OnBindAccessibilityService invokes onBindAccessibilityService on the Binder endpoint without a service reply.
 //
-// Example: call OnBindAccessibilityService on the IInputMethodClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodClientProxy) OnBindAccessibilityService(
 	ctx context.Context,
 	res InputBindResult,
@@ -288,9 +288,9 @@ func (p *InputMethodClientProxy) OnBindAccessibilityService(
 	return _err
 }
 
-// OnUnbindMethod calls onUnbindMethod on the remote Binder endpoint.
+// OnUnbindMethod invokes onUnbindMethod on the Binder endpoint without a service reply.
 //
-// Example: call OnUnbindMethod on the IInputMethodClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodClientProxy) OnUnbindMethod(
 	ctx context.Context,
 	sequence int32,
@@ -356,9 +356,9 @@ func (p *InputMethodClientProxy) OnUnbindMethod(
 	return _err
 }
 
-// OnUnbindAccessibilityService calls onUnbindAccessibilityService on the remote Binder endpoint.
+// OnUnbindAccessibilityService invokes onUnbindAccessibilityService on the Binder endpoint without a service reply.
 //
-// Example: call OnUnbindAccessibilityService on the IInputMethodClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodClientProxy) OnUnbindAccessibilityService(
 	ctx context.Context,
 	sequence int32,
@@ -424,9 +424,9 @@ func (p *InputMethodClientProxy) OnUnbindAccessibilityService(
 	return _err
 }
 
-// SetActive calls setActive on the remote Binder endpoint.
+// SetActive invokes setActive on the Binder endpoint without a service reply.
 //
-// Example: call SetActive on the IInputMethodClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodClientProxy) SetActive(
 	ctx context.Context,
 	active bool,
@@ -492,9 +492,9 @@ func (p *InputMethodClientProxy) SetActive(
 	return _err
 }
 
-// SetInteractive calls setInteractive on the remote Binder endpoint.
+// SetInteractive invokes setInteractive on the Binder endpoint without a service reply.
 //
-// Example: call SetInteractive on the IInputMethodClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodClientProxy) SetInteractive(
 	ctx context.Context,
 	active bool,
@@ -560,9 +560,9 @@ func (p *InputMethodClientProxy) SetInteractive(
 	return _err
 }
 
-// ScheduleStartInputIfNecessary calls scheduleStartInputIfNecessary on the remote Binder endpoint.
+// ScheduleStartInputIfNecessary invokes scheduleStartInputIfNecessary on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleStartInputIfNecessary on the IInputMethodClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodClientProxy) ScheduleStartInputIfNecessary(
 	ctx context.Context,
 	fullscreen bool,
@@ -624,9 +624,9 @@ func (p *InputMethodClientProxy) ScheduleStartInputIfNecessary(
 	return _err
 }
 
-// ReportFullscreenMode calls reportFullscreenMode on the remote Binder endpoint.
+// ReportFullscreenMode invokes reportFullscreenMode on the Binder endpoint without a service reply.
 //
-// Example: call ReportFullscreenMode on the IInputMethodClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodClientProxy) ReportFullscreenMode(
 	ctx context.Context,
 	fullscreen bool,
@@ -688,9 +688,9 @@ func (p *InputMethodClientProxy) ReportFullscreenMode(
 	return _err
 }
 
-// SetImeTraceEnabled calls setImeTraceEnabled on the remote Binder endpoint.
+// SetImeTraceEnabled invokes setImeTraceEnabled on the Binder endpoint without a service reply.
 //
-// Example: call SetImeTraceEnabled on the IInputMethodClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodClientProxy) SetImeTraceEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -752,9 +752,9 @@ func (p *InputMethodClientProxy) SetImeTraceEnabled(
 	return _err
 }
 
-// ThrowExceptionFromSystem calls throwExceptionFromSystem on the remote Binder endpoint.
+// ThrowExceptionFromSystem invokes throwExceptionFromSystem on the Binder endpoint without a service reply.
 //
-// Example: call ThrowExceptionFromSystem on the IInputMethodClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodClientProxy) ThrowExceptionFromSystem(
 	ctx context.Context,
 	message string,

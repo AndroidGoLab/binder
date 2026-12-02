@@ -52,9 +52,9 @@ func (p *TunerTimeFilterProxy) AsBinder() binder.IBinder {
 
 var _ ITunerTimeFilter = (*TunerTimeFilterProxy)(nil)
 
-// SetTimeStamp calls setTimeStamp on the remote Binder endpoint.
+// SetTimeStamp invokes setTimeStamp on the Binder endpoint and processes its reply.
 //
-// Example: call SetTimeStamp on the ITunerTimeFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerTimeFilterProxy) SetTimeStamp(
 	ctx context.Context,
 	timeStamp int64,
@@ -127,9 +127,9 @@ func (p *TunerTimeFilterProxy) SetTimeStamp(
 	return nil
 }
 
-// ClearTimeStamp calls clearTimeStamp on the remote Binder endpoint.
+// ClearTimeStamp invokes clearTimeStamp on the Binder endpoint and processes its reply.
 //
-// Example: call ClearTimeStamp on the ITunerTimeFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerTimeFilterProxy) ClearTimeStamp(
 	ctx context.Context,
 ) (_err error) {
@@ -198,9 +198,9 @@ func (p *TunerTimeFilterProxy) ClearTimeStamp(
 	return nil
 }
 
-// GetSourceTime calls getSourceTime on the remote Binder endpoint.
+// GetSourceTime invokes getSourceTime on the Binder endpoint and processes its reply.
 //
-// Example: call GetSourceTime on the ITunerTimeFilter service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerTimeFilterProxy) GetSourceTime(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -274,9 +274,9 @@ func (p *TunerTimeFilterProxy) GetSourceTime(
 	return _result, nil
 }
 
-// GetTimeStamp calls getTimeStamp on the remote Binder endpoint.
+// GetTimeStamp invokes getTimeStamp on the Binder endpoint and processes its reply.
 //
-// Example: call GetTimeStamp on the ITunerTimeFilter service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TunerTimeFilterProxy) GetTimeStamp(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -350,9 +350,9 @@ func (p *TunerTimeFilterProxy) GetTimeStamp(
 	return _result, nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the ITunerTimeFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerTimeFilterProxy) Close(
 	ctx context.Context,
 ) (_err error) {

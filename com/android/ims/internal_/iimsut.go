@@ -98,9 +98,9 @@ func (p *ImsUtProxy) AsBinder() binder.IBinder {
 
 var _ IImsUt = (*ImsUtProxy)(nil)
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the IImsUt service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsUtProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -169,9 +169,9 @@ func (p *ImsUtProxy) Close(
 	return nil
 }
 
-// QueryCallBarring calls queryCallBarring on the remote Binder endpoint.
+// QueryCallBarring invokes queryCallBarring on the Binder endpoint and processes its reply.
 //
-// Example: call QueryCallBarring on the IImsUt service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsUtProxy) QueryCallBarring(
 	ctx context.Context,
 	cbType int32,
@@ -249,9 +249,9 @@ func (p *ImsUtProxy) QueryCallBarring(
 	return _result, nil
 }
 
-// QueryCallForward calls queryCallForward on the remote Binder endpoint.
+// QueryCallForward invokes queryCallForward on the Binder endpoint and processes its reply.
 //
-// Example: call QueryCallForward on the IImsUt service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsUtProxy) QueryCallForward(
 	ctx context.Context,
 	condition int32,
@@ -333,9 +333,9 @@ func (p *ImsUtProxy) QueryCallForward(
 	return _result, nil
 }
 
-// QueryCallWaiting calls queryCallWaiting on the remote Binder endpoint.
+// QueryCallWaiting invokes queryCallWaiting on the Binder endpoint and processes its reply.
 //
-// Example: call QueryCallWaiting on the IImsUt service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsUtProxy) QueryCallWaiting(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -409,9 +409,9 @@ func (p *ImsUtProxy) QueryCallWaiting(
 	return _result, nil
 }
 
-// QueryCLIR calls queryCLIR on the remote Binder endpoint.
+// QueryCLIR invokes queryCLIR on the Binder endpoint and processes its reply.
 //
-// Example: call QueryCLIR on the IImsUt service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsUtProxy) QueryCLIR(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -485,9 +485,9 @@ func (p *ImsUtProxy) QueryCLIR(
 	return _result, nil
 }
 
-// QueryCLIP calls queryCLIP on the remote Binder endpoint.
+// QueryCLIP invokes queryCLIP on the Binder endpoint and processes its reply.
 //
-// Example: call QueryCLIP on the IImsUt service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsUtProxy) QueryCLIP(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -561,9 +561,9 @@ func (p *ImsUtProxy) QueryCLIP(
 	return _result, nil
 }
 
-// QueryCOLR calls queryCOLR on the remote Binder endpoint.
+// QueryCOLR invokes queryCOLR on the Binder endpoint and processes its reply.
 //
-// Example: call QueryCOLR on the IImsUt service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsUtProxy) QueryCOLR(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -637,9 +637,9 @@ func (p *ImsUtProxy) QueryCOLR(
 	return _result, nil
 }
 
-// QueryCOLP calls queryCOLP on the remote Binder endpoint.
+// QueryCOLP invokes queryCOLP on the Binder endpoint and processes its reply.
 //
-// Example: call QueryCOLP on the IImsUt service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsUtProxy) QueryCOLP(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -713,9 +713,9 @@ func (p *ImsUtProxy) QueryCOLP(
 	return _result, nil
 }
 
-// Transact calls transact on the remote Binder endpoint.
+// Transact invokes transact on the Binder endpoint and processes its reply.
 //
-// Example: call Transact on the IImsUt service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsUtProxy) Transact(
 	ctx context.Context,
 	ssInfo types.Bundle,
@@ -807,9 +807,9 @@ func (p *ImsUtProxy) Transact(
 	return _result, nil
 }
 
-// UpdateCallBarring calls updateCallBarring on the remote Binder endpoint.
+// UpdateCallBarring invokes updateCallBarring on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateCallBarring on the IImsUt service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsUtProxy) UpdateCallBarring(
 	ctx context.Context,
 	cbType int32,
@@ -909,9 +909,9 @@ func (p *ImsUtProxy) UpdateCallBarring(
 	return _result, nil
 }
 
-// UpdateCallForward calls updateCallForward on the remote Binder endpoint.
+// UpdateCallForward invokes updateCallForward on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateCallForward on the IImsUt service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsUtProxy) UpdateCallForward(
 	ctx context.Context,
 	action int32,
@@ -1005,9 +1005,9 @@ func (p *ImsUtProxy) UpdateCallForward(
 	return _result, nil
 }
 
-// UpdateCallWaiting calls updateCallWaiting on the remote Binder endpoint.
+// UpdateCallWaiting invokes updateCallWaiting on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateCallWaiting on the IImsUt service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsUtProxy) UpdateCallWaiting(
 	ctx context.Context,
 	enable bool,
@@ -1089,9 +1089,9 @@ func (p *ImsUtProxy) UpdateCallWaiting(
 	return _result, nil
 }
 
-// UpdateCLIR calls updateCLIR on the remote Binder endpoint.
+// UpdateCLIR invokes updateCLIR on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateCLIR on the IImsUt service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsUtProxy) UpdateCLIR(
 	ctx context.Context,
 	clirMode int32,
@@ -1169,9 +1169,9 @@ func (p *ImsUtProxy) UpdateCLIR(
 	return _result, nil
 }
 
-// UpdateCLIP calls updateCLIP on the remote Binder endpoint.
+// UpdateCLIP invokes updateCLIP on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateCLIP on the IImsUt service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsUtProxy) UpdateCLIP(
 	ctx context.Context,
 	enable bool,
@@ -1249,9 +1249,9 @@ func (p *ImsUtProxy) UpdateCLIP(
 	return _result, nil
 }
 
-// UpdateCOLR calls updateCOLR on the remote Binder endpoint.
+// UpdateCOLR invokes updateCOLR on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateCOLR on the IImsUt service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsUtProxy) UpdateCOLR(
 	ctx context.Context,
 	presentation int32,
@@ -1329,9 +1329,9 @@ func (p *ImsUtProxy) UpdateCOLR(
 	return _result, nil
 }
 
-// UpdateCOLP calls updateCOLP on the remote Binder endpoint.
+// UpdateCOLP invokes updateCOLP on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateCOLP on the IImsUt service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsUtProxy) UpdateCOLP(
 	ctx context.Context,
 	enable bool,
@@ -1409,9 +1409,9 @@ func (p *ImsUtProxy) UpdateCOLP(
 	return _result, nil
 }
 
-// SetListener calls setListener on the remote Binder endpoint.
+// SetListener invokes setListener on the Binder endpoint and processes its reply.
 //
-// Example: call SetListener on the IImsUt service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsUtProxy) SetListener(
 	ctx context.Context,
 	listener IImsUtListener,
@@ -1496,9 +1496,9 @@ func (p *ImsUtProxy) SetListener(
 	return nil
 }
 
-// QueryCallBarringForServiceClass calls queryCallBarringForServiceClass on the remote Binder endpoint.
+// QueryCallBarringForServiceClass invokes queryCallBarringForServiceClass on the Binder endpoint and processes its reply.
 //
-// Example: call QueryCallBarringForServiceClass on the IImsUt service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsUtProxy) QueryCallBarringForServiceClass(
 	ctx context.Context,
 	cbType int32,
@@ -1580,9 +1580,9 @@ func (p *ImsUtProxy) QueryCallBarringForServiceClass(
 	return _result, nil
 }
 
-// UpdateCallBarringForServiceClass calls updateCallBarringForServiceClass on the remote Binder endpoint.
+// UpdateCallBarringForServiceClass invokes updateCallBarringForServiceClass on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateCallBarringForServiceClass on the IImsUt service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsUtProxy) UpdateCallBarringForServiceClass(
 	ctx context.Context,
 	cbType int32,
@@ -1686,9 +1686,9 @@ func (p *ImsUtProxy) UpdateCallBarringForServiceClass(
 	return _result, nil
 }
 
-// UpdateCallBarringWithPassword calls updateCallBarringWithPassword on the remote Binder endpoint.
+// UpdateCallBarringWithPassword invokes updateCallBarringWithPassword on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateCallBarringWithPassword on the IImsUt service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsUtProxy) UpdateCallBarringWithPassword(
 	ctx context.Context,
 	cbType int32,

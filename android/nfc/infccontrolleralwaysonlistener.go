@@ -40,9 +40,9 @@ func (p *NfcControllerAlwaysOnListenerProxy) AsBinder() binder.IBinder {
 
 var _ INfcControllerAlwaysOnListener = (*NfcControllerAlwaysOnListenerProxy)(nil)
 
-// OnControllerAlwaysOnChanged calls onControllerAlwaysOnChanged on the remote Binder endpoint.
+// OnControllerAlwaysOnChanged invokes onControllerAlwaysOnChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnControllerAlwaysOnChanged on the INfcControllerAlwaysOnListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NfcControllerAlwaysOnListenerProxy) OnControllerAlwaysOnChanged(
 	ctx context.Context,
 	isEnabled bool,

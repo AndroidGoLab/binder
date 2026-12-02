@@ -90,9 +90,9 @@ func (p *NetworkStatsServiceProxy) AsBinder() binder.IBinder {
 
 var _ INetworkStatsService = (*NetworkStatsServiceProxy)(nil)
 
-// OpenSession calls openSession on the remote Binder endpoint.
+// OpenSession invokes openSession on the Binder endpoint and processes its reply.
 //
-// Example: call OpenSession on the INetworkStatsService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkStatsServiceProxy) OpenSession(
 	ctx context.Context,
 ) (_result INetworkStatsSession, _err error) {
@@ -177,9 +177,9 @@ func (p *NetworkStatsServiceProxy) OpenSession(
 	return _result, nil
 }
 
-// OpenSessionForUsageStats calls openSessionForUsageStats on the remote Binder endpoint.
+// OpenSessionForUsageStats invokes openSessionForUsageStats on the Binder endpoint and processes its reply.
 //
-// Example: call OpenSessionForUsageStats on the INetworkStatsService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkStatsServiceProxy) OpenSessionForUsageStats(
 	ctx context.Context,
 	flags int32,
@@ -272,9 +272,9 @@ func (p *NetworkStatsServiceProxy) OpenSessionForUsageStats(
 	return _result, nil
 }
 
-// GetDataLayerSnapshotForUid calls getDataLayerSnapshotForUid on the remote Binder endpoint.
+// GetDataLayerSnapshotForUid invokes getDataLayerSnapshotForUid on the Binder endpoint and processes its reply.
 //
-// Example: call GetDataLayerSnapshotForUid on the INetworkStatsService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkStatsServiceProxy) GetDataLayerSnapshotForUid(
 	ctx context.Context,
 	uid int32,
@@ -357,9 +357,9 @@ func (p *NetworkStatsServiceProxy) GetDataLayerSnapshotForUid(
 	return _result, nil
 }
 
-// GetUidStatsForTransport calls getUidStatsForTransport on the remote Binder endpoint.
+// GetUidStatsForTransport invokes getUidStatsForTransport on the Binder endpoint and processes its reply.
 //
-// Example: call GetUidStatsForTransport on the INetworkStatsService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkStatsServiceProxy) GetUidStatsForTransport(
 	ctx context.Context,
 	transport int32,
@@ -442,9 +442,9 @@ func (p *NetworkStatsServiceProxy) GetUidStatsForTransport(
 	return _result, nil
 }
 
-// GetMobileIfaces calls getMobileIfaces on the remote Binder endpoint.
+// GetMobileIfaces invokes getMobileIfaces on the Binder endpoint and processes its reply.
 //
-// Example: call GetMobileIfaces on the INetworkStatsService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkStatsServiceProxy) GetMobileIfaces(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -531,9 +531,9 @@ func (p *NetworkStatsServiceProxy) GetMobileIfaces(
 	return _result, nil
 }
 
-// IncrementOperationCount calls incrementOperationCount on the remote Binder endpoint.
+// IncrementOperationCount invokes incrementOperationCount on the Binder endpoint and processes its reply.
 //
-// Example: call IncrementOperationCount on the INetworkStatsService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkStatsServiceProxy) IncrementOperationCount(
 	ctx context.Context,
 	uid int32,
@@ -614,9 +614,9 @@ func (p *NetworkStatsServiceProxy) IncrementOperationCount(
 	return nil
 }
 
-// NotifyNetworkStatus calls notifyNetworkStatus on the remote Binder endpoint.
+// NotifyNetworkStatus invokes notifyNetworkStatus on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyNetworkStatus on the INetworkStatsService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkStatsServiceProxy) NotifyNetworkStatus(
 	ctx context.Context,
 	defaultNetworks []Network,
@@ -743,9 +743,9 @@ func (p *NetworkStatsServiceProxy) NotifyNetworkStatus(
 	return nil
 }
 
-// ForceUpdate calls forceUpdate on the remote Binder endpoint.
+// ForceUpdate invokes forceUpdate on the Binder endpoint and processes its reply.
 //
-// Example: call ForceUpdate on the INetworkStatsService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkStatsServiceProxy) ForceUpdate(
 	ctx context.Context,
 ) (_err error) {
@@ -814,9 +814,9 @@ func (p *NetworkStatsServiceProxy) ForceUpdate(
 	return nil
 }
 
-// RegisterUsageCallback calls registerUsageCallback on the remote Binder endpoint.
+// RegisterUsageCallback invokes registerUsageCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterUsageCallback on the INetworkStatsService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkStatsServiceProxy) RegisterUsageCallback(
 	ctx context.Context,
 	request *DataUsageRequest,
@@ -922,9 +922,9 @@ func (p *NetworkStatsServiceProxy) RegisterUsageCallback(
 	return _result, nil
 }
 
-// UnregisterUsageRequest calls unregisterUsageRequest on the remote Binder endpoint.
+// UnregisterUsageRequest invokes unregisterUsageRequest on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterUsageRequest on the INetworkStatsService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkStatsServiceProxy) UnregisterUsageRequest(
 	ctx context.Context,
 	request *DataUsageRequest,
@@ -1000,9 +1000,9 @@ func (p *NetworkStatsServiceProxy) UnregisterUsageRequest(
 	return nil
 }
 
-// GetUidStats calls getUidStats on the remote Binder endpoint.
+// GetUidStats invokes getUidStats on the Binder endpoint and processes its reply.
 //
-// Example: call GetUidStats on the INetworkStatsService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkStatsServiceProxy) GetUidStats(
 	ctx context.Context,
 	uid int32,
@@ -1084,9 +1084,9 @@ func (p *NetworkStatsServiceProxy) GetUidStats(
 	return _result, nil
 }
 
-// GetIfaceStats calls getIfaceStats on the remote Binder endpoint.
+// GetIfaceStats invokes getIfaceStats on the Binder endpoint and processes its reply.
 //
-// Example: call GetIfaceStats on the INetworkStatsService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkStatsServiceProxy) GetIfaceStats(
 	ctx context.Context,
 	iface string,
@@ -1168,9 +1168,9 @@ func (p *NetworkStatsServiceProxy) GetIfaceStats(
 	return _result, nil
 }
 
-// GetTotalStats calls getTotalStats on the remote Binder endpoint.
+// GetTotalStats invokes getTotalStats on the Binder endpoint and processes its reply.
 //
-// Example: call GetTotalStats on the INetworkStatsService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkStatsServiceProxy) GetTotalStats(
 	ctx context.Context,
 	type_ int32,
@@ -1248,9 +1248,9 @@ func (p *NetworkStatsServiceProxy) GetTotalStats(
 	return _result, nil
 }
 
-// RegisterNetworkStatsProvider calls registerNetworkStatsProvider on the remote Binder endpoint.
+// RegisterNetworkStatsProvider invokes registerNetworkStatsProvider on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterNetworkStatsProvider on the INetworkStatsService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkStatsServiceProxy) RegisterNetworkStatsProvider(
 	ctx context.Context,
 	tag string,
@@ -1347,9 +1347,9 @@ func (p *NetworkStatsServiceProxy) RegisterNetworkStatsProvider(
 	return _result, nil
 }
 
-// NoteUidForeground calls noteUidForeground on the remote Binder endpoint.
+// NoteUidForeground invokes noteUidForeground on the Binder endpoint and processes its reply.
 //
-// Example: call NoteUidForeground on the INetworkStatsService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkStatsServiceProxy) NoteUidForeground(
 	ctx context.Context,
 	uid int32,
@@ -1426,9 +1426,9 @@ func (p *NetworkStatsServiceProxy) NoteUidForeground(
 	return nil
 }
 
-// AdvisePersistThreshold calls advisePersistThreshold on the remote Binder endpoint.
+// AdvisePersistThreshold invokes advisePersistThreshold on the Binder endpoint and processes its reply.
 //
-// Example: call AdvisePersistThreshold on the INetworkStatsService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkStatsServiceProxy) AdvisePersistThreshold(
 	ctx context.Context,
 	thresholdBytes int64,
@@ -1501,9 +1501,9 @@ func (p *NetworkStatsServiceProxy) AdvisePersistThreshold(
 	return nil
 }
 
-// SetStatsProviderWarningAndLimitAsync calls setStatsProviderWarningAndLimitAsync on the remote Binder endpoint.
+// SetStatsProviderWarningAndLimitAsync invokes setStatsProviderWarningAndLimitAsync on the Binder endpoint and processes its reply.
 //
-// Example: call SetStatsProviderWarningAndLimitAsync on the INetworkStatsService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkStatsServiceProxy) SetStatsProviderWarningAndLimitAsync(
 	ctx context.Context,
 	iface string,

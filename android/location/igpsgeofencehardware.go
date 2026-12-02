@@ -52,9 +52,9 @@ func (p *GpsGeofenceHardwareProxy) AsBinder() binder.IBinder {
 
 var _ IGpsGeofenceHardware = (*GpsGeofenceHardwareProxy)(nil)
 
-// IsHardwareGeofenceSupported calls isHardwareGeofenceSupported on the remote Binder endpoint.
+// IsHardwareGeofenceSupported invokes isHardwareGeofenceSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsHardwareGeofenceSupported on the IGpsGeofenceHardware service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GpsGeofenceHardwareProxy) IsHardwareGeofenceSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -128,9 +128,9 @@ func (p *GpsGeofenceHardwareProxy) IsHardwareGeofenceSupported(
 	return _result, nil
 }
 
-// AddCircularHardwareGeofence calls addCircularHardwareGeofence on the remote Binder endpoint.
+// AddCircularHardwareGeofence invokes addCircularHardwareGeofence on the Binder endpoint and processes its reply.
 //
-// Example: call AddCircularHardwareGeofence on the IGpsGeofenceHardware service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GpsGeofenceHardwareProxy) AddCircularHardwareGeofence(
 	ctx context.Context,
 	geofenceId int32,
@@ -236,9 +236,9 @@ func (p *GpsGeofenceHardwareProxy) AddCircularHardwareGeofence(
 	return _result, nil
 }
 
-// RemoveHardwareGeofence calls removeHardwareGeofence on the remote Binder endpoint.
+// RemoveHardwareGeofence invokes removeHardwareGeofence on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveHardwareGeofence on the IGpsGeofenceHardware service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GpsGeofenceHardwareProxy) RemoveHardwareGeofence(
 	ctx context.Context,
 	geofenceId int32,
@@ -316,9 +316,9 @@ func (p *GpsGeofenceHardwareProxy) RemoveHardwareGeofence(
 	return _result, nil
 }
 
-// PauseHardwareGeofence calls pauseHardwareGeofence on the remote Binder endpoint.
+// PauseHardwareGeofence invokes pauseHardwareGeofence on the Binder endpoint and processes its reply.
 //
-// Example: call PauseHardwareGeofence on the IGpsGeofenceHardware service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GpsGeofenceHardwareProxy) PauseHardwareGeofence(
 	ctx context.Context,
 	geofenceId int32,
@@ -396,9 +396,9 @@ func (p *GpsGeofenceHardwareProxy) PauseHardwareGeofence(
 	return _result, nil
 }
 
-// ResumeHardwareGeofence calls resumeHardwareGeofence on the remote Binder endpoint.
+// ResumeHardwareGeofence invokes resumeHardwareGeofence on the Binder endpoint and processes its reply.
 //
-// Example: call ResumeHardwareGeofence on the IGpsGeofenceHardware service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GpsGeofenceHardwareProxy) ResumeHardwareGeofence(
 	ctx context.Context,
 	geofenceId int32,

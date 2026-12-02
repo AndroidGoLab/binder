@@ -49,9 +49,9 @@ func (p *OutputSurfaceConfigurationProxy) AsBinder() binder.IBinder {
 
 var _ IOutputSurfaceConfiguration = (*OutputSurfaceConfigurationProxy)(nil)
 
-// GetPreviewOutputSurface calls getPreviewOutputSurface on the remote Binder endpoint.
+// GetPreviewOutputSurface invokes getPreviewOutputSurface on the Binder endpoint and processes its reply.
 //
-// Example: call GetPreviewOutputSurface on the IOutputSurfaceConfiguration service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OutputSurfaceConfigurationProxy) GetPreviewOutputSurface(
 	ctx context.Context,
 ) (_result OutputSurface, _err error) {
@@ -130,9 +130,9 @@ func (p *OutputSurfaceConfigurationProxy) GetPreviewOutputSurface(
 	return _result, nil
 }
 
-// GetImageCaptureOutputSurface calls getImageCaptureOutputSurface on the remote Binder endpoint.
+// GetImageCaptureOutputSurface invokes getImageCaptureOutputSurface on the Binder endpoint and processes its reply.
 //
-// Example: call GetImageCaptureOutputSurface on the IOutputSurfaceConfiguration service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OutputSurfaceConfigurationProxy) GetImageCaptureOutputSurface(
 	ctx context.Context,
 ) (_result OutputSurface, _err error) {
@@ -211,9 +211,9 @@ func (p *OutputSurfaceConfigurationProxy) GetImageCaptureOutputSurface(
 	return _result, nil
 }
 
-// GetImageAnalysisOutputSurface calls getImageAnalysisOutputSurface on the remote Binder endpoint.
+// GetImageAnalysisOutputSurface invokes getImageAnalysisOutputSurface on the Binder endpoint and processes its reply.
 //
-// Example: call GetImageAnalysisOutputSurface on the IOutputSurfaceConfiguration service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OutputSurfaceConfigurationProxy) GetImageAnalysisOutputSurface(
 	ctx context.Context,
 ) (_result OutputSurface, _err error) {
@@ -292,9 +292,9 @@ func (p *OutputSurfaceConfigurationProxy) GetImageAnalysisOutputSurface(
 	return _result, nil
 }
 
-// GetPostviewOutputSurface calls getPostviewOutputSurface on the remote Binder endpoint.
+// GetPostviewOutputSurface invokes getPostviewOutputSurface on the Binder endpoint and processes its reply.
 //
-// Example: call GetPostviewOutputSurface on the IOutputSurfaceConfiguration service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OutputSurfaceConfigurationProxy) GetPostviewOutputSurface(
 	ctx context.Context,
 ) (_result OutputSurface, _err error) {

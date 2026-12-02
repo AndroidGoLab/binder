@@ -56,9 +56,9 @@ func (p *RestrictionsManagerProxy) AsBinder() binder.IBinder {
 
 var _ IRestrictionsManager = (*RestrictionsManagerProxy)(nil)
 
-// GetApplicationRestrictions calls getApplicationRestrictions on the remote Binder endpoint.
+// GetApplicationRestrictions invokes getApplicationRestrictions on the Binder endpoint and processes its reply.
 //
-// Example: call GetApplicationRestrictions on the IRestrictionsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RestrictionsManagerProxy) GetApplicationRestrictions(
 	ctx context.Context,
 	packageName string,
@@ -149,9 +149,9 @@ func (p *RestrictionsManagerProxy) GetApplicationRestrictions(
 	return _result, nil
 }
 
-// GetApplicationRestrictionsPerAdminForUser calls getApplicationRestrictionsPerAdminForUser on the remote Binder endpoint.
+// GetApplicationRestrictionsPerAdminForUser invokes getApplicationRestrictionsPerAdminForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetApplicationRestrictionsPerAdminForUser on the IRestrictionsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RestrictionsManagerProxy) GetApplicationRestrictionsPerAdminForUser(
 	ctx context.Context,
 	packageName string,
@@ -259,9 +259,9 @@ func (p *RestrictionsManagerProxy) GetApplicationRestrictionsPerAdminForUser(
 	return _result, nil
 }
 
-// HasRestrictionsProvider calls hasRestrictionsProvider on the remote Binder endpoint.
+// HasRestrictionsProvider invokes hasRestrictionsProvider on the Binder endpoint and processes its reply.
 //
-// Example: call HasRestrictionsProvider on the IRestrictionsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RestrictionsManagerProxy) HasRestrictionsProvider(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -335,9 +335,9 @@ func (p *RestrictionsManagerProxy) HasRestrictionsProvider(
 	return _result, nil
 }
 
-// RequestPermission calls requestPermission on the remote Binder endpoint.
+// RequestPermission invokes requestPermission on the Binder endpoint and processes its reply.
 //
-// Example: call RequestPermission on the IRestrictionsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RestrictionsManagerProxy) RequestPermission(
 	ctx context.Context,
 	packageName string,
@@ -428,9 +428,9 @@ func (p *RestrictionsManagerProxy) RequestPermission(
 	return nil
 }
 
-// NotifyPermissionResponse calls notifyPermissionResponse on the remote Binder endpoint.
+// NotifyPermissionResponse invokes notifyPermissionResponse on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyPermissionResponse on the IRestrictionsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RestrictionsManagerProxy) NotifyPermissionResponse(
 	ctx context.Context,
 	packageName string,
@@ -513,9 +513,9 @@ func (p *RestrictionsManagerProxy) NotifyPermissionResponse(
 	return nil
 }
 
-// CreateLocalApprovalIntent calls createLocalApprovalIntent on the remote Binder endpoint.
+// CreateLocalApprovalIntent invokes createLocalApprovalIntent on the Binder endpoint and processes its reply.
 //
-// Example: call CreateLocalApprovalIntent on the IRestrictionsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RestrictionsManagerProxy) CreateLocalApprovalIntent(
 	ctx context.Context,
 ) (_result Intent, _err error) {

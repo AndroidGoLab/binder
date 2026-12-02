@@ -65,9 +65,9 @@ func (p *PresenceListenerProxy) AsBinder() binder.IBinder {
 
 var _ IPresenceListener = (*PresenceListenerProxy)(nil)
 
-// GetVersionCb calls getVersionCb on the remote Binder endpoint.
+// GetVersionCb invokes getVersionCb on the Binder endpoint and processes its reply.
 //
-// Example: call GetVersionCb on the IPresenceListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PresenceListenerProxy) GetVersionCb(
 	ctx context.Context,
 	version string,
@@ -140,9 +140,9 @@ func (p *PresenceListenerProxy) GetVersionCb(
 	return nil
 }
 
-// ServiceAvailable calls serviceAvailable on the remote Binder endpoint.
+// ServiceAvailable invokes serviceAvailable on the Binder endpoint and processes its reply.
 //
-// Example: call ServiceAvailable on the IPresenceListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PresenceListenerProxy) ServiceAvailable(
 	ctx context.Context,
 	statusCode common.StatusCode,
@@ -221,9 +221,9 @@ func (p *PresenceListenerProxy) ServiceAvailable(
 	return nil
 }
 
-// ServiceUnAvailable calls serviceUnAvailable on the remote Binder endpoint.
+// ServiceUnAvailable invokes serviceUnAvailable on the Binder endpoint and processes its reply.
 //
-// Example: call ServiceUnAvailable on the IPresenceListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PresenceListenerProxy) ServiceUnAvailable(
 	ctx context.Context,
 	statusCode common.StatusCode,
@@ -302,9 +302,9 @@ func (p *PresenceListenerProxy) ServiceUnAvailable(
 	return nil
 }
 
-// PublishTriggering calls publishTriggering on the remote Binder endpoint.
+// PublishTriggering invokes publishTriggering on the Binder endpoint and processes its reply.
 //
-// Example: call PublishTriggering on the IPresenceListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PresenceListenerProxy) PublishTriggering(
 	ctx context.Context,
 	publishTrigger PresPublishTriggerType,
@@ -383,9 +383,9 @@ func (p *PresenceListenerProxy) PublishTriggering(
 	return nil
 }
 
-// CmdStatus calls cmdStatus on the remote Binder endpoint.
+// CmdStatus invokes cmdStatus on the Binder endpoint and processes its reply.
 //
-// Example: call CmdStatus on the IPresenceListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PresenceListenerProxy) CmdStatus(
 	ctx context.Context,
 	cmdStatus PresCmdStatus,
@@ -464,9 +464,9 @@ func (p *PresenceListenerProxy) CmdStatus(
 	return nil
 }
 
-// SipResponseReceived calls sipResponseReceived on the remote Binder endpoint.
+// SipResponseReceived invokes sipResponseReceived on the Binder endpoint and processes its reply.
 //
-// Example: call SipResponseReceived on the IPresenceListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PresenceListenerProxy) SipResponseReceived(
 	ctx context.Context,
 	sipResponse PresSipResponse,
@@ -545,9 +545,9 @@ func (p *PresenceListenerProxy) SipResponseReceived(
 	return nil
 }
 
-// CapInfoReceived calls capInfoReceived on the remote Binder endpoint.
+// CapInfoReceived invokes capInfoReceived on the Binder endpoint and processes its reply.
 //
-// Example: call CapInfoReceived on the IPresenceListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PresenceListenerProxy) CapInfoReceived(
 	ctx context.Context,
 	presentityURI string,
@@ -644,9 +644,9 @@ func (p *PresenceListenerProxy) CapInfoReceived(
 	return nil
 }
 
-// ListCapInfoReceived calls listCapInfoReceived on the remote Binder endpoint.
+// ListCapInfoReceived invokes listCapInfoReceived on the Binder endpoint and processes its reply.
 //
-// Example: call ListCapInfoReceived on the IPresenceListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PresenceListenerProxy) ListCapInfoReceived(
 	ctx context.Context,
 	rlmiInfo PresRlmiInfo,
@@ -749,9 +749,9 @@ func (p *PresenceListenerProxy) ListCapInfoReceived(
 	return nil
 }
 
-// UnpublishMessageSent calls unpublishMessageSent on the remote Binder endpoint.
+// UnpublishMessageSent invokes unpublishMessageSent on the Binder endpoint and processes its reply.
 //
-// Example: call UnpublishMessageSent on the IPresenceListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PresenceListenerProxy) UnpublishMessageSent(
 	ctx context.Context,
 ) (_err error) {

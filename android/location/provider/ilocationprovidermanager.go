@@ -56,9 +56,9 @@ func (p *LocationProviderManagerProxy) AsBinder() binder.IBinder {
 
 var _ ILocationProviderManager = (*LocationProviderManagerProxy)(nil)
 
-// OnInitialize calls onInitialize on the remote Binder endpoint.
+// OnInitialize invokes onInitialize on the Binder endpoint and processes its reply.
 //
-// Example: call OnInitialize on the ILocationProviderManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LocationProviderManagerProxy) OnInitialize(
 	ctx context.Context,
 	allowed bool,
@@ -145,9 +145,9 @@ func (p *LocationProviderManagerProxy) OnInitialize(
 	return nil
 }
 
-// OnSetAllowed calls onSetAllowed on the remote Binder endpoint.
+// OnSetAllowed invokes onSetAllowed on the Binder endpoint and processes its reply.
 //
-// Example: call OnSetAllowed on the ILocationProviderManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LocationProviderManagerProxy) OnSetAllowed(
 	ctx context.Context,
 	allowed bool,
@@ -220,9 +220,9 @@ func (p *LocationProviderManagerProxy) OnSetAllowed(
 	return nil
 }
 
-// OnSetProperties calls onSetProperties on the remote Binder endpoint.
+// OnSetProperties invokes onSetProperties on the Binder endpoint and processes its reply.
 //
-// Example: call OnSetProperties on the ILocationProviderManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LocationProviderManagerProxy) OnSetProperties(
 	ctx context.Context,
 	properties ProviderProperties,
@@ -301,9 +301,9 @@ func (p *LocationProviderManagerProxy) OnSetProperties(
 	return nil
 }
 
-// OnReportLocation calls onReportLocation on the remote Binder endpoint.
+// OnReportLocation invokes onReportLocation on the Binder endpoint and processes its reply.
 //
-// Example: call OnReportLocation on the ILocationProviderManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LocationProviderManagerProxy) OnReportLocation(
 	ctx context.Context,
 	location types.Location,
@@ -382,9 +382,9 @@ func (p *LocationProviderManagerProxy) OnReportLocation(
 	return nil
 }
 
-// OnReportLocations calls onReportLocations on the remote Binder endpoint.
+// OnReportLocations invokes onReportLocations on the Binder endpoint and processes its reply.
 //
-// Example: call OnReportLocations on the ILocationProviderManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LocationProviderManagerProxy) OnReportLocations(
 	ctx context.Context,
 	locations []types.Location,
@@ -477,9 +477,9 @@ func (p *LocationProviderManagerProxy) OnReportLocations(
 	return nil
 }
 
-// OnFlushComplete calls onFlushComplete on the remote Binder endpoint.
+// OnFlushComplete invokes onFlushComplete on the Binder endpoint and processes its reply.
 //
-// Example: call OnFlushComplete on the ILocationProviderManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LocationProviderManagerProxy) OnFlushComplete(
 	ctx context.Context,
 ) (_err error) {

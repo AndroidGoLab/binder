@@ -44,9 +44,9 @@ func (p *RemoteSessionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteSessionCallback = (*RemoteSessionCallbackProxy)(nil)
 
-// OnVolumeChanged calls onVolumeChanged on the remote Binder endpoint.
+// OnVolumeChanged invokes onVolumeChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnVolumeChanged on the IRemoteSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteSessionCallbackProxy) OnVolumeChanged(
 	ctx context.Context,
 	sessionToken session.MediaSessionToken,
@@ -118,9 +118,9 @@ func (p *RemoteSessionCallbackProxy) OnVolumeChanged(
 	return _err
 }
 
-// OnSessionChanged calls onSessionChanged on the remote Binder endpoint.
+// OnSessionChanged invokes onSessionChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSessionChanged on the IRemoteSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteSessionCallbackProxy) OnSessionChanged(
 	ctx context.Context,
 	sessionToken session.MediaSessionToken,

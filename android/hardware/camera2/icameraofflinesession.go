@@ -40,9 +40,9 @@ func (p *CameraOfflineSessionProxy) AsBinder() binder.IBinder {
 
 var _ ICameraOfflineSession = (*CameraOfflineSessionProxy)(nil)
 
-// Disconnect calls disconnect on the remote Binder endpoint.
+// Disconnect invokes disconnect on the Binder endpoint and processes its reply.
 //
-// Example: call Disconnect on the ICameraOfflineSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CameraOfflineSessionProxy) Disconnect(
 	ctx context.Context,
 ) (_err error) {

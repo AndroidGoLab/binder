@@ -59,9 +59,9 @@ func (p *FastbootProxy) AsBinder() binder.IBinder {
 
 var _ IFastboot = (*FastbootProxy)(nil)
 
-// DoOemCommand calls doOemCommand on the remote Binder endpoint.
+// DoOemCommand invokes doOemCommand on the Binder endpoint and processes its reply.
 //
-// Example: call DoOemCommand on the IFastboot service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FastbootProxy) DoOemCommand(
 	ctx context.Context,
 	oemCmd string,
@@ -139,9 +139,9 @@ func (p *FastbootProxy) DoOemCommand(
 	return _result, nil
 }
 
-// DoOemSpecificErase calls doOemSpecificErase on the remote Binder endpoint.
+// DoOemSpecificErase invokes doOemSpecificErase on the Binder endpoint and processes its reply.
 //
-// Example: call DoOemSpecificErase on the IFastboot service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FastbootProxy) DoOemSpecificErase(
 	ctx context.Context,
 ) (_err error) {
@@ -210,9 +210,9 @@ func (p *FastbootProxy) DoOemSpecificErase(
 	return nil
 }
 
-// GetBatteryVoltageFlashingThreshold calls getBatteryVoltageFlashingThreshold on the remote Binder endpoint.
+// GetBatteryVoltageFlashingThreshold invokes getBatteryVoltageFlashingThreshold on the Binder endpoint and processes its reply.
 //
-// Example: call GetBatteryVoltageFlashingThreshold on the IFastboot service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FastbootProxy) GetBatteryVoltageFlashingThreshold(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -286,9 +286,9 @@ func (p *FastbootProxy) GetBatteryVoltageFlashingThreshold(
 	return _result, nil
 }
 
-// GetOffModeChargeState calls getOffModeChargeState on the remote Binder endpoint.
+// GetOffModeChargeState invokes getOffModeChargeState on the Binder endpoint and processes its reply.
 //
-// Example: call GetOffModeChargeState on the IFastboot service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FastbootProxy) GetOffModeChargeState(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -362,9 +362,9 @@ func (p *FastbootProxy) GetOffModeChargeState(
 	return _result, nil
 }
 
-// GetPartitionType calls getPartitionType on the remote Binder endpoint.
+// GetPartitionType invokes getPartitionType on the Binder endpoint and processes its reply.
 //
-// Example: call GetPartitionType on the IFastboot service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FastbootProxy) GetPartitionType(
 	ctx context.Context,
 	partitionName string,
@@ -443,9 +443,9 @@ func (p *FastbootProxy) GetPartitionType(
 	return _result, nil
 }
 
-// GetVariant calls getVariant on the remote Binder endpoint.
+// GetVariant invokes getVariant on the Binder endpoint and processes its reply.
 //
-// Example: call GetVariant on the IFastboot service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FastbootProxy) GetVariant(
 	ctx context.Context,
 ) (_result string, _err error) {

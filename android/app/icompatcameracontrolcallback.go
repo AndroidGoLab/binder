@@ -43,9 +43,9 @@ func (p *CompatCameraControlCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ICompatCameraControlCallback = (*CompatCameraControlCallbackProxy)(nil)
 
-// ApplyCameraCompatTreatment calls applyCameraCompatTreatment on the remote Binder endpoint.
+// ApplyCameraCompatTreatment invokes applyCameraCompatTreatment on the Binder endpoint without a service reply.
 //
-// Example: call ApplyCameraCompatTreatment on the ICompatCameraControlCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CompatCameraControlCallbackProxy) ApplyCameraCompatTreatment(
 	ctx context.Context,
 ) (_err error) {
@@ -103,9 +103,9 @@ func (p *CompatCameraControlCallbackProxy) ApplyCameraCompatTreatment(
 	return _err
 }
 
-// RevertCameraCompatTreatment calls revertCameraCompatTreatment on the remote Binder endpoint.
+// RevertCameraCompatTreatment invokes revertCameraCompatTreatment on the Binder endpoint without a service reply.
 //
-// Example: call RevertCameraCompatTreatment on the ICompatCameraControlCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CompatCameraControlCallbackProxy) RevertCameraCompatTreatment(
 	ctx context.Context,
 ) (_err error) {

@@ -66,9 +66,9 @@ func (p *TvAdClientProxy) AsBinder() binder.IBinder {
 
 var _ ITvAdClient = (*TvAdClientProxy)(nil)
 
-// OnSessionCreated calls onSessionCreated on the remote Binder endpoint.
+// OnSessionCreated invokes onSessionCreated on the Binder endpoint without a service reply.
 //
-// Example: call OnSessionCreated on the ITvAdClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdClientProxy) OnSessionCreated(
 	ctx context.Context,
 	serviceId string,
@@ -152,9 +152,9 @@ func (p *TvAdClientProxy) OnSessionCreated(
 	return _err
 }
 
-// OnSessionReleased calls onSessionReleased on the remote Binder endpoint.
+// OnSessionReleased invokes onSessionReleased on the Binder endpoint without a service reply.
 //
-// Example: call OnSessionReleased on the ITvAdClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdClientProxy) OnSessionReleased(
 	ctx context.Context,
 	seq int32,
@@ -216,9 +216,9 @@ func (p *TvAdClientProxy) OnSessionReleased(
 	return _err
 }
 
-// OnLayoutSurface calls onLayoutSurface on the remote Binder endpoint.
+// OnLayoutSurface invokes onLayoutSurface on the Binder endpoint without a service reply.
 //
-// Example: call OnLayoutSurface on the ITvAdClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdClientProxy) OnLayoutSurface(
 	ctx context.Context,
 	left int32,
@@ -296,9 +296,9 @@ func (p *TvAdClientProxy) OnLayoutSurface(
 	return _err
 }
 
-// OnRequestCurrentVideoBounds calls onRequestCurrentVideoBounds on the remote Binder endpoint.
+// OnRequestCurrentVideoBounds invokes onRequestCurrentVideoBounds on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestCurrentVideoBounds on the ITvAdClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdClientProxy) OnRequestCurrentVideoBounds(
 	ctx context.Context,
 	seq int32,
@@ -360,9 +360,9 @@ func (p *TvAdClientProxy) OnRequestCurrentVideoBounds(
 	return _err
 }
 
-// OnRequestCurrentChannelUri calls onRequestCurrentChannelUri on the remote Binder endpoint.
+// OnRequestCurrentChannelUri invokes onRequestCurrentChannelUri on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestCurrentChannelUri on the ITvAdClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdClientProxy) OnRequestCurrentChannelUri(
 	ctx context.Context,
 	seq int32,
@@ -424,9 +424,9 @@ func (p *TvAdClientProxy) OnRequestCurrentChannelUri(
 	return _err
 }
 
-// OnRequestTrackInfoList calls onRequestTrackInfoList on the remote Binder endpoint.
+// OnRequestTrackInfoList invokes onRequestTrackInfoList on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestTrackInfoList on the ITvAdClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdClientProxy) OnRequestTrackInfoList(
 	ctx context.Context,
 	seq int32,
@@ -488,9 +488,9 @@ func (p *TvAdClientProxy) OnRequestTrackInfoList(
 	return _err
 }
 
-// OnRequestCurrentTvInputId calls onRequestCurrentTvInputId on the remote Binder endpoint.
+// OnRequestCurrentTvInputId invokes onRequestCurrentTvInputId on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestCurrentTvInputId on the ITvAdClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdClientProxy) OnRequestCurrentTvInputId(
 	ctx context.Context,
 	seq int32,
@@ -552,9 +552,9 @@ func (p *TvAdClientProxy) OnRequestCurrentTvInputId(
 	return _err
 }
 
-// OnRequestSigning calls onRequestSigning on the remote Binder endpoint.
+// OnRequestSigning invokes onRequestSigning on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestSigning on the ITvAdClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdClientProxy) OnRequestSigning(
 	ctx context.Context,
 	id string,
@@ -632,9 +632,9 @@ func (p *TvAdClientProxy) OnRequestSigning(
 	return _err
 }
 
-// OnTvAdSessionData calls onTvAdSessionData on the remote Binder endpoint.
+// OnTvAdSessionData invokes onTvAdSessionData on the Binder endpoint without a service reply.
 //
-// Example: call OnTvAdSessionData on the ITvAdClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdClientProxy) OnTvAdSessionData(
 	ctx context.Context,
 	type_ string,

@@ -40,9 +40,9 @@ func (p *KeyguardDrawnCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IKeyguardDrawnCallback = (*KeyguardDrawnCallbackProxy)(nil)
 
-// OnDrawn calls onDrawn on the remote Binder endpoint.
+// OnDrawn invokes onDrawn on the Binder endpoint without a service reply.
 //
-// Example: call OnDrawn on the IKeyguardDrawnCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardDrawnCallbackProxy) OnDrawn(
 	ctx context.Context,
 ) (_err error) {

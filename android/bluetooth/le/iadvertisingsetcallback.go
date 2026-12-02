@@ -67,9 +67,9 @@ func (p *AdvertisingSetCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAdvertisingSetCallback = (*AdvertisingSetCallbackProxy)(nil)
 
-// OnAdvertisingSetStarted calls onAdvertisingSetStarted on the remote Binder endpoint.
+// OnAdvertisingSetStarted invokes onAdvertisingSetStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnAdvertisingSetStarted on the IAdvertisingSetCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStarted(
 	ctx context.Context,
 	advertiseBinder binder.IBinder,
@@ -147,9 +147,9 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStarted(
 	return _err
 }
 
-// OnOwnAddressRead calls onOwnAddressRead on the remote Binder endpoint.
+// OnOwnAddressRead invokes onOwnAddressRead on the Binder endpoint without a service reply.
 //
-// Example: call OnOwnAddressRead on the IAdvertisingSetCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AdvertisingSetCallbackProxy) OnOwnAddressRead(
 	ctx context.Context,
 	advertiserId int32,
@@ -219,9 +219,9 @@ func (p *AdvertisingSetCallbackProxy) OnOwnAddressRead(
 	return _err
 }
 
-// OnAdvertisingSetStopped calls onAdvertisingSetStopped on the remote Binder endpoint.
+// OnAdvertisingSetStopped invokes onAdvertisingSetStopped on the Binder endpoint without a service reply.
 //
-// Example: call OnAdvertisingSetStopped on the IAdvertisingSetCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStopped(
 	ctx context.Context,
 	advertiserId int32,
@@ -283,9 +283,9 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStopped(
 	return _err
 }
 
-// OnAdvertisingEnabled calls onAdvertisingEnabled on the remote Binder endpoint.
+// OnAdvertisingEnabled invokes onAdvertisingEnabled on the Binder endpoint without a service reply.
 //
-// Example: call OnAdvertisingEnabled on the IAdvertisingSetCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AdvertisingSetCallbackProxy) OnAdvertisingEnabled(
 	ctx context.Context,
 	advertiserId int32,
@@ -355,9 +355,9 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingEnabled(
 	return _err
 }
 
-// OnAdvertisingDataSet calls onAdvertisingDataSet on the remote Binder endpoint.
+// OnAdvertisingDataSet invokes onAdvertisingDataSet on the Binder endpoint without a service reply.
 //
-// Example: call OnAdvertisingDataSet on the IAdvertisingSetCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AdvertisingSetCallbackProxy) OnAdvertisingDataSet(
 	ctx context.Context,
 	advertiserId int32,
@@ -423,9 +423,9 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingDataSet(
 	return _err
 }
 
-// OnScanResponseDataSet calls onScanResponseDataSet on the remote Binder endpoint.
+// OnScanResponseDataSet invokes onScanResponseDataSet on the Binder endpoint without a service reply.
 //
-// Example: call OnScanResponseDataSet on the IAdvertisingSetCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AdvertisingSetCallbackProxy) OnScanResponseDataSet(
 	ctx context.Context,
 	advertiserId int32,
@@ -491,9 +491,9 @@ func (p *AdvertisingSetCallbackProxy) OnScanResponseDataSet(
 	return _err
 }
 
-// OnAdvertisingParametersUpdated calls onAdvertisingParametersUpdated on the remote Binder endpoint.
+// OnAdvertisingParametersUpdated invokes onAdvertisingParametersUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnAdvertisingParametersUpdated on the IAdvertisingSetCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AdvertisingSetCallbackProxy) OnAdvertisingParametersUpdated(
 	ctx context.Context,
 	advertiserId int32,
@@ -563,9 +563,9 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingParametersUpdated(
 	return _err
 }
 
-// OnPeriodicAdvertisingParametersUpdated calls onPeriodicAdvertisingParametersUpdated on the remote Binder endpoint.
+// OnPeriodicAdvertisingParametersUpdated invokes onPeriodicAdvertisingParametersUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnPeriodicAdvertisingParametersUpdated on the IAdvertisingSetCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingParametersUpdated(
 	ctx context.Context,
 	advertiserId int32,
@@ -631,9 +631,9 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingParametersUpdated(
 	return _err
 }
 
-// OnPeriodicAdvertisingDataSet calls onPeriodicAdvertisingDataSet on the remote Binder endpoint.
+// OnPeriodicAdvertisingDataSet invokes onPeriodicAdvertisingDataSet on the Binder endpoint without a service reply.
 //
-// Example: call OnPeriodicAdvertisingDataSet on the IAdvertisingSetCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingDataSet(
 	ctx context.Context,
 	advertiserId int32,
@@ -699,9 +699,9 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingDataSet(
 	return _err
 }
 
-// OnPeriodicAdvertisingEnabled calls onPeriodicAdvertisingEnabled on the remote Binder endpoint.
+// OnPeriodicAdvertisingEnabled invokes onPeriodicAdvertisingEnabled on the Binder endpoint without a service reply.
 //
-// Example: call OnPeriodicAdvertisingEnabled on the IAdvertisingSetCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingEnabled(
 	ctx context.Context,
 	advertiserId int32,

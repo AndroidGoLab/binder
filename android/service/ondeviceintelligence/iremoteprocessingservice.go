@@ -41,9 +41,9 @@ func (p *RemoteProcessingServiceProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteProcessingService = (*RemoteProcessingServiceProxy)(nil)
 
-// UpdateProcessingState calls updateProcessingState on the remote Binder endpoint.
+// UpdateProcessingState invokes updateProcessingState on the Binder endpoint without a service reply.
 //
-// Example: call UpdateProcessingState on the IRemoteProcessingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteProcessingServiceProxy) UpdateProcessingState(
 	ctx context.Context,
 	processingState os.Bundle,

@@ -70,9 +70,9 @@ func (p *NetworkManagementEventObserverProxy) AsBinder() binder.IBinder {
 
 var _ INetworkManagementEventObserver = (*NetworkManagementEventObserverProxy)(nil)
 
-// InterfaceStatusChanged calls interfaceStatusChanged on the remote Binder endpoint.
+// InterfaceStatusChanged invokes interfaceStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call InterfaceStatusChanged on the INetworkManagementEventObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkManagementEventObserverProxy) InterfaceStatusChanged(
 	ctx context.Context,
 	iface string,
@@ -138,9 +138,9 @@ func (p *NetworkManagementEventObserverProxy) InterfaceStatusChanged(
 	return _err
 }
 
-// InterfaceLinkStateChanged calls interfaceLinkStateChanged on the remote Binder endpoint.
+// InterfaceLinkStateChanged invokes interfaceLinkStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call InterfaceLinkStateChanged on the INetworkManagementEventObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkManagementEventObserverProxy) InterfaceLinkStateChanged(
 	ctx context.Context,
 	iface string,
@@ -206,9 +206,9 @@ func (p *NetworkManagementEventObserverProxy) InterfaceLinkStateChanged(
 	return _err
 }
 
-// InterfaceAdded calls interfaceAdded on the remote Binder endpoint.
+// InterfaceAdded invokes interfaceAdded on the Binder endpoint without a service reply.
 //
-// Example: call InterfaceAdded on the INetworkManagementEventObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkManagementEventObserverProxy) InterfaceAdded(
 	ctx context.Context,
 	iface string,
@@ -270,9 +270,9 @@ func (p *NetworkManagementEventObserverProxy) InterfaceAdded(
 	return _err
 }
 
-// InterfaceRemoved calls interfaceRemoved on the remote Binder endpoint.
+// InterfaceRemoved invokes interfaceRemoved on the Binder endpoint without a service reply.
 //
-// Example: call InterfaceRemoved on the INetworkManagementEventObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkManagementEventObserverProxy) InterfaceRemoved(
 	ctx context.Context,
 	iface string,
@@ -334,9 +334,9 @@ func (p *NetworkManagementEventObserverProxy) InterfaceRemoved(
 	return _err
 }
 
-// AddressUpdated calls addressUpdated on the remote Binder endpoint.
+// AddressUpdated invokes addressUpdated on the Binder endpoint without a service reply.
 //
-// Example: call AddressUpdated on the INetworkManagementEventObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkManagementEventObserverProxy) AddressUpdated(
 	ctx context.Context,
 	iface string,
@@ -405,9 +405,9 @@ func (p *NetworkManagementEventObserverProxy) AddressUpdated(
 	return _err
 }
 
-// AddressRemoved calls addressRemoved on the remote Binder endpoint.
+// AddressRemoved invokes addressRemoved on the Binder endpoint without a service reply.
 //
-// Example: call AddressRemoved on the INetworkManagementEventObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkManagementEventObserverProxy) AddressRemoved(
 	ctx context.Context,
 	iface string,
@@ -476,9 +476,9 @@ func (p *NetworkManagementEventObserverProxy) AddressRemoved(
 	return _err
 }
 
-// LimitReached calls limitReached on the remote Binder endpoint.
+// LimitReached invokes limitReached on the Binder endpoint without a service reply.
 //
-// Example: call LimitReached on the INetworkManagementEventObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkManagementEventObserverProxy) LimitReached(
 	ctx context.Context,
 	limitName string,
@@ -544,9 +544,9 @@ func (p *NetworkManagementEventObserverProxy) LimitReached(
 	return _err
 }
 
-// InterfaceClassDataActivityChanged calls interfaceClassDataActivityChanged on the remote Binder endpoint.
+// InterfaceClassDataActivityChanged invokes interfaceClassDataActivityChanged on the Binder endpoint without a service reply.
 //
-// Example: call InterfaceClassDataActivityChanged on the INetworkManagementEventObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkManagementEventObserverProxy) InterfaceClassDataActivityChanged(
 	ctx context.Context,
 	label int32,
@@ -620,9 +620,9 @@ func (p *NetworkManagementEventObserverProxy) InterfaceClassDataActivityChanged(
 	return _err
 }
 
-// InterfaceDnsServerInfo calls interfaceDnsServerInfo on the remote Binder endpoint.
+// InterfaceDnsServerInfo invokes interfaceDnsServerInfo on the Binder endpoint without a service reply.
 //
-// Example: call InterfaceDnsServerInfo on the INetworkManagementEventObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkManagementEventObserverProxy) InterfaceDnsServerInfo(
 	ctx context.Context,
 	iface string,
@@ -706,9 +706,9 @@ func (p *NetworkManagementEventObserverProxy) InterfaceDnsServerInfo(
 	return _err
 }
 
-// RouteUpdated calls routeUpdated on the remote Binder endpoint.
+// RouteUpdated invokes routeUpdated on the Binder endpoint without a service reply.
 //
-// Example: call RouteUpdated on the INetworkManagementEventObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkManagementEventObserverProxy) RouteUpdated(
 	ctx context.Context,
 	route *RouteInfo,
@@ -773,9 +773,9 @@ func (p *NetworkManagementEventObserverProxy) RouteUpdated(
 	return _err
 }
 
-// RouteRemoved calls routeRemoved on the remote Binder endpoint.
+// RouteRemoved invokes routeRemoved on the Binder endpoint without a service reply.
 //
-// Example: call RouteRemoved on the INetworkManagementEventObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkManagementEventObserverProxy) RouteRemoved(
 	ctx context.Context,
 	route *RouteInfo,

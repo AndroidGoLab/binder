@@ -40,9 +40,9 @@ func (p *OnMediaKeyEventSessionChangedListenerProxy) AsBinder() binder.IBinder {
 
 var _ IOnMediaKeyEventSessionChangedListener = (*OnMediaKeyEventSessionChangedListenerProxy)(nil)
 
-// OnMediaKeyEventSessionChanged calls onMediaKeyEventSessionChanged on the remote Binder endpoint.
+// OnMediaKeyEventSessionChanged invokes onMediaKeyEventSessionChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnMediaKeyEventSessionChanged on the IOnMediaKeyEventSessionChangedListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnMediaKeyEventSessionChangedListenerProxy) OnMediaKeyEventSessionChanged(
 	ctx context.Context,
 	packageName string,

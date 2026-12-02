@@ -87,9 +87,9 @@ func (p *StreamOutProxy) AsBinder() binder.IBinder {
 
 var _ IStreamOut = (*StreamOutProxy)(nil)
 
-// GetStreamCommon calls getStreamCommon on the remote Binder endpoint.
+// GetStreamCommon invokes getStreamCommon on the Binder endpoint and processes its reply.
 //
-// Example: call GetStreamCommon on the IStreamOut service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StreamOutProxy) GetStreamCommon(
 	ctx context.Context,
 ) (_result IStreamCommon, _err error) {
@@ -174,9 +174,9 @@ func (p *StreamOutProxy) GetStreamCommon(
 	return _result, nil
 }
 
-// UpdateMetadata calls updateMetadata on the remote Binder endpoint.
+// UpdateMetadata invokes updateMetadata on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateMetadata on the IStreamOut service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *StreamOutProxy) UpdateMetadata(
 	ctx context.Context,
 	sourceMetadata common.SourceMetadata,
@@ -255,9 +255,9 @@ func (p *StreamOutProxy) UpdateMetadata(
 	return nil
 }
 
-// UpdateOffloadMetadata calls updateOffloadMetadata on the remote Binder endpoint.
+// UpdateOffloadMetadata invokes updateOffloadMetadata on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateOffloadMetadata on the IStreamOut service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *StreamOutProxy) UpdateOffloadMetadata(
 	ctx context.Context,
 	offloadMetadata common.AudioOffloadMetadata,
@@ -336,9 +336,9 @@ func (p *StreamOutProxy) UpdateOffloadMetadata(
 	return nil
 }
 
-// GetHwVolume calls getHwVolume on the remote Binder endpoint.
+// GetHwVolume invokes getHwVolume on the Binder endpoint and processes its reply.
 //
-// Example: call GetHwVolume on the IStreamOut service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StreamOutProxy) GetHwVolume(
 	ctx context.Context,
 ) (_result []float32, _err error) {
@@ -425,9 +425,9 @@ func (p *StreamOutProxy) GetHwVolume(
 	return _result, nil
 }
 
-// SetHwVolume calls setHwVolume on the remote Binder endpoint.
+// SetHwVolume invokes setHwVolume on the Binder endpoint and processes its reply.
 //
-// Example: call SetHwVolume on the IStreamOut service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *StreamOutProxy) SetHwVolume(
 	ctx context.Context,
 	channelVolumes []float32,
@@ -510,9 +510,9 @@ func (p *StreamOutProxy) SetHwVolume(
 	return nil
 }
 
-// GetAudioDescriptionMixLevel calls getAudioDescriptionMixLevel on the remote Binder endpoint.
+// GetAudioDescriptionMixLevel invokes getAudioDescriptionMixLevel on the Binder endpoint and processes its reply.
 //
-// Example: call GetAudioDescriptionMixLevel on the IStreamOut service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StreamOutProxy) GetAudioDescriptionMixLevel(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -586,9 +586,9 @@ func (p *StreamOutProxy) GetAudioDescriptionMixLevel(
 	return _result, nil
 }
 
-// SetAudioDescriptionMixLevel calls setAudioDescriptionMixLevel on the remote Binder endpoint.
+// SetAudioDescriptionMixLevel invokes setAudioDescriptionMixLevel on the Binder endpoint and processes its reply.
 //
-// Example: call SetAudioDescriptionMixLevel on the IStreamOut service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *StreamOutProxy) SetAudioDescriptionMixLevel(
 	ctx context.Context,
 	leveldB float32,
@@ -661,9 +661,9 @@ func (p *StreamOutProxy) SetAudioDescriptionMixLevel(
 	return nil
 }
 
-// GetDualMonoMode calls getDualMonoMode on the remote Binder endpoint.
+// GetDualMonoMode invokes getDualMonoMode on the Binder endpoint and processes its reply.
 //
-// Example: call GetDualMonoMode on the IStreamOut service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StreamOutProxy) GetDualMonoMode(
 	ctx context.Context,
 ) (_result audioCommon.AudioDualMonoMode, _err error) {
@@ -738,9 +738,9 @@ func (p *StreamOutProxy) GetDualMonoMode(
 	return _result, nil
 }
 
-// SetDualMonoMode calls setDualMonoMode on the remote Binder endpoint.
+// SetDualMonoMode invokes setDualMonoMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetDualMonoMode on the IStreamOut service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *StreamOutProxy) SetDualMonoMode(
 	ctx context.Context,
 	mode audioCommon.AudioDualMonoMode,
@@ -813,9 +813,9 @@ func (p *StreamOutProxy) SetDualMonoMode(
 	return nil
 }
 
-// GetRecommendedLatencyModes calls getRecommendedLatencyModes on the remote Binder endpoint.
+// GetRecommendedLatencyModes invokes getRecommendedLatencyModes on the Binder endpoint and processes its reply.
 //
-// Example: call GetRecommendedLatencyModes on the IStreamOut service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StreamOutProxy) GetRecommendedLatencyModes(
 	ctx context.Context,
 ) (_result []audioCommon.AudioLatencyMode, _err error) {
@@ -903,9 +903,9 @@ func (p *StreamOutProxy) GetRecommendedLatencyModes(
 	return _result, nil
 }
 
-// SetLatencyMode calls setLatencyMode on the remote Binder endpoint.
+// SetLatencyMode invokes setLatencyMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetLatencyMode on the IStreamOut service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *StreamOutProxy) SetLatencyMode(
 	ctx context.Context,
 	mode audioCommon.AudioLatencyMode,
@@ -978,9 +978,9 @@ func (p *StreamOutProxy) SetLatencyMode(
 	return nil
 }
 
-// GetPlaybackRateParameters calls getPlaybackRateParameters on the remote Binder endpoint.
+// GetPlaybackRateParameters invokes getPlaybackRateParameters on the Binder endpoint and processes its reply.
 //
-// Example: call GetPlaybackRateParameters on the IStreamOut service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StreamOutProxy) GetPlaybackRateParameters(
 	ctx context.Context,
 ) (_result audioCommon.AudioPlaybackRate, _err error) {
@@ -1059,9 +1059,9 @@ func (p *StreamOutProxy) GetPlaybackRateParameters(
 	return _result, nil
 }
 
-// SetPlaybackRateParameters calls setPlaybackRateParameters on the remote Binder endpoint.
+// SetPlaybackRateParameters invokes setPlaybackRateParameters on the Binder endpoint and processes its reply.
 //
-// Example: call SetPlaybackRateParameters on the IStreamOut service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *StreamOutProxy) SetPlaybackRateParameters(
 	ctx context.Context,
 	playbackRate audioCommon.AudioPlaybackRate,
@@ -1140,9 +1140,9 @@ func (p *StreamOutProxy) SetPlaybackRateParameters(
 	return nil
 }
 
-// SelectPresentation calls selectPresentation on the remote Binder endpoint.
+// SelectPresentation invokes selectPresentation on the Binder endpoint and processes its reply.
 //
-// Example: call SelectPresentation on the IStreamOut service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *StreamOutProxy) SelectPresentation(
 	ctx context.Context,
 	presentationId int32,

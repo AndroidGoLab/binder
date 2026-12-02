@@ -76,9 +76,9 @@ func (p *TvRemoteServiceInputProxy) AsBinder() binder.IBinder {
 
 var _ ITvRemoteServiceInput = (*TvRemoteServiceInputProxy)(nil)
 
-// OpenInputBridge calls openInputBridge on the remote Binder endpoint.
+// OpenInputBridge invokes openInputBridge on the Binder endpoint without a service reply.
 //
-// Example: call OpenInputBridge on the ITvRemoteServiceInput service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvRemoteServiceInputProxy) OpenInputBridge(
 	ctx context.Context,
 	token binder.IBinder,
@@ -160,9 +160,9 @@ func (p *TvRemoteServiceInputProxy) OpenInputBridge(
 	return _err
 }
 
-// CloseInputBridge calls closeInputBridge on the remote Binder endpoint.
+// CloseInputBridge invokes closeInputBridge on the Binder endpoint without a service reply.
 //
-// Example: call CloseInputBridge on the ITvRemoteServiceInput service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvRemoteServiceInputProxy) CloseInputBridge(
 	ctx context.Context,
 	token binder.IBinder,
@@ -228,9 +228,9 @@ func (p *TvRemoteServiceInputProxy) CloseInputBridge(
 	return _err
 }
 
-// ClearInputBridge calls clearInputBridge on the remote Binder endpoint.
+// ClearInputBridge invokes clearInputBridge on the Binder endpoint without a service reply.
 //
-// Example: call ClearInputBridge on the ITvRemoteServiceInput service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvRemoteServiceInputProxy) ClearInputBridge(
 	ctx context.Context,
 	token binder.IBinder,
@@ -296,9 +296,9 @@ func (p *TvRemoteServiceInputProxy) ClearInputBridge(
 	return _err
 }
 
-// SendTimestamp calls sendTimestamp on the remote Binder endpoint.
+// SendTimestamp invokes sendTimestamp on the Binder endpoint without a service reply.
 //
-// Example: call SendTimestamp on the ITvRemoteServiceInput service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvRemoteServiceInputProxy) SendTimestamp(
 	ctx context.Context,
 	token binder.IBinder,
@@ -368,9 +368,9 @@ func (p *TvRemoteServiceInputProxy) SendTimestamp(
 	return _err
 }
 
-// SendKeyDown calls sendKeyDown on the remote Binder endpoint.
+// SendKeyDown invokes sendKeyDown on the Binder endpoint without a service reply.
 //
-// Example: call SendKeyDown on the ITvRemoteServiceInput service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvRemoteServiceInputProxy) SendKeyDown(
 	ctx context.Context,
 	token binder.IBinder,
@@ -440,9 +440,9 @@ func (p *TvRemoteServiceInputProxy) SendKeyDown(
 	return _err
 }
 
-// SendKeyUp calls sendKeyUp on the remote Binder endpoint.
+// SendKeyUp invokes sendKeyUp on the Binder endpoint without a service reply.
 //
-// Example: call SendKeyUp on the ITvRemoteServiceInput service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvRemoteServiceInputProxy) SendKeyUp(
 	ctx context.Context,
 	token binder.IBinder,
@@ -512,9 +512,9 @@ func (p *TvRemoteServiceInputProxy) SendKeyUp(
 	return _err
 }
 
-// SendPointerDown calls sendPointerDown on the remote Binder endpoint.
+// SendPointerDown invokes sendPointerDown on the Binder endpoint without a service reply.
 //
-// Example: call SendPointerDown on the ITvRemoteServiceInput service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvRemoteServiceInputProxy) SendPointerDown(
 	ctx context.Context,
 	token binder.IBinder,
@@ -592,9 +592,9 @@ func (p *TvRemoteServiceInputProxy) SendPointerDown(
 	return _err
 }
 
-// SendPointerUp calls sendPointerUp on the remote Binder endpoint.
+// SendPointerUp invokes sendPointerUp on the Binder endpoint without a service reply.
 //
-// Example: call SendPointerUp on the ITvRemoteServiceInput service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvRemoteServiceInputProxy) SendPointerUp(
 	ctx context.Context,
 	token binder.IBinder,
@@ -664,9 +664,9 @@ func (p *TvRemoteServiceInputProxy) SendPointerUp(
 	return _err
 }
 
-// SendPointerSync calls sendPointerSync on the remote Binder endpoint.
+// SendPointerSync invokes sendPointerSync on the Binder endpoint without a service reply.
 //
-// Example: call SendPointerSync on the ITvRemoteServiceInput service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvRemoteServiceInputProxy) SendPointerSync(
 	ctx context.Context,
 	token binder.IBinder,
@@ -732,9 +732,9 @@ func (p *TvRemoteServiceInputProxy) SendPointerSync(
 	return _err
 }
 
-// OpenGamepadBridge calls openGamepadBridge on the remote Binder endpoint.
+// OpenGamepadBridge invokes openGamepadBridge on the Binder endpoint without a service reply.
 //
-// Example: call OpenGamepadBridge on the ITvRemoteServiceInput service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvRemoteServiceInputProxy) OpenGamepadBridge(
 	ctx context.Context,
 	token binder.IBinder,
@@ -804,9 +804,9 @@ func (p *TvRemoteServiceInputProxy) OpenGamepadBridge(
 	return _err
 }
 
-// SendGamepadKeyDown calls sendGamepadKeyDown on the remote Binder endpoint.
+// SendGamepadKeyDown invokes sendGamepadKeyDown on the Binder endpoint without a service reply.
 //
-// Example: call SendGamepadKeyDown on the ITvRemoteServiceInput service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvRemoteServiceInputProxy) SendGamepadKeyDown(
 	ctx context.Context,
 	token binder.IBinder,
@@ -876,9 +876,9 @@ func (p *TvRemoteServiceInputProxy) SendGamepadKeyDown(
 	return _err
 }
 
-// SendGamepadKeyUp calls sendGamepadKeyUp on the remote Binder endpoint.
+// SendGamepadKeyUp invokes sendGamepadKeyUp on the Binder endpoint without a service reply.
 //
-// Example: call SendGamepadKeyUp on the ITvRemoteServiceInput service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvRemoteServiceInputProxy) SendGamepadKeyUp(
 	ctx context.Context,
 	token binder.IBinder,
@@ -948,9 +948,9 @@ func (p *TvRemoteServiceInputProxy) SendGamepadKeyUp(
 	return _err
 }
 
-// SendGamepadAxisValue calls sendGamepadAxisValue on the remote Binder endpoint.
+// SendGamepadAxisValue invokes sendGamepadAxisValue on the Binder endpoint without a service reply.
 //
-// Example: call SendGamepadAxisValue on the ITvRemoteServiceInput service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvRemoteServiceInputProxy) SendGamepadAxisValue(
 	ctx context.Context,
 	token binder.IBinder,

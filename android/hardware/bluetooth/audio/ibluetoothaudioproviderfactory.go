@@ -46,9 +46,9 @@ func (p *BluetoothAudioProviderFactoryProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothAudioProviderFactory = (*BluetoothAudioProviderFactoryProxy)(nil)
 
-// GetProviderCapabilities calls getProviderCapabilities on the remote Binder endpoint.
+// GetProviderCapabilities invokes getProviderCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: call GetProviderCapabilities on the IBluetoothAudioProviderFactory service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothAudioProviderFactoryProxy) GetProviderCapabilities(
 	ctx context.Context,
 	sessionType SessionType,
@@ -144,9 +144,9 @@ func (p *BluetoothAudioProviderFactoryProxy) GetProviderCapabilities(
 	return _result, nil
 }
 
-// OpenProvider calls openProvider on the remote Binder endpoint.
+// OpenProvider invokes openProvider on the Binder endpoint and processes its reply.
 //
-// Example: call OpenProvider on the IBluetoothAudioProviderFactory service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothAudioProviderFactoryProxy) OpenProvider(
 	ctx context.Context,
 	sessionType SessionType,
@@ -235,9 +235,9 @@ func (p *BluetoothAudioProviderFactoryProxy) OpenProvider(
 	return _result, nil
 }
 
-// GetProviderInfo calls getProviderInfo on the remote Binder endpoint.
+// GetProviderInfo invokes getProviderInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetProviderInfo on the IBluetoothAudioProviderFactory service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothAudioProviderFactoryProxy) GetProviderInfo(
 	ctx context.Context,
 	sessionType SessionType,

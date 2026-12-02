@@ -67,9 +67,9 @@ func (p *WifiRttControllerProxy) AsBinder() binder.IBinder {
 
 var _ IWifiRttController = (*WifiRttControllerProxy)(nil)
 
-// DisableResponder calls disableResponder on the remote Binder endpoint.
+// DisableResponder invokes disableResponder on the Binder endpoint and processes its reply.
 //
-// Example: call DisableResponder on the IWifiRttController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiRttControllerProxy) DisableResponder(
 	ctx context.Context,
 	cmdId int32,
@@ -142,9 +142,9 @@ func (p *WifiRttControllerProxy) DisableResponder(
 	return nil
 }
 
-// EnableResponder calls enableResponder on the remote Binder endpoint.
+// EnableResponder invokes enableResponder on the Binder endpoint and processes its reply.
 //
-// Example: call EnableResponder on the IWifiRttController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiRttControllerProxy) EnableResponder(
 	ctx context.Context,
 	cmdId int32,
@@ -241,9 +241,9 @@ func (p *WifiRttControllerProxy) EnableResponder(
 	return nil
 }
 
-// GetBoundIface calls getBoundIface on the remote Binder endpoint.
+// GetBoundIface invokes getBoundIface on the Binder endpoint and processes its reply.
 //
-// Example: call GetBoundIface on the IWifiRttController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiRttControllerProxy) GetBoundIface(
 	ctx context.Context,
 ) (_result IWifiStaIface, _err error) {
@@ -328,9 +328,9 @@ func (p *WifiRttControllerProxy) GetBoundIface(
 	return _result, nil
 }
 
-// GetCapabilities calls getCapabilities on the remote Binder endpoint.
+// GetCapabilities invokes getCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: call GetCapabilities on the IWifiRttController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiRttControllerProxy) GetCapabilities(
 	ctx context.Context,
 ) (_result RttCapabilities, _err error) {
@@ -409,9 +409,9 @@ func (p *WifiRttControllerProxy) GetCapabilities(
 	return _result, nil
 }
 
-// GetResponderInfo calls getResponderInfo on the remote Binder endpoint.
+// GetResponderInfo invokes getResponderInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetResponderInfo on the IWifiRttController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiRttControllerProxy) GetResponderInfo(
 	ctx context.Context,
 ) (_result RttResponder, _err error) {
@@ -490,9 +490,9 @@ func (p *WifiRttControllerProxy) GetResponderInfo(
 	return _result, nil
 }
 
-// RangeCancel calls rangeCancel on the remote Binder endpoint.
+// RangeCancel invokes rangeCancel on the Binder endpoint and processes its reply.
 //
-// Example: call RangeCancel on the IWifiRttController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiRttControllerProxy) RangeCancel(
 	ctx context.Context,
 	cmdId int32,
@@ -585,9 +585,9 @@ func (p *WifiRttControllerProxy) RangeCancel(
 	return nil
 }
 
-// RangeRequest calls rangeRequest on the remote Binder endpoint.
+// RangeRequest invokes rangeRequest on the Binder endpoint and processes its reply.
 //
-// Example: call RangeRequest on the IWifiRttController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiRttControllerProxy) RangeRequest(
 	ctx context.Context,
 	cmdId int32,
@@ -680,9 +680,9 @@ func (p *WifiRttControllerProxy) RangeRequest(
 	return nil
 }
 
-// RegisterEventCallback calls registerEventCallback on the remote Binder endpoint.
+// RegisterEventCallback invokes registerEventCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterEventCallback on the IWifiRttController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiRttControllerProxy) RegisterEventCallback(
 	ctx context.Context,
 	callback IWifiRttControllerEventCallback,
@@ -767,9 +767,9 @@ func (p *WifiRttControllerProxy) RegisterEventCallback(
 	return nil
 }
 
-// SetLci calls setLci on the remote Binder endpoint.
+// SetLci invokes setLci on the Binder endpoint and processes its reply.
 //
-// Example: call SetLci on the IWifiRttController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiRttControllerProxy) SetLci(
 	ctx context.Context,
 	cmdId int32,
@@ -852,9 +852,9 @@ func (p *WifiRttControllerProxy) SetLci(
 	return nil
 }
 
-// SetLcr calls setLcr on the remote Binder endpoint.
+// SetLcr invokes setLcr on the Binder endpoint and processes its reply.
 //
-// Example: call SetLcr on the IWifiRttController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiRttControllerProxy) SetLcr(
 	ctx context.Context,
 	cmdId int32,

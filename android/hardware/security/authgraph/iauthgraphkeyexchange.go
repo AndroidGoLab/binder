@@ -49,9 +49,9 @@ func (p *AuthGraphKeyExchangeProxy) AsBinder() binder.IBinder {
 
 var _ IAuthGraphKeyExchange = (*AuthGraphKeyExchangeProxy)(nil)
 
-// Create calls create on the remote Binder endpoint.
+// Create invokes create on the Binder endpoint and processes its reply.
 //
-// Example: call Create on the IAuthGraphKeyExchange service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AuthGraphKeyExchangeProxy) Create(
 	ctx context.Context,
 ) (_result SessionInitiationInfo, _err error) {
@@ -130,9 +130,9 @@ func (p *AuthGraphKeyExchangeProxy) Create(
 	return _result, nil
 }
 
-// Init calls init on the remote Binder endpoint.
+// Init invokes init on the Binder endpoint and processes its reply.
 //
-// Example: call Init on the IAuthGraphKeyExchange service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AuthGraphKeyExchangeProxy) Init(
 	ctx context.Context,
 	peerPubKey PubKey,
@@ -247,9 +247,9 @@ func (p *AuthGraphKeyExchangeProxy) Init(
 	return _result, nil
 }
 
-// Finish calls finish on the remote Binder endpoint.
+// Finish invokes finish on the Binder endpoint and processes its reply.
 //
-// Example: call Finish on the IAuthGraphKeyExchange service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AuthGraphKeyExchangeProxy) Finish(
 	ctx context.Context,
 	peerPubKey PubKey,
@@ -384,9 +384,9 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 	return _result, nil
 }
 
-// AuthenticationComplete calls authenticationComplete on the remote Binder endpoint.
+// AuthenticationComplete invokes authenticationComplete on the Binder endpoint and processes its reply.
 //
-// Example: call AuthenticationComplete on the IAuthGraphKeyExchange service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 	ctx context.Context,
 	peerSignature SessionIdSignature,

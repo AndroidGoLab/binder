@@ -40,9 +40,9 @@ func (p *InputFlingerRustProxy) AsBinder() binder.IBinder {
 
 var _ IInputFlingerRust = (*InputFlingerRustProxy)(nil)
 
-// CreateInputFilter calls createInputFilter on the remote Binder endpoint.
+// CreateInputFilter invokes createInputFilter on the Binder endpoint and processes its reply.
 //
-// Example: call CreateInputFilter on the IInputFlingerRust service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputFlingerRustProxy) CreateInputFilter(
 	ctx context.Context,
 	callbacks IInputFilterIInputFilterCallbacks,

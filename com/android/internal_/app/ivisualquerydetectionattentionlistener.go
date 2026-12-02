@@ -44,9 +44,9 @@ func (p *VisualQueryDetectionAttentionListenerProxy) AsBinder() binder.IBinder {
 
 var _ IVisualQueryDetectionAttentionListener = (*VisualQueryDetectionAttentionListenerProxy)(nil)
 
-// OnAttentionGained calls onAttentionGained on the remote Binder endpoint.
+// OnAttentionGained invokes onAttentionGained on the Binder endpoint without a service reply.
 //
-// Example: call OnAttentionGained on the IVisualQueryDetectionAttentionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VisualQueryDetectionAttentionListenerProxy) OnAttentionGained(
 	ctx context.Context,
 	attentionResult types.VisualQueryAttentionResult,
@@ -114,9 +114,9 @@ func (p *VisualQueryDetectionAttentionListenerProxy) OnAttentionGained(
 	return _err
 }
 
-// OnAttentionLost calls onAttentionLost on the remote Binder endpoint.
+// OnAttentionLost invokes onAttentionLost on the Binder endpoint without a service reply.
 //
-// Example: call OnAttentionLost on the IVisualQueryDetectionAttentionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VisualQueryDetectionAttentionListenerProxy) OnAttentionLost(
 	ctx context.Context,
 	interactionIntention int32,

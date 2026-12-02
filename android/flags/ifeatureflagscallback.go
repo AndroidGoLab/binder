@@ -40,9 +40,9 @@ func (p *FeatureFlagsCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IFeatureFlagsCallback = (*FeatureFlagsCallbackProxy)(nil)
 
-// OnFlagChange calls onFlagChange on the remote Binder endpoint.
+// OnFlagChange invokes onFlagChange on the Binder endpoint without a service reply.
 //
-// Example: call OnFlagChange on the IFeatureFlagsCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FeatureFlagsCallbackProxy) OnFlagChange(
 	ctx context.Context,
 	flag SyncableFlag,

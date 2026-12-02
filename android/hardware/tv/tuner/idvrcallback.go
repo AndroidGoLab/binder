@@ -43,9 +43,9 @@ func (p *DvrCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IDvrCallback = (*DvrCallbackProxy)(nil)
 
-// OnPlaybackStatus calls onPlaybackStatus on the remote Binder endpoint.
+// OnPlaybackStatus invokes onPlaybackStatus on the Binder endpoint without a service reply.
 //
-// Example: call OnPlaybackStatus on the IDvrCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DvrCallbackProxy) OnPlaybackStatus(
 	ctx context.Context,
 	status PlaybackStatus,
@@ -107,9 +107,9 @@ func (p *DvrCallbackProxy) OnPlaybackStatus(
 	return _err
 }
 
-// OnRecordStatus calls onRecordStatus on the remote Binder endpoint.
+// OnRecordStatus invokes onRecordStatus on the Binder endpoint without a service reply.
 //
-// Example: call OnRecordStatus on the IDvrCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DvrCallbackProxy) OnRecordStatus(
 	ctx context.Context,
 	status RecordStatus,

@@ -40,9 +40,9 @@ func (p *BluetoothCsipSetCoordinatorCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothCsipSetCoordinatorCallback = (*BluetoothCsipSetCoordinatorCallbackProxy)(nil)
 
-// OnCsisSetMemberAvailable calls onCsisSetMemberAvailable on the remote Binder endpoint.
+// OnCsisSetMemberAvailable invokes onCsisSetMemberAvailable on the Binder endpoint without a service reply.
 //
-// Example: call OnCsisSetMemberAvailable on the IBluetoothCsipSetCoordinatorCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothCsipSetCoordinatorCallbackProxy) OnCsisSetMemberAvailable(
 	ctx context.Context,
 	device BluetoothDevice,

@@ -47,9 +47,9 @@ func (p *PdfRendererProxy) AsBinder() binder.IBinder {
 
 var _ IPdfRenderer = (*PdfRendererProxy)(nil)
 
-// OpenDocument calls openDocument on the remote Binder endpoint.
+// OpenDocument invokes openDocument on the Binder endpoint and processes its reply.
 //
-// Example: call OpenDocument on the IPdfRenderer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PdfRendererProxy) OpenDocument(
 	ctx context.Context,
 	source int32,
@@ -127,9 +127,9 @@ func (p *PdfRendererProxy) OpenDocument(
 	return _result, nil
 }
 
-// RenderPage calls renderPage on the remote Binder endpoint.
+// RenderPage invokes renderPage on the Binder endpoint without a service reply.
 //
-// Example: call RenderPage on the IPdfRenderer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PdfRendererProxy) RenderPage(
 	ctx context.Context,
 	pageIndex int32,
@@ -213,9 +213,9 @@ func (p *PdfRendererProxy) RenderPage(
 	return _err
 }
 
-// CloseDocument calls closeDocument on the remote Binder endpoint.
+// CloseDocument invokes closeDocument on the Binder endpoint without a service reply.
 //
-// Example: call CloseDocument on the IPdfRenderer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PdfRendererProxy) CloseDocument(
 	ctx context.Context,
 ) (_err error) {

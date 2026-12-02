@@ -125,9 +125,9 @@ func (p *GsiServiceProxy) AsBinder() binder.IBinder {
 
 var _ IGsiService = (*GsiServiceProxy)(nil)
 
-// CommitGsiChunkFromStream calls commitGsiChunkFromStream on the remote Binder endpoint.
+// CommitGsiChunkFromStream invokes commitGsiChunkFromStream on the Binder endpoint and processes its reply.
 //
-// Example: call CommitGsiChunkFromStream on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) CommitGsiChunkFromStream(
 	ctx context.Context,
 	stream int32,
@@ -209,9 +209,9 @@ func (p *GsiServiceProxy) CommitGsiChunkFromStream(
 	return _result, nil
 }
 
-// GetInstallProgress calls getInstallProgress on the remote Binder endpoint.
+// GetInstallProgress invokes getInstallProgress on the Binder endpoint and processes its reply.
 //
-// Example: call GetInstallProgress on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) GetInstallProgress(
 	ctx context.Context,
 ) (_result GsiProgress, _err error) {
@@ -290,9 +290,9 @@ func (p *GsiServiceProxy) GetInstallProgress(
 	return _result, nil
 }
 
-// SetGsiAshmem calls setGsiAshmem on the remote Binder endpoint.
+// SetGsiAshmem invokes setGsiAshmem on the Binder endpoint and processes its reply.
 //
-// Example: call SetGsiAshmem on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) SetGsiAshmem(
 	ctx context.Context,
 	stream int32,
@@ -374,9 +374,9 @@ func (p *GsiServiceProxy) SetGsiAshmem(
 	return _result, nil
 }
 
-// CommitGsiChunkFromAshmem calls commitGsiChunkFromAshmem on the remote Binder endpoint.
+// CommitGsiChunkFromAshmem invokes commitGsiChunkFromAshmem on the Binder endpoint and processes its reply.
 //
-// Example: call CommitGsiChunkFromAshmem on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) CommitGsiChunkFromAshmem(
 	ctx context.Context,
 	bytes int64,
@@ -454,9 +454,9 @@ func (p *GsiServiceProxy) CommitGsiChunkFromAshmem(
 	return _result, nil
 }
 
-// EnableGsi calls enableGsi on the remote Binder endpoint.
+// EnableGsi invokes enableGsi on the Binder endpoint and processes its reply.
 //
-// Example: call EnableGsi on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) EnableGsi(
 	ctx context.Context,
 	oneShot bool,
@@ -538,9 +538,9 @@ func (p *GsiServiceProxy) EnableGsi(
 	return _result, nil
 }
 
-// EnableGsiAsync calls enableGsiAsync on the remote Binder endpoint.
+// EnableGsiAsync invokes enableGsiAsync on the Binder endpoint without a service reply.
 //
-// Example: call EnableGsiAsync on the IGsiService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GsiServiceProxy) EnableGsiAsync(
 	ctx context.Context,
 	oneShot bool,
@@ -614,9 +614,9 @@ func (p *GsiServiceProxy) EnableGsiAsync(
 	return _err
 }
 
-// IsGsiEnabled calls isGsiEnabled on the remote Binder endpoint.
+// IsGsiEnabled invokes isGsiEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsGsiEnabled on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) IsGsiEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -690,9 +690,9 @@ func (p *GsiServiceProxy) IsGsiEnabled(
 	return _result, nil
 }
 
-// CancelGsiInstall calls cancelGsiInstall on the remote Binder endpoint.
+// CancelGsiInstall invokes cancelGsiInstall on the Binder endpoint and processes its reply.
 //
-// Example: call CancelGsiInstall on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) CancelGsiInstall(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -766,9 +766,9 @@ func (p *GsiServiceProxy) CancelGsiInstall(
 	return _result, nil
 }
 
-// IsGsiInstallInProgress calls isGsiInstallInProgress on the remote Binder endpoint.
+// IsGsiInstallInProgress invokes isGsiInstallInProgress on the Binder endpoint and processes its reply.
 //
-// Example: call IsGsiInstallInProgress on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) IsGsiInstallInProgress(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -842,9 +842,9 @@ func (p *GsiServiceProxy) IsGsiInstallInProgress(
 	return _result, nil
 }
 
-// RemoveGsi calls removeGsi on the remote Binder endpoint.
+// RemoveGsi invokes removeGsi on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveGsi on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) RemoveGsi(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -918,9 +918,9 @@ func (p *GsiServiceProxy) RemoveGsi(
 	return _result, nil
 }
 
-// RemoveGsiAsync calls removeGsiAsync on the remote Binder endpoint.
+// RemoveGsiAsync invokes removeGsiAsync on the Binder endpoint without a service reply.
 //
-// Example: call RemoveGsiAsync on the IGsiService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GsiServiceProxy) RemoveGsiAsync(
 	ctx context.Context,
 	result IGsiServiceCallback,
@@ -986,9 +986,9 @@ func (p *GsiServiceProxy) RemoveGsiAsync(
 	return _err
 }
 
-// DisableGsi calls disableGsi on the remote Binder endpoint.
+// DisableGsi invokes disableGsi on the Binder endpoint and processes its reply.
 //
-// Example: call DisableGsi on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) DisableGsi(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1062,9 +1062,9 @@ func (p *GsiServiceProxy) DisableGsi(
 	return _result, nil
 }
 
-// IsGsiInstalled calls isGsiInstalled on the remote Binder endpoint.
+// IsGsiInstalled invokes isGsiInstalled on the Binder endpoint and processes its reply.
 //
-// Example: call IsGsiInstalled on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) IsGsiInstalled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1138,9 +1138,9 @@ func (p *GsiServiceProxy) IsGsiInstalled(
 	return _result, nil
 }
 
-// IsGsiRunning calls isGsiRunning on the remote Binder endpoint.
+// IsGsiRunning invokes isGsiRunning on the Binder endpoint and processes its reply.
 //
-// Example: call IsGsiRunning on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) IsGsiRunning(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1214,9 +1214,9 @@ func (p *GsiServiceProxy) IsGsiRunning(
 	return _result, nil
 }
 
-// GetActiveDsuSlot calls getActiveDsuSlot on the remote Binder endpoint.
+// GetActiveDsuSlot invokes getActiveDsuSlot on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveDsuSlot on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) GetActiveDsuSlot(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1290,9 +1290,9 @@ func (p *GsiServiceProxy) GetActiveDsuSlot(
 	return _result, nil
 }
 
-// GetInstalledGsiImageDir calls getInstalledGsiImageDir on the remote Binder endpoint.
+// GetInstalledGsiImageDir invokes getInstalledGsiImageDir on the Binder endpoint and processes its reply.
 //
-// Example: call GetInstalledGsiImageDir on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) GetInstalledGsiImageDir(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1366,9 +1366,9 @@ func (p *GsiServiceProxy) GetInstalledGsiImageDir(
 	return _result, nil
 }
 
-// GetInstalledDsuSlots calls getInstalledDsuSlots on the remote Binder endpoint.
+// GetInstalledDsuSlots invokes getInstalledDsuSlots on the Binder endpoint and processes its reply.
 //
-// Example: call GetInstalledDsuSlots on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) GetInstalledDsuSlots(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -1455,9 +1455,9 @@ func (p *GsiServiceProxy) GetInstalledDsuSlots(
 	return _result, nil
 }
 
-// OpenInstall calls openInstall on the remote Binder endpoint.
+// OpenInstall invokes openInstall on the Binder endpoint and processes its reply.
 //
-// Example: call OpenInstall on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) OpenInstall(
 	ctx context.Context,
 	installDir string,
@@ -1535,9 +1535,9 @@ func (p *GsiServiceProxy) OpenInstall(
 	return _result, nil
 }
 
-// CloseInstall calls closeInstall on the remote Binder endpoint.
+// CloseInstall invokes closeInstall on the Binder endpoint and processes its reply.
 //
-// Example: call CloseInstall on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) CloseInstall(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1611,9 +1611,9 @@ func (p *GsiServiceProxy) CloseInstall(
 	return _result, nil
 }
 
-// CreatePartition calls createPartition on the remote Binder endpoint.
+// CreatePartition invokes createPartition on the Binder endpoint and processes its reply.
 //
-// Example: call CreatePartition on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) CreatePartition(
 	ctx context.Context,
 	name string,
@@ -1699,9 +1699,9 @@ func (p *GsiServiceProxy) CreatePartition(
 	return _result, nil
 }
 
-// ClosePartition calls closePartition on the remote Binder endpoint.
+// ClosePartition invokes closePartition on the Binder endpoint and processes its reply.
 //
-// Example: call ClosePartition on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) ClosePartition(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1775,9 +1775,9 @@ func (p *GsiServiceProxy) ClosePartition(
 	return _result, nil
 }
 
-// ZeroPartition calls zeroPartition on the remote Binder endpoint.
+// ZeroPartition invokes zeroPartition on the Binder endpoint and processes its reply.
 //
-// Example: call ZeroPartition on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) ZeroPartition(
 	ctx context.Context,
 	name string,
@@ -1855,9 +1855,9 @@ func (p *GsiServiceProxy) ZeroPartition(
 	return _result, nil
 }
 
-// OpenImageService calls openImageService on the remote Binder endpoint.
+// OpenImageService invokes openImageService on the Binder endpoint and processes its reply.
 //
-// Example: call OpenImageService on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) OpenImageService(
 	ctx context.Context,
 	prefix string,
@@ -1946,9 +1946,9 @@ func (p *GsiServiceProxy) OpenImageService(
 	return _result, nil
 }
 
-// DumpDeviceMapperDevices calls dumpDeviceMapperDevices on the remote Binder endpoint.
+// DumpDeviceMapperDevices invokes dumpDeviceMapperDevices on the Binder endpoint and processes its reply.
 //
-// Example: call DumpDeviceMapperDevices on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) DumpDeviceMapperDevices(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2022,9 +2022,9 @@ func (p *GsiServiceProxy) DumpDeviceMapperDevices(
 	return _result, nil
 }
 
-// GetAvbPublicKey calls getAvbPublicKey on the remote Binder endpoint.
+// GetAvbPublicKey invokes getAvbPublicKey on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvbPublicKey on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) GetAvbPublicKey(
 	ctx context.Context,
 ) (_result int32, _outDst AvbPublicKey, _err error) {
@@ -2129,9 +2129,9 @@ func (p *GsiServiceProxy) GetAvbPublicKey(
 	return _result, _outDst, nil
 }
 
-// SuggestScratchSize calls suggestScratchSize on the remote Binder endpoint.
+// SuggestScratchSize invokes suggestScratchSize on the Binder endpoint and processes its reply.
 //
-// Example: call SuggestScratchSize on the IGsiService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GsiServiceProxy) SuggestScratchSize(
 	ctx context.Context,
 ) (_result int64, _err error) {

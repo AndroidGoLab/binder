@@ -66,9 +66,9 @@ func (p *NfcFCardEmulationProxy) AsBinder() binder.IBinder {
 
 var _ INfcFCardEmulation = (*NfcFCardEmulationProxy)(nil)
 
-// GetSystemCodeForService calls getSystemCodeForService on the remote Binder endpoint.
+// GetSystemCodeForService invokes getSystemCodeForService on the Binder endpoint and processes its reply.
 //
-// Example: call GetSystemCodeForService on the INfcFCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcFCardEmulationProxy) GetSystemCodeForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -156,9 +156,9 @@ func (p *NfcFCardEmulationProxy) GetSystemCodeForService(
 	return _result, nil
 }
 
-// RegisterSystemCodeForService calls registerSystemCodeForService on the remote Binder endpoint.
+// RegisterSystemCodeForService invokes registerSystemCodeForService on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterSystemCodeForService on the INfcFCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcFCardEmulationProxy) RegisterSystemCodeForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -250,9 +250,9 @@ func (p *NfcFCardEmulationProxy) RegisterSystemCodeForService(
 	return _result, nil
 }
 
-// RemoveSystemCodeForService calls removeSystemCodeForService on the remote Binder endpoint.
+// RemoveSystemCodeForService invokes removeSystemCodeForService on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveSystemCodeForService on the INfcFCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcFCardEmulationProxy) RemoveSystemCodeForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -340,9 +340,9 @@ func (p *NfcFCardEmulationProxy) RemoveSystemCodeForService(
 	return _result, nil
 }
 
-// GetNfcid2ForService calls getNfcid2ForService on the remote Binder endpoint.
+// GetNfcid2ForService invokes getNfcid2ForService on the Binder endpoint and processes its reply.
 //
-// Example: call GetNfcid2ForService on the INfcFCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcFCardEmulationProxy) GetNfcid2ForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -430,9 +430,9 @@ func (p *NfcFCardEmulationProxy) GetNfcid2ForService(
 	return _result, nil
 }
 
-// SetNfcid2ForService calls setNfcid2ForService on the remote Binder endpoint.
+// SetNfcid2ForService invokes setNfcid2ForService on the Binder endpoint and processes its reply.
 //
-// Example: call SetNfcid2ForService on the INfcFCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcFCardEmulationProxy) SetNfcid2ForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -524,9 +524,9 @@ func (p *NfcFCardEmulationProxy) SetNfcid2ForService(
 	return _result, nil
 }
 
-// EnableNfcFForegroundService calls enableNfcFForegroundService on the remote Binder endpoint.
+// EnableNfcFForegroundService invokes enableNfcFForegroundService on the Binder endpoint and processes its reply.
 //
-// Example: call EnableNfcFForegroundService on the INfcFCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcFCardEmulationProxy) EnableNfcFForegroundService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -610,9 +610,9 @@ func (p *NfcFCardEmulationProxy) EnableNfcFForegroundService(
 	return _result, nil
 }
 
-// DisableNfcFForegroundService calls disableNfcFForegroundService on the remote Binder endpoint.
+// DisableNfcFForegroundService invokes disableNfcFForegroundService on the Binder endpoint and processes its reply.
 //
-// Example: call DisableNfcFForegroundService on the INfcFCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcFCardEmulationProxy) DisableNfcFForegroundService(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -686,9 +686,9 @@ func (p *NfcFCardEmulationProxy) DisableNfcFForegroundService(
 	return _result, nil
 }
 
-// GetNfcFServices calls getNfcFServices on the remote Binder endpoint.
+// GetNfcFServices invokes getNfcFServices on the Binder endpoint and processes its reply.
 //
-// Example: call GetNfcFServices on the INfcFCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcFCardEmulationProxy) GetNfcFServices(
 	ctx context.Context,
 ) (_result []cardemulation.NfcFServiceInfo, _err error) {
@@ -792,9 +792,9 @@ func (p *NfcFCardEmulationProxy) GetNfcFServices(
 	return _result, nil
 }
 
-// GetMaxNumOfRegisterableSystemCodes calls getMaxNumOfRegisterableSystemCodes on the remote Binder endpoint.
+// GetMaxNumOfRegisterableSystemCodes invokes getMaxNumOfRegisterableSystemCodes on the Binder endpoint and processes its reply.
 //
-// Example: call GetMaxNumOfRegisterableSystemCodes on the INfcFCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcFCardEmulationProxy) GetMaxNumOfRegisterableSystemCodes(
 	ctx context.Context,
 ) (_result int32, _err error) {

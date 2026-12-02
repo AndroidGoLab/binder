@@ -40,9 +40,9 @@ func (p *UdfpsOverlayControllerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IUdfpsOverlayControllerCallback = (*UdfpsOverlayControllerCallbackProxy)(nil)
 
-// OnUserCanceled calls onUserCanceled on the remote Binder endpoint.
+// OnUserCanceled invokes onUserCanceled on the Binder endpoint without a service reply.
 //
-// Example: call OnUserCanceled on the IUdfpsOverlayControllerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UdfpsOverlayControllerCallbackProxy) OnUserCanceled(
 	ctx context.Context,
 ) (_err error) {

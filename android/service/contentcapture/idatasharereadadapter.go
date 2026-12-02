@@ -46,9 +46,9 @@ func (p *DataShareReadAdapterProxy) AsBinder() binder.IBinder {
 
 var _ IDataShareReadAdapter = (*DataShareReadAdapterProxy)(nil)
 
-// Start calls start on the remote Binder endpoint.
+// Start invokes start on the Binder endpoint without a service reply.
 //
-// Example: call Start on the IDataShareReadAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataShareReadAdapterProxy) Start(
 	ctx context.Context,
 	fd int32,
@@ -110,9 +110,9 @@ func (p *DataShareReadAdapterProxy) Start(
 	return _err
 }
 
-// Error calls error on the remote Binder endpoint.
+// Error invokes error on the Binder endpoint without a service reply.
 //
-// Example: call Error on the IDataShareReadAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataShareReadAdapterProxy) Error(
 	ctx context.Context,
 	errorCode int32,
@@ -174,9 +174,9 @@ func (p *DataShareReadAdapterProxy) Error(
 	return _err
 }
 
-// Finish calls finish on the remote Binder endpoint.
+// Finish invokes finish on the Binder endpoint without a service reply.
 //
-// Example: call Finish on the IDataShareReadAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataShareReadAdapterProxy) Finish(
 	ctx context.Context,
 ) (_err error) {

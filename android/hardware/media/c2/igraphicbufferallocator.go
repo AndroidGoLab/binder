@@ -46,9 +46,9 @@ func (p *GraphicBufferAllocatorProxy) AsBinder() binder.IBinder {
 
 var _ IGraphicBufferAllocator = (*GraphicBufferAllocatorProxy)(nil)
 
-// Allocate calls allocate on the remote Binder endpoint.
+// Allocate invokes allocate on the Binder endpoint and processes its reply.
 //
-// Example: call Allocate on the IGraphicBufferAllocator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GraphicBufferAllocatorProxy) Allocate(
 	ctx context.Context,
 	desc IGraphicBufferAllocatorDescription,
@@ -137,9 +137,9 @@ func (p *GraphicBufferAllocatorProxy) Allocate(
 	return _result, nil
 }
 
-// Deallocate calls deallocate on the remote Binder endpoint.
+// Deallocate invokes deallocate on the Binder endpoint and processes its reply.
 //
-// Example: call Deallocate on the IGraphicBufferAllocator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GraphicBufferAllocatorProxy) Deallocate(
 	ctx context.Context,
 	id int64,
@@ -217,9 +217,9 @@ func (p *GraphicBufferAllocatorProxy) Deallocate(
 	return _result, nil
 }
 
-// GetWaitableFd calls getWaitableFd on the remote Binder endpoint.
+// GetWaitableFd invokes getWaitableFd on the Binder endpoint and processes its reply.
 //
-// Example: call GetWaitableFd on the IGraphicBufferAllocator service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *GraphicBufferAllocatorProxy) GetWaitableFd(
 	ctx context.Context,
 ) (_result int32, _err error) {

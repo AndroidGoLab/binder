@@ -40,9 +40,9 @@ func (p *RemoteLockscreenValidationServiceProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteLockscreenValidationService = (*RemoteLockscreenValidationServiceProxy)(nil)
 
-// ValidateLockscreenGuess calls validateLockscreenGuess on the remote Binder endpoint.
+// ValidateLockscreenGuess invokes validateLockscreenGuess on the Binder endpoint and processes its reply.
 //
-// Example: call ValidateLockscreenGuess on the IRemoteLockscreenValidationService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RemoteLockscreenValidationServiceProxy) ValidateLockscreenGuess(
 	ctx context.Context,
 	guess []byte,

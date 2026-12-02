@@ -61,9 +61,9 @@ func (p *RecognitionStatusCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IRecognitionStatusCallback = (*RecognitionStatusCallbackProxy)(nil)
 
-// OnKeyphraseDetected calls onKeyphraseDetected on the remote Binder endpoint.
+// OnKeyphraseDetected invokes onKeyphraseDetected on the Binder endpoint without a service reply.
 //
-// Example: call OnKeyphraseDetected on the IRecognitionStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionStatusCallbackProxy) OnKeyphraseDetected(
 	ctx context.Context,
 	recognitionEvent SoundTriggerKeyphraseRecognitionEvent,
@@ -131,9 +131,9 @@ func (p *RecognitionStatusCallbackProxy) OnKeyphraseDetected(
 	return _err
 }
 
-// OnGenericSoundTriggerDetected calls onGenericSoundTriggerDetected on the remote Binder endpoint.
+// OnGenericSoundTriggerDetected invokes onGenericSoundTriggerDetected on the Binder endpoint without a service reply.
 //
-// Example: call OnGenericSoundTriggerDetected on the IRecognitionStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 	ctx context.Context,
 	recognitionEvent SoundTriggerGenericRecognitionEvent,
@@ -201,9 +201,9 @@ func (p *RecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 	return _err
 }
 
-// OnRecognitionPaused calls onRecognitionPaused on the remote Binder endpoint.
+// OnRecognitionPaused invokes onRecognitionPaused on the Binder endpoint without a service reply.
 //
-// Example: call OnRecognitionPaused on the IRecognitionStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionStatusCallbackProxy) OnRecognitionPaused(
 	ctx context.Context,
 ) (_err error) {
@@ -261,9 +261,9 @@ func (p *RecognitionStatusCallbackProxy) OnRecognitionPaused(
 	return _err
 }
 
-// OnRecognitionResumed calls onRecognitionResumed on the remote Binder endpoint.
+// OnRecognitionResumed invokes onRecognitionResumed on the Binder endpoint without a service reply.
 //
-// Example: call OnRecognitionResumed on the IRecognitionStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionStatusCallbackProxy) OnRecognitionResumed(
 	ctx context.Context,
 ) (_err error) {
@@ -321,9 +321,9 @@ func (p *RecognitionStatusCallbackProxy) OnRecognitionResumed(
 	return _err
 }
 
-// OnPreempted calls onPreempted on the remote Binder endpoint.
+// OnPreempted invokes onPreempted on the Binder endpoint without a service reply.
 //
-// Example: call OnPreempted on the IRecognitionStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionStatusCallbackProxy) OnPreempted(
 	ctx context.Context,
 ) (_err error) {
@@ -381,9 +381,9 @@ func (p *RecognitionStatusCallbackProxy) OnPreempted(
 	return _err
 }
 
-// OnModuleDied calls onModuleDied on the remote Binder endpoint.
+// OnModuleDied invokes onModuleDied on the Binder endpoint without a service reply.
 //
-// Example: call OnModuleDied on the IRecognitionStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionStatusCallbackProxy) OnModuleDied(
 	ctx context.Context,
 ) (_err error) {
@@ -441,9 +441,9 @@ func (p *RecognitionStatusCallbackProxy) OnModuleDied(
 	return _err
 }
 
-// OnResumeFailed calls onResumeFailed on the remote Binder endpoint.
+// OnResumeFailed invokes onResumeFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnResumeFailed on the IRecognitionStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionStatusCallbackProxy) OnResumeFailed(
 	ctx context.Context,
 	status int32,
@@ -505,9 +505,9 @@ func (p *RecognitionStatusCallbackProxy) OnResumeFailed(
 	return _err
 }
 
-// OnPauseFailed calls onPauseFailed on the remote Binder endpoint.
+// OnPauseFailed invokes onPauseFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnPauseFailed on the IRecognitionStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionStatusCallbackProxy) OnPauseFailed(
 	ctx context.Context,
 	status int32,

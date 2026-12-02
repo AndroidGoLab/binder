@@ -72,9 +72,9 @@ func (p *RemoteViewsFactoryProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteViewsFactory = (*RemoteViewsFactoryProxy)(nil)
 
-// OnDataSetChanged calls onDataSetChanged on the remote Binder endpoint.
+// OnDataSetChanged invokes onDataSetChanged on the Binder endpoint and processes its reply.
 //
-// Example: call OnDataSetChanged on the IRemoteViewsFactory service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RemoteViewsFactoryProxy) OnDataSetChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -143,9 +143,9 @@ func (p *RemoteViewsFactoryProxy) OnDataSetChanged(
 	return nil
 }
 
-// OnDataSetChangedAsync calls onDataSetChangedAsync on the remote Binder endpoint.
+// OnDataSetChangedAsync invokes onDataSetChangedAsync on the Binder endpoint without a service reply.
 //
-// Example: call OnDataSetChangedAsync on the IRemoteViewsFactory service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteViewsFactoryProxy) OnDataSetChangedAsync(
 	ctx context.Context,
 ) (_err error) {
@@ -203,9 +203,9 @@ func (p *RemoteViewsFactoryProxy) OnDataSetChangedAsync(
 	return _err
 }
 
-// OnDestroy calls onDestroy on the remote Binder endpoint.
+// OnDestroy invokes onDestroy on the Binder endpoint without a service reply.
 //
-// Example: call OnDestroy on the IRemoteViewsFactory service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteViewsFactoryProxy) OnDestroy(
 	ctx context.Context,
 	intent content.Intent,
@@ -273,9 +273,9 @@ func (p *RemoteViewsFactoryProxy) OnDestroy(
 	return _err
 }
 
-// GetCount calls getCount on the remote Binder endpoint.
+// GetCount invokes getCount on the Binder endpoint and processes its reply.
 //
-// Example: call GetCount on the IRemoteViewsFactory service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RemoteViewsFactoryProxy) GetCount(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -349,9 +349,9 @@ func (p *RemoteViewsFactoryProxy) GetCount(
 	return _result, nil
 }
 
-// GetViewAt calls getViewAt on the remote Binder endpoint.
+// GetViewAt invokes getViewAt on the Binder endpoint and processes its reply.
 //
-// Example: call GetViewAt on the IRemoteViewsFactory service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RemoteViewsFactoryProxy) GetViewAt(
 	ctx context.Context,
 	position int32,
@@ -434,9 +434,9 @@ func (p *RemoteViewsFactoryProxy) GetViewAt(
 	return _result, nil
 }
 
-// GetLoadingView calls getLoadingView on the remote Binder endpoint.
+// GetLoadingView invokes getLoadingView on the Binder endpoint and processes its reply.
 //
-// Example: call GetLoadingView on the IRemoteViewsFactory service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RemoteViewsFactoryProxy) GetLoadingView(
 	ctx context.Context,
 ) (_result androidWidget.RemoteViews, _err error) {
@@ -515,9 +515,9 @@ func (p *RemoteViewsFactoryProxy) GetLoadingView(
 	return _result, nil
 }
 
-// GetViewTypeCount calls getViewTypeCount on the remote Binder endpoint.
+// GetViewTypeCount invokes getViewTypeCount on the Binder endpoint and processes its reply.
 //
-// Example: call GetViewTypeCount on the IRemoteViewsFactory service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RemoteViewsFactoryProxy) GetViewTypeCount(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -591,9 +591,9 @@ func (p *RemoteViewsFactoryProxy) GetViewTypeCount(
 	return _result, nil
 }
 
-// GetItemId calls getItemId on the remote Binder endpoint.
+// GetItemId invokes getItemId on the Binder endpoint and processes its reply.
 //
-// Example: call GetItemId on the IRemoteViewsFactory service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RemoteViewsFactoryProxy) GetItemId(
 	ctx context.Context,
 	position int32,
@@ -671,9 +671,9 @@ func (p *RemoteViewsFactoryProxy) GetItemId(
 	return _result, nil
 }
 
-// HasStableIds calls hasStableIds on the remote Binder endpoint.
+// HasStableIds invokes hasStableIds on the Binder endpoint and processes its reply.
 //
-// Example: call HasStableIds on the IRemoteViewsFactory service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RemoteViewsFactoryProxy) HasStableIds(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -747,9 +747,9 @@ func (p *RemoteViewsFactoryProxy) HasStableIds(
 	return _result, nil
 }
 
-// IsCreated calls isCreated on the remote Binder endpoint.
+// IsCreated invokes isCreated on the Binder endpoint and processes its reply.
 //
-// Example: call IsCreated on the IRemoteViewsFactory service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RemoteViewsFactoryProxy) IsCreated(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -823,9 +823,9 @@ func (p *RemoteViewsFactoryProxy) IsCreated(
 	return _result, nil
 }
 
-// GetRemoteCollectionItems calls getRemoteCollectionItems on the remote Binder endpoint.
+// GetRemoteCollectionItems invokes getRemoteCollectionItems on the Binder endpoint and processes its reply.
 //
-// Example: call GetRemoteCollectionItems on the IRemoteViewsFactory service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RemoteViewsFactoryProxy) GetRemoteCollectionItems(
 	ctx context.Context,
 ) (_result androidWidget.RemoteViewsRemoteCollectionItems, _err error) {

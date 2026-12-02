@@ -49,9 +49,9 @@ func (p *DataShareWriteAdapterProxy) AsBinder() binder.IBinder {
 
 var _ IDataShareWriteAdapter = (*DataShareWriteAdapterProxy)(nil)
 
-// Write calls write on the remote Binder endpoint.
+// Write invokes write on the Binder endpoint without a service reply.
 //
-// Example: call Write on the IDataShareWriteAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataShareWriteAdapterProxy) Write(
 	ctx context.Context,
 	destination int32,
@@ -113,9 +113,9 @@ func (p *DataShareWriteAdapterProxy) Write(
 	return _err
 }
 
-// Error calls error on the remote Binder endpoint.
+// Error invokes error on the Binder endpoint without a service reply.
 //
-// Example: call Error on the IDataShareWriteAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataShareWriteAdapterProxy) Error(
 	ctx context.Context,
 	errorCode int32,
@@ -177,9 +177,9 @@ func (p *DataShareWriteAdapterProxy) Error(
 	return _err
 }
 
-// Rejected calls rejected on the remote Binder endpoint.
+// Rejected invokes rejected on the Binder endpoint without a service reply.
 //
-// Example: call Rejected on the IDataShareWriteAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataShareWriteAdapterProxy) Rejected(
 	ctx context.Context,
 ) (_err error) {
@@ -237,9 +237,9 @@ func (p *DataShareWriteAdapterProxy) Rejected(
 	return _err
 }
 
-// Finish calls finish on the remote Binder endpoint.
+// Finish invokes finish on the Binder endpoint without a service reply.
 //
-// Example: call Finish on the IDataShareWriteAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataShareWriteAdapterProxy) Finish(
 	ctx context.Context,
 ) (_err error) {

@@ -40,9 +40,9 @@ func (p *SoundTriggerDetectionServiceClientProxy) AsBinder() binder.IBinder {
 
 var _ ISoundTriggerDetectionServiceClient = (*SoundTriggerDetectionServiceClientProxy)(nil)
 
-// OnOpFinished calls onOpFinished on the remote Binder endpoint.
+// OnOpFinished invokes onOpFinished on the Binder endpoint without a service reply.
 //
-// Example: call OnOpFinished on the ISoundTriggerDetectionServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundTriggerDetectionServiceClientProxy) OnOpFinished(
 	ctx context.Context,
 	opId int32,

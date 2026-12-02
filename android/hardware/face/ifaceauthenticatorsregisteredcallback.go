@@ -40,9 +40,9 @@ func (p *FaceAuthenticatorsRegisteredCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IFaceAuthenticatorsRegisteredCallback = (*FaceAuthenticatorsRegisteredCallbackProxy)(nil)
 
-// OnAllAuthenticatorsRegistered calls onAllAuthenticatorsRegistered on the remote Binder endpoint.
+// OnAllAuthenticatorsRegistered invokes onAllAuthenticatorsRegistered on the Binder endpoint without a service reply.
 //
-// Example: call OnAllAuthenticatorsRegistered on the IFaceAuthenticatorsRegisteredCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FaceAuthenticatorsRegisteredCallbackProxy) OnAllAuthenticatorsRegistered(
 	ctx context.Context,
 	sensors []FaceSensorPropertiesInternal,

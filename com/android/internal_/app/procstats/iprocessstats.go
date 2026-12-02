@@ -55,9 +55,9 @@ func (p *ProcessStatsProxy) AsBinder() binder.IBinder {
 
 var _ IProcessStats = (*ProcessStatsProxy)(nil)
 
-// GetCurrentStats calls getCurrentStats on the remote Binder endpoint.
+// GetCurrentStats invokes getCurrentStats on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentStats on the IProcessStats service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ProcessStatsProxy) GetCurrentStats(
 	ctx context.Context,
 ) (_result []byte, _outHistoric []int32, _err error) {
@@ -176,9 +176,9 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 	return _result, _outHistoric, nil
 }
 
-// GetStatsOverTime calls getStatsOverTime on the remote Binder endpoint.
+// GetStatsOverTime invokes getStatsOverTime on the Binder endpoint and processes its reply.
 //
-// Example: call GetStatsOverTime on the IProcessStats service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *ProcessStatsProxy) GetStatsOverTime(
 	ctx context.Context,
 	minTime int64,
@@ -256,9 +256,9 @@ func (p *ProcessStatsProxy) GetStatsOverTime(
 	return _result, nil
 }
 
-// GetCurrentMemoryState calls getCurrentMemoryState on the remote Binder endpoint.
+// GetCurrentMemoryState invokes getCurrentMemoryState on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentMemoryState on the IProcessStats service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ProcessStatsProxy) GetCurrentMemoryState(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -332,9 +332,9 @@ func (p *ProcessStatsProxy) GetCurrentMemoryState(
 	return _result, nil
 }
 
-// GetCommittedStats calls getCommittedStats on the remote Binder endpoint.
+// GetCommittedStats invokes getCommittedStats on the Binder endpoint and processes its reply.
 //
-// Example: call GetCommittedStats on the IProcessStats service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ProcessStatsProxy) GetCommittedStats(
 	ctx context.Context,
 	highWaterMarkMs int64,
@@ -465,9 +465,9 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 	return _result, _outCommittedStats, nil
 }
 
-// GetCommittedStatsMerged calls getCommittedStatsMerged on the remote Binder endpoint.
+// GetCommittedStatsMerged invokes getCommittedStatsMerged on the Binder endpoint and processes its reply.
 //
-// Example: call GetCommittedStatsMerged on the IProcessStats service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 	ctx context.Context,
 	highWaterMarkMs int64,
@@ -622,9 +622,9 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 	return _result, _outCommittedStats, _outMergedStats, nil
 }
 
-// GetMinAssociationDumpDuration calls getMinAssociationDumpDuration on the remote Binder endpoint.
+// GetMinAssociationDumpDuration invokes getMinAssociationDumpDuration on the Binder endpoint and processes its reply.
 //
-// Example: call GetMinAssociationDumpDuration on the IProcessStats service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ProcessStatsProxy) GetMinAssociationDumpDuration(
 	ctx context.Context,
 ) (_result int64, _err error) {

@@ -241,9 +241,9 @@ func (p *SupplicantP2pIfaceProxy) AsBinder() binder.IBinder {
 
 var _ ISupplicantP2pIface = (*SupplicantP2pIfaceProxy)(nil)
 
-// AddBonjourService calls addBonjourService on the remote Binder endpoint.
+// AddBonjourService invokes addBonjourService on the Binder endpoint and processes its reply.
 //
-// Example: call AddBonjourService on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) AddBonjourService(
 	ctx context.Context,
 	query []byte,
@@ -336,9 +336,9 @@ func (p *SupplicantP2pIfaceProxy) AddBonjourService(
 	return nil
 }
 
-// AddGroup calls addGroup on the remote Binder endpoint.
+// AddGroup invokes addGroup on the Binder endpoint and processes its reply.
 //
-// Example: call AddGroup on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) AddGroup(
 	ctx context.Context,
 	persistent bool,
@@ -415,9 +415,9 @@ func (p *SupplicantP2pIfaceProxy) AddGroup(
 	return nil
 }
 
-// AddGroupWithConfig calls addGroupWithConfig on the remote Binder endpoint.
+// AddGroupWithConfig invokes addGroupWithConfig on the Binder endpoint and processes its reply.
 //
-// Example: call AddGroupWithConfig on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) AddGroupWithConfig(
 	ctx context.Context,
 	ssid []byte,
@@ -526,9 +526,9 @@ func (p *SupplicantP2pIfaceProxy) AddGroupWithConfig(
 	return nil
 }
 
-// AddNetwork calls addNetwork on the remote Binder endpoint.
+// AddNetwork invokes addNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call AddNetwork on the ISupplicantP2pIface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pIfaceProxy) AddNetwork(
 	ctx context.Context,
 ) (_result ISupplicantP2pNetwork, _err error) {
@@ -613,9 +613,9 @@ func (p *SupplicantP2pIfaceProxy) AddNetwork(
 	return _result, nil
 }
 
-// AddUpnpService calls addUpnpService on the remote Binder endpoint.
+// AddUpnpService invokes addUpnpService on the Binder endpoint and processes its reply.
 //
-// Example: call AddUpnpService on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) AddUpnpService(
 	ctx context.Context,
 	version int32,
@@ -692,9 +692,9 @@ func (p *SupplicantP2pIfaceProxy) AddUpnpService(
 	return nil
 }
 
-// CancelConnect calls cancelConnect on the remote Binder endpoint.
+// CancelConnect invokes cancelConnect on the Binder endpoint and processes its reply.
 //
-// Example: call CancelConnect on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) CancelConnect(
 	ctx context.Context,
 ) (_err error) {
@@ -763,9 +763,9 @@ func (p *SupplicantP2pIfaceProxy) CancelConnect(
 	return nil
 }
 
-// CancelServiceDiscovery calls cancelServiceDiscovery on the remote Binder endpoint.
+// CancelServiceDiscovery invokes cancelServiceDiscovery on the Binder endpoint and processes its reply.
 //
-// Example: call CancelServiceDiscovery on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) CancelServiceDiscovery(
 	ctx context.Context,
 	identifier int64,
@@ -838,9 +838,9 @@ func (p *SupplicantP2pIfaceProxy) CancelServiceDiscovery(
 	return nil
 }
 
-// CancelWps calls cancelWps on the remote Binder endpoint.
+// CancelWps invokes cancelWps on the Binder endpoint and processes its reply.
 //
-// Example: call CancelWps on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) CancelWps(
 	ctx context.Context,
 	groupIfName string,
@@ -913,9 +913,9 @@ func (p *SupplicantP2pIfaceProxy) CancelWps(
 	return nil
 }
 
-// ConfigureExtListen calls configureExtListen on the remote Binder endpoint.
+// ConfigureExtListen invokes configureExtListen on the Binder endpoint and processes its reply.
 //
-// Example: call ConfigureExtListen on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) ConfigureExtListen(
 	ctx context.Context,
 	periodInMillis int32,
@@ -992,9 +992,9 @@ func (p *SupplicantP2pIfaceProxy) ConfigureExtListen(
 	return nil
 }
 
-// Connect calls connect on the remote Binder endpoint.
+// Connect invokes connect on the Binder endpoint and processes its reply.
 //
-// Example: call Connect on the ISupplicantP2pIface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pIfaceProxy) Connect(
 	ctx context.Context,
 	peerAddress []byte,
@@ -1100,9 +1100,9 @@ func (p *SupplicantP2pIfaceProxy) Connect(
 	return _result, nil
 }
 
-// CreateNfcHandoverRequestMessage calls createNfcHandoverRequestMessage on the remote Binder endpoint.
+// CreateNfcHandoverRequestMessage invokes createNfcHandoverRequestMessage on the Binder endpoint and processes its reply.
 //
-// Example: call CreateNfcHandoverRequestMessage on the ISupplicantP2pIface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pIfaceProxy) CreateNfcHandoverRequestMessage(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -1176,9 +1176,9 @@ func (p *SupplicantP2pIfaceProxy) CreateNfcHandoverRequestMessage(
 	return _result, nil
 }
 
-// CreateNfcHandoverSelectMessage calls createNfcHandoverSelectMessage on the remote Binder endpoint.
+// CreateNfcHandoverSelectMessage invokes createNfcHandoverSelectMessage on the Binder endpoint and processes its reply.
 //
-// Example: call CreateNfcHandoverSelectMessage on the ISupplicantP2pIface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pIfaceProxy) CreateNfcHandoverSelectMessage(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -1252,9 +1252,9 @@ func (p *SupplicantP2pIfaceProxy) CreateNfcHandoverSelectMessage(
 	return _result, nil
 }
 
-// EnableWfd calls enableWfd on the remote Binder endpoint.
+// EnableWfd invokes enableWfd on the Binder endpoint and processes its reply.
 //
-// Example: call EnableWfd on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) EnableWfd(
 	ctx context.Context,
 	enable bool,
@@ -1327,9 +1327,9 @@ func (p *SupplicantP2pIfaceProxy) EnableWfd(
 	return nil
 }
 
-// Find calls find on the remote Binder endpoint.
+// Find invokes find on the Binder endpoint and processes its reply.
 //
-// Example: call Find on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) Find(
 	ctx context.Context,
 	timeoutInSec int32,
@@ -1402,9 +1402,9 @@ func (p *SupplicantP2pIfaceProxy) Find(
 	return nil
 }
 
-// Flush calls flush on the remote Binder endpoint.
+// Flush invokes flush on the Binder endpoint and processes its reply.
 //
-// Example: call Flush on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) Flush(
 	ctx context.Context,
 ) (_err error) {
@@ -1473,9 +1473,9 @@ func (p *SupplicantP2pIfaceProxy) Flush(
 	return nil
 }
 
-// FlushServices calls flushServices on the remote Binder endpoint.
+// FlushServices invokes flushServices on the Binder endpoint and processes its reply.
 //
-// Example: call FlushServices on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) FlushServices(
 	ctx context.Context,
 ) (_err error) {
@@ -1544,9 +1544,9 @@ func (p *SupplicantP2pIfaceProxy) FlushServices(
 	return nil
 }
 
-// GetDeviceAddress calls getDeviceAddress on the remote Binder endpoint.
+// GetDeviceAddress invokes getDeviceAddress on the Binder endpoint and processes its reply.
 //
-// Example: call GetDeviceAddress on the ISupplicantP2pIface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pIfaceProxy) GetDeviceAddress(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -1620,9 +1620,9 @@ func (p *SupplicantP2pIfaceProxy) GetDeviceAddress(
 	return _result, nil
 }
 
-// GetEdmg calls getEdmg on the remote Binder endpoint.
+// GetEdmg invokes getEdmg on the Binder endpoint and processes its reply.
 //
-// Example: call GetEdmg on the ISupplicantP2pIface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pIfaceProxy) GetEdmg(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1696,9 +1696,9 @@ func (p *SupplicantP2pIfaceProxy) GetEdmg(
 	return _result, nil
 }
 
-// GetGroupCapability calls getGroupCapability on the remote Binder endpoint.
+// GetGroupCapability invokes getGroupCapability on the Binder endpoint and processes its reply.
 //
-// Example: call GetGroupCapability on the ISupplicantP2pIface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pIfaceProxy) GetGroupCapability(
 	ctx context.Context,
 	peerAddress []byte,
@@ -1785,9 +1785,9 @@ func (p *SupplicantP2pIfaceProxy) GetGroupCapability(
 	return _result, nil
 }
 
-// GetName calls getName on the remote Binder endpoint.
+// GetName invokes getName on the Binder endpoint and processes its reply.
 //
-// Example: call GetName on the ISupplicantP2pIface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pIfaceProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1861,9 +1861,9 @@ func (p *SupplicantP2pIfaceProxy) GetName(
 	return _result, nil
 }
 
-// GetNetwork calls getNetwork on the remote Binder endpoint.
+// GetNetwork invokes getNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call GetNetwork on the ISupplicantP2pIface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pIfaceProxy) GetNetwork(
 	ctx context.Context,
 	id int32,
@@ -1952,9 +1952,9 @@ func (p *SupplicantP2pIfaceProxy) GetNetwork(
 	return _result, nil
 }
 
-// GetSsid calls getSsid on the remote Binder endpoint.
+// GetSsid invokes getSsid on the Binder endpoint and processes its reply.
 //
-// Example: call GetSsid on the ISupplicantP2pIface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pIfaceProxy) GetSsid(
 	ctx context.Context,
 	peerAddress []byte,
@@ -2040,9 +2040,9 @@ func (p *SupplicantP2pIfaceProxy) GetSsid(
 	return _result, nil
 }
 
-// GetType calls getType on the remote Binder endpoint.
+// GetType invokes getType on the Binder endpoint and processes its reply.
 //
-// Example: call GetType on the ISupplicantP2pIface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pIfaceProxy) GetType(
 	ctx context.Context,
 ) (_result IfaceType, _err error) {
@@ -2117,9 +2117,9 @@ func (p *SupplicantP2pIfaceProxy) GetType(
 	return _result, nil
 }
 
-// Invite calls invite on the remote Binder endpoint.
+// Invite invokes invite on the Binder endpoint and processes its reply.
 //
-// Example: call Invite on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) Invite(
 	ctx context.Context,
 	groupIfName string,
@@ -2216,9 +2216,9 @@ func (p *SupplicantP2pIfaceProxy) Invite(
 	return nil
 }
 
-// ListNetworks calls listNetworks on the remote Binder endpoint.
+// ListNetworks invokes listNetworks on the Binder endpoint and processes its reply.
 //
-// Example: call ListNetworks on the ISupplicantP2pIface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pIfaceProxy) ListNetworks(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -2305,9 +2305,9 @@ func (p *SupplicantP2pIfaceProxy) ListNetworks(
 	return _result, nil
 }
 
-// ProvisionDiscovery calls provisionDiscovery on the remote Binder endpoint.
+// ProvisionDiscovery invokes provisionDiscovery on the Binder endpoint and processes its reply.
 //
-// Example: call ProvisionDiscovery on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) ProvisionDiscovery(
 	ctx context.Context,
 	peerAddress []byte,
@@ -2392,9 +2392,9 @@ func (p *SupplicantP2pIfaceProxy) ProvisionDiscovery(
 	return nil
 }
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterCallback on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) RegisterCallback(
 	ctx context.Context,
 	callback ISupplicantP2pIfaceCallback,
@@ -2479,9 +2479,9 @@ func (p *SupplicantP2pIfaceProxy) RegisterCallback(
 	return nil
 }
 
-// Reinvoke calls reinvoke on the remote Binder endpoint.
+// Reinvoke invokes reinvoke on the Binder endpoint and processes its reply.
 //
-// Example: call Reinvoke on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) Reinvoke(
 	ctx context.Context,
 	persistentNetworkId int32,
@@ -2566,9 +2566,9 @@ func (p *SupplicantP2pIfaceProxy) Reinvoke(
 	return nil
 }
 
-// Reject calls reject on the remote Binder endpoint.
+// Reject invokes reject on the Binder endpoint and processes its reply.
 //
-// Example: call Reject on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) Reject(
 	ctx context.Context,
 	peerAddress []byte,
@@ -2649,9 +2649,9 @@ func (p *SupplicantP2pIfaceProxy) Reject(
 	return nil
 }
 
-// RemoveBonjourService calls removeBonjourService on the remote Binder endpoint.
+// RemoveBonjourService invokes removeBonjourService on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveBonjourService on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) RemoveBonjourService(
 	ctx context.Context,
 	query []byte,
@@ -2732,9 +2732,9 @@ func (p *SupplicantP2pIfaceProxy) RemoveBonjourService(
 	return nil
 }
 
-// RemoveGroup calls removeGroup on the remote Binder endpoint.
+// RemoveGroup invokes removeGroup on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveGroup on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) RemoveGroup(
 	ctx context.Context,
 	groupIfName string,
@@ -2807,9 +2807,9 @@ func (p *SupplicantP2pIfaceProxy) RemoveGroup(
 	return nil
 }
 
-// RemoveNetwork calls removeNetwork on the remote Binder endpoint.
+// RemoveNetwork invokes removeNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveNetwork on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) RemoveNetwork(
 	ctx context.Context,
 	id int32,
@@ -2882,9 +2882,9 @@ func (p *SupplicantP2pIfaceProxy) RemoveNetwork(
 	return nil
 }
 
-// RemoveUpnpService calls removeUpnpService on the remote Binder endpoint.
+// RemoveUpnpService invokes removeUpnpService on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveUpnpService on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) RemoveUpnpService(
 	ctx context.Context,
 	version int32,
@@ -2961,9 +2961,9 @@ func (p *SupplicantP2pIfaceProxy) RemoveUpnpService(
 	return nil
 }
 
-// ReportNfcHandoverInitiation calls reportNfcHandoverInitiation on the remote Binder endpoint.
+// ReportNfcHandoverInitiation invokes reportNfcHandoverInitiation on the Binder endpoint and processes its reply.
 //
-// Example: call ReportNfcHandoverInitiation on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) ReportNfcHandoverInitiation(
 	ctx context.Context,
 	select_ []byte,
@@ -3044,9 +3044,9 @@ func (p *SupplicantP2pIfaceProxy) ReportNfcHandoverInitiation(
 	return nil
 }
 
-// ReportNfcHandoverResponse calls reportNfcHandoverResponse on the remote Binder endpoint.
+// ReportNfcHandoverResponse invokes reportNfcHandoverResponse on the Binder endpoint and processes its reply.
 //
-// Example: call ReportNfcHandoverResponse on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) ReportNfcHandoverResponse(
 	ctx context.Context,
 	request []byte,
@@ -3127,9 +3127,9 @@ func (p *SupplicantP2pIfaceProxy) ReportNfcHandoverResponse(
 	return nil
 }
 
-// RequestServiceDiscovery calls requestServiceDiscovery on the remote Binder endpoint.
+// RequestServiceDiscovery invokes requestServiceDiscovery on the Binder endpoint and processes its reply.
 //
-// Example: call RequestServiceDiscovery on the ISupplicantP2pIface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pIfaceProxy) RequestServiceDiscovery(
 	ctx context.Context,
 	peerAddress []byte,
@@ -3227,9 +3227,9 @@ func (p *SupplicantP2pIfaceProxy) RequestServiceDiscovery(
 	return _result, nil
 }
 
-// SaveConfig calls saveConfig on the remote Binder endpoint.
+// SaveConfig invokes saveConfig on the Binder endpoint and processes its reply.
 //
-// Example: call SaveConfig on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) SaveConfig(
 	ctx context.Context,
 ) (_err error) {
@@ -3298,9 +3298,9 @@ func (p *SupplicantP2pIfaceProxy) SaveConfig(
 	return nil
 }
 
-// SetDisallowedFrequencies calls setDisallowedFrequencies on the remote Binder endpoint.
+// SetDisallowedFrequencies invokes setDisallowedFrequencies on the Binder endpoint and processes its reply.
 //
-// Example: call SetDisallowedFrequencies on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) SetDisallowedFrequencies(
 	ctx context.Context,
 	ranges []FreqRange,
@@ -3389,9 +3389,9 @@ func (p *SupplicantP2pIfaceProxy) SetDisallowedFrequencies(
 	return nil
 }
 
-// SetEdmg calls setEdmg on the remote Binder endpoint.
+// SetEdmg invokes setEdmg on the Binder endpoint and processes its reply.
 //
-// Example: call SetEdmg on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) SetEdmg(
 	ctx context.Context,
 	enable bool,
@@ -3464,9 +3464,9 @@ func (p *SupplicantP2pIfaceProxy) SetEdmg(
 	return nil
 }
 
-// SetGroupIdle calls setGroupIdle on the remote Binder endpoint.
+// SetGroupIdle invokes setGroupIdle on the Binder endpoint and processes its reply.
 //
-// Example: call SetGroupIdle on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) SetGroupIdle(
 	ctx context.Context,
 	groupIfName string,
@@ -3543,9 +3543,9 @@ func (p *SupplicantP2pIfaceProxy) SetGroupIdle(
 	return nil
 }
 
-// SetListenChannel calls setListenChannel on the remote Binder endpoint.
+// SetListenChannel invokes setListenChannel on the Binder endpoint and processes its reply.
 //
-// Example: call SetListenChannel on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) SetListenChannel(
 	ctx context.Context,
 	channel int32,
@@ -3622,9 +3622,9 @@ func (p *SupplicantP2pIfaceProxy) SetListenChannel(
 	return nil
 }
 
-// SetMacRandomization calls setMacRandomization on the remote Binder endpoint.
+// SetMacRandomization invokes setMacRandomization on the Binder endpoint and processes its reply.
 //
-// Example: call SetMacRandomization on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) SetMacRandomization(
 	ctx context.Context,
 	enable bool,
@@ -3697,9 +3697,9 @@ func (p *SupplicantP2pIfaceProxy) SetMacRandomization(
 	return nil
 }
 
-// SetMiracastMode calls setMiracastMode on the remote Binder endpoint.
+// SetMiracastMode invokes setMiracastMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetMiracastMode on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) SetMiracastMode(
 	ctx context.Context,
 	mode MiracastMode,
@@ -3772,9 +3772,9 @@ func (p *SupplicantP2pIfaceProxy) SetMiracastMode(
 	return nil
 }
 
-// SetPowerSave calls setPowerSave on the remote Binder endpoint.
+// SetPowerSave invokes setPowerSave on the Binder endpoint and processes its reply.
 //
-// Example: call SetPowerSave on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) SetPowerSave(
 	ctx context.Context,
 	groupIfName string,
@@ -3851,9 +3851,9 @@ func (p *SupplicantP2pIfaceProxy) SetPowerSave(
 	return nil
 }
 
-// SetSsidPostfix calls setSsidPostfix on the remote Binder endpoint.
+// SetSsidPostfix invokes setSsidPostfix on the Binder endpoint and processes its reply.
 //
-// Example: call SetSsidPostfix on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) SetSsidPostfix(
 	ctx context.Context,
 	postfix []byte,
@@ -3934,9 +3934,9 @@ func (p *SupplicantP2pIfaceProxy) SetSsidPostfix(
 	return nil
 }
 
-// SetWfdDeviceInfo calls setWfdDeviceInfo on the remote Binder endpoint.
+// SetWfdDeviceInfo invokes setWfdDeviceInfo on the Binder endpoint and processes its reply.
 //
-// Example: call SetWfdDeviceInfo on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) SetWfdDeviceInfo(
 	ctx context.Context,
 	info []byte,
@@ -4017,9 +4017,9 @@ func (p *SupplicantP2pIfaceProxy) SetWfdDeviceInfo(
 	return nil
 }
 
-// SetWfdR2DeviceInfo calls setWfdR2DeviceInfo on the remote Binder endpoint.
+// SetWfdR2DeviceInfo invokes setWfdR2DeviceInfo on the Binder endpoint and processes its reply.
 //
-// Example: call SetWfdR2DeviceInfo on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) SetWfdR2DeviceInfo(
 	ctx context.Context,
 	info []byte,
@@ -4100,9 +4100,9 @@ func (p *SupplicantP2pIfaceProxy) SetWfdR2DeviceInfo(
 	return nil
 }
 
-// RemoveClient calls removeClient on the remote Binder endpoint.
+// RemoveClient invokes removeClient on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveClient on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) RemoveClient(
 	ctx context.Context,
 	peerAddress []byte,
@@ -4187,9 +4187,9 @@ func (p *SupplicantP2pIfaceProxy) RemoveClient(
 	return nil
 }
 
-// SetWpsConfigMethods calls setWpsConfigMethods on the remote Binder endpoint.
+// SetWpsConfigMethods invokes setWpsConfigMethods on the Binder endpoint and processes its reply.
 //
-// Example: call SetWpsConfigMethods on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) SetWpsConfigMethods(
 	ctx context.Context,
 	configMethods WpsConfigMethods,
@@ -4262,9 +4262,9 @@ func (p *SupplicantP2pIfaceProxy) SetWpsConfigMethods(
 	return nil
 }
 
-// SetWpsDeviceName calls setWpsDeviceName on the remote Binder endpoint.
+// SetWpsDeviceName invokes setWpsDeviceName on the Binder endpoint and processes its reply.
 //
-// Example: call SetWpsDeviceName on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) SetWpsDeviceName(
 	ctx context.Context,
 	name string,
@@ -4337,9 +4337,9 @@ func (p *SupplicantP2pIfaceProxy) SetWpsDeviceName(
 	return nil
 }
 
-// SetWpsDeviceType calls setWpsDeviceType on the remote Binder endpoint.
+// SetWpsDeviceType invokes setWpsDeviceType on the Binder endpoint and processes its reply.
 //
-// Example: call SetWpsDeviceType on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) SetWpsDeviceType(
 	ctx context.Context,
 	type_ []byte,
@@ -4420,9 +4420,9 @@ func (p *SupplicantP2pIfaceProxy) SetWpsDeviceType(
 	return nil
 }
 
-// SetWpsManufacturer calls setWpsManufacturer on the remote Binder endpoint.
+// SetWpsManufacturer invokes setWpsManufacturer on the Binder endpoint and processes its reply.
 //
-// Example: call SetWpsManufacturer on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) SetWpsManufacturer(
 	ctx context.Context,
 	manufacturer string,
@@ -4495,9 +4495,9 @@ func (p *SupplicantP2pIfaceProxy) SetWpsManufacturer(
 	return nil
 }
 
-// SetWpsModelName calls setWpsModelName on the remote Binder endpoint.
+// SetWpsModelName invokes setWpsModelName on the Binder endpoint and processes its reply.
 //
-// Example: call SetWpsModelName on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) SetWpsModelName(
 	ctx context.Context,
 	modelName string,
@@ -4570,9 +4570,9 @@ func (p *SupplicantP2pIfaceProxy) SetWpsModelName(
 	return nil
 }
 
-// SetWpsModelNumber calls setWpsModelNumber on the remote Binder endpoint.
+// SetWpsModelNumber invokes setWpsModelNumber on the Binder endpoint and processes its reply.
 //
-// Example: call SetWpsModelNumber on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) SetWpsModelNumber(
 	ctx context.Context,
 	modelNumber string,
@@ -4645,9 +4645,9 @@ func (p *SupplicantP2pIfaceProxy) SetWpsModelNumber(
 	return nil
 }
 
-// SetWpsSerialNumber calls setWpsSerialNumber on the remote Binder endpoint.
+// SetWpsSerialNumber invokes setWpsSerialNumber on the Binder endpoint and processes its reply.
 //
-// Example: call SetWpsSerialNumber on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) SetWpsSerialNumber(
 	ctx context.Context,
 	serialNumber string,
@@ -4720,9 +4720,9 @@ func (p *SupplicantP2pIfaceProxy) SetWpsSerialNumber(
 	return nil
 }
 
-// StartWpsPbc calls startWpsPbc on the remote Binder endpoint.
+// StartWpsPbc invokes startWpsPbc on the Binder endpoint and processes its reply.
 //
-// Example: call StartWpsPbc on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) StartWpsPbc(
 	ctx context.Context,
 	groupIfName string,
@@ -4807,9 +4807,9 @@ func (p *SupplicantP2pIfaceProxy) StartWpsPbc(
 	return nil
 }
 
-// StartWpsPinDisplay calls startWpsPinDisplay on the remote Binder endpoint.
+// StartWpsPinDisplay invokes startWpsPinDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call StartWpsPinDisplay on the ISupplicantP2pIface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pIfaceProxy) StartWpsPinDisplay(
 	ctx context.Context,
 	groupIfName string,
@@ -4899,9 +4899,9 @@ func (p *SupplicantP2pIfaceProxy) StartWpsPinDisplay(
 	return _result, nil
 }
 
-// StartWpsPinKeypad calls startWpsPinKeypad on the remote Binder endpoint.
+// StartWpsPinKeypad invokes startWpsPinKeypad on the Binder endpoint and processes its reply.
 //
-// Example: call StartWpsPinKeypad on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) StartWpsPinKeypad(
 	ctx context.Context,
 	groupIfName string,
@@ -4978,9 +4978,9 @@ func (p *SupplicantP2pIfaceProxy) StartWpsPinKeypad(
 	return nil
 }
 
-// StopFind calls stopFind on the remote Binder endpoint.
+// StopFind invokes stopFind on the Binder endpoint and processes its reply.
 //
-// Example: call StopFind on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) StopFind(
 	ctx context.Context,
 ) (_err error) {
@@ -5049,9 +5049,9 @@ func (p *SupplicantP2pIfaceProxy) StopFind(
 	return nil
 }
 
-// FindOnSocialChannels calls findOnSocialChannels on the remote Binder endpoint.
+// FindOnSocialChannels invokes findOnSocialChannels on the Binder endpoint and processes its reply.
 //
-// Example: call FindOnSocialChannels on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) FindOnSocialChannels(
 	ctx context.Context,
 	timeoutInSec int32,
@@ -5124,9 +5124,9 @@ func (p *SupplicantP2pIfaceProxy) FindOnSocialChannels(
 	return nil
 }
 
-// FindOnSpecificFrequency calls findOnSpecificFrequency on the remote Binder endpoint.
+// FindOnSpecificFrequency invokes findOnSpecificFrequency on the Binder endpoint and processes its reply.
 //
-// Example: call FindOnSpecificFrequency on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) FindOnSpecificFrequency(
 	ctx context.Context,
 	freqInHz int32,
@@ -5203,9 +5203,9 @@ func (p *SupplicantP2pIfaceProxy) FindOnSpecificFrequency(
 	return nil
 }
 
-// SetVendorElements calls setVendorElements on the remote Binder endpoint.
+// SetVendorElements invokes setVendorElements on the Binder endpoint and processes its reply.
 //
-// Example: call SetVendorElements on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) SetVendorElements(
 	ctx context.Context,
 	frameTypeMask P2pFrameTypeMask,
@@ -5290,9 +5290,9 @@ func (p *SupplicantP2pIfaceProxy) SetVendorElements(
 	return nil
 }
 
-// ConfigureEapolIpAddressAllocationParams calls configureEapolIpAddressAllocationParams on the remote Binder endpoint.
+// ConfigureEapolIpAddressAllocationParams invokes configureEapolIpAddressAllocationParams on the Binder endpoint and processes its reply.
 //
-// Example: call ConfigureEapolIpAddressAllocationParams on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) ConfigureEapolIpAddressAllocationParams(
 	ctx context.Context,
 	ipAddressGo int32,
@@ -5377,9 +5377,9 @@ func (p *SupplicantP2pIfaceProxy) ConfigureEapolIpAddressAllocationParams(
 	return nil
 }
 
-// ConnectWithParams calls connectWithParams on the remote Binder endpoint.
+// ConnectWithParams invokes connectWithParams on the Binder endpoint and processes its reply.
 //
-// Example: call ConnectWithParams on the ISupplicantP2pIface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pIfaceProxy) ConnectWithParams(
 	ctx context.Context,
 	connectInfo P2pConnectInfo,
@@ -5463,9 +5463,9 @@ func (p *SupplicantP2pIfaceProxy) ConnectWithParams(
 	return _result, nil
 }
 
-// FindWithParams calls findWithParams on the remote Binder endpoint.
+// FindWithParams invokes findWithParams on the Binder endpoint and processes its reply.
 //
-// Example: call FindWithParams on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) FindWithParams(
 	ctx context.Context,
 	discoveryInfo P2pDiscoveryInfo,
@@ -5544,9 +5544,9 @@ func (p *SupplicantP2pIfaceProxy) FindWithParams(
 	return nil
 }
 
-// ConfigureExtListenWithParams calls configureExtListenWithParams on the remote Binder endpoint.
+// ConfigureExtListenWithParams invokes configureExtListenWithParams on the Binder endpoint and processes its reply.
 //
-// Example: call ConfigureExtListenWithParams on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) ConfigureExtListenWithParams(
 	ctx context.Context,
 	extListenInfo P2pExtListenInfo,
@@ -5625,9 +5625,9 @@ func (p *SupplicantP2pIfaceProxy) ConfigureExtListenWithParams(
 	return nil
 }
 
-// AddGroupWithConfigurationParams calls addGroupWithConfigurationParams on the remote Binder endpoint.
+// AddGroupWithConfigurationParams invokes addGroupWithConfigurationParams on the Binder endpoint and processes its reply.
 //
-// Example: call AddGroupWithConfigurationParams on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) AddGroupWithConfigurationParams(
 	ctx context.Context,
 	groupConfigurationParams P2pAddGroupConfigurationParams,
@@ -5706,9 +5706,9 @@ func (p *SupplicantP2pIfaceProxy) AddGroupWithConfigurationParams(
 	return nil
 }
 
-// CreateGroupOwner calls createGroupOwner on the remote Binder endpoint.
+// CreateGroupOwner invokes createGroupOwner on the Binder endpoint and processes its reply.
 //
-// Example: call CreateGroupOwner on the ISupplicantP2pIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pIfaceProxy) CreateGroupOwner(
 	ctx context.Context,
 	groupOwnerInfo P2pCreateGroupOwnerInfo,

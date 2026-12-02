@@ -40,9 +40,9 @@ func (p *AlarmListenerProxy) AsBinder() binder.IBinder {
 
 var _ IAlarmListener = (*AlarmListenerProxy)(nil)
 
-// DoAlarm calls doAlarm on the remote Binder endpoint.
+// DoAlarm invokes doAlarm on the Binder endpoint without a service reply.
 //
-// Example: call DoAlarm on the IAlarmListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AlarmListenerProxy) DoAlarm(
 	ctx context.Context,
 	callback IAlarmCompleteListener,

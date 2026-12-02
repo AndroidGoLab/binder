@@ -42,9 +42,9 @@ func (p *OnMediaKeyListenerProxy) AsBinder() binder.IBinder {
 
 var _ IOnMediaKeyListener = (*OnMediaKeyListenerProxy)(nil)
 
-// OnMediaKey calls onMediaKey on the remote Binder endpoint.
+// OnMediaKey invokes onMediaKey on the Binder endpoint without a service reply.
 //
-// Example: call OnMediaKey on the IOnMediaKeyListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnMediaKeyListenerProxy) OnMediaKey(
 	ctx context.Context,
 	event view.KeyEvent,

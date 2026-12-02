@@ -40,9 +40,9 @@ func (p *AppCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAppCallback = (*AppCallbackProxy)(nil)
 
-// OnTagDiscovered calls onTagDiscovered on the remote Binder endpoint.
+// OnTagDiscovered invokes onTagDiscovered on the Binder endpoint without a service reply.
 //
-// Example: call OnTagDiscovered on the IAppCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AppCallbackProxy) OnTagDiscovered(
 	ctx context.Context,
 	tag Tag,

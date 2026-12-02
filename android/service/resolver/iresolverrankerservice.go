@@ -43,9 +43,9 @@ func (p *ResolverRankerServiceProxy) AsBinder() binder.IBinder {
 
 var _ IResolverRankerService = (*ResolverRankerServiceProxy)(nil)
 
-// Predict calls predict on the remote Binder endpoint.
+// Predict invokes predict on the Binder endpoint without a service reply.
 //
-// Example: call Predict on the IResolverRankerService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ResolverRankerServiceProxy) Predict(
 	ctx context.Context,
 	targets []ResolverTarget,
@@ -135,9 +135,9 @@ func (p *ResolverRankerServiceProxy) Predict(
 	return _err
 }
 
-// Train calls train on the remote Binder endpoint.
+// Train invokes train on the Binder endpoint without a service reply.
 //
-// Example: call Train on the IResolverRankerService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ResolverRankerServiceProxy) Train(
 	ctx context.Context,
 	targets []ResolverTarget,

@@ -44,9 +44,9 @@ func (p *KeyguardCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IKeyguardCallback = (*KeyguardCallbackProxy)(nil)
 
-// OnRemoteContentReady calls onRemoteContentReady on the remote Binder endpoint.
+// OnRemoteContentReady invokes onRemoteContentReady on the Binder endpoint without a service reply.
 //
-// Example: call OnRemoteContentReady on the IKeyguardCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardCallbackProxy) OnRemoteContentReady(
 	ctx context.Context,
 	surfacePackage view.SurfaceControlViewHostSurfacePackage,
@@ -114,9 +114,9 @@ func (p *KeyguardCallbackProxy) OnRemoteContentReady(
 	return _err
 }
 
-// OnDismiss calls onDismiss on the remote Binder endpoint.
+// OnDismiss invokes onDismiss on the Binder endpoint without a service reply.
 //
-// Example: call OnDismiss on the IKeyguardCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardCallbackProxy) OnDismiss(
 	ctx context.Context,
 ) (_err error) {

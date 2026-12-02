@@ -70,9 +70,9 @@ func (p *AAudioServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAAudioService = (*AAudioServiceProxy)(nil)
 
-// RegisterClient calls registerClient on the remote Binder endpoint.
+// RegisterClient invokes registerClient on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterClient on the IAAudioService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AAudioServiceProxy) RegisterClient(
 	ctx context.Context,
 	client IAAudioClient,
@@ -157,9 +157,9 @@ func (p *AAudioServiceProxy) RegisterClient(
 	return nil
 }
 
-// OpenStream calls openStream on the remote Binder endpoint.
+// OpenStream invokes openStream on the Binder endpoint and processes its reply.
 //
-// Example: call OpenStream on the IAAudioService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AAudioServiceProxy) OpenStream(
 	ctx context.Context,
 	request StreamRequest,
@@ -282,9 +282,9 @@ func (p *AAudioServiceProxy) OpenStream(
 	return _result, _outParamsOut, nil
 }
 
-// CloseStream calls closeStream on the remote Binder endpoint.
+// CloseStream invokes closeStream on the Binder endpoint and processes its reply.
 //
-// Example: call CloseStream on the IAAudioService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AAudioServiceProxy) CloseStream(
 	ctx context.Context,
 	streamHandle int32,
@@ -362,9 +362,9 @@ func (p *AAudioServiceProxy) CloseStream(
 	return _result, nil
 }
 
-// GetStreamDescription calls getStreamDescription on the remote Binder endpoint.
+// GetStreamDescription invokes getStreamDescription on the Binder endpoint and processes its reply.
 //
-// Example: call GetStreamDescription on the IAAudioService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AAudioServiceProxy) GetStreamDescription(
 	ctx context.Context,
 	streamHandle int32,
@@ -473,9 +473,9 @@ func (p *AAudioServiceProxy) GetStreamDescription(
 	return _result, _outEndpoint, nil
 }
 
-// StartStream calls startStream on the remote Binder endpoint.
+// StartStream invokes startStream on the Binder endpoint and processes its reply.
 //
-// Example: call StartStream on the IAAudioService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AAudioServiceProxy) StartStream(
 	ctx context.Context,
 	streamHandle int32,
@@ -553,9 +553,9 @@ func (p *AAudioServiceProxy) StartStream(
 	return _result, nil
 }
 
-// PauseStream calls pauseStream on the remote Binder endpoint.
+// PauseStream invokes pauseStream on the Binder endpoint and processes its reply.
 //
-// Example: call PauseStream on the IAAudioService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AAudioServiceProxy) PauseStream(
 	ctx context.Context,
 	streamHandle int32,
@@ -633,9 +633,9 @@ func (p *AAudioServiceProxy) PauseStream(
 	return _result, nil
 }
 
-// StopStream calls stopStream on the remote Binder endpoint.
+// StopStream invokes stopStream on the Binder endpoint and processes its reply.
 //
-// Example: call StopStream on the IAAudioService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AAudioServiceProxy) StopStream(
 	ctx context.Context,
 	streamHandle int32,
@@ -713,9 +713,9 @@ func (p *AAudioServiceProxy) StopStream(
 	return _result, nil
 }
 
-// FlushStream calls flushStream on the remote Binder endpoint.
+// FlushStream invokes flushStream on the Binder endpoint and processes its reply.
 //
-// Example: call FlushStream on the IAAudioService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AAudioServiceProxy) FlushStream(
 	ctx context.Context,
 	streamHandle int32,
@@ -793,9 +793,9 @@ func (p *AAudioServiceProxy) FlushStream(
 	return _result, nil
 }
 
-// RegisterAudioThread calls registerAudioThread on the remote Binder endpoint.
+// RegisterAudioThread invokes registerAudioThread on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterAudioThread on the IAAudioService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AAudioServiceProxy) RegisterAudioThread(
 	ctx context.Context,
 	streamHandle int32,
@@ -881,9 +881,9 @@ func (p *AAudioServiceProxy) RegisterAudioThread(
 	return _result, nil
 }
 
-// UnregisterAudioThread calls unregisterAudioThread on the remote Binder endpoint.
+// UnregisterAudioThread invokes unregisterAudioThread on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterAudioThread on the IAAudioService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AAudioServiceProxy) UnregisterAudioThread(
 	ctx context.Context,
 	streamHandle int32,
@@ -965,9 +965,9 @@ func (p *AAudioServiceProxy) UnregisterAudioThread(
 	return _result, nil
 }
 
-// ExitStandby calls exitStandby on the remote Binder endpoint.
+// ExitStandby invokes exitStandby on the Binder endpoint and processes its reply.
 //
-// Example: call ExitStandby on the IAAudioService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AAudioServiceProxy) ExitStandby(
 	ctx context.Context,
 	streamHandle int32,

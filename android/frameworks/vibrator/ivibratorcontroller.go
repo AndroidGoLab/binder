@@ -40,9 +40,9 @@ func (p *VibratorControllerProxy) AsBinder() binder.IBinder {
 
 var _ IVibratorController = (*VibratorControllerProxy)(nil)
 
-// RequestVibrationParams calls requestVibrationParams on the remote Binder endpoint.
+// RequestVibrationParams invokes requestVibrationParams on the Binder endpoint without a service reply.
 //
-// Example: call RequestVibrationParams on the IVibratorController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VibratorControllerProxy) RequestVibrationParams(
 	ctx context.Context,
 	typesMask int32,

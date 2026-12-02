@@ -46,9 +46,9 @@ func (p *ScanEventProxy) AsBinder() binder.IBinder {
 
 var _ IScanEvent = (*ScanEventProxy)(nil)
 
-// OnScanResultReady calls OnScanResultReady on the remote Binder endpoint.
+// OnScanResultReady invokes OnScanResultReady on the Binder endpoint without a service reply.
 //
-// Example: call OnScanResultReady on the IScanEvent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ScanEventProxy) OnScanResultReady(
 	ctx context.Context,
 ) (_err error) {
@@ -106,9 +106,9 @@ func (p *ScanEventProxy) OnScanResultReady(
 	return _err
 }
 
-// OnScanFailed calls OnScanFailed on the remote Binder endpoint.
+// OnScanFailed invokes OnScanFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnScanFailed on the IScanEvent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ScanEventProxy) OnScanFailed(
 	ctx context.Context,
 ) (_err error) {
@@ -166,9 +166,9 @@ func (p *ScanEventProxy) OnScanFailed(
 	return _err
 }
 
-// OnScanRequestFailed calls OnScanRequestFailed on the remote Binder endpoint.
+// OnScanRequestFailed invokes OnScanRequestFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnScanRequestFailed on the IScanEvent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ScanEventProxy) OnScanRequestFailed(
 	ctx context.Context,
 	errorCode int32,

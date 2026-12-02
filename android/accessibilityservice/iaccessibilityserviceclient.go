@@ -105,9 +105,9 @@ func (p *AccessibilityServiceClientProxy) AsBinder() binder.IBinder {
 
 var _ IAccessibilityServiceClient = (*AccessibilityServiceClientProxy)(nil)
 
-// Init calls init on the remote Binder endpoint.
+// Init invokes init on the Binder endpoint without a service reply.
 //
-// Example: call Init on the IAccessibilityServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityServiceClientProxy) Init(
 	ctx context.Context,
 	connection IAccessibilityServiceConnection,
@@ -185,9 +185,9 @@ func (p *AccessibilityServiceClientProxy) Init(
 	return _err
 }
 
-// OnAccessibilityEvent calls onAccessibilityEvent on the remote Binder endpoint.
+// OnAccessibilityEvent invokes onAccessibilityEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnAccessibilityEvent on the IAccessibilityServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityServiceClientProxy) OnAccessibilityEvent(
 	ctx context.Context,
 	event accessibility.AccessibilityEvent,
@@ -259,9 +259,9 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityEvent(
 	return _err
 }
 
-// OnInterrupt calls onInterrupt on the remote Binder endpoint.
+// OnInterrupt invokes onInterrupt on the Binder endpoint without a service reply.
 //
-// Example: call OnInterrupt on the IAccessibilityServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityServiceClientProxy) OnInterrupt(
 	ctx context.Context,
 ) (_err error) {
@@ -319,9 +319,9 @@ func (p *AccessibilityServiceClientProxy) OnInterrupt(
 	return _err
 }
 
-// OnGesture calls onGesture on the remote Binder endpoint.
+// OnGesture invokes onGesture on the Binder endpoint without a service reply.
 //
-// Example: call OnGesture on the IAccessibilityServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityServiceClientProxy) OnGesture(
 	ctx context.Context,
 	gestureEvent AccessibilityGestureEvent,
@@ -389,9 +389,9 @@ func (p *AccessibilityServiceClientProxy) OnGesture(
 	return _err
 }
 
-// ClearAccessibilityCache calls clearAccessibilityCache on the remote Binder endpoint.
+// ClearAccessibilityCache invokes clearAccessibilityCache on the Binder endpoint without a service reply.
 //
-// Example: call ClearAccessibilityCache on the IAccessibilityServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityServiceClientProxy) ClearAccessibilityCache(
 	ctx context.Context,
 ) (_err error) {
@@ -449,9 +449,9 @@ func (p *AccessibilityServiceClientProxy) ClearAccessibilityCache(
 	return _err
 }
 
-// OnKeyEvent calls onKeyEvent on the remote Binder endpoint.
+// OnKeyEvent invokes onKeyEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnKeyEvent on the IAccessibilityServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityServiceClientProxy) OnKeyEvent(
 	ctx context.Context,
 	event view.KeyEvent,
@@ -523,9 +523,9 @@ func (p *AccessibilityServiceClientProxy) OnKeyEvent(
 	return _err
 }
 
-// OnMagnificationChanged calls onMagnificationChanged on the remote Binder endpoint.
+// OnMagnificationChanged invokes onMagnificationChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnMagnificationChanged on the IAccessibilityServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityServiceClientProxy) OnMagnificationChanged(
 	ctx context.Context,
 	displayId int32,
@@ -607,9 +607,9 @@ func (p *AccessibilityServiceClientProxy) OnMagnificationChanged(
 	return _err
 }
 
-// OnMotionEvent calls onMotionEvent on the remote Binder endpoint.
+// OnMotionEvent invokes onMotionEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnMotionEvent on the IAccessibilityServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityServiceClientProxy) OnMotionEvent(
 	ctx context.Context,
 	event view.MotionEvent,
@@ -677,9 +677,9 @@ func (p *AccessibilityServiceClientProxy) OnMotionEvent(
 	return _err
 }
 
-// OnTouchStateChanged calls onTouchStateChanged on the remote Binder endpoint.
+// OnTouchStateChanged invokes onTouchStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTouchStateChanged on the IAccessibilityServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityServiceClientProxy) OnTouchStateChanged(
 	ctx context.Context,
 	displayId int32,
@@ -745,9 +745,9 @@ func (p *AccessibilityServiceClientProxy) OnTouchStateChanged(
 	return _err
 }
 
-// OnSoftKeyboardShowModeChanged calls onSoftKeyboardShowModeChanged on the remote Binder endpoint.
+// OnSoftKeyboardShowModeChanged invokes onSoftKeyboardShowModeChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSoftKeyboardShowModeChanged on the IAccessibilityServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityServiceClientProxy) OnSoftKeyboardShowModeChanged(
 	ctx context.Context,
 	showMode int32,
@@ -809,9 +809,9 @@ func (p *AccessibilityServiceClientProxy) OnSoftKeyboardShowModeChanged(
 	return _err
 }
 
-// OnPerformGestureResult calls onPerformGestureResult on the remote Binder endpoint.
+// OnPerformGestureResult invokes onPerformGestureResult on the Binder endpoint without a service reply.
 //
-// Example: call OnPerformGestureResult on the IAccessibilityServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityServiceClientProxy) OnPerformGestureResult(
 	ctx context.Context,
 	sequence int32,
@@ -877,9 +877,9 @@ func (p *AccessibilityServiceClientProxy) OnPerformGestureResult(
 	return _err
 }
 
-// OnFingerprintCapturingGesturesChanged calls onFingerprintCapturingGesturesChanged on the remote Binder endpoint.
+// OnFingerprintCapturingGesturesChanged invokes onFingerprintCapturingGesturesChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnFingerprintCapturingGesturesChanged on the IAccessibilityServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityServiceClientProxy) OnFingerprintCapturingGesturesChanged(
 	ctx context.Context,
 	capturing bool,
@@ -941,9 +941,9 @@ func (p *AccessibilityServiceClientProxy) OnFingerprintCapturingGesturesChanged(
 	return _err
 }
 
-// OnFingerprintGesture calls onFingerprintGesture on the remote Binder endpoint.
+// OnFingerprintGesture invokes onFingerprintGesture on the Binder endpoint without a service reply.
 //
-// Example: call OnFingerprintGesture on the IAccessibilityServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityServiceClientProxy) OnFingerprintGesture(
 	ctx context.Context,
 	gesture int32,
@@ -1005,9 +1005,9 @@ func (p *AccessibilityServiceClientProxy) OnFingerprintGesture(
 	return _err
 }
 
-// OnAccessibilityButtonClicked calls onAccessibilityButtonClicked on the remote Binder endpoint.
+// OnAccessibilityButtonClicked invokes onAccessibilityButtonClicked on the Binder endpoint without a service reply.
 //
-// Example: call OnAccessibilityButtonClicked on the IAccessibilityServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityServiceClientProxy) OnAccessibilityButtonClicked(
 	ctx context.Context,
 	displayId int32,
@@ -1069,9 +1069,9 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityButtonClicked(
 	return _err
 }
 
-// OnAccessibilityButtonAvailabilityChanged calls onAccessibilityButtonAvailabilityChanged on the remote Binder endpoint.
+// OnAccessibilityButtonAvailabilityChanged invokes onAccessibilityButtonAvailabilityChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnAccessibilityButtonAvailabilityChanged on the IAccessibilityServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityServiceClientProxy) OnAccessibilityButtonAvailabilityChanged(
 	ctx context.Context,
 	available bool,
@@ -1133,9 +1133,9 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityButtonAvailabilityChang
 	return _err
 }
 
-// OnSystemActionsChanged calls onSystemActionsChanged on the remote Binder endpoint.
+// OnSystemActionsChanged invokes onSystemActionsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSystemActionsChanged on the IAccessibilityServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityServiceClientProxy) OnSystemActionsChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -1193,9 +1193,9 @@ func (p *AccessibilityServiceClientProxy) OnSystemActionsChanged(
 	return _err
 }
 
-// CreateImeSession calls createImeSession on the remote Binder endpoint.
+// CreateImeSession invokes createImeSession on the Binder endpoint without a service reply.
 //
-// Example: call CreateImeSession on the IAccessibilityServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityServiceClientProxy) CreateImeSession(
 	ctx context.Context,
 	callback inputmethod.IAccessibilityInputMethodSessionCallback,
@@ -1261,9 +1261,9 @@ func (p *AccessibilityServiceClientProxy) CreateImeSession(
 	return _err
 }
 
-// SetImeSessionEnabled calls setImeSessionEnabled on the remote Binder endpoint.
+// SetImeSessionEnabled invokes setImeSessionEnabled on the Binder endpoint without a service reply.
 //
-// Example: call SetImeSessionEnabled on the IAccessibilityServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityServiceClientProxy) SetImeSessionEnabled(
 	ctx context.Context,
 	session inputmethod.IAccessibilityInputMethodSession,
@@ -1333,9 +1333,9 @@ func (p *AccessibilityServiceClientProxy) SetImeSessionEnabled(
 	return _err
 }
 
-// BindInput calls bindInput on the remote Binder endpoint.
+// BindInput invokes bindInput on the Binder endpoint without a service reply.
 //
-// Example: call BindInput on the IAccessibilityServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityServiceClientProxy) BindInput(
 	ctx context.Context,
 ) (_err error) {
@@ -1393,9 +1393,9 @@ func (p *AccessibilityServiceClientProxy) BindInput(
 	return _err
 }
 
-// UnbindInput calls unbindInput on the remote Binder endpoint.
+// UnbindInput invokes unbindInput on the Binder endpoint without a service reply.
 //
-// Example: call UnbindInput on the IAccessibilityServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityServiceClientProxy) UnbindInput(
 	ctx context.Context,
 ) (_err error) {
@@ -1453,9 +1453,9 @@ func (p *AccessibilityServiceClientProxy) UnbindInput(
 	return _err
 }
 
-// StartInput calls startInput on the remote Binder endpoint.
+// StartInput invokes startInput on the Binder endpoint without a service reply.
 //
-// Example: call StartInput on the IAccessibilityServiceClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityServiceClientProxy) StartInput(
 	ctx context.Context,
 	connection inputmethod.IRemoteAccessibilityInputConnection,

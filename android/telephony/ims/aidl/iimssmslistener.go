@@ -49,9 +49,9 @@ func (p *ImsSmsListenerProxy) AsBinder() binder.IBinder {
 
 var _ IImsSmsListener = (*ImsSmsListenerProxy)(nil)
 
-// OnSendSmsResult calls onSendSmsResult on the remote Binder endpoint.
+// OnSendSmsResult invokes onSendSmsResult on the Binder endpoint without a service reply.
 //
-// Example: call OnSendSmsResult on the IImsSmsListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsSmsListenerProxy) OnSendSmsResult(
 	ctx context.Context,
 	token int32,
@@ -129,9 +129,9 @@ func (p *ImsSmsListenerProxy) OnSendSmsResult(
 	return _err
 }
 
-// OnSmsStatusReportReceived calls onSmsStatusReportReceived on the remote Binder endpoint.
+// OnSmsStatusReportReceived invokes onSmsStatusReportReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnSmsStatusReportReceived on the IImsSmsListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsSmsListenerProxy) OnSmsStatusReportReceived(
 	ctx context.Context,
 	token int32,
@@ -201,9 +201,9 @@ func (p *ImsSmsListenerProxy) OnSmsStatusReportReceived(
 	return _err
 }
 
-// OnSmsReceived calls onSmsReceived on the remote Binder endpoint.
+// OnSmsReceived invokes onSmsReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnSmsReceived on the IImsSmsListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsSmsListenerProxy) OnSmsReceived(
 	ctx context.Context,
 	token int32,
@@ -273,9 +273,9 @@ func (p *ImsSmsListenerProxy) OnSmsReceived(
 	return _err
 }
 
-// OnMemoryAvailableResult calls onMemoryAvailableResult on the remote Binder endpoint.
+// OnMemoryAvailableResult invokes onMemoryAvailableResult on the Binder endpoint without a service reply.
 //
-// Example: call OnMemoryAvailableResult on the IImsSmsListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsSmsListenerProxy) OnMemoryAvailableResult(
 	ctx context.Context,
 	token int32,

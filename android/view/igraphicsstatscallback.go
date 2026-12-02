@@ -40,9 +40,9 @@ func (p *GraphicsStatsCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGraphicsStatsCallback = (*GraphicsStatsCallbackProxy)(nil)
 
-// OnRotateGraphicsStatsBuffer calls onRotateGraphicsStatsBuffer on the remote Binder endpoint.
+// OnRotateGraphicsStatsBuffer invokes onRotateGraphicsStatsBuffer on the Binder endpoint without a service reply.
 //
-// Example: call OnRotateGraphicsStatsBuffer on the IGraphicsStatsCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GraphicsStatsCallbackProxy) OnRotateGraphicsStatsBuffer(
 	ctx context.Context,
 ) (_err error) {

@@ -64,9 +64,9 @@ func (p *VibratorManagerServiceProxy) AsBinder() binder.IBinder {
 
 var _ IVibratorManagerService = (*VibratorManagerServiceProxy)(nil)
 
-// GetVibratorIds calls getVibratorIds on the remote Binder endpoint.
+// GetVibratorIds invokes getVibratorIds on the Binder endpoint and processes its reply.
 //
-// Example: call GetVibratorIds on the IVibratorManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorManagerServiceProxy) GetVibratorIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -153,9 +153,9 @@ func (p *VibratorManagerServiceProxy) GetVibratorIds(
 	return _result, nil
 }
 
-// GetVibratorInfo calls getVibratorInfo on the remote Binder endpoint.
+// GetVibratorInfo invokes getVibratorInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetVibratorInfo on the IVibratorManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorManagerServiceProxy) GetVibratorInfo(
 	ctx context.Context,
 	vibratorId int32,
@@ -238,9 +238,9 @@ func (p *VibratorManagerServiceProxy) GetVibratorInfo(
 	return _result, nil
 }
 
-// IsVibrating calls isVibrating on the remote Binder endpoint.
+// IsVibrating invokes isVibrating on the Binder endpoint and processes its reply.
 //
-// Example: call IsVibrating on the IVibratorManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorManagerServiceProxy) IsVibrating(
 	ctx context.Context,
 	vibratorId int32,
@@ -318,9 +318,9 @@ func (p *VibratorManagerServiceProxy) IsVibrating(
 	return _result, nil
 }
 
-// RegisterVibratorStateListener calls registerVibratorStateListener on the remote Binder endpoint.
+// RegisterVibratorStateListener invokes registerVibratorStateListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterVibratorStateListener on the IVibratorManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorManagerServiceProxy) RegisterVibratorStateListener(
 	ctx context.Context,
 	vibratorId int32,
@@ -414,9 +414,9 @@ func (p *VibratorManagerServiceProxy) RegisterVibratorStateListener(
 	return _result, nil
 }
 
-// UnregisterVibratorStateListener calls unregisterVibratorStateListener on the remote Binder endpoint.
+// UnregisterVibratorStateListener invokes unregisterVibratorStateListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterVibratorStateListener on the IVibratorManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorManagerServiceProxy) UnregisterVibratorStateListener(
 	ctx context.Context,
 	vibratorId int32,
@@ -510,9 +510,9 @@ func (p *VibratorManagerServiceProxy) UnregisterVibratorStateListener(
 	return _result, nil
 }
 
-// SetAlwaysOnEffect calls setAlwaysOnEffect on the remote Binder endpoint.
+// SetAlwaysOnEffect invokes setAlwaysOnEffect on the Binder endpoint and processes its reply.
 //
-// Example: call SetAlwaysOnEffect on the IVibratorManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorManagerServiceProxy) SetAlwaysOnEffect(
 	ctx context.Context,
 	uid int32,
@@ -618,9 +618,9 @@ func (p *VibratorManagerServiceProxy) SetAlwaysOnEffect(
 	return _result, nil
 }
 
-// Vibrate calls vibrate on the remote Binder endpoint.
+// Vibrate invokes vibrate on the Binder endpoint and processes its reply.
 //
-// Example: call Vibrate on the IVibratorManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VibratorManagerServiceProxy) Vibrate(
 	ctx context.Context,
 	uid int32,
@@ -741,9 +741,9 @@ func (p *VibratorManagerServiceProxy) Vibrate(
 	return nil
 }
 
-// CancelVibrate calls cancelVibrate on the remote Binder endpoint.
+// CancelVibrate invokes cancelVibrate on the Binder endpoint and processes its reply.
 //
-// Example: call CancelVibrate on the IVibratorManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VibratorManagerServiceProxy) CancelVibrate(
 	ctx context.Context,
 	usageFilter int32,
@@ -832,9 +832,9 @@ func (p *VibratorManagerServiceProxy) CancelVibrate(
 	return nil
 }
 
-// PerformHapticFeedback calls performHapticFeedback on the remote Binder endpoint.
+// PerformHapticFeedback invokes performHapticFeedback on the Binder endpoint without a service reply.
 //
-// Example: call PerformHapticFeedback on the IVibratorManagerService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VibratorManagerServiceProxy) PerformHapticFeedback(
 	ctx context.Context,
 	uid int32,

@@ -40,9 +40,9 @@ func (p *SelectionsCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISelectionsCallback = (*SelectionsCallbackProxy)(nil)
 
-// OnContentSelectionsAvailable calls onContentSelectionsAvailable on the remote Binder endpoint.
+// OnContentSelectionsAvailable invokes onContentSelectionsAvailable on the Binder endpoint without a service reply.
 //
-// Example: call OnContentSelectionsAvailable on the ISelectionsCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SelectionsCallbackProxy) OnContentSelectionsAvailable(
 	ctx context.Context,
 	statusCode int32,

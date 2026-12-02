@@ -40,9 +40,9 @@ func (p *SyncAdapterUnsyncableAccountCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISyncAdapterUnsyncableAccountCallback = (*SyncAdapterUnsyncableAccountCallbackProxy)(nil)
 
-// OnUnsyncableAccountDone calls onUnsyncableAccountDone on the remote Binder endpoint.
+// OnUnsyncableAccountDone invokes onUnsyncableAccountDone on the Binder endpoint without a service reply.
 //
-// Example: call OnUnsyncableAccountDone on the ISyncAdapterUnsyncableAccountCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SyncAdapterUnsyncableAccountCallbackProxy) OnUnsyncableAccountDone(
 	ctx context.Context,
 	isReady bool,

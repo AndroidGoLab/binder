@@ -52,9 +52,9 @@ func (p *DataLoaderProxy) AsBinder() binder.IBinder {
 
 var _ IDataLoader = (*DataLoaderProxy)(nil)
 
-// Create calls create on the remote Binder endpoint.
+// Create invokes create on the Binder endpoint without a service reply.
 //
-// Example: call Create on the IDataLoader service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataLoaderProxy) Create(
 	ctx context.Context,
 	id int32,
@@ -144,9 +144,9 @@ func (p *DataLoaderProxy) Create(
 	return _err
 }
 
-// Start calls start on the remote Binder endpoint.
+// Start invokes start on the Binder endpoint without a service reply.
 //
-// Example: call Start on the IDataLoader service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataLoaderProxy) Start(
 	ctx context.Context,
 	id int32,
@@ -208,9 +208,9 @@ func (p *DataLoaderProxy) Start(
 	return _err
 }
 
-// Stop calls stop on the remote Binder endpoint.
+// Stop invokes stop on the Binder endpoint without a service reply.
 //
-// Example: call Stop on the IDataLoader service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataLoaderProxy) Stop(
 	ctx context.Context,
 	id int32,
@@ -272,9 +272,9 @@ func (p *DataLoaderProxy) Stop(
 	return _err
 }
 
-// Destroy calls destroy on the remote Binder endpoint.
+// Destroy invokes destroy on the Binder endpoint without a service reply.
 //
-// Example: call Destroy on the IDataLoader service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataLoaderProxy) Destroy(
 	ctx context.Context,
 	id int32,
@@ -336,9 +336,9 @@ func (p *DataLoaderProxy) Destroy(
 	return _err
 }
 
-// PrepareImage calls prepareImage on the remote Binder endpoint.
+// PrepareImage invokes prepareImage on the Binder endpoint without a service reply.
 //
-// Example: call PrepareImage on the IDataLoader service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataLoaderProxy) PrepareImage(
 	ctx context.Context,
 	id int32,

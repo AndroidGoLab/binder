@@ -40,9 +40,9 @@ func (p *CancellationSignalProxy) AsBinder() binder.IBinder {
 
 var _ ICancellationSignal = (*CancellationSignalProxy)(nil)
 
-// Cancel calls cancel on the remote Binder endpoint.
+// Cancel invokes cancel on the Binder endpoint without a service reply.
 //
-// Example: call Cancel on the ICancellationSignal service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CancellationSignalProxy) Cancel(
 	ctx context.Context,
 ) (_err error) {

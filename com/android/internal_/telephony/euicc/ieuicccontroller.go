@@ -110,9 +110,9 @@ func (p *EuiccControllerProxy) AsBinder() binder.IBinder {
 
 var _ IEuiccController = (*EuiccControllerProxy)(nil)
 
-// ContinueOperation calls continueOperation on the remote Binder endpoint.
+// ContinueOperation invokes continueOperation on the Binder endpoint without a service reply.
 //
-// Example: call ContinueOperation on the IEuiccController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccControllerProxy) ContinueOperation(
 	ctx context.Context,
 	cardId int32,
@@ -194,9 +194,9 @@ func (p *EuiccControllerProxy) ContinueOperation(
 	return _err
 }
 
-// GetDownloadableSubscriptionMetadata calls getDownloadableSubscriptionMetadata on the remote Binder endpoint.
+// GetDownloadableSubscriptionMetadata invokes getDownloadableSubscriptionMetadata on the Binder endpoint without a service reply.
 //
-// Example: call GetDownloadableSubscriptionMetadata on the IEuiccController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccControllerProxy) GetDownloadableSubscriptionMetadata(
 	ctx context.Context,
 	cardId int32,
@@ -282,9 +282,9 @@ func (p *EuiccControllerProxy) GetDownloadableSubscriptionMetadata(
 	return _err
 }
 
-// GetDefaultDownloadableSubscriptionList calls getDefaultDownloadableSubscriptionList on the remote Binder endpoint.
+// GetDefaultDownloadableSubscriptionList invokes getDefaultDownloadableSubscriptionList on the Binder endpoint without a service reply.
 //
-// Example: call GetDefaultDownloadableSubscriptionList on the IEuiccController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccControllerProxy) GetDefaultDownloadableSubscriptionList(
 	ctx context.Context,
 	cardId int32,
@@ -360,9 +360,9 @@ func (p *EuiccControllerProxy) GetDefaultDownloadableSubscriptionList(
 	return _err
 }
 
-// GetEid calls getEid on the remote Binder endpoint.
+// GetEid invokes getEid on the Binder endpoint and processes its reply.
 //
-// Example: call GetEid on the IEuiccController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EuiccControllerProxy) GetEid(
 	ctx context.Context,
 	cardId int32,
@@ -444,9 +444,9 @@ func (p *EuiccControllerProxy) GetEid(
 	return _result, nil
 }
 
-// GetOtaStatus calls getOtaStatus on the remote Binder endpoint.
+// GetOtaStatus invokes getOtaStatus on the Binder endpoint and processes its reply.
 //
-// Example: call GetOtaStatus on the IEuiccController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EuiccControllerProxy) GetOtaStatus(
 	ctx context.Context,
 	cardId int32,
@@ -524,9 +524,9 @@ func (p *EuiccControllerProxy) GetOtaStatus(
 	return _result, nil
 }
 
-// DownloadSubscription calls downloadSubscription on the remote Binder endpoint.
+// DownloadSubscription invokes downloadSubscription on the Binder endpoint without a service reply.
 //
-// Example: call DownloadSubscription on the IEuiccController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccControllerProxy) DownloadSubscription(
 	ctx context.Context,
 	cardId int32,
@@ -626,9 +626,9 @@ func (p *EuiccControllerProxy) DownloadSubscription(
 	return _err
 }
 
-// GetEuiccInfo calls getEuiccInfo on the remote Binder endpoint.
+// GetEuiccInfo invokes getEuiccInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetEuiccInfo on the IEuiccController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EuiccControllerProxy) GetEuiccInfo(
 	ctx context.Context,
 	cardId int32,
@@ -711,9 +711,9 @@ func (p *EuiccControllerProxy) GetEuiccInfo(
 	return _result, nil
 }
 
-// DeleteSubscription calls deleteSubscription on the remote Binder endpoint.
+// DeleteSubscription invokes deleteSubscription on the Binder endpoint without a service reply.
 //
-// Example: call DeleteSubscription on the IEuiccController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccControllerProxy) DeleteSubscription(
 	ctx context.Context,
 	cardId int32,
@@ -793,9 +793,9 @@ func (p *EuiccControllerProxy) DeleteSubscription(
 	return _err
 }
 
-// SwitchToSubscription calls switchToSubscription on the remote Binder endpoint.
+// SwitchToSubscription invokes switchToSubscription on the Binder endpoint without a service reply.
 //
-// Example: call SwitchToSubscription on the IEuiccController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccControllerProxy) SwitchToSubscription(
 	ctx context.Context,
 	cardId int32,
@@ -875,9 +875,9 @@ func (p *EuiccControllerProxy) SwitchToSubscription(
 	return _err
 }
 
-// SwitchToSubscriptionWithPort calls switchToSubscriptionWithPort on the remote Binder endpoint.
+// SwitchToSubscriptionWithPort invokes switchToSubscriptionWithPort on the Binder endpoint without a service reply.
 //
-// Example: call SwitchToSubscriptionWithPort on the IEuiccController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccControllerProxy) SwitchToSubscriptionWithPort(
 	ctx context.Context,
 	cardId int32,
@@ -961,9 +961,9 @@ func (p *EuiccControllerProxy) SwitchToSubscriptionWithPort(
 	return _err
 }
 
-// UpdateSubscriptionNickname calls updateSubscriptionNickname on the remote Binder endpoint.
+// UpdateSubscriptionNickname invokes updateSubscriptionNickname on the Binder endpoint without a service reply.
 //
-// Example: call UpdateSubscriptionNickname on the IEuiccController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccControllerProxy) UpdateSubscriptionNickname(
 	ctx context.Context,
 	cardId int32,
@@ -1047,9 +1047,9 @@ func (p *EuiccControllerProxy) UpdateSubscriptionNickname(
 	return _err
 }
 
-// EraseSubscriptions calls eraseSubscriptions on the remote Binder endpoint.
+// EraseSubscriptions invokes eraseSubscriptions on the Binder endpoint without a service reply.
 //
-// Example: call EraseSubscriptions on the IEuiccController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccControllerProxy) EraseSubscriptions(
 	ctx context.Context,
 	cardId int32,
@@ -1121,9 +1121,9 @@ func (p *EuiccControllerProxy) EraseSubscriptions(
 	return _err
 }
 
-// EraseSubscriptionsWithOptions calls eraseSubscriptionsWithOptions on the remote Binder endpoint.
+// EraseSubscriptionsWithOptions invokes eraseSubscriptionsWithOptions on the Binder endpoint without a service reply.
 //
-// Example: call EraseSubscriptionsWithOptions on the IEuiccController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccControllerProxy) EraseSubscriptionsWithOptions(
 	ctx context.Context,
 	cardId int32,
@@ -1199,9 +1199,9 @@ func (p *EuiccControllerProxy) EraseSubscriptionsWithOptions(
 	return _err
 }
 
-// RetainSubscriptionsForFactoryReset calls retainSubscriptionsForFactoryReset on the remote Binder endpoint.
+// RetainSubscriptionsForFactoryReset invokes retainSubscriptionsForFactoryReset on the Binder endpoint without a service reply.
 //
-// Example: call RetainSubscriptionsForFactoryReset on the IEuiccController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccControllerProxy) RetainSubscriptionsForFactoryReset(
 	ctx context.Context,
 	cardId int32,
@@ -1273,9 +1273,9 @@ func (p *EuiccControllerProxy) RetainSubscriptionsForFactoryReset(
 	return _err
 }
 
-// SetSupportedCountries calls setSupportedCountries on the remote Binder endpoint.
+// SetSupportedCountries invokes setSupportedCountries on the Binder endpoint and processes its reply.
 //
-// Example: call SetSupportedCountries on the IEuiccController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *EuiccControllerProxy) SetSupportedCountries(
 	ctx context.Context,
 	isSupported bool,
@@ -1366,9 +1366,9 @@ func (p *EuiccControllerProxy) SetSupportedCountries(
 	return nil
 }
 
-// GetSupportedCountries calls getSupportedCountries on the remote Binder endpoint.
+// GetSupportedCountries invokes getSupportedCountries on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedCountries on the IEuiccController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EuiccControllerProxy) GetSupportedCountries(
 	ctx context.Context,
 	isSupported bool,
@@ -1459,9 +1459,9 @@ func (p *EuiccControllerProxy) GetSupportedCountries(
 	return _result, nil
 }
 
-// IsSupportedCountry calls isSupportedCountry on the remote Binder endpoint.
+// IsSupportedCountry invokes isSupportedCountry on the Binder endpoint and processes its reply.
 //
-// Example: call IsSupportedCountry on the IEuiccController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EuiccControllerProxy) IsSupportedCountry(
 	ctx context.Context,
 	countryIso string,
@@ -1539,9 +1539,9 @@ func (p *EuiccControllerProxy) IsSupportedCountry(
 	return _result, nil
 }
 
-// IsSimPortAvailable calls isSimPortAvailable on the remote Binder endpoint.
+// IsSimPortAvailable invokes isSimPortAvailable on the Binder endpoint and processes its reply.
 //
-// Example: call IsSimPortAvailable on the IEuiccController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EuiccControllerProxy) IsSimPortAvailable(
 	ctx context.Context,
 	cardId int32,
@@ -1627,9 +1627,9 @@ func (p *EuiccControllerProxy) IsSimPortAvailable(
 	return _result, nil
 }
 
-// HasCarrierPrivilegesForPackageOnAnyPhone calls hasCarrierPrivilegesForPackageOnAnyPhone on the remote Binder endpoint.
+// HasCarrierPrivilegesForPackageOnAnyPhone invokes hasCarrierPrivilegesForPackageOnAnyPhone on the Binder endpoint and processes its reply.
 //
-// Example: call HasCarrierPrivilegesForPackageOnAnyPhone on the IEuiccController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EuiccControllerProxy) HasCarrierPrivilegesForPackageOnAnyPhone(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1707,9 +1707,9 @@ func (p *EuiccControllerProxy) HasCarrierPrivilegesForPackageOnAnyPhone(
 	return _result, nil
 }
 
-// IsCompatChangeEnabled calls isCompatChangeEnabled on the remote Binder endpoint.
+// IsCompatChangeEnabled invokes isCompatChangeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsCompatChangeEnabled on the IEuiccController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EuiccControllerProxy) IsCompatChangeEnabled(
 	ctx context.Context,
 	changeId int64,
@@ -1791,9 +1791,9 @@ func (p *EuiccControllerProxy) IsCompatChangeEnabled(
 	return _result, nil
 }
 
-// SetPsimConversionSupportedCarriers calls setPsimConversionSupportedCarriers on the remote Binder endpoint.
+// SetPsimConversionSupportedCarriers invokes setPsimConversionSupportedCarriers on the Binder endpoint and processes its reply.
 //
-// Example: call SetPsimConversionSupportedCarriers on the IEuiccController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *EuiccControllerProxy) SetPsimConversionSupportedCarriers(
 	ctx context.Context,
 	carrierIds []int32,
@@ -1880,9 +1880,9 @@ func (p *EuiccControllerProxy) SetPsimConversionSupportedCarriers(
 	return nil
 }
 
-// IsPsimConversionSupported calls isPsimConversionSupported on the remote Binder endpoint.
+// IsPsimConversionSupported invokes isPsimConversionSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsPsimConversionSupported on the IEuiccController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EuiccControllerProxy) IsPsimConversionSupported(
 	ctx context.Context,
 	carrierId int32,
@@ -1960,9 +1960,9 @@ func (p *EuiccControllerProxy) IsPsimConversionSupported(
 	return _result, nil
 }
 
-// GetAvailableMemoryInBytes calls getAvailableMemoryInBytes on the remote Binder endpoint.
+// GetAvailableMemoryInBytes invokes getAvailableMemoryInBytes on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvailableMemoryInBytes on the IEuiccController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EuiccControllerProxy) GetAvailableMemoryInBytes(
 	ctx context.Context,
 	cardId int32,

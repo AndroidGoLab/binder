@@ -70,9 +70,9 @@ func (p *NetworkScoreServiceProxy) AsBinder() binder.IBinder {
 
 var _ INetworkScoreService = (*NetworkScoreServiceProxy)(nil)
 
-// UpdateScores calls updateScores on the remote Binder endpoint.
+// UpdateScores invokes updateScores on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateScores on the INetworkScoreService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkScoreServiceProxy) UpdateScores(
 	ctx context.Context,
 	networks []ScoredNetwork,
@@ -170,9 +170,9 @@ func (p *NetworkScoreServiceProxy) UpdateScores(
 	return _result, nil
 }
 
-// ClearScores calls clearScores on the remote Binder endpoint.
+// ClearScores invokes clearScores on the Binder endpoint and processes its reply.
 //
-// Example: call ClearScores on the INetworkScoreService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkScoreServiceProxy) ClearScores(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -246,9 +246,9 @@ func (p *NetworkScoreServiceProxy) ClearScores(
 	return _result, nil
 }
 
-// SetActiveScorer calls setActiveScorer on the remote Binder endpoint.
+// SetActiveScorer invokes setActiveScorer on the Binder endpoint and processes its reply.
 //
-// Example: call SetActiveScorer on the INetworkScoreService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkScoreServiceProxy) SetActiveScorer(
 	ctx context.Context,
 	packageName string,
@@ -326,9 +326,9 @@ func (p *NetworkScoreServiceProxy) SetActiveScorer(
 	return _result, nil
 }
 
-// DisableScoring calls disableScoring on the remote Binder endpoint.
+// DisableScoring invokes disableScoring on the Binder endpoint and processes its reply.
 //
-// Example: call DisableScoring on the INetworkScoreService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkScoreServiceProxy) DisableScoring(
 	ctx context.Context,
 ) (_err error) {
@@ -397,9 +397,9 @@ func (p *NetworkScoreServiceProxy) DisableScoring(
 	return nil
 }
 
-// RegisterNetworkScoreCache calls registerNetworkScoreCache on the remote Binder endpoint.
+// RegisterNetworkScoreCache invokes registerNetworkScoreCache on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterNetworkScoreCache on the INetworkScoreService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkScoreServiceProxy) RegisterNetworkScoreCache(
 	ctx context.Context,
 	networkType int32,
@@ -492,9 +492,9 @@ func (p *NetworkScoreServiceProxy) RegisterNetworkScoreCache(
 	return nil
 }
 
-// UnregisterNetworkScoreCache calls unregisterNetworkScoreCache on the remote Binder endpoint.
+// UnregisterNetworkScoreCache invokes unregisterNetworkScoreCache on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterNetworkScoreCache on the INetworkScoreService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetworkScoreServiceProxy) UnregisterNetworkScoreCache(
 	ctx context.Context,
 	networkType int32,
@@ -583,9 +583,9 @@ func (p *NetworkScoreServiceProxy) UnregisterNetworkScoreCache(
 	return nil
 }
 
-// RequestScores calls requestScores on the remote Binder endpoint.
+// RequestScores invokes requestScores on the Binder endpoint and processes its reply.
 //
-// Example: call RequestScores on the INetworkScoreService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkScoreServiceProxy) RequestScores(
 	ctx context.Context,
 	networks []NetworkKey,
@@ -683,9 +683,9 @@ func (p *NetworkScoreServiceProxy) RequestScores(
 	return _result, nil
 }
 
-// IsCallerActiveScorer calls isCallerActiveScorer on the remote Binder endpoint.
+// IsCallerActiveScorer invokes isCallerActiveScorer on the Binder endpoint and processes its reply.
 //
-// Example: call IsCallerActiveScorer on the INetworkScoreService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkScoreServiceProxy) IsCallerActiveScorer(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -763,9 +763,9 @@ func (p *NetworkScoreServiceProxy) IsCallerActiveScorer(
 	return _result, nil
 }
 
-// GetActiveScorerPackage calls getActiveScorerPackage on the remote Binder endpoint.
+// GetActiveScorerPackage invokes getActiveScorerPackage on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveScorerPackage on the INetworkScoreService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkScoreServiceProxy) GetActiveScorerPackage(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -839,9 +839,9 @@ func (p *NetworkScoreServiceProxy) GetActiveScorerPackage(
 	return _result, nil
 }
 
-// GetActiveScorer calls getActiveScorer on the remote Binder endpoint.
+// GetActiveScorer invokes getActiveScorer on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveScorer on the INetworkScoreService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkScoreServiceProxy) GetActiveScorer(
 	ctx context.Context,
 ) (_result NetworkScorerAppData, _err error) {
@@ -920,9 +920,9 @@ func (p *NetworkScoreServiceProxy) GetActiveScorer(
 	return _result, nil
 }
 
-// GetAllValidScorers calls getAllValidScorers on the remote Binder endpoint.
+// GetAllValidScorers invokes getAllValidScorers on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllValidScorers on the INetworkScoreService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetworkScoreServiceProxy) GetAllValidScorers(
 	ctx context.Context,
 ) (_result []NetworkScorerAppData, _err error) {

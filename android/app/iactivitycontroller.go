@@ -56,9 +56,9 @@ func (p *ActivityControllerProxy) AsBinder() binder.IBinder {
 
 var _ IActivityController = (*ActivityControllerProxy)(nil)
 
-// ActivityStarting calls activityStarting on the remote Binder endpoint.
+// ActivityStarting invokes activityStarting on the Binder endpoint and processes its reply.
 //
-// Example: call ActivityStarting on the IActivityController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityControllerProxy) ActivityStarting(
 	ctx context.Context,
 	intent content.Intent,
@@ -154,9 +154,9 @@ func (p *ActivityControllerProxy) ActivityStarting(
 	return _result, nil
 }
 
-// ActivityResuming calls activityResuming on the remote Binder endpoint.
+// ActivityResuming invokes activityResuming on the Binder endpoint and processes its reply.
 //
-// Example: call ActivityResuming on the IActivityController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityControllerProxy) ActivityResuming(
 	ctx context.Context,
 	pkg string,
@@ -234,9 +234,9 @@ func (p *ActivityControllerProxy) ActivityResuming(
 	return _result, nil
 }
 
-// AppCrashed calls appCrashed on the remote Binder endpoint.
+// AppCrashed invokes appCrashed on the Binder endpoint and processes its reply.
 //
-// Example: call AppCrashed on the IActivityController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityControllerProxy) AppCrashed(
 	ctx context.Context,
 	processName string,
@@ -334,9 +334,9 @@ func (p *ActivityControllerProxy) AppCrashed(
 	return _result, nil
 }
 
-// AppEarlyNotResponding calls appEarlyNotResponding on the remote Binder endpoint.
+// AppEarlyNotResponding invokes appEarlyNotResponding on the Binder endpoint and processes its reply.
 //
-// Example: call AppEarlyNotResponding on the IActivityController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityControllerProxy) AppEarlyNotResponding(
 	ctx context.Context,
 	processName string,
@@ -422,9 +422,9 @@ func (p *ActivityControllerProxy) AppEarlyNotResponding(
 	return _result, nil
 }
 
-// AppNotResponding calls appNotResponding on the remote Binder endpoint.
+// AppNotResponding invokes appNotResponding on the Binder endpoint and processes its reply.
 //
-// Example: call AppNotResponding on the IActivityController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityControllerProxy) AppNotResponding(
 	ctx context.Context,
 	processName string,
@@ -510,9 +510,9 @@ func (p *ActivityControllerProxy) AppNotResponding(
 	return _result, nil
 }
 
-// SystemNotResponding calls systemNotResponding on the remote Binder endpoint.
+// SystemNotResponding invokes systemNotResponding on the Binder endpoint and processes its reply.
 //
-// Example: call SystemNotResponding on the IActivityController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityControllerProxy) SystemNotResponding(
 	ctx context.Context,
 	msg string,

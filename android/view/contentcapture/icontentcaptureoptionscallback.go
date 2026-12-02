@@ -41,9 +41,9 @@ func (p *ContentCaptureOptionsCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IContentCaptureOptionsCallback = (*ContentCaptureOptionsCallbackProxy)(nil)
 
-// SetContentCaptureOptions calls setContentCaptureOptions on the remote Binder endpoint.
+// SetContentCaptureOptions invokes setContentCaptureOptions on the Binder endpoint without a service reply.
 //
-// Example: call SetContentCaptureOptions on the IContentCaptureOptionsCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentCaptureOptionsCallbackProxy) SetContentCaptureOptions(
 	ctx context.Context,
 	options content.ContentCaptureOptions,

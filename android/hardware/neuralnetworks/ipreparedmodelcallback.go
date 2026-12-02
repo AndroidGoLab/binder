@@ -40,9 +40,9 @@ func (p *PreparedModelCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IPreparedModelCallback = (*PreparedModelCallbackProxy)(nil)
 
-// Notify calls notify on the remote Binder endpoint.
+// Notify invokes notify on the Binder endpoint and processes its reply.
 //
-// Example: call Notify on the IPreparedModelCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PreparedModelCallbackProxy) Notify(
 	ctx context.Context,
 	status ErrorStatus,

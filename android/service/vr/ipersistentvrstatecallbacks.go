@@ -40,9 +40,9 @@ func (p *PersistentVrStateCallbacksProxy) AsBinder() binder.IBinder {
 
 var _ IPersistentVrStateCallbacks = (*PersistentVrStateCallbacksProxy)(nil)
 
-// OnPersistentVrStateChanged calls onPersistentVrStateChanged on the remote Binder endpoint.
+// OnPersistentVrStateChanged invokes onPersistentVrStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnPersistentVrStateChanged on the IPersistentVrStateCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PersistentVrStateCallbacksProxy) OnPersistentVrStateChanged(
 	ctx context.Context,
 	enabled bool,

@@ -50,9 +50,9 @@ func (p *DistanceMeasurementCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IDistanceMeasurementCallback = (*DistanceMeasurementCallbackProxy)(nil)
 
-// OnStarted calls onStarted on the remote Binder endpoint.
+// OnStarted invokes onStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnStarted on the IDistanceMeasurementCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DistanceMeasurementCallbackProxy) OnStarted(
 	ctx context.Context,
 	device types.BluetoothDevice,
@@ -120,9 +120,9 @@ func (p *DistanceMeasurementCallbackProxy) OnStarted(
 	return _err
 }
 
-// OnStartFail calls onStartFail on the remote Binder endpoint.
+// OnStartFail invokes onStartFail on the Binder endpoint without a service reply.
 //
-// Example: call OnStartFail on the IDistanceMeasurementCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DistanceMeasurementCallbackProxy) OnStartFail(
 	ctx context.Context,
 	device types.BluetoothDevice,
@@ -194,9 +194,9 @@ func (p *DistanceMeasurementCallbackProxy) OnStartFail(
 	return _err
 }
 
-// OnStopped calls onStopped on the remote Binder endpoint.
+// OnStopped invokes onStopped on the Binder endpoint without a service reply.
 //
-// Example: call OnStopped on the IDistanceMeasurementCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DistanceMeasurementCallbackProxy) OnStopped(
 	ctx context.Context,
 	device types.BluetoothDevice,
@@ -268,9 +268,9 @@ func (p *DistanceMeasurementCallbackProxy) OnStopped(
 	return _err
 }
 
-// OnResult calls onResult on the remote Binder endpoint.
+// OnResult invokes onResult on the Binder endpoint without a service reply.
 //
-// Example: call OnResult on the IDistanceMeasurementCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DistanceMeasurementCallbackProxy) OnResult(
 	ctx context.Context,
 	device types.BluetoothDevice,

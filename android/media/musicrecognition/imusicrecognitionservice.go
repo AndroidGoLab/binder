@@ -44,9 +44,9 @@ func (p *MusicRecognitionServiceProxy) AsBinder() binder.IBinder {
 
 var _ IMusicRecognitionService = (*MusicRecognitionServiceProxy)(nil)
 
-// OnAudioStreamStarted calls onAudioStreamStarted on the remote Binder endpoint.
+// OnAudioStreamStarted invokes onAudioStreamStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnAudioStreamStarted on the IMusicRecognitionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MusicRecognitionServiceProxy) OnAudioStreamStarted(
 	ctx context.Context,
 	fd int32,
@@ -126,9 +126,9 @@ func (p *MusicRecognitionServiceProxy) OnAudioStreamStarted(
 	return _err
 }
 
-// GetAttributionTag calls getAttributionTag on the remote Binder endpoint.
+// GetAttributionTag invokes getAttributionTag on the Binder endpoint without a service reply.
 //
-// Example: call GetAttributionTag on the IMusicRecognitionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MusicRecognitionServiceProxy) GetAttributionTag(
 	ctx context.Context,
 	callback IMusicRecognitionAttributionTagCallback,

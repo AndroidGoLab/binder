@@ -1344,6 +1344,8 @@ func writeWireParam(
 }
 
 // writeProxyMethod writes a single proxy method implementation.
+//
+// Example: generate a typed proxy that can use a registered local Binder or a driver proxy.
 func writeProxyMethod(
 	f *GoFile,
 	interfaceName string,
@@ -1370,9 +1372,7 @@ func writeProxyMethod(
 	// Out and inout values are named results; an inout result starts as its
 	// input, so the request and the reply use the same variable.
 	params, resultList := methodGoShape(m, typeRef, opts)
-	f.P("// %s calls %s on the remote Binder endpoint.", goName, m.MethodName)
-	f.P("//")
-	f.P("// Example: call %s on the %s service using the caller's context.", goName, interfaceName)
+	writeProxyMethodDoc(f, goName, m, isOneway, len(resultList) != 0)
 	f.P("func (p *%s) %s(", proxyName, goName)
 	f.P("\tctx context.Context,")
 	for _, param := range params {
@@ -1569,6 +1569,65 @@ func writeProxyMethod(
 
 	f.P("}")
 	f.P("")
+}
+
+// writeProxyMethodDoc describes the call and its reply contract without assuming the endpoint's transport.
+//
+// Example: tell a caller to close an owned descriptor returned by a synchronous call.
+func writeProxyMethodDoc(
+	f *GoFile,
+	goName string,
+	m *parser.MethodDecl,
+	oneway bool,
+	hasResults bool,
+) {
+	if oneway {
+		f.P("// %s invokes %s on the Binder endpoint without a service reply.", goName, m.MethodName)
+		f.P("//")
+		f.P("// Example: submit the request and handle any submission error without expecting a reply.")
+		return
+	}
+
+	f.P("// %s invokes %s on the Binder endpoint and processes its reply.", goName, m.MethodName)
+	f.P("//")
+	switch {
+	case hasDirectReplyFD(m):
+		f.P("// Example: close any valid descriptor returned by a successful call when finished using it.")
+	case hasResults:
+		f.P("// Example: check the call error before using a returned value.")
+	default:
+		f.P("// Example: check the reply status before starting work that depends on the call succeeding.")
+	}
+}
+
+// hasDirectReplyFD reports whether the method directly returns an AIDL file descriptor.
+//
+// Example: distinguish a raw FileDescriptor result from an ordinary int32 result.
+func hasDirectReplyFD(m *parser.MethodDecl) bool {
+	if isDirectFileDescriptor(m.ReturnType) {
+		return true
+	}
+	for _, param := range m.Params {
+		if isOutOrInOut(param) && isDirectFileDescriptor(param.Type) {
+			return true
+		}
+	}
+	return false
+}
+
+// isDirectFileDescriptor recognizes scalar built-in descriptor types, not nested or vendor-defined types.
+//
+// Example: a parcelable named vendor.FileDescriptor is not itself a transferred raw descriptor.
+func isDirectFileDescriptor(ts *parser.TypeSpecifier) bool {
+	if ts == nil || ts.IsArray {
+		return false
+	}
+	switch typeIdentityName(ts) {
+	case "FileDescriptor", "ParcelFileDescriptor":
+		return true
+	default:
+		return false
+	}
 }
 
 // hasOutParams reports whether m has an out or inout parameter.

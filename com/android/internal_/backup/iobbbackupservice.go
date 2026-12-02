@@ -44,9 +44,9 @@ func (p *ObbBackupServiceProxy) AsBinder() binder.IBinder {
 
 var _ IObbBackupService = (*ObbBackupServiceProxy)(nil)
 
-// BackupObbs calls backupObbs on the remote Binder endpoint.
+// BackupObbs invokes backupObbs on the Binder endpoint without a service reply.
 //
-// Example: call BackupObbs on the IObbBackupService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ObbBackupServiceProxy) BackupObbs(
 	ctx context.Context,
 	packageName string,
@@ -124,9 +124,9 @@ func (p *ObbBackupServiceProxy) BackupObbs(
 	return _err
 }
 
-// RestoreObbFile calls restoreObbFile on the remote Binder endpoint.
+// RestoreObbFile invokes restoreObbFile on the Binder endpoint without a service reply.
 //
-// Example: call RestoreObbFile on the IObbBackupService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ObbBackupServiceProxy) RestoreObbFile(
 	ctx context.Context,
 	pkgName string,

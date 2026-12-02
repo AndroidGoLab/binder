@@ -40,9 +40,9 @@ func (p *AppOpsCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAppOpsCallback = (*AppOpsCallbackProxy)(nil)
 
-// OpChanged calls opChanged on the remote Binder endpoint.
+// OpChanged invokes opChanged on the Binder endpoint without a service reply.
 //
-// Example: call OpChanged on the IAppOpsCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AppOpsCallbackProxy) OpChanged(
 	ctx context.Context,
 	op int32,

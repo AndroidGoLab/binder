@@ -50,9 +50,9 @@ func (p *VoiceInteractionSessionListenerProxy) AsBinder() binder.IBinder {
 
 var _ IVoiceInteractionSessionListener = (*VoiceInteractionSessionListenerProxy)(nil)
 
-// OnVoiceSessionShown calls onVoiceSessionShown on the remote Binder endpoint.
+// OnVoiceSessionShown invokes onVoiceSessionShown on the Binder endpoint without a service reply.
 //
-// Example: call OnVoiceSessionShown on the IVoiceInteractionSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionSessionListenerProxy) OnVoiceSessionShown(
 	ctx context.Context,
 ) (_err error) {
@@ -110,9 +110,9 @@ func (p *VoiceInteractionSessionListenerProxy) OnVoiceSessionShown(
 	return _err
 }
 
-// OnVoiceSessionHidden calls onVoiceSessionHidden on the remote Binder endpoint.
+// OnVoiceSessionHidden invokes onVoiceSessionHidden on the Binder endpoint without a service reply.
 //
-// Example: call OnVoiceSessionHidden on the IVoiceInteractionSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionSessionListenerProxy) OnVoiceSessionHidden(
 	ctx context.Context,
 ) (_err error) {
@@ -170,9 +170,9 @@ func (p *VoiceInteractionSessionListenerProxy) OnVoiceSessionHidden(
 	return _err
 }
 
-// OnVoiceSessionWindowVisibilityChanged calls onVoiceSessionWindowVisibilityChanged on the remote Binder endpoint.
+// OnVoiceSessionWindowVisibilityChanged invokes onVoiceSessionWindowVisibilityChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnVoiceSessionWindowVisibilityChanged on the IVoiceInteractionSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionSessionListenerProxy) OnVoiceSessionWindowVisibilityChanged(
 	ctx context.Context,
 	visible bool,
@@ -234,9 +234,9 @@ func (p *VoiceInteractionSessionListenerProxy) OnVoiceSessionWindowVisibilityCha
 	return _err
 }
 
-// OnSetUiHints calls onSetUiHints on the remote Binder endpoint.
+// OnSetUiHints invokes onSetUiHints on the Binder endpoint without a service reply.
 //
-// Example: call OnSetUiHints on the IVoiceInteractionSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionSessionListenerProxy) OnSetUiHints(
 	ctx context.Context,
 	args os.Bundle,

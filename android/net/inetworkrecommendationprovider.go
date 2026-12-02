@@ -40,9 +40,9 @@ func (p *NetworkRecommendationProviderProxy) AsBinder() binder.IBinder {
 
 var _ INetworkRecommendationProvider = (*NetworkRecommendationProviderProxy)(nil)
 
-// RequestScores calls requestScores on the remote Binder endpoint.
+// RequestScores invokes requestScores on the Binder endpoint without a service reply.
 //
-// Example: call RequestScores on the INetworkRecommendationProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkRecommendationProviderProxy) RequestScores(
 	ctx context.Context,
 	networks []NetworkKey,

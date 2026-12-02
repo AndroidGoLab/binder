@@ -61,9 +61,9 @@ func (p *CameraExtensionsProxyServiceProxy) AsBinder() binder.IBinder {
 
 var _ ICameraExtensionsProxyService = (*CameraExtensionsProxyServiceProxy)(nil)
 
-// RegisterClient calls registerClient on the remote Binder endpoint.
+// RegisterClient invokes registerClient on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterClient on the ICameraExtensionsProxyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraExtensionsProxyServiceProxy) RegisterClient(
 	ctx context.Context,
 	token binder.IBinder,
@@ -153,9 +153,9 @@ func (p *CameraExtensionsProxyServiceProxy) RegisterClient(
 	return _result, nil
 }
 
-// UnregisterClient calls unregisterClient on the remote Binder endpoint.
+// UnregisterClient invokes unregisterClient on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterClient on the ICameraExtensionsProxyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CameraExtensionsProxyServiceProxy) UnregisterClient(
 	ctx context.Context,
 	token binder.IBinder,
@@ -240,9 +240,9 @@ func (p *CameraExtensionsProxyServiceProxy) UnregisterClient(
 	return nil
 }
 
-// AdvancedExtensionsSupported calls advancedExtensionsSupported on the remote Binder endpoint.
+// AdvancedExtensionsSupported invokes advancedExtensionsSupported on the Binder endpoint and processes its reply.
 //
-// Example: call AdvancedExtensionsSupported on the ICameraExtensionsProxyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraExtensionsProxyServiceProxy) AdvancedExtensionsSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -316,9 +316,9 @@ func (p *CameraExtensionsProxyServiceProxy) AdvancedExtensionsSupported(
 	return _result, nil
 }
 
-// InitializeSession calls initializeSession on the remote Binder endpoint.
+// InitializeSession invokes initializeSession on the Binder endpoint and processes its reply.
 //
-// Example: call InitializeSession on the ICameraExtensionsProxyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CameraExtensionsProxyServiceProxy) InitializeSession(
 	ctx context.Context,
 	cb IInitializeSessionCallback,
@@ -403,9 +403,9 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeSession(
 	return nil
 }
 
-// ReleaseSession calls releaseSession on the remote Binder endpoint.
+// ReleaseSession invokes releaseSession on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseSession on the ICameraExtensionsProxyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CameraExtensionsProxyServiceProxy) ReleaseSession(
 	ctx context.Context,
 ) (_err error) {
@@ -474,9 +474,9 @@ func (p *CameraExtensionsProxyServiceProxy) ReleaseSession(
 	return nil
 }
 
-// InitializePreviewExtension calls initializePreviewExtension on the remote Binder endpoint.
+// InitializePreviewExtension invokes initializePreviewExtension on the Binder endpoint and processes its reply.
 //
-// Example: call InitializePreviewExtension on the ICameraExtensionsProxyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraExtensionsProxyServiceProxy) InitializePreviewExtension(
 	ctx context.Context,
 	extensionType int32,
@@ -565,9 +565,9 @@ func (p *CameraExtensionsProxyServiceProxy) InitializePreviewExtension(
 	return _result, nil
 }
 
-// InitializeImageExtension calls initializeImageExtension on the remote Binder endpoint.
+// InitializeImageExtension invokes initializeImageExtension on the Binder endpoint and processes its reply.
 //
-// Example: call InitializeImageExtension on the ICameraExtensionsProxyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraExtensionsProxyServiceProxy) InitializeImageExtension(
 	ctx context.Context,
 	extensionType int32,
@@ -656,9 +656,9 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeImageExtension(
 	return _result, nil
 }
 
-// InitializeAdvancedExtension calls initializeAdvancedExtension on the remote Binder endpoint.
+// InitializeAdvancedExtension invokes initializeAdvancedExtension on the Binder endpoint and processes its reply.
 //
-// Example: call InitializeAdvancedExtension on the ICameraExtensionsProxyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraExtensionsProxyServiceProxy) InitializeAdvancedExtension(
 	ctx context.Context,
 	extensionType int32,

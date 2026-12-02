@@ -40,9 +40,9 @@ func (p *DexModuleRegisterCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IDexModuleRegisterCallback = (*DexModuleRegisterCallbackProxy)(nil)
 
-// OnDexModuleRegistered calls onDexModuleRegistered on the remote Binder endpoint.
+// OnDexModuleRegistered invokes onDexModuleRegistered on the Binder endpoint without a service reply.
 //
-// Example: call OnDexModuleRegistered on the IDexModuleRegisterCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DexModuleRegisterCallbackProxy) OnDexModuleRegistered(
 	ctx context.Context,
 	dexModulePath string,

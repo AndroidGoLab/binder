@@ -40,9 +40,9 @@ func (p *MusicRecognitionManagerProxy) AsBinder() binder.IBinder {
 
 var _ IMusicRecognitionManager = (*MusicRecognitionManagerProxy)(nil)
 
-// BeginRecognition calls beginRecognition on the remote Binder endpoint.
+// BeginRecognition invokes beginRecognition on the Binder endpoint and processes its reply.
 //
-// Example: call BeginRecognition on the IMusicRecognitionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MusicRecognitionManagerProxy) BeginRecognition(
 	ctx context.Context,
 	recognitionRequest RecognitionRequest,

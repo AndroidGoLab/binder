@@ -40,9 +40,9 @@ func (p *VirtualDeviceSoundEffectListenerProxy) AsBinder() binder.IBinder {
 
 var _ IVirtualDeviceSoundEffectListener = (*VirtualDeviceSoundEffectListenerProxy)(nil)
 
-// OnPlaySoundEffect calls onPlaySoundEffect on the remote Binder endpoint.
+// OnPlaySoundEffect invokes onPlaySoundEffect on the Binder endpoint without a service reply.
 //
-// Example: call OnPlaySoundEffect on the IVirtualDeviceSoundEffectListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VirtualDeviceSoundEffectListenerProxy) OnPlaySoundEffect(
 	ctx context.Context,
 	effectType int32,

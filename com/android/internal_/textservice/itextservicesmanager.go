@@ -57,9 +57,9 @@ func (p *TextServicesManagerProxy) AsBinder() binder.IBinder {
 
 var _ ITextServicesManager = (*TextServicesManagerProxy)(nil)
 
-// GetCurrentSpellChecker calls getCurrentSpellChecker on the remote Binder endpoint.
+// GetCurrentSpellChecker invokes getCurrentSpellChecker on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentSpellChecker on the ITextServicesManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 	ctx context.Context,
 	locale string,
@@ -154,9 +154,9 @@ func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 	return _result, nil
 }
 
-// GetCurrentSpellCheckerSubtype calls getCurrentSpellCheckerSubtype on the remote Binder endpoint.
+// GetCurrentSpellCheckerSubtype invokes getCurrentSpellCheckerSubtype on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentSpellCheckerSubtype on the ITextServicesManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TextServicesManagerProxy) GetCurrentSpellCheckerSubtype(
 	ctx context.Context,
 	allowImplicitlySelectedSubtype bool,
@@ -243,9 +243,9 @@ func (p *TextServicesManagerProxy) GetCurrentSpellCheckerSubtype(
 	return _result, nil
 }
 
-// GetSpellCheckerService calls getSpellCheckerService on the remote Binder endpoint.
+// GetSpellCheckerService invokes getSpellCheckerService on the Binder endpoint without a service reply.
 //
-// Example: call GetSpellCheckerService on the ITextServicesManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextServicesManagerProxy) GetSpellCheckerService(
 	ctx context.Context,
 	sciId string,
@@ -345,9 +345,9 @@ func (p *TextServicesManagerProxy) GetSpellCheckerService(
 	return _err
 }
 
-// FinishSpellCheckerService calls finishSpellCheckerService on the remote Binder endpoint.
+// FinishSpellCheckerService invokes finishSpellCheckerService on the Binder endpoint without a service reply.
 //
-// Example: call FinishSpellCheckerService on the ITextServicesManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextServicesManagerProxy) FinishSpellCheckerService(
 	ctx context.Context,
 	listener ISpellCheckerSessionListener,
@@ -417,9 +417,9 @@ func (p *TextServicesManagerProxy) FinishSpellCheckerService(
 	return _err
 }
 
-// IsSpellCheckerEnabled calls isSpellCheckerEnabled on the remote Binder endpoint.
+// IsSpellCheckerEnabled invokes isSpellCheckerEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsSpellCheckerEnabled on the ITextServicesManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TextServicesManagerProxy) IsSpellCheckerEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -497,9 +497,9 @@ func (p *TextServicesManagerProxy) IsSpellCheckerEnabled(
 	return _result, nil
 }
 
-// GetEnabledSpellCheckers calls getEnabledSpellCheckers on the remote Binder endpoint.
+// GetEnabledSpellCheckers invokes getEnabledSpellCheckers on the Binder endpoint and processes its reply.
 //
-// Example: call GetEnabledSpellCheckers on the ITextServicesManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 	ctx context.Context,
 ) (_result []viewTextservice.SpellCheckerInfo, _err error) {

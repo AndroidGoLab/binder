@@ -50,9 +50,9 @@ func (p *DisplayAreaOrganizerControllerProxy) AsBinder() binder.IBinder {
 
 var _ IDisplayAreaOrganizerController = (*DisplayAreaOrganizerControllerProxy)(nil)
 
-// RegisterOrganizer calls registerOrganizer on the remote Binder endpoint.
+// RegisterOrganizer invokes registerOrganizer on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterOrganizer on the IDisplayAreaOrganizerController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayAreaOrganizerControllerProxy) RegisterOrganizer(
 	ctx context.Context,
 	organizer IDisplayAreaOrganizer,
@@ -151,9 +151,9 @@ func (p *DisplayAreaOrganizerControllerProxy) RegisterOrganizer(
 	return _result, nil
 }
 
-// UnregisterOrganizer calls unregisterOrganizer on the remote Binder endpoint.
+// UnregisterOrganizer invokes unregisterOrganizer on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterOrganizer on the IDisplayAreaOrganizerController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayAreaOrganizerControllerProxy) UnregisterOrganizer(
 	ctx context.Context,
 	organizer IDisplayAreaOrganizer,
@@ -238,9 +238,9 @@ func (p *DisplayAreaOrganizerControllerProxy) UnregisterOrganizer(
 	return nil
 }
 
-// CreateTaskDisplayArea calls createTaskDisplayArea on the remote Binder endpoint.
+// CreateTaskDisplayArea invokes createTaskDisplayArea on the Binder endpoint and processes its reply.
 //
-// Example: call CreateTaskDisplayArea on the IDisplayAreaOrganizerController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayAreaOrganizerControllerProxy) CreateTaskDisplayArea(
 	ctx context.Context,
 	organizer IDisplayAreaOrganizer,
@@ -347,9 +347,9 @@ func (p *DisplayAreaOrganizerControllerProxy) CreateTaskDisplayArea(
 	return _result, nil
 }
 
-// DeleteTaskDisplayArea calls deleteTaskDisplayArea on the remote Binder endpoint.
+// DeleteTaskDisplayArea invokes deleteTaskDisplayArea on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteTaskDisplayArea on the IDisplayAreaOrganizerController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayAreaOrganizerControllerProxy) DeleteTaskDisplayArea(
 	ctx context.Context,
 	taskDisplayArea WindowContainerToken,

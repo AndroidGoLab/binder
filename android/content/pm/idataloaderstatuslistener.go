@@ -53,9 +53,9 @@ func (p *DataLoaderStatusListenerProxy) AsBinder() binder.IBinder {
 
 var _ IDataLoaderStatusListener = (*DataLoaderStatusListenerProxy)(nil)
 
-// OnStatusChanged calls onStatusChanged on the remote Binder endpoint.
+// OnStatusChanged invokes onStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStatusChanged on the IDataLoaderStatusListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataLoaderStatusListenerProxy) OnStatusChanged(
 	ctx context.Context,
 	dataLoaderId int32,

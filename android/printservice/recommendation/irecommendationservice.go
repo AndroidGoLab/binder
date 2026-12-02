@@ -40,9 +40,9 @@ func (p *RecommendationServiceProxy) AsBinder() binder.IBinder {
 
 var _ IRecommendationService = (*RecommendationServiceProxy)(nil)
 
-// RegisterCallbacks calls registerCallbacks on the remote Binder endpoint.
+// RegisterCallbacks invokes registerCallbacks on the Binder endpoint without a service reply.
 //
-// Example: call RegisterCallbacks on the IRecommendationService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecommendationServiceProxy) RegisterCallbacks(
 	ctx context.Context,
 	callbacks IRecommendationServiceCallbacks,

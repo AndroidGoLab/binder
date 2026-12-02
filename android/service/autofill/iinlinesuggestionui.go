@@ -43,9 +43,9 @@ func (p *InlineSuggestionUiProxy) AsBinder() binder.IBinder {
 
 var _ IInlineSuggestionUi = (*InlineSuggestionUiProxy)(nil)
 
-// GetSurfacePackage calls getSurfacePackage on the remote Binder endpoint.
+// GetSurfacePackage invokes getSurfacePackage on the Binder endpoint without a service reply.
 //
-// Example: call GetSurfacePackage on the IInlineSuggestionUi service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineSuggestionUiProxy) GetSurfacePackage(
 	ctx context.Context,
 	callback ISurfacePackageResultCallback,
@@ -111,9 +111,9 @@ func (p *InlineSuggestionUiProxy) GetSurfacePackage(
 	return _err
 }
 
-// ReleaseSurfaceControlViewHost calls releaseSurfaceControlViewHost on the remote Binder endpoint.
+// ReleaseSurfaceControlViewHost invokes releaseSurfaceControlViewHost on the Binder endpoint without a service reply.
 //
-// Example: call ReleaseSurfaceControlViewHost on the IInlineSuggestionUi service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineSuggestionUiProxy) ReleaseSurfaceControlViewHost(
 	ctx context.Context,
 ) (_err error) {

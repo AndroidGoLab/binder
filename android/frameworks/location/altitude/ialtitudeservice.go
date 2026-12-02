@@ -43,9 +43,9 @@ func (p *AltitudeServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAltitudeService = (*AltitudeServiceProxy)(nil)
 
-// AddMslAltitudeToLocation calls addMslAltitudeToLocation on the remote Binder endpoint.
+// AddMslAltitudeToLocation invokes addMslAltitudeToLocation on the Binder endpoint and processes its reply.
 //
-// Example: call AddMslAltitudeToLocation on the IAltitudeService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AltitudeServiceProxy) AddMslAltitudeToLocation(
 	ctx context.Context,
 	request AddMslAltitudeToLocationRequest,
@@ -134,9 +134,9 @@ func (p *AltitudeServiceProxy) AddMslAltitudeToLocation(
 	return _result, nil
 }
 
-// GetGeoidHeight calls getGeoidHeight on the remote Binder endpoint.
+// GetGeoidHeight invokes getGeoidHeight on the Binder endpoint and processes its reply.
 //
-// Example: call GetGeoidHeight on the IAltitudeService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AltitudeServiceProxy) GetGeoidHeight(
 	ctx context.Context,
 	request GetGeoidHeightRequest,

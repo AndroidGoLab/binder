@@ -60,9 +60,9 @@ func (p *DesktopModeProxy) AsBinder() binder.IBinder {
 
 var _ IDesktopMode = (*DesktopModeProxy)(nil)
 
-// ShowDesktopApps calls showDesktopApps on the remote Binder endpoint.
+// ShowDesktopApps invokes showDesktopApps on the Binder endpoint and processes its reply.
 //
-// Example: call ShowDesktopApps on the IDesktopMode service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DesktopModeProxy) ShowDesktopApps(
 	ctx context.Context,
 	displayId int32,
@@ -145,9 +145,9 @@ func (p *DesktopModeProxy) ShowDesktopApps(
 	return nil
 }
 
-// StashDesktopApps calls stashDesktopApps on the remote Binder endpoint.
+// StashDesktopApps invokes stashDesktopApps on the Binder endpoint and processes its reply.
 //
-// Example: call StashDesktopApps on the IDesktopMode service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DesktopModeProxy) StashDesktopApps(
 	ctx context.Context,
 	displayId int32,
@@ -220,9 +220,9 @@ func (p *DesktopModeProxy) StashDesktopApps(
 	return nil
 }
 
-// HideStashedDesktopApps calls hideStashedDesktopApps on the remote Binder endpoint.
+// HideStashedDesktopApps invokes hideStashedDesktopApps on the Binder endpoint and processes its reply.
 //
-// Example: call HideStashedDesktopApps on the IDesktopMode service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DesktopModeProxy) HideStashedDesktopApps(
 	ctx context.Context,
 	displayId int32,
@@ -295,9 +295,9 @@ func (p *DesktopModeProxy) HideStashedDesktopApps(
 	return nil
 }
 
-// ShowDesktopApp calls showDesktopApp on the remote Binder endpoint.
+// ShowDesktopApp invokes showDesktopApp on the Binder endpoint without a service reply.
 //
-// Example: call ShowDesktopApp on the IDesktopMode service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DesktopModeProxy) ShowDesktopApp(
 	ctx context.Context,
 	taskId int32,
@@ -359,9 +359,9 @@ func (p *DesktopModeProxy) ShowDesktopApp(
 	return _err
 }
 
-// GetVisibleTaskCount calls getVisibleTaskCount on the remote Binder endpoint.
+// GetVisibleTaskCount invokes getVisibleTaskCount on the Binder endpoint and processes its reply.
 //
-// Example: call GetVisibleTaskCount on the IDesktopMode service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DesktopModeProxy) GetVisibleTaskCount(
 	ctx context.Context,
 	displayId int32,
@@ -439,9 +439,9 @@ func (p *DesktopModeProxy) GetVisibleTaskCount(
 	return _result, nil
 }
 
-// OnDesktopSplitSelectAnimComplete calls onDesktopSplitSelectAnimComplete on the remote Binder endpoint.
+// OnDesktopSplitSelectAnimComplete invokes onDesktopSplitSelectAnimComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnDesktopSplitSelectAnimComplete on the IDesktopMode service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DesktopModeProxy) OnDesktopSplitSelectAnimComplete(
 	ctx context.Context,
 	taskInfo app.ActivityManagerRunningTaskInfo,
@@ -509,9 +509,9 @@ func (p *DesktopModeProxy) OnDesktopSplitSelectAnimComplete(
 	return _err
 }
 
-// SetTaskListener calls setTaskListener on the remote Binder endpoint.
+// SetTaskListener invokes setTaskListener on the Binder endpoint without a service reply.
 //
-// Example: call SetTaskListener on the IDesktopMode service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DesktopModeProxy) SetTaskListener(
 	ctx context.Context,
 	listener IDesktopTaskListener,

@@ -55,9 +55,9 @@ func (p *OtaDexoptProxy) AsBinder() binder.IBinder {
 
 var _ IOtaDexopt = (*OtaDexoptProxy)(nil)
 
-// Prepare calls prepare on the remote Binder endpoint.
+// Prepare invokes prepare on the Binder endpoint and processes its reply.
 //
-// Example: call Prepare on the IOtaDexopt service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OtaDexoptProxy) Prepare(
 	ctx context.Context,
 ) (_err error) {
@@ -126,9 +126,9 @@ func (p *OtaDexoptProxy) Prepare(
 	return nil
 }
 
-// Cleanup calls cleanup on the remote Binder endpoint.
+// Cleanup invokes cleanup on the Binder endpoint and processes its reply.
 //
-// Example: call Cleanup on the IOtaDexopt service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OtaDexoptProxy) Cleanup(
 	ctx context.Context,
 ) (_err error) {
@@ -197,9 +197,9 @@ func (p *OtaDexoptProxy) Cleanup(
 	return nil
 }
 
-// IsDone calls isDone on the remote Binder endpoint.
+// IsDone invokes isDone on the Binder endpoint and processes its reply.
 //
-// Example: call IsDone on the IOtaDexopt service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OtaDexoptProxy) IsDone(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -273,9 +273,9 @@ func (p *OtaDexoptProxy) IsDone(
 	return _result, nil
 }
 
-// GetProgress calls getProgress on the remote Binder endpoint.
+// GetProgress invokes getProgress on the Binder endpoint and processes its reply.
 //
-// Example: call GetProgress on the IOtaDexopt service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OtaDexoptProxy) GetProgress(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -349,9 +349,9 @@ func (p *OtaDexoptProxy) GetProgress(
 	return _result, nil
 }
 
-// DexoptNextPackage calls dexoptNextPackage on the remote Binder endpoint.
+// DexoptNextPackage invokes dexoptNextPackage on the Binder endpoint and processes its reply.
 //
-// Example: call DexoptNextPackage on the IOtaDexopt service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OtaDexoptProxy) DexoptNextPackage(
 	ctx context.Context,
 ) (_err error) {
@@ -420,9 +420,9 @@ func (p *OtaDexoptProxy) DexoptNextPackage(
 	return nil
 }
 
-// NextDexoptCommand calls nextDexoptCommand on the remote Binder endpoint.
+// NextDexoptCommand invokes nextDexoptCommand on the Binder endpoint and processes its reply.
 //
-// Example: call NextDexoptCommand on the IOtaDexopt service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OtaDexoptProxy) NextDexoptCommand(
 	ctx context.Context,
 ) (_result string, _err error) {

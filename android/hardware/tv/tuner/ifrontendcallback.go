@@ -43,9 +43,9 @@ func (p *FrontendCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IFrontendCallback = (*FrontendCallbackProxy)(nil)
 
-// OnEvent calls onEvent on the remote Binder endpoint.
+// OnEvent invokes onEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnEvent on the IFrontendCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FrontendCallbackProxy) OnEvent(
 	ctx context.Context,
 	frontendEventType FrontendEventType,
@@ -107,9 +107,9 @@ func (p *FrontendCallbackProxy) OnEvent(
 	return _err
 }
 
-// OnScanMessage calls onScanMessage on the remote Binder endpoint.
+// OnScanMessage invokes onScanMessage on the Binder endpoint without a service reply.
 //
-// Example: call OnScanMessage on the IFrontendCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FrontendCallbackProxy) OnScanMessage(
 	ctx context.Context,
 	type_ FrontendScanMessageType,

@@ -48,9 +48,9 @@ func (p *SyncAdapterProxy) AsBinder() binder.IBinder {
 
 var _ ISyncAdapter = (*SyncAdapterProxy)(nil)
 
-// OnUnsyncableAccount calls onUnsyncableAccount on the remote Binder endpoint.
+// OnUnsyncableAccount invokes onUnsyncableAccount on the Binder endpoint without a service reply.
 //
-// Example: call OnUnsyncableAccount on the ISyncAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SyncAdapterProxy) OnUnsyncableAccount(
 	ctx context.Context,
 	cb ISyncAdapterUnsyncableAccountCallback,
@@ -116,9 +116,9 @@ func (p *SyncAdapterProxy) OnUnsyncableAccount(
 	return _err
 }
 
-// StartSync calls startSync on the remote Binder endpoint.
+// StartSync invokes startSync on the Binder endpoint without a service reply.
 //
-// Example: call StartSync on the ISyncAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SyncAdapterProxy) StartSync(
 	ctx context.Context,
 	syncContext ISyncContext,
@@ -208,9 +208,9 @@ func (p *SyncAdapterProxy) StartSync(
 	return _err
 }
 
-// CancelSync calls cancelSync on the remote Binder endpoint.
+// CancelSync invokes cancelSync on the Binder endpoint without a service reply.
 //
-// Example: call CancelSync on the ISyncAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SyncAdapterProxy) CancelSync(
 	ctx context.Context,
 	syncContext ISyncContext,

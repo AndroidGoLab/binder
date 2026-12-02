@@ -49,9 +49,9 @@ func (p *EffectClientProxy) AsBinder() binder.IBinder {
 
 var _ IEffectClient = (*EffectClientProxy)(nil)
 
-// ControlStatusChanged calls controlStatusChanged on the remote Binder endpoint.
+// ControlStatusChanged invokes controlStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call ControlStatusChanged on the IEffectClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EffectClientProxy) ControlStatusChanged(
 	ctx context.Context,
 	controlGranted bool,
@@ -113,9 +113,9 @@ func (p *EffectClientProxy) ControlStatusChanged(
 	return _err
 }
 
-// EnableStatusChanged calls enableStatusChanged on the remote Binder endpoint.
+// EnableStatusChanged invokes enableStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call EnableStatusChanged on the IEffectClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EffectClientProxy) EnableStatusChanged(
 	ctx context.Context,
 	enabled bool,
@@ -177,9 +177,9 @@ func (p *EffectClientProxy) EnableStatusChanged(
 	return _err
 }
 
-// CommandExecuted calls commandExecuted on the remote Binder endpoint.
+// CommandExecuted invokes commandExecuted on the Binder endpoint without a service reply.
 //
-// Example: call CommandExecuted on the IEffectClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EffectClientProxy) CommandExecuted(
 	ctx context.Context,
 	cmdCode int32,
@@ -265,9 +265,9 @@ func (p *EffectClientProxy) CommandExecuted(
 	return _err
 }
 
-// FramesProcessed calls framesProcessed on the remote Binder endpoint.
+// FramesProcessed invokes framesProcessed on the Binder endpoint without a service reply.
 //
-// Example: call FramesProcessed on the IEffectClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EffectClientProxy) FramesProcessed(
 	ctx context.Context,
 	frames int32,

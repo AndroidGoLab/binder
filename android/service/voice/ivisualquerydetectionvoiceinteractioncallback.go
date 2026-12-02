@@ -52,9 +52,9 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) AsBinder() binder.IB
 
 var _ IVisualQueryDetectionVoiceInteractionCallback = (*VisualQueryDetectionVoiceInteractionCallbackProxy)(nil)
 
-// OnQueryDetected calls onQueryDetected on the remote Binder endpoint.
+// OnQueryDetected invokes onQueryDetected on the Binder endpoint without a service reply.
 //
-// Example: call OnQueryDetected on the IVisualQueryDetectionVoiceInteractionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryDetected(
 	ctx context.Context,
 	partialQuery string,
@@ -116,9 +116,9 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryDetected(
 	return _err
 }
 
-// OnResultDetected calls onResultDetected on the remote Binder endpoint.
+// OnResultDetected invokes onResultDetected on the Binder endpoint without a service reply.
 //
-// Example: call OnResultDetected on the IVisualQueryDetectionVoiceInteractionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnResultDetected(
 	ctx context.Context,
 	partialResult VisualQueryDetectedResult,
@@ -186,9 +186,9 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnResultDetected(
 	return _err
 }
 
-// OnQueryFinished calls onQueryFinished on the remote Binder endpoint.
+// OnQueryFinished invokes onQueryFinished on the Binder endpoint without a service reply.
 //
-// Example: call OnQueryFinished on the IVisualQueryDetectionVoiceInteractionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryFinished(
 	ctx context.Context,
 ) (_err error) {
@@ -246,9 +246,9 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryFinished(
 	return _err
 }
 
-// OnQueryRejected calls onQueryRejected on the remote Binder endpoint.
+// OnQueryRejected invokes onQueryRejected on the Binder endpoint without a service reply.
 //
-// Example: call OnQueryRejected on the IVisualQueryDetectionVoiceInteractionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryRejected(
 	ctx context.Context,
 ) (_err error) {
@@ -306,9 +306,9 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryRejected(
 	return _err
 }
 
-// OnVisualQueryDetectionServiceFailure calls onVisualQueryDetectionServiceFailure on the remote Binder endpoint.
+// OnVisualQueryDetectionServiceFailure invokes onVisualQueryDetectionServiceFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnVisualQueryDetectionServiceFailure on the IVisualQueryDetectionVoiceInteractionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnVisualQueryDetectionServiceFailure(
 	ctx context.Context,
 	visualQueryDetectionServiceFailure VisualQueryDetectionServiceFailure,

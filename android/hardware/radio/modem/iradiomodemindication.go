@@ -56,9 +56,9 @@ func (p *RadioModemIndicationProxy) AsBinder() binder.IBinder {
 
 var _ IRadioModemIndication = (*RadioModemIndicationProxy)(nil)
 
-// HardwareConfigChanged calls hardwareConfigChanged on the remote Binder endpoint.
+// HardwareConfigChanged invokes hardwareConfigChanged on the Binder endpoint without a service reply.
 //
-// Example: call HardwareConfigChanged on the IRadioModemIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioModemIndicationProxy) HardwareConfigChanged(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -140,9 +140,9 @@ func (p *RadioModemIndicationProxy) HardwareConfigChanged(
 	return _err
 }
 
-// ModemReset calls modemReset on the remote Binder endpoint.
+// ModemReset invokes modemReset on the Binder endpoint without a service reply.
 //
-// Example: call ModemReset on the IRadioModemIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioModemIndicationProxy) ModemReset(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -208,9 +208,9 @@ func (p *RadioModemIndicationProxy) ModemReset(
 	return _err
 }
 
-// RadioCapabilityIndication calls radioCapabilityIndication on the remote Binder endpoint.
+// RadioCapabilityIndication invokes radioCapabilityIndication on the Binder endpoint without a service reply.
 //
-// Example: call RadioCapabilityIndication on the IRadioModemIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioModemIndicationProxy) RadioCapabilityIndication(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -282,9 +282,9 @@ func (p *RadioModemIndicationProxy) RadioCapabilityIndication(
 	return _err
 }
 
-// RadioStateChanged calls radioStateChanged on the remote Binder endpoint.
+// RadioStateChanged invokes radioStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call RadioStateChanged on the IRadioModemIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioModemIndicationProxy) RadioStateChanged(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -350,9 +350,9 @@ func (p *RadioModemIndicationProxy) RadioStateChanged(
 	return _err
 }
 
-// RilConnected calls rilConnected on the remote Binder endpoint.
+// RilConnected invokes rilConnected on the Binder endpoint without a service reply.
 //
-// Example: call RilConnected on the IRadioModemIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioModemIndicationProxy) RilConnected(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -414,9 +414,9 @@ func (p *RadioModemIndicationProxy) RilConnected(
 	return _err
 }
 
-// OnImeiMappingChanged calls onImeiMappingChanged on the remote Binder endpoint.
+// OnImeiMappingChanged invokes onImeiMappingChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnImeiMappingChanged on the IRadioModemIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioModemIndicationProxy) OnImeiMappingChanged(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,

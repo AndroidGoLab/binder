@@ -52,9 +52,9 @@ func (p *DescramblerProxy) AsBinder() binder.IBinder {
 
 var _ IDescrambler = (*DescramblerProxy)(nil)
 
-// SetDemuxSource calls setDemuxSource on the remote Binder endpoint.
+// SetDemuxSource invokes setDemuxSource on the Binder endpoint and processes its reply.
 //
-// Example: call SetDemuxSource on the IDescrambler service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DescramblerProxy) SetDemuxSource(
 	ctx context.Context,
 	demuxId int32,
@@ -127,9 +127,9 @@ func (p *DescramblerProxy) SetDemuxSource(
 	return nil
 }
 
-// SetKeyToken calls setKeyToken on the remote Binder endpoint.
+// SetKeyToken invokes setKeyToken on the Binder endpoint and processes its reply.
 //
-// Example: call SetKeyToken on the IDescrambler service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DescramblerProxy) SetKeyToken(
 	ctx context.Context,
 	keyToken []byte,
@@ -210,9 +210,9 @@ func (p *DescramblerProxy) SetKeyToken(
 	return nil
 }
 
-// AddPid calls addPid on the remote Binder endpoint.
+// AddPid invokes addPid on the Binder endpoint and processes its reply.
 //
-// Example: call AddPid on the IDescrambler service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DescramblerProxy) AddPid(
 	ctx context.Context,
 	pid DemuxPid,
@@ -307,9 +307,9 @@ func (p *DescramblerProxy) AddPid(
 	return nil
 }
 
-// RemovePid calls removePid on the remote Binder endpoint.
+// RemovePid invokes removePid on the Binder endpoint and processes its reply.
 //
-// Example: call RemovePid on the IDescrambler service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DescramblerProxy) RemovePid(
 	ctx context.Context,
 	pid DemuxPid,
@@ -404,9 +404,9 @@ func (p *DescramblerProxy) RemovePid(
 	return nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the IDescrambler service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DescramblerProxy) Close(
 	ctx context.Context,
 ) (_err error) {

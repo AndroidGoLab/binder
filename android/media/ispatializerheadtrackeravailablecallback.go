@@ -40,9 +40,9 @@ func (p *SpatializerHeadTrackerAvailableCallbackProxy) AsBinder() binder.IBinder
 
 var _ ISpatializerHeadTrackerAvailableCallback = (*SpatializerHeadTrackerAvailableCallbackProxy)(nil)
 
-// DispatchSpatializerHeadTrackerAvailable calls dispatchSpatializerHeadTrackerAvailable on the remote Binder endpoint.
+// DispatchSpatializerHeadTrackerAvailable invokes dispatchSpatializerHeadTrackerAvailable on the Binder endpoint without a service reply.
 //
-// Example: call DispatchSpatializerHeadTrackerAvailable on the ISpatializerHeadTrackerAvailableCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SpatializerHeadTrackerAvailableCallbackProxy) DispatchSpatializerHeadTrackerAvailable(
 	ctx context.Context,
 	available bool,

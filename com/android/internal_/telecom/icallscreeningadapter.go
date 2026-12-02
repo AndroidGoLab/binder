@@ -42,9 +42,9 @@ func (p *CallScreeningAdapterProxy) AsBinder() binder.IBinder {
 
 var _ ICallScreeningAdapter = (*CallScreeningAdapterProxy)(nil)
 
-// OnScreeningResponse calls onScreeningResponse on the remote Binder endpoint.
+// OnScreeningResponse invokes onScreeningResponse on the Binder endpoint without a service reply.
 //
-// Example: call OnScreeningResponse on the ICallScreeningAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallScreeningAdapterProxy) OnScreeningResponse(
 	ctx context.Context,
 	callId string,

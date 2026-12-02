@@ -43,9 +43,9 @@ func (p *UwbClientCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IUwbClientCallback = (*UwbClientCallbackProxy)(nil)
 
-// OnUciMessage calls onUciMessage on the remote Binder endpoint.
+// OnUciMessage invokes onUciMessage on the Binder endpoint without a service reply.
 //
-// Example: call OnUciMessage on the IUwbClientCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UwbClientCallbackProxy) OnUciMessage(
 	ctx context.Context,
 	data []byte,
@@ -115,9 +115,9 @@ func (p *UwbClientCallbackProxy) OnUciMessage(
 	return _err
 }
 
-// OnHalEvent calls onHalEvent on the remote Binder endpoint.
+// OnHalEvent invokes onHalEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnHalEvent on the IUwbClientCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UwbClientCallbackProxy) OnHalEvent(
 	ctx context.Context,
 	event UwbEvent,

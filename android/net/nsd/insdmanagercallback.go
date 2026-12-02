@@ -91,9 +91,9 @@ func (p *NsdManagerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ INsdManagerCallback = (*NsdManagerCallbackProxy)(nil)
 
-// OnDiscoverServicesStarted calls onDiscoverServicesStarted on the remote Binder endpoint.
+// OnDiscoverServicesStarted invokes onDiscoverServicesStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnDiscoverServicesStarted on the INsdManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NsdManagerCallbackProxy) OnDiscoverServicesStarted(
 	ctx context.Context,
 	listenerKey int32,
@@ -162,9 +162,9 @@ func (p *NsdManagerCallbackProxy) OnDiscoverServicesStarted(
 	return _err
 }
 
-// OnDiscoverServicesFailed calls onDiscoverServicesFailed on the remote Binder endpoint.
+// OnDiscoverServicesFailed invokes onDiscoverServicesFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnDiscoverServicesFailed on the INsdManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NsdManagerCallbackProxy) OnDiscoverServicesFailed(
 	ctx context.Context,
 	listenerKey int32,
@@ -230,9 +230,9 @@ func (p *NsdManagerCallbackProxy) OnDiscoverServicesFailed(
 	return _err
 }
 
-// OnServiceFound calls onServiceFound on the remote Binder endpoint.
+// OnServiceFound invokes onServiceFound on the Binder endpoint without a service reply.
 //
-// Example: call OnServiceFound on the INsdManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NsdManagerCallbackProxy) OnServiceFound(
 	ctx context.Context,
 	listenerKey int32,
@@ -301,9 +301,9 @@ func (p *NsdManagerCallbackProxy) OnServiceFound(
 	return _err
 }
 
-// OnServiceLost calls onServiceLost on the remote Binder endpoint.
+// OnServiceLost invokes onServiceLost on the Binder endpoint without a service reply.
 //
-// Example: call OnServiceLost on the INsdManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NsdManagerCallbackProxy) OnServiceLost(
 	ctx context.Context,
 	listenerKey int32,
@@ -372,9 +372,9 @@ func (p *NsdManagerCallbackProxy) OnServiceLost(
 	return _err
 }
 
-// OnStopDiscoveryFailed calls onStopDiscoveryFailed on the remote Binder endpoint.
+// OnStopDiscoveryFailed invokes onStopDiscoveryFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnStopDiscoveryFailed on the INsdManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NsdManagerCallbackProxy) OnStopDiscoveryFailed(
 	ctx context.Context,
 	listenerKey int32,
@@ -440,9 +440,9 @@ func (p *NsdManagerCallbackProxy) OnStopDiscoveryFailed(
 	return _err
 }
 
-// OnStopDiscoverySucceeded calls onStopDiscoverySucceeded on the remote Binder endpoint.
+// OnStopDiscoverySucceeded invokes onStopDiscoverySucceeded on the Binder endpoint without a service reply.
 //
-// Example: call OnStopDiscoverySucceeded on the INsdManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NsdManagerCallbackProxy) OnStopDiscoverySucceeded(
 	ctx context.Context,
 	listenerKey int32,
@@ -504,9 +504,9 @@ func (p *NsdManagerCallbackProxy) OnStopDiscoverySucceeded(
 	return _err
 }
 
-// OnRegisterServiceFailed calls onRegisterServiceFailed on the remote Binder endpoint.
+// OnRegisterServiceFailed invokes onRegisterServiceFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnRegisterServiceFailed on the INsdManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NsdManagerCallbackProxy) OnRegisterServiceFailed(
 	ctx context.Context,
 	listenerKey int32,
@@ -572,9 +572,9 @@ func (p *NsdManagerCallbackProxy) OnRegisterServiceFailed(
 	return _err
 }
 
-// OnRegisterServiceSucceeded calls onRegisterServiceSucceeded on the remote Binder endpoint.
+// OnRegisterServiceSucceeded invokes onRegisterServiceSucceeded on the Binder endpoint without a service reply.
 //
-// Example: call OnRegisterServiceSucceeded on the INsdManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NsdManagerCallbackProxy) OnRegisterServiceSucceeded(
 	ctx context.Context,
 	listenerKey int32,
@@ -643,9 +643,9 @@ func (p *NsdManagerCallbackProxy) OnRegisterServiceSucceeded(
 	return _err
 }
 
-// OnUnregisterServiceFailed calls onUnregisterServiceFailed on the remote Binder endpoint.
+// OnUnregisterServiceFailed invokes onUnregisterServiceFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnUnregisterServiceFailed on the INsdManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NsdManagerCallbackProxy) OnUnregisterServiceFailed(
 	ctx context.Context,
 	listenerKey int32,
@@ -711,9 +711,9 @@ func (p *NsdManagerCallbackProxy) OnUnregisterServiceFailed(
 	return _err
 }
 
-// OnUnregisterServiceSucceeded calls onUnregisterServiceSucceeded on the remote Binder endpoint.
+// OnUnregisterServiceSucceeded invokes onUnregisterServiceSucceeded on the Binder endpoint without a service reply.
 //
-// Example: call OnUnregisterServiceSucceeded on the INsdManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NsdManagerCallbackProxy) OnUnregisterServiceSucceeded(
 	ctx context.Context,
 	listenerKey int32,
@@ -775,9 +775,9 @@ func (p *NsdManagerCallbackProxy) OnUnregisterServiceSucceeded(
 	return _err
 }
 
-// OnResolveServiceFailed calls onResolveServiceFailed on the remote Binder endpoint.
+// OnResolveServiceFailed invokes onResolveServiceFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnResolveServiceFailed on the INsdManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NsdManagerCallbackProxy) OnResolveServiceFailed(
 	ctx context.Context,
 	listenerKey int32,
@@ -843,9 +843,9 @@ func (p *NsdManagerCallbackProxy) OnResolveServiceFailed(
 	return _err
 }
 
-// OnResolveServiceSucceeded calls onResolveServiceSucceeded on the remote Binder endpoint.
+// OnResolveServiceSucceeded invokes onResolveServiceSucceeded on the Binder endpoint without a service reply.
 //
-// Example: call OnResolveServiceSucceeded on the INsdManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NsdManagerCallbackProxy) OnResolveServiceSucceeded(
 	ctx context.Context,
 	listenerKey int32,
@@ -914,9 +914,9 @@ func (p *NsdManagerCallbackProxy) OnResolveServiceSucceeded(
 	return _err
 }
 
-// OnStopResolutionFailed calls onStopResolutionFailed on the remote Binder endpoint.
+// OnStopResolutionFailed invokes onStopResolutionFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnStopResolutionFailed on the INsdManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NsdManagerCallbackProxy) OnStopResolutionFailed(
 	ctx context.Context,
 	listenerKey int32,
@@ -982,9 +982,9 @@ func (p *NsdManagerCallbackProxy) OnStopResolutionFailed(
 	return _err
 }
 
-// OnStopResolutionSucceeded calls onStopResolutionSucceeded on the remote Binder endpoint.
+// OnStopResolutionSucceeded invokes onStopResolutionSucceeded on the Binder endpoint without a service reply.
 //
-// Example: call OnStopResolutionSucceeded on the INsdManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NsdManagerCallbackProxy) OnStopResolutionSucceeded(
 	ctx context.Context,
 	listenerKey int32,
@@ -1046,9 +1046,9 @@ func (p *NsdManagerCallbackProxy) OnStopResolutionSucceeded(
 	return _err
 }
 
-// OnServiceInfoCallbackRegistrationFailed calls onServiceInfoCallbackRegistrationFailed on the remote Binder endpoint.
+// OnServiceInfoCallbackRegistrationFailed invokes onServiceInfoCallbackRegistrationFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnServiceInfoCallbackRegistrationFailed on the INsdManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NsdManagerCallbackProxy) OnServiceInfoCallbackRegistrationFailed(
 	ctx context.Context,
 	listenerKey int32,
@@ -1114,9 +1114,9 @@ func (p *NsdManagerCallbackProxy) OnServiceInfoCallbackRegistrationFailed(
 	return _err
 }
 
-// OnServiceUpdated calls onServiceUpdated on the remote Binder endpoint.
+// OnServiceUpdated invokes onServiceUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnServiceUpdated on the INsdManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NsdManagerCallbackProxy) OnServiceUpdated(
 	ctx context.Context,
 	listenerKey int32,
@@ -1185,9 +1185,9 @@ func (p *NsdManagerCallbackProxy) OnServiceUpdated(
 	return _err
 }
 
-// OnServiceUpdatedLost calls onServiceUpdatedLost on the remote Binder endpoint.
+// OnServiceUpdatedLost invokes onServiceUpdatedLost on the Binder endpoint without a service reply.
 //
-// Example: call OnServiceUpdatedLost on the INsdManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NsdManagerCallbackProxy) OnServiceUpdatedLost(
 	ctx context.Context,
 	listenerKey int32,
@@ -1249,9 +1249,9 @@ func (p *NsdManagerCallbackProxy) OnServiceUpdatedLost(
 	return _err
 }
 
-// OnServiceInfoCallbackUnregistered calls onServiceInfoCallbackUnregistered on the remote Binder endpoint.
+// OnServiceInfoCallbackUnregistered invokes onServiceInfoCallbackUnregistered on the Binder endpoint without a service reply.
 //
-// Example: call OnServiceInfoCallbackUnregistered on the INsdManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NsdManagerCallbackProxy) OnServiceInfoCallbackUnregistered(
 	ctx context.Context,
 	listenerKey int32,

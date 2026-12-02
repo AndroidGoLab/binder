@@ -49,9 +49,9 @@ func (p *AllocatorProxy) AsBinder() binder.IBinder {
 
 var _ IAllocator = (*AllocatorProxy)(nil)
 
-// Allocate calls allocate on the remote Binder endpoint.
+// Allocate invokes allocate on the Binder endpoint and processes its reply.
 //
-// Example: call Allocate on the IAllocator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AllocatorProxy) Allocate(
 	ctx context.Context,
 	descriptor []byte,
@@ -146,9 +146,9 @@ func (p *AllocatorProxy) Allocate(
 	return _result, nil
 }
 
-// Allocate2 calls allocate2 on the remote Binder endpoint.
+// Allocate2 invokes allocate2 on the Binder endpoint and processes its reply.
 //
-// Example: call Allocate2 on the IAllocator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AllocatorProxy) Allocate2(
 	ctx context.Context,
 	descriptor BufferDescriptorInfo,
@@ -241,9 +241,9 @@ func (p *AllocatorProxy) Allocate2(
 	return _result, nil
 }
 
-// IsSupported calls isSupported on the remote Binder endpoint.
+// IsSupported invokes isSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsSupported on the IAllocator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AllocatorProxy) IsSupported(
 	ctx context.Context,
 	descriptor BufferDescriptorInfo,
@@ -327,9 +327,9 @@ func (p *AllocatorProxy) IsSupported(
 	return _result, nil
 }
 
-// GetIMapperLibrarySuffix calls getIMapperLibrarySuffix on the remote Binder endpoint.
+// GetIMapperLibrarySuffix invokes getIMapperLibrarySuffix on the Binder endpoint and processes its reply.
 //
-// Example: call GetIMapperLibrarySuffix on the IAllocator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AllocatorProxy) GetIMapperLibrarySuffix(
 	ctx context.Context,
 ) (_result string, _err error) {

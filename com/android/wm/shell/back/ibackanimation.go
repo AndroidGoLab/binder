@@ -49,9 +49,9 @@ func (p *BackAnimationProxy) AsBinder() binder.IBinder {
 
 var _ IBackAnimation = (*BackAnimationProxy)(nil)
 
-// SetBackToLauncherCallback calls setBackToLauncherCallback on the remote Binder endpoint.
+// SetBackToLauncherCallback invokes setBackToLauncherCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetBackToLauncherCallback on the IBackAnimation service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BackAnimationProxy) SetBackToLauncherCallback(
 	ctx context.Context,
 	callback window.IOnBackInvokedCallback,
@@ -144,9 +144,9 @@ func (p *BackAnimationProxy) SetBackToLauncherCallback(
 	return nil
 }
 
-// ClearBackToLauncherCallback calls clearBackToLauncherCallback on the remote Binder endpoint.
+// ClearBackToLauncherCallback invokes clearBackToLauncherCallback on the Binder endpoint and processes its reply.
 //
-// Example: call ClearBackToLauncherCallback on the IBackAnimation service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BackAnimationProxy) ClearBackToLauncherCallback(
 	ctx context.Context,
 ) (_err error) {
@@ -215,9 +215,9 @@ func (p *BackAnimationProxy) ClearBackToLauncherCallback(
 	return nil
 }
 
-// CustomizeStatusBarAppearance calls customizeStatusBarAppearance on the remote Binder endpoint.
+// CustomizeStatusBarAppearance invokes customizeStatusBarAppearance on the Binder endpoint and processes its reply.
 //
-// Example: call CustomizeStatusBarAppearance on the IBackAnimation service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BackAnimationProxy) CustomizeStatusBarAppearance(
 	ctx context.Context,
 	appearance internalView.AppearanceRegion,

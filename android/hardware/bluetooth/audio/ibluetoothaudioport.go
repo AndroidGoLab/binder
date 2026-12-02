@@ -59,9 +59,9 @@ func (p *BluetoothAudioPortProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothAudioPort = (*BluetoothAudioPortProxy)(nil)
 
-// GetPresentationPosition calls getPresentationPosition on the remote Binder endpoint.
+// GetPresentationPosition invokes getPresentationPosition on the Binder endpoint and processes its reply.
 //
-// Example: call GetPresentationPosition on the IBluetoothAudioPort service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothAudioPortProxy) GetPresentationPosition(
 	ctx context.Context,
 ) (_result PresentationPosition, _err error) {
@@ -140,9 +140,9 @@ func (p *BluetoothAudioPortProxy) GetPresentationPosition(
 	return _result, nil
 }
 
-// StartStream calls startStream on the remote Binder endpoint.
+// StartStream invokes startStream on the Binder endpoint and processes its reply.
 //
-// Example: call StartStream on the IBluetoothAudioPort service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothAudioPortProxy) StartStream(
 	ctx context.Context,
 	isLowLatency bool,
@@ -215,9 +215,9 @@ func (p *BluetoothAudioPortProxy) StartStream(
 	return nil
 }
 
-// StopStream calls stopStream on the remote Binder endpoint.
+// StopStream invokes stopStream on the Binder endpoint and processes its reply.
 //
-// Example: call StopStream on the IBluetoothAudioPort service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothAudioPortProxy) StopStream(
 	ctx context.Context,
 ) (_err error) {
@@ -286,9 +286,9 @@ func (p *BluetoothAudioPortProxy) StopStream(
 	return nil
 }
 
-// SuspendStream calls suspendStream on the remote Binder endpoint.
+// SuspendStream invokes suspendStream on the Binder endpoint and processes its reply.
 //
-// Example: call SuspendStream on the IBluetoothAudioPort service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothAudioPortProxy) SuspendStream(
 	ctx context.Context,
 ) (_err error) {
@@ -357,9 +357,9 @@ func (p *BluetoothAudioPortProxy) SuspendStream(
 	return nil
 }
 
-// UpdateSourceMetadata calls updateSourceMetadata on the remote Binder endpoint.
+// UpdateSourceMetadata invokes updateSourceMetadata on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateSourceMetadata on the IBluetoothAudioPort service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothAudioPortProxy) UpdateSourceMetadata(
 	ctx context.Context,
 	sourceMetadata common.SourceMetadata,
@@ -438,9 +438,9 @@ func (p *BluetoothAudioPortProxy) UpdateSourceMetadata(
 	return nil
 }
 
-// UpdateSinkMetadata calls updateSinkMetadata on the remote Binder endpoint.
+// UpdateSinkMetadata invokes updateSinkMetadata on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateSinkMetadata on the IBluetoothAudioPort service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothAudioPortProxy) UpdateSinkMetadata(
 	ctx context.Context,
 	sinkMetadata common.SinkMetadata,
@@ -519,9 +519,9 @@ func (p *BluetoothAudioPortProxy) UpdateSinkMetadata(
 	return nil
 }
 
-// SetLatencyMode calls setLatencyMode on the remote Binder endpoint.
+// SetLatencyMode invokes setLatencyMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetLatencyMode on the IBluetoothAudioPort service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothAudioPortProxy) SetLatencyMode(
 	ctx context.Context,
 	latencyMode LatencyMode,

@@ -64,9 +64,9 @@ func (p *SessionControllerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISessionControllerCallback = (*SessionControllerCallbackProxy)(nil)
 
-// OnEvent calls onEvent on the remote Binder endpoint.
+// OnEvent invokes onEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnEvent on the ISessionControllerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionControllerCallbackProxy) OnEvent(
 	ctx context.Context,
 	event string,
@@ -138,9 +138,9 @@ func (p *SessionControllerCallbackProxy) OnEvent(
 	return _err
 }
 
-// OnSessionDestroyed calls onSessionDestroyed on the remote Binder endpoint.
+// OnSessionDestroyed invokes onSessionDestroyed on the Binder endpoint without a service reply.
 //
-// Example: call OnSessionDestroyed on the ISessionControllerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionControllerCallbackProxy) OnSessionDestroyed(
 	ctx context.Context,
 ) (_err error) {
@@ -198,9 +198,9 @@ func (p *SessionControllerCallbackProxy) OnSessionDestroyed(
 	return _err
 }
 
-// OnPlaybackStateChanged calls onPlaybackStateChanged on the remote Binder endpoint.
+// OnPlaybackStateChanged invokes onPlaybackStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnPlaybackStateChanged on the ISessionControllerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionControllerCallbackProxy) OnPlaybackStateChanged(
 	ctx context.Context,
 	state PlaybackState,
@@ -268,9 +268,9 @@ func (p *SessionControllerCallbackProxy) OnPlaybackStateChanged(
 	return _err
 }
 
-// OnMetadataChanged calls onMetadataChanged on the remote Binder endpoint.
+// OnMetadataChanged invokes onMetadataChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnMetadataChanged on the ISessionControllerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionControllerCallbackProxy) OnMetadataChanged(
 	ctx context.Context,
 	metadata types.MediaMetadata,
@@ -338,9 +338,9 @@ func (p *SessionControllerCallbackProxy) OnMetadataChanged(
 	return _err
 }
 
-// OnQueueChanged calls onQueueChanged on the remote Binder endpoint.
+// OnQueueChanged invokes onQueueChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnQueueChanged on the ISessionControllerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionControllerCallbackProxy) OnQueueChanged(
 	ctx context.Context,
 	queue pmTypes.ParceledListSlice,
@@ -408,9 +408,9 @@ func (p *SessionControllerCallbackProxy) OnQueueChanged(
 	return _err
 }
 
-// OnQueueTitleChanged calls onQueueTitleChanged on the remote Binder endpoint.
+// OnQueueTitleChanged invokes onQueueTitleChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnQueueTitleChanged on the ISessionControllerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionControllerCallbackProxy) OnQueueTitleChanged(
 	ctx context.Context,
 	title string,
@@ -472,9 +472,9 @@ func (p *SessionControllerCallbackProxy) OnQueueTitleChanged(
 	return _err
 }
 
-// OnExtrasChanged calls onExtrasChanged on the remote Binder endpoint.
+// OnExtrasChanged invokes onExtrasChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnExtrasChanged on the ISessionControllerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionControllerCallbackProxy) OnExtrasChanged(
 	ctx context.Context,
 	extras os.Bundle,
@@ -542,9 +542,9 @@ func (p *SessionControllerCallbackProxy) OnExtrasChanged(
 	return _err
 }
 
-// OnVolumeInfoChanged calls onVolumeInfoChanged on the remote Binder endpoint.
+// OnVolumeInfoChanged invokes onVolumeInfoChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnVolumeInfoChanged on the ISessionControllerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionControllerCallbackProxy) OnVolumeInfoChanged(
 	ctx context.Context,
 	info MediaControllerPlaybackInfo,

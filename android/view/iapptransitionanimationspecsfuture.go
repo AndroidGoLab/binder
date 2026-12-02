@@ -40,9 +40,9 @@ func (p *AppTransitionAnimationSpecsFutureProxy) AsBinder() binder.IBinder {
 
 var _ IAppTransitionAnimationSpecsFuture = (*AppTransitionAnimationSpecsFutureProxy)(nil)
 
-// Get calls get on the remote Binder endpoint.
+// Get invokes get on the Binder endpoint and processes its reply.
 //
-// Example: call Get on the IAppTransitionAnimationSpecsFuture service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppTransitionAnimationSpecsFutureProxy) Get(
 	ctx context.Context,
 ) (_result []AppTransitionAnimationSpec, _err error) {

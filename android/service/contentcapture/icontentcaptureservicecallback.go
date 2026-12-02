@@ -51,9 +51,9 @@ func (p *ContentCaptureServiceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IContentCaptureServiceCallback = (*ContentCaptureServiceCallbackProxy)(nil)
 
-// SetContentCaptureWhitelist calls setContentCaptureWhitelist on the remote Binder endpoint.
+// SetContentCaptureWhitelist invokes setContentCaptureWhitelist on the Binder endpoint without a service reply.
 //
-// Example: call SetContentCaptureWhitelist on the IContentCaptureServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureWhitelist(
 	ctx context.Context,
 	packages []string,
@@ -153,9 +153,9 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureWhitelist(
 	return _err
 }
 
-// SetContentCaptureConditions calls setContentCaptureConditions on the remote Binder endpoint.
+// SetContentCaptureConditions invokes setContentCaptureConditions on the Binder endpoint without a service reply.
 //
-// Example: call SetContentCaptureConditions on the IContentCaptureServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureConditions(
 	ctx context.Context,
 	packageName string,
@@ -241,9 +241,9 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureConditions(
 	return _err
 }
 
-// DisableSelf calls disableSelf on the remote Binder endpoint.
+// DisableSelf invokes disableSelf on the Binder endpoint without a service reply.
 //
-// Example: call DisableSelf on the IContentCaptureServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentCaptureServiceCallbackProxy) DisableSelf(
 	ctx context.Context,
 ) (_err error) {
@@ -301,9 +301,9 @@ func (p *ContentCaptureServiceCallbackProxy) DisableSelf(
 	return _err
 }
 
-// WriteSessionFlush calls writeSessionFlush on the remote Binder endpoint.
+// WriteSessionFlush invokes writeSessionFlush on the Binder endpoint without a service reply.
 //
-// Example: call WriteSessionFlush on the IContentCaptureServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentCaptureServiceCallbackProxy) WriteSessionFlush(
 	ctx context.Context,
 	sessionId int32,

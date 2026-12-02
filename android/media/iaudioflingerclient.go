@@ -44,9 +44,9 @@ func (p *AudioFlingerClientProxy) AsBinder() binder.IBinder {
 
 var _ IAudioFlingerClient = (*AudioFlingerClientProxy)(nil)
 
-// IoConfigChanged calls ioConfigChanged on the remote Binder endpoint.
+// IoConfigChanged invokes ioConfigChanged on the Binder endpoint without a service reply.
 //
-// Example: call IoConfigChanged on the IAudioFlingerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioFlingerClientProxy) IoConfigChanged(
 	ctx context.Context,
 	event AudioIoConfigEvent,
@@ -118,9 +118,9 @@ func (p *AudioFlingerClientProxy) IoConfigChanged(
 	return _err
 }
 
-// OnSupportedLatencyModesChanged calls onSupportedLatencyModesChanged on the remote Binder endpoint.
+// OnSupportedLatencyModesChanged invokes onSupportedLatencyModesChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSupportedLatencyModesChanged on the IAudioFlingerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioFlingerClientProxy) OnSupportedLatencyModesChanged(
 	ctx context.Context,
 	output int32,

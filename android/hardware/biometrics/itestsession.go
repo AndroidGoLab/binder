@@ -61,9 +61,9 @@ func (p *TestSessionProxy) AsBinder() binder.IBinder {
 
 var _ ITestSession = (*TestSessionProxy)(nil)
 
-// SetTestHalEnabled calls setTestHalEnabled on the remote Binder endpoint.
+// SetTestHalEnabled invokes setTestHalEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetTestHalEnabled on the ITestSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TestSessionProxy) SetTestHalEnabled(
 	ctx context.Context,
 	enableTestHal bool,
@@ -136,9 +136,9 @@ func (p *TestSessionProxy) SetTestHalEnabled(
 	return nil
 }
 
-// StartEnroll calls startEnroll on the remote Binder endpoint.
+// StartEnroll invokes startEnroll on the Binder endpoint and processes its reply.
 //
-// Example: call StartEnroll on the ITestSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TestSessionProxy) StartEnroll(
 	ctx context.Context,
 ) (_err error) {
@@ -211,9 +211,9 @@ func (p *TestSessionProxy) StartEnroll(
 	return nil
 }
 
-// FinishEnroll calls finishEnroll on the remote Binder endpoint.
+// FinishEnroll invokes finishEnroll on the Binder endpoint and processes its reply.
 //
-// Example: call FinishEnroll on the ITestSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TestSessionProxy) FinishEnroll(
 	ctx context.Context,
 ) (_err error) {
@@ -286,9 +286,9 @@ func (p *TestSessionProxy) FinishEnroll(
 	return nil
 }
 
-// AcceptAuthentication calls acceptAuthentication on the remote Binder endpoint.
+// AcceptAuthentication invokes acceptAuthentication on the Binder endpoint and processes its reply.
 //
-// Example: call AcceptAuthentication on the ITestSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TestSessionProxy) AcceptAuthentication(
 	ctx context.Context,
 ) (_err error) {
@@ -361,9 +361,9 @@ func (p *TestSessionProxy) AcceptAuthentication(
 	return nil
 }
 
-// RejectAuthentication calls rejectAuthentication on the remote Binder endpoint.
+// RejectAuthentication invokes rejectAuthentication on the Binder endpoint and processes its reply.
 //
-// Example: call RejectAuthentication on the ITestSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TestSessionProxy) RejectAuthentication(
 	ctx context.Context,
 ) (_err error) {
@@ -436,9 +436,9 @@ func (p *TestSessionProxy) RejectAuthentication(
 	return nil
 }
 
-// NotifyAcquired calls notifyAcquired on the remote Binder endpoint.
+// NotifyAcquired invokes notifyAcquired on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyAcquired on the ITestSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TestSessionProxy) NotifyAcquired(
 	ctx context.Context,
 	acquireInfo int32,
@@ -515,9 +515,9 @@ func (p *TestSessionProxy) NotifyAcquired(
 	return nil
 }
 
-// NotifyError calls notifyError on the remote Binder endpoint.
+// NotifyError invokes notifyError on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyError on the ITestSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TestSessionProxy) NotifyError(
 	ctx context.Context,
 	errorCode int32,
@@ -594,9 +594,9 @@ func (p *TestSessionProxy) NotifyError(
 	return nil
 }
 
-// CleanupInternalState calls cleanupInternalState on the remote Binder endpoint.
+// CleanupInternalState invokes cleanupInternalState on the Binder endpoint and processes its reply.
 //
-// Example: call CleanupInternalState on the ITestSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TestSessionProxy) CleanupInternalState(
 	ctx context.Context,
 ) (_err error) {

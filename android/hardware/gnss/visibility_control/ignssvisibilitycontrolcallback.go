@@ -43,9 +43,9 @@ func (p *GnssVisibilityControlCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGnssVisibilityControlCallback = (*GnssVisibilityControlCallbackProxy)(nil)
 
-// NfwNotifyCb calls nfwNotifyCb on the remote Binder endpoint.
+// NfwNotifyCb invokes nfwNotifyCb on the Binder endpoint and processes its reply.
 //
-// Example: call NfwNotifyCb on the IGnssVisibilityControlCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssVisibilityControlCallbackProxy) NfwNotifyCb(
 	ctx context.Context,
 	notification IGnssVisibilityControlCallbackNfwNotification,
@@ -124,9 +124,9 @@ func (p *GnssVisibilityControlCallbackProxy) NfwNotifyCb(
 	return nil
 }
 
-// IsInEmergencySession calls isInEmergencySession on the remote Binder endpoint.
+// IsInEmergencySession invokes isInEmergencySession on the Binder endpoint and processes its reply.
 //
-// Example: call IsInEmergencySession on the IGnssVisibilityControlCallback service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GnssVisibilityControlCallbackProxy) IsInEmergencySession(
 	ctx context.Context,
 ) (_result bool, _err error) {

@@ -64,9 +64,9 @@ func (p *PowerHintSessionProxy) AsBinder() binder.IBinder {
 
 var _ IPowerHintSession = (*PowerHintSessionProxy)(nil)
 
-// UpdateTargetWorkDuration calls updateTargetWorkDuration on the remote Binder endpoint.
+// UpdateTargetWorkDuration invokes updateTargetWorkDuration on the Binder endpoint without a service reply.
 //
-// Example: call UpdateTargetWorkDuration on the IPowerHintSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PowerHintSessionProxy) UpdateTargetWorkDuration(
 	ctx context.Context,
 	targetDurationNanos int64,
@@ -128,9 +128,9 @@ func (p *PowerHintSessionProxy) UpdateTargetWorkDuration(
 	return _err
 }
 
-// ReportActualWorkDuration calls reportActualWorkDuration on the remote Binder endpoint.
+// ReportActualWorkDuration invokes reportActualWorkDuration on the Binder endpoint without a service reply.
 //
-// Example: call ReportActualWorkDuration on the IPowerHintSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PowerHintSessionProxy) ReportActualWorkDuration(
 	ctx context.Context,
 	durations []WorkDuration,
@@ -208,9 +208,9 @@ func (p *PowerHintSessionProxy) ReportActualWorkDuration(
 	return _err
 }
 
-// Pause calls pause on the remote Binder endpoint.
+// Pause invokes pause on the Binder endpoint without a service reply.
 //
-// Example: call Pause on the IPowerHintSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PowerHintSessionProxy) Pause(
 	ctx context.Context,
 ) (_err error) {
@@ -268,9 +268,9 @@ func (p *PowerHintSessionProxy) Pause(
 	return _err
 }
 
-// Resume calls resume on the remote Binder endpoint.
+// Resume invokes resume on the Binder endpoint without a service reply.
 //
-// Example: call Resume on the IPowerHintSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PowerHintSessionProxy) Resume(
 	ctx context.Context,
 ) (_err error) {
@@ -328,9 +328,9 @@ func (p *PowerHintSessionProxy) Resume(
 	return _err
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint without a service reply.
 //
-// Example: call Close on the IPowerHintSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PowerHintSessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -388,9 +388,9 @@ func (p *PowerHintSessionProxy) Close(
 	return _err
 }
 
-// SendHint calls sendHint on the remote Binder endpoint.
+// SendHint invokes sendHint on the Binder endpoint without a service reply.
 //
-// Example: call SendHint on the IPowerHintSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PowerHintSessionProxy) SendHint(
 	ctx context.Context,
 	hint SessionHint,
@@ -452,9 +452,9 @@ func (p *PowerHintSessionProxy) SendHint(
 	return _err
 }
 
-// SetThreads calls setThreads on the remote Binder endpoint.
+// SetThreads invokes setThreads on the Binder endpoint and processes its reply.
 //
-// Example: call SetThreads on the IPowerHintSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PowerHintSessionProxy) SetThreads(
 	ctx context.Context,
 	threadIds []int32,
@@ -537,9 +537,9 @@ func (p *PowerHintSessionProxy) SetThreads(
 	return nil
 }
 
-// SetMode calls setMode on the remote Binder endpoint.
+// SetMode invokes setMode on the Binder endpoint without a service reply.
 //
-// Example: call SetMode on the IPowerHintSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PowerHintSessionProxy) SetMode(
 	ctx context.Context,
 	type_ SessionMode,
@@ -605,9 +605,9 @@ func (p *PowerHintSessionProxy) SetMode(
 	return _err
 }
 
-// GetSessionConfig calls getSessionConfig on the remote Binder endpoint.
+// GetSessionConfig invokes getSessionConfig on the Binder endpoint and processes its reply.
 //
-// Example: call GetSessionConfig on the IPowerHintSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerHintSessionProxy) GetSessionConfig(
 	ctx context.Context,
 ) (_result SessionConfig, _err error) {

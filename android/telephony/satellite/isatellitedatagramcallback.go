@@ -41,9 +41,9 @@ func (p *SatelliteDatagramCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISatelliteDatagramCallback = (*SatelliteDatagramCallbackProxy)(nil)
 
-// OnSatelliteDatagramReceived calls onSatelliteDatagramReceived on the remote Binder endpoint.
+// OnSatelliteDatagramReceived invokes onSatelliteDatagramReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnSatelliteDatagramReceived on the ISatelliteDatagramCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SatelliteDatagramCallbackProxy) OnSatelliteDatagramReceived(
 	ctx context.Context,
 	datagramId int64,

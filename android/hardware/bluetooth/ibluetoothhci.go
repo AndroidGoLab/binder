@@ -55,9 +55,9 @@ func (p *BluetoothHciProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothHci = (*BluetoothHciProxy)(nil)
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the IBluetoothHci service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothHciProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -126,9 +126,9 @@ func (p *BluetoothHciProxy) Close(
 	return nil
 }
 
-// Initialize calls initialize on the remote Binder endpoint.
+// Initialize invokes initialize on the Binder endpoint and processes its reply.
 //
-// Example: call Initialize on the IBluetoothHci service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothHciProxy) Initialize(
 	ctx context.Context,
 	callback IBluetoothHciCallbacks,
@@ -213,9 +213,9 @@ func (p *BluetoothHciProxy) Initialize(
 	return nil
 }
 
-// SendAclData calls sendAclData on the remote Binder endpoint.
+// SendAclData invokes sendAclData on the Binder endpoint and processes its reply.
 //
-// Example: call SendAclData on the IBluetoothHci service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothHciProxy) SendAclData(
 	ctx context.Context,
 	data []byte,
@@ -296,9 +296,9 @@ func (p *BluetoothHciProxy) SendAclData(
 	return nil
 }
 
-// SendHciCommand calls sendHciCommand on the remote Binder endpoint.
+// SendHciCommand invokes sendHciCommand on the Binder endpoint and processes its reply.
 //
-// Example: call SendHciCommand on the IBluetoothHci service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothHciProxy) SendHciCommand(
 	ctx context.Context,
 	command []byte,
@@ -379,9 +379,9 @@ func (p *BluetoothHciProxy) SendHciCommand(
 	return nil
 }
 
-// SendIsoData calls sendIsoData on the remote Binder endpoint.
+// SendIsoData invokes sendIsoData on the Binder endpoint and processes its reply.
 //
-// Example: call SendIsoData on the IBluetoothHci service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothHciProxy) SendIsoData(
 	ctx context.Context,
 	data []byte,
@@ -462,9 +462,9 @@ func (p *BluetoothHciProxy) SendIsoData(
 	return nil
 }
 
-// SendScoData calls sendScoData on the remote Binder endpoint.
+// SendScoData invokes sendScoData on the Binder endpoint and processes its reply.
 //
-// Example: call SendScoData on the IBluetoothHci service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothHciProxy) SendScoData(
 	ctx context.Context,
 	data []byte,

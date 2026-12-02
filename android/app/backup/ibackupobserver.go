@@ -46,9 +46,9 @@ func (p *BackupObserverProxy) AsBinder() binder.IBinder {
 
 var _ IBackupObserver = (*BackupObserverProxy)(nil)
 
-// OnUpdate calls onUpdate on the remote Binder endpoint.
+// OnUpdate invokes onUpdate on the Binder endpoint without a service reply.
 //
-// Example: call OnUpdate on the IBackupObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupObserverProxy) OnUpdate(
 	ctx context.Context,
 	currentPackage string,
@@ -120,9 +120,9 @@ func (p *BackupObserverProxy) OnUpdate(
 	return _err
 }
 
-// OnResult calls onResult on the remote Binder endpoint.
+// OnResult invokes onResult on the Binder endpoint without a service reply.
 //
-// Example: call OnResult on the IBackupObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupObserverProxy) OnResult(
 	ctx context.Context,
 	target string,
@@ -188,9 +188,9 @@ func (p *BackupObserverProxy) OnResult(
 	return _err
 }
 
-// BackupFinished calls backupFinished on the remote Binder endpoint.
+// BackupFinished invokes backupFinished on the Binder endpoint without a service reply.
 //
-// Example: call BackupFinished on the IBackupObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupObserverProxy) BackupFinished(
 	ctx context.Context,
 	status int32,

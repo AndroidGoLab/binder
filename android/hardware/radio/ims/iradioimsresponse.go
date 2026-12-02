@@ -59,9 +59,9 @@ func (p *RadioImsResponseProxy) AsBinder() binder.IBinder {
 
 var _ IRadioImsResponse = (*RadioImsResponseProxy)(nil)
 
-// SetSrvccCallInfoResponse calls setSrvccCallInfoResponse on the remote Binder endpoint.
+// SetSrvccCallInfoResponse invokes setSrvccCallInfoResponse on the Binder endpoint without a service reply.
 //
-// Example: call SetSrvccCallInfoResponse on the IRadioImsResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioImsResponseProxy) SetSrvccCallInfoResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -129,9 +129,9 @@ func (p *RadioImsResponseProxy) SetSrvccCallInfoResponse(
 	return _err
 }
 
-// UpdateImsRegistrationInfoResponse calls updateImsRegistrationInfoResponse on the remote Binder endpoint.
+// UpdateImsRegistrationInfoResponse invokes updateImsRegistrationInfoResponse on the Binder endpoint without a service reply.
 //
-// Example: call UpdateImsRegistrationInfoResponse on the IRadioImsResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioImsResponseProxy) UpdateImsRegistrationInfoResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -199,9 +199,9 @@ func (p *RadioImsResponseProxy) UpdateImsRegistrationInfoResponse(
 	return _err
 }
 
-// StartImsTrafficResponse calls startImsTrafficResponse on the remote Binder endpoint.
+// StartImsTrafficResponse invokes startImsTrafficResponse on the Binder endpoint without a service reply.
 //
-// Example: call StartImsTrafficResponse on the IRadioImsResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioImsResponseProxy) StartImsTrafficResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -287,9 +287,9 @@ func (p *RadioImsResponseProxy) StartImsTrafficResponse(
 	return _err
 }
 
-// StopImsTrafficResponse calls stopImsTrafficResponse on the remote Binder endpoint.
+// StopImsTrafficResponse invokes stopImsTrafficResponse on the Binder endpoint without a service reply.
 //
-// Example: call StopImsTrafficResponse on the IRadioImsResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioImsResponseProxy) StopImsTrafficResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -357,9 +357,9 @@ func (p *RadioImsResponseProxy) StopImsTrafficResponse(
 	return _err
 }
 
-// TriggerEpsFallbackResponse calls triggerEpsFallbackResponse on the remote Binder endpoint.
+// TriggerEpsFallbackResponse invokes triggerEpsFallbackResponse on the Binder endpoint without a service reply.
 //
-// Example: call TriggerEpsFallbackResponse on the IRadioImsResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioImsResponseProxy) TriggerEpsFallbackResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -427,9 +427,9 @@ func (p *RadioImsResponseProxy) TriggerEpsFallbackResponse(
 	return _err
 }
 
-// SendAnbrQueryResponse calls sendAnbrQueryResponse on the remote Binder endpoint.
+// SendAnbrQueryResponse invokes sendAnbrQueryResponse on the Binder endpoint without a service reply.
 //
-// Example: call SendAnbrQueryResponse on the IRadioImsResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioImsResponseProxy) SendAnbrQueryResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -497,9 +497,9 @@ func (p *RadioImsResponseProxy) SendAnbrQueryResponse(
 	return _err
 }
 
-// UpdateImsCallStatusResponse calls updateImsCallStatusResponse on the remote Binder endpoint.
+// UpdateImsCallStatusResponse invokes updateImsCallStatusResponse on the Binder endpoint without a service reply.
 //
-// Example: call UpdateImsCallStatusResponse on the IRadioImsResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioImsResponseProxy) UpdateImsCallStatusResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,

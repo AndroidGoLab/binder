@@ -44,9 +44,9 @@ func (p *PackageDeleteObserver2Proxy) AsBinder() binder.IBinder {
 
 var _ IPackageDeleteObserver2 = (*PackageDeleteObserver2Proxy)(nil)
 
-// OnUserActionRequired calls onUserActionRequired on the remote Binder endpoint.
+// OnUserActionRequired invokes onUserActionRequired on the Binder endpoint without a service reply.
 //
-// Example: call OnUserActionRequired on the IPackageDeleteObserver2 service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PackageDeleteObserver2Proxy) OnUserActionRequired(
 	ctx context.Context,
 	intent content.Intent,
@@ -114,9 +114,9 @@ func (p *PackageDeleteObserver2Proxy) OnUserActionRequired(
 	return _err
 }
 
-// OnPackageDeleted calls onPackageDeleted on the remote Binder endpoint.
+// OnPackageDeleted invokes onPackageDeleted on the Binder endpoint without a service reply.
 //
-// Example: call OnPackageDeleted on the IPackageDeleteObserver2 service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PackageDeleteObserver2Proxy) OnPackageDeleted(
 	ctx context.Context,
 	packageName string,

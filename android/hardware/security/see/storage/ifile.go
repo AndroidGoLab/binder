@@ -52,9 +52,9 @@ func (p *FileProxy) AsBinder() binder.IBinder {
 
 var _ IFile = (*FileProxy)(nil)
 
-// Read calls read on the remote Binder endpoint.
+// Read invokes read on the Binder endpoint and processes its reply.
 //
-// Example: call Read on the IFile service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FileProxy) Read(
 	ctx context.Context,
 	size int64,
@@ -136,9 +136,9 @@ func (p *FileProxy) Read(
 	return _result, nil
 }
 
-// Write calls write on the remote Binder endpoint.
+// Write invokes write on the Binder endpoint and processes its reply.
 //
-// Example: call Write on the IFile service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FileProxy) Write(
 	ctx context.Context,
 	offset int64,
@@ -228,9 +228,9 @@ func (p *FileProxy) Write(
 	return _result, nil
 }
 
-// GetSize calls getSize on the remote Binder endpoint.
+// GetSize invokes getSize on the Binder endpoint and processes its reply.
 //
-// Example: call GetSize on the IFile service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FileProxy) GetSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -304,9 +304,9 @@ func (p *FileProxy) GetSize(
 	return _result, nil
 }
 
-// SetSize calls setSize on the remote Binder endpoint.
+// SetSize invokes setSize on the Binder endpoint and processes its reply.
 //
-// Example: call SetSize on the IFile service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FileProxy) SetSize(
 	ctx context.Context,
 	newSize int64,
@@ -379,9 +379,9 @@ func (p *FileProxy) SetSize(
 	return nil
 }
 
-// Rename calls rename on the remote Binder endpoint.
+// Rename invokes rename on the Binder endpoint and processes its reply.
 //
-// Example: call Rename on the IFile service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FileProxy) Rename(
 	ctx context.Context,
 	destPath string,

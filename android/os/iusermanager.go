@@ -346,9 +346,9 @@ func (p *UserManagerProxy) AsBinder() binder.IBinder {
 
 var _ IUserManager = (*UserManagerProxy)(nil)
 
-// GetCredentialOwnerProfile calls getCredentialOwnerProfile on the remote Binder endpoint.
+// GetCredentialOwnerProfile invokes getCredentialOwnerProfile on the Binder endpoint and processes its reply.
 //
-// Example: call GetCredentialOwnerProfile on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetCredentialOwnerProfile(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -426,9 +426,9 @@ func (p *UserManagerProxy) GetCredentialOwnerProfile(
 	return _result, nil
 }
 
-// GetProfileParentId calls getProfileParentId on the remote Binder endpoint.
+// GetProfileParentId invokes getProfileParentId on the Binder endpoint and processes its reply.
 //
-// Example: call GetProfileParentId on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetProfileParentId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -506,9 +506,9 @@ func (p *UserManagerProxy) GetProfileParentId(
 	return _result, nil
 }
 
-// CreateUserWithThrow calls createUserWithThrow on the remote Binder endpoint.
+// CreateUserWithThrow invokes createUserWithThrow on the Binder endpoint and processes its reply.
 //
-// Example: call CreateUserWithThrow on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) CreateUserWithThrow(
 	ctx context.Context,
 	name string,
@@ -599,9 +599,9 @@ func (p *UserManagerProxy) CreateUserWithThrow(
 	return _result, nil
 }
 
-// PreCreateUserWithThrow calls preCreateUserWithThrow on the remote Binder endpoint.
+// PreCreateUserWithThrow invokes preCreateUserWithThrow on the Binder endpoint and processes its reply.
 //
-// Example: call PreCreateUserWithThrow on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) PreCreateUserWithThrow(
 	ctx context.Context,
 	userType string,
@@ -684,9 +684,9 @@ func (p *UserManagerProxy) PreCreateUserWithThrow(
 	return _result, nil
 }
 
-// CreateProfileForUserWithThrow calls createProfileForUserWithThrow on the remote Binder endpoint.
+// CreateProfileForUserWithThrow invokes createProfileForUserWithThrow on the Binder endpoint and processes its reply.
 //
-// Example: call CreateProfileForUserWithThrow on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) CreateProfileForUserWithThrow(
 	ctx context.Context,
 	name string,
@@ -799,9 +799,9 @@ func (p *UserManagerProxy) CreateProfileForUserWithThrow(
 	return _result, nil
 }
 
-// CreateRestrictedProfileWithThrow calls createRestrictedProfileWithThrow on the remote Binder endpoint.
+// CreateRestrictedProfileWithThrow invokes createRestrictedProfileWithThrow on the Binder endpoint and processes its reply.
 //
-// Example: call CreateRestrictedProfileWithThrow on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) CreateRestrictedProfileWithThrow(
 	ctx context.Context,
 	name string,
@@ -888,9 +888,9 @@ func (p *UserManagerProxy) CreateRestrictedProfileWithThrow(
 	return _result, nil
 }
 
-// GetPreInstallableSystemPackages calls getPreInstallableSystemPackages on the remote Binder endpoint.
+// GetPreInstallableSystemPackages invokes getPreInstallableSystemPackages on the Binder endpoint and processes its reply.
 //
-// Example: call GetPreInstallableSystemPackages on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetPreInstallableSystemPackages(
 	ctx context.Context,
 	userType string,
@@ -981,9 +981,9 @@ func (p *UserManagerProxy) GetPreInstallableSystemPackages(
 	return _result, nil
 }
 
-// SetUserEnabled calls setUserEnabled on the remote Binder endpoint.
+// SetUserEnabled invokes setUserEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetUserEnabled on the IUserManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UserManagerProxy) SetUserEnabled(
 	ctx context.Context,
 ) (_err error) {
@@ -1056,9 +1056,9 @@ func (p *UserManagerProxy) SetUserEnabled(
 	return nil
 }
 
-// SetUserAdmin calls setUserAdmin on the remote Binder endpoint.
+// SetUserAdmin invokes setUserAdmin on the Binder endpoint and processes its reply.
 //
-// Example: call SetUserAdmin on the IUserManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UserManagerProxy) SetUserAdmin(
 	ctx context.Context,
 ) (_err error) {
@@ -1131,9 +1131,9 @@ func (p *UserManagerProxy) SetUserAdmin(
 	return nil
 }
 
-// RevokeUserAdmin calls revokeUserAdmin on the remote Binder endpoint.
+// RevokeUserAdmin invokes revokeUserAdmin on the Binder endpoint and processes its reply.
 //
-// Example: call RevokeUserAdmin on the IUserManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UserManagerProxy) RevokeUserAdmin(
 	ctx context.Context,
 ) (_err error) {
@@ -1206,9 +1206,9 @@ func (p *UserManagerProxy) RevokeUserAdmin(
 	return nil
 }
 
-// EvictCredentialEncryptionKey calls evictCredentialEncryptionKey on the remote Binder endpoint.
+// EvictCredentialEncryptionKey invokes evictCredentialEncryptionKey on the Binder endpoint and processes its reply.
 //
-// Example: call EvictCredentialEncryptionKey on the IUserManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UserManagerProxy) EvictCredentialEncryptionKey(
 	ctx context.Context,
 ) (_err error) {
@@ -1281,9 +1281,9 @@ func (p *UserManagerProxy) EvictCredentialEncryptionKey(
 	return nil
 }
 
-// RemoveUser calls removeUser on the remote Binder endpoint.
+// RemoveUser invokes removeUser on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveUser on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) RemoveUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1361,9 +1361,9 @@ func (p *UserManagerProxy) RemoveUser(
 	return _result, nil
 }
 
-// RemoveUserEvenWhenDisallowed calls removeUserEvenWhenDisallowed on the remote Binder endpoint.
+// RemoveUserEvenWhenDisallowed invokes removeUserEvenWhenDisallowed on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveUserEvenWhenDisallowed on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) RemoveUserEvenWhenDisallowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1441,9 +1441,9 @@ func (p *UserManagerProxy) RemoveUserEvenWhenDisallowed(
 	return _result, nil
 }
 
-// SetUserName calls setUserName on the remote Binder endpoint.
+// SetUserName invokes setUserName on the Binder endpoint and processes its reply.
 //
-// Example: call SetUserName on the IUserManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UserManagerProxy) SetUserName(
 	ctx context.Context,
 	name string,
@@ -1520,9 +1520,9 @@ func (p *UserManagerProxy) SetUserName(
 	return nil
 }
 
-// SetUserIcon calls setUserIcon on the remote Binder endpoint.
+// SetUserIcon invokes setUserIcon on the Binder endpoint and processes its reply.
 //
-// Example: call SetUserIcon on the IUserManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UserManagerProxy) SetUserIcon(
 	ctx context.Context,
 	icon graphics.Bitmap,
@@ -1602,9 +1602,9 @@ func (p *UserManagerProxy) SetUserIcon(
 	return nil
 }
 
-// GetUserIcon calls getUserIcon on the remote Binder endpoint.
+// GetUserIcon invokes getUserIcon on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserIcon on the IUserManager service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *UserManagerProxy) GetUserIcon(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1682,9 +1682,9 @@ func (p *UserManagerProxy) GetUserIcon(
 	return _result, nil
 }
 
-// GetPrimaryUser calls getPrimaryUser on the remote Binder endpoint.
+// GetPrimaryUser invokes getPrimaryUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetPrimaryUser on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetPrimaryUser(
 	ctx context.Context,
 ) (_result types.UserInfo, _err error) {
@@ -1763,9 +1763,9 @@ func (p *UserManagerProxy) GetPrimaryUser(
 	return _result, nil
 }
 
-// GetMainUserId calls getMainUserId on the remote Binder endpoint.
+// GetMainUserId invokes getMainUserId on the Binder endpoint and processes its reply.
 //
-// Example: call GetMainUserId on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetMainUserId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1839,9 +1839,9 @@ func (p *UserManagerProxy) GetMainUserId(
 	return _result, nil
 }
 
-// GetCommunalProfileId calls getCommunalProfileId on the remote Binder endpoint.
+// GetCommunalProfileId invokes getCommunalProfileId on the Binder endpoint and processes its reply.
 //
-// Example: call GetCommunalProfileId on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetCommunalProfileId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1915,9 +1915,9 @@ func (p *UserManagerProxy) GetCommunalProfileId(
 	return _result, nil
 }
 
-// GetPreviousFullUserToEnterForeground calls getPreviousFullUserToEnterForeground on the remote Binder endpoint.
+// GetPreviousFullUserToEnterForeground invokes getPreviousFullUserToEnterForeground on the Binder endpoint and processes its reply.
 //
-// Example: call GetPreviousFullUserToEnterForeground on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetPreviousFullUserToEnterForeground(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1991,9 +1991,9 @@ func (p *UserManagerProxy) GetPreviousFullUserToEnterForeground(
 	return _result, nil
 }
 
-// GetUsers calls getUsers on the remote Binder endpoint.
+// GetUsers invokes getUsers on the Binder endpoint and processes its reply.
 //
-// Example: call GetUsers on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetUsers(
 	ctx context.Context,
 	excludePartial bool,
@@ -2097,9 +2097,9 @@ func (p *UserManagerProxy) GetUsers(
 	return _result, nil
 }
 
-// GetProfiles calls getProfiles on the remote Binder endpoint.
+// GetProfiles invokes getProfiles on the Binder endpoint and processes its reply.
 //
-// Example: call GetProfiles on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetProfiles(
 	ctx context.Context,
 	enabledOnly bool,
@@ -2199,9 +2199,9 @@ func (p *UserManagerProxy) GetProfiles(
 	return _result, nil
 }
 
-// GetProfileIds calls getProfileIds on the remote Binder endpoint.
+// GetProfileIds invokes getProfileIds on the Binder endpoint and processes its reply.
 //
-// Example: call GetProfileIds on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetProfileIds(
 	ctx context.Context,
 	enabledOnly bool,
@@ -2296,9 +2296,9 @@ func (p *UserManagerProxy) GetProfileIds(
 	return _result, nil
 }
 
-// IsUserTypeEnabled calls isUserTypeEnabled on the remote Binder endpoint.
+// IsUserTypeEnabled invokes isUserTypeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsUserTypeEnabled on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) IsUserTypeEnabled(
 	ctx context.Context,
 	userType string,
@@ -2376,9 +2376,9 @@ func (p *UserManagerProxy) IsUserTypeEnabled(
 	return _result, nil
 }
 
-// CanAddMoreUsersOfType calls canAddMoreUsersOfType on the remote Binder endpoint.
+// CanAddMoreUsersOfType invokes canAddMoreUsersOfType on the Binder endpoint and processes its reply.
 //
-// Example: call CanAddMoreUsersOfType on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) CanAddMoreUsersOfType(
 	ctx context.Context,
 	userType string,
@@ -2456,9 +2456,9 @@ func (p *UserManagerProxy) CanAddMoreUsersOfType(
 	return _result, nil
 }
 
-// GetRemainingCreatableUserCount calls getRemainingCreatableUserCount on the remote Binder endpoint.
+// GetRemainingCreatableUserCount invokes getRemainingCreatableUserCount on the Binder endpoint and processes its reply.
 //
-// Example: call GetRemainingCreatableUserCount on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetRemainingCreatableUserCount(
 	ctx context.Context,
 	userType string,
@@ -2536,9 +2536,9 @@ func (p *UserManagerProxy) GetRemainingCreatableUserCount(
 	return _result, nil
 }
 
-// GetRemainingCreatableProfileCount calls getRemainingCreatableProfileCount on the remote Binder endpoint.
+// GetRemainingCreatableProfileCount invokes getRemainingCreatableProfileCount on the Binder endpoint and processes its reply.
 //
-// Example: call GetRemainingCreatableProfileCount on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetRemainingCreatableProfileCount(
 	ctx context.Context,
 	userType string,
@@ -2620,9 +2620,9 @@ func (p *UserManagerProxy) GetRemainingCreatableProfileCount(
 	return _result, nil
 }
 
-// CanAddMoreProfilesToUser calls canAddMoreProfilesToUser on the remote Binder endpoint.
+// CanAddMoreProfilesToUser invokes canAddMoreProfilesToUser on the Binder endpoint and processes its reply.
 //
-// Example: call CanAddMoreProfilesToUser on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) CanAddMoreProfilesToUser(
 	ctx context.Context,
 	userType string,
@@ -2708,9 +2708,9 @@ func (p *UserManagerProxy) CanAddMoreProfilesToUser(
 	return _result, nil
 }
 
-// CanAddMoreManagedProfiles calls canAddMoreManagedProfiles on the remote Binder endpoint.
+// CanAddMoreManagedProfiles invokes canAddMoreManagedProfiles on the Binder endpoint and processes its reply.
 //
-// Example: call CanAddMoreManagedProfiles on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) CanAddMoreManagedProfiles(
 	ctx context.Context,
 	allowedToRemoveOne bool,
@@ -2792,9 +2792,9 @@ func (p *UserManagerProxy) CanAddMoreManagedProfiles(
 	return _result, nil
 }
 
-// GetProfileParent calls getProfileParent on the remote Binder endpoint.
+// GetProfileParent invokes getProfileParent on the Binder endpoint and processes its reply.
 //
-// Example: call GetProfileParent on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetProfileParent(
 	ctx context.Context,
 ) (_result types.UserInfo, _err error) {
@@ -2877,9 +2877,9 @@ func (p *UserManagerProxy) GetProfileParent(
 	return _result, nil
 }
 
-// IsSameProfileGroup calls isSameProfileGroup on the remote Binder endpoint.
+// IsSameProfileGroup invokes isSameProfileGroup on the Binder endpoint and processes its reply.
 //
-// Example: call IsSameProfileGroup on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) IsSameProfileGroup(
 	ctx context.Context,
 	otherUserHandle int32,
@@ -2961,9 +2961,9 @@ func (p *UserManagerProxy) IsSameProfileGroup(
 	return _result, nil
 }
 
-// IsHeadlessSystemUserMode calls isHeadlessSystemUserMode on the remote Binder endpoint.
+// IsHeadlessSystemUserMode invokes isHeadlessSystemUserMode on the Binder endpoint and processes its reply.
 //
-// Example: call IsHeadlessSystemUserMode on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) IsHeadlessSystemUserMode(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3037,9 +3037,9 @@ func (p *UserManagerProxy) IsHeadlessSystemUserMode(
 	return _result, nil
 }
 
-// IsUserOfType calls isUserOfType on the remote Binder endpoint.
+// IsUserOfType invokes isUserOfType on the Binder endpoint and processes its reply.
 //
-// Example: call IsUserOfType on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) IsUserOfType(
 	ctx context.Context,
 	userType string,
@@ -3121,9 +3121,9 @@ func (p *UserManagerProxy) IsUserOfType(
 	return _result, nil
 }
 
-// GetUserInfo calls getUserInfo on the remote Binder endpoint.
+// GetUserInfo invokes getUserInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserInfo on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetUserInfo(
 	ctx context.Context,
 ) (_result types.UserInfo, _err error) {
@@ -3206,9 +3206,9 @@ func (p *UserManagerProxy) GetUserInfo(
 	return _result, nil
 }
 
-// GetUserPropertiesCopy calls getUserPropertiesCopy on the remote Binder endpoint.
+// GetUserPropertiesCopy invokes getUserPropertiesCopy on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserPropertiesCopy on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetUserPropertiesCopy(
 	ctx context.Context,
 ) (_result types.UserProperties, _err error) {
@@ -3291,9 +3291,9 @@ func (p *UserManagerProxy) GetUserPropertiesCopy(
 	return _result, nil
 }
 
-// GetUserAccount calls getUserAccount on the remote Binder endpoint.
+// GetUserAccount invokes getUserAccount on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserAccount on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetUserAccount(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -3371,9 +3371,9 @@ func (p *UserManagerProxy) GetUserAccount(
 	return _result, nil
 }
 
-// SetUserAccount calls setUserAccount on the remote Binder endpoint.
+// SetUserAccount invokes setUserAccount on the Binder endpoint and processes its reply.
 //
-// Example: call SetUserAccount on the IUserManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UserManagerProxy) SetUserAccount(
 	ctx context.Context,
 	accountName string,
@@ -3450,9 +3450,9 @@ func (p *UserManagerProxy) SetUserAccount(
 	return nil
 }
 
-// GetUserCreationTime calls getUserCreationTime on the remote Binder endpoint.
+// GetUserCreationTime invokes getUserCreationTime on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserCreationTime on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetUserCreationTime(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -3530,9 +3530,9 @@ func (p *UserManagerProxy) GetUserCreationTime(
 	return _result, nil
 }
 
-// GetUserSwitchability calls getUserSwitchability on the remote Binder endpoint.
+// GetUserSwitchability invokes getUserSwitchability on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserSwitchability on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetUserSwitchability(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3610,9 +3610,9 @@ func (p *UserManagerProxy) GetUserSwitchability(
 	return _result, nil
 }
 
-// IsUserSwitcherEnabled calls isUserSwitcherEnabled on the remote Binder endpoint.
+// IsUserSwitcherEnabled invokes isUserSwitcherEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsUserSwitcherEnabled on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) IsUserSwitcherEnabled(
 	ctx context.Context,
 	showEvenIfNotActionable bool,
@@ -3694,9 +3694,9 @@ func (p *UserManagerProxy) IsUserSwitcherEnabled(
 	return _result, nil
 }
 
-// IsRestricted calls isRestricted on the remote Binder endpoint.
+// IsRestricted invokes isRestricted on the Binder endpoint and processes its reply.
 //
-// Example: call IsRestricted on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) IsRestricted(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3774,9 +3774,9 @@ func (p *UserManagerProxy) IsRestricted(
 	return _result, nil
 }
 
-// CanHaveRestrictedProfile calls canHaveRestrictedProfile on the remote Binder endpoint.
+// CanHaveRestrictedProfile invokes canHaveRestrictedProfile on the Binder endpoint and processes its reply.
 //
-// Example: call CanHaveRestrictedProfile on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) CanHaveRestrictedProfile(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3854,9 +3854,9 @@ func (p *UserManagerProxy) CanHaveRestrictedProfile(
 	return _result, nil
 }
 
-// GetUserSerialNumber calls getUserSerialNumber on the remote Binder endpoint.
+// GetUserSerialNumber invokes getUserSerialNumber on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserSerialNumber on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetUserSerialNumber(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3934,9 +3934,9 @@ func (p *UserManagerProxy) GetUserSerialNumber(
 	return _result, nil
 }
 
-// GetUserHandle calls getUserHandle on the remote Binder endpoint.
+// GetUserHandle invokes getUserHandle on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserHandle on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetUserHandle(
 	ctx context.Context,
 	userSerialNumber int32,
@@ -4014,9 +4014,9 @@ func (p *UserManagerProxy) GetUserHandle(
 	return _result, nil
 }
 
-// GetUserRestrictionSource calls getUserRestrictionSource on the remote Binder endpoint.
+// GetUserRestrictionSource invokes getUserRestrictionSource on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserRestrictionSource on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetUserRestrictionSource(
 	ctx context.Context,
 	restrictionKey string,
@@ -4098,9 +4098,9 @@ func (p *UserManagerProxy) GetUserRestrictionSource(
 	return _result, nil
 }
 
-// GetUserRestrictionSources calls getUserRestrictionSources on the remote Binder endpoint.
+// GetUserRestrictionSources invokes getUserRestrictionSources on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserRestrictionSources on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetUserRestrictionSources(
 	ctx context.Context,
 	restrictionKey string,
@@ -4200,9 +4200,9 @@ func (p *UserManagerProxy) GetUserRestrictionSources(
 	return _result, nil
 }
 
-// GetUserRestrictions calls getUserRestrictions on the remote Binder endpoint.
+// GetUserRestrictions invokes getUserRestrictions on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserRestrictions on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetUserRestrictions(
 	ctx context.Context,
 ) (_result Bundle, _err error) {
@@ -4293,9 +4293,9 @@ func (p *UserManagerProxy) GetUserRestrictions(
 	return _result, nil
 }
 
-// HasBaseUserRestriction calls hasBaseUserRestriction on the remote Binder endpoint.
+// HasBaseUserRestriction invokes hasBaseUserRestriction on the Binder endpoint and processes its reply.
 //
-// Example: call HasBaseUserRestriction on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) HasBaseUserRestriction(
 	ctx context.Context,
 	restrictionKey string,
@@ -4377,9 +4377,9 @@ func (p *UserManagerProxy) HasBaseUserRestriction(
 	return _result, nil
 }
 
-// HasUserRestriction calls hasUserRestriction on the remote Binder endpoint.
+// HasUserRestriction invokes hasUserRestriction on the Binder endpoint and processes its reply.
 //
-// Example: call HasUserRestriction on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) HasUserRestriction(
 	ctx context.Context,
 	restrictionKey string,
@@ -4461,9 +4461,9 @@ func (p *UserManagerProxy) HasUserRestriction(
 	return _result, nil
 }
 
-// HasUserRestrictionOnAnyUser calls hasUserRestrictionOnAnyUser on the remote Binder endpoint.
+// HasUserRestrictionOnAnyUser invokes hasUserRestrictionOnAnyUser on the Binder endpoint and processes its reply.
 //
-// Example: call HasUserRestrictionOnAnyUser on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) HasUserRestrictionOnAnyUser(
 	ctx context.Context,
 	restrictionKey string,
@@ -4541,9 +4541,9 @@ func (p *UserManagerProxy) HasUserRestrictionOnAnyUser(
 	return _result, nil
 }
 
-// IsSettingRestrictedForUser calls isSettingRestrictedForUser on the remote Binder endpoint.
+// IsSettingRestrictedForUser invokes isSettingRestrictedForUser on the Binder endpoint and processes its reply.
 //
-// Example: call IsSettingRestrictedForUser on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) IsSettingRestrictedForUser(
 	ctx context.Context,
 	setting string,
@@ -4632,9 +4632,9 @@ func (p *UserManagerProxy) IsSettingRestrictedForUser(
 	return _result, nil
 }
 
-// AddUserRestrictionsListener calls addUserRestrictionsListener on the remote Binder endpoint.
+// AddUserRestrictionsListener invokes addUserRestrictionsListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddUserRestrictionsListener on the IUserManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UserManagerProxy) AddUserRestrictionsListener(
 	ctx context.Context,
 	listener IUserRestrictionsListener,
@@ -4719,9 +4719,9 @@ func (p *UserManagerProxy) AddUserRestrictionsListener(
 	return nil
 }
 
-// SetUserRestriction calls setUserRestriction on the remote Binder endpoint.
+// SetUserRestriction invokes setUserRestriction on the Binder endpoint and processes its reply.
 //
-// Example: call SetUserRestriction on the IUserManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UserManagerProxy) SetUserRestriction(
 	ctx context.Context,
 	key string,
@@ -4802,9 +4802,9 @@ func (p *UserManagerProxy) SetUserRestriction(
 	return nil
 }
 
-// SetApplicationRestrictions calls setApplicationRestrictions on the remote Binder endpoint.
+// SetApplicationRestrictions invokes setApplicationRestrictions on the Binder endpoint and processes its reply.
 //
-// Example: call SetApplicationRestrictions on the IUserManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UserManagerProxy) SetApplicationRestrictions(
 	ctx context.Context,
 	packageName string,
@@ -4899,9 +4899,9 @@ func (p *UserManagerProxy) SetApplicationRestrictions(
 	return nil
 }
 
-// GetApplicationRestrictions calls getApplicationRestrictions on the remote Binder endpoint.
+// GetApplicationRestrictions invokes getApplicationRestrictions on the Binder endpoint and processes its reply.
 //
-// Example: call GetApplicationRestrictions on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetApplicationRestrictions(
 	ctx context.Context,
 	packageName string,
@@ -4992,9 +4992,9 @@ func (p *UserManagerProxy) GetApplicationRestrictions(
 	return _result, nil
 }
 
-// GetApplicationRestrictionsForUser calls getApplicationRestrictionsForUser on the remote Binder endpoint.
+// GetApplicationRestrictionsForUser invokes getApplicationRestrictionsForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetApplicationRestrictionsForUser on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetApplicationRestrictionsForUser(
 	ctx context.Context,
 	packageName string,
@@ -5089,9 +5089,9 @@ func (p *UserManagerProxy) GetApplicationRestrictionsForUser(
 	return _result, nil
 }
 
-// SetDefaultGuestRestrictions calls setDefaultGuestRestrictions on the remote Binder endpoint.
+// SetDefaultGuestRestrictions invokes setDefaultGuestRestrictions on the Binder endpoint and processes its reply.
 //
-// Example: call SetDefaultGuestRestrictions on the IUserManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UserManagerProxy) SetDefaultGuestRestrictions(
 	ctx context.Context,
 	restrictions Bundle,
@@ -5178,9 +5178,9 @@ func (p *UserManagerProxy) SetDefaultGuestRestrictions(
 	return nil
 }
 
-// GetDefaultGuestRestrictions calls getDefaultGuestRestrictions on the remote Binder endpoint.
+// GetDefaultGuestRestrictions invokes getDefaultGuestRestrictions on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultGuestRestrictions on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetDefaultGuestRestrictions(
 	ctx context.Context,
 ) (_result Bundle, _err error) {
@@ -5267,9 +5267,9 @@ func (p *UserManagerProxy) GetDefaultGuestRestrictions(
 	return _result, nil
 }
 
-// RemoveUserWhenPossible calls removeUserWhenPossible on the remote Binder endpoint.
+// RemoveUserWhenPossible invokes removeUserWhenPossible on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveUserWhenPossible on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) RemoveUserWhenPossible(
 	ctx context.Context,
 	overrideDevicePolicy bool,
@@ -5351,9 +5351,9 @@ func (p *UserManagerProxy) RemoveUserWhenPossible(
 	return _result, nil
 }
 
-// MarkGuestForDeletion calls markGuestForDeletion on the remote Binder endpoint.
+// MarkGuestForDeletion invokes markGuestForDeletion on the Binder endpoint and processes its reply.
 //
-// Example: call MarkGuestForDeletion on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) MarkGuestForDeletion(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5431,9 +5431,9 @@ func (p *UserManagerProxy) MarkGuestForDeletion(
 	return _result, nil
 }
 
-// GetGuestUsers calls getGuestUsers on the remote Binder endpoint.
+// GetGuestUsers invokes getGuestUsers on the Binder endpoint and processes its reply.
 //
-// Example: call GetGuestUsers on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetGuestUsers(
 	ctx context.Context,
 ) (_result []types.UserInfo, _err error) {
@@ -5525,9 +5525,9 @@ func (p *UserManagerProxy) GetGuestUsers(
 	return _result, nil
 }
 
-// IsQuietModeEnabled calls isQuietModeEnabled on the remote Binder endpoint.
+// IsQuietModeEnabled invokes isQuietModeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsQuietModeEnabled on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) IsQuietModeEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5605,9 +5605,9 @@ func (p *UserManagerProxy) IsQuietModeEnabled(
 	return _result, nil
 }
 
-// CreateUserWithAttributes calls createUserWithAttributes on the remote Binder endpoint.
+// CreateUserWithAttributes invokes createUserWithAttributes on the Binder endpoint and processes its reply.
 //
-// Example: call CreateUserWithAttributes on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) CreateUserWithAttributes(
 	ctx context.Context,
 	userName string,
@@ -5723,9 +5723,9 @@ func (p *UserManagerProxy) CreateUserWithAttributes(
 	return _result, nil
 }
 
-// SetSeedAccountData calls setSeedAccountData on the remote Binder endpoint.
+// SetSeedAccountData invokes setSeedAccountData on the Binder endpoint and processes its reply.
 //
-// Example: call SetSeedAccountData on the IUserManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UserManagerProxy) SetSeedAccountData(
 	ctx context.Context,
 	accountName string,
@@ -5820,9 +5820,9 @@ func (p *UserManagerProxy) SetSeedAccountData(
 	return nil
 }
 
-// GetSeedAccountName calls getSeedAccountName on the remote Binder endpoint.
+// GetSeedAccountName invokes getSeedAccountName on the Binder endpoint and processes its reply.
 //
-// Example: call GetSeedAccountName on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetSeedAccountName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -5900,9 +5900,9 @@ func (p *UserManagerProxy) GetSeedAccountName(
 	return _result, nil
 }
 
-// GetSeedAccountType calls getSeedAccountType on the remote Binder endpoint.
+// GetSeedAccountType invokes getSeedAccountType on the Binder endpoint and processes its reply.
 //
-// Example: call GetSeedAccountType on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetSeedAccountType(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -5980,9 +5980,9 @@ func (p *UserManagerProxy) GetSeedAccountType(
 	return _result, nil
 }
 
-// GetSeedAccountOptions calls getSeedAccountOptions on the remote Binder endpoint.
+// GetSeedAccountOptions invokes getSeedAccountOptions on the Binder endpoint and processes its reply.
 //
-// Example: call GetSeedAccountOptions on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetSeedAccountOptions(
 	ctx context.Context,
 ) (_result PersistableBundle, _err error) {
@@ -6065,9 +6065,9 @@ func (p *UserManagerProxy) GetSeedAccountOptions(
 	return _result, nil
 }
 
-// ClearSeedAccountData calls clearSeedAccountData on the remote Binder endpoint.
+// ClearSeedAccountData invokes clearSeedAccountData on the Binder endpoint and processes its reply.
 //
-// Example: call ClearSeedAccountData on the IUserManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UserManagerProxy) ClearSeedAccountData(
 	ctx context.Context,
 ) (_err error) {
@@ -6140,9 +6140,9 @@ func (p *UserManagerProxy) ClearSeedAccountData(
 	return nil
 }
 
-// SomeUserHasSeedAccount calls someUserHasSeedAccount on the remote Binder endpoint.
+// SomeUserHasSeedAccount invokes someUserHasSeedAccount on the Binder endpoint and processes its reply.
 //
-// Example: call SomeUserHasSeedAccount on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) SomeUserHasSeedAccount(
 	ctx context.Context,
 	accountName string,
@@ -6224,9 +6224,9 @@ func (p *UserManagerProxy) SomeUserHasSeedAccount(
 	return _result, nil
 }
 
-// SomeUserHasAccount calls someUserHasAccount on the remote Binder endpoint.
+// SomeUserHasAccount invokes someUserHasAccount on the Binder endpoint and processes its reply.
 //
-// Example: call SomeUserHasAccount on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) SomeUserHasAccount(
 	ctx context.Context,
 	accountName string,
@@ -6308,9 +6308,9 @@ func (p *UserManagerProxy) SomeUserHasAccount(
 	return _result, nil
 }
 
-// GetProfileType calls getProfileType on the remote Binder endpoint.
+// GetProfileType invokes getProfileType on the Binder endpoint and processes its reply.
 //
-// Example: call GetProfileType on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetProfileType(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -6388,9 +6388,9 @@ func (p *UserManagerProxy) GetProfileType(
 	return _result, nil
 }
 
-// IsDemoUser calls isDemoUser on the remote Binder endpoint.
+// IsDemoUser invokes isDemoUser on the Binder endpoint and processes its reply.
 //
-// Example: call IsDemoUser on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) IsDemoUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -6468,9 +6468,9 @@ func (p *UserManagerProxy) IsDemoUser(
 	return _result, nil
 }
 
-// IsAdminUser calls isAdminUser on the remote Binder endpoint.
+// IsAdminUser invokes isAdminUser on the Binder endpoint and processes its reply.
 //
-// Example: call IsAdminUser on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) IsAdminUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -6548,9 +6548,9 @@ func (p *UserManagerProxy) IsAdminUser(
 	return _result, nil
 }
 
-// IsPreCreated calls isPreCreated on the remote Binder endpoint.
+// IsPreCreated invokes isPreCreated on the Binder endpoint and processes its reply.
 //
-// Example: call IsPreCreated on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) IsPreCreated(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -6628,9 +6628,9 @@ func (p *UserManagerProxy) IsPreCreated(
 	return _result, nil
 }
 
-// CreateProfileForUserEvenWhenDisallowedWithThrow calls createProfileForUserEvenWhenDisallowedWithThrow on the remote Binder endpoint.
+// CreateProfileForUserEvenWhenDisallowedWithThrow invokes createProfileForUserEvenWhenDisallowedWithThrow on the Binder endpoint and processes its reply.
 //
-// Example: call CreateProfileForUserEvenWhenDisallowedWithThrow on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) CreateProfileForUserEvenWhenDisallowedWithThrow(
 	ctx context.Context,
 	name string,
@@ -6743,9 +6743,9 @@ func (p *UserManagerProxy) CreateProfileForUserEvenWhenDisallowedWithThrow(
 	return _result, nil
 }
 
-// IsUserUnlockingOrUnlocked calls isUserUnlockingOrUnlocked on the remote Binder endpoint.
+// IsUserUnlockingOrUnlocked invokes isUserUnlockingOrUnlocked on the Binder endpoint and processes its reply.
 //
-// Example: call IsUserUnlockingOrUnlocked on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) IsUserUnlockingOrUnlocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -6823,9 +6823,9 @@ func (p *UserManagerProxy) IsUserUnlockingOrUnlocked(
 	return _result, nil
 }
 
-// GetUserIconBadgeResId calls getUserIconBadgeResId on the remote Binder endpoint.
+// GetUserIconBadgeResId invokes getUserIconBadgeResId on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserIconBadgeResId on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetUserIconBadgeResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -6903,9 +6903,9 @@ func (p *UserManagerProxy) GetUserIconBadgeResId(
 	return _result, nil
 }
 
-// GetUserBadgeResId calls getUserBadgeResId on the remote Binder endpoint.
+// GetUserBadgeResId invokes getUserBadgeResId on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserBadgeResId on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetUserBadgeResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -6983,9 +6983,9 @@ func (p *UserManagerProxy) GetUserBadgeResId(
 	return _result, nil
 }
 
-// GetUserBadgeNoBackgroundResId calls getUserBadgeNoBackgroundResId on the remote Binder endpoint.
+// GetUserBadgeNoBackgroundResId invokes getUserBadgeNoBackgroundResId on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserBadgeNoBackgroundResId on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetUserBadgeNoBackgroundResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -7063,9 +7063,9 @@ func (p *UserManagerProxy) GetUserBadgeNoBackgroundResId(
 	return _result, nil
 }
 
-// GetUserBadgeLabelResId calls getUserBadgeLabelResId on the remote Binder endpoint.
+// GetUserBadgeLabelResId invokes getUserBadgeLabelResId on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserBadgeLabelResId on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetUserBadgeLabelResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -7143,9 +7143,9 @@ func (p *UserManagerProxy) GetUserBadgeLabelResId(
 	return _result, nil
 }
 
-// GetUserBadgeColorResId calls getUserBadgeColorResId on the remote Binder endpoint.
+// GetUserBadgeColorResId invokes getUserBadgeColorResId on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserBadgeColorResId on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetUserBadgeColorResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -7223,9 +7223,9 @@ func (p *UserManagerProxy) GetUserBadgeColorResId(
 	return _result, nil
 }
 
-// GetUserBadgeDarkColorResId calls getUserBadgeDarkColorResId on the remote Binder endpoint.
+// GetUserBadgeDarkColorResId invokes getUserBadgeDarkColorResId on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserBadgeDarkColorResId on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetUserBadgeDarkColorResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -7303,9 +7303,9 @@ func (p *UserManagerProxy) GetUserBadgeDarkColorResId(
 	return _result, nil
 }
 
-// GetUserStatusBarIconResId calls getUserStatusBarIconResId on the remote Binder endpoint.
+// GetUserStatusBarIconResId invokes getUserStatusBarIconResId on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserStatusBarIconResId on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetUserStatusBarIconResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -7383,9 +7383,9 @@ func (p *UserManagerProxy) GetUserStatusBarIconResId(
 	return _result, nil
 }
 
-// HasBadge calls hasBadge on the remote Binder endpoint.
+// HasBadge invokes hasBadge on the Binder endpoint and processes its reply.
 //
-// Example: call HasBadge on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) HasBadge(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -7463,9 +7463,9 @@ func (p *UserManagerProxy) HasBadge(
 	return _result, nil
 }
 
-// GetProfileLabelResId calls getProfileLabelResId on the remote Binder endpoint.
+// GetProfileLabelResId invokes getProfileLabelResId on the Binder endpoint and processes its reply.
 //
-// Example: call GetProfileLabelResId on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetProfileLabelResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -7543,9 +7543,9 @@ func (p *UserManagerProxy) GetProfileLabelResId(
 	return _result, nil
 }
 
-// IsUserUnlocked calls isUserUnlocked on the remote Binder endpoint.
+// IsUserUnlocked invokes isUserUnlocked on the Binder endpoint and processes its reply.
 //
-// Example: call IsUserUnlocked on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) IsUserUnlocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -7623,9 +7623,9 @@ func (p *UserManagerProxy) IsUserUnlocked(
 	return _result, nil
 }
 
-// IsUserRunning calls isUserRunning on the remote Binder endpoint.
+// IsUserRunning invokes isUserRunning on the Binder endpoint and processes its reply.
 //
-// Example: call IsUserRunning on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) IsUserRunning(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -7703,9 +7703,9 @@ func (p *UserManagerProxy) IsUserRunning(
 	return _result, nil
 }
 
-// IsUserForeground calls isUserForeground on the remote Binder endpoint.
+// IsUserForeground invokes isUserForeground on the Binder endpoint and processes its reply.
 //
-// Example: call IsUserForeground on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) IsUserForeground(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -7783,9 +7783,9 @@ func (p *UserManagerProxy) IsUserForeground(
 	return _result, nil
 }
 
-// IsUserVisible calls isUserVisible on the remote Binder endpoint.
+// IsUserVisible invokes isUserVisible on the Binder endpoint and processes its reply.
 //
-// Example: call IsUserVisible on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) IsUserVisible(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -7863,9 +7863,9 @@ func (p *UserManagerProxy) IsUserVisible(
 	return _result, nil
 }
 
-// GetVisibleUsers calls getVisibleUsers on the remote Binder endpoint.
+// GetVisibleUsers invokes getVisibleUsers on the Binder endpoint and processes its reply.
 //
-// Example: call GetVisibleUsers on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetVisibleUsers(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -7952,9 +7952,9 @@ func (p *UserManagerProxy) GetVisibleUsers(
 	return _result, nil
 }
 
-// GetMainDisplayIdAssignedToUser calls getMainDisplayIdAssignedToUser on the remote Binder endpoint.
+// GetMainDisplayIdAssignedToUser invokes getMainDisplayIdAssignedToUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetMainDisplayIdAssignedToUser on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetMainDisplayIdAssignedToUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -8028,9 +8028,9 @@ func (p *UserManagerProxy) GetMainDisplayIdAssignedToUser(
 	return _result, nil
 }
 
-// IsForegroundUserAdmin calls isForegroundUserAdmin on the remote Binder endpoint.
+// IsForegroundUserAdmin invokes isForegroundUserAdmin on the Binder endpoint and processes its reply.
 //
-// Example: call IsForegroundUserAdmin on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) IsForegroundUserAdmin(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -8104,9 +8104,9 @@ func (p *UserManagerProxy) IsForegroundUserAdmin(
 	return _result, nil
 }
 
-// IsUserNameSet calls isUserNameSet on the remote Binder endpoint.
+// IsUserNameSet invokes isUserNameSet on the Binder endpoint and processes its reply.
 //
-// Example: call IsUserNameSet on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) IsUserNameSet(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -8184,9 +8184,9 @@ func (p *UserManagerProxy) IsUserNameSet(
 	return _result, nil
 }
 
-// HasRestrictedProfiles calls hasRestrictedProfiles on the remote Binder endpoint.
+// HasRestrictedProfiles invokes hasRestrictedProfiles on the Binder endpoint and processes its reply.
 //
-// Example: call HasRestrictedProfiles on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) HasRestrictedProfiles(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -8264,9 +8264,9 @@ func (p *UserManagerProxy) HasRestrictedProfiles(
 	return _result, nil
 }
 
-// RequestQuietModeEnabled calls requestQuietModeEnabled on the remote Binder endpoint.
+// RequestQuietModeEnabled invokes requestQuietModeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call RequestQuietModeEnabled on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) RequestQuietModeEnabled(
 	ctx context.Context,
 	enableQuietMode bool,
@@ -8373,9 +8373,9 @@ func (p *UserManagerProxy) RequestQuietModeEnabled(
 	return _result, nil
 }
 
-// GetUserName calls getUserName on the remote Binder endpoint.
+// GetUserName invokes getUserName on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserName on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetUserName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -8449,9 +8449,9 @@ func (p *UserManagerProxy) GetUserName(
 	return _result, nil
 }
 
-// GetUserStartRealtime calls getUserStartRealtime on the remote Binder endpoint.
+// GetUserStartRealtime invokes getUserStartRealtime on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserStartRealtime on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetUserStartRealtime(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -8525,9 +8525,9 @@ func (p *UserManagerProxy) GetUserStartRealtime(
 	return _result, nil
 }
 
-// GetUserUnlockRealtime calls getUserUnlockRealtime on the remote Binder endpoint.
+// GetUserUnlockRealtime invokes getUserUnlockRealtime on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserUnlockRealtime on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetUserUnlockRealtime(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -8601,9 +8601,9 @@ func (p *UserManagerProxy) GetUserUnlockRealtime(
 	return _result, nil
 }
 
-// SetUserEphemeral calls setUserEphemeral on the remote Binder endpoint.
+// SetUserEphemeral invokes setUserEphemeral on the Binder endpoint and processes its reply.
 //
-// Example: call SetUserEphemeral on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) SetUserEphemeral(
 	ctx context.Context,
 	enableEphemeral bool,
@@ -8685,9 +8685,9 @@ func (p *UserManagerProxy) SetUserEphemeral(
 	return _result, nil
 }
 
-// SetBootUser calls setBootUser on the remote Binder endpoint.
+// SetBootUser invokes setBootUser on the Binder endpoint and processes its reply.
 //
-// Example: call SetBootUser on the IUserManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UserManagerProxy) SetBootUser(
 	ctx context.Context,
 ) (_err error) {
@@ -8760,9 +8760,9 @@ func (p *UserManagerProxy) SetBootUser(
 	return nil
 }
 
-// GetBootUser calls getBootUser on the remote Binder endpoint.
+// GetBootUser invokes getBootUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetBootUser on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetBootUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -8836,9 +8836,9 @@ func (p *UserManagerProxy) GetBootUser(
 	return _result, nil
 }
 
-// GetProfileIdsExcludingHidden calls getProfileIdsExcludingHidden on the remote Binder endpoint.
+// GetProfileIdsExcludingHidden invokes getProfileIdsExcludingHidden on the Binder endpoint and processes its reply.
 //
-// Example: call GetProfileIdsExcludingHidden on the IUserManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UserManagerProxy) GetProfileIdsExcludingHidden(
 	ctx context.Context,
 	enabledOnly bool,

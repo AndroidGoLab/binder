@@ -40,9 +40,9 @@ func (p *PlaybackConfigDispatcherProxy) AsBinder() binder.IBinder {
 
 var _ IPlaybackConfigDispatcher = (*PlaybackConfigDispatcherProxy)(nil)
 
-// DispatchPlaybackConfigChange calls dispatchPlaybackConfigChange on the remote Binder endpoint.
+// DispatchPlaybackConfigChange invokes dispatchPlaybackConfigChange on the Binder endpoint without a service reply.
 //
-// Example: call DispatchPlaybackConfigChange on the IPlaybackConfigDispatcher service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PlaybackConfigDispatcherProxy) DispatchPlaybackConfigChange(
 	ctx context.Context,
 	configs []AudioPlaybackConfiguration,

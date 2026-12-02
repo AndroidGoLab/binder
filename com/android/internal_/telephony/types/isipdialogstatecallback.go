@@ -41,9 +41,9 @@ func (p *SipDialogStateCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISipDialogStateCallback = (*SipDialogStateCallbackProxy)(nil)
 
-// OnActiveSipDialogsChanged calls onActiveSipDialogsChanged on the remote Binder endpoint.
+// OnActiveSipDialogsChanged invokes onActiveSipDialogsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnActiveSipDialogsChanged on the ISipDialogStateCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SipDialogStateCallbackProxy) OnActiveSipDialogsChanged(
 	ctx context.Context,
 	dialogs []ims.SipDialogState,

@@ -50,9 +50,9 @@ func (p *FactoryProxy) AsBinder() binder.IBinder {
 
 var _ IFactory = (*FactoryProxy)(nil)
 
-// QueryEffects calls queryEffects on the remote Binder endpoint.
+// QueryEffects invokes queryEffects on the Binder endpoint and processes its reply.
 //
-// Example: call QueryEffects on the IFactory service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FactoryProxy) QueryEffects(
 	ctx context.Context,
 	type_ *common.AudioUuid,
@@ -198,9 +198,9 @@ func (p *FactoryProxy) QueryEffects(
 	return _result, nil
 }
 
-// QueryProcessing calls queryProcessing on the remote Binder endpoint.
+// QueryProcessing invokes queryProcessing on the Binder endpoint and processes its reply.
 //
-// Example: call QueryProcessing on the IFactory service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FactoryProxy) QueryProcessing(
 	ctx context.Context,
 	type_ *ProcessingType,
@@ -310,9 +310,9 @@ func (p *FactoryProxy) QueryProcessing(
 	return _result, nil
 }
 
-// CreateEffect calls createEffect on the remote Binder endpoint.
+// CreateEffect invokes createEffect on the Binder endpoint and processes its reply.
 //
-// Example: call CreateEffect on the IFactory service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FactoryProxy) CreateEffect(
 	ctx context.Context,
 	implUuid common.AudioUuid,
@@ -407,9 +407,9 @@ func (p *FactoryProxy) CreateEffect(
 	return _result, nil
 }
 
-// DestroyEffect calls destroyEffect on the remote Binder endpoint.
+// DestroyEffect invokes destroyEffect on the Binder endpoint and processes its reply.
 //
-// Example: call DestroyEffect on the IFactory service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FactoryProxy) DestroyEffect(
 	ctx context.Context,
 	handle IEffect,

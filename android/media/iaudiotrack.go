@@ -92,9 +92,9 @@ func (p *AudioTrackProxy) AsBinder() binder.IBinder {
 
 var _ IAudioTrack = (*AudioTrackProxy)(nil)
 
-// GetCblk calls getCblk on the remote Binder endpoint.
+// GetCblk invokes getCblk on the Binder endpoint and processes its reply.
 //
-// Example: call GetCblk on the IAudioTrack service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioTrackProxy) GetCblk(
 	ctx context.Context,
 ) (_result SharedFileRegion, _err error) {
@@ -173,9 +173,9 @@ func (p *AudioTrackProxy) GetCblk(
 	return _result, nil
 }
 
-// Start calls start on the remote Binder endpoint.
+// Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: call Start on the IAudioTrack service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioTrackProxy) Start(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -249,9 +249,9 @@ func (p *AudioTrackProxy) Start(
 	return _result, nil
 }
 
-// Stop calls stop on the remote Binder endpoint.
+// Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: call Stop on the IAudioTrack service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioTrackProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -320,9 +320,9 @@ func (p *AudioTrackProxy) Stop(
 	return nil
 }
 
-// Flush calls flush on the remote Binder endpoint.
+// Flush invokes flush on the Binder endpoint and processes its reply.
 //
-// Example: call Flush on the IAudioTrack service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioTrackProxy) Flush(
 	ctx context.Context,
 ) (_err error) {
@@ -391,9 +391,9 @@ func (p *AudioTrackProxy) Flush(
 	return nil
 }
 
-// Pause calls pause on the remote Binder endpoint.
+// Pause invokes pause on the Binder endpoint and processes its reply.
 //
-// Example: call Pause on the IAudioTrack service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioTrackProxy) Pause(
 	ctx context.Context,
 ) (_err error) {
@@ -462,9 +462,9 @@ func (p *AudioTrackProxy) Pause(
 	return nil
 }
 
-// AttachAuxEffect calls attachAuxEffect on the remote Binder endpoint.
+// AttachAuxEffect invokes attachAuxEffect on the Binder endpoint and processes its reply.
 //
-// Example: call AttachAuxEffect on the IAudioTrack service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioTrackProxy) AttachAuxEffect(
 	ctx context.Context,
 	effectId int32,
@@ -542,9 +542,9 @@ func (p *AudioTrackProxy) AttachAuxEffect(
 	return _result, nil
 }
 
-// SetParameters calls setParameters on the remote Binder endpoint.
+// SetParameters invokes setParameters on the Binder endpoint and processes its reply.
 //
-// Example: call SetParameters on the IAudioTrack service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioTrackProxy) SetParameters(
 	ctx context.Context,
 	keyValuePairs string,
@@ -622,9 +622,9 @@ func (p *AudioTrackProxy) SetParameters(
 	return _result, nil
 }
 
-// SelectPresentation calls selectPresentation on the remote Binder endpoint.
+// SelectPresentation invokes selectPresentation on the Binder endpoint and processes its reply.
 //
-// Example: call SelectPresentation on the IAudioTrack service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioTrackProxy) SelectPresentation(
 	ctx context.Context,
 	presentationId int32,
@@ -706,9 +706,9 @@ func (p *AudioTrackProxy) SelectPresentation(
 	return _result, nil
 }
 
-// GetTimestamp calls getTimestamp on the remote Binder endpoint.
+// GetTimestamp invokes getTimestamp on the Binder endpoint and processes its reply.
 //
-// Example: call GetTimestamp on the IAudioTrack service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioTrackProxy) GetTimestamp(
 	ctx context.Context,
 ) (_result int32, _outTimestamp AudioTimestampInternal, _err error) {
@@ -813,9 +813,9 @@ func (p *AudioTrackProxy) GetTimestamp(
 	return _result, _outTimestamp, nil
 }
 
-// Signal calls signal on the remote Binder endpoint.
+// Signal invokes signal on the Binder endpoint and processes its reply.
 //
-// Example: call Signal on the IAudioTrack service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioTrackProxy) Signal(
 	ctx context.Context,
 ) (_err error) {
@@ -884,9 +884,9 @@ func (p *AudioTrackProxy) Signal(
 	return nil
 }
 
-// ApplyVolumeShaper calls applyVolumeShaper on the remote Binder endpoint.
+// ApplyVolumeShaper invokes applyVolumeShaper on the Binder endpoint and processes its reply.
 //
-// Example: call ApplyVolumeShaper on the IAudioTrack service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioTrackProxy) ApplyVolumeShaper(
 	ctx context.Context,
 	configuration VolumeShaperConfiguration,
@@ -980,9 +980,9 @@ func (p *AudioTrackProxy) ApplyVolumeShaper(
 	return _result, nil
 }
 
-// GetVolumeShaperState calls getVolumeShaperState on the remote Binder endpoint.
+// GetVolumeShaperState invokes getVolumeShaperState on the Binder endpoint and processes its reply.
 //
-// Example: call GetVolumeShaperState on the IAudioTrack service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioTrackProxy) GetVolumeShaperState(
 	ctx context.Context,
 	id int32,
@@ -1065,9 +1065,9 @@ func (p *AudioTrackProxy) GetVolumeShaperState(
 	return _result, nil
 }
 
-// GetDualMonoMode calls getDualMonoMode on the remote Binder endpoint.
+// GetDualMonoMode invokes getDualMonoMode on the Binder endpoint and processes its reply.
 //
-// Example: call GetDualMonoMode on the IAudioTrack service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioTrackProxy) GetDualMonoMode(
 	ctx context.Context,
 ) (_result common.AudioDualMonoMode, _err error) {
@@ -1142,9 +1142,9 @@ func (p *AudioTrackProxy) GetDualMonoMode(
 	return _result, nil
 }
 
-// SetDualMonoMode calls setDualMonoMode on the remote Binder endpoint.
+// SetDualMonoMode invokes setDualMonoMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetDualMonoMode on the IAudioTrack service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioTrackProxy) SetDualMonoMode(
 	ctx context.Context,
 	mode common.AudioDualMonoMode,
@@ -1217,9 +1217,9 @@ func (p *AudioTrackProxy) SetDualMonoMode(
 	return nil
 }
 
-// GetAudioDescriptionMixLevel calls getAudioDescriptionMixLevel on the remote Binder endpoint.
+// GetAudioDescriptionMixLevel invokes getAudioDescriptionMixLevel on the Binder endpoint and processes its reply.
 //
-// Example: call GetAudioDescriptionMixLevel on the IAudioTrack service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioTrackProxy) GetAudioDescriptionMixLevel(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -1293,9 +1293,9 @@ func (p *AudioTrackProxy) GetAudioDescriptionMixLevel(
 	return _result, nil
 }
 
-// SetAudioDescriptionMixLevel calls setAudioDescriptionMixLevel on the remote Binder endpoint.
+// SetAudioDescriptionMixLevel invokes setAudioDescriptionMixLevel on the Binder endpoint and processes its reply.
 //
-// Example: call SetAudioDescriptionMixLevel on the IAudioTrack service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioTrackProxy) SetAudioDescriptionMixLevel(
 	ctx context.Context,
 	leveldB float32,
@@ -1368,9 +1368,9 @@ func (p *AudioTrackProxy) SetAudioDescriptionMixLevel(
 	return nil
 }
 
-// GetPlaybackRateParameters calls getPlaybackRateParameters on the remote Binder endpoint.
+// GetPlaybackRateParameters invokes getPlaybackRateParameters on the Binder endpoint and processes its reply.
 //
-// Example: call GetPlaybackRateParameters on the IAudioTrack service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioTrackProxy) GetPlaybackRateParameters(
 	ctx context.Context,
 ) (_result common.AudioPlaybackRate, _err error) {
@@ -1449,9 +1449,9 @@ func (p *AudioTrackProxy) GetPlaybackRateParameters(
 	return _result, nil
 }
 
-// SetPlaybackRateParameters calls setPlaybackRateParameters on the remote Binder endpoint.
+// SetPlaybackRateParameters invokes setPlaybackRateParameters on the Binder endpoint and processes its reply.
 //
-// Example: call SetPlaybackRateParameters on the IAudioTrack service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioTrackProxy) SetPlaybackRateParameters(
 	ctx context.Context,
 	playbackRate common.AudioPlaybackRate,

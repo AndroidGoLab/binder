@@ -42,9 +42,9 @@ func (p *SplitSelectListenerProxy) AsBinder() binder.IBinder {
 
 var _ ISplitSelectListener = (*SplitSelectListenerProxy)(nil)
 
-// OnRequestSplitSelect calls onRequestSplitSelect on the remote Binder endpoint.
+// OnRequestSplitSelect invokes onRequestSplitSelect on the Binder endpoint and processes its reply.
 //
-// Example: call OnRequestSplitSelect on the ISplitSelectListener service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SplitSelectListenerProxy) OnRequestSplitSelect(
 	ctx context.Context,
 	taskInfo app.ActivityManagerRunningTaskInfo,

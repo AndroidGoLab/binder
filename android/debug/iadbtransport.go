@@ -40,9 +40,9 @@ func (p *AdbTransportProxy) AsBinder() binder.IBinder {
 
 var _ IAdbTransport = (*AdbTransportProxy)(nil)
 
-// OnAdbEnabled calls onAdbEnabled on the remote Binder endpoint.
+// OnAdbEnabled invokes onAdbEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call OnAdbEnabled on the IAdbTransport service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AdbTransportProxy) OnAdbEnabled(
 	ctx context.Context,
 	enabled bool,

@@ -43,9 +43,9 @@ func (p *NetworkServiceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ INetworkServiceCallback = (*NetworkServiceCallbackProxy)(nil)
 
-// OnRequestNetworkRegistrationInfoComplete calls onRequestNetworkRegistrationInfoComplete on the remote Binder endpoint.
+// OnRequestNetworkRegistrationInfoComplete invokes onRequestNetworkRegistrationInfoComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestNetworkRegistrationInfoComplete on the INetworkServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkServiceCallbackProxy) OnRequestNetworkRegistrationInfoComplete(
 	ctx context.Context,
 	result int32,
@@ -117,9 +117,9 @@ func (p *NetworkServiceCallbackProxy) OnRequestNetworkRegistrationInfoComplete(
 	return _err
 }
 
-// OnNetworkStateChanged calls onNetworkStateChanged on the remote Binder endpoint.
+// OnNetworkStateChanged invokes onNetworkStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnNetworkStateChanged on the INetworkServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkServiceCallbackProxy) OnNetworkStateChanged(
 	ctx context.Context,
 ) (_err error) {

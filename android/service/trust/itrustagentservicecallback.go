@@ -68,9 +68,9 @@ func (p *TrustAgentServiceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITrustAgentServiceCallback = (*TrustAgentServiceCallbackProxy)(nil)
 
-// GrantTrust calls grantTrust on the remote Binder endpoint.
+// GrantTrust invokes grantTrust on the Binder endpoint without a service reply.
 //
-// Example: call GrantTrust on the ITrustAgentServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustAgentServiceCallbackProxy) GrantTrust(
 	ctx context.Context,
 	message string,
@@ -150,9 +150,9 @@ func (p *TrustAgentServiceCallbackProxy) GrantTrust(
 	return _err
 }
 
-// RevokeTrust calls revokeTrust on the remote Binder endpoint.
+// RevokeTrust invokes revokeTrust on the Binder endpoint without a service reply.
 //
-// Example: call RevokeTrust on the ITrustAgentServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustAgentServiceCallbackProxy) RevokeTrust(
 	ctx context.Context,
 ) (_err error) {
@@ -210,9 +210,9 @@ func (p *TrustAgentServiceCallbackProxy) RevokeTrust(
 	return _err
 }
 
-// LockUser calls lockUser on the remote Binder endpoint.
+// LockUser invokes lockUser on the Binder endpoint without a service reply.
 //
-// Example: call LockUser on the ITrustAgentServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustAgentServiceCallbackProxy) LockUser(
 	ctx context.Context,
 ) (_err error) {
@@ -270,9 +270,9 @@ func (p *TrustAgentServiceCallbackProxy) LockUser(
 	return _err
 }
 
-// SetManagingTrust calls setManagingTrust on the remote Binder endpoint.
+// SetManagingTrust invokes setManagingTrust on the Binder endpoint without a service reply.
 //
-// Example: call SetManagingTrust on the ITrustAgentServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustAgentServiceCallbackProxy) SetManagingTrust(
 	ctx context.Context,
 	managingTrust bool,
@@ -334,9 +334,9 @@ func (p *TrustAgentServiceCallbackProxy) SetManagingTrust(
 	return _err
 }
 
-// OnConfigureCompleted calls onConfigureCompleted on the remote Binder endpoint.
+// OnConfigureCompleted invokes onConfigureCompleted on the Binder endpoint without a service reply.
 //
-// Example: call OnConfigureCompleted on the ITrustAgentServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustAgentServiceCallbackProxy) OnConfigureCompleted(
 	ctx context.Context,
 	result bool,
@@ -406,9 +406,9 @@ func (p *TrustAgentServiceCallbackProxy) OnConfigureCompleted(
 	return _err
 }
 
-// AddEscrowToken calls addEscrowToken on the remote Binder endpoint.
+// AddEscrowToken invokes addEscrowToken on the Binder endpoint without a service reply.
 //
-// Example: call AddEscrowToken on the ITrustAgentServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustAgentServiceCallbackProxy) AddEscrowToken(
 	ctx context.Context,
 	token []byte,
@@ -474,9 +474,9 @@ func (p *TrustAgentServiceCallbackProxy) AddEscrowToken(
 	return _err
 }
 
-// IsEscrowTokenActive calls isEscrowTokenActive on the remote Binder endpoint.
+// IsEscrowTokenActive invokes isEscrowTokenActive on the Binder endpoint without a service reply.
 //
-// Example: call IsEscrowTokenActive on the ITrustAgentServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustAgentServiceCallbackProxy) IsEscrowTokenActive(
 	ctx context.Context,
 	handle int64,
@@ -542,9 +542,9 @@ func (p *TrustAgentServiceCallbackProxy) IsEscrowTokenActive(
 	return _err
 }
 
-// RemoveEscrowToken calls removeEscrowToken on the remote Binder endpoint.
+// RemoveEscrowToken invokes removeEscrowToken on the Binder endpoint without a service reply.
 //
-// Example: call RemoveEscrowToken on the ITrustAgentServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustAgentServiceCallbackProxy) RemoveEscrowToken(
 	ctx context.Context,
 	handle int64,
@@ -610,9 +610,9 @@ func (p *TrustAgentServiceCallbackProxy) RemoveEscrowToken(
 	return _err
 }
 
-// UnlockUserWithToken calls unlockUserWithToken on the remote Binder endpoint.
+// UnlockUserWithToken invokes unlockUserWithToken on the Binder endpoint without a service reply.
 //
-// Example: call UnlockUserWithToken on the ITrustAgentServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustAgentServiceCallbackProxy) UnlockUserWithToken(
 	ctx context.Context,
 	handle int64,
@@ -682,9 +682,9 @@ func (p *TrustAgentServiceCallbackProxy) UnlockUserWithToken(
 	return _err
 }
 
-// ShowKeyguardErrorMessage calls showKeyguardErrorMessage on the remote Binder endpoint.
+// ShowKeyguardErrorMessage invokes showKeyguardErrorMessage on the Binder endpoint without a service reply.
 //
-// Example: call ShowKeyguardErrorMessage on the ITrustAgentServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustAgentServiceCallbackProxy) ShowKeyguardErrorMessage(
 	ctx context.Context,
 	message string,

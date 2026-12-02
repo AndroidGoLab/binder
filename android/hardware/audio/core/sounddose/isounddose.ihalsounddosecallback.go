@@ -44,9 +44,9 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISoundDoseIHalSoundDoseCallback = (*SoundDoseIHalSoundDoseCallbackProxy)(nil)
 
-// OnMomentaryExposureWarning calls onMomentaryExposureWarning on the remote Binder endpoint.
+// OnMomentaryExposureWarning invokes onMomentaryExposureWarning on the Binder endpoint without a service reply.
 //
-// Example: call OnMomentaryExposureWarning on the ISoundDoseIHalSoundDoseCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundDoseIHalSoundDoseCallbackProxy) OnMomentaryExposureWarning(
 	ctx context.Context,
 	currentDbA float32,
@@ -118,9 +118,9 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnMomentaryExposureWarning(
 	return _err
 }
 
-// OnNewMelValues calls onNewMelValues on the remote Binder endpoint.
+// OnNewMelValues invokes onNewMelValues on the Binder endpoint without a service reply.
 //
-// Example: call OnNewMelValues on the ISoundDoseIHalSoundDoseCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundDoseIHalSoundDoseCallbackProxy) OnNewMelValues(
 	ctx context.Context,
 	melRecord ISoundDoseIHalSoundDoseCallbackMelRecord,

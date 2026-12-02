@@ -43,9 +43,9 @@ func (p *LightsProxy) AsBinder() binder.IBinder {
 
 var _ ILights = (*LightsProxy)(nil)
 
-// SetLightState calls setLightState on the remote Binder endpoint.
+// SetLightState invokes setLightState on the Binder endpoint and processes its reply.
 //
-// Example: call SetLightState on the ILights service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LightsProxy) SetLightState(
 	ctx context.Context,
 	id int32,
@@ -128,9 +128,9 @@ func (p *LightsProxy) SetLightState(
 	return nil
 }
 
-// GetLights calls getLights on the remote Binder endpoint.
+// GetLights invokes getLights on the Binder endpoint and processes its reply.
 //
-// Example: call GetLights on the ILights service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LightsProxy) GetLights(
 	ctx context.Context,
 ) (_result []HwLight, _err error) {

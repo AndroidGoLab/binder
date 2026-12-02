@@ -53,9 +53,9 @@ func (p *HalAdapterVendorExtensionProxy) AsBinder() binder.IBinder {
 
 var _ IHalAdapterVendorExtension = (*HalAdapterVendorExtensionProxy)(nil)
 
-// ParseVendorParameterIds calls parseVendorParameterIds on the remote Binder endpoint.
+// ParseVendorParameterIds invokes parseVendorParameterIds on the Binder endpoint and processes its reply.
 //
-// Example: call ParseVendorParameterIds on the IHalAdapterVendorExtension service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HalAdapterVendorExtensionProxy) ParseVendorParameterIds(
 	ctx context.Context,
 	scope IHalAdapterVendorExtensionParameterScope,
@@ -150,9 +150,9 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameterIds(
 	return _result, nil
 }
 
-// ParseVendorParameters calls parseVendorParameters on the remote Binder endpoint.
+// ParseVendorParameters invokes parseVendorParameters on the Binder endpoint and processes its reply.
 //
-// Example: call ParseVendorParameters on the IHalAdapterVendorExtension service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 	ctx context.Context,
 	scope IHalAdapterVendorExtensionParameterScope,
@@ -326,9 +326,9 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 	return _outSyncParameters, _outAsyncParameters, nil
 }
 
-// ParseBluetoothA2dpReconfigureOffload calls parseBluetoothA2dpReconfigureOffload on the remote Binder endpoint.
+// ParseBluetoothA2dpReconfigureOffload invokes parseBluetoothA2dpReconfigureOffload on the Binder endpoint and processes its reply.
 //
-// Example: call ParseBluetoothA2dpReconfigureOffload on the IHalAdapterVendorExtension service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HalAdapterVendorExtensionProxy) ParseBluetoothA2dpReconfigureOffload(
 	ctx context.Context,
 	rawValue string,
@@ -424,9 +424,9 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothA2dpReconfigureOffload(
 	return _result, nil
 }
 
-// ParseBluetoothLeReconfigureOffload calls parseBluetoothLeReconfigureOffload on the remote Binder endpoint.
+// ParseBluetoothLeReconfigureOffload invokes parseBluetoothLeReconfigureOffload on the Binder endpoint and processes its reply.
 //
-// Example: call ParseBluetoothLeReconfigureOffload on the IHalAdapterVendorExtension service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HalAdapterVendorExtensionProxy) ParseBluetoothLeReconfigureOffload(
 	ctx context.Context,
 	rawValue string,
@@ -522,9 +522,9 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothLeReconfigureOffload(
 	return _result, nil
 }
 
-// ProcessVendorParameters calls processVendorParameters on the remote Binder endpoint.
+// ProcessVendorParameters invokes processVendorParameters on the Binder endpoint and processes its reply.
 //
-// Example: call ProcessVendorParameters on the IHalAdapterVendorExtension service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HalAdapterVendorExtensionProxy) ProcessVendorParameters(
 	ctx context.Context,
 	scope IHalAdapterVendorExtensionParameterScope,

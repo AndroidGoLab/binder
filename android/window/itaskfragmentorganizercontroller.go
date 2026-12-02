@@ -59,9 +59,9 @@ func (p *TaskFragmentOrganizerControllerProxy) AsBinder() binder.IBinder {
 
 var _ ITaskFragmentOrganizerController = (*TaskFragmentOrganizerControllerProxy)(nil)
 
-// RegisterOrganizer calls registerOrganizer on the remote Binder endpoint.
+// RegisterOrganizer invokes registerOrganizer on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterOrganizer on the ITaskFragmentOrganizerController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TaskFragmentOrganizerControllerProxy) RegisterOrganizer(
 	ctx context.Context,
 	organizer ITaskFragmentOrganizer,
@@ -150,9 +150,9 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterOrganizer(
 	return nil
 }
 
-// UnregisterOrganizer calls unregisterOrganizer on the remote Binder endpoint.
+// UnregisterOrganizer invokes unregisterOrganizer on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterOrganizer on the ITaskFragmentOrganizerController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TaskFragmentOrganizerControllerProxy) UnregisterOrganizer(
 	ctx context.Context,
 	organizer ITaskFragmentOrganizer,
@@ -237,9 +237,9 @@ func (p *TaskFragmentOrganizerControllerProxy) UnregisterOrganizer(
 	return nil
 }
 
-// RegisterRemoteAnimations calls registerRemoteAnimations on the remote Binder endpoint.
+// RegisterRemoteAnimations invokes registerRemoteAnimations on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterRemoteAnimations on the ITaskFragmentOrganizerController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TaskFragmentOrganizerControllerProxy) RegisterRemoteAnimations(
 	ctx context.Context,
 	organizer ITaskFragmentOrganizer,
@@ -334,9 +334,9 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterRemoteAnimations(
 	return nil
 }
 
-// UnregisterRemoteAnimations calls unregisterRemoteAnimations on the remote Binder endpoint.
+// UnregisterRemoteAnimations invokes unregisterRemoteAnimations on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterRemoteAnimations on the ITaskFragmentOrganizerController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TaskFragmentOrganizerControllerProxy) UnregisterRemoteAnimations(
 	ctx context.Context,
 	organizer ITaskFragmentOrganizer,
@@ -421,9 +421,9 @@ func (p *TaskFragmentOrganizerControllerProxy) UnregisterRemoteAnimations(
 	return nil
 }
 
-// IsActivityEmbedded calls isActivityEmbedded on the remote Binder endpoint.
+// IsActivityEmbedded invokes isActivityEmbedded on the Binder endpoint and processes its reply.
 //
-// Example: call IsActivityEmbedded on the ITaskFragmentOrganizerController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TaskFragmentOrganizerControllerProxy) IsActivityEmbedded(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -513,9 +513,9 @@ func (p *TaskFragmentOrganizerControllerProxy) IsActivityEmbedded(
 	return _result, nil
 }
 
-// OnTransactionHandled calls onTransactionHandled on the remote Binder endpoint.
+// OnTransactionHandled invokes onTransactionHandled on the Binder endpoint and processes its reply.
 //
-// Example: call OnTransactionHandled on the ITaskFragmentOrganizerController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TaskFragmentOrganizerControllerProxy) OnTransactionHandled(
 	ctx context.Context,
 	transactionToken binder.IBinder,
@@ -618,9 +618,9 @@ func (p *TaskFragmentOrganizerControllerProxy) OnTransactionHandled(
 	return nil
 }
 
-// ApplyTransaction calls applyTransaction on the remote Binder endpoint.
+// ApplyTransaction invokes applyTransaction on the Binder endpoint and processes its reply.
 //
-// Example: call ApplyTransaction on the ITaskFragmentOrganizerController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TaskFragmentOrganizerControllerProxy) ApplyTransaction(
 	ctx context.Context,
 	wct WindowContainerTransaction,

@@ -46,9 +46,9 @@ func (p *BiometricContextListenerProxy) AsBinder() binder.IBinder {
 
 var _ IBiometricContextListener = (*BiometricContextListenerProxy)(nil)
 
-// OnFoldChanged calls onFoldChanged on the remote Binder endpoint.
+// OnFoldChanged invokes onFoldChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnFoldChanged on the IBiometricContextListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricContextListenerProxy) OnFoldChanged(
 	ctx context.Context,
 	FoldState IBiometricContextListenerFoldState,
@@ -110,9 +110,9 @@ func (p *BiometricContextListenerProxy) OnFoldChanged(
 	return _err
 }
 
-// OnDisplayStateChanged calls onDisplayStateChanged on the remote Binder endpoint.
+// OnDisplayStateChanged invokes onDisplayStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnDisplayStateChanged on the IBiometricContextListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricContextListenerProxy) OnDisplayStateChanged(
 	ctx context.Context,
 	displayState int32,
@@ -174,9 +174,9 @@ func (p *BiometricContextListenerProxy) OnDisplayStateChanged(
 	return _err
 }
 
-// OnHardwareIgnoreTouchesChanged calls onHardwareIgnoreTouchesChanged on the remote Binder endpoint.
+// OnHardwareIgnoreTouchesChanged invokes onHardwareIgnoreTouchesChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnHardwareIgnoreTouchesChanged on the IBiometricContextListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricContextListenerProxy) OnHardwareIgnoreTouchesChanged(
 	ctx context.Context,
 	shouldIgnore bool,

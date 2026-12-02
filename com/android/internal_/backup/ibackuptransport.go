@@ -123,9 +123,9 @@ func (p *BackupTransportProxy) AsBinder() binder.IBinder {
 
 var _ IBackupTransport = (*BackupTransportProxy)(nil)
 
-// Name calls name on the remote Binder endpoint.
+// Name invokes name on the Binder endpoint without a service reply.
 //
-// Example: call Name on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) Name(
 	ctx context.Context,
 	result infra.AndroidFuture,
@@ -193,9 +193,9 @@ func (p *BackupTransportProxy) Name(
 	return _err
 }
 
-// ConfigurationIntent calls configurationIntent on the remote Binder endpoint.
+// ConfigurationIntent invokes configurationIntent on the Binder endpoint without a service reply.
 //
-// Example: call ConfigurationIntent on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) ConfigurationIntent(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -263,9 +263,9 @@ func (p *BackupTransportProxy) ConfigurationIntent(
 	return _err
 }
 
-// CurrentDestinationString calls currentDestinationString on the remote Binder endpoint.
+// CurrentDestinationString invokes currentDestinationString on the Binder endpoint without a service reply.
 //
-// Example: call CurrentDestinationString on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) CurrentDestinationString(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -333,9 +333,9 @@ func (p *BackupTransportProxy) CurrentDestinationString(
 	return _err
 }
 
-// DataManagementIntent calls dataManagementIntent on the remote Binder endpoint.
+// DataManagementIntent invokes dataManagementIntent on the Binder endpoint without a service reply.
 //
-// Example: call DataManagementIntent on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) DataManagementIntent(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -403,9 +403,9 @@ func (p *BackupTransportProxy) DataManagementIntent(
 	return _err
 }
 
-// DataManagementIntentLabel calls dataManagementIntentLabel on the remote Binder endpoint.
+// DataManagementIntentLabel invokes dataManagementIntentLabel on the Binder endpoint without a service reply.
 //
-// Example: call DataManagementIntentLabel on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) DataManagementIntentLabel(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -473,9 +473,9 @@ func (p *BackupTransportProxy) DataManagementIntentLabel(
 	return _err
 }
 
-// TransportDirName calls transportDirName on the remote Binder endpoint.
+// TransportDirName invokes transportDirName on the Binder endpoint without a service reply.
 //
-// Example: call TransportDirName on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) TransportDirName(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -543,9 +543,9 @@ func (p *BackupTransportProxy) TransportDirName(
 	return _err
 }
 
-// RequestBackupTime calls requestBackupTime on the remote Binder endpoint.
+// RequestBackupTime invokes requestBackupTime on the Binder endpoint without a service reply.
 //
-// Example: call RequestBackupTime on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) RequestBackupTime(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -613,9 +613,9 @@ func (p *BackupTransportProxy) RequestBackupTime(
 	return _err
 }
 
-// InitializeDevice calls initializeDevice on the remote Binder endpoint.
+// InitializeDevice invokes initializeDevice on the Binder endpoint without a service reply.
 //
-// Example: call InitializeDevice on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) InitializeDevice(
 	ctx context.Context,
 	callback ITransportStatusCallback,
@@ -681,9 +681,9 @@ func (p *BackupTransportProxy) InitializeDevice(
 	return _err
 }
 
-// PerformBackup calls performBackup on the remote Binder endpoint.
+// PerformBackup invokes performBackup on the Binder endpoint without a service reply.
 //
-// Example: call PerformBackup on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) PerformBackup(
 	ctx context.Context,
 	packageInfo pm.PackageInfo,
@@ -767,9 +767,9 @@ func (p *BackupTransportProxy) PerformBackup(
 	return _err
 }
 
-// ClearBackupData calls clearBackupData on the remote Binder endpoint.
+// ClearBackupData invokes clearBackupData on the Binder endpoint without a service reply.
 //
-// Example: call ClearBackupData on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) ClearBackupData(
 	ctx context.Context,
 	packageInfo pm.PackageInfo,
@@ -845,9 +845,9 @@ func (p *BackupTransportProxy) ClearBackupData(
 	return _err
 }
 
-// FinishBackup calls finishBackup on the remote Binder endpoint.
+// FinishBackup invokes finishBackup on the Binder endpoint without a service reply.
 //
-// Example: call FinishBackup on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) FinishBackup(
 	ctx context.Context,
 	callback ITransportStatusCallback,
@@ -913,9 +913,9 @@ func (p *BackupTransportProxy) FinishBackup(
 	return _err
 }
 
-// GetAvailableRestoreSets calls getAvailableRestoreSets on the remote Binder endpoint.
+// GetAvailableRestoreSets invokes getAvailableRestoreSets on the Binder endpoint without a service reply.
 //
-// Example: call GetAvailableRestoreSets on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) GetAvailableRestoreSets(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -983,9 +983,9 @@ func (p *BackupTransportProxy) GetAvailableRestoreSets(
 	return _err
 }
 
-// GetCurrentRestoreSet calls getCurrentRestoreSet on the remote Binder endpoint.
+// GetCurrentRestoreSet invokes getCurrentRestoreSet on the Binder endpoint without a service reply.
 //
-// Example: call GetCurrentRestoreSet on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) GetCurrentRestoreSet(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -1053,9 +1053,9 @@ func (p *BackupTransportProxy) GetCurrentRestoreSet(
 	return _err
 }
 
-// StartRestore calls startRestore on the remote Binder endpoint.
+// StartRestore invokes startRestore on the Binder endpoint without a service reply.
 //
-// Example: call StartRestore on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) StartRestore(
 	ctx context.Context,
 	token int64,
@@ -1149,9 +1149,9 @@ func (p *BackupTransportProxy) StartRestore(
 	return _err
 }
 
-// NextRestorePackage calls nextRestorePackage on the remote Binder endpoint.
+// NextRestorePackage invokes nextRestorePackage on the Binder endpoint without a service reply.
 //
-// Example: call NextRestorePackage on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) NextRestorePackage(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -1219,9 +1219,9 @@ func (p *BackupTransportProxy) NextRestorePackage(
 	return _err
 }
 
-// GetRestoreData calls getRestoreData on the remote Binder endpoint.
+// GetRestoreData invokes getRestoreData on the Binder endpoint without a service reply.
 //
-// Example: call GetRestoreData on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) GetRestoreData(
 	ctx context.Context,
 	outFd int32,
@@ -1291,9 +1291,9 @@ func (p *BackupTransportProxy) GetRestoreData(
 	return _err
 }
 
-// FinishRestore calls finishRestore on the remote Binder endpoint.
+// FinishRestore invokes finishRestore on the Binder endpoint without a service reply.
 //
-// Example: call FinishRestore on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) FinishRestore(
 	ctx context.Context,
 	callback ITransportStatusCallback,
@@ -1359,9 +1359,9 @@ func (p *BackupTransportProxy) FinishRestore(
 	return _err
 }
 
-// RequestFullBackupTime calls requestFullBackupTime on the remote Binder endpoint.
+// RequestFullBackupTime invokes requestFullBackupTime on the Binder endpoint without a service reply.
 //
-// Example: call RequestFullBackupTime on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) RequestFullBackupTime(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -1429,9 +1429,9 @@ func (p *BackupTransportProxy) RequestFullBackupTime(
 	return _err
 }
 
-// PerformFullBackup calls performFullBackup on the remote Binder endpoint.
+// PerformFullBackup invokes performFullBackup on the Binder endpoint without a service reply.
 //
-// Example: call PerformFullBackup on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) PerformFullBackup(
 	ctx context.Context,
 	targetPackage pm.PackageInfo,
@@ -1515,9 +1515,9 @@ func (p *BackupTransportProxy) PerformFullBackup(
 	return _err
 }
 
-// CheckFullBackupSize calls checkFullBackupSize on the remote Binder endpoint.
+// CheckFullBackupSize invokes checkFullBackupSize on the Binder endpoint without a service reply.
 //
-// Example: call CheckFullBackupSize on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) CheckFullBackupSize(
 	ctx context.Context,
 	size int64,
@@ -1587,9 +1587,9 @@ func (p *BackupTransportProxy) CheckFullBackupSize(
 	return _err
 }
 
-// SendBackupData calls sendBackupData on the remote Binder endpoint.
+// SendBackupData invokes sendBackupData on the Binder endpoint without a service reply.
 //
-// Example: call SendBackupData on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) SendBackupData(
 	ctx context.Context,
 	numBytes int32,
@@ -1659,9 +1659,9 @@ func (p *BackupTransportProxy) SendBackupData(
 	return _err
 }
 
-// CancelFullBackup calls cancelFullBackup on the remote Binder endpoint.
+// CancelFullBackup invokes cancelFullBackup on the Binder endpoint without a service reply.
 //
-// Example: call CancelFullBackup on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) CancelFullBackup(
 	ctx context.Context,
 	callback ITransportStatusCallback,
@@ -1727,9 +1727,9 @@ func (p *BackupTransportProxy) CancelFullBackup(
 	return _err
 }
 
-// IsAppEligibleForBackup calls isAppEligibleForBackup on the remote Binder endpoint.
+// IsAppEligibleForBackup invokes isAppEligibleForBackup on the Binder endpoint without a service reply.
 //
-// Example: call IsAppEligibleForBackup on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) IsAppEligibleForBackup(
 	ctx context.Context,
 	targetPackage pm.PackageInfo,
@@ -1811,9 +1811,9 @@ func (p *BackupTransportProxy) IsAppEligibleForBackup(
 	return _err
 }
 
-// GetBackupQuota calls getBackupQuota on the remote Binder endpoint.
+// GetBackupQuota invokes getBackupQuota on the Binder endpoint without a service reply.
 //
-// Example: call GetBackupQuota on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) GetBackupQuota(
 	ctx context.Context,
 	packageName string,
@@ -1889,9 +1889,9 @@ func (p *BackupTransportProxy) GetBackupQuota(
 	return _err
 }
 
-// GetNextFullRestoreDataChunk calls getNextFullRestoreDataChunk on the remote Binder endpoint.
+// GetNextFullRestoreDataChunk invokes getNextFullRestoreDataChunk on the Binder endpoint without a service reply.
 //
-// Example: call GetNextFullRestoreDataChunk on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) GetNextFullRestoreDataChunk(
 	ctx context.Context,
 	socket int32,
@@ -1961,9 +1961,9 @@ func (p *BackupTransportProxy) GetNextFullRestoreDataChunk(
 	return _err
 }
 
-// AbortFullRestore calls abortFullRestore on the remote Binder endpoint.
+// AbortFullRestore invokes abortFullRestore on the Binder endpoint without a service reply.
 //
-// Example: call AbortFullRestore on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) AbortFullRestore(
 	ctx context.Context,
 	callback ITransportStatusCallback,
@@ -2029,9 +2029,9 @@ func (p *BackupTransportProxy) AbortFullRestore(
 	return _err
 }
 
-// GetTransportFlags calls getTransportFlags on the remote Binder endpoint.
+// GetTransportFlags invokes getTransportFlags on the Binder endpoint without a service reply.
 //
-// Example: call GetTransportFlags on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) GetTransportFlags(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,
@@ -2099,9 +2099,9 @@ func (p *BackupTransportProxy) GetTransportFlags(
 	return _err
 }
 
-// GetBackupManagerMonitor calls getBackupManagerMonitor on the remote Binder endpoint.
+// GetBackupManagerMonitor invokes getBackupManagerMonitor on the Binder endpoint without a service reply.
 //
-// Example: call GetBackupManagerMonitor on the IBackupTransport service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupTransportProxy) GetBackupManagerMonitor(
 	ctx context.Context,
 	resultFuture infra.AndroidFuture,

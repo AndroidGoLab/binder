@@ -40,9 +40,9 @@ func (p *RotationResolverServiceProxy) AsBinder() binder.IBinder {
 
 var _ IRotationResolverService = (*RotationResolverServiceProxy)(nil)
 
-// ResolveRotation calls resolveRotation on the remote Binder endpoint.
+// ResolveRotation invokes resolveRotation on the Binder endpoint without a service reply.
 //
-// Example: call ResolveRotation on the IRotationResolverService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RotationResolverServiceProxy) ResolveRotation(
 	ctx context.Context,
 	callback IRotationResolverCallback,

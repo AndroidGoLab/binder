@@ -80,9 +80,9 @@ func (p *AccountAuthenticatorProxy) AsBinder() binder.IBinder {
 
 var _ IAccountAuthenticator = (*AccountAuthenticatorProxy)(nil)
 
-// AddAccount calls addAccount on the remote Binder endpoint.
+// AddAccount invokes addAccount on the Binder endpoint without a service reply.
 //
-// Example: call AddAccount on the IAccountAuthenticator service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccountAuthenticatorProxy) AddAccount(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -184,9 +184,9 @@ func (p *AccountAuthenticatorProxy) AddAccount(
 	return _err
 }
 
-// ConfirmCredentials calls confirmCredentials on the remote Binder endpoint.
+// ConfirmCredentials invokes confirmCredentials on the Binder endpoint without a service reply.
 //
-// Example: call ConfirmCredentials on the IAccountAuthenticator service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccountAuthenticatorProxy) ConfirmCredentials(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -272,9 +272,9 @@ func (p *AccountAuthenticatorProxy) ConfirmCredentials(
 	return _err
 }
 
-// GetAuthToken calls getAuthToken on the remote Binder endpoint.
+// GetAuthToken invokes getAuthToken on the Binder endpoint without a service reply.
 //
-// Example: call GetAuthToken on the IAccountAuthenticator service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccountAuthenticatorProxy) GetAuthToken(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -364,9 +364,9 @@ func (p *AccountAuthenticatorProxy) GetAuthToken(
 	return _err
 }
 
-// GetAuthTokenLabel calls getAuthTokenLabel on the remote Binder endpoint.
+// GetAuthTokenLabel invokes getAuthTokenLabel on the Binder endpoint without a service reply.
 //
-// Example: call GetAuthTokenLabel on the IAccountAuthenticator service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccountAuthenticatorProxy) GetAuthTokenLabel(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -436,9 +436,9 @@ func (p *AccountAuthenticatorProxy) GetAuthTokenLabel(
 	return _err
 }
 
-// UpdateCredentials calls updateCredentials on the remote Binder endpoint.
+// UpdateCredentials invokes updateCredentials on the Binder endpoint without a service reply.
 //
-// Example: call UpdateCredentials on the IAccountAuthenticator service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccountAuthenticatorProxy) UpdateCredentials(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -528,9 +528,9 @@ func (p *AccountAuthenticatorProxy) UpdateCredentials(
 	return _err
 }
 
-// EditProperties calls editProperties on the remote Binder endpoint.
+// EditProperties invokes editProperties on the Binder endpoint without a service reply.
 //
-// Example: call EditProperties on the IAccountAuthenticator service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccountAuthenticatorProxy) EditProperties(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -600,9 +600,9 @@ func (p *AccountAuthenticatorProxy) EditProperties(
 	return _err
 }
 
-// HasFeatures calls hasFeatures on the remote Binder endpoint.
+// HasFeatures invokes hasFeatures on the Binder endpoint without a service reply.
 //
-// Example: call HasFeatures on the IAccountAuthenticator service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccountAuthenticatorProxy) HasFeatures(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -696,9 +696,9 @@ func (p *AccountAuthenticatorProxy) HasFeatures(
 	return _err
 }
 
-// GetAccountRemovalAllowed calls getAccountRemovalAllowed on the remote Binder endpoint.
+// GetAccountRemovalAllowed invokes getAccountRemovalAllowed on the Binder endpoint without a service reply.
 //
-// Example: call GetAccountRemovalAllowed on the IAccountAuthenticator service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccountAuthenticatorProxy) GetAccountRemovalAllowed(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -774,9 +774,9 @@ func (p *AccountAuthenticatorProxy) GetAccountRemovalAllowed(
 	return _err
 }
 
-// GetAccountCredentialsForCloning calls getAccountCredentialsForCloning on the remote Binder endpoint.
+// GetAccountCredentialsForCloning invokes getAccountCredentialsForCloning on the Binder endpoint without a service reply.
 //
-// Example: call GetAccountCredentialsForCloning on the IAccountAuthenticator service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccountAuthenticatorProxy) GetAccountCredentialsForCloning(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -852,9 +852,9 @@ func (p *AccountAuthenticatorProxy) GetAccountCredentialsForCloning(
 	return _err
 }
 
-// AddAccountFromCredentials calls addAccountFromCredentials on the remote Binder endpoint.
+// AddAccountFromCredentials invokes addAccountFromCredentials on the Binder endpoint without a service reply.
 //
-// Example: call AddAccountFromCredentials on the IAccountAuthenticator service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccountAuthenticatorProxy) AddAccountFromCredentials(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -940,9 +940,9 @@ func (p *AccountAuthenticatorProxy) AddAccountFromCredentials(
 	return _err
 }
 
-// StartAddAccountSession calls startAddAccountSession on the remote Binder endpoint.
+// StartAddAccountSession invokes startAddAccountSession on the Binder endpoint without a service reply.
 //
-// Example: call StartAddAccountSession on the IAccountAuthenticator service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccountAuthenticatorProxy) StartAddAccountSession(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -1044,9 +1044,9 @@ func (p *AccountAuthenticatorProxy) StartAddAccountSession(
 	return _err
 }
 
-// StartUpdateCredentialsSession calls startUpdateCredentialsSession on the remote Binder endpoint.
+// StartUpdateCredentialsSession invokes startUpdateCredentialsSession on the Binder endpoint without a service reply.
 //
-// Example: call StartUpdateCredentialsSession on the IAccountAuthenticator service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccountAuthenticatorProxy) StartUpdateCredentialsSession(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -1136,9 +1136,9 @@ func (p *AccountAuthenticatorProxy) StartUpdateCredentialsSession(
 	return _err
 }
 
-// FinishSession calls finishSession on the remote Binder endpoint.
+// FinishSession invokes finishSession on the Binder endpoint without a service reply.
 //
-// Example: call FinishSession on the IAccountAuthenticator service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccountAuthenticatorProxy) FinishSession(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,
@@ -1218,9 +1218,9 @@ func (p *AccountAuthenticatorProxy) FinishSession(
 	return _err
 }
 
-// IsCredentialsUpdateSuggested calls isCredentialsUpdateSuggested on the remote Binder endpoint.
+// IsCredentialsUpdateSuggested invokes isCredentialsUpdateSuggested on the Binder endpoint without a service reply.
 //
-// Example: call IsCredentialsUpdateSuggested on the IAccountAuthenticator service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccountAuthenticatorProxy) IsCredentialsUpdateSuggested(
 	ctx context.Context,
 	response IAccountAuthenticatorResponse,

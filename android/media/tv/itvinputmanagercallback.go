@@ -55,9 +55,9 @@ func (p *TvInputManagerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITvInputManagerCallback = (*TvInputManagerCallbackProxy)(nil)
 
-// OnInputAdded calls onInputAdded on the remote Binder endpoint.
+// OnInputAdded invokes onInputAdded on the Binder endpoint without a service reply.
 //
-// Example: call OnInputAdded on the ITvInputManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputManagerCallbackProxy) OnInputAdded(
 	ctx context.Context,
 	inputId string,
@@ -119,9 +119,9 @@ func (p *TvInputManagerCallbackProxy) OnInputAdded(
 	return _err
 }
 
-// OnInputRemoved calls onInputRemoved on the remote Binder endpoint.
+// OnInputRemoved invokes onInputRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnInputRemoved on the ITvInputManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputManagerCallbackProxy) OnInputRemoved(
 	ctx context.Context,
 	inputId string,
@@ -183,9 +183,9 @@ func (p *TvInputManagerCallbackProxy) OnInputRemoved(
 	return _err
 }
 
-// OnInputUpdated calls onInputUpdated on the remote Binder endpoint.
+// OnInputUpdated invokes onInputUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnInputUpdated on the ITvInputManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputManagerCallbackProxy) OnInputUpdated(
 	ctx context.Context,
 	inputId string,
@@ -247,9 +247,9 @@ func (p *TvInputManagerCallbackProxy) OnInputUpdated(
 	return _err
 }
 
-// OnInputStateChanged calls onInputStateChanged on the remote Binder endpoint.
+// OnInputStateChanged invokes onInputStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnInputStateChanged on the ITvInputManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputManagerCallbackProxy) OnInputStateChanged(
 	ctx context.Context,
 	inputId string,
@@ -315,9 +315,9 @@ func (p *TvInputManagerCallbackProxy) OnInputStateChanged(
 	return _err
 }
 
-// OnTvInputInfoUpdated calls onTvInputInfoUpdated on the remote Binder endpoint.
+// OnTvInputInfoUpdated invokes onTvInputInfoUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnTvInputInfoUpdated on the ITvInputManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputManagerCallbackProxy) OnTvInputInfoUpdated(
 	ctx context.Context,
 	TvInputInfo TvInputInfo,
@@ -385,9 +385,9 @@ func (p *TvInputManagerCallbackProxy) OnTvInputInfoUpdated(
 	return _err
 }
 
-// OnCurrentTunedInfosUpdated calls onCurrentTunedInfosUpdated on the remote Binder endpoint.
+// OnCurrentTunedInfosUpdated invokes onCurrentTunedInfosUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnCurrentTunedInfosUpdated on the ITvInputManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputManagerCallbackProxy) OnCurrentTunedInfosUpdated(
 	ctx context.Context,
 	currentTunedInfos []TunedInfo,

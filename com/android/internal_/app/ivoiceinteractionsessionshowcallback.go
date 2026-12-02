@@ -43,9 +43,9 @@ func (p *VoiceInteractionSessionShowCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IVoiceInteractionSessionShowCallback = (*VoiceInteractionSessionShowCallbackProxy)(nil)
 
-// OnFailed calls onFailed on the remote Binder endpoint.
+// OnFailed invokes onFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnFailed on the IVoiceInteractionSessionShowCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionSessionShowCallbackProxy) OnFailed(
 	ctx context.Context,
 ) (_err error) {
@@ -103,9 +103,9 @@ func (p *VoiceInteractionSessionShowCallbackProxy) OnFailed(
 	return _err
 }
 
-// OnShown calls onShown on the remote Binder endpoint.
+// OnShown invokes onShown on the Binder endpoint without a service reply.
 //
-// Example: call OnShown on the IVoiceInteractionSessionShowCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractionSessionShowCallbackProxy) OnShown(
 	ctx context.Context,
 ) (_err error) {

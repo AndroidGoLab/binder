@@ -43,9 +43,9 @@ func (p *ImsStateCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IImsStateCallback = (*ImsStateCallbackProxy)(nil)
 
-// OnUnavailable calls onUnavailable on the remote Binder endpoint.
+// OnUnavailable invokes onUnavailable on the Binder endpoint without a service reply.
 //
-// Example: call OnUnavailable on the IImsStateCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsStateCallbackProxy) OnUnavailable(
 	ctx context.Context,
 	reason int32,
@@ -107,9 +107,9 @@ func (p *ImsStateCallbackProxy) OnUnavailable(
 	return _err
 }
 
-// OnAvailable calls onAvailable on the remote Binder endpoint.
+// OnAvailable invokes onAvailable on the Binder endpoint without a service reply.
 //
-// Example: call OnAvailable on the IImsStateCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsStateCallbackProxy) OnAvailable(
 	ctx context.Context,
 ) (_err error) {

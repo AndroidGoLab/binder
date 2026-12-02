@@ -283,9 +283,9 @@ func (p *StatusBarProxy) AsBinder() binder.IBinder {
 
 var _ IStatusBar = (*StatusBarProxy)(nil)
 
-// SetIcon calls setIcon on the remote Binder endpoint.
+// SetIcon invokes setIcon on the Binder endpoint without a service reply.
 //
-// Example: call SetIcon on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) SetIcon(
 	ctx context.Context,
 	slot string,
@@ -357,9 +357,9 @@ func (p *StatusBarProxy) SetIcon(
 	return _err
 }
 
-// RemoveIcon calls removeIcon on the remote Binder endpoint.
+// RemoveIcon invokes removeIcon on the Binder endpoint without a service reply.
 //
-// Example: call RemoveIcon on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) RemoveIcon(
 	ctx context.Context,
 	slot string,
@@ -421,9 +421,9 @@ func (p *StatusBarProxy) RemoveIcon(
 	return _err
 }
 
-// Disable calls disable on the remote Binder endpoint.
+// Disable invokes disable on the Binder endpoint without a service reply.
 //
-// Example: call Disable on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) Disable(
 	ctx context.Context,
 	displayId int32,
@@ -493,9 +493,9 @@ func (p *StatusBarProxy) Disable(
 	return _err
 }
 
-// AnimateExpandNotificationsPanel calls animateExpandNotificationsPanel on the remote Binder endpoint.
+// AnimateExpandNotificationsPanel invokes animateExpandNotificationsPanel on the Binder endpoint without a service reply.
 //
-// Example: call AnimateExpandNotificationsPanel on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) AnimateExpandNotificationsPanel(
 	ctx context.Context,
 ) (_err error) {
@@ -553,9 +553,9 @@ func (p *StatusBarProxy) AnimateExpandNotificationsPanel(
 	return _err
 }
 
-// AnimateExpandSettingsPanel calls animateExpandSettingsPanel on the remote Binder endpoint.
+// AnimateExpandSettingsPanel invokes animateExpandSettingsPanel on the Binder endpoint without a service reply.
 //
-// Example: call AnimateExpandSettingsPanel on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) AnimateExpandSettingsPanel(
 	ctx context.Context,
 	subPanel string,
@@ -617,9 +617,9 @@ func (p *StatusBarProxy) AnimateExpandSettingsPanel(
 	return _err
 }
 
-// AnimateCollapsePanels calls animateCollapsePanels on the remote Binder endpoint.
+// AnimateCollapsePanels invokes animateCollapsePanels on the Binder endpoint without a service reply.
 //
-// Example: call AnimateCollapsePanels on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) AnimateCollapsePanels(
 	ctx context.Context,
 ) (_err error) {
@@ -677,9 +677,9 @@ func (p *StatusBarProxy) AnimateCollapsePanels(
 	return _err
 }
 
-// TogglePanel calls togglePanel on the remote Binder endpoint.
+// TogglePanel invokes togglePanel on the Binder endpoint without a service reply.
 //
-// Example: call TogglePanel on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) TogglePanel(
 	ctx context.Context,
 ) (_err error) {
@@ -737,9 +737,9 @@ func (p *StatusBarProxy) TogglePanel(
 	return _err
 }
 
-// ShowWirelessChargingAnimation calls showWirelessChargingAnimation on the remote Binder endpoint.
+// ShowWirelessChargingAnimation invokes showWirelessChargingAnimation on the Binder endpoint without a service reply.
 //
-// Example: call ShowWirelessChargingAnimation on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) ShowWirelessChargingAnimation(
 	ctx context.Context,
 	batteryLevel int32,
@@ -801,9 +801,9 @@ func (p *StatusBarProxy) ShowWirelessChargingAnimation(
 	return _err
 }
 
-// SetImeWindowStatus calls setImeWindowStatus on the remote Binder endpoint.
+// SetImeWindowStatus invokes setImeWindowStatus on the Binder endpoint without a service reply.
 //
-// Example: call SetImeWindowStatus on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) SetImeWindowStatus(
 	ctx context.Context,
 	displayId int32,
@@ -885,9 +885,9 @@ func (p *StatusBarProxy) SetImeWindowStatus(
 	return _err
 }
 
-// SetWindowState calls setWindowState on the remote Binder endpoint.
+// SetWindowState invokes setWindowState on the Binder endpoint without a service reply.
 //
-// Example: call SetWindowState on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) SetWindowState(
 	ctx context.Context,
 	display int32,
@@ -957,9 +957,9 @@ func (p *StatusBarProxy) SetWindowState(
 	return _err
 }
 
-// ShowRecentApps calls showRecentApps on the remote Binder endpoint.
+// ShowRecentApps invokes showRecentApps on the Binder endpoint without a service reply.
 //
-// Example: call ShowRecentApps on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) ShowRecentApps(
 	ctx context.Context,
 	triggeredFromAltTab bool,
@@ -1021,9 +1021,9 @@ func (p *StatusBarProxy) ShowRecentApps(
 	return _err
 }
 
-// HideRecentApps calls hideRecentApps on the remote Binder endpoint.
+// HideRecentApps invokes hideRecentApps on the Binder endpoint without a service reply.
 //
-// Example: call HideRecentApps on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) HideRecentApps(
 	ctx context.Context,
 	triggeredFromAltTab bool,
@@ -1089,9 +1089,9 @@ func (p *StatusBarProxy) HideRecentApps(
 	return _err
 }
 
-// ToggleRecentApps calls toggleRecentApps on the remote Binder endpoint.
+// ToggleRecentApps invokes toggleRecentApps on the Binder endpoint without a service reply.
 //
-// Example: call ToggleRecentApps on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) ToggleRecentApps(
 	ctx context.Context,
 ) (_err error) {
@@ -1149,9 +1149,9 @@ func (p *StatusBarProxy) ToggleRecentApps(
 	return _err
 }
 
-// ToggleTaskbar calls toggleTaskbar on the remote Binder endpoint.
+// ToggleTaskbar invokes toggleTaskbar on the Binder endpoint without a service reply.
 //
-// Example: call ToggleTaskbar on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) ToggleTaskbar(
 	ctx context.Context,
 ) (_err error) {
@@ -1209,9 +1209,9 @@ func (p *StatusBarProxy) ToggleTaskbar(
 	return _err
 }
 
-// ToggleSplitScreen calls toggleSplitScreen on the remote Binder endpoint.
+// ToggleSplitScreen invokes toggleSplitScreen on the Binder endpoint without a service reply.
 //
-// Example: call ToggleSplitScreen on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) ToggleSplitScreen(
 	ctx context.Context,
 ) (_err error) {
@@ -1269,9 +1269,9 @@ func (p *StatusBarProxy) ToggleSplitScreen(
 	return _err
 }
 
-// PreloadRecentApps calls preloadRecentApps on the remote Binder endpoint.
+// PreloadRecentApps invokes preloadRecentApps on the Binder endpoint without a service reply.
 //
-// Example: call PreloadRecentApps on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) PreloadRecentApps(
 	ctx context.Context,
 ) (_err error) {
@@ -1329,9 +1329,9 @@ func (p *StatusBarProxy) PreloadRecentApps(
 	return _err
 }
 
-// CancelPreloadRecentApps calls cancelPreloadRecentApps on the remote Binder endpoint.
+// CancelPreloadRecentApps invokes cancelPreloadRecentApps on the Binder endpoint without a service reply.
 //
-// Example: call CancelPreloadRecentApps on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) CancelPreloadRecentApps(
 	ctx context.Context,
 ) (_err error) {
@@ -1389,9 +1389,9 @@ func (p *StatusBarProxy) CancelPreloadRecentApps(
 	return _err
 }
 
-// ShowScreenPinningRequest calls showScreenPinningRequest on the remote Binder endpoint.
+// ShowScreenPinningRequest invokes showScreenPinningRequest on the Binder endpoint without a service reply.
 //
-// Example: call ShowScreenPinningRequest on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) ShowScreenPinningRequest(
 	ctx context.Context,
 	taskId int32,
@@ -1453,9 +1453,9 @@ func (p *StatusBarProxy) ShowScreenPinningRequest(
 	return _err
 }
 
-// ConfirmImmersivePrompt calls confirmImmersivePrompt on the remote Binder endpoint.
+// ConfirmImmersivePrompt invokes confirmImmersivePrompt on the Binder endpoint without a service reply.
 //
-// Example: call ConfirmImmersivePrompt on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) ConfirmImmersivePrompt(
 	ctx context.Context,
 ) (_err error) {
@@ -1513,9 +1513,9 @@ func (p *StatusBarProxy) ConfirmImmersivePrompt(
 	return _err
 }
 
-// ImmersiveModeChanged calls immersiveModeChanged on the remote Binder endpoint.
+// ImmersiveModeChanged invokes immersiveModeChanged on the Binder endpoint without a service reply.
 //
-// Example: call ImmersiveModeChanged on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) ImmersiveModeChanged(
 	ctx context.Context,
 	rootDisplayAreaId int32,
@@ -1581,9 +1581,9 @@ func (p *StatusBarProxy) ImmersiveModeChanged(
 	return _err
 }
 
-// DismissKeyboardShortcutsMenu calls dismissKeyboardShortcutsMenu on the remote Binder endpoint.
+// DismissKeyboardShortcutsMenu invokes dismissKeyboardShortcutsMenu on the Binder endpoint without a service reply.
 //
-// Example: call DismissKeyboardShortcutsMenu on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) DismissKeyboardShortcutsMenu(
 	ctx context.Context,
 ) (_err error) {
@@ -1641,9 +1641,9 @@ func (p *StatusBarProxy) DismissKeyboardShortcutsMenu(
 	return _err
 }
 
-// ToggleKeyboardShortcutsMenu calls toggleKeyboardShortcutsMenu on the remote Binder endpoint.
+// ToggleKeyboardShortcutsMenu invokes toggleKeyboardShortcutsMenu on the Binder endpoint without a service reply.
 //
-// Example: call ToggleKeyboardShortcutsMenu on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) ToggleKeyboardShortcutsMenu(
 	ctx context.Context,
 	deviceId int32,
@@ -1705,9 +1705,9 @@ func (p *StatusBarProxy) ToggleKeyboardShortcutsMenu(
 	return _err
 }
 
-// AppTransitionPending calls appTransitionPending on the remote Binder endpoint.
+// AppTransitionPending invokes appTransitionPending on the Binder endpoint without a service reply.
 //
-// Example: call AppTransitionPending on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) AppTransitionPending(
 	ctx context.Context,
 	displayId int32,
@@ -1769,9 +1769,9 @@ func (p *StatusBarProxy) AppTransitionPending(
 	return _err
 }
 
-// AppTransitionCancelled calls appTransitionCancelled on the remote Binder endpoint.
+// AppTransitionCancelled invokes appTransitionCancelled on the Binder endpoint without a service reply.
 //
-// Example: call AppTransitionCancelled on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) AppTransitionCancelled(
 	ctx context.Context,
 	displayId int32,
@@ -1833,9 +1833,9 @@ func (p *StatusBarProxy) AppTransitionCancelled(
 	return _err
 }
 
-// AppTransitionStarting calls appTransitionStarting on the remote Binder endpoint.
+// AppTransitionStarting invokes appTransitionStarting on the Binder endpoint without a service reply.
 //
-// Example: call AppTransitionStarting on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) AppTransitionStarting(
 	ctx context.Context,
 	displayId int32,
@@ -1905,9 +1905,9 @@ func (p *StatusBarProxy) AppTransitionStarting(
 	return _err
 }
 
-// AppTransitionFinished calls appTransitionFinished on the remote Binder endpoint.
+// AppTransitionFinished invokes appTransitionFinished on the Binder endpoint without a service reply.
 //
-// Example: call AppTransitionFinished on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) AppTransitionFinished(
 	ctx context.Context,
 	displayId int32,
@@ -1969,9 +1969,9 @@ func (p *StatusBarProxy) AppTransitionFinished(
 	return _err
 }
 
-// ShowAssistDisclosure calls showAssistDisclosure on the remote Binder endpoint.
+// ShowAssistDisclosure invokes showAssistDisclosure on the Binder endpoint without a service reply.
 //
-// Example: call ShowAssistDisclosure on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) ShowAssistDisclosure(
 	ctx context.Context,
 ) (_err error) {
@@ -2029,9 +2029,9 @@ func (p *StatusBarProxy) ShowAssistDisclosure(
 	return _err
 }
 
-// StartAssist calls startAssist on the remote Binder endpoint.
+// StartAssist invokes startAssist on the Binder endpoint without a service reply.
 //
-// Example: call StartAssist on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) StartAssist(
 	ctx context.Context,
 	args os.Bundle,
@@ -2099,9 +2099,9 @@ func (p *StatusBarProxy) StartAssist(
 	return _err
 }
 
-// OnCameraLaunchGestureDetected calls onCameraLaunchGestureDetected on the remote Binder endpoint.
+// OnCameraLaunchGestureDetected invokes onCameraLaunchGestureDetected on the Binder endpoint without a service reply.
 //
-// Example: call OnCameraLaunchGestureDetected on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) OnCameraLaunchGestureDetected(
 	ctx context.Context,
 	source int32,
@@ -2163,9 +2163,9 @@ func (p *StatusBarProxy) OnCameraLaunchGestureDetected(
 	return _err
 }
 
-// OnEmergencyActionLaunchGestureDetected calls onEmergencyActionLaunchGestureDetected on the remote Binder endpoint.
+// OnEmergencyActionLaunchGestureDetected invokes onEmergencyActionLaunchGestureDetected on the Binder endpoint without a service reply.
 //
-// Example: call OnEmergencyActionLaunchGestureDetected on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) OnEmergencyActionLaunchGestureDetected(
 	ctx context.Context,
 ) (_err error) {
@@ -2223,9 +2223,9 @@ func (p *StatusBarProxy) OnEmergencyActionLaunchGestureDetected(
 	return _err
 }
 
-// ShowPictureInPictureMenu calls showPictureInPictureMenu on the remote Binder endpoint.
+// ShowPictureInPictureMenu invokes showPictureInPictureMenu on the Binder endpoint without a service reply.
 //
-// Example: call ShowPictureInPictureMenu on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) ShowPictureInPictureMenu(
 	ctx context.Context,
 ) (_err error) {
@@ -2283,9 +2283,9 @@ func (p *StatusBarProxy) ShowPictureInPictureMenu(
 	return _err
 }
 
-// ShowGlobalActionsMenu calls showGlobalActionsMenu on the remote Binder endpoint.
+// ShowGlobalActionsMenu invokes showGlobalActionsMenu on the Binder endpoint without a service reply.
 //
-// Example: call ShowGlobalActionsMenu on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) ShowGlobalActionsMenu(
 	ctx context.Context,
 ) (_err error) {
@@ -2343,9 +2343,9 @@ func (p *StatusBarProxy) ShowGlobalActionsMenu(
 	return _err
 }
 
-// OnProposedRotationChanged calls onProposedRotationChanged on the remote Binder endpoint.
+// OnProposedRotationChanged invokes onProposedRotationChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnProposedRotationChanged on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) OnProposedRotationChanged(
 	ctx context.Context,
 	rotation int32,
@@ -2411,9 +2411,9 @@ func (p *StatusBarProxy) OnProposedRotationChanged(
 	return _err
 }
 
-// SetTopAppHidesStatusBar calls setTopAppHidesStatusBar on the remote Binder endpoint.
+// SetTopAppHidesStatusBar invokes setTopAppHidesStatusBar on the Binder endpoint without a service reply.
 //
-// Example: call SetTopAppHidesStatusBar on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) SetTopAppHidesStatusBar(
 	ctx context.Context,
 	hidesStatusBar bool,
@@ -2475,9 +2475,9 @@ func (p *StatusBarProxy) SetTopAppHidesStatusBar(
 	return _err
 }
 
-// AddQsTile calls addQsTile on the remote Binder endpoint.
+// AddQsTile invokes addQsTile on the Binder endpoint without a service reply.
 //
-// Example: call AddQsTile on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) AddQsTile(
 	ctx context.Context,
 	tile content.ComponentName,
@@ -2545,9 +2545,9 @@ func (p *StatusBarProxy) AddQsTile(
 	return _err
 }
 
-// AddQsTileToFrontOrEnd calls addQsTileToFrontOrEnd on the remote Binder endpoint.
+// AddQsTileToFrontOrEnd invokes addQsTileToFrontOrEnd on the Binder endpoint without a service reply.
 //
-// Example: call AddQsTileToFrontOrEnd on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) AddQsTileToFrontOrEnd(
 	ctx context.Context,
 	tile content.ComponentName,
@@ -2619,9 +2619,9 @@ func (p *StatusBarProxy) AddQsTileToFrontOrEnd(
 	return _err
 }
 
-// RemQsTile calls remQsTile on the remote Binder endpoint.
+// RemQsTile invokes remQsTile on the Binder endpoint without a service reply.
 //
-// Example: call RemQsTile on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) RemQsTile(
 	ctx context.Context,
 	tile content.ComponentName,
@@ -2689,9 +2689,9 @@ func (p *StatusBarProxy) RemQsTile(
 	return _err
 }
 
-// SetQsTiles calls setQsTiles on the remote Binder endpoint.
+// SetQsTiles invokes setQsTiles on the Binder endpoint without a service reply.
 //
-// Example: call SetQsTiles on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) SetQsTiles(
 	ctx context.Context,
 	tiles []string,
@@ -2767,9 +2767,9 @@ func (p *StatusBarProxy) SetQsTiles(
 	return _err
 }
 
-// ClickQsTile calls clickQsTile on the remote Binder endpoint.
+// ClickQsTile invokes clickQsTile on the Binder endpoint without a service reply.
 //
-// Example: call ClickQsTile on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) ClickQsTile(
 	ctx context.Context,
 	tile content.ComponentName,
@@ -2837,9 +2837,9 @@ func (p *StatusBarProxy) ClickQsTile(
 	return _err
 }
 
-// HandleSystemKey calls handleSystemKey on the remote Binder endpoint.
+// HandleSystemKey invokes handleSystemKey on the Binder endpoint without a service reply.
 //
-// Example: call HandleSystemKey on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) HandleSystemKey(
 	ctx context.Context,
 	key view.KeyEvent,
@@ -2907,9 +2907,9 @@ func (p *StatusBarProxy) HandleSystemKey(
 	return _err
 }
 
-// ShowPinningEnterExitToast calls showPinningEnterExitToast on the remote Binder endpoint.
+// ShowPinningEnterExitToast invokes showPinningEnterExitToast on the Binder endpoint without a service reply.
 //
-// Example: call ShowPinningEnterExitToast on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) ShowPinningEnterExitToast(
 	ctx context.Context,
 	entering bool,
@@ -2971,9 +2971,9 @@ func (p *StatusBarProxy) ShowPinningEnterExitToast(
 	return _err
 }
 
-// ShowPinningEscapeToast calls showPinningEscapeToast on the remote Binder endpoint.
+// ShowPinningEscapeToast invokes showPinningEscapeToast on the Binder endpoint without a service reply.
 //
-// Example: call ShowPinningEscapeToast on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) ShowPinningEscapeToast(
 	ctx context.Context,
 ) (_err error) {
@@ -3031,9 +3031,9 @@ func (p *StatusBarProxy) ShowPinningEscapeToast(
 	return _err
 }
 
-// ShowShutdownUi calls showShutdownUi on the remote Binder endpoint.
+// ShowShutdownUi invokes showShutdownUi on the Binder endpoint without a service reply.
 //
-// Example: call ShowShutdownUi on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) ShowShutdownUi(
 	ctx context.Context,
 	isReboot bool,
@@ -3099,9 +3099,9 @@ func (p *StatusBarProxy) ShowShutdownUi(
 	return _err
 }
 
-// ShowAuthenticationDialog calls showAuthenticationDialog on the remote Binder endpoint.
+// ShowAuthenticationDialog invokes showAuthenticationDialog on the Binder endpoint without a service reply.
 //
-// Example: call ShowAuthenticationDialog on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) ShowAuthenticationDialog(
 	ctx context.Context,
 	promptInfo biometrics.PromptInfo,
@@ -3218,9 +3218,9 @@ func (p *StatusBarProxy) ShowAuthenticationDialog(
 	return _err
 }
 
-// OnBiometricAuthenticated calls onBiometricAuthenticated on the remote Binder endpoint.
+// OnBiometricAuthenticated invokes onBiometricAuthenticated on the Binder endpoint without a service reply.
 //
-// Example: call OnBiometricAuthenticated on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) OnBiometricAuthenticated(
 	ctx context.Context,
 	modality int32,
@@ -3282,9 +3282,9 @@ func (p *StatusBarProxy) OnBiometricAuthenticated(
 	return _err
 }
 
-// OnBiometricHelp calls onBiometricHelp on the remote Binder endpoint.
+// OnBiometricHelp invokes onBiometricHelp on the Binder endpoint without a service reply.
 //
-// Example: call OnBiometricHelp on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) OnBiometricHelp(
 	ctx context.Context,
 	modality int32,
@@ -3350,9 +3350,9 @@ func (p *StatusBarProxy) OnBiometricHelp(
 	return _err
 }
 
-// OnBiometricError calls onBiometricError on the remote Binder endpoint.
+// OnBiometricError invokes onBiometricError on the Binder endpoint without a service reply.
 //
-// Example: call OnBiometricError on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) OnBiometricError(
 	ctx context.Context,
 	modality int32,
@@ -3422,9 +3422,9 @@ func (p *StatusBarProxy) OnBiometricError(
 	return _err
 }
 
-// HideAuthenticationDialog calls hideAuthenticationDialog on the remote Binder endpoint.
+// HideAuthenticationDialog invokes hideAuthenticationDialog on the Binder endpoint without a service reply.
 //
-// Example: call HideAuthenticationDialog on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) HideAuthenticationDialog(
 	ctx context.Context,
 	requestId int64,
@@ -3486,9 +3486,9 @@ func (p *StatusBarProxy) HideAuthenticationDialog(
 	return _err
 }
 
-// SetBiometicContextListener calls setBiometicContextListener on the remote Binder endpoint.
+// SetBiometicContextListener invokes setBiometicContextListener on the Binder endpoint without a service reply.
 //
-// Example: call SetBiometicContextListener on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) SetBiometicContextListener(
 	ctx context.Context,
 	listener biometrics.IBiometricContextListener,
@@ -3554,9 +3554,9 @@ func (p *StatusBarProxy) SetBiometicContextListener(
 	return _err
 }
 
-// SetUdfpsRefreshRateCallback calls setUdfpsRefreshRateCallback on the remote Binder endpoint.
+// SetUdfpsRefreshRateCallback invokes setUdfpsRefreshRateCallback on the Binder endpoint without a service reply.
 //
-// Example: call SetUdfpsRefreshRateCallback on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) SetUdfpsRefreshRateCallback(
 	ctx context.Context,
 	callback fingerprint.IUdfpsRefreshRateRequestCallback,
@@ -3622,9 +3622,9 @@ func (p *StatusBarProxy) SetUdfpsRefreshRateCallback(
 	return _err
 }
 
-// OnDisplayReady calls onDisplayReady on the remote Binder endpoint.
+// OnDisplayReady invokes onDisplayReady on the Binder endpoint without a service reply.
 //
-// Example: call OnDisplayReady on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) OnDisplayReady(
 	ctx context.Context,
 	displayId int32,
@@ -3686,9 +3686,9 @@ func (p *StatusBarProxy) OnDisplayReady(
 	return _err
 }
 
-// OnRecentsAnimationStateChanged calls onRecentsAnimationStateChanged on the remote Binder endpoint.
+// OnRecentsAnimationStateChanged invokes onRecentsAnimationStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnRecentsAnimationStateChanged on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) OnRecentsAnimationStateChanged(
 	ctx context.Context,
 	running bool,
@@ -3750,9 +3750,9 @@ func (p *StatusBarProxy) OnRecentsAnimationStateChanged(
 	return _err
 }
 
-// OnSystemBarAttributesChanged calls onSystemBarAttributesChanged on the remote Binder endpoint.
+// OnSystemBarAttributesChanged invokes onSystemBarAttributesChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSystemBarAttributesChanged on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) OnSystemBarAttributesChanged(
 	ctx context.Context,
 	displayId int32,
@@ -3882,9 +3882,9 @@ func (p *StatusBarProxy) OnSystemBarAttributesChanged(
 	return _err
 }
 
-// ShowTransient calls showTransient on the remote Binder endpoint.
+// ShowTransient invokes showTransient on the Binder endpoint without a service reply.
 //
-// Example: call ShowTransient on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) ShowTransient(
 	ctx context.Context,
 	displayId int32,
@@ -3954,9 +3954,9 @@ func (p *StatusBarProxy) ShowTransient(
 	return _err
 }
 
-// AbortTransient calls abortTransient on the remote Binder endpoint.
+// AbortTransient invokes abortTransient on the Binder endpoint without a service reply.
 //
-// Example: call AbortTransient on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) AbortTransient(
 	ctx context.Context,
 	displayId int32,
@@ -4022,9 +4022,9 @@ func (p *StatusBarProxy) AbortTransient(
 	return _err
 }
 
-// ShowInattentiveSleepWarning calls showInattentiveSleepWarning on the remote Binder endpoint.
+// ShowInattentiveSleepWarning invokes showInattentiveSleepWarning on the Binder endpoint without a service reply.
 //
-// Example: call ShowInattentiveSleepWarning on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) ShowInattentiveSleepWarning(
 	ctx context.Context,
 ) (_err error) {
@@ -4082,9 +4082,9 @@ func (p *StatusBarProxy) ShowInattentiveSleepWarning(
 	return _err
 }
 
-// DismissInattentiveSleepWarning calls dismissInattentiveSleepWarning on the remote Binder endpoint.
+// DismissInattentiveSleepWarning invokes dismissInattentiveSleepWarning on the Binder endpoint without a service reply.
 //
-// Example: call DismissInattentiveSleepWarning on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) DismissInattentiveSleepWarning(
 	ctx context.Context,
 	animated bool,
@@ -4146,9 +4146,9 @@ func (p *StatusBarProxy) DismissInattentiveSleepWarning(
 	return _err
 }
 
-// ShowToast calls showToast on the remote Binder endpoint.
+// ShowToast invokes showToast on the Binder endpoint without a service reply.
 //
-// Example: call ShowToast on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) ShowToast(
 	ctx context.Context,
 	uid int32,
@@ -4250,9 +4250,9 @@ func (p *StatusBarProxy) ShowToast(
 	return _err
 }
 
-// HideToast calls hideToast on the remote Binder endpoint.
+// HideToast invokes hideToast on the Binder endpoint without a service reply.
 //
-// Example: call HideToast on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) HideToast(
 	ctx context.Context,
 	packageName string,
@@ -4322,9 +4322,9 @@ func (p *StatusBarProxy) HideToast(
 	return _err
 }
 
-// StartTracing calls startTracing on the remote Binder endpoint.
+// StartTracing invokes startTracing on the Binder endpoint without a service reply.
 //
-// Example: call StartTracing on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) StartTracing(
 	ctx context.Context,
 ) (_err error) {
@@ -4382,9 +4382,9 @@ func (p *StatusBarProxy) StartTracing(
 	return _err
 }
 
-// StopTracing calls stopTracing on the remote Binder endpoint.
+// StopTracing invokes stopTracing on the Binder endpoint without a service reply.
 //
-// Example: call StopTracing on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) StopTracing(
 	ctx context.Context,
 ) (_err error) {
@@ -4442,9 +4442,9 @@ func (p *StatusBarProxy) StopTracing(
 	return _err
 }
 
-// SuppressAmbientDisplay calls suppressAmbientDisplay on the remote Binder endpoint.
+// SuppressAmbientDisplay invokes suppressAmbientDisplay on the Binder endpoint without a service reply.
 //
-// Example: call SuppressAmbientDisplay on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) SuppressAmbientDisplay(
 	ctx context.Context,
 	suppress bool,
@@ -4506,9 +4506,9 @@ func (p *StatusBarProxy) SuppressAmbientDisplay(
 	return _err
 }
 
-// RequestMagnificationConnection calls requestMagnificationConnection on the remote Binder endpoint.
+// RequestMagnificationConnection invokes requestMagnificationConnection on the Binder endpoint without a service reply.
 //
-// Example: call RequestMagnificationConnection on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) RequestMagnificationConnection(
 	ctx context.Context,
 	connect bool,
@@ -4570,9 +4570,9 @@ func (p *StatusBarProxy) RequestMagnificationConnection(
 	return _err
 }
 
-// PassThroughShellCommand calls passThroughShellCommand on the remote Binder endpoint.
+// PassThroughShellCommand invokes passThroughShellCommand on the Binder endpoint without a service reply.
 //
-// Example: call PassThroughShellCommand on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) PassThroughShellCommand(
 	ctx context.Context,
 	args []string,
@@ -4652,9 +4652,9 @@ func (p *StatusBarProxy) PassThroughShellCommand(
 	return _err
 }
 
-// SetNavigationBarLumaSamplingEnabled calls setNavigationBarLumaSamplingEnabled on the remote Binder endpoint.
+// SetNavigationBarLumaSamplingEnabled invokes setNavigationBarLumaSamplingEnabled on the Binder endpoint without a service reply.
 //
-// Example: call SetNavigationBarLumaSamplingEnabled on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) SetNavigationBarLumaSamplingEnabled(
 	ctx context.Context,
 	displayId int32,
@@ -4720,9 +4720,9 @@ func (p *StatusBarProxy) SetNavigationBarLumaSamplingEnabled(
 	return _err
 }
 
-// RunGcForTest calls runGcForTest on the remote Binder endpoint.
+// RunGcForTest invokes runGcForTest on the Binder endpoint without a service reply.
 //
-// Example: call RunGcForTest on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) RunGcForTest(
 	ctx context.Context,
 ) (_err error) {
@@ -4780,9 +4780,9 @@ func (p *StatusBarProxy) RunGcForTest(
 	return _err
 }
 
-// RequestTileServiceListeningState calls requestTileServiceListeningState on the remote Binder endpoint.
+// RequestTileServiceListeningState invokes requestTileServiceListeningState on the Binder endpoint without a service reply.
 //
-// Example: call RequestTileServiceListeningState on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) RequestTileServiceListeningState(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -4850,9 +4850,9 @@ func (p *StatusBarProxy) RequestTileServiceListeningState(
 	return _err
 }
 
-// RequestAddTile calls requestAddTile on the remote Binder endpoint.
+// RequestAddTile invokes requestAddTile on the Binder endpoint without a service reply.
 //
-// Example: call RequestAddTile on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) RequestAddTile(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -4950,9 +4950,9 @@ func (p *StatusBarProxy) RequestAddTile(
 	return _err
 }
 
-// CancelRequestAddTile calls cancelRequestAddTile on the remote Binder endpoint.
+// CancelRequestAddTile invokes cancelRequestAddTile on the Binder endpoint without a service reply.
 //
-// Example: call CancelRequestAddTile on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) CancelRequestAddTile(
 	ctx context.Context,
 	packageName string,
@@ -5014,9 +5014,9 @@ func (p *StatusBarProxy) CancelRequestAddTile(
 	return _err
 }
 
-// UpdateMediaTapToTransferSenderDisplay calls updateMediaTapToTransferSenderDisplay on the remote Binder endpoint.
+// UpdateMediaTapToTransferSenderDisplay invokes updateMediaTapToTransferSenderDisplay on the Binder endpoint without a service reply.
 //
-// Example: call UpdateMediaTapToTransferSenderDisplay on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) UpdateMediaTapToTransferSenderDisplay(
 	ctx context.Context,
 	displayState int32,
@@ -5096,9 +5096,9 @@ func (p *StatusBarProxy) UpdateMediaTapToTransferSenderDisplay(
 	return _err
 }
 
-// UpdateMediaTapToTransferReceiverDisplay calls updateMediaTapToTransferReceiverDisplay on the remote Binder endpoint.
+// UpdateMediaTapToTransferReceiverDisplay invokes updateMediaTapToTransferReceiverDisplay on the Binder endpoint without a service reply.
 //
-// Example: call UpdateMediaTapToTransferReceiverDisplay on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) UpdateMediaTapToTransferReceiverDisplay(
 	ctx context.Context,
 	displayState int32,
@@ -5184,9 +5184,9 @@ func (p *StatusBarProxy) UpdateMediaTapToTransferReceiverDisplay(
 	return _err
 }
 
-// RegisterNearbyMediaDevicesProvider calls registerNearbyMediaDevicesProvider on the remote Binder endpoint.
+// RegisterNearbyMediaDevicesProvider invokes registerNearbyMediaDevicesProvider on the Binder endpoint without a service reply.
 //
-// Example: call RegisterNearbyMediaDevicesProvider on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) RegisterNearbyMediaDevicesProvider(
 	ctx context.Context,
 	provider media.INearbyMediaDevicesProvider,
@@ -5252,9 +5252,9 @@ func (p *StatusBarProxy) RegisterNearbyMediaDevicesProvider(
 	return _err
 }
 
-// UnregisterNearbyMediaDevicesProvider calls unregisterNearbyMediaDevicesProvider on the remote Binder endpoint.
+// UnregisterNearbyMediaDevicesProvider invokes unregisterNearbyMediaDevicesProvider on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterNearbyMediaDevicesProvider on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) UnregisterNearbyMediaDevicesProvider(
 	ctx context.Context,
 	provider media.INearbyMediaDevicesProvider,
@@ -5320,9 +5320,9 @@ func (p *StatusBarProxy) UnregisterNearbyMediaDevicesProvider(
 	return _err
 }
 
-// DumpProto calls dumpProto on the remote Binder endpoint.
+// DumpProto invokes dumpProto on the Binder endpoint without a service reply.
 //
-// Example: call DumpProto on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) DumpProto(
 	ctx context.Context,
 	args []string,
@@ -5402,9 +5402,9 @@ func (p *StatusBarProxy) DumpProto(
 	return _err
 }
 
-// ShowRearDisplayDialog calls showRearDisplayDialog on the remote Binder endpoint.
+// ShowRearDisplayDialog invokes showRearDisplayDialog on the Binder endpoint without a service reply.
 //
-// Example: call ShowRearDisplayDialog on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) ShowRearDisplayDialog(
 	ctx context.Context,
 	currentBaseState int32,
@@ -5466,9 +5466,9 @@ func (p *StatusBarProxy) ShowRearDisplayDialog(
 	return _err
 }
 
-// MoveFocusedTaskToFullscreen calls moveFocusedTaskToFullscreen on the remote Binder endpoint.
+// MoveFocusedTaskToFullscreen invokes moveFocusedTaskToFullscreen on the Binder endpoint without a service reply.
 //
-// Example: call MoveFocusedTaskToFullscreen on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) MoveFocusedTaskToFullscreen(
 	ctx context.Context,
 	displayId int32,
@@ -5530,9 +5530,9 @@ func (p *StatusBarProxy) MoveFocusedTaskToFullscreen(
 	return _err
 }
 
-// EnterStageSplitFromRunningApp calls enterStageSplitFromRunningApp on the remote Binder endpoint.
+// EnterStageSplitFromRunningApp invokes enterStageSplitFromRunningApp on the Binder endpoint without a service reply.
 //
-// Example: call EnterStageSplitFromRunningApp on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) EnterStageSplitFromRunningApp(
 	ctx context.Context,
 	leftOrTop bool,
@@ -5594,9 +5594,9 @@ func (p *StatusBarProxy) EnterStageSplitFromRunningApp(
 	return _err
 }
 
-// ShowMediaOutputSwitcher calls showMediaOutputSwitcher on the remote Binder endpoint.
+// ShowMediaOutputSwitcher invokes showMediaOutputSwitcher on the Binder endpoint without a service reply.
 //
-// Example: call ShowMediaOutputSwitcher on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) ShowMediaOutputSwitcher(
 	ctx context.Context,
 	packageName string,
@@ -5658,9 +5658,9 @@ func (p *StatusBarProxy) ShowMediaOutputSwitcher(
 	return _err
 }
 
-// EnterDesktop calls enterDesktop on the remote Binder endpoint.
+// EnterDesktop invokes enterDesktop on the Binder endpoint without a service reply.
 //
-// Example: call EnterDesktop on the IStatusBar service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StatusBarProxy) EnterDesktop(
 	ctx context.Context,
 	displayId int32,

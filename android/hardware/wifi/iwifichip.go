@@ -195,9 +195,9 @@ func (p *WifiChipProxy) AsBinder() binder.IBinder {
 
 var _ IWifiChip = (*WifiChipProxy)(nil)
 
-// ConfigureChip calls configureChip on the remote Binder endpoint.
+// ConfigureChip invokes configureChip on the Binder endpoint and processes its reply.
 //
-// Example: call ConfigureChip on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) ConfigureChip(
 	ctx context.Context,
 	modeId int32,
@@ -270,9 +270,9 @@ func (p *WifiChipProxy) ConfigureChip(
 	return nil
 }
 
-// CreateApIface calls createApIface on the remote Binder endpoint.
+// CreateApIface invokes createApIface on the Binder endpoint and processes its reply.
 //
-// Example: call CreateApIface on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) CreateApIface(
 	ctx context.Context,
 ) (_result IWifiApIface, _err error) {
@@ -357,9 +357,9 @@ func (p *WifiChipProxy) CreateApIface(
 	return _result, nil
 }
 
-// CreateBridgedApIface calls createBridgedApIface on the remote Binder endpoint.
+// CreateBridgedApIface invokes createBridgedApIface on the Binder endpoint and processes its reply.
 //
-// Example: call CreateBridgedApIface on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) CreateBridgedApIface(
 	ctx context.Context,
 ) (_result IWifiApIface, _err error) {
@@ -444,9 +444,9 @@ func (p *WifiChipProxy) CreateBridgedApIface(
 	return _result, nil
 }
 
-// CreateNanIface calls createNanIface on the remote Binder endpoint.
+// CreateNanIface invokes createNanIface on the Binder endpoint and processes its reply.
 //
-// Example: call CreateNanIface on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) CreateNanIface(
 	ctx context.Context,
 ) (_result IWifiNanIface, _err error) {
@@ -531,9 +531,9 @@ func (p *WifiChipProxy) CreateNanIface(
 	return _result, nil
 }
 
-// CreateP2pIface calls createP2pIface on the remote Binder endpoint.
+// CreateP2pIface invokes createP2pIface on the Binder endpoint and processes its reply.
 //
-// Example: call CreateP2pIface on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) CreateP2pIface(
 	ctx context.Context,
 ) (_result IWifiP2pIface, _err error) {
@@ -618,9 +618,9 @@ func (p *WifiChipProxy) CreateP2pIface(
 	return _result, nil
 }
 
-// CreateRttController calls createRttController on the remote Binder endpoint.
+// CreateRttController invokes createRttController on the Binder endpoint and processes its reply.
 //
-// Example: call CreateRttController on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) CreateRttController(
 	ctx context.Context,
 	boundIface IWifiStaIface,
@@ -713,9 +713,9 @@ func (p *WifiChipProxy) CreateRttController(
 	return _result, nil
 }
 
-// CreateStaIface calls createStaIface on the remote Binder endpoint.
+// CreateStaIface invokes createStaIface on the Binder endpoint and processes its reply.
 //
-// Example: call CreateStaIface on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) CreateStaIface(
 	ctx context.Context,
 ) (_result IWifiStaIface, _err error) {
@@ -800,9 +800,9 @@ func (p *WifiChipProxy) CreateStaIface(
 	return _result, nil
 }
 
-// EnableDebugErrorAlerts calls enableDebugErrorAlerts on the remote Binder endpoint.
+// EnableDebugErrorAlerts invokes enableDebugErrorAlerts on the Binder endpoint and processes its reply.
 //
-// Example: call EnableDebugErrorAlerts on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) EnableDebugErrorAlerts(
 	ctx context.Context,
 	enable bool,
@@ -875,9 +875,9 @@ func (p *WifiChipProxy) EnableDebugErrorAlerts(
 	return nil
 }
 
-// FlushRingBufferToFile calls flushRingBufferToFile on the remote Binder endpoint.
+// FlushRingBufferToFile invokes flushRingBufferToFile on the Binder endpoint and processes its reply.
 //
-// Example: call FlushRingBufferToFile on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) FlushRingBufferToFile(
 	ctx context.Context,
 ) (_err error) {
@@ -946,9 +946,9 @@ func (p *WifiChipProxy) FlushRingBufferToFile(
 	return nil
 }
 
-// ForceDumpToDebugRingBuffer calls forceDumpToDebugRingBuffer on the remote Binder endpoint.
+// ForceDumpToDebugRingBuffer invokes forceDumpToDebugRingBuffer on the Binder endpoint and processes its reply.
 //
-// Example: call ForceDumpToDebugRingBuffer on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) ForceDumpToDebugRingBuffer(
 	ctx context.Context,
 	ringName string,
@@ -1021,9 +1021,9 @@ func (p *WifiChipProxy) ForceDumpToDebugRingBuffer(
 	return nil
 }
 
-// GetApIface calls getApIface on the remote Binder endpoint.
+// GetApIface invokes getApIface on the Binder endpoint and processes its reply.
 //
-// Example: call GetApIface on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) GetApIface(
 	ctx context.Context,
 	ifname string,
@@ -1112,9 +1112,9 @@ func (p *WifiChipProxy) GetApIface(
 	return _result, nil
 }
 
-// GetApIfaceNames calls getApIfaceNames on the remote Binder endpoint.
+// GetApIfaceNames invokes getApIfaceNames on the Binder endpoint and processes its reply.
 //
-// Example: call GetApIfaceNames on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) GetApIfaceNames(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -1201,9 +1201,9 @@ func (p *WifiChipProxy) GetApIfaceNames(
 	return _result, nil
 }
 
-// GetAvailableModes calls getAvailableModes on the remote Binder endpoint.
+// GetAvailableModes invokes getAvailableModes on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvailableModes on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) GetAvailableModes(
 	ctx context.Context,
 ) (_result []IWifiChipChipMode, _err error) {
@@ -1295,9 +1295,9 @@ func (p *WifiChipProxy) GetAvailableModes(
 	return _result, nil
 }
 
-// GetFeatureSet calls getFeatureSet on the remote Binder endpoint.
+// GetFeatureSet invokes getFeatureSet on the Binder endpoint and processes its reply.
 //
-// Example: call GetFeatureSet on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) GetFeatureSet(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1371,9 +1371,9 @@ func (p *WifiChipProxy) GetFeatureSet(
 	return _result, nil
 }
 
-// GetDebugHostWakeReasonStats calls getDebugHostWakeReasonStats on the remote Binder endpoint.
+// GetDebugHostWakeReasonStats invokes getDebugHostWakeReasonStats on the Binder endpoint and processes its reply.
 //
-// Example: call GetDebugHostWakeReasonStats on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) GetDebugHostWakeReasonStats(
 	ctx context.Context,
 ) (_result WifiDebugHostWakeReasonStats, _err error) {
@@ -1452,9 +1452,9 @@ func (p *WifiChipProxy) GetDebugHostWakeReasonStats(
 	return _result, nil
 }
 
-// GetDebugRingBuffersStatus calls getDebugRingBuffersStatus on the remote Binder endpoint.
+// GetDebugRingBuffersStatus invokes getDebugRingBuffersStatus on the Binder endpoint and processes its reply.
 //
-// Example: call GetDebugRingBuffersStatus on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) GetDebugRingBuffersStatus(
 	ctx context.Context,
 ) (_result []WifiDebugRingBufferStatus, _err error) {
@@ -1546,9 +1546,9 @@ func (p *WifiChipProxy) GetDebugRingBuffersStatus(
 	return _result, nil
 }
 
-// GetId calls getId on the remote Binder endpoint.
+// GetId invokes getId on the Binder endpoint and processes its reply.
 //
-// Example: call GetId on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) GetId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1622,9 +1622,9 @@ func (p *WifiChipProxy) GetId(
 	return _result, nil
 }
 
-// GetMode calls getMode on the remote Binder endpoint.
+// GetMode invokes getMode on the Binder endpoint and processes its reply.
 //
-// Example: call GetMode on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) GetMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1698,9 +1698,9 @@ func (p *WifiChipProxy) GetMode(
 	return _result, nil
 }
 
-// GetNanIface calls getNanIface on the remote Binder endpoint.
+// GetNanIface invokes getNanIface on the Binder endpoint and processes its reply.
 //
-// Example: call GetNanIface on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) GetNanIface(
 	ctx context.Context,
 	ifname string,
@@ -1789,9 +1789,9 @@ func (p *WifiChipProxy) GetNanIface(
 	return _result, nil
 }
 
-// GetNanIfaceNames calls getNanIfaceNames on the remote Binder endpoint.
+// GetNanIfaceNames invokes getNanIfaceNames on the Binder endpoint and processes its reply.
 //
-// Example: call GetNanIfaceNames on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) GetNanIfaceNames(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -1878,9 +1878,9 @@ func (p *WifiChipProxy) GetNanIfaceNames(
 	return _result, nil
 }
 
-// GetP2pIface calls getP2pIface on the remote Binder endpoint.
+// GetP2pIface invokes getP2pIface on the Binder endpoint and processes its reply.
 //
-// Example: call GetP2pIface on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) GetP2pIface(
 	ctx context.Context,
 	ifname string,
@@ -1969,9 +1969,9 @@ func (p *WifiChipProxy) GetP2pIface(
 	return _result, nil
 }
 
-// GetP2pIfaceNames calls getP2pIfaceNames on the remote Binder endpoint.
+// GetP2pIfaceNames invokes getP2pIfaceNames on the Binder endpoint and processes its reply.
 //
-// Example: call GetP2pIfaceNames on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) GetP2pIfaceNames(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -2058,9 +2058,9 @@ func (p *WifiChipProxy) GetP2pIfaceNames(
 	return _result, nil
 }
 
-// GetStaIface calls getStaIface on the remote Binder endpoint.
+// GetStaIface invokes getStaIface on the Binder endpoint and processes its reply.
 //
-// Example: call GetStaIface on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) GetStaIface(
 	ctx context.Context,
 	ifname string,
@@ -2149,9 +2149,9 @@ func (p *WifiChipProxy) GetStaIface(
 	return _result, nil
 }
 
-// GetStaIfaceNames calls getStaIfaceNames on the remote Binder endpoint.
+// GetStaIfaceNames invokes getStaIfaceNames on the Binder endpoint and processes its reply.
 //
-// Example: call GetStaIfaceNames on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) GetStaIfaceNames(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -2238,9 +2238,9 @@ func (p *WifiChipProxy) GetStaIfaceNames(
 	return _result, nil
 }
 
-// GetSupportedRadioCombinations calls getSupportedRadioCombinations on the remote Binder endpoint.
+// GetSupportedRadioCombinations invokes getSupportedRadioCombinations on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedRadioCombinations on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) GetSupportedRadioCombinations(
 	ctx context.Context,
 ) (_result []WifiRadioCombination, _err error) {
@@ -2332,9 +2332,9 @@ func (p *WifiChipProxy) GetSupportedRadioCombinations(
 	return _result, nil
 }
 
-// GetWifiChipCapabilities calls getWifiChipCapabilities on the remote Binder endpoint.
+// GetWifiChipCapabilities invokes getWifiChipCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: call GetWifiChipCapabilities on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) GetWifiChipCapabilities(
 	ctx context.Context,
 ) (_result WifiChipCapabilities, _err error) {
@@ -2413,9 +2413,9 @@ func (p *WifiChipProxy) GetWifiChipCapabilities(
 	return _result, nil
 }
 
-// GetUsableChannels calls getUsableChannels on the remote Binder endpoint.
+// GetUsableChannels invokes getUsableChannels on the Binder endpoint and processes its reply.
 //
-// Example: call GetUsableChannels on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) GetUsableChannels(
 	ctx context.Context,
 	band WifiBand,
@@ -2519,9 +2519,9 @@ func (p *WifiChipProxy) GetUsableChannels(
 	return _result, nil
 }
 
-// SetAfcChannelAllowance calls setAfcChannelAllowance on the remote Binder endpoint.
+// SetAfcChannelAllowance invokes setAfcChannelAllowance on the Binder endpoint and processes its reply.
 //
-// Example: call SetAfcChannelAllowance on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) SetAfcChannelAllowance(
 	ctx context.Context,
 	afcChannelAllowance AfcChannelAllowance,
@@ -2600,9 +2600,9 @@ func (p *WifiChipProxy) SetAfcChannelAllowance(
 	return nil
 }
 
-// RegisterEventCallback calls registerEventCallback on the remote Binder endpoint.
+// RegisterEventCallback invokes registerEventCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterEventCallback on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) RegisterEventCallback(
 	ctx context.Context,
 	callback IWifiChipEventCallback,
@@ -2687,9 +2687,9 @@ func (p *WifiChipProxy) RegisterEventCallback(
 	return nil
 }
 
-// RemoveApIface calls removeApIface on the remote Binder endpoint.
+// RemoveApIface invokes removeApIface on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveApIface on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) RemoveApIface(
 	ctx context.Context,
 	ifname string,
@@ -2762,9 +2762,9 @@ func (p *WifiChipProxy) RemoveApIface(
 	return nil
 }
 
-// RemoveIfaceInstanceFromBridgedApIface calls removeIfaceInstanceFromBridgedApIface on the remote Binder endpoint.
+// RemoveIfaceInstanceFromBridgedApIface invokes removeIfaceInstanceFromBridgedApIface on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveIfaceInstanceFromBridgedApIface on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) RemoveIfaceInstanceFromBridgedApIface(
 	ctx context.Context,
 	brIfaceName string,
@@ -2841,9 +2841,9 @@ func (p *WifiChipProxy) RemoveIfaceInstanceFromBridgedApIface(
 	return nil
 }
 
-// RemoveNanIface calls removeNanIface on the remote Binder endpoint.
+// RemoveNanIface invokes removeNanIface on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveNanIface on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) RemoveNanIface(
 	ctx context.Context,
 	ifname string,
@@ -2916,9 +2916,9 @@ func (p *WifiChipProxy) RemoveNanIface(
 	return nil
 }
 
-// RemoveP2pIface calls removeP2pIface on the remote Binder endpoint.
+// RemoveP2pIface invokes removeP2pIface on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveP2pIface on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) RemoveP2pIface(
 	ctx context.Context,
 	ifname string,
@@ -2991,9 +2991,9 @@ func (p *WifiChipProxy) RemoveP2pIface(
 	return nil
 }
 
-// RemoveStaIface calls removeStaIface on the remote Binder endpoint.
+// RemoveStaIface invokes removeStaIface on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveStaIface on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) RemoveStaIface(
 	ctx context.Context,
 	ifname string,
@@ -3066,9 +3066,9 @@ func (p *WifiChipProxy) RemoveStaIface(
 	return nil
 }
 
-// RequestChipDebugInfo calls requestChipDebugInfo on the remote Binder endpoint.
+// RequestChipDebugInfo invokes requestChipDebugInfo on the Binder endpoint and processes its reply.
 //
-// Example: call RequestChipDebugInfo on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) RequestChipDebugInfo(
 	ctx context.Context,
 ) (_result IWifiChipChipDebugInfo, _err error) {
@@ -3147,9 +3147,9 @@ func (p *WifiChipProxy) RequestChipDebugInfo(
 	return _result, nil
 }
 
-// RequestDriverDebugDump calls requestDriverDebugDump on the remote Binder endpoint.
+// RequestDriverDebugDump invokes requestDriverDebugDump on the Binder endpoint and processes its reply.
 //
-// Example: call RequestDriverDebugDump on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) RequestDriverDebugDump(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -3223,9 +3223,9 @@ func (p *WifiChipProxy) RequestDriverDebugDump(
 	return _result, nil
 }
 
-// RequestFirmwareDebugDump calls requestFirmwareDebugDump on the remote Binder endpoint.
+// RequestFirmwareDebugDump invokes requestFirmwareDebugDump on the Binder endpoint and processes its reply.
 //
-// Example: call RequestFirmwareDebugDump on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) RequestFirmwareDebugDump(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -3299,9 +3299,9 @@ func (p *WifiChipProxy) RequestFirmwareDebugDump(
 	return _result, nil
 }
 
-// ResetTxPowerScenario calls resetTxPowerScenario on the remote Binder endpoint.
+// ResetTxPowerScenario invokes resetTxPowerScenario on the Binder endpoint and processes its reply.
 //
-// Example: call ResetTxPowerScenario on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) ResetTxPowerScenario(
 	ctx context.Context,
 ) (_err error) {
@@ -3370,9 +3370,9 @@ func (p *WifiChipProxy) ResetTxPowerScenario(
 	return nil
 }
 
-// SelectTxPowerScenario calls selectTxPowerScenario on the remote Binder endpoint.
+// SelectTxPowerScenario invokes selectTxPowerScenario on the Binder endpoint and processes its reply.
 //
-// Example: call SelectTxPowerScenario on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) SelectTxPowerScenario(
 	ctx context.Context,
 	scenario IWifiChipTxPowerScenario,
@@ -3445,9 +3445,9 @@ func (p *WifiChipProxy) SelectTxPowerScenario(
 	return nil
 }
 
-// SetCoexUnsafeChannels calls setCoexUnsafeChannels on the remote Binder endpoint.
+// SetCoexUnsafeChannels invokes setCoexUnsafeChannels on the Binder endpoint and processes its reply.
 //
-// Example: call SetCoexUnsafeChannels on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) SetCoexUnsafeChannels(
 	ctx context.Context,
 	unsafeChannels []IWifiChipCoexUnsafeChannel,
@@ -3540,9 +3540,9 @@ func (p *WifiChipProxy) SetCoexUnsafeChannels(
 	return nil
 }
 
-// SetCountryCode calls setCountryCode on the remote Binder endpoint.
+// SetCountryCode invokes setCountryCode on the Binder endpoint and processes its reply.
 //
-// Example: call SetCountryCode on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) SetCountryCode(
 	ctx context.Context,
 	code []byte,
@@ -3623,9 +3623,9 @@ func (p *WifiChipProxy) SetCountryCode(
 	return nil
 }
 
-// SetLatencyMode calls setLatencyMode on the remote Binder endpoint.
+// SetLatencyMode invokes setLatencyMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetLatencyMode on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) SetLatencyMode(
 	ctx context.Context,
 	mode IWifiChipLatencyMode,
@@ -3698,9 +3698,9 @@ func (p *WifiChipProxy) SetLatencyMode(
 	return nil
 }
 
-// SetMultiStaPrimaryConnection calls setMultiStaPrimaryConnection on the remote Binder endpoint.
+// SetMultiStaPrimaryConnection invokes setMultiStaPrimaryConnection on the Binder endpoint and processes its reply.
 //
-// Example: call SetMultiStaPrimaryConnection on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) SetMultiStaPrimaryConnection(
 	ctx context.Context,
 	ifName string,
@@ -3773,9 +3773,9 @@ func (p *WifiChipProxy) SetMultiStaPrimaryConnection(
 	return nil
 }
 
-// SetMultiStaUseCase calls setMultiStaUseCase on the remote Binder endpoint.
+// SetMultiStaUseCase invokes setMultiStaUseCase on the Binder endpoint and processes its reply.
 //
-// Example: call SetMultiStaUseCase on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) SetMultiStaUseCase(
 	ctx context.Context,
 	useCase IWifiChipMultiStaUseCase,
@@ -3848,9 +3848,9 @@ func (p *WifiChipProxy) SetMultiStaUseCase(
 	return nil
 }
 
-// StartLoggingToDebugRingBuffer calls startLoggingToDebugRingBuffer on the remote Binder endpoint.
+// StartLoggingToDebugRingBuffer invokes startLoggingToDebugRingBuffer on the Binder endpoint and processes its reply.
 //
-// Example: call StartLoggingToDebugRingBuffer on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) StartLoggingToDebugRingBuffer(
 	ctx context.Context,
 	ringName string,
@@ -3935,9 +3935,9 @@ func (p *WifiChipProxy) StartLoggingToDebugRingBuffer(
 	return nil
 }
 
-// StopLoggingToDebugRingBuffer calls stopLoggingToDebugRingBuffer on the remote Binder endpoint.
+// StopLoggingToDebugRingBuffer invokes stopLoggingToDebugRingBuffer on the Binder endpoint and processes its reply.
 //
-// Example: call StopLoggingToDebugRingBuffer on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) StopLoggingToDebugRingBuffer(
 	ctx context.Context,
 ) (_err error) {
@@ -4006,9 +4006,9 @@ func (p *WifiChipProxy) StopLoggingToDebugRingBuffer(
 	return nil
 }
 
-// TriggerSubsystemRestart calls triggerSubsystemRestart on the remote Binder endpoint.
+// TriggerSubsystemRestart invokes triggerSubsystemRestart on the Binder endpoint and processes its reply.
 //
-// Example: call TriggerSubsystemRestart on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) TriggerSubsystemRestart(
 	ctx context.Context,
 ) (_err error) {
@@ -4077,9 +4077,9 @@ func (p *WifiChipProxy) TriggerSubsystemRestart(
 	return nil
 }
 
-// EnableStaChannelForPeerNetwork calls enableStaChannelForPeerNetwork on the remote Binder endpoint.
+// EnableStaChannelForPeerNetwork invokes enableStaChannelForPeerNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call EnableStaChannelForPeerNetwork on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) EnableStaChannelForPeerNetwork(
 	ctx context.Context,
 	channelCategoryEnableFlag int32,
@@ -4152,9 +4152,9 @@ func (p *WifiChipProxy) EnableStaChannelForPeerNetwork(
 	return nil
 }
 
-// SetMloMode calls setMloMode on the remote Binder endpoint.
+// SetMloMode invokes setMloMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetMloMode on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) SetMloMode(
 	ctx context.Context,
 	mode IWifiChipChipMloMode,
@@ -4227,9 +4227,9 @@ func (p *WifiChipProxy) SetMloMode(
 	return nil
 }
 
-// CreateApOrBridgedApIface calls createApOrBridgedApIface on the remote Binder endpoint.
+// CreateApOrBridgedApIface invokes createApOrBridgedApIface on the Binder endpoint and processes its reply.
 //
-// Example: call CreateApOrBridgedApIface on the IWifiChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiChipProxy) CreateApOrBridgedApIface(
 	ctx context.Context,
 	iface IfaceConcurrencyType,
@@ -4338,9 +4338,9 @@ func (p *WifiChipProxy) CreateApOrBridgedApIface(
 	return _result, nil
 }
 
-// SetVoipMode calls setVoipMode on the remote Binder endpoint.
+// SetVoipMode invokes setVoipMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetVoipMode on the IWifiChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiChipProxy) SetVoipMode(
 	ctx context.Context,
 	mode IWifiChipVoipMode,

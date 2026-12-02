@@ -57,9 +57,9 @@ func (p *AutoFillServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAutoFillService = (*AutoFillServiceProxy)(nil)
 
-// OnConnectedStateChanged calls onConnectedStateChanged on the remote Binder endpoint.
+// OnConnectedStateChanged invokes onConnectedStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnConnectedStateChanged on the IAutoFillService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillServiceProxy) OnConnectedStateChanged(
 	ctx context.Context,
 	connected bool,
@@ -121,9 +121,9 @@ func (p *AutoFillServiceProxy) OnConnectedStateChanged(
 	return _err
 }
 
-// OnFillRequest calls onFillRequest on the remote Binder endpoint.
+// OnFillRequest invokes onFillRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnFillRequest on the IAutoFillService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillServiceProxy) OnFillRequest(
 	ctx context.Context,
 	request FillRequest,
@@ -199,9 +199,9 @@ func (p *AutoFillServiceProxy) OnFillRequest(
 	return _err
 }
 
-// OnFillCredentialRequest calls onFillCredentialRequest on the remote Binder endpoint.
+// OnFillCredentialRequest invokes onFillCredentialRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnFillCredentialRequest on the IAutoFillService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillServiceProxy) OnFillCredentialRequest(
 	ctx context.Context,
 	request FillRequest,
@@ -285,9 +285,9 @@ func (p *AutoFillServiceProxy) OnFillCredentialRequest(
 	return _err
 }
 
-// OnSaveRequest calls onSaveRequest on the remote Binder endpoint.
+// OnSaveRequest invokes onSaveRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnSaveRequest on the IAutoFillService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillServiceProxy) OnSaveRequest(
 	ctx context.Context,
 	request SaveRequest,
@@ -363,9 +363,9 @@ func (p *AutoFillServiceProxy) OnSaveRequest(
 	return _err
 }
 
-// OnSavedPasswordCountRequest calls onSavedPasswordCountRequest on the remote Binder endpoint.
+// OnSavedPasswordCountRequest invokes onSavedPasswordCountRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnSavedPasswordCountRequest on the IAutoFillService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillServiceProxy) OnSavedPasswordCountRequest(
 	ctx context.Context,
 	receiver os.IResultReceiver,
@@ -431,9 +431,9 @@ func (p *AutoFillServiceProxy) OnSavedPasswordCountRequest(
 	return _err
 }
 
-// OnConvertCredentialRequest calls onConvertCredentialRequest on the remote Binder endpoint.
+// OnConvertCredentialRequest invokes onConvertCredentialRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnConvertCredentialRequest on the IAutoFillService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillServiceProxy) OnConvertCredentialRequest(
 	ctx context.Context,
 	convertCredentialRequest ConvertCredentialRequest,

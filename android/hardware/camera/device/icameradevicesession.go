@@ -74,9 +74,9 @@ func (p *CameraDeviceSessionProxy) AsBinder() binder.IBinder {
 
 var _ ICameraDeviceSession = (*CameraDeviceSessionProxy)(nil)
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the ICameraDeviceSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CameraDeviceSessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -145,9 +145,9 @@ func (p *CameraDeviceSessionProxy) Close(
 	return nil
 }
 
-// ConfigureStreams calls configureStreams on the remote Binder endpoint.
+// ConfigureStreams invokes configureStreams on the Binder endpoint and processes its reply.
 //
-// Example: call ConfigureStreams on the ICameraDeviceSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraDeviceSessionProxy) ConfigureStreams(
 	ctx context.Context,
 	requestedConfiguration StreamConfiguration,
@@ -249,9 +249,9 @@ func (p *CameraDeviceSessionProxy) ConfigureStreams(
 	return _result, nil
 }
 
-// ConstructDefaultRequestSettings calls constructDefaultRequestSettings on the remote Binder endpoint.
+// ConstructDefaultRequestSettings invokes constructDefaultRequestSettings on the Binder endpoint and processes its reply.
 //
-// Example: call ConstructDefaultRequestSettings on the ICameraDeviceSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraDeviceSessionProxy) ConstructDefaultRequestSettings(
 	ctx context.Context,
 	type_ RequestTemplate,
@@ -334,9 +334,9 @@ func (p *CameraDeviceSessionProxy) ConstructDefaultRequestSettings(
 	return _result, nil
 }
 
-// Flush calls flush on the remote Binder endpoint.
+// Flush invokes flush on the Binder endpoint and processes its reply.
 //
-// Example: call Flush on the ICameraDeviceSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CameraDeviceSessionProxy) Flush(
 	ctx context.Context,
 ) (_err error) {
@@ -405,9 +405,9 @@ func (p *CameraDeviceSessionProxy) Flush(
 	return nil
 }
 
-// GetCaptureRequestMetadataQueue calls getCaptureRequestMetadataQueue on the remote Binder endpoint.
+// GetCaptureRequestMetadataQueue invokes getCaptureRequestMetadataQueue on the Binder endpoint and processes its reply.
 //
-// Example: call GetCaptureRequestMetadataQueue on the ICameraDeviceSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraDeviceSessionProxy) GetCaptureRequestMetadataQueue(
 	ctx context.Context,
 ) (_result fmq.MQDescriptor, _err error) {
@@ -486,9 +486,9 @@ func (p *CameraDeviceSessionProxy) GetCaptureRequestMetadataQueue(
 	return _result, nil
 }
 
-// GetCaptureResultMetadataQueue calls getCaptureResultMetadataQueue on the remote Binder endpoint.
+// GetCaptureResultMetadataQueue invokes getCaptureResultMetadataQueue on the Binder endpoint and processes its reply.
 //
-// Example: call GetCaptureResultMetadataQueue on the ICameraDeviceSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraDeviceSessionProxy) GetCaptureResultMetadataQueue(
 	ctx context.Context,
 ) (_result fmq.MQDescriptor, _err error) {
@@ -567,9 +567,9 @@ func (p *CameraDeviceSessionProxy) GetCaptureResultMetadataQueue(
 	return _result, nil
 }
 
-// IsReconfigurationRequired calls isReconfigurationRequired on the remote Binder endpoint.
+// IsReconfigurationRequired invokes isReconfigurationRequired on the Binder endpoint and processes its reply.
 //
-// Example: call IsReconfigurationRequired on the ICameraDeviceSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraDeviceSessionProxy) IsReconfigurationRequired(
 	ctx context.Context,
 	oldSessionParams CameraMetadata,
@@ -663,9 +663,9 @@ func (p *CameraDeviceSessionProxy) IsReconfigurationRequired(
 	return _result, nil
 }
 
-// ProcessCaptureRequest calls processCaptureRequest on the remote Binder endpoint.
+// ProcessCaptureRequest invokes processCaptureRequest on the Binder endpoint and processes its reply.
 //
-// Example: call ProcessCaptureRequest on the ICameraDeviceSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraDeviceSessionProxy) ProcessCaptureRequest(
 	ctx context.Context,
 	requests []CaptureRequest,
@@ -779,9 +779,9 @@ func (p *CameraDeviceSessionProxy) ProcessCaptureRequest(
 	return _result, nil
 }
 
-// SignalStreamFlush calls signalStreamFlush on the remote Binder endpoint.
+// SignalStreamFlush invokes signalStreamFlush on the Binder endpoint without a service reply.
 //
-// Example: call SignalStreamFlush on the ICameraDeviceSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CameraDeviceSessionProxy) SignalStreamFlush(
 	ctx context.Context,
 	streamIds []int32,
@@ -857,9 +857,9 @@ func (p *CameraDeviceSessionProxy) SignalStreamFlush(
 	return _err
 }
 
-// SwitchToOffline calls switchToOffline on the remote Binder endpoint.
+// SwitchToOffline invokes switchToOffline on the Binder endpoint and processes its reply.
 //
-// Example: call SwitchToOffline on the ICameraDeviceSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraDeviceSessionProxy) SwitchToOffline(
 	ctx context.Context,
 	streamsToKeep []int32,
@@ -989,9 +989,9 @@ func (p *CameraDeviceSessionProxy) SwitchToOffline(
 	return _result, _outOfflineSessionInfo, nil
 }
 
-// RepeatingRequestEnd calls repeatingRequestEnd on the remote Binder endpoint.
+// RepeatingRequestEnd invokes repeatingRequestEnd on the Binder endpoint and processes its reply.
 //
-// Example: call RepeatingRequestEnd on the ICameraDeviceSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CameraDeviceSessionProxy) RepeatingRequestEnd(
 	ctx context.Context,
 	frameNumber int32,
@@ -1078,9 +1078,9 @@ func (p *CameraDeviceSessionProxy) RepeatingRequestEnd(
 	return nil
 }
 
-// ConfigureStreamsV2 calls configureStreamsV2 on the remote Binder endpoint.
+// ConfigureStreamsV2 invokes configureStreamsV2 on the Binder endpoint and processes its reply.
 //
-// Example: call ConfigureStreamsV2 on the ICameraDeviceSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraDeviceSessionProxy) ConfigureStreamsV2(
 	ctx context.Context,
 	requestedConfiguration StreamConfiguration,

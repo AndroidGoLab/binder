@@ -46,9 +46,9 @@ func (p *CountryDetectorProxy) AsBinder() binder.IBinder {
 
 var _ ICountryDetector = (*CountryDetectorProxy)(nil)
 
-// DetectCountry calls detectCountry on the remote Binder endpoint.
+// DetectCountry invokes detectCountry on the Binder endpoint and processes its reply.
 //
-// Example: call DetectCountry on the ICountryDetector service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CountryDetectorProxy) DetectCountry(
 	ctx context.Context,
 ) (_result Country, _err error) {
@@ -127,9 +127,9 @@ func (p *CountryDetectorProxy) DetectCountry(
 	return _result, nil
 }
 
-// AddCountryListener calls addCountryListener on the remote Binder endpoint.
+// AddCountryListener invokes addCountryListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddCountryListener on the ICountryDetector service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CountryDetectorProxy) AddCountryListener(
 	ctx context.Context,
 	listener ICountryListener,
@@ -214,9 +214,9 @@ func (p *CountryDetectorProxy) AddCountryListener(
 	return nil
 }
 
-// RemoveCountryListener calls removeCountryListener on the remote Binder endpoint.
+// RemoveCountryListener invokes removeCountryListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveCountryListener on the ICountryDetector service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CountryDetectorProxy) RemoveCountryListener(
 	ctx context.Context,
 	listener ICountryListener,

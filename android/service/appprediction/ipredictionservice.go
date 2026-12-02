@@ -67,9 +67,9 @@ func (p *PredictionServiceProxy) AsBinder() binder.IBinder {
 
 var _ IPredictionService = (*PredictionServiceProxy)(nil)
 
-// OnCreatePredictionSession calls onCreatePredictionSession on the remote Binder endpoint.
+// OnCreatePredictionSession invokes onCreatePredictionSession on the Binder endpoint without a service reply.
 //
-// Example: call OnCreatePredictionSession on the IPredictionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PredictionServiceProxy) OnCreatePredictionSession(
 	ctx context.Context,
 	context_ prediction.AppPredictionContext,
@@ -147,9 +147,9 @@ func (p *PredictionServiceProxy) OnCreatePredictionSession(
 	return _err
 }
 
-// NotifyAppTargetEvent calls notifyAppTargetEvent on the remote Binder endpoint.
+// NotifyAppTargetEvent invokes notifyAppTargetEvent on the Binder endpoint without a service reply.
 //
-// Example: call NotifyAppTargetEvent on the IPredictionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PredictionServiceProxy) NotifyAppTargetEvent(
 	ctx context.Context,
 	sessionId prediction.AppPredictionSessionId,
@@ -227,9 +227,9 @@ func (p *PredictionServiceProxy) NotifyAppTargetEvent(
 	return _err
 }
 
-// NotifyLaunchLocationShown calls notifyLaunchLocationShown on the remote Binder endpoint.
+// NotifyLaunchLocationShown invokes notifyLaunchLocationShown on the Binder endpoint without a service reply.
 //
-// Example: call NotifyLaunchLocationShown on the IPredictionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PredictionServiceProxy) NotifyLaunchLocationShown(
 	ctx context.Context,
 	sessionId prediction.AppPredictionSessionId,
@@ -311,9 +311,9 @@ func (p *PredictionServiceProxy) NotifyLaunchLocationShown(
 	return _err
 }
 
-// SortAppTargets calls sortAppTargets on the remote Binder endpoint.
+// SortAppTargets invokes sortAppTargets on the Binder endpoint without a service reply.
 //
-// Example: call SortAppTargets on the IPredictionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PredictionServiceProxy) SortAppTargets(
 	ctx context.Context,
 	sessionId prediction.AppPredictionSessionId,
@@ -399,9 +399,9 @@ func (p *PredictionServiceProxy) SortAppTargets(
 	return _err
 }
 
-// RegisterPredictionUpdates calls registerPredictionUpdates on the remote Binder endpoint.
+// RegisterPredictionUpdates invokes registerPredictionUpdates on the Binder endpoint without a service reply.
 //
-// Example: call RegisterPredictionUpdates on the IPredictionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PredictionServiceProxy) RegisterPredictionUpdates(
 	ctx context.Context,
 	sessionId prediction.AppPredictionSessionId,
@@ -477,9 +477,9 @@ func (p *PredictionServiceProxy) RegisterPredictionUpdates(
 	return _err
 }
 
-// UnregisterPredictionUpdates calls unregisterPredictionUpdates on the remote Binder endpoint.
+// UnregisterPredictionUpdates invokes unregisterPredictionUpdates on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterPredictionUpdates on the IPredictionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PredictionServiceProxy) UnregisterPredictionUpdates(
 	ctx context.Context,
 	sessionId prediction.AppPredictionSessionId,
@@ -555,9 +555,9 @@ func (p *PredictionServiceProxy) UnregisterPredictionUpdates(
 	return _err
 }
 
-// RequestPredictionUpdate calls requestPredictionUpdate on the remote Binder endpoint.
+// RequestPredictionUpdate invokes requestPredictionUpdate on the Binder endpoint without a service reply.
 //
-// Example: call RequestPredictionUpdate on the IPredictionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PredictionServiceProxy) RequestPredictionUpdate(
 	ctx context.Context,
 	sessionId prediction.AppPredictionSessionId,
@@ -625,9 +625,9 @@ func (p *PredictionServiceProxy) RequestPredictionUpdate(
 	return _err
 }
 
-// OnDestroyPredictionSession calls onDestroyPredictionSession on the remote Binder endpoint.
+// OnDestroyPredictionSession invokes onDestroyPredictionSession on the Binder endpoint without a service reply.
 //
-// Example: call OnDestroyPredictionSession on the IPredictionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PredictionServiceProxy) OnDestroyPredictionSession(
 	ctx context.Context,
 	sessionId prediction.AppPredictionSessionId,
@@ -695,9 +695,9 @@ func (p *PredictionServiceProxy) OnDestroyPredictionSession(
 	return _err
 }
 
-// RequestServiceFeatures calls requestServiceFeatures on the remote Binder endpoint.
+// RequestServiceFeatures invokes requestServiceFeatures on the Binder endpoint without a service reply.
 //
-// Example: call RequestServiceFeatures on the IPredictionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PredictionServiceProxy) RequestServiceFeatures(
 	ctx context.Context,
 	sessionId prediction.AppPredictionSessionId,

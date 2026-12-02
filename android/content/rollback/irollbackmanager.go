@@ -63,9 +63,9 @@ func (p *RollbackManagerProxy) AsBinder() binder.IBinder {
 
 var _ IRollbackManager = (*RollbackManagerProxy)(nil)
 
-// GetAvailableRollbacks calls getAvailableRollbacks on the remote Binder endpoint.
+// GetAvailableRollbacks invokes getAvailableRollbacks on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvailableRollbacks on the IRollbackManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RollbackManagerProxy) GetAvailableRollbacks(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -144,9 +144,9 @@ func (p *RollbackManagerProxy) GetAvailableRollbacks(
 	return _result, nil
 }
 
-// GetRecentlyCommittedRollbacks calls getRecentlyCommittedRollbacks on the remote Binder endpoint.
+// GetRecentlyCommittedRollbacks invokes getRecentlyCommittedRollbacks on the Binder endpoint and processes its reply.
 //
-// Example: call GetRecentlyCommittedRollbacks on the IRollbackManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RollbackManagerProxy) GetRecentlyCommittedRollbacks(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -225,9 +225,9 @@ func (p *RollbackManagerProxy) GetRecentlyCommittedRollbacks(
 	return _result, nil
 }
 
-// CommitRollback calls commitRollback on the remote Binder endpoint.
+// CommitRollback invokes commitRollback on the Binder endpoint and processes its reply.
 //
-// Example: call CommitRollback on the IRollbackManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RollbackManagerProxy) CommitRollback(
 	ctx context.Context,
 	rollbackId int32,
@@ -332,9 +332,9 @@ func (p *RollbackManagerProxy) CommitRollback(
 	return nil
 }
 
-// SnapshotAndRestoreUserData calls snapshotAndRestoreUserData on the remote Binder endpoint.
+// SnapshotAndRestoreUserData invokes snapshotAndRestoreUserData on the Binder endpoint and processes its reply.
 //
-// Example: call SnapshotAndRestoreUserData on the IRollbackManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 	ctx context.Context,
 	packageName string,
@@ -441,9 +441,9 @@ func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 	return nil
 }
 
-// ReloadPersistedData calls reloadPersistedData on the remote Binder endpoint.
+// ReloadPersistedData invokes reloadPersistedData on the Binder endpoint and processes its reply.
 //
-// Example: call ReloadPersistedData on the IRollbackManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RollbackManagerProxy) ReloadPersistedData(
 	ctx context.Context,
 ) (_err error) {
@@ -512,9 +512,9 @@ func (p *RollbackManagerProxy) ReloadPersistedData(
 	return nil
 }
 
-// ExpireRollbackForPackage calls expireRollbackForPackage on the remote Binder endpoint.
+// ExpireRollbackForPackage invokes expireRollbackForPackage on the Binder endpoint and processes its reply.
 //
-// Example: call ExpireRollbackForPackage on the IRollbackManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RollbackManagerProxy) ExpireRollbackForPackage(
 	ctx context.Context,
 	packageName string,
@@ -587,9 +587,9 @@ func (p *RollbackManagerProxy) ExpireRollbackForPackage(
 	return nil
 }
 
-// NotifyStagedSession calls notifyStagedSession on the remote Binder endpoint.
+// NotifyStagedSession invokes notifyStagedSession on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyStagedSession on the IRollbackManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RollbackManagerProxy) NotifyStagedSession(
 	ctx context.Context,
 	sessionId int32,
@@ -667,9 +667,9 @@ func (p *RollbackManagerProxy) NotifyStagedSession(
 	return _result, nil
 }
 
-// BlockRollbackManager calls blockRollbackManager on the remote Binder endpoint.
+// BlockRollbackManager invokes blockRollbackManager on the Binder endpoint and processes its reply.
 //
-// Example: call BlockRollbackManager on the IRollbackManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RollbackManagerProxy) BlockRollbackManager(
 	ctx context.Context,
 	millis int64,

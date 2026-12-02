@@ -40,9 +40,9 @@ func (p *TunnelModeEnabledListenerProxy) AsBinder() binder.IBinder {
 
 var _ ITunnelModeEnabledListener = (*TunnelModeEnabledListenerProxy)(nil)
 
-// OnTunnelModeEnabledChanged calls onTunnelModeEnabledChanged on the remote Binder endpoint.
+// OnTunnelModeEnabledChanged invokes onTunnelModeEnabledChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTunnelModeEnabledChanged on the ITunnelModeEnabledListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TunnelModeEnabledListenerProxy) OnTunnelModeEnabledChanged(
 	ctx context.Context,
 	enabled bool,

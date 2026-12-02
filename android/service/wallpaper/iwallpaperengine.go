@@ -91,9 +91,9 @@ func (p *WallpaperEngineProxy) AsBinder() binder.IBinder {
 
 var _ IWallpaperEngine = (*WallpaperEngineProxy)(nil)
 
-// SetDesiredSize calls setDesiredSize on the remote Binder endpoint.
+// SetDesiredSize invokes setDesiredSize on the Binder endpoint without a service reply.
 //
-// Example: call SetDesiredSize on the IWallpaperEngine service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperEngineProxy) SetDesiredSize(
 	ctx context.Context,
 	width int32,
@@ -159,9 +159,9 @@ func (p *WallpaperEngineProxy) SetDesiredSize(
 	return _err
 }
 
-// SetDisplayPadding calls setDisplayPadding on the remote Binder endpoint.
+// SetDisplayPadding invokes setDisplayPadding on the Binder endpoint without a service reply.
 //
-// Example: call SetDisplayPadding on the IWallpaperEngine service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperEngineProxy) SetDisplayPadding(
 	ctx context.Context,
 	padding graphics.Rect,
@@ -229,9 +229,9 @@ func (p *WallpaperEngineProxy) SetDisplayPadding(
 	return _err
 }
 
-// SetVisibility calls setVisibility on the remote Binder endpoint.
+// SetVisibility invokes setVisibility on the Binder endpoint without a service reply.
 //
-// Example: call SetVisibility on the IWallpaperEngine service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperEngineProxy) SetVisibility(
 	ctx context.Context,
 	visible bool,
@@ -293,9 +293,9 @@ func (p *WallpaperEngineProxy) SetVisibility(
 	return _err
 }
 
-// OnScreenTurningOn calls onScreenTurningOn on the remote Binder endpoint.
+// OnScreenTurningOn invokes onScreenTurningOn on the Binder endpoint without a service reply.
 //
-// Example: call OnScreenTurningOn on the IWallpaperEngine service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperEngineProxy) OnScreenTurningOn(
 	ctx context.Context,
 ) (_err error) {
@@ -353,9 +353,9 @@ func (p *WallpaperEngineProxy) OnScreenTurningOn(
 	return _err
 }
 
-// OnScreenTurnedOn calls onScreenTurnedOn on the remote Binder endpoint.
+// OnScreenTurnedOn invokes onScreenTurnedOn on the Binder endpoint without a service reply.
 //
-// Example: call OnScreenTurnedOn on the IWallpaperEngine service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperEngineProxy) OnScreenTurnedOn(
 	ctx context.Context,
 ) (_err error) {
@@ -413,9 +413,9 @@ func (p *WallpaperEngineProxy) OnScreenTurnedOn(
 	return _err
 }
 
-// SetInAmbientMode calls setInAmbientMode on the remote Binder endpoint.
+// SetInAmbientMode invokes setInAmbientMode on the Binder endpoint without a service reply.
 //
-// Example: call SetInAmbientMode on the IWallpaperEngine service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperEngineProxy) SetInAmbientMode(
 	ctx context.Context,
 	inAmbientDisplay bool,
@@ -481,9 +481,9 @@ func (p *WallpaperEngineProxy) SetInAmbientMode(
 	return _err
 }
 
-// DispatchPointer calls dispatchPointer on the remote Binder endpoint.
+// DispatchPointer invokes dispatchPointer on the Binder endpoint without a service reply.
 //
-// Example: call DispatchPointer on the IWallpaperEngine service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperEngineProxy) DispatchPointer(
 	ctx context.Context,
 	event view.MotionEvent,
@@ -551,9 +551,9 @@ func (p *WallpaperEngineProxy) DispatchPointer(
 	return _err
 }
 
-// DispatchWallpaperCommand calls dispatchWallpaperCommand on the remote Binder endpoint.
+// DispatchWallpaperCommand invokes dispatchWallpaperCommand on the Binder endpoint without a service reply.
 //
-// Example: call DispatchWallpaperCommand on the IWallpaperEngine service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperEngineProxy) DispatchWallpaperCommand(
 	ctx context.Context,
 	action string,
@@ -637,9 +637,9 @@ func (p *WallpaperEngineProxy) DispatchWallpaperCommand(
 	return _err
 }
 
-// RequestWallpaperColors calls requestWallpaperColors on the remote Binder endpoint.
+// RequestWallpaperColors invokes requestWallpaperColors on the Binder endpoint without a service reply.
 //
-// Example: call RequestWallpaperColors on the IWallpaperEngine service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperEngineProxy) RequestWallpaperColors(
 	ctx context.Context,
 ) (_err error) {
@@ -697,9 +697,9 @@ func (p *WallpaperEngineProxy) RequestWallpaperColors(
 	return _err
 }
 
-// Destroy calls destroy on the remote Binder endpoint.
+// Destroy invokes destroy on the Binder endpoint without a service reply.
 //
-// Example: call Destroy on the IWallpaperEngine service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperEngineProxy) Destroy(
 	ctx context.Context,
 ) (_err error) {
@@ -757,9 +757,9 @@ func (p *WallpaperEngineProxy) Destroy(
 	return _err
 }
 
-// SetZoomOut calls setZoomOut on the remote Binder endpoint.
+// SetZoomOut invokes setZoomOut on the Binder endpoint without a service reply.
 //
-// Example: call SetZoomOut on the IWallpaperEngine service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperEngineProxy) SetZoomOut(
 	ctx context.Context,
 	scale float32,
@@ -821,9 +821,9 @@ func (p *WallpaperEngineProxy) SetZoomOut(
 	return _err
 }
 
-// ResizePreview calls resizePreview on the remote Binder endpoint.
+// ResizePreview invokes resizePreview on the Binder endpoint without a service reply.
 //
-// Example: call ResizePreview on the IWallpaperEngine service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperEngineProxy) ResizePreview(
 	ctx context.Context,
 	positionInWindow graphics.Rect,
@@ -891,9 +891,9 @@ func (p *WallpaperEngineProxy) ResizePreview(
 	return _err
 }
 
-// RemoveLocalColorsAreas calls removeLocalColorsAreas on the remote Binder endpoint.
+// RemoveLocalColorsAreas invokes removeLocalColorsAreas on the Binder endpoint without a service reply.
 //
-// Example: call RemoveLocalColorsAreas on the IWallpaperEngine service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperEngineProxy) RemoveLocalColorsAreas(
 	ctx context.Context,
 	regions []graphics.RectF,
@@ -975,9 +975,9 @@ func (p *WallpaperEngineProxy) RemoveLocalColorsAreas(
 	return _err
 }
 
-// AddLocalColorsAreas calls addLocalColorsAreas on the remote Binder endpoint.
+// AddLocalColorsAreas invokes addLocalColorsAreas on the Binder endpoint without a service reply.
 //
-// Example: call AddLocalColorsAreas on the IWallpaperEngine service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperEngineProxy) AddLocalColorsAreas(
 	ctx context.Context,
 	regions []graphics.RectF,
@@ -1059,9 +1059,9 @@ func (p *WallpaperEngineProxy) AddLocalColorsAreas(
 	return _err
 }
 
-// MirrorSurfaceControl calls mirrorSurfaceControl on the remote Binder endpoint.
+// MirrorSurfaceControl invokes mirrorSurfaceControl on the Binder endpoint and processes its reply.
 //
-// Example: call MirrorSurfaceControl on the IWallpaperEngine service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WallpaperEngineProxy) MirrorSurfaceControl(
 	ctx context.Context,
 ) (_result view.SurfaceControl, _err error) {
@@ -1140,9 +1140,9 @@ func (p *WallpaperEngineProxy) MirrorSurfaceControl(
 	return _result, nil
 }
 
-// ApplyDimming calls applyDimming on the remote Binder endpoint.
+// ApplyDimming invokes applyDimming on the Binder endpoint without a service reply.
 //
-// Example: call ApplyDimming on the IWallpaperEngine service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperEngineProxy) ApplyDimming(
 	ctx context.Context,
 	dimAmount float32,
@@ -1204,9 +1204,9 @@ func (p *WallpaperEngineProxy) ApplyDimming(
 	return _err
 }
 
-// SetWallpaperFlags calls setWallpaperFlags on the remote Binder endpoint.
+// SetWallpaperFlags invokes setWallpaperFlags on the Binder endpoint without a service reply.
 //
-// Example: call SetWallpaperFlags on the IWallpaperEngine service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperEngineProxy) SetWallpaperFlags(
 	ctx context.Context,
 	which int32,

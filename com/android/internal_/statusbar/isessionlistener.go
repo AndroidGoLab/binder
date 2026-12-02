@@ -44,9 +44,9 @@ func (p *SessionListenerProxy) AsBinder() binder.IBinder {
 
 var _ ISessionListener = (*SessionListenerProxy)(nil)
 
-// OnSessionStarted calls onSessionStarted on the remote Binder endpoint.
+// OnSessionStarted invokes onSessionStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnSessionStarted on the ISessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionListenerProxy) OnSessionStarted(
 	ctx context.Context,
 	sessionType int32,
@@ -118,9 +118,9 @@ func (p *SessionListenerProxy) OnSessionStarted(
 	return _err
 }
 
-// OnSessionEnded calls onSessionEnded on the remote Binder endpoint.
+// OnSessionEnded invokes onSessionEnded on the Binder endpoint without a service reply.
 //
-// Example: call OnSessionEnded on the ISessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SessionListenerProxy) OnSessionEnded(
 	ctx context.Context,
 	sessionType int32,

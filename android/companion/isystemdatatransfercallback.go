@@ -43,9 +43,9 @@ func (p *SystemDataTransferCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISystemDataTransferCallback = (*SystemDataTransferCallbackProxy)(nil)
 
-// OnResult calls onResult on the remote Binder endpoint.
+// OnResult invokes onResult on the Binder endpoint without a service reply.
 //
-// Example: call OnResult on the ISystemDataTransferCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemDataTransferCallbackProxy) OnResult(
 	ctx context.Context,
 ) (_err error) {
@@ -103,9 +103,9 @@ func (p *SystemDataTransferCallbackProxy) OnResult(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the ISystemDataTransferCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SystemDataTransferCallbackProxy) OnError(
 	ctx context.Context,
 	error_ string,

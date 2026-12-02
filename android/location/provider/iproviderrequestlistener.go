@@ -40,9 +40,9 @@ func (p *ProviderRequestListenerProxy) AsBinder() binder.IBinder {
 
 var _ IProviderRequestListener = (*ProviderRequestListenerProxy)(nil)
 
-// OnProviderRequestChanged calls onProviderRequestChanged on the remote Binder endpoint.
+// OnProviderRequestChanged invokes onProviderRequestChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnProviderRequestChanged on the IProviderRequestListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ProviderRequestListenerProxy) OnProviderRequestChanged(
 	ctx context.Context,
 	provider string,

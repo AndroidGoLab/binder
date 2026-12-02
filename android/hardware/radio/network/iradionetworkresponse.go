@@ -179,9 +179,9 @@ func (p *RadioNetworkResponseProxy) AsBinder() binder.IBinder {
 
 var _ IRadioNetworkResponse = (*RadioNetworkResponseProxy)(nil)
 
-// AcknowledgeRequest calls acknowledgeRequest on the remote Binder endpoint.
+// AcknowledgeRequest invokes acknowledgeRequest on the Binder endpoint without a service reply.
 //
-// Example: call AcknowledgeRequest on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) AcknowledgeRequest(
 	ctx context.Context,
 	serial int32,
@@ -243,9 +243,9 @@ func (p *RadioNetworkResponseProxy) AcknowledgeRequest(
 	return _err
 }
 
-// GetAllowedNetworkTypesBitmapResponse calls getAllowedNetworkTypesBitmapResponse on the remote Binder endpoint.
+// GetAllowedNetworkTypesBitmapResponse invokes getAllowedNetworkTypesBitmapResponse on the Binder endpoint without a service reply.
 //
-// Example: call GetAllowedNetworkTypesBitmapResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) GetAllowedNetworkTypesBitmapResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -317,9 +317,9 @@ func (p *RadioNetworkResponseProxy) GetAllowedNetworkTypesBitmapResponse(
 	return _err
 }
 
-// GetAvailableBandModesResponse calls getAvailableBandModesResponse on the remote Binder endpoint.
+// GetAvailableBandModesResponse invokes getAvailableBandModesResponse on the Binder endpoint without a service reply.
 //
-// Example: call GetAvailableBandModesResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) GetAvailableBandModesResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -401,9 +401,9 @@ func (p *RadioNetworkResponseProxy) GetAvailableBandModesResponse(
 	return _err
 }
 
-// GetAvailableNetworksResponse calls getAvailableNetworksResponse on the remote Binder endpoint.
+// GetAvailableNetworksResponse invokes getAvailableNetworksResponse on the Binder endpoint without a service reply.
 //
-// Example: call GetAvailableNetworksResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) GetAvailableNetworksResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -491,9 +491,9 @@ func (p *RadioNetworkResponseProxy) GetAvailableNetworksResponse(
 	return _err
 }
 
-// GetBarringInfoResponse calls getBarringInfoResponse on the remote Binder endpoint.
+// GetBarringInfoResponse invokes getBarringInfoResponse on the Binder endpoint without a service reply.
 //
-// Example: call GetBarringInfoResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) GetBarringInfoResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -591,9 +591,9 @@ func (p *RadioNetworkResponseProxy) GetBarringInfoResponse(
 	return _err
 }
 
-// GetCdmaRoamingPreferenceResponse calls getCdmaRoamingPreferenceResponse on the remote Binder endpoint.
+// GetCdmaRoamingPreferenceResponse invokes getCdmaRoamingPreferenceResponse on the Binder endpoint without a service reply.
 //
-// Example: call GetCdmaRoamingPreferenceResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) GetCdmaRoamingPreferenceResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -665,9 +665,9 @@ func (p *RadioNetworkResponseProxy) GetCdmaRoamingPreferenceResponse(
 	return _err
 }
 
-// GetCellInfoListResponse calls getCellInfoListResponse on the remote Binder endpoint.
+// GetCellInfoListResponse invokes getCellInfoListResponse on the Binder endpoint without a service reply.
 //
-// Example: call GetCellInfoListResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) GetCellInfoListResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -755,9 +755,9 @@ func (p *RadioNetworkResponseProxy) GetCellInfoListResponse(
 	return _err
 }
 
-// GetDataRegistrationStateResponse calls getDataRegistrationStateResponse on the remote Binder endpoint.
+// GetDataRegistrationStateResponse invokes getDataRegistrationStateResponse on the Binder endpoint without a service reply.
 //
-// Example: call GetDataRegistrationStateResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) GetDataRegistrationStateResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -835,9 +835,9 @@ func (p *RadioNetworkResponseProxy) GetDataRegistrationStateResponse(
 	return _err
 }
 
-// GetImsRegistrationStateResponse calls getImsRegistrationStateResponse on the remote Binder endpoint.
+// GetImsRegistrationStateResponse invokes getImsRegistrationStateResponse on the Binder endpoint without a service reply.
 //
-// Example: call GetImsRegistrationStateResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) GetImsRegistrationStateResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -913,9 +913,9 @@ func (p *RadioNetworkResponseProxy) GetImsRegistrationStateResponse(
 	return _err
 }
 
-// GetNetworkSelectionModeResponse calls getNetworkSelectionModeResponse on the remote Binder endpoint.
+// GetNetworkSelectionModeResponse invokes getNetworkSelectionModeResponse on the Binder endpoint without a service reply.
 //
-// Example: call GetNetworkSelectionModeResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) GetNetworkSelectionModeResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -987,9 +987,9 @@ func (p *RadioNetworkResponseProxy) GetNetworkSelectionModeResponse(
 	return _err
 }
 
-// GetOperatorResponse calls getOperatorResponse on the remote Binder endpoint.
+// GetOperatorResponse invokes getOperatorResponse on the Binder endpoint without a service reply.
 //
-// Example: call GetOperatorResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) GetOperatorResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1069,9 +1069,9 @@ func (p *RadioNetworkResponseProxy) GetOperatorResponse(
 	return _err
 }
 
-// GetSignalStrengthResponse calls getSignalStrengthResponse on the remote Binder endpoint.
+// GetSignalStrengthResponse invokes getSignalStrengthResponse on the Binder endpoint without a service reply.
 //
-// Example: call GetSignalStrengthResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) GetSignalStrengthResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1149,9 +1149,9 @@ func (p *RadioNetworkResponseProxy) GetSignalStrengthResponse(
 	return _err
 }
 
-// GetSystemSelectionChannelsResponse calls getSystemSelectionChannelsResponse on the remote Binder endpoint.
+// GetSystemSelectionChannelsResponse invokes getSystemSelectionChannelsResponse on the Binder endpoint without a service reply.
 //
-// Example: call GetSystemSelectionChannelsResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) GetSystemSelectionChannelsResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1239,9 +1239,9 @@ func (p *RadioNetworkResponseProxy) GetSystemSelectionChannelsResponse(
 	return _err
 }
 
-// GetVoiceRadioTechnologyResponse calls getVoiceRadioTechnologyResponse on the remote Binder endpoint.
+// GetVoiceRadioTechnologyResponse invokes getVoiceRadioTechnologyResponse on the Binder endpoint without a service reply.
 //
-// Example: call GetVoiceRadioTechnologyResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) GetVoiceRadioTechnologyResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1313,9 +1313,9 @@ func (p *RadioNetworkResponseProxy) GetVoiceRadioTechnologyResponse(
 	return _err
 }
 
-// GetVoiceRegistrationStateResponse calls getVoiceRegistrationStateResponse on the remote Binder endpoint.
+// GetVoiceRegistrationStateResponse invokes getVoiceRegistrationStateResponse on the Binder endpoint without a service reply.
 //
-// Example: call GetVoiceRegistrationStateResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) GetVoiceRegistrationStateResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1393,9 +1393,9 @@ func (p *RadioNetworkResponseProxy) GetVoiceRegistrationStateResponse(
 	return _err
 }
 
-// IsNrDualConnectivityEnabledResponse calls isNrDualConnectivityEnabledResponse on the remote Binder endpoint.
+// IsNrDualConnectivityEnabledResponse invokes isNrDualConnectivityEnabledResponse on the Binder endpoint without a service reply.
 //
-// Example: call IsNrDualConnectivityEnabledResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) IsNrDualConnectivityEnabledResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1467,9 +1467,9 @@ func (p *RadioNetworkResponseProxy) IsNrDualConnectivityEnabledResponse(
 	return _err
 }
 
-// SetAllowedNetworkTypesBitmapResponse calls setAllowedNetworkTypesBitmapResponse on the remote Binder endpoint.
+// SetAllowedNetworkTypesBitmapResponse invokes setAllowedNetworkTypesBitmapResponse on the Binder endpoint without a service reply.
 //
-// Example: call SetAllowedNetworkTypesBitmapResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) SetAllowedNetworkTypesBitmapResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1537,9 +1537,9 @@ func (p *RadioNetworkResponseProxy) SetAllowedNetworkTypesBitmapResponse(
 	return _err
 }
 
-// SetBandModeResponse calls setBandModeResponse on the remote Binder endpoint.
+// SetBandModeResponse invokes setBandModeResponse on the Binder endpoint without a service reply.
 //
-// Example: call SetBandModeResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) SetBandModeResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1607,9 +1607,9 @@ func (p *RadioNetworkResponseProxy) SetBandModeResponse(
 	return _err
 }
 
-// SetBarringPasswordResponse calls setBarringPasswordResponse on the remote Binder endpoint.
+// SetBarringPasswordResponse invokes setBarringPasswordResponse on the Binder endpoint without a service reply.
 //
-// Example: call SetBarringPasswordResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) SetBarringPasswordResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1677,9 +1677,9 @@ func (p *RadioNetworkResponseProxy) SetBarringPasswordResponse(
 	return _err
 }
 
-// SetCdmaRoamingPreferenceResponse calls setCdmaRoamingPreferenceResponse on the remote Binder endpoint.
+// SetCdmaRoamingPreferenceResponse invokes setCdmaRoamingPreferenceResponse on the Binder endpoint without a service reply.
 //
-// Example: call SetCdmaRoamingPreferenceResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) SetCdmaRoamingPreferenceResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1747,9 +1747,9 @@ func (p *RadioNetworkResponseProxy) SetCdmaRoamingPreferenceResponse(
 	return _err
 }
 
-// SetCellInfoListRateResponse calls setCellInfoListRateResponse on the remote Binder endpoint.
+// SetCellInfoListRateResponse invokes setCellInfoListRateResponse on the Binder endpoint without a service reply.
 //
-// Example: call SetCellInfoListRateResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) SetCellInfoListRateResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1817,9 +1817,9 @@ func (p *RadioNetworkResponseProxy) SetCellInfoListRateResponse(
 	return _err
 }
 
-// SetIndicationFilterResponse calls setIndicationFilterResponse on the remote Binder endpoint.
+// SetIndicationFilterResponse invokes setIndicationFilterResponse on the Binder endpoint without a service reply.
 //
-// Example: call SetIndicationFilterResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) SetIndicationFilterResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1887,9 +1887,9 @@ func (p *RadioNetworkResponseProxy) SetIndicationFilterResponse(
 	return _err
 }
 
-// SetLinkCapacityReportingCriteriaResponse calls setLinkCapacityReportingCriteriaResponse on the remote Binder endpoint.
+// SetLinkCapacityReportingCriteriaResponse invokes setLinkCapacityReportingCriteriaResponse on the Binder endpoint without a service reply.
 //
-// Example: call SetLinkCapacityReportingCriteriaResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) SetLinkCapacityReportingCriteriaResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -1957,9 +1957,9 @@ func (p *RadioNetworkResponseProxy) SetLinkCapacityReportingCriteriaResponse(
 	return _err
 }
 
-// SetLocationUpdatesResponse calls setLocationUpdatesResponse on the remote Binder endpoint.
+// SetLocationUpdatesResponse invokes setLocationUpdatesResponse on the Binder endpoint without a service reply.
 //
-// Example: call SetLocationUpdatesResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) SetLocationUpdatesResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2027,9 +2027,9 @@ func (p *RadioNetworkResponseProxy) SetLocationUpdatesResponse(
 	return _err
 }
 
-// SetNetworkSelectionModeAutomaticResponse calls setNetworkSelectionModeAutomaticResponse on the remote Binder endpoint.
+// SetNetworkSelectionModeAutomaticResponse invokes setNetworkSelectionModeAutomaticResponse on the Binder endpoint without a service reply.
 //
-// Example: call SetNetworkSelectionModeAutomaticResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) SetNetworkSelectionModeAutomaticResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2097,9 +2097,9 @@ func (p *RadioNetworkResponseProxy) SetNetworkSelectionModeAutomaticResponse(
 	return _err
 }
 
-// SetNetworkSelectionModeManualResponse calls setNetworkSelectionModeManualResponse on the remote Binder endpoint.
+// SetNetworkSelectionModeManualResponse invokes setNetworkSelectionModeManualResponse on the Binder endpoint without a service reply.
 //
-// Example: call SetNetworkSelectionModeManualResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) SetNetworkSelectionModeManualResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2167,9 +2167,9 @@ func (p *RadioNetworkResponseProxy) SetNetworkSelectionModeManualResponse(
 	return _err
 }
 
-// SetNrDualConnectivityStateResponse calls setNrDualConnectivityStateResponse on the remote Binder endpoint.
+// SetNrDualConnectivityStateResponse invokes setNrDualConnectivityStateResponse on the Binder endpoint without a service reply.
 //
-// Example: call SetNrDualConnectivityStateResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) SetNrDualConnectivityStateResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2237,9 +2237,9 @@ func (p *RadioNetworkResponseProxy) SetNrDualConnectivityStateResponse(
 	return _err
 }
 
-// SetSignalStrengthReportingCriteriaResponse calls setSignalStrengthReportingCriteriaResponse on the remote Binder endpoint.
+// SetSignalStrengthReportingCriteriaResponse invokes setSignalStrengthReportingCriteriaResponse on the Binder endpoint without a service reply.
 //
-// Example: call SetSignalStrengthReportingCriteriaResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) SetSignalStrengthReportingCriteriaResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2307,9 +2307,9 @@ func (p *RadioNetworkResponseProxy) SetSignalStrengthReportingCriteriaResponse(
 	return _err
 }
 
-// SetSuppServiceNotificationsResponse calls setSuppServiceNotificationsResponse on the remote Binder endpoint.
+// SetSuppServiceNotificationsResponse invokes setSuppServiceNotificationsResponse on the Binder endpoint without a service reply.
 //
-// Example: call SetSuppServiceNotificationsResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) SetSuppServiceNotificationsResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2377,9 +2377,9 @@ func (p *RadioNetworkResponseProxy) SetSuppServiceNotificationsResponse(
 	return _err
 }
 
-// SetSystemSelectionChannelsResponse calls setSystemSelectionChannelsResponse on the remote Binder endpoint.
+// SetSystemSelectionChannelsResponse invokes setSystemSelectionChannelsResponse on the Binder endpoint without a service reply.
 //
-// Example: call SetSystemSelectionChannelsResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) SetSystemSelectionChannelsResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2447,9 +2447,9 @@ func (p *RadioNetworkResponseProxy) SetSystemSelectionChannelsResponse(
 	return _err
 }
 
-// StartNetworkScanResponse calls startNetworkScanResponse on the remote Binder endpoint.
+// StartNetworkScanResponse invokes startNetworkScanResponse on the Binder endpoint without a service reply.
 //
-// Example: call StartNetworkScanResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) StartNetworkScanResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2517,9 +2517,9 @@ func (p *RadioNetworkResponseProxy) StartNetworkScanResponse(
 	return _err
 }
 
-// StopNetworkScanResponse calls stopNetworkScanResponse on the remote Binder endpoint.
+// StopNetworkScanResponse invokes stopNetworkScanResponse on the Binder endpoint without a service reply.
 //
-// Example: call StopNetworkScanResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) StopNetworkScanResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2587,9 +2587,9 @@ func (p *RadioNetworkResponseProxy) StopNetworkScanResponse(
 	return _err
 }
 
-// SupplyNetworkDepersonalizationResponse calls supplyNetworkDepersonalizationResponse on the remote Binder endpoint.
+// SupplyNetworkDepersonalizationResponse invokes supplyNetworkDepersonalizationResponse on the Binder endpoint without a service reply.
 //
-// Example: call SupplyNetworkDepersonalizationResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) SupplyNetworkDepersonalizationResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2661,9 +2661,9 @@ func (p *RadioNetworkResponseProxy) SupplyNetworkDepersonalizationResponse(
 	return _err
 }
 
-// SetUsageSettingResponse calls setUsageSettingResponse on the remote Binder endpoint.
+// SetUsageSettingResponse invokes setUsageSettingResponse on the Binder endpoint without a service reply.
 //
-// Example: call SetUsageSettingResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) SetUsageSettingResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2731,9 +2731,9 @@ func (p *RadioNetworkResponseProxy) SetUsageSettingResponse(
 	return _err
 }
 
-// GetUsageSettingResponse calls getUsageSettingResponse on the remote Binder endpoint.
+// GetUsageSettingResponse invokes getUsageSettingResponse on the Binder endpoint without a service reply.
 //
-// Example: call GetUsageSettingResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) GetUsageSettingResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2805,9 +2805,9 @@ func (p *RadioNetworkResponseProxy) GetUsageSettingResponse(
 	return _err
 }
 
-// SetEmergencyModeResponse calls setEmergencyModeResponse on the remote Binder endpoint.
+// SetEmergencyModeResponse invokes setEmergencyModeResponse on the Binder endpoint without a service reply.
 //
-// Example: call SetEmergencyModeResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) SetEmergencyModeResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2885,9 +2885,9 @@ func (p *RadioNetworkResponseProxy) SetEmergencyModeResponse(
 	return _err
 }
 
-// TriggerEmergencyNetworkScanResponse calls triggerEmergencyNetworkScanResponse on the remote Binder endpoint.
+// TriggerEmergencyNetworkScanResponse invokes triggerEmergencyNetworkScanResponse on the Binder endpoint without a service reply.
 //
-// Example: call TriggerEmergencyNetworkScanResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) TriggerEmergencyNetworkScanResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -2955,9 +2955,9 @@ func (p *RadioNetworkResponseProxy) TriggerEmergencyNetworkScanResponse(
 	return _err
 }
 
-// ExitEmergencyModeResponse calls exitEmergencyModeResponse on the remote Binder endpoint.
+// ExitEmergencyModeResponse invokes exitEmergencyModeResponse on the Binder endpoint without a service reply.
 //
-// Example: call ExitEmergencyModeResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) ExitEmergencyModeResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -3025,9 +3025,9 @@ func (p *RadioNetworkResponseProxy) ExitEmergencyModeResponse(
 	return _err
 }
 
-// CancelEmergencyNetworkScanResponse calls cancelEmergencyNetworkScanResponse on the remote Binder endpoint.
+// CancelEmergencyNetworkScanResponse invokes cancelEmergencyNetworkScanResponse on the Binder endpoint without a service reply.
 //
-// Example: call CancelEmergencyNetworkScanResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) CancelEmergencyNetworkScanResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -3095,9 +3095,9 @@ func (p *RadioNetworkResponseProxy) CancelEmergencyNetworkScanResponse(
 	return _err
 }
 
-// SetNullCipherAndIntegrityEnabledResponse calls setNullCipherAndIntegrityEnabledResponse on the remote Binder endpoint.
+// SetNullCipherAndIntegrityEnabledResponse invokes setNullCipherAndIntegrityEnabledResponse on the Binder endpoint without a service reply.
 //
-// Example: call SetNullCipherAndIntegrityEnabledResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) SetNullCipherAndIntegrityEnabledResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -3165,9 +3165,9 @@ func (p *RadioNetworkResponseProxy) SetNullCipherAndIntegrityEnabledResponse(
 	return _err
 }
 
-// IsNullCipherAndIntegrityEnabledResponse calls isNullCipherAndIntegrityEnabledResponse on the remote Binder endpoint.
+// IsNullCipherAndIntegrityEnabledResponse invokes isNullCipherAndIntegrityEnabledResponse on the Binder endpoint without a service reply.
 //
-// Example: call IsNullCipherAndIntegrityEnabledResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) IsNullCipherAndIntegrityEnabledResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -3239,9 +3239,9 @@ func (p *RadioNetworkResponseProxy) IsNullCipherAndIntegrityEnabledResponse(
 	return _err
 }
 
-// IsN1ModeEnabledResponse calls isN1ModeEnabledResponse on the remote Binder endpoint.
+// IsN1ModeEnabledResponse invokes isN1ModeEnabledResponse on the Binder endpoint without a service reply.
 //
-// Example: call IsN1ModeEnabledResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) IsN1ModeEnabledResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -3313,9 +3313,9 @@ func (p *RadioNetworkResponseProxy) IsN1ModeEnabledResponse(
 	return _err
 }
 
-// SetN1ModeEnabledResponse calls setN1ModeEnabledResponse on the remote Binder endpoint.
+// SetN1ModeEnabledResponse invokes setN1ModeEnabledResponse on the Binder endpoint without a service reply.
 //
-// Example: call SetN1ModeEnabledResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) SetN1ModeEnabledResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -3383,9 +3383,9 @@ func (p *RadioNetworkResponseProxy) SetN1ModeEnabledResponse(
 	return _err
 }
 
-// IsCellularIdentifierTransparencyEnabledResponse calls isCellularIdentifierTransparencyEnabledResponse on the remote Binder endpoint.
+// IsCellularIdentifierTransparencyEnabledResponse invokes isCellularIdentifierTransparencyEnabledResponse on the Binder endpoint without a service reply.
 //
-// Example: call IsCellularIdentifierTransparencyEnabledResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) IsCellularIdentifierTransparencyEnabledResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -3457,9 +3457,9 @@ func (p *RadioNetworkResponseProxy) IsCellularIdentifierTransparencyEnabledRespo
 	return _err
 }
 
-// SetCellularIdentifierTransparencyEnabledResponse calls setCellularIdentifierTransparencyEnabledResponse on the remote Binder endpoint.
+// SetCellularIdentifierTransparencyEnabledResponse invokes setCellularIdentifierTransparencyEnabledResponse on the Binder endpoint without a service reply.
 //
-// Example: call SetCellularIdentifierTransparencyEnabledResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) SetCellularIdentifierTransparencyEnabledResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -3527,9 +3527,9 @@ func (p *RadioNetworkResponseProxy) SetCellularIdentifierTransparencyEnabledResp
 	return _err
 }
 
-// SetSecurityAlgorithmsUpdatedEnabledResponse calls setSecurityAlgorithmsUpdatedEnabledResponse on the remote Binder endpoint.
+// SetSecurityAlgorithmsUpdatedEnabledResponse invokes setSecurityAlgorithmsUpdatedEnabledResponse on the Binder endpoint without a service reply.
 //
-// Example: call SetSecurityAlgorithmsUpdatedEnabledResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) SetSecurityAlgorithmsUpdatedEnabledResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
@@ -3597,9 +3597,9 @@ func (p *RadioNetworkResponseProxy) SetSecurityAlgorithmsUpdatedEnabledResponse(
 	return _err
 }
 
-// IsSecurityAlgorithmsUpdatedEnabledResponse calls isSecurityAlgorithmsUpdatedEnabledResponse on the remote Binder endpoint.
+// IsSecurityAlgorithmsUpdatedEnabledResponse invokes isSecurityAlgorithmsUpdatedEnabledResponse on the Binder endpoint without a service reply.
 //
-// Example: call IsSecurityAlgorithmsUpdatedEnabledResponse on the IRadioNetworkResponse service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioNetworkResponseProxy) IsSecurityAlgorithmsUpdatedEnabledResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,

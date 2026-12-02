@@ -164,9 +164,9 @@ func (p *ContentServiceProxy) AsBinder() binder.IBinder {
 
 var _ IContentService = (*ContentServiceProxy)(nil)
 
-// UnregisterContentObserver calls unregisterContentObserver on the remote Binder endpoint.
+// UnregisterContentObserver invokes unregisterContentObserver on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterContentObserver on the IContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContentServiceProxy) UnregisterContentObserver(
 	ctx context.Context,
 	observer database.IContentObserver,
@@ -251,9 +251,9 @@ func (p *ContentServiceProxy) UnregisterContentObserver(
 	return nil
 }
 
-// RegisterContentObserver calls registerContentObserver on the remote Binder endpoint.
+// RegisterContentObserver invokes registerContentObserver on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterContentObserver on the IContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContentServiceProxy) RegisterContentObserver(
 	ctx context.Context,
 	uri net.Uri,
@@ -360,9 +360,9 @@ func (p *ContentServiceProxy) RegisterContentObserver(
 	return nil
 }
 
-// NotifyChange calls notifyChange on the remote Binder endpoint.
+// NotifyChange invokes notifyChange on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyChange on the IContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContentServiceProxy) NotifyChange(
 	ctx context.Context,
 	uris []net.Uri,
@@ -490,9 +490,9 @@ func (p *ContentServiceProxy) NotifyChange(
 	return nil
 }
 
-// RequestSync calls requestSync on the remote Binder endpoint.
+// RequestSync invokes requestSync on the Binder endpoint and processes its reply.
 //
-// Example: call RequestSync on the IContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContentServiceProxy) RequestSync(
 	ctx context.Context,
 	account accounts.Account,
@@ -597,9 +597,9 @@ func (p *ContentServiceProxy) RequestSync(
 	return nil
 }
 
-// Sync calls sync on the remote Binder endpoint.
+// Sync invokes sync on the Binder endpoint and processes its reply.
 //
-// Example: call Sync on the IContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContentServiceProxy) Sync(
 	ctx context.Context,
 	request SyncRequest,
@@ -682,9 +682,9 @@ func (p *ContentServiceProxy) Sync(
 	return nil
 }
 
-// SyncAsUser calls syncAsUser on the remote Binder endpoint.
+// SyncAsUser invokes syncAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call SyncAsUser on the IContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContentServiceProxy) SyncAsUser(
 	ctx context.Context,
 	request SyncRequest,
@@ -770,9 +770,9 @@ func (p *ContentServiceProxy) SyncAsUser(
 	return nil
 }
 
-// CancelSync calls cancelSync on the remote Binder endpoint.
+// CancelSync invokes cancelSync on the Binder endpoint and processes its reply.
 //
-// Example: call CancelSync on the IContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContentServiceProxy) CancelSync(
 	ctx context.Context,
 	account accounts.Account,
@@ -865,9 +865,9 @@ func (p *ContentServiceProxy) CancelSync(
 	return nil
 }
 
-// CancelSyncAsUser calls cancelSyncAsUser on the remote Binder endpoint.
+// CancelSyncAsUser invokes cancelSyncAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call CancelSyncAsUser on the IContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContentServiceProxy) CancelSyncAsUser(
 	ctx context.Context,
 	account accounts.Account,
@@ -964,9 +964,9 @@ func (p *ContentServiceProxy) CancelSyncAsUser(
 	return nil
 }
 
-// CancelRequest calls cancelRequest on the remote Binder endpoint.
+// CancelRequest invokes cancelRequest on the Binder endpoint and processes its reply.
 //
-// Example: call CancelRequest on the IContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContentServiceProxy) CancelRequest(
 	ctx context.Context,
 	request SyncRequest,
@@ -1045,9 +1045,9 @@ func (p *ContentServiceProxy) CancelRequest(
 	return nil
 }
 
-// GetSyncAutomatically calls getSyncAutomatically on the remote Binder endpoint.
+// GetSyncAutomatically invokes getSyncAutomatically on the Binder endpoint and processes its reply.
 //
-// Example: call GetSyncAutomatically on the IContentService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContentServiceProxy) GetSyncAutomatically(
 	ctx context.Context,
 	account accounts.Account,
@@ -1135,9 +1135,9 @@ func (p *ContentServiceProxy) GetSyncAutomatically(
 	return _result, nil
 }
 
-// GetSyncAutomaticallyAsUser calls getSyncAutomaticallyAsUser on the remote Binder endpoint.
+// GetSyncAutomaticallyAsUser invokes getSyncAutomaticallyAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetSyncAutomaticallyAsUser on the IContentService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 	ctx context.Context,
 	account accounts.Account,
@@ -1229,9 +1229,9 @@ func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 	return _result, nil
 }
 
-// SetSyncAutomatically calls setSyncAutomatically on the remote Binder endpoint.
+// SetSyncAutomatically invokes setSyncAutomatically on the Binder endpoint and processes its reply.
 //
-// Example: call SetSyncAutomatically on the IContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContentServiceProxy) SetSyncAutomatically(
 	ctx context.Context,
 	account accounts.Account,
@@ -1318,9 +1318,9 @@ func (p *ContentServiceProxy) SetSyncAutomatically(
 	return nil
 }
 
-// SetSyncAutomaticallyAsUser calls setSyncAutomaticallyAsUser on the remote Binder endpoint.
+// SetSyncAutomaticallyAsUser invokes setSyncAutomaticallyAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call SetSyncAutomaticallyAsUser on the IContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContentServiceProxy) SetSyncAutomaticallyAsUser(
 	ctx context.Context,
 	account accounts.Account,
@@ -1411,9 +1411,9 @@ func (p *ContentServiceProxy) SetSyncAutomaticallyAsUser(
 	return nil
 }
 
-// GetPeriodicSyncs calls getPeriodicSyncs on the remote Binder endpoint.
+// GetPeriodicSyncs invokes getPeriodicSyncs on the Binder endpoint and processes its reply.
 //
-// Example: call GetPeriodicSyncs on the IContentService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContentServiceProxy) GetPeriodicSyncs(
 	ctx context.Context,
 	account accounts.Account,
@@ -1529,9 +1529,9 @@ func (p *ContentServiceProxy) GetPeriodicSyncs(
 	return _result, nil
 }
 
-// AddPeriodicSync calls addPeriodicSync on the remote Binder endpoint.
+// AddPeriodicSync invokes addPeriodicSync on the Binder endpoint and processes its reply.
 //
-// Example: call AddPeriodicSync on the IContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContentServiceProxy) AddPeriodicSync(
 	ctx context.Context,
 	account accounts.Account,
@@ -1636,9 +1636,9 @@ func (p *ContentServiceProxy) AddPeriodicSync(
 	return nil
 }
 
-// RemovePeriodicSync calls removePeriodicSync on the remote Binder endpoint.
+// RemovePeriodicSync invokes removePeriodicSync on the Binder endpoint and processes its reply.
 //
-// Example: call RemovePeriodicSync on the IContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContentServiceProxy) RemovePeriodicSync(
 	ctx context.Context,
 	account accounts.Account,
@@ -1739,9 +1739,9 @@ func (p *ContentServiceProxy) RemovePeriodicSync(
 	return nil
 }
 
-// GetIsSyncable calls getIsSyncable on the remote Binder endpoint.
+// GetIsSyncable invokes getIsSyncable on the Binder endpoint and processes its reply.
 //
-// Example: call GetIsSyncable on the IContentService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContentServiceProxy) GetIsSyncable(
 	ctx context.Context,
 	account accounts.Account,
@@ -1829,9 +1829,9 @@ func (p *ContentServiceProxy) GetIsSyncable(
 	return _result, nil
 }
 
-// GetIsSyncableAsUser calls getIsSyncableAsUser on the remote Binder endpoint.
+// GetIsSyncableAsUser invokes getIsSyncableAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetIsSyncableAsUser on the IContentService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContentServiceProxy) GetIsSyncableAsUser(
 	ctx context.Context,
 	account accounts.Account,
@@ -1923,9 +1923,9 @@ func (p *ContentServiceProxy) GetIsSyncableAsUser(
 	return _result, nil
 }
 
-// SetIsSyncable calls setIsSyncable on the remote Binder endpoint.
+// SetIsSyncable invokes setIsSyncable on the Binder endpoint and processes its reply.
 //
-// Example: call SetIsSyncable on the IContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContentServiceProxy) SetIsSyncable(
 	ctx context.Context,
 	account accounts.Account,
@@ -2012,9 +2012,9 @@ func (p *ContentServiceProxy) SetIsSyncable(
 	return nil
 }
 
-// SetIsSyncableAsUser calls setIsSyncableAsUser on the remote Binder endpoint.
+// SetIsSyncableAsUser invokes setIsSyncableAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call SetIsSyncableAsUser on the IContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContentServiceProxy) SetIsSyncableAsUser(
 	ctx context.Context,
 	account accounts.Account,
@@ -2105,9 +2105,9 @@ func (p *ContentServiceProxy) SetIsSyncableAsUser(
 	return nil
 }
 
-// SetMasterSyncAutomatically calls setMasterSyncAutomatically on the remote Binder endpoint.
+// SetMasterSyncAutomatically invokes setMasterSyncAutomatically on the Binder endpoint and processes its reply.
 //
-// Example: call SetMasterSyncAutomatically on the IContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContentServiceProxy) SetMasterSyncAutomatically(
 	ctx context.Context,
 	flag bool,
@@ -2180,9 +2180,9 @@ func (p *ContentServiceProxy) SetMasterSyncAutomatically(
 	return nil
 }
 
-// SetMasterSyncAutomaticallyAsUser calls setMasterSyncAutomaticallyAsUser on the remote Binder endpoint.
+// SetMasterSyncAutomaticallyAsUser invokes setMasterSyncAutomaticallyAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call SetMasterSyncAutomaticallyAsUser on the IContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContentServiceProxy) SetMasterSyncAutomaticallyAsUser(
 	ctx context.Context,
 	flag bool,
@@ -2259,9 +2259,9 @@ func (p *ContentServiceProxy) SetMasterSyncAutomaticallyAsUser(
 	return nil
 }
 
-// GetMasterSyncAutomatically calls getMasterSyncAutomatically on the remote Binder endpoint.
+// GetMasterSyncAutomatically invokes getMasterSyncAutomatically on the Binder endpoint and processes its reply.
 //
-// Example: call GetMasterSyncAutomatically on the IContentService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContentServiceProxy) GetMasterSyncAutomatically(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2335,9 +2335,9 @@ func (p *ContentServiceProxy) GetMasterSyncAutomatically(
 	return _result, nil
 }
 
-// GetMasterSyncAutomaticallyAsUser calls getMasterSyncAutomaticallyAsUser on the remote Binder endpoint.
+// GetMasterSyncAutomaticallyAsUser invokes getMasterSyncAutomaticallyAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetMasterSyncAutomaticallyAsUser on the IContentService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContentServiceProxy) GetMasterSyncAutomaticallyAsUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2415,9 +2415,9 @@ func (p *ContentServiceProxy) GetMasterSyncAutomaticallyAsUser(
 	return _result, nil
 }
 
-// GetCurrentSyncs calls getCurrentSyncs on the remote Binder endpoint.
+// GetCurrentSyncs invokes getCurrentSyncs on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentSyncs on the IContentService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContentServiceProxy) GetCurrentSyncs(
 	ctx context.Context,
 ) (_result []SyncInfo, _err error) {
@@ -2509,9 +2509,9 @@ func (p *ContentServiceProxy) GetCurrentSyncs(
 	return _result, nil
 }
 
-// GetCurrentSyncsAsUser calls getCurrentSyncsAsUser on the remote Binder endpoint.
+// GetCurrentSyncsAsUser invokes getCurrentSyncsAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentSyncsAsUser on the IContentService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 	ctx context.Context,
 ) (_result []SyncInfo, _err error) {
@@ -2607,9 +2607,9 @@ func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 	return _result, nil
 }
 
-// GetSyncAdapterTypes calls getSyncAdapterTypes on the remote Binder endpoint.
+// GetSyncAdapterTypes invokes getSyncAdapterTypes on the Binder endpoint and processes its reply.
 //
-// Example: call GetSyncAdapterTypes on the IContentService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContentServiceProxy) GetSyncAdapterTypes(
 	ctx context.Context,
 ) (_result []SyncAdapterType, _err error) {
@@ -2701,9 +2701,9 @@ func (p *ContentServiceProxy) GetSyncAdapterTypes(
 	return _result, nil
 }
 
-// GetSyncAdapterTypesAsUser calls getSyncAdapterTypesAsUser on the remote Binder endpoint.
+// GetSyncAdapterTypesAsUser invokes getSyncAdapterTypesAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetSyncAdapterTypesAsUser on the IContentService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 	ctx context.Context,
 ) (_result []SyncAdapterType, _err error) {
@@ -2799,9 +2799,9 @@ func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 	return _result, nil
 }
 
-// GetSyncAdapterPackagesForAuthorityAsUser calls getSyncAdapterPackagesForAuthorityAsUser on the remote Binder endpoint.
+// GetSyncAdapterPackagesForAuthorityAsUser invokes getSyncAdapterPackagesForAuthorityAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetSyncAdapterPackagesForAuthorityAsUser on the IContentService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContentServiceProxy) GetSyncAdapterPackagesForAuthorityAsUser(
 	ctx context.Context,
 	authority string,
@@ -2896,9 +2896,9 @@ func (p *ContentServiceProxy) GetSyncAdapterPackagesForAuthorityAsUser(
 	return _result, nil
 }
 
-// GetSyncAdapterPackageAsUser calls getSyncAdapterPackageAsUser on the remote Binder endpoint.
+// GetSyncAdapterPackageAsUser invokes getSyncAdapterPackageAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetSyncAdapterPackageAsUser on the IContentService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContentServiceProxy) GetSyncAdapterPackageAsUser(
 	ctx context.Context,
 	accountType string,
@@ -2984,9 +2984,9 @@ func (p *ContentServiceProxy) GetSyncAdapterPackageAsUser(
 	return _result, nil
 }
 
-// IsSyncActive calls isSyncActive on the remote Binder endpoint.
+// IsSyncActive invokes isSyncActive on the Binder endpoint and processes its reply.
 //
-// Example: call IsSyncActive on the IContentService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContentServiceProxy) IsSyncActive(
 	ctx context.Context,
 	account accounts.Account,
@@ -3084,9 +3084,9 @@ func (p *ContentServiceProxy) IsSyncActive(
 	return _result, nil
 }
 
-// GetSyncStatus calls getSyncStatus on the remote Binder endpoint.
+// GetSyncStatus invokes getSyncStatus on the Binder endpoint and processes its reply.
 //
-// Example: call GetSyncStatus on the IContentService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContentServiceProxy) GetSyncStatus(
 	ctx context.Context,
 	account accounts.Account,
@@ -3189,9 +3189,9 @@ func (p *ContentServiceProxy) GetSyncStatus(
 	return _result, nil
 }
 
-// GetSyncStatusAsUser calls getSyncStatusAsUser on the remote Binder endpoint.
+// GetSyncStatusAsUser invokes getSyncStatusAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetSyncStatusAsUser on the IContentService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContentServiceProxy) GetSyncStatusAsUser(
 	ctx context.Context,
 	account accounts.Account,
@@ -3298,9 +3298,9 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 	return _result, nil
 }
 
-// IsSyncPending calls isSyncPending on the remote Binder endpoint.
+// IsSyncPending invokes isSyncPending on the Binder endpoint and processes its reply.
 //
-// Example: call IsSyncPending on the IContentService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContentServiceProxy) IsSyncPending(
 	ctx context.Context,
 	account accounts.Account,
@@ -3398,9 +3398,9 @@ func (p *ContentServiceProxy) IsSyncPending(
 	return _result, nil
 }
 
-// IsSyncPendingAsUser calls isSyncPendingAsUser on the remote Binder endpoint.
+// IsSyncPendingAsUser invokes isSyncPendingAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call IsSyncPendingAsUser on the IContentService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContentServiceProxy) IsSyncPendingAsUser(
 	ctx context.Context,
 	account accounts.Account,
@@ -3502,9 +3502,9 @@ func (p *ContentServiceProxy) IsSyncPendingAsUser(
 	return _result, nil
 }
 
-// AddStatusChangeListener calls addStatusChangeListener on the remote Binder endpoint.
+// AddStatusChangeListener invokes addStatusChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddStatusChangeListener on the IContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContentServiceProxy) AddStatusChangeListener(
 	ctx context.Context,
 	mask int32,
@@ -3593,9 +3593,9 @@ func (p *ContentServiceProxy) AddStatusChangeListener(
 	return nil
 }
 
-// RemoveStatusChangeListener calls removeStatusChangeListener on the remote Binder endpoint.
+// RemoveStatusChangeListener invokes removeStatusChangeListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveStatusChangeListener on the IContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContentServiceProxy) RemoveStatusChangeListener(
 	ctx context.Context,
 	callback ISyncStatusObserver,
@@ -3680,9 +3680,9 @@ func (p *ContentServiceProxy) RemoveStatusChangeListener(
 	return nil
 }
 
-// PutCache calls putCache on the remote Binder endpoint.
+// PutCache invokes putCache on the Binder endpoint and processes its reply.
 //
-// Example: call PutCache on the IContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContentServiceProxy) PutCache(
 	ctx context.Context,
 	packageName string,
@@ -3787,9 +3787,9 @@ func (p *ContentServiceProxy) PutCache(
 	return nil
 }
 
-// GetCache calls getCache on the remote Binder endpoint.
+// GetCache invokes getCache on the Binder endpoint and processes its reply.
 //
-// Example: call GetCache on the IContentService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContentServiceProxy) GetCache(
 	ctx context.Context,
 	packageName string,
@@ -3894,9 +3894,9 @@ func (p *ContentServiceProxy) GetCache(
 	return _result, nil
 }
 
-// ResetTodayStats calls resetTodayStats on the remote Binder endpoint.
+// ResetTodayStats invokes resetTodayStats on the Binder endpoint and processes its reply.
 //
-// Example: call ResetTodayStats on the IContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContentServiceProxy) ResetTodayStats(
 	ctx context.Context,
 ) (_err error) {
@@ -3965,9 +3965,9 @@ func (p *ContentServiceProxy) ResetTodayStats(
 	return nil
 }
 
-// OnDbCorruption calls onDbCorruption on the remote Binder endpoint.
+// OnDbCorruption invokes onDbCorruption on the Binder endpoint and processes its reply.
 //
-// Example: call OnDbCorruption on the IContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContentServiceProxy) OnDbCorruption(
 	ctx context.Context,
 	tag string,

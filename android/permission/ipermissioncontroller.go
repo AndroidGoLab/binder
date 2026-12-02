@@ -93,9 +93,9 @@ func (p *PermissionControllerProxy) AsBinder() binder.IBinder {
 
 var _ IPermissionController = (*PermissionControllerProxy)(nil)
 
-// RevokeRuntimePermissions calls revokeRuntimePermissions on the remote Binder endpoint.
+// RevokeRuntimePermissions invokes revokeRuntimePermissions on the Binder endpoint without a service reply.
 //
-// Example: call RevokeRuntimePermissions on the IPermissionController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PermissionControllerProxy) RevokeRuntimePermissions(
 	ctx context.Context,
 	request os.Bundle,
@@ -185,9 +185,9 @@ func (p *PermissionControllerProxy) RevokeRuntimePermissions(
 	return _err
 }
 
-// GetRuntimePermissionBackup calls getRuntimePermissionBackup on the remote Binder endpoint.
+// GetRuntimePermissionBackup invokes getRuntimePermissionBackup on the Binder endpoint without a service reply.
 //
-// Example: call GetRuntimePermissionBackup on the IPermissionController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PermissionControllerProxy) GetRuntimePermissionBackup(
 	ctx context.Context,
 	user os.UserHandle,
@@ -259,9 +259,9 @@ func (p *PermissionControllerProxy) GetRuntimePermissionBackup(
 	return _err
 }
 
-// StageAndApplyRuntimePermissionsBackup calls stageAndApplyRuntimePermissionsBackup on the remote Binder endpoint.
+// StageAndApplyRuntimePermissionsBackup invokes stageAndApplyRuntimePermissionsBackup on the Binder endpoint without a service reply.
 //
-// Example: call StageAndApplyRuntimePermissionsBackup on the IPermissionController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PermissionControllerProxy) StageAndApplyRuntimePermissionsBackup(
 	ctx context.Context,
 	user os.UserHandle,
@@ -333,9 +333,9 @@ func (p *PermissionControllerProxy) StageAndApplyRuntimePermissionsBackup(
 	return _err
 }
 
-// ApplyStagedRuntimePermissionBackup calls applyStagedRuntimePermissionBackup on the remote Binder endpoint.
+// ApplyStagedRuntimePermissionBackup invokes applyStagedRuntimePermissionBackup on the Binder endpoint without a service reply.
 //
-// Example: call ApplyStagedRuntimePermissionBackup on the IPermissionController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PermissionControllerProxy) ApplyStagedRuntimePermissionBackup(
 	ctx context.Context,
 	packageName string,
@@ -417,9 +417,9 @@ func (p *PermissionControllerProxy) ApplyStagedRuntimePermissionBackup(
 	return _err
 }
 
-// GetAppPermissions calls getAppPermissions on the remote Binder endpoint.
+// GetAppPermissions invokes getAppPermissions on the Binder endpoint without a service reply.
 //
-// Example: call GetAppPermissions on the IPermissionController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PermissionControllerProxy) GetAppPermissions(
 	ctx context.Context,
 	packageName string,
@@ -491,9 +491,9 @@ func (p *PermissionControllerProxy) GetAppPermissions(
 	return _err
 }
 
-// RevokeRuntimePermission calls revokeRuntimePermission on the remote Binder endpoint.
+// RevokeRuntimePermission invokes revokeRuntimePermission on the Binder endpoint without a service reply.
 //
-// Example: call RevokeRuntimePermission on the IPermissionController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PermissionControllerProxy) RevokeRuntimePermission(
 	ctx context.Context,
 	packageName string,
@@ -559,9 +559,9 @@ func (p *PermissionControllerProxy) RevokeRuntimePermission(
 	return _err
 }
 
-// CountPermissionApps calls countPermissionApps on the remote Binder endpoint.
+// CountPermissionApps invokes countPermissionApps on the Binder endpoint without a service reply.
 //
-// Example: call CountPermissionApps on the IPermissionController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PermissionControllerProxy) CountPermissionApps(
 	ctx context.Context,
 	permissionNames []string,
@@ -651,9 +651,9 @@ func (p *PermissionControllerProxy) CountPermissionApps(
 	return _err
 }
 
-// GetPermissionUsages calls getPermissionUsages on the remote Binder endpoint.
+// GetPermissionUsages invokes getPermissionUsages on the Binder endpoint without a service reply.
 //
-// Example: call GetPermissionUsages on the IPermissionController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PermissionControllerProxy) GetPermissionUsages(
 	ctx context.Context,
 	countSystem bool,
@@ -729,9 +729,9 @@ func (p *PermissionControllerProxy) GetPermissionUsages(
 	return _err
 }
 
-// SetRuntimePermissionGrantStateByDeviceAdminFromParams calls setRuntimePermissionGrantStateByDeviceAdminFromParams on the remote Binder endpoint.
+// SetRuntimePermissionGrantStateByDeviceAdminFromParams invokes setRuntimePermissionGrantStateByDeviceAdminFromParams on the Binder endpoint without a service reply.
 //
-// Example: call SetRuntimePermissionGrantStateByDeviceAdminFromParams on the IPermissionController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PermissionControllerProxy) SetRuntimePermissionGrantStateByDeviceAdminFromParams(
 	ctx context.Context,
 	callerPackageName string,
@@ -813,9 +813,9 @@ func (p *PermissionControllerProxy) SetRuntimePermissionGrantStateByDeviceAdminF
 	return _err
 }
 
-// GrantOrUpgradeDefaultRuntimePermissions calls grantOrUpgradeDefaultRuntimePermissions on the remote Binder endpoint.
+// GrantOrUpgradeDefaultRuntimePermissions invokes grantOrUpgradeDefaultRuntimePermissions on the Binder endpoint without a service reply.
 //
-// Example: call GrantOrUpgradeDefaultRuntimePermissions on the IPermissionController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PermissionControllerProxy) GrantOrUpgradeDefaultRuntimePermissions(
 	ctx context.Context,
 	callback infra.AndroidFuture,
@@ -883,9 +883,9 @@ func (p *PermissionControllerProxy) GrantOrUpgradeDefaultRuntimePermissions(
 	return _err
 }
 
-// NotifyOneTimePermissionSessionTimeout calls notifyOneTimePermissionSessionTimeout on the remote Binder endpoint.
+// NotifyOneTimePermissionSessionTimeout invokes notifyOneTimePermissionSessionTimeout on the Binder endpoint without a service reply.
 //
-// Example: call NotifyOneTimePermissionSessionTimeout on the IPermissionController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PermissionControllerProxy) NotifyOneTimePermissionSessionTimeout(
 	ctx context.Context,
 	packageName string,
@@ -951,9 +951,9 @@ func (p *PermissionControllerProxy) NotifyOneTimePermissionSessionTimeout(
 	return _err
 }
 
-// UpdateUserSensitiveForApp calls updateUserSensitiveForApp on the remote Binder endpoint.
+// UpdateUserSensitiveForApp invokes updateUserSensitiveForApp on the Binder endpoint without a service reply.
 //
-// Example: call UpdateUserSensitiveForApp on the IPermissionController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PermissionControllerProxy) UpdateUserSensitiveForApp(
 	ctx context.Context,
 	uid int32,
@@ -1025,9 +1025,9 @@ func (p *PermissionControllerProxy) UpdateUserSensitiveForApp(
 	return _err
 }
 
-// GetPrivilegesDescriptionStringForProfile calls getPrivilegesDescriptionStringForProfile on the remote Binder endpoint.
+// GetPrivilegesDescriptionStringForProfile invokes getPrivilegesDescriptionStringForProfile on the Binder endpoint without a service reply.
 //
-// Example: call GetPrivilegesDescriptionStringForProfile on the IPermissionController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PermissionControllerProxy) GetPrivilegesDescriptionStringForProfile(
 	ctx context.Context,
 	deviceProfileName string,
@@ -1099,9 +1099,9 @@ func (p *PermissionControllerProxy) GetPrivilegesDescriptionStringForProfile(
 	return _err
 }
 
-// GetPlatformPermissionsForGroup calls getPlatformPermissionsForGroup on the remote Binder endpoint.
+// GetPlatformPermissionsForGroup invokes getPlatformPermissionsForGroup on the Binder endpoint without a service reply.
 //
-// Example: call GetPlatformPermissionsForGroup on the IPermissionController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PermissionControllerProxy) GetPlatformPermissionsForGroup(
 	ctx context.Context,
 	permissionGroupName string,
@@ -1173,9 +1173,9 @@ func (p *PermissionControllerProxy) GetPlatformPermissionsForGroup(
 	return _err
 }
 
-// GetGroupOfPlatformPermission calls getGroupOfPlatformPermission on the remote Binder endpoint.
+// GetGroupOfPlatformPermission invokes getGroupOfPlatformPermission on the Binder endpoint without a service reply.
 //
-// Example: call GetGroupOfPlatformPermission on the IPermissionController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PermissionControllerProxy) GetGroupOfPlatformPermission(
 	ctx context.Context,
 	permissionName string,
@@ -1247,9 +1247,9 @@ func (p *PermissionControllerProxy) GetGroupOfPlatformPermission(
 	return _err
 }
 
-// GetUnusedAppCount calls getUnusedAppCount on the remote Binder endpoint.
+// GetUnusedAppCount invokes getUnusedAppCount on the Binder endpoint without a service reply.
 //
-// Example: call GetUnusedAppCount on the IPermissionController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PermissionControllerProxy) GetUnusedAppCount(
 	ctx context.Context,
 	callback infra.AndroidFuture,
@@ -1317,9 +1317,9 @@ func (p *PermissionControllerProxy) GetUnusedAppCount(
 	return _err
 }
 
-// GetHibernationEligibility calls getHibernationEligibility on the remote Binder endpoint.
+// GetHibernationEligibility invokes getHibernationEligibility on the Binder endpoint without a service reply.
 //
-// Example: call GetHibernationEligibility on the IPermissionController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PermissionControllerProxy) GetHibernationEligibility(
 	ctx context.Context,
 	packageName string,
@@ -1391,9 +1391,9 @@ func (p *PermissionControllerProxy) GetHibernationEligibility(
 	return _err
 }
 
-// RevokeSelfPermissionsOnKill calls revokeSelfPermissionsOnKill on the remote Binder endpoint.
+// RevokeSelfPermissionsOnKill invokes revokeSelfPermissionsOnKill on the Binder endpoint without a service reply.
 //
-// Example: call RevokeSelfPermissionsOnKill on the IPermissionController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PermissionControllerProxy) RevokeSelfPermissionsOnKill(
 	ctx context.Context,
 	packageName string,

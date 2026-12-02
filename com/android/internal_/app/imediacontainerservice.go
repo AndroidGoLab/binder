@@ -52,9 +52,9 @@ func (p *MediaContainerServiceProxy) AsBinder() binder.IBinder {
 
 var _ IMediaContainerService = (*MediaContainerServiceProxy)(nil)
 
-// CopyPackage calls copyPackage on the remote Binder endpoint.
+// CopyPackage invokes copyPackage on the Binder endpoint and processes its reply.
 //
-// Example: call CopyPackage on the IMediaContainerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaContainerServiceProxy) CopyPackage(
 	ctx context.Context,
 	packagePath string,
@@ -148,9 +148,9 @@ func (p *MediaContainerServiceProxy) CopyPackage(
 	return _result, nil
 }
 
-// GetMinimalPackageInfo calls getMinimalPackageInfo on the remote Binder endpoint.
+// GetMinimalPackageInfo invokes getMinimalPackageInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetMinimalPackageInfo on the IMediaContainerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 	ctx context.Context,
 	packagePath string,
@@ -241,9 +241,9 @@ func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 	return _result, nil
 }
 
-// GetObbInfo calls getObbInfo on the remote Binder endpoint.
+// GetObbInfo invokes getObbInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetObbInfo on the IMediaContainerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaContainerServiceProxy) GetObbInfo(
 	ctx context.Context,
 	filename string,
@@ -326,9 +326,9 @@ func (p *MediaContainerServiceProxy) GetObbInfo(
 	return _result, nil
 }
 
-// CalculateInstalledSize calls calculateInstalledSize on the remote Binder endpoint.
+// CalculateInstalledSize invokes calculateInstalledSize on the Binder endpoint and processes its reply.
 //
-// Example: call CalculateInstalledSize on the IMediaContainerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaContainerServiceProxy) CalculateInstalledSize(
 	ctx context.Context,
 	packagePath string,

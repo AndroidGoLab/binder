@@ -41,9 +41,9 @@ func (p *MediaSession2ServiceProxy) AsBinder() binder.IBinder {
 
 var _ IMediaSession2Service = (*MediaSession2ServiceProxy)(nil)
 
-// Connect calls connect on the remote Binder endpoint.
+// Connect invokes connect on the Binder endpoint without a service reply.
 //
-// Example: call Connect on the IMediaSession2Service service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaSession2ServiceProxy) Connect(
 	ctx context.Context,
 	caller *Controller2Link,

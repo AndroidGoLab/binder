@@ -43,9 +43,9 @@ func (p *WakelockCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IWakelockCallback = (*WakelockCallbackProxy)(nil)
 
-// NotifyAcquired calls notifyAcquired on the remote Binder endpoint.
+// NotifyAcquired invokes notifyAcquired on the Binder endpoint without a service reply.
 //
-// Example: call NotifyAcquired on the IWakelockCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WakelockCallbackProxy) NotifyAcquired(
 	ctx context.Context,
 ) (_err error) {
@@ -103,9 +103,9 @@ func (p *WakelockCallbackProxy) NotifyAcquired(
 	return _err
 }
 
-// NotifyReleased calls notifyReleased on the remote Binder endpoint.
+// NotifyReleased invokes notifyReleased on the Binder endpoint without a service reply.
 //
-// Example: call NotifyReleased on the IWakelockCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WakelockCallbackProxy) NotifyReleased(
 	ctx context.Context,
 ) (_err error) {

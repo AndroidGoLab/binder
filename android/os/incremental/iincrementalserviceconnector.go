@@ -40,9 +40,9 @@ func (p *IncrementalServiceConnectorProxy) AsBinder() binder.IBinder {
 
 var _ IIncrementalServiceConnector = (*IncrementalServiceConnectorProxy)(nil)
 
-// SetStorageParams calls setStorageParams on the remote Binder endpoint.
+// SetStorageParams invokes setStorageParams on the Binder endpoint and processes its reply.
 //
-// Example: call SetStorageParams on the IIncrementalServiceConnector service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceConnectorProxy) SetStorageParams(
 	ctx context.Context,
 	enableReadLogs bool,

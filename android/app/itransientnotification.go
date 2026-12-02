@@ -43,9 +43,9 @@ func (p *TransientNotificationProxy) AsBinder() binder.IBinder {
 
 var _ ITransientNotification = (*TransientNotificationProxy)(nil)
 
-// Show calls show on the remote Binder endpoint.
+// Show invokes show on the Binder endpoint without a service reply.
 //
-// Example: call Show on the ITransientNotification service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TransientNotificationProxy) Show(
 	ctx context.Context,
 	windowToken binder.IBinder,
@@ -111,9 +111,9 @@ func (p *TransientNotificationProxy) Show(
 	return _err
 }
 
-// Hide calls hide on the remote Binder endpoint.
+// Hide invokes hide on the Binder endpoint without a service reply.
 //
-// Example: call Hide on the ITransientNotification service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TransientNotificationProxy) Hide(
 	ctx context.Context,
 ) (_err error) {

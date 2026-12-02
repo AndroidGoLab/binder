@@ -49,9 +49,9 @@ func (p *TestNetworkManagerProxy) AsBinder() binder.IBinder {
 
 var _ ITestNetworkManager = (*TestNetworkManagerProxy)(nil)
 
-// CreateInterface calls createInterface on the remote Binder endpoint.
+// CreateInterface invokes createInterface on the Binder endpoint and processes its reply.
 //
-// Example: call CreateInterface on the ITestNetworkManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TestNetworkManagerProxy) CreateInterface(
 	ctx context.Context,
 	isTun bool,
@@ -165,9 +165,9 @@ func (p *TestNetworkManagerProxy) CreateInterface(
 	return _result, nil
 }
 
-// SetCarrierEnabled calls setCarrierEnabled on the remote Binder endpoint.
+// SetCarrierEnabled invokes setCarrierEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetCarrierEnabled on the ITestNetworkManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TestNetworkManagerProxy) SetCarrierEnabled(
 	ctx context.Context,
 	iface *TestNetworkInterface,
@@ -247,9 +247,9 @@ func (p *TestNetworkManagerProxy) SetCarrierEnabled(
 	return nil
 }
 
-// SetupTestNetwork calls setupTestNetwork on the remote Binder endpoint.
+// SetupTestNetwork invokes setupTestNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call SetupTestNetwork on the ITestNetworkManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TestNetworkManagerProxy) SetupTestNetwork(
 	ctx context.Context,
 	iface string,
@@ -367,9 +367,9 @@ func (p *TestNetworkManagerProxy) SetupTestNetwork(
 	return nil
 }
 
-// TeardownTestNetwork calls teardownTestNetwork on the remote Binder endpoint.
+// TeardownTestNetwork invokes teardownTestNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call TeardownTestNetwork on the ITestNetworkManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TestNetworkManagerProxy) TeardownTestNetwork(
 	ctx context.Context,
 	netId int32,

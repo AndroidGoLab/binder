@@ -53,9 +53,9 @@ func (p *BinaryTransparencyServiceProxy) AsBinder() binder.IBinder {
 
 var _ IBinaryTransparencyService = (*BinaryTransparencyServiceProxy)(nil)
 
-// GetSignedImageInfo calls getSignedImageInfo on the remote Binder endpoint.
+// GetSignedImageInfo invokes getSignedImageInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetSignedImageInfo on the IBinaryTransparencyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BinaryTransparencyServiceProxy) GetSignedImageInfo(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -129,9 +129,9 @@ func (p *BinaryTransparencyServiceProxy) GetSignedImageInfo(
 	return _result, nil
 }
 
-// RecordMeasurementsForAllPackages calls recordMeasurementsForAllPackages on the remote Binder endpoint.
+// RecordMeasurementsForAllPackages invokes recordMeasurementsForAllPackages on the Binder endpoint and processes its reply.
 //
-// Example: call RecordMeasurementsForAllPackages on the IBinaryTransparencyService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BinaryTransparencyServiceProxy) RecordMeasurementsForAllPackages(
 	ctx context.Context,
 ) (_err error) {
@@ -200,9 +200,9 @@ func (p *BinaryTransparencyServiceProxy) RecordMeasurementsForAllPackages(
 	return nil
 }
 
-// CollectAllApexInfo calls collectAllApexInfo on the remote Binder endpoint.
+// CollectAllApexInfo invokes collectAllApexInfo on the Binder endpoint and processes its reply.
 //
-// Example: call CollectAllApexInfo on the IBinaryTransparencyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 	ctx context.Context,
 	includeTestOnly bool,
@@ -298,9 +298,9 @@ func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 	return _result, nil
 }
 
-// CollectAllUpdatedPreloadInfo calls collectAllUpdatedPreloadInfo on the remote Binder endpoint.
+// CollectAllUpdatedPreloadInfo invokes collectAllUpdatedPreloadInfo on the Binder endpoint and processes its reply.
 //
-// Example: call CollectAllUpdatedPreloadInfo on the IBinaryTransparencyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 	ctx context.Context,
 	packagesToSkip types.Bundle,
@@ -410,9 +410,9 @@ func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 	return _result, nil
 }
 
-// CollectAllSilentInstalledMbaInfo calls collectAllSilentInstalledMbaInfo on the remote Binder endpoint.
+// CollectAllSilentInstalledMbaInfo invokes collectAllSilentInstalledMbaInfo on the Binder endpoint and processes its reply.
 //
-// Example: call CollectAllSilentInstalledMbaInfo on the IBinaryTransparencyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BinaryTransparencyServiceProxy) CollectAllSilentInstalledMbaInfo(
 	ctx context.Context,
 	packagesToSkip types.Bundle,

@@ -43,9 +43,9 @@ func (p *NetworkInterfaceOutcomeReceiverProxy) AsBinder() binder.IBinder {
 
 var _ INetworkInterfaceOutcomeReceiver = (*NetworkInterfaceOutcomeReceiverProxy)(nil)
 
-// OnResult calls onResult on the remote Binder endpoint.
+// OnResult invokes onResult on the Binder endpoint without a service reply.
 //
-// Example: call OnResult on the INetworkInterfaceOutcomeReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkInterfaceOutcomeReceiverProxy) OnResult(
 	ctx context.Context,
 	iface string,
@@ -107,9 +107,9 @@ func (p *NetworkInterfaceOutcomeReceiverProxy) OnResult(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the INetworkInterfaceOutcomeReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkInterfaceOutcomeReceiverProxy) OnError(
 	ctx context.Context,
 	e *EthernetNetworkManagementException,

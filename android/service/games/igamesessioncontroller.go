@@ -44,9 +44,9 @@ func (p *GameSessionControllerProxy) AsBinder() binder.IBinder {
 
 var _ IGameSessionController = (*GameSessionControllerProxy)(nil)
 
-// TakeScreenshot calls takeScreenshot on the remote Binder endpoint.
+// TakeScreenshot invokes takeScreenshot on the Binder endpoint without a service reply.
 //
-// Example: call TakeScreenshot on the IGameSessionController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GameSessionControllerProxy) TakeScreenshot(
 	ctx context.Context,
 	taskId int32,
@@ -118,9 +118,9 @@ func (p *GameSessionControllerProxy) TakeScreenshot(
 	return _err
 }
 
-// RestartGame calls restartGame on the remote Binder endpoint.
+// RestartGame invokes restartGame on the Binder endpoint without a service reply.
 //
-// Example: call RestartGame on the IGameSessionController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GameSessionControllerProxy) RestartGame(
 	ctx context.Context,
 	taskId int32,

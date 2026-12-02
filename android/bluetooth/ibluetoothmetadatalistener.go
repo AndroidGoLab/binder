@@ -40,9 +40,9 @@ func (p *BluetoothMetadataListenerProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothMetadataListener = (*BluetoothMetadataListenerProxy)(nil)
 
-// OnMetadataChanged calls onMetadataChanged on the remote Binder endpoint.
+// OnMetadataChanged invokes onMetadataChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnMetadataChanged on the IBluetoothMetadataListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothMetadataListenerProxy) OnMetadataChanged(
 	ctx context.Context,
 	devices BluetoothDevice,

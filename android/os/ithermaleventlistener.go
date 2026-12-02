@@ -40,9 +40,9 @@ func (p *ThermalEventListenerProxy) AsBinder() binder.IBinder {
 
 var _ IThermalEventListener = (*ThermalEventListenerProxy)(nil)
 
-// NotifyThrottling calls notifyThrottling on the remote Binder endpoint.
+// NotifyThrottling invokes notifyThrottling on the Binder endpoint without a service reply.
 //
-// Example: call NotifyThrottling on the IThermalEventListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ThermalEventListenerProxy) NotifyThrottling(
 	ctx context.Context,
 	temperature Temperature,

@@ -44,9 +44,9 @@ func (p *TunerLnbCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITunerLnbCallback = (*TunerLnbCallbackProxy)(nil)
 
-// OnEvent calls onEvent on the remote Binder endpoint.
+// OnEvent invokes onEvent on the Binder endpoint and processes its reply.
 //
-// Example: call OnEvent on the ITunerLnbCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerLnbCallbackProxy) OnEvent(
 	ctx context.Context,
 	lnbEventType tvTuner.LnbEventType,
@@ -119,9 +119,9 @@ func (p *TunerLnbCallbackProxy) OnEvent(
 	return nil
 }
 
-// OnDiseqcMessage calls onDiseqcMessage on the remote Binder endpoint.
+// OnDiseqcMessage invokes onDiseqcMessage on the Binder endpoint and processes its reply.
 //
-// Example: call OnDiseqcMessage on the ITunerLnbCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerLnbCallbackProxy) OnDiseqcMessage(
 	ctx context.Context,
 	diseqcMessage []byte,

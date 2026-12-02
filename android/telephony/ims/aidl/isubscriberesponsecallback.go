@@ -53,9 +53,9 @@ func (p *SubscribeResponseCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISubscribeResponseCallback = (*SubscribeResponseCallbackProxy)(nil)
 
-// OnCommandError calls onCommandError on the remote Binder endpoint.
+// OnCommandError invokes onCommandError on the Binder endpoint without a service reply.
 //
-// Example: call OnCommandError on the ISubscribeResponseCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SubscribeResponseCallbackProxy) OnCommandError(
 	ctx context.Context,
 	code int32,
@@ -117,9 +117,9 @@ func (p *SubscribeResponseCallbackProxy) OnCommandError(
 	return _err
 }
 
-// OnNetworkResponse calls onNetworkResponse on the remote Binder endpoint.
+// OnNetworkResponse invokes onNetworkResponse on the Binder endpoint without a service reply.
 //
-// Example: call OnNetworkResponse on the ISubscribeResponseCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SubscribeResponseCallbackProxy) OnNetworkResponse(
 	ctx context.Context,
 	detail ims.SipDetails,
@@ -187,9 +187,9 @@ func (p *SubscribeResponseCallbackProxy) OnNetworkResponse(
 	return _err
 }
 
-// OnNotifyCapabilitiesUpdate calls onNotifyCapabilitiesUpdate on the remote Binder endpoint.
+// OnNotifyCapabilitiesUpdate invokes onNotifyCapabilitiesUpdate on the Binder endpoint without a service reply.
 //
-// Example: call OnNotifyCapabilitiesUpdate on the ISubscribeResponseCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SubscribeResponseCallbackProxy) OnNotifyCapabilitiesUpdate(
 	ctx context.Context,
 	pidfXmls []string,
@@ -265,9 +265,9 @@ func (p *SubscribeResponseCallbackProxy) OnNotifyCapabilitiesUpdate(
 	return _err
 }
 
-// OnResourceTerminated calls onResourceTerminated on the remote Binder endpoint.
+// OnResourceTerminated invokes onResourceTerminated on the Binder endpoint without a service reply.
 //
-// Example: call OnResourceTerminated on the ISubscribeResponseCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SubscribeResponseCallbackProxy) OnResourceTerminated(
 	ctx context.Context,
 	uriTerminatedReason []ims.RcsContactTerminatedReason,
@@ -349,9 +349,9 @@ func (p *SubscribeResponseCallbackProxy) OnResourceTerminated(
 	return _err
 }
 
-// OnTerminated calls onTerminated on the remote Binder endpoint.
+// OnTerminated invokes onTerminated on the Binder endpoint without a service reply.
 //
-// Example: call OnTerminated on the ISubscribeResponseCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SubscribeResponseCallbackProxy) OnTerminated(
 	ctx context.Context,
 	reason string,

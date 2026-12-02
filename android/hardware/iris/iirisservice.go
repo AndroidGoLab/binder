@@ -41,9 +41,9 @@ func (p *IrisServiceProxy) AsBinder() binder.IBinder {
 
 var _ IIrisService = (*IrisServiceProxy)(nil)
 
-// RegisterAuthenticators calls registerAuthenticators on the remote Binder endpoint.
+// RegisterAuthenticators invokes registerAuthenticators on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterAuthenticators on the IIrisService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IrisServiceProxy) RegisterAuthenticators(
 	ctx context.Context,
 	hidlSensors []biometrics.SensorPropertiesInternal,

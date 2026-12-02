@@ -53,9 +53,9 @@ func (p *MbmsGroupCallServiceProxy) AsBinder() binder.IBinder {
 
 var _ IMbmsGroupCallService = (*MbmsGroupCallServiceProxy)(nil)
 
-// Initialize calls initialize on the remote Binder endpoint.
+// Initialize invokes initialize on the Binder endpoint and processes its reply.
 //
-// Example: call Initialize on the IMbmsGroupCallService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MbmsGroupCallServiceProxy) Initialize(
 	ctx context.Context,
 	callback mbms.IMbmsGroupCallSessionCallback,
@@ -149,9 +149,9 @@ func (p *MbmsGroupCallServiceProxy) Initialize(
 	return _result, nil
 }
 
-// StopGroupCall calls stopGroupCall on the remote Binder endpoint.
+// StopGroupCall invokes stopGroupCall on the Binder endpoint and processes its reply.
 //
-// Example: call StopGroupCall on the IMbmsGroupCallService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MbmsGroupCallServiceProxy) StopGroupCall(
 	ctx context.Context,
 	subId int32,
@@ -228,9 +228,9 @@ func (p *MbmsGroupCallServiceProxy) StopGroupCall(
 	return nil
 }
 
-// UpdateGroupCall calls updateGroupCall on the remote Binder endpoint.
+// UpdateGroupCall invokes updateGroupCall on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateGroupCall on the IMbmsGroupCallService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MbmsGroupCallServiceProxy) UpdateGroupCall(
 	ctx context.Context,
 	subscriptionId int32,
@@ -331,9 +331,9 @@ func (p *MbmsGroupCallServiceProxy) UpdateGroupCall(
 	return nil
 }
 
-// StartGroupCall calls startGroupCall on the remote Binder endpoint.
+// StartGroupCall invokes startGroupCall on the Binder endpoint and processes its reply.
 //
-// Example: call StartGroupCall on the IMbmsGroupCallService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MbmsGroupCallServiceProxy) StartGroupCall(
 	ctx context.Context,
 	subscriptionId int32,
@@ -455,9 +455,9 @@ func (p *MbmsGroupCallServiceProxy) StartGroupCall(
 	return _result, nil
 }
 
-// Dispose calls dispose on the remote Binder endpoint.
+// Dispose invokes dispose on the Binder endpoint and processes its reply.
 //
-// Example: call Dispose on the IMbmsGroupCallService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MbmsGroupCallServiceProxy) Dispose(
 	ctx context.Context,
 	subId int32,

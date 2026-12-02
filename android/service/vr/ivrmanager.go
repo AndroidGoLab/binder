@@ -71,9 +71,9 @@ func (p *VrManagerProxy) AsBinder() binder.IBinder {
 
 var _ IVrManager = (*VrManagerProxy)(nil)
 
-// RegisterListener calls registerListener on the remote Binder endpoint.
+// RegisterListener invokes registerListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterListener on the IVrManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VrManagerProxy) RegisterListener(
 	ctx context.Context,
 	cb IVrStateCallbacks,
@@ -158,9 +158,9 @@ func (p *VrManagerProxy) RegisterListener(
 	return nil
 }
 
-// UnregisterListener calls unregisterListener on the remote Binder endpoint.
+// UnregisterListener invokes unregisterListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterListener on the IVrManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VrManagerProxy) UnregisterListener(
 	ctx context.Context,
 	cb IVrStateCallbacks,
@@ -245,9 +245,9 @@ func (p *VrManagerProxy) UnregisterListener(
 	return nil
 }
 
-// RegisterPersistentVrStateListener calls registerPersistentVrStateListener on the remote Binder endpoint.
+// RegisterPersistentVrStateListener invokes registerPersistentVrStateListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterPersistentVrStateListener on the IVrManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VrManagerProxy) RegisterPersistentVrStateListener(
 	ctx context.Context,
 	cb IPersistentVrStateCallbacks,
@@ -332,9 +332,9 @@ func (p *VrManagerProxy) RegisterPersistentVrStateListener(
 	return nil
 }
 
-// UnregisterPersistentVrStateListener calls unregisterPersistentVrStateListener on the remote Binder endpoint.
+// UnregisterPersistentVrStateListener invokes unregisterPersistentVrStateListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterPersistentVrStateListener on the IVrManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VrManagerProxy) UnregisterPersistentVrStateListener(
 	ctx context.Context,
 	cb IPersistentVrStateCallbacks,
@@ -419,9 +419,9 @@ func (p *VrManagerProxy) UnregisterPersistentVrStateListener(
 	return nil
 }
 
-// GetVrModeState calls getVrModeState on the remote Binder endpoint.
+// GetVrModeState invokes getVrModeState on the Binder endpoint and processes its reply.
 //
-// Example: call GetVrModeState on the IVrManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VrManagerProxy) GetVrModeState(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -495,9 +495,9 @@ func (p *VrManagerProxy) GetVrModeState(
 	return _result, nil
 }
 
-// GetPersistentVrModeEnabled calls getPersistentVrModeEnabled on the remote Binder endpoint.
+// GetPersistentVrModeEnabled invokes getPersistentVrModeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call GetPersistentVrModeEnabled on the IVrManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VrManagerProxy) GetPersistentVrModeEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -571,9 +571,9 @@ func (p *VrManagerProxy) GetPersistentVrModeEnabled(
 	return _result, nil
 }
 
-// SetPersistentVrModeEnabled calls setPersistentVrModeEnabled on the remote Binder endpoint.
+// SetPersistentVrModeEnabled invokes setPersistentVrModeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetPersistentVrModeEnabled on the IVrManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VrManagerProxy) SetPersistentVrModeEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -646,9 +646,9 @@ func (p *VrManagerProxy) SetPersistentVrModeEnabled(
 	return nil
 }
 
-// SetVr2dDisplayProperties calls setVr2dDisplayProperties on the remote Binder endpoint.
+// SetVr2dDisplayProperties invokes setVr2dDisplayProperties on the Binder endpoint and processes its reply.
 //
-// Example: call SetVr2dDisplayProperties on the IVrManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VrManagerProxy) SetVr2dDisplayProperties(
 	ctx context.Context,
 	vr2dDisplayProperties app.Vr2dDisplayProperties,
@@ -727,9 +727,9 @@ func (p *VrManagerProxy) SetVr2dDisplayProperties(
 	return nil
 }
 
-// GetVr2dDisplayId calls getVr2dDisplayId on the remote Binder endpoint.
+// GetVr2dDisplayId invokes getVr2dDisplayId on the Binder endpoint and processes its reply.
 //
-// Example: call GetVr2dDisplayId on the IVrManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VrManagerProxy) GetVr2dDisplayId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -803,9 +803,9 @@ func (p *VrManagerProxy) GetVr2dDisplayId(
 	return _result, nil
 }
 
-// SetAndBindCompositor calls setAndBindCompositor on the remote Binder endpoint.
+// SetAndBindCompositor invokes setAndBindCompositor on the Binder endpoint and processes its reply.
 //
-// Example: call SetAndBindCompositor on the IVrManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VrManagerProxy) SetAndBindCompositor(
 	ctx context.Context,
 	componentName string,
@@ -878,9 +878,9 @@ func (p *VrManagerProxy) SetAndBindCompositor(
 	return nil
 }
 
-// SetStandbyEnabled calls setStandbyEnabled on the remote Binder endpoint.
+// SetStandbyEnabled invokes setStandbyEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetStandbyEnabled on the IVrManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VrManagerProxy) SetStandbyEnabled(
 	ctx context.Context,
 	standby bool,

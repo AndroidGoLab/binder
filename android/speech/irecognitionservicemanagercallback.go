@@ -43,9 +43,9 @@ func (p *RecognitionServiceManagerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IRecognitionServiceManagerCallback = (*RecognitionServiceManagerCallbackProxy)(nil)
 
-// OnSuccess calls onSuccess on the remote Binder endpoint.
+// OnSuccess invokes onSuccess on the Binder endpoint without a service reply.
 //
-// Example: call OnSuccess on the IRecognitionServiceManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionServiceManagerCallbackProxy) OnSuccess(
 	ctx context.Context,
 	service IRecognitionService,
@@ -111,9 +111,9 @@ func (p *RecognitionServiceManagerCallbackProxy) OnSuccess(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IRecognitionServiceManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionServiceManagerCallbackProxy) OnError(
 	ctx context.Context,
 	errorCode int32,

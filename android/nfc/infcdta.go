@@ -58,9 +58,9 @@ func (p *NfcDtaProxy) AsBinder() binder.IBinder {
 
 var _ INfcDta = (*NfcDtaProxy)(nil)
 
-// EnableDta calls enableDta on the remote Binder endpoint.
+// EnableDta invokes enableDta on the Binder endpoint and processes its reply.
 //
-// Example: call EnableDta on the INfcDta service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NfcDtaProxy) EnableDta(
 	ctx context.Context,
 ) (_err error) {
@@ -129,9 +129,9 @@ func (p *NfcDtaProxy) EnableDta(
 	return nil
 }
 
-// DisableDta calls disableDta on the remote Binder endpoint.
+// DisableDta invokes disableDta on the Binder endpoint and processes its reply.
 //
-// Example: call DisableDta on the INfcDta service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NfcDtaProxy) DisableDta(
 	ctx context.Context,
 ) (_err error) {
@@ -200,9 +200,9 @@ func (p *NfcDtaProxy) DisableDta(
 	return nil
 }
 
-// EnableServer calls enableServer on the remote Binder endpoint.
+// EnableServer invokes enableServer on the Binder endpoint and processes its reply.
 //
-// Example: call EnableServer on the INfcDta service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcDtaProxy) EnableServer(
 	ctx context.Context,
 	serviceName string,
@@ -296,9 +296,9 @@ func (p *NfcDtaProxy) EnableServer(
 	return _result, nil
 }
 
-// DisableServer calls disableServer on the remote Binder endpoint.
+// DisableServer invokes disableServer on the Binder endpoint and processes its reply.
 //
-// Example: call DisableServer on the INfcDta service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NfcDtaProxy) DisableServer(
 	ctx context.Context,
 ) (_err error) {
@@ -367,9 +367,9 @@ func (p *NfcDtaProxy) DisableServer(
 	return nil
 }
 
-// EnableClient calls enableClient on the remote Binder endpoint.
+// EnableClient invokes enableClient on the Binder endpoint and processes its reply.
 //
-// Example: call EnableClient on the INfcDta service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcDtaProxy) EnableClient(
 	ctx context.Context,
 	serviceName string,
@@ -459,9 +459,9 @@ func (p *NfcDtaProxy) EnableClient(
 	return _result, nil
 }
 
-// DisableClient calls disableClient on the remote Binder endpoint.
+// DisableClient invokes disableClient on the Binder endpoint and processes its reply.
 //
-// Example: call DisableClient on the INfcDta service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NfcDtaProxy) DisableClient(
 	ctx context.Context,
 ) (_err error) {
@@ -530,9 +530,9 @@ func (p *NfcDtaProxy) DisableClient(
 	return nil
 }
 
-// RegisterMessageService calls registerMessageService on the remote Binder endpoint.
+// RegisterMessageService invokes registerMessageService on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterMessageService on the INfcDta service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcDtaProxy) RegisterMessageService(
 	ctx context.Context,
 	msgServiceName string,

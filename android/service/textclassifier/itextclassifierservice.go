@@ -68,9 +68,9 @@ func (p *TextClassifierServiceProxy) AsBinder() binder.IBinder {
 
 var _ ITextClassifierService = (*TextClassifierServiceProxy)(nil)
 
-// OnSuggestSelection calls onSuggestSelection on the remote Binder endpoint.
+// OnSuggestSelection invokes onSuggestSelection on the Binder endpoint without a service reply.
 //
-// Example: call OnSuggestSelection on the ITextClassifierService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextClassifierServiceProxy) OnSuggestSelection(
 	ctx context.Context,
 	sessionId viewTextclassifier.TextClassificationSessionId,
@@ -156,9 +156,9 @@ func (p *TextClassifierServiceProxy) OnSuggestSelection(
 	return _err
 }
 
-// OnClassifyText calls onClassifyText on the remote Binder endpoint.
+// OnClassifyText invokes onClassifyText on the Binder endpoint without a service reply.
 //
-// Example: call OnClassifyText on the ITextClassifierService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextClassifierServiceProxy) OnClassifyText(
 	ctx context.Context,
 	sessionId viewTextclassifier.TextClassificationSessionId,
@@ -244,9 +244,9 @@ func (p *TextClassifierServiceProxy) OnClassifyText(
 	return _err
 }
 
-// OnGenerateLinks calls onGenerateLinks on the remote Binder endpoint.
+// OnGenerateLinks invokes onGenerateLinks on the Binder endpoint without a service reply.
 //
-// Example: call OnGenerateLinks on the ITextClassifierService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextClassifierServiceProxy) OnGenerateLinks(
 	ctx context.Context,
 	sessionId viewTextclassifier.TextClassificationSessionId,
@@ -332,9 +332,9 @@ func (p *TextClassifierServiceProxy) OnGenerateLinks(
 	return _err
 }
 
-// OnSelectionEvent calls onSelectionEvent on the remote Binder endpoint.
+// OnSelectionEvent invokes onSelectionEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnSelectionEvent on the ITextClassifierService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextClassifierServiceProxy) OnSelectionEvent(
 	ctx context.Context,
 	sessionId viewTextclassifier.TextClassificationSessionId,
@@ -412,9 +412,9 @@ func (p *TextClassifierServiceProxy) OnSelectionEvent(
 	return _err
 }
 
-// OnTextClassifierEvent calls onTextClassifierEvent on the remote Binder endpoint.
+// OnTextClassifierEvent invokes onTextClassifierEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnTextClassifierEvent on the ITextClassifierService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextClassifierServiceProxy) OnTextClassifierEvent(
 	ctx context.Context,
 	sessionId viewTextclassifier.TextClassificationSessionId,
@@ -492,9 +492,9 @@ func (p *TextClassifierServiceProxy) OnTextClassifierEvent(
 	return _err
 }
 
-// OnCreateTextClassificationSession calls onCreateTextClassificationSession on the remote Binder endpoint.
+// OnCreateTextClassificationSession invokes onCreateTextClassificationSession on the Binder endpoint without a service reply.
 //
-// Example: call OnCreateTextClassificationSession on the ITextClassifierService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextClassifierServiceProxy) OnCreateTextClassificationSession(
 	ctx context.Context,
 	context_ viewTextclassifier.TextClassificationContext,
@@ -572,9 +572,9 @@ func (p *TextClassifierServiceProxy) OnCreateTextClassificationSession(
 	return _err
 }
 
-// OnDestroyTextClassificationSession calls onDestroyTextClassificationSession on the remote Binder endpoint.
+// OnDestroyTextClassificationSession invokes onDestroyTextClassificationSession on the Binder endpoint without a service reply.
 //
-// Example: call OnDestroyTextClassificationSession on the ITextClassifierService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextClassifierServiceProxy) OnDestroyTextClassificationSession(
 	ctx context.Context,
 	sessionId viewTextclassifier.TextClassificationSessionId,
@@ -642,9 +642,9 @@ func (p *TextClassifierServiceProxy) OnDestroyTextClassificationSession(
 	return _err
 }
 
-// OnDetectLanguage calls onDetectLanguage on the remote Binder endpoint.
+// OnDetectLanguage invokes onDetectLanguage on the Binder endpoint without a service reply.
 //
-// Example: call OnDetectLanguage on the ITextClassifierService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextClassifierServiceProxy) OnDetectLanguage(
 	ctx context.Context,
 	sessionId viewTextclassifier.TextClassificationSessionId,
@@ -730,9 +730,9 @@ func (p *TextClassifierServiceProxy) OnDetectLanguage(
 	return _err
 }
 
-// OnSuggestConversationActions calls onSuggestConversationActions on the remote Binder endpoint.
+// OnSuggestConversationActions invokes onSuggestConversationActions on the Binder endpoint without a service reply.
 //
-// Example: call OnSuggestConversationActions on the ITextClassifierService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextClassifierServiceProxy) OnSuggestConversationActions(
 	ctx context.Context,
 	sessionId viewTextclassifier.TextClassificationSessionId,
@@ -818,9 +818,9 @@ func (p *TextClassifierServiceProxy) OnSuggestConversationActions(
 	return _err
 }
 
-// OnConnectedStateChanged calls onConnectedStateChanged on the remote Binder endpoint.
+// OnConnectedStateChanged invokes onConnectedStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnConnectedStateChanged on the ITextClassifierService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextClassifierServiceProxy) OnConnectedStateChanged(
 	ctx context.Context,
 	connected int32,

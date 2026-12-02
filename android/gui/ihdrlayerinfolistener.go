@@ -40,9 +40,9 @@ func (p *HdrLayerInfoListenerProxy) AsBinder() binder.IBinder {
 
 var _ IHdrLayerInfoListener = (*HdrLayerInfoListenerProxy)(nil)
 
-// OnHdrLayerInfoChanged calls onHdrLayerInfoChanged on the remote Binder endpoint.
+// OnHdrLayerInfoChanged invokes onHdrLayerInfoChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnHdrLayerInfoChanged on the IHdrLayerInfoListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HdrLayerInfoListenerProxy) OnHdrLayerInfoChanged(
 	ctx context.Context,
 	numberOfHdrLayers int32,

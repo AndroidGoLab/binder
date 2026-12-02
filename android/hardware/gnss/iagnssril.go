@@ -57,9 +57,9 @@ func (p *AGnssRilProxy) AsBinder() binder.IBinder {
 
 var _ IAGnssRil = (*AGnssRilProxy)(nil)
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetCallback on the IAGnssRil service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AGnssRilProxy) SetCallback(
 	ctx context.Context,
 	callback IAGnssRilCallback,
@@ -144,9 +144,9 @@ func (p *AGnssRilProxy) SetCallback(
 	return nil
 }
 
-// SetRefLocation calls setRefLocation on the remote Binder endpoint.
+// SetRefLocation invokes setRefLocation on the Binder endpoint and processes its reply.
 //
-// Example: call SetRefLocation on the IAGnssRil service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AGnssRilProxy) SetRefLocation(
 	ctx context.Context,
 	agnssReflocation IAGnssRilAGnssRefLocation,
@@ -225,9 +225,9 @@ func (p *AGnssRilProxy) SetRefLocation(
 	return nil
 }
 
-// SetSetId calls setSetId on the remote Binder endpoint.
+// SetSetId invokes setSetId on the Binder endpoint and processes its reply.
 //
-// Example: call SetSetId on the IAGnssRil service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AGnssRilProxy) SetSetId(
 	ctx context.Context,
 	type_ IAGnssRilSetIdType,
@@ -304,9 +304,9 @@ func (p *AGnssRilProxy) SetSetId(
 	return nil
 }
 
-// UpdateNetworkState calls updateNetworkState on the remote Binder endpoint.
+// UpdateNetworkState invokes updateNetworkState on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateNetworkState on the IAGnssRil service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AGnssRilProxy) UpdateNetworkState(
 	ctx context.Context,
 	attributes IAGnssRilNetworkAttributes,
@@ -385,9 +385,9 @@ func (p *AGnssRilProxy) UpdateNetworkState(
 	return nil
 }
 
-// InjectNiSuplMessageData calls injectNiSuplMessageData on the remote Binder endpoint.
+// InjectNiSuplMessageData invokes injectNiSuplMessageData on the Binder endpoint and processes its reply.
 //
-// Example: call InjectNiSuplMessageData on the IAGnssRil service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AGnssRilProxy) InjectNiSuplMessageData(
 	ctx context.Context,
 	msgData []byte,

@@ -40,9 +40,9 @@ func (p *BpcCallbackObserverProxy) AsBinder() binder.IBinder {
 
 var _ IBpcCallbackObserver = (*BpcCallbackObserverProxy)(nil)
 
-// OnCallback calls onCallback on the remote Binder endpoint.
+// OnCallback invokes onCallback on the Binder endpoint and processes its reply.
 //
-// Example: call OnCallback on the IBpcCallbackObserver service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BpcCallbackObserverProxy) OnCallback(
 	ctx context.Context,
 	uid int32,

@@ -43,9 +43,9 @@ func (p *DeviceIdentifiersPolicyServiceProxy) AsBinder() binder.IBinder {
 
 var _ IDeviceIdentifiersPolicyService = (*DeviceIdentifiersPolicyServiceProxy)(nil)
 
-// GetSerial calls getSerial on the remote Binder endpoint.
+// GetSerial invokes getSerial on the Binder endpoint and processes its reply.
 //
-// Example: call GetSerial on the IDeviceIdentifiersPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DeviceIdentifiersPolicyServiceProxy) GetSerial(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -119,9 +119,9 @@ func (p *DeviceIdentifiersPolicyServiceProxy) GetSerial(
 	return _result, nil
 }
 
-// GetSerialForPackage calls getSerialForPackage on the remote Binder endpoint.
+// GetSerialForPackage invokes getSerialForPackage on the Binder endpoint and processes its reply.
 //
-// Example: call GetSerialForPackage on the IDeviceIdentifiersPolicyService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DeviceIdentifiersPolicyServiceProxy) GetSerialForPackage(
 	ctx context.Context,
 ) (_result string, _err error) {

@@ -40,9 +40,9 @@ func (p *UceListenerProxy) AsBinder() binder.IBinder {
 
 var _ IUceListener = (*UceListenerProxy)(nil)
 
-// SetStatus calls setStatus on the remote Binder endpoint.
+// SetStatus invokes setStatus on the Binder endpoint and processes its reply.
 //
-// Example: call SetStatus on the IUceListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UceListenerProxy) SetStatus(
 	ctx context.Context,
 	serviceStatusValue int32,

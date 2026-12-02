@@ -55,9 +55,9 @@ func (p *ClientInterfaceProxy) AsBinder() binder.IBinder {
 
 var _ IClientInterface = (*ClientInterfaceProxy)(nil)
 
-// GetPacketCounters calls getPacketCounters on the remote Binder endpoint.
+// GetPacketCounters invokes getPacketCounters on the Binder endpoint and processes its reply.
 //
-// Example: call GetPacketCounters on the IClientInterface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ClientInterfaceProxy) GetPacketCounters(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -144,9 +144,9 @@ func (p *ClientInterfaceProxy) GetPacketCounters(
 	return _result, nil
 }
 
-// SignalPoll calls signalPoll on the remote Binder endpoint.
+// SignalPoll invokes signalPoll on the Binder endpoint and processes its reply.
 //
-// Example: call SignalPoll on the IClientInterface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ClientInterfaceProxy) SignalPoll(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -233,9 +233,9 @@ func (p *ClientInterfaceProxy) SignalPoll(
 	return _result, nil
 }
 
-// GetMacAddress calls getMacAddress on the remote Binder endpoint.
+// GetMacAddress invokes getMacAddress on the Binder endpoint and processes its reply.
 //
-// Example: call GetMacAddress on the IClientInterface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ClientInterfaceProxy) GetMacAddress(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -309,9 +309,9 @@ func (p *ClientInterfaceProxy) GetMacAddress(
 	return _result, nil
 }
 
-// GetInterfaceName calls getInterfaceName on the remote Binder endpoint.
+// GetInterfaceName invokes getInterfaceName on the Binder endpoint and processes its reply.
 //
-// Example: call GetInterfaceName on the IClientInterface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ClientInterfaceProxy) GetInterfaceName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -385,9 +385,9 @@ func (p *ClientInterfaceProxy) GetInterfaceName(
 	return _result, nil
 }
 
-// GetWifiScannerImpl calls getWifiScannerImpl on the remote Binder endpoint.
+// GetWifiScannerImpl invokes getWifiScannerImpl on the Binder endpoint and processes its reply.
 //
-// Example: call GetWifiScannerImpl on the IClientInterface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ClientInterfaceProxy) GetWifiScannerImpl(
 	ctx context.Context,
 ) (_result IWifiScannerImpl, _err error) {
@@ -472,9 +472,9 @@ func (p *ClientInterfaceProxy) GetWifiScannerImpl(
 	return _result, nil
 }
 
-// SendMgmtFrame calls SendMgmtFrame on the remote Binder endpoint.
+// SendMgmtFrame invokes SendMgmtFrame on the Binder endpoint without a service reply.
 //
-// Example: call SendMgmtFrame on the IClientInterface service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ClientInterfaceProxy) SendMgmtFrame(
 	ctx context.Context,
 	frame []byte,

@@ -55,9 +55,9 @@ func (p *RemoteDisplayProviderProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteDisplayProvider = (*RemoteDisplayProviderProxy)(nil)
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint without a service reply.
 //
-// Example: call SetCallback on the IRemoteDisplayProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteDisplayProviderProxy) SetCallback(
 	ctx context.Context,
 	callback IRemoteDisplayCallback,
@@ -123,9 +123,9 @@ func (p *RemoteDisplayProviderProxy) SetCallback(
 	return _err
 }
 
-// SetDiscoveryMode calls setDiscoveryMode on the remote Binder endpoint.
+// SetDiscoveryMode invokes setDiscoveryMode on the Binder endpoint without a service reply.
 //
-// Example: call SetDiscoveryMode on the IRemoteDisplayProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteDisplayProviderProxy) SetDiscoveryMode(
 	ctx context.Context,
 	mode int32,
@@ -187,9 +187,9 @@ func (p *RemoteDisplayProviderProxy) SetDiscoveryMode(
 	return _err
 }
 
-// Connect calls connect on the remote Binder endpoint.
+// Connect invokes connect on the Binder endpoint without a service reply.
 //
-// Example: call Connect on the IRemoteDisplayProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteDisplayProviderProxy) Connect(
 	ctx context.Context,
 	id string,
@@ -251,9 +251,9 @@ func (p *RemoteDisplayProviderProxy) Connect(
 	return _err
 }
 
-// Disconnect calls disconnect on the remote Binder endpoint.
+// Disconnect invokes disconnect on the Binder endpoint without a service reply.
 //
-// Example: call Disconnect on the IRemoteDisplayProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteDisplayProviderProxy) Disconnect(
 	ctx context.Context,
 	id string,
@@ -315,9 +315,9 @@ func (p *RemoteDisplayProviderProxy) Disconnect(
 	return _err
 }
 
-// SetVolume calls setVolume on the remote Binder endpoint.
+// SetVolume invokes setVolume on the Binder endpoint without a service reply.
 //
-// Example: call SetVolume on the IRemoteDisplayProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteDisplayProviderProxy) SetVolume(
 	ctx context.Context,
 	id string,
@@ -383,9 +383,9 @@ func (p *RemoteDisplayProviderProxy) SetVolume(
 	return _err
 }
 
-// AdjustVolume calls adjustVolume on the remote Binder endpoint.
+// AdjustVolume invokes adjustVolume on the Binder endpoint without a service reply.
 //
-// Example: call AdjustVolume on the IRemoteDisplayProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteDisplayProviderProxy) AdjustVolume(
 	ctx context.Context,
 	id string,

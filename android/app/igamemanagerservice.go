@@ -85,9 +85,9 @@ func (p *GameManagerServiceProxy) AsBinder() binder.IBinder {
 
 var _ IGameManagerService = (*GameManagerServiceProxy)(nil)
 
-// GetGameMode calls getGameMode on the remote Binder endpoint.
+// GetGameMode invokes getGameMode on the Binder endpoint and processes its reply.
 //
-// Example: call GetGameMode on the IGameManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GameManagerServiceProxy) GetGameMode(
 	ctx context.Context,
 	packageName string,
@@ -169,9 +169,9 @@ func (p *GameManagerServiceProxy) GetGameMode(
 	return _result, nil
 }
 
-// SetGameMode calls setGameMode on the remote Binder endpoint.
+// SetGameMode invokes setGameMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetGameMode on the IGameManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GameManagerServiceProxy) SetGameMode(
 	ctx context.Context,
 	packageName string,
@@ -252,9 +252,9 @@ func (p *GameManagerServiceProxy) SetGameMode(
 	return nil
 }
 
-// GetAvailableGameModes calls getAvailableGameModes on the remote Binder endpoint.
+// GetAvailableGameModes invokes getAvailableGameModes on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvailableGameModes on the IGameManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GameManagerServiceProxy) GetAvailableGameModes(
 	ctx context.Context,
 	packageName string,
@@ -349,9 +349,9 @@ func (p *GameManagerServiceProxy) GetAvailableGameModes(
 	return _result, nil
 }
 
-// IsAngleEnabled calls isAngleEnabled on the remote Binder endpoint.
+// IsAngleEnabled invokes isAngleEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsAngleEnabled on the IGameManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GameManagerServiceProxy) IsAngleEnabled(
 	ctx context.Context,
 	packageName string,
@@ -433,9 +433,9 @@ func (p *GameManagerServiceProxy) IsAngleEnabled(
 	return _result, nil
 }
 
-// NotifyGraphicsEnvironmentSetup calls notifyGraphicsEnvironmentSetup on the remote Binder endpoint.
+// NotifyGraphicsEnvironmentSetup invokes notifyGraphicsEnvironmentSetup on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyGraphicsEnvironmentSetup on the IGameManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GameManagerServiceProxy) NotifyGraphicsEnvironmentSetup(
 	ctx context.Context,
 	packageName string,
@@ -512,9 +512,9 @@ func (p *GameManagerServiceProxy) NotifyGraphicsEnvironmentSetup(
 	return nil
 }
 
-// SetGameState calls setGameState on the remote Binder endpoint.
+// SetGameState invokes setGameState on the Binder endpoint and processes its reply.
 //
-// Example: call SetGameState on the IGameManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GameManagerServiceProxy) SetGameState(
 	ctx context.Context,
 	packageName string,
@@ -601,9 +601,9 @@ func (p *GameManagerServiceProxy) SetGameState(
 	return nil
 }
 
-// GetGameModeInfo calls getGameModeInfo on the remote Binder endpoint.
+// GetGameModeInfo invokes getGameModeInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetGameModeInfo on the IGameManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GameManagerServiceProxy) GetGameModeInfo(
 	ctx context.Context,
 	packageName string,
@@ -690,9 +690,9 @@ func (p *GameManagerServiceProxy) GetGameModeInfo(
 	return _result, nil
 }
 
-// SetGameServiceProvider calls setGameServiceProvider on the remote Binder endpoint.
+// SetGameServiceProvider invokes setGameServiceProvider on the Binder endpoint and processes its reply.
 //
-// Example: call SetGameServiceProvider on the IGameManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GameManagerServiceProxy) SetGameServiceProvider(
 	ctx context.Context,
 	packageName string,
@@ -765,9 +765,9 @@ func (p *GameManagerServiceProxy) SetGameServiceProvider(
 	return nil
 }
 
-// UpdateResolutionScalingFactor calls updateResolutionScalingFactor on the remote Binder endpoint.
+// UpdateResolutionScalingFactor invokes updateResolutionScalingFactor on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateResolutionScalingFactor on the IGameManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GameManagerServiceProxy) UpdateResolutionScalingFactor(
 	ctx context.Context,
 	packageName string,
@@ -852,9 +852,9 @@ func (p *GameManagerServiceProxy) UpdateResolutionScalingFactor(
 	return nil
 }
 
-// GetResolutionScalingFactor calls getResolutionScalingFactor on the remote Binder endpoint.
+// GetResolutionScalingFactor invokes getResolutionScalingFactor on the Binder endpoint and processes its reply.
 //
-// Example: call GetResolutionScalingFactor on the IGameManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GameManagerServiceProxy) GetResolutionScalingFactor(
 	ctx context.Context,
 	packageName string,
@@ -940,9 +940,9 @@ func (p *GameManagerServiceProxy) GetResolutionScalingFactor(
 	return _result, nil
 }
 
-// UpdateCustomGameModeConfiguration calls updateCustomGameModeConfiguration on the remote Binder endpoint.
+// UpdateCustomGameModeConfiguration invokes updateCustomGameModeConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateCustomGameModeConfiguration on the IGameManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GameManagerServiceProxy) UpdateCustomGameModeConfiguration(
 	ctx context.Context,
 	packageName string,
@@ -1029,9 +1029,9 @@ func (p *GameManagerServiceProxy) UpdateCustomGameModeConfiguration(
 	return nil
 }
 
-// AddGameModeListener calls addGameModeListener on the remote Binder endpoint.
+// AddGameModeListener invokes addGameModeListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddGameModeListener on the IGameManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GameManagerServiceProxy) AddGameModeListener(
 	ctx context.Context,
 	gameModeListener IGameModeListener,
@@ -1116,9 +1116,9 @@ func (p *GameManagerServiceProxy) AddGameModeListener(
 	return nil
 }
 
-// RemoveGameModeListener calls removeGameModeListener on the remote Binder endpoint.
+// RemoveGameModeListener invokes removeGameModeListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveGameModeListener on the IGameManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GameManagerServiceProxy) RemoveGameModeListener(
 	ctx context.Context,
 	gameModeListener IGameModeListener,
@@ -1203,9 +1203,9 @@ func (p *GameManagerServiceProxy) RemoveGameModeListener(
 	return nil
 }
 
-// AddGameStateListener calls addGameStateListener on the remote Binder endpoint.
+// AddGameStateListener invokes addGameStateListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddGameStateListener on the IGameManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GameManagerServiceProxy) AddGameStateListener(
 	ctx context.Context,
 	gameStateListener IGameStateListener,
@@ -1290,9 +1290,9 @@ func (p *GameManagerServiceProxy) AddGameStateListener(
 	return nil
 }
 
-// RemoveGameStateListener calls removeGameStateListener on the remote Binder endpoint.
+// RemoveGameStateListener invokes removeGameStateListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveGameStateListener on the IGameManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GameManagerServiceProxy) RemoveGameStateListener(
 	ctx context.Context,
 	gameStateListener IGameStateListener,
@@ -1377,9 +1377,9 @@ func (p *GameManagerServiceProxy) RemoveGameStateListener(
 	return nil
 }
 
-// ToggleGameDefaultFrameRate calls toggleGameDefaultFrameRate on the remote Binder endpoint.
+// ToggleGameDefaultFrameRate invokes toggleGameDefaultFrameRate on the Binder endpoint and processes its reply.
 //
-// Example: call ToggleGameDefaultFrameRate on the IGameManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GameManagerServiceProxy) ToggleGameDefaultFrameRate(
 	ctx context.Context,
 	isEnabled bool,

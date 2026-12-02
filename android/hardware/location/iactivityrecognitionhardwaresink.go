@@ -40,9 +40,9 @@ func (p *ActivityRecognitionHardwareSinkProxy) AsBinder() binder.IBinder {
 
 var _ IActivityRecognitionHardwareSink = (*ActivityRecognitionHardwareSinkProxy)(nil)
 
-// OnActivityChanged calls onActivityChanged on the remote Binder endpoint.
+// OnActivityChanged invokes onActivityChanged on the Binder endpoint and processes its reply.
 //
-// Example: call OnActivityChanged on the IActivityRecognitionHardwareSink service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityRecognitionHardwareSinkProxy) OnActivityChanged(
 	ctx context.Context,
 	event ActivityChangedEvent,

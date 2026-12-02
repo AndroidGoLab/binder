@@ -74,9 +74,9 @@ func (p *TrustAgentServiceProxy) AsBinder() binder.IBinder {
 
 var _ ITrustAgentService = (*TrustAgentServiceProxy)(nil)
 
-// OnUnlockAttempt calls onUnlockAttempt on the remote Binder endpoint.
+// OnUnlockAttempt invokes onUnlockAttempt on the Binder endpoint without a service reply.
 //
-// Example: call OnUnlockAttempt on the ITrustAgentService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustAgentServiceProxy) OnUnlockAttempt(
 	ctx context.Context,
 	successful bool,
@@ -138,9 +138,9 @@ func (p *TrustAgentServiceProxy) OnUnlockAttempt(
 	return _err
 }
 
-// OnUserRequestedUnlock calls onUserRequestedUnlock on the remote Binder endpoint.
+// OnUserRequestedUnlock invokes onUserRequestedUnlock on the Binder endpoint without a service reply.
 //
-// Example: call OnUserRequestedUnlock on the ITrustAgentService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustAgentServiceProxy) OnUserRequestedUnlock(
 	ctx context.Context,
 	dismissKeyguard bool,
@@ -202,9 +202,9 @@ func (p *TrustAgentServiceProxy) OnUserRequestedUnlock(
 	return _err
 }
 
-// OnUserMayRequestUnlock calls onUserMayRequestUnlock on the remote Binder endpoint.
+// OnUserMayRequestUnlock invokes onUserMayRequestUnlock on the Binder endpoint without a service reply.
 //
-// Example: call OnUserMayRequestUnlock on the ITrustAgentService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustAgentServiceProxy) OnUserMayRequestUnlock(
 	ctx context.Context,
 ) (_err error) {
@@ -262,9 +262,9 @@ func (p *TrustAgentServiceProxy) OnUserMayRequestUnlock(
 	return _err
 }
 
-// OnUnlockLockout calls onUnlockLockout on the remote Binder endpoint.
+// OnUnlockLockout invokes onUnlockLockout on the Binder endpoint without a service reply.
 //
-// Example: call OnUnlockLockout on the ITrustAgentService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustAgentServiceProxy) OnUnlockLockout(
 	ctx context.Context,
 	timeoutMs int32,
@@ -326,9 +326,9 @@ func (p *TrustAgentServiceProxy) OnUnlockLockout(
 	return _err
 }
 
-// OnTrustTimeout calls onTrustTimeout on the remote Binder endpoint.
+// OnTrustTimeout invokes onTrustTimeout on the Binder endpoint without a service reply.
 //
-// Example: call OnTrustTimeout on the ITrustAgentService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustAgentServiceProxy) OnTrustTimeout(
 	ctx context.Context,
 ) (_err error) {
@@ -386,9 +386,9 @@ func (p *TrustAgentServiceProxy) OnTrustTimeout(
 	return _err
 }
 
-// OnDeviceLocked calls onDeviceLocked on the remote Binder endpoint.
+// OnDeviceLocked invokes onDeviceLocked on the Binder endpoint without a service reply.
 //
-// Example: call OnDeviceLocked on the ITrustAgentService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustAgentServiceProxy) OnDeviceLocked(
 	ctx context.Context,
 ) (_err error) {
@@ -446,9 +446,9 @@ func (p *TrustAgentServiceProxy) OnDeviceLocked(
 	return _err
 }
 
-// OnDeviceUnlocked calls onDeviceUnlocked on the remote Binder endpoint.
+// OnDeviceUnlocked invokes onDeviceUnlocked on the Binder endpoint without a service reply.
 //
-// Example: call OnDeviceUnlocked on the ITrustAgentService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustAgentServiceProxy) OnDeviceUnlocked(
 	ctx context.Context,
 ) (_err error) {
@@ -506,9 +506,9 @@ func (p *TrustAgentServiceProxy) OnDeviceUnlocked(
 	return _err
 }
 
-// OnConfigure calls onConfigure on the remote Binder endpoint.
+// OnConfigure invokes onConfigure on the Binder endpoint without a service reply.
 //
-// Example: call OnConfigure on the ITrustAgentService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustAgentServiceProxy) OnConfigure(
 	ctx context.Context,
 	options []os.PersistableBundle,
@@ -598,9 +598,9 @@ func (p *TrustAgentServiceProxy) OnConfigure(
 	return _err
 }
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint without a service reply.
 //
-// Example: call SetCallback on the ITrustAgentService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustAgentServiceProxy) SetCallback(
 	ctx context.Context,
 	callback ITrustAgentServiceCallback,
@@ -666,9 +666,9 @@ func (p *TrustAgentServiceProxy) SetCallback(
 	return _err
 }
 
-// OnEscrowTokenAdded calls onEscrowTokenAdded on the remote Binder endpoint.
+// OnEscrowTokenAdded invokes onEscrowTokenAdded on the Binder endpoint without a service reply.
 //
-// Example: call OnEscrowTokenAdded on the ITrustAgentService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustAgentServiceProxy) OnEscrowTokenAdded(
 	ctx context.Context,
 	token []byte,
@@ -744,9 +744,9 @@ func (p *TrustAgentServiceProxy) OnEscrowTokenAdded(
 	return _err
 }
 
-// OnTokenStateReceived calls onTokenStateReceived on the remote Binder endpoint.
+// OnTokenStateReceived invokes onTokenStateReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnTokenStateReceived on the ITrustAgentService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustAgentServiceProxy) OnTokenStateReceived(
 	ctx context.Context,
 	handle int64,
@@ -812,9 +812,9 @@ func (p *TrustAgentServiceProxy) OnTokenStateReceived(
 	return _err
 }
 
-// OnEscrowTokenRemoved calls onEscrowTokenRemoved on the remote Binder endpoint.
+// OnEscrowTokenRemoved invokes onEscrowTokenRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnEscrowTokenRemoved on the ITrustAgentService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustAgentServiceProxy) OnEscrowTokenRemoved(
 	ctx context.Context,
 	handle int64,

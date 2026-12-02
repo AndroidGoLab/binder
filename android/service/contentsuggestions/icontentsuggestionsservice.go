@@ -52,9 +52,9 @@ func (p *ContentSuggestionsServiceProxy) AsBinder() binder.IBinder {
 
 var _ IContentSuggestionsService = (*ContentSuggestionsServiceProxy)(nil)
 
-// ProvideContextImage calls provideContextImage on the remote Binder endpoint.
+// ProvideContextImage invokes provideContextImage on the Binder endpoint without a service reply.
 //
-// Example: call ProvideContextImage on the IContentSuggestionsService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentSuggestionsServiceProxy) ProvideContextImage(
 	ctx context.Context,
 	taskId int32,
@@ -140,9 +140,9 @@ func (p *ContentSuggestionsServiceProxy) ProvideContextImage(
 	return _err
 }
 
-// SuggestContentSelections calls suggestContentSelections on the remote Binder endpoint.
+// SuggestContentSelections invokes suggestContentSelections on the Binder endpoint without a service reply.
 //
-// Example: call SuggestContentSelections on the IContentSuggestionsService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentSuggestionsServiceProxy) SuggestContentSelections(
 	ctx context.Context,
 	request appContentsuggestions.SelectionsRequest,
@@ -218,9 +218,9 @@ func (p *ContentSuggestionsServiceProxy) SuggestContentSelections(
 	return _err
 }
 
-// ClassifyContentSelections calls classifyContentSelections on the remote Binder endpoint.
+// ClassifyContentSelections invokes classifyContentSelections on the Binder endpoint without a service reply.
 //
-// Example: call ClassifyContentSelections on the IContentSuggestionsService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentSuggestionsServiceProxy) ClassifyContentSelections(
 	ctx context.Context,
 	request appContentsuggestions.ClassificationsRequest,
@@ -296,9 +296,9 @@ func (p *ContentSuggestionsServiceProxy) ClassifyContentSelections(
 	return _err
 }
 
-// NotifyInteraction calls notifyInteraction on the remote Binder endpoint.
+// NotifyInteraction invokes notifyInteraction on the Binder endpoint without a service reply.
 //
-// Example: call NotifyInteraction on the IContentSuggestionsService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentSuggestionsServiceProxy) NotifyInteraction(
 	ctx context.Context,
 	requestId string,

@@ -57,9 +57,9 @@ func (p *GatekeeperProxy) AsBinder() binder.IBinder {
 
 var _ IGatekeeper = (*GatekeeperProxy)(nil)
 
-// DeleteAllUsers calls deleteAllUsers on the remote Binder endpoint.
+// DeleteAllUsers invokes deleteAllUsers on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteAllUsers on the IGatekeeper service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GatekeeperProxy) DeleteAllUsers(
 	ctx context.Context,
 ) (_err error) {
@@ -128,9 +128,9 @@ func (p *GatekeeperProxy) DeleteAllUsers(
 	return nil
 }
 
-// DeleteUser calls deleteUser on the remote Binder endpoint.
+// DeleteUser invokes deleteUser on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteUser on the IGatekeeper service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GatekeeperProxy) DeleteUser(
 	ctx context.Context,
 	uid int32,
@@ -203,9 +203,9 @@ func (p *GatekeeperProxy) DeleteUser(
 	return nil
 }
 
-// Enroll calls enroll on the remote Binder endpoint.
+// Enroll invokes enroll on the Binder endpoint and processes its reply.
 //
-// Example: call Enroll on the IGatekeeper service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GatekeeperProxy) Enroll(
 	ctx context.Context,
 	uid int32,
@@ -324,9 +324,9 @@ func (p *GatekeeperProxy) Enroll(
 	return _result, nil
 }
 
-// Verify calls verify on the remote Binder endpoint.
+// Verify invokes verify on the Binder endpoint and processes its reply.
 //
-// Example: call Verify on the IGatekeeper service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GatekeeperProxy) Verify(
 	ctx context.Context,
 	uid int32,

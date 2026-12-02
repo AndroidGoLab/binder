@@ -40,9 +40,9 @@ func (p *OverrideValidatorProxy) AsBinder() binder.IBinder {
 
 var _ IOverrideValidator = (*OverrideValidatorProxy)(nil)
 
-// GetOverrideAllowedState calls getOverrideAllowedState on the remote Binder endpoint.
+// GetOverrideAllowedState invokes getOverrideAllowedState on the Binder endpoint and processes its reply.
 //
-// Example: call GetOverrideAllowedState on the IOverrideValidator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OverrideValidatorProxy) GetOverrideAllowedState(
 	ctx context.Context,
 	changeId int64,

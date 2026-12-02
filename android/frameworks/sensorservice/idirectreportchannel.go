@@ -41,9 +41,9 @@ func (p *DirectReportChannelProxy) AsBinder() binder.IBinder {
 
 var _ IDirectReportChannel = (*DirectReportChannelProxy)(nil)
 
-// Configure calls configure on the remote Binder endpoint.
+// Configure invokes configure on the Binder endpoint and processes its reply.
 //
-// Example: call Configure on the IDirectReportChannel service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DirectReportChannelProxy) Configure(
 	ctx context.Context,
 	sensorHandle int32,

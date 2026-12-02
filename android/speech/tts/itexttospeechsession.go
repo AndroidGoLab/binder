@@ -40,9 +40,9 @@ func (p *TextToSpeechSessionProxy) AsBinder() binder.IBinder {
 
 var _ ITextToSpeechSession = (*TextToSpeechSessionProxy)(nil)
 
-// Disconnect calls disconnect on the remote Binder endpoint.
+// Disconnect invokes disconnect on the Binder endpoint without a service reply.
 //
-// Example: call Disconnect on the ITextToSpeechSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextToSpeechSessionProxy) Disconnect(
 	ctx context.Context,
 ) (_err error) {

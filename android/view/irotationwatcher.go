@@ -40,9 +40,9 @@ func (p *RotationWatcherProxy) AsBinder() binder.IBinder {
 
 var _ IRotationWatcher = (*RotationWatcherProxy)(nil)
 
-// OnRotationChanged calls onRotationChanged on the remote Binder endpoint.
+// OnRotationChanged invokes onRotationChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnRotationChanged on the IRotationWatcher service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RotationWatcherProxy) OnRotationChanged(
 	ctx context.Context,
 	rotation int32,

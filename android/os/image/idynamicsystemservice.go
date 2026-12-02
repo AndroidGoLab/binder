@@ -86,9 +86,9 @@ func (p *DynamicSystemServiceProxy) AsBinder() binder.IBinder {
 
 var _ IDynamicSystemService = (*DynamicSystemServiceProxy)(nil)
 
-// StartInstallation calls startInstallation on the remote Binder endpoint.
+// StartInstallation invokes startInstallation on the Binder endpoint and processes its reply.
 //
-// Example: call StartInstallation on the IDynamicSystemService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DynamicSystemServiceProxy) StartInstallation(
 	ctx context.Context,
 	dsuSlot string,
@@ -166,9 +166,9 @@ func (p *DynamicSystemServiceProxy) StartInstallation(
 	return _result, nil
 }
 
-// CreatePartition calls createPartition on the remote Binder endpoint.
+// CreatePartition invokes createPartition on the Binder endpoint and processes its reply.
 //
-// Example: call CreatePartition on the IDynamicSystemService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DynamicSystemServiceProxy) CreatePartition(
 	ctx context.Context,
 	name string,
@@ -254,9 +254,9 @@ func (p *DynamicSystemServiceProxy) CreatePartition(
 	return _result, nil
 }
 
-// ClosePartition calls closePartition on the remote Binder endpoint.
+// ClosePartition invokes closePartition on the Binder endpoint and processes its reply.
 //
-// Example: call ClosePartition on the IDynamicSystemService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DynamicSystemServiceProxy) ClosePartition(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -330,9 +330,9 @@ func (p *DynamicSystemServiceProxy) ClosePartition(
 	return _result, nil
 }
 
-// FinishInstallation calls finishInstallation on the remote Binder endpoint.
+// FinishInstallation invokes finishInstallation on the Binder endpoint and processes its reply.
 //
-// Example: call FinishInstallation on the IDynamicSystemService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DynamicSystemServiceProxy) FinishInstallation(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -406,9 +406,9 @@ func (p *DynamicSystemServiceProxy) FinishInstallation(
 	return _result, nil
 }
 
-// GetInstallationProgress calls getInstallationProgress on the remote Binder endpoint.
+// GetInstallationProgress invokes getInstallationProgress on the Binder endpoint and processes its reply.
 //
-// Example: call GetInstallationProgress on the IDynamicSystemService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DynamicSystemServiceProxy) GetInstallationProgress(
 	ctx context.Context,
 ) (_result gsi.GsiProgress, _err error) {
@@ -487,9 +487,9 @@ func (p *DynamicSystemServiceProxy) GetInstallationProgress(
 	return _result, nil
 }
 
-// Abort calls abort on the remote Binder endpoint.
+// Abort invokes abort on the Binder endpoint and processes its reply.
 //
-// Example: call Abort on the IDynamicSystemService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DynamicSystemServiceProxy) Abort(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -563,9 +563,9 @@ func (p *DynamicSystemServiceProxy) Abort(
 	return _result, nil
 }
 
-// IsInUse calls isInUse on the remote Binder endpoint.
+// IsInUse invokes isInUse on the Binder endpoint and processes its reply.
 //
-// Example: call IsInUse on the IDynamicSystemService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DynamicSystemServiceProxy) IsInUse(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -639,9 +639,9 @@ func (p *DynamicSystemServiceProxy) IsInUse(
 	return _result, nil
 }
 
-// IsInstalled calls isInstalled on the remote Binder endpoint.
+// IsInstalled invokes isInstalled on the Binder endpoint and processes its reply.
 //
-// Example: call IsInstalled on the IDynamicSystemService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DynamicSystemServiceProxy) IsInstalled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -715,9 +715,9 @@ func (p *DynamicSystemServiceProxy) IsInstalled(
 	return _result, nil
 }
 
-// IsEnabled calls isEnabled on the remote Binder endpoint.
+// IsEnabled invokes isEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsEnabled on the IDynamicSystemService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DynamicSystemServiceProxy) IsEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -791,9 +791,9 @@ func (p *DynamicSystemServiceProxy) IsEnabled(
 	return _result, nil
 }
 
-// Remove calls remove on the remote Binder endpoint.
+// Remove invokes remove on the Binder endpoint and processes its reply.
 //
-// Example: call Remove on the IDynamicSystemService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DynamicSystemServiceProxy) Remove(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -867,9 +867,9 @@ func (p *DynamicSystemServiceProxy) Remove(
 	return _result, nil
 }
 
-// SetEnable calls setEnable on the remote Binder endpoint.
+// SetEnable invokes setEnable on the Binder endpoint and processes its reply.
 //
-// Example: call SetEnable on the IDynamicSystemService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DynamicSystemServiceProxy) SetEnable(
 	ctx context.Context,
 	enable bool,
@@ -951,9 +951,9 @@ func (p *DynamicSystemServiceProxy) SetEnable(
 	return _result, nil
 }
 
-// SetAshmem calls setAshmem on the remote Binder endpoint.
+// SetAshmem invokes setAshmem on the Binder endpoint and processes its reply.
 //
-// Example: call SetAshmem on the IDynamicSystemService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DynamicSystemServiceProxy) SetAshmem(
 	ctx context.Context,
 	fd int32,
@@ -1035,9 +1035,9 @@ func (p *DynamicSystemServiceProxy) SetAshmem(
 	return _result, nil
 }
 
-// SubmitFromAshmem calls submitFromAshmem on the remote Binder endpoint.
+// SubmitFromAshmem invokes submitFromAshmem on the Binder endpoint and processes its reply.
 //
-// Example: call SubmitFromAshmem on the IDynamicSystemService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DynamicSystemServiceProxy) SubmitFromAshmem(
 	ctx context.Context,
 	bytes int64,
@@ -1115,9 +1115,9 @@ func (p *DynamicSystemServiceProxy) SubmitFromAshmem(
 	return _result, nil
 }
 
-// GetAvbPublicKey calls getAvbPublicKey on the remote Binder endpoint.
+// GetAvbPublicKey invokes getAvbPublicKey on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvbPublicKey on the IDynamicSystemService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 	ctx context.Context,
 ) (_result bool, _outDst gsi.AvbPublicKey, _err error) {
@@ -1222,9 +1222,9 @@ func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 	return _result, _outDst, nil
 }
 
-// SuggestScratchSize calls suggestScratchSize on the remote Binder endpoint.
+// SuggestScratchSize invokes suggestScratchSize on the Binder endpoint and processes its reply.
 //
-// Example: call SuggestScratchSize on the IDynamicSystemService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DynamicSystemServiceProxy) SuggestScratchSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -1298,9 +1298,9 @@ func (p *DynamicSystemServiceProxy) SuggestScratchSize(
 	return _result, nil
 }
 
-// GetActiveDsuSlot calls getActiveDsuSlot on the remote Binder endpoint.
+// GetActiveDsuSlot invokes getActiveDsuSlot on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveDsuSlot on the IDynamicSystemService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DynamicSystemServiceProxy) GetActiveDsuSlot(
 	ctx context.Context,
 ) (_result string, _err error) {

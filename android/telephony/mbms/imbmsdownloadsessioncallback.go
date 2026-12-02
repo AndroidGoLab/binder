@@ -46,9 +46,9 @@ func (p *MbmsDownloadSessionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IMbmsDownloadSessionCallback = (*MbmsDownloadSessionCallbackProxy)(nil)
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IMbmsDownloadSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MbmsDownloadSessionCallbackProxy) OnError(
 	ctx context.Context,
 	errorCode int32,
@@ -114,9 +114,9 @@ func (p *MbmsDownloadSessionCallbackProxy) OnError(
 	return _err
 }
 
-// OnFileServicesUpdated calls onFileServicesUpdated on the remote Binder endpoint.
+// OnFileServicesUpdated invokes onFileServicesUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnFileServicesUpdated on the IMbmsDownloadSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MbmsDownloadSessionCallbackProxy) OnFileServicesUpdated(
 	ctx context.Context,
 	services []FileServiceInfo,
@@ -198,9 +198,9 @@ func (p *MbmsDownloadSessionCallbackProxy) OnFileServicesUpdated(
 	return _err
 }
 
-// OnMiddlewareReady calls onMiddlewareReady on the remote Binder endpoint.
+// OnMiddlewareReady invokes onMiddlewareReady on the Binder endpoint without a service reply.
 //
-// Example: call OnMiddlewareReady on the IMbmsDownloadSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MbmsDownloadSessionCallbackProxy) OnMiddlewareReady(
 	ctx context.Context,
 ) (_err error) {

@@ -51,9 +51,9 @@ func (p *CapabilityExchangeEventListenerProxy) AsBinder() binder.IBinder {
 
 var _ ICapabilityExchangeEventListener = (*CapabilityExchangeEventListenerProxy)(nil)
 
-// OnRequestPublishCapabilities calls onRequestPublishCapabilities on the remote Binder endpoint.
+// OnRequestPublishCapabilities invokes onRequestPublishCapabilities on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestPublishCapabilities on the ICapabilityExchangeEventListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CapabilityExchangeEventListenerProxy) OnRequestPublishCapabilities(
 	ctx context.Context,
 	publishTriggerType int32,
@@ -115,9 +115,9 @@ func (p *CapabilityExchangeEventListenerProxy) OnRequestPublishCapabilities(
 	return _err
 }
 
-// OnUnpublish calls onUnpublish on the remote Binder endpoint.
+// OnUnpublish invokes onUnpublish on the Binder endpoint without a service reply.
 //
-// Example: call OnUnpublish on the ICapabilityExchangeEventListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CapabilityExchangeEventListenerProxy) OnUnpublish(
 	ctx context.Context,
 ) (_err error) {
@@ -175,9 +175,9 @@ func (p *CapabilityExchangeEventListenerProxy) OnUnpublish(
 	return _err
 }
 
-// OnPublishUpdated calls onPublishUpdated on the remote Binder endpoint.
+// OnPublishUpdated invokes onPublishUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnPublishUpdated on the ICapabilityExchangeEventListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CapabilityExchangeEventListenerProxy) OnPublishUpdated(
 	ctx context.Context,
 	details ims.SipDetails,
@@ -245,9 +245,9 @@ func (p *CapabilityExchangeEventListenerProxy) OnPublishUpdated(
 	return _err
 }
 
-// OnRemoteCapabilityRequest calls onRemoteCapabilityRequest on the remote Binder endpoint.
+// OnRemoteCapabilityRequest invokes onRemoteCapabilityRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnRemoteCapabilityRequest on the ICapabilityExchangeEventListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CapabilityExchangeEventListenerProxy) OnRemoteCapabilityRequest(
 	ctx context.Context,
 	contactUri types.Uri,

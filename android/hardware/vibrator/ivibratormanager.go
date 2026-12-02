@@ -66,9 +66,9 @@ func (p *VibratorManagerProxy) AsBinder() binder.IBinder {
 
 var _ IVibratorManager = (*VibratorManagerProxy)(nil)
 
-// GetCapabilities calls getCapabilities on the remote Binder endpoint.
+// GetCapabilities invokes getCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: call GetCapabilities on the IVibratorManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorManagerProxy) GetCapabilities(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -142,9 +142,9 @@ func (p *VibratorManagerProxy) GetCapabilities(
 	return _result, nil
 }
 
-// GetVibratorIds calls getVibratorIds on the remote Binder endpoint.
+// GetVibratorIds invokes getVibratorIds on the Binder endpoint and processes its reply.
 //
-// Example: call GetVibratorIds on the IVibratorManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorManagerProxy) GetVibratorIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -231,9 +231,9 @@ func (p *VibratorManagerProxy) GetVibratorIds(
 	return _result, nil
 }
 
-// GetVibrator calls getVibrator on the remote Binder endpoint.
+// GetVibrator invokes getVibrator on the Binder endpoint and processes its reply.
 //
-// Example: call GetVibrator on the IVibratorManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorManagerProxy) GetVibrator(
 	ctx context.Context,
 	vibratorId int32,
@@ -322,9 +322,9 @@ func (p *VibratorManagerProxy) GetVibrator(
 	return _result, nil
 }
 
-// PrepareSynced calls prepareSynced on the remote Binder endpoint.
+// PrepareSynced invokes prepareSynced on the Binder endpoint and processes its reply.
 //
-// Example: call PrepareSynced on the IVibratorManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VibratorManagerProxy) PrepareSynced(
 	ctx context.Context,
 	vibratorIds []int32,
@@ -407,9 +407,9 @@ func (p *VibratorManagerProxy) PrepareSynced(
 	return nil
 }
 
-// TriggerSynced calls triggerSynced on the remote Binder endpoint.
+// TriggerSynced invokes triggerSynced on the Binder endpoint and processes its reply.
 //
-// Example: call TriggerSynced on the IVibratorManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VibratorManagerProxy) TriggerSynced(
 	ctx context.Context,
 	callback IVibratorCallback,
@@ -494,9 +494,9 @@ func (p *VibratorManagerProxy) TriggerSynced(
 	return nil
 }
 
-// CancelSynced calls cancelSynced on the remote Binder endpoint.
+// CancelSynced invokes cancelSynced on the Binder endpoint and processes its reply.
 //
-// Example: call CancelSynced on the IVibratorManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VibratorManagerProxy) CancelSynced(
 	ctx context.Context,
 ) (_err error) {

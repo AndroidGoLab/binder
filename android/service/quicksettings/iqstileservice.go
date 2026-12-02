@@ -55,9 +55,9 @@ func (p *QSTileServiceProxy) AsBinder() binder.IBinder {
 
 var _ IQSTileService = (*QSTileServiceProxy)(nil)
 
-// OnTileAdded calls onTileAdded on the remote Binder endpoint.
+// OnTileAdded invokes onTileAdded on the Binder endpoint without a service reply.
 //
-// Example: call OnTileAdded on the IQSTileService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *QSTileServiceProxy) OnTileAdded(
 	ctx context.Context,
 ) (_err error) {
@@ -115,9 +115,9 @@ func (p *QSTileServiceProxy) OnTileAdded(
 	return _err
 }
 
-// OnTileRemoved calls onTileRemoved on the remote Binder endpoint.
+// OnTileRemoved invokes onTileRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnTileRemoved on the IQSTileService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *QSTileServiceProxy) OnTileRemoved(
 	ctx context.Context,
 ) (_err error) {
@@ -175,9 +175,9 @@ func (p *QSTileServiceProxy) OnTileRemoved(
 	return _err
 }
 
-// OnStartListening calls onStartListening on the remote Binder endpoint.
+// OnStartListening invokes onStartListening on the Binder endpoint without a service reply.
 //
-// Example: call OnStartListening on the IQSTileService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *QSTileServiceProxy) OnStartListening(
 	ctx context.Context,
 ) (_err error) {
@@ -235,9 +235,9 @@ func (p *QSTileServiceProxy) OnStartListening(
 	return _err
 }
 
-// OnStopListening calls onStopListening on the remote Binder endpoint.
+// OnStopListening invokes onStopListening on the Binder endpoint without a service reply.
 //
-// Example: call OnStopListening on the IQSTileService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *QSTileServiceProxy) OnStopListening(
 	ctx context.Context,
 ) (_err error) {
@@ -295,9 +295,9 @@ func (p *QSTileServiceProxy) OnStopListening(
 	return _err
 }
 
-// OnClick calls onClick on the remote Binder endpoint.
+// OnClick invokes onClick on the Binder endpoint without a service reply.
 //
-// Example: call OnClick on the IQSTileService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *QSTileServiceProxy) OnClick(
 	ctx context.Context,
 	wtoken binder.IBinder,
@@ -363,9 +363,9 @@ func (p *QSTileServiceProxy) OnClick(
 	return _err
 }
 
-// OnUnlockComplete calls onUnlockComplete on the remote Binder endpoint.
+// OnUnlockComplete invokes onUnlockComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnUnlockComplete on the IQSTileService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *QSTileServiceProxy) OnUnlockComplete(
 	ctx context.Context,
 ) (_err error) {

@@ -40,9 +40,9 @@ func (p *StreamingCallAdapterProxy) AsBinder() binder.IBinder {
 
 var _ IStreamingCallAdapter = (*StreamingCallAdapterProxy)(nil)
 
-// SetStreamingState calls setStreamingState on the remote Binder endpoint.
+// SetStreamingState invokes setStreamingState on the Binder endpoint without a service reply.
 //
-// Example: call SetStreamingState on the IStreamingCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StreamingCallAdapterProxy) SetStreamingState(
 	ctx context.Context,
 	state int32,

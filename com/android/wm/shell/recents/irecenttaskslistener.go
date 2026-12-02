@@ -47,9 +47,9 @@ func (p *RecentTasksListenerProxy) AsBinder() binder.IBinder {
 
 var _ IRecentTasksListener = (*RecentTasksListenerProxy)(nil)
 
-// OnRecentTasksChanged calls onRecentTasksChanged on the remote Binder endpoint.
+// OnRecentTasksChanged invokes onRecentTasksChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnRecentTasksChanged on the IRecentTasksListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecentTasksListenerProxy) OnRecentTasksChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -107,9 +107,9 @@ func (p *RecentTasksListenerProxy) OnRecentTasksChanged(
 	return _err
 }
 
-// OnRunningTaskAppeared calls onRunningTaskAppeared on the remote Binder endpoint.
+// OnRunningTaskAppeared invokes onRunningTaskAppeared on the Binder endpoint without a service reply.
 //
-// Example: call OnRunningTaskAppeared on the IRecentTasksListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecentTasksListenerProxy) OnRunningTaskAppeared(
 	ctx context.Context,
 	taskInfo app.ActivityManagerRunningTaskInfo,
@@ -177,9 +177,9 @@ func (p *RecentTasksListenerProxy) OnRunningTaskAppeared(
 	return _err
 }
 
-// OnRunningTaskVanished calls onRunningTaskVanished on the remote Binder endpoint.
+// OnRunningTaskVanished invokes onRunningTaskVanished on the Binder endpoint without a service reply.
 //
-// Example: call OnRunningTaskVanished on the IRecentTasksListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecentTasksListenerProxy) OnRunningTaskVanished(
 	ctx context.Context,
 	taskInfo app.ActivityManagerRunningTaskInfo,

@@ -66,9 +66,9 @@ func (p *RingtonePlayerProxy) AsBinder() binder.IBinder {
 
 var _ IRingtonePlayer = (*RingtonePlayerProxy)(nil)
 
-// Play calls play on the remote Binder endpoint.
+// Play invokes play on the Binder endpoint without a service reply.
 //
-// Example: call Play on the IRingtonePlayer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RingtonePlayerProxy) Play(
 	ctx context.Context,
 	token binder.IBinder,
@@ -162,9 +162,9 @@ func (p *RingtonePlayerProxy) Play(
 	return _err
 }
 
-// PlayWithVolumeShaping calls playWithVolumeShaping on the remote Binder endpoint.
+// PlayWithVolumeShaping invokes playWithVolumeShaping on the Binder endpoint without a service reply.
 //
-// Example: call PlayWithVolumeShaping on the IRingtonePlayer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RingtonePlayerProxy) PlayWithVolumeShaping(
 	ctx context.Context,
 	token binder.IBinder,
@@ -276,9 +276,9 @@ func (p *RingtonePlayerProxy) PlayWithVolumeShaping(
 	return _err
 }
 
-// Stop calls stop on the remote Binder endpoint.
+// Stop invokes stop on the Binder endpoint without a service reply.
 //
-// Example: call Stop on the IRingtonePlayer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RingtonePlayerProxy) Stop(
 	ctx context.Context,
 	token binder.IBinder,
@@ -344,9 +344,9 @@ func (p *RingtonePlayerProxy) Stop(
 	return _err
 }
 
-// IsPlaying calls isPlaying on the remote Binder endpoint.
+// IsPlaying invokes isPlaying on the Binder endpoint and processes its reply.
 //
-// Example: call IsPlaying on the IRingtonePlayer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RingtonePlayerProxy) IsPlaying(
 	ctx context.Context,
 	token binder.IBinder,
@@ -436,9 +436,9 @@ func (p *RingtonePlayerProxy) IsPlaying(
 	return _result, nil
 }
 
-// SetPlaybackProperties calls setPlaybackProperties on the remote Binder endpoint.
+// SetPlaybackProperties invokes setPlaybackProperties on the Binder endpoint without a service reply.
 //
-// Example: call SetPlaybackProperties on the IRingtonePlayer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RingtonePlayerProxy) SetPlaybackProperties(
 	ctx context.Context,
 	token binder.IBinder,
@@ -516,9 +516,9 @@ func (p *RingtonePlayerProxy) SetPlaybackProperties(
 	return _err
 }
 
-// PlayAsync calls playAsync on the remote Binder endpoint.
+// PlayAsync invokes playAsync on the Binder endpoint without a service reply.
 //
-// Example: call PlayAsync on the IRingtonePlayer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RingtonePlayerProxy) PlayAsync(
 	ctx context.Context,
 	uri net.Uri,
@@ -614,9 +614,9 @@ func (p *RingtonePlayerProxy) PlayAsync(
 	return _err
 }
 
-// StopAsync calls stopAsync on the remote Binder endpoint.
+// StopAsync invokes stopAsync on the Binder endpoint without a service reply.
 //
-// Example: call StopAsync on the IRingtonePlayer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RingtonePlayerProxy) StopAsync(
 	ctx context.Context,
 ) (_err error) {
@@ -674,9 +674,9 @@ func (p *RingtonePlayerProxy) StopAsync(
 	return _err
 }
 
-// GetTitle calls getTitle on the remote Binder endpoint.
+// GetTitle invokes getTitle on the Binder endpoint and processes its reply.
 //
-// Example: call GetTitle on the IRingtonePlayer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RingtonePlayerProxy) GetTitle(
 	ctx context.Context,
 	uri net.Uri,
@@ -768,9 +768,9 @@ func (p *RingtonePlayerProxy) GetTitle(
 	return _result, nil
 }
 
-// OpenRingtone calls openRingtone on the remote Binder endpoint.
+// OpenRingtone invokes openRingtone on the Binder endpoint and processes its reply.
 //
-// Example: call OpenRingtone on the IRingtonePlayer service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *RingtonePlayerProxy) OpenRingtone(
 	ctx context.Context,
 	uri net.Uri,

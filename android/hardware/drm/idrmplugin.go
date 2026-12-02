@@ -154,9 +154,9 @@ func (p *DrmPluginProxy) AsBinder() binder.IBinder {
 
 var _ IDrmPlugin = (*DrmPluginProxy)(nil)
 
-// CloseSession calls closeSession on the remote Binder endpoint.
+// CloseSession invokes closeSession on the Binder endpoint and processes its reply.
 //
-// Example: call CloseSession on the IDrmPlugin service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DrmPluginProxy) CloseSession(
 	ctx context.Context,
 	sessionId []byte,
@@ -237,9 +237,9 @@ func (p *DrmPluginProxy) CloseSession(
 	return nil
 }
 
-// Decrypt calls decrypt on the remote Binder endpoint.
+// Decrypt invokes decrypt on the Binder endpoint and processes its reply.
 //
-// Example: call Decrypt on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) Decrypt(
 	ctx context.Context,
 	sessionId []byte,
@@ -361,9 +361,9 @@ func (p *DrmPluginProxy) Decrypt(
 	return _result, nil
 }
 
-// Encrypt calls encrypt on the remote Binder endpoint.
+// Encrypt invokes encrypt on the Binder endpoint and processes its reply.
 //
-// Example: call Encrypt on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) Encrypt(
 	ctx context.Context,
 	sessionId []byte,
@@ -485,9 +485,9 @@ func (p *DrmPluginProxy) Encrypt(
 	return _result, nil
 }
 
-// GetHdcpLevels calls getHdcpLevels on the remote Binder endpoint.
+// GetHdcpLevels invokes getHdcpLevels on the Binder endpoint and processes its reply.
 //
-// Example: call GetHdcpLevels on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) GetHdcpLevels(
 	ctx context.Context,
 ) (_result HdcpLevels, _err error) {
@@ -566,9 +566,9 @@ func (p *DrmPluginProxy) GetHdcpLevels(
 	return _result, nil
 }
 
-// GetKeyRequest calls getKeyRequest on the remote Binder endpoint.
+// GetKeyRequest invokes getKeyRequest on the Binder endpoint and processes its reply.
 //
-// Example: call GetKeyRequest on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) GetKeyRequest(
 	ctx context.Context,
 	scope []byte,
@@ -699,9 +699,9 @@ func (p *DrmPluginProxy) GetKeyRequest(
 	return _result, nil
 }
 
-// GetLogMessages calls getLogMessages on the remote Binder endpoint.
+// GetLogMessages invokes getLogMessages on the Binder endpoint and processes its reply.
 //
-// Example: call GetLogMessages on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) GetLogMessages(
 	ctx context.Context,
 ) (_result []LogMessage, _err error) {
@@ -793,9 +793,9 @@ func (p *DrmPluginProxy) GetLogMessages(
 	return _result, nil
 }
 
-// GetMetrics calls getMetrics on the remote Binder endpoint.
+// GetMetrics invokes getMetrics on the Binder endpoint and processes its reply.
 //
-// Example: call GetMetrics on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) GetMetrics(
 	ctx context.Context,
 ) (_result []DrmMetricGroup, _err error) {
@@ -887,9 +887,9 @@ func (p *DrmPluginProxy) GetMetrics(
 	return _result, nil
 }
 
-// GetNumberOfSessions calls getNumberOfSessions on the remote Binder endpoint.
+// GetNumberOfSessions invokes getNumberOfSessions on the Binder endpoint and processes its reply.
 //
-// Example: call GetNumberOfSessions on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) GetNumberOfSessions(
 	ctx context.Context,
 ) (_result NumberOfSessions, _err error) {
@@ -968,9 +968,9 @@ func (p *DrmPluginProxy) GetNumberOfSessions(
 	return _result, nil
 }
 
-// GetOfflineLicenseKeySetIds calls getOfflineLicenseKeySetIds on the remote Binder endpoint.
+// GetOfflineLicenseKeySetIds invokes getOfflineLicenseKeySetIds on the Binder endpoint and processes its reply.
 //
-// Example: call GetOfflineLicenseKeySetIds on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) GetOfflineLicenseKeySetIds(
 	ctx context.Context,
 ) (_result []KeySetId, _err error) {
@@ -1062,9 +1062,9 @@ func (p *DrmPluginProxy) GetOfflineLicenseKeySetIds(
 	return _result, nil
 }
 
-// GetOfflineLicenseState calls getOfflineLicenseState on the remote Binder endpoint.
+// GetOfflineLicenseState invokes getOfflineLicenseState on the Binder endpoint and processes its reply.
 //
-// Example: call GetOfflineLicenseState on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) GetOfflineLicenseState(
 	ctx context.Context,
 	keySetId KeySetId,
@@ -1149,9 +1149,9 @@ func (p *DrmPluginProxy) GetOfflineLicenseState(
 	return _result, nil
 }
 
-// GetPropertyByteArray calls getPropertyByteArray on the remote Binder endpoint.
+// GetPropertyByteArray invokes getPropertyByteArray on the Binder endpoint and processes its reply.
 //
-// Example: call GetPropertyByteArray on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) GetPropertyByteArray(
 	ctx context.Context,
 	propertyName string,
@@ -1229,9 +1229,9 @@ func (p *DrmPluginProxy) GetPropertyByteArray(
 	return _result, nil
 }
 
-// GetPropertyString calls getPropertyString on the remote Binder endpoint.
+// GetPropertyString invokes getPropertyString on the Binder endpoint and processes its reply.
 //
-// Example: call GetPropertyString on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) GetPropertyString(
 	ctx context.Context,
 	propertyName string,
@@ -1309,9 +1309,9 @@ func (p *DrmPluginProxy) GetPropertyString(
 	return _result, nil
 }
 
-// GetProvisionRequest calls getProvisionRequest on the remote Binder endpoint.
+// GetProvisionRequest invokes getProvisionRequest on the Binder endpoint and processes its reply.
 //
-// Example: call GetProvisionRequest on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) GetProvisionRequest(
 	ctx context.Context,
 	certificateType string,
@@ -1398,9 +1398,9 @@ func (p *DrmPluginProxy) GetProvisionRequest(
 	return _result, nil
 }
 
-// GetSecureStop calls getSecureStop on the remote Binder endpoint.
+// GetSecureStop invokes getSecureStop on the Binder endpoint and processes its reply.
 //
-// Example: call GetSecureStop on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) GetSecureStop(
 	ctx context.Context,
 	secureStopId SecureStopId,
@@ -1489,9 +1489,9 @@ func (p *DrmPluginProxy) GetSecureStop(
 	return _result, nil
 }
 
-// GetSecureStopIds calls getSecureStopIds on the remote Binder endpoint.
+// GetSecureStopIds invokes getSecureStopIds on the Binder endpoint and processes its reply.
 //
-// Example: call GetSecureStopIds on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) GetSecureStopIds(
 	ctx context.Context,
 ) (_result []SecureStopId, _err error) {
@@ -1583,9 +1583,9 @@ func (p *DrmPluginProxy) GetSecureStopIds(
 	return _result, nil
 }
 
-// GetSecureStops calls getSecureStops on the remote Binder endpoint.
+// GetSecureStops invokes getSecureStops on the Binder endpoint and processes its reply.
 //
-// Example: call GetSecureStops on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) GetSecureStops(
 	ctx context.Context,
 ) (_result []SecureStop, _err error) {
@@ -1677,9 +1677,9 @@ func (p *DrmPluginProxy) GetSecureStops(
 	return _result, nil
 }
 
-// GetSecurityLevel calls getSecurityLevel on the remote Binder endpoint.
+// GetSecurityLevel invokes getSecurityLevel on the Binder endpoint and processes its reply.
 //
-// Example: call GetSecurityLevel on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) GetSecurityLevel(
 	ctx context.Context,
 	sessionId []byte,
@@ -1766,9 +1766,9 @@ func (p *DrmPluginProxy) GetSecurityLevel(
 	return _result, nil
 }
 
-// OpenSession calls openSession on the remote Binder endpoint.
+// OpenSession invokes openSession on the Binder endpoint and processes its reply.
 //
-// Example: call OpenSession on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) OpenSession(
 	ctx context.Context,
 	securityLevel SecurityLevel,
@@ -1846,9 +1846,9 @@ func (p *DrmPluginProxy) OpenSession(
 	return _result, nil
 }
 
-// ProvideKeyResponse calls provideKeyResponse on the remote Binder endpoint.
+// ProvideKeyResponse invokes provideKeyResponse on the Binder endpoint and processes its reply.
 //
-// Example: call ProvideKeyResponse on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) ProvideKeyResponse(
 	ctx context.Context,
 	scope []byte,
@@ -1951,9 +1951,9 @@ func (p *DrmPluginProxy) ProvideKeyResponse(
 	return _result, nil
 }
 
-// ProvideProvisionResponse calls provideProvisionResponse on the remote Binder endpoint.
+// ProvideProvisionResponse invokes provideProvisionResponse on the Binder endpoint and processes its reply.
 //
-// Example: call ProvideProvisionResponse on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) ProvideProvisionResponse(
 	ctx context.Context,
 	response []byte,
@@ -2044,9 +2044,9 @@ func (p *DrmPluginProxy) ProvideProvisionResponse(
 	return _result, nil
 }
 
-// QueryKeyStatus calls queryKeyStatus on the remote Binder endpoint.
+// QueryKeyStatus invokes queryKeyStatus on the Binder endpoint and processes its reply.
 //
-// Example: call QueryKeyStatus on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) QueryKeyStatus(
 	ctx context.Context,
 	sessionId []byte,
@@ -2150,9 +2150,9 @@ func (p *DrmPluginProxy) QueryKeyStatus(
 	return _result, nil
 }
 
-// ReleaseAllSecureStops calls releaseAllSecureStops on the remote Binder endpoint.
+// ReleaseAllSecureStops invokes releaseAllSecureStops on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseAllSecureStops on the IDrmPlugin service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DrmPluginProxy) ReleaseAllSecureStops(
 	ctx context.Context,
 ) (_err error) {
@@ -2221,9 +2221,9 @@ func (p *DrmPluginProxy) ReleaseAllSecureStops(
 	return nil
 }
 
-// ReleaseSecureStop calls releaseSecureStop on the remote Binder endpoint.
+// ReleaseSecureStop invokes releaseSecureStop on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseSecureStop on the IDrmPlugin service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DrmPluginProxy) ReleaseSecureStop(
 	ctx context.Context,
 	secureStopId SecureStopId,
@@ -2302,9 +2302,9 @@ func (p *DrmPluginProxy) ReleaseSecureStop(
 	return nil
 }
 
-// ReleaseSecureStops calls releaseSecureStops on the remote Binder endpoint.
+// ReleaseSecureStops invokes releaseSecureStops on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseSecureStops on the IDrmPlugin service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DrmPluginProxy) ReleaseSecureStops(
 	ctx context.Context,
 	ssRelease OpaqueData,
@@ -2383,9 +2383,9 @@ func (p *DrmPluginProxy) ReleaseSecureStops(
 	return nil
 }
 
-// RemoveAllSecureStops calls removeAllSecureStops on the remote Binder endpoint.
+// RemoveAllSecureStops invokes removeAllSecureStops on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveAllSecureStops on the IDrmPlugin service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DrmPluginProxy) RemoveAllSecureStops(
 	ctx context.Context,
 ) (_err error) {
@@ -2454,9 +2454,9 @@ func (p *DrmPluginProxy) RemoveAllSecureStops(
 	return nil
 }
 
-// RemoveKeys calls removeKeys on the remote Binder endpoint.
+// RemoveKeys invokes removeKeys on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveKeys on the IDrmPlugin service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DrmPluginProxy) RemoveKeys(
 	ctx context.Context,
 	sessionId []byte,
@@ -2537,9 +2537,9 @@ func (p *DrmPluginProxy) RemoveKeys(
 	return nil
 }
 
-// RemoveOfflineLicense calls removeOfflineLicense on the remote Binder endpoint.
+// RemoveOfflineLicense invokes removeOfflineLicense on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveOfflineLicense on the IDrmPlugin service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DrmPluginProxy) RemoveOfflineLicense(
 	ctx context.Context,
 	keySetId KeySetId,
@@ -2618,9 +2618,9 @@ func (p *DrmPluginProxy) RemoveOfflineLicense(
 	return nil
 }
 
-// RemoveSecureStop calls removeSecureStop on the remote Binder endpoint.
+// RemoveSecureStop invokes removeSecureStop on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveSecureStop on the IDrmPlugin service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DrmPluginProxy) RemoveSecureStop(
 	ctx context.Context,
 	secureStopId SecureStopId,
@@ -2699,9 +2699,9 @@ func (p *DrmPluginProxy) RemoveSecureStop(
 	return nil
 }
 
-// RequiresSecureDecoder calls requiresSecureDecoder on the remote Binder endpoint.
+// RequiresSecureDecoder invokes requiresSecureDecoder on the Binder endpoint and processes its reply.
 //
-// Example: call RequiresSecureDecoder on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) RequiresSecureDecoder(
 	ctx context.Context,
 	mime string,
@@ -2783,9 +2783,9 @@ func (p *DrmPluginProxy) RequiresSecureDecoder(
 	return _result, nil
 }
 
-// RestoreKeys calls restoreKeys on the remote Binder endpoint.
+// RestoreKeys invokes restoreKeys on the Binder endpoint and processes its reply.
 //
-// Example: call RestoreKeys on the IDrmPlugin service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DrmPluginProxy) RestoreKeys(
 	ctx context.Context,
 	sessionId []byte,
@@ -2876,9 +2876,9 @@ func (p *DrmPluginProxy) RestoreKeys(
 	return nil
 }
 
-// SetCipherAlgorithm calls setCipherAlgorithm on the remote Binder endpoint.
+// SetCipherAlgorithm invokes setCipherAlgorithm on the Binder endpoint and processes its reply.
 //
-// Example: call SetCipherAlgorithm on the IDrmPlugin service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DrmPluginProxy) SetCipherAlgorithm(
 	ctx context.Context,
 	sessionId []byte,
@@ -2963,9 +2963,9 @@ func (p *DrmPluginProxy) SetCipherAlgorithm(
 	return nil
 }
 
-// SetListener calls setListener on the remote Binder endpoint.
+// SetListener invokes setListener on the Binder endpoint and processes its reply.
 //
-// Example: call SetListener on the IDrmPlugin service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DrmPluginProxy) SetListener(
 	ctx context.Context,
 	listener IDrmPluginListener,
@@ -3050,9 +3050,9 @@ func (p *DrmPluginProxy) SetListener(
 	return nil
 }
 
-// SetMacAlgorithm calls setMacAlgorithm on the remote Binder endpoint.
+// SetMacAlgorithm invokes setMacAlgorithm on the Binder endpoint and processes its reply.
 //
-// Example: call SetMacAlgorithm on the IDrmPlugin service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DrmPluginProxy) SetMacAlgorithm(
 	ctx context.Context,
 	sessionId []byte,
@@ -3137,9 +3137,9 @@ func (p *DrmPluginProxy) SetMacAlgorithm(
 	return nil
 }
 
-// SetPlaybackId calls setPlaybackId on the remote Binder endpoint.
+// SetPlaybackId invokes setPlaybackId on the Binder endpoint and processes its reply.
 //
-// Example: call SetPlaybackId on the IDrmPlugin service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DrmPluginProxy) SetPlaybackId(
 	ctx context.Context,
 	sessionId []byte,
@@ -3224,9 +3224,9 @@ func (p *DrmPluginProxy) SetPlaybackId(
 	return nil
 }
 
-// SetPropertyByteArray calls setPropertyByteArray on the remote Binder endpoint.
+// SetPropertyByteArray invokes setPropertyByteArray on the Binder endpoint and processes its reply.
 //
-// Example: call SetPropertyByteArray on the IDrmPlugin service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DrmPluginProxy) SetPropertyByteArray(
 	ctx context.Context,
 	propertyName string,
@@ -3311,9 +3311,9 @@ func (p *DrmPluginProxy) SetPropertyByteArray(
 	return nil
 }
 
-// SetPropertyString calls setPropertyString on the remote Binder endpoint.
+// SetPropertyString invokes setPropertyString on the Binder endpoint and processes its reply.
 //
-// Example: call SetPropertyString on the IDrmPlugin service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DrmPluginProxy) SetPropertyString(
 	ctx context.Context,
 	propertyName string,
@@ -3390,9 +3390,9 @@ func (p *DrmPluginProxy) SetPropertyString(
 	return nil
 }
 
-// Sign calls sign on the remote Binder endpoint.
+// Sign invokes sign on the Binder endpoint and processes its reply.
 //
-// Example: call Sign on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) Sign(
 	ctx context.Context,
 	sessionId []byte,
@@ -3502,9 +3502,9 @@ func (p *DrmPluginProxy) Sign(
 	return _result, nil
 }
 
-// SignRSA calls signRSA on the remote Binder endpoint.
+// SignRSA invokes signRSA on the Binder endpoint and processes its reply.
 //
-// Example: call SignRSA on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) SignRSA(
 	ctx context.Context,
 	sessionId []byte,
@@ -3618,9 +3618,9 @@ func (p *DrmPluginProxy) SignRSA(
 	return _result, nil
 }
 
-// Verify calls verify on the remote Binder endpoint.
+// Verify invokes verify on the Binder endpoint and processes its reply.
 //
-// Example: call Verify on the IDrmPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DrmPluginProxy) Verify(
 	ctx context.Context,
 	sessionId []byte,

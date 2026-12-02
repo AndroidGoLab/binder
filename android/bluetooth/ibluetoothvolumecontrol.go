@@ -129,9 +129,9 @@ func (p *BluetoothVolumeControlProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothVolumeControl = (*BluetoothVolumeControlProxy)(nil)
 
-// GetConnectedDevices calls getConnectedDevices on the remote Binder endpoint.
+// GetConnectedDevices invokes getConnectedDevices on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectedDevices on the IBluetoothVolumeControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothVolumeControlProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -241,9 +241,9 @@ func (p *BluetoothVolumeControlProxy) GetConnectedDevices(
 	return _result, nil
 }
 
-// GetDevicesMatchingConnectionStates calls getDevicesMatchingConnectionStates on the remote Binder endpoint.
+// GetDevicesMatchingConnectionStates invokes getDevicesMatchingConnectionStates on the Binder endpoint and processes its reply.
 //
-// Example: call GetDevicesMatchingConnectionStates on the IBluetoothVolumeControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothVolumeControlProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
@@ -371,9 +371,9 @@ func (p *BluetoothVolumeControlProxy) GetDevicesMatchingConnectionStates(
 	return _result, nil
 }
 
-// GetConnectionState calls getConnectionState on the remote Binder endpoint.
+// GetConnectionState invokes getConnectionState on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectionState on the IBluetoothVolumeControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothVolumeControlProxy) GetConnectionState(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -475,9 +475,9 @@ func (p *BluetoothVolumeControlProxy) GetConnectionState(
 	return _result, nil
 }
 
-// SetConnectionPolicy calls setConnectionPolicy on the remote Binder endpoint.
+// SetConnectionPolicy invokes setConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetConnectionPolicy on the IBluetoothVolumeControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothVolumeControlProxy) SetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -583,9 +583,9 @@ func (p *BluetoothVolumeControlProxy) SetConnectionPolicy(
 	return _result, nil
 }
 
-// GetConnectionPolicy calls getConnectionPolicy on the remote Binder endpoint.
+// GetConnectionPolicy invokes getConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectionPolicy on the IBluetoothVolumeControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothVolumeControlProxy) GetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -687,9 +687,9 @@ func (p *BluetoothVolumeControlProxy) GetConnectionPolicy(
 	return _result, nil
 }
 
-// IsVolumeOffsetAvailable calls isVolumeOffsetAvailable on the remote Binder endpoint.
+// IsVolumeOffsetAvailable invokes isVolumeOffsetAvailable on the Binder endpoint and processes its reply.
 //
-// Example: call IsVolumeOffsetAvailable on the IBluetoothVolumeControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothVolumeControlProxy) IsVolumeOffsetAvailable(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -791,9 +791,9 @@ func (p *BluetoothVolumeControlProxy) IsVolumeOffsetAvailable(
 	return _result, nil
 }
 
-// GetNumberOfVolumeOffsetInstances calls getNumberOfVolumeOffsetInstances on the remote Binder endpoint.
+// GetNumberOfVolumeOffsetInstances invokes getNumberOfVolumeOffsetInstances on the Binder endpoint and processes its reply.
 //
-// Example: call GetNumberOfVolumeOffsetInstances on the IBluetoothVolumeControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothVolumeControlProxy) GetNumberOfVolumeOffsetInstances(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -895,9 +895,9 @@ func (p *BluetoothVolumeControlProxy) GetNumberOfVolumeOffsetInstances(
 	return _result, nil
 }
 
-// SetVolumeOffset calls setVolumeOffset on the remote Binder endpoint.
+// SetVolumeOffset invokes setVolumeOffset on the Binder endpoint without a service reply.
 //
-// Example: call SetVolumeOffset on the IBluetoothVolumeControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothVolumeControlProxy) SetVolumeOffset(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -983,9 +983,9 @@ func (p *BluetoothVolumeControlProxy) SetVolumeOffset(
 	return _err
 }
 
-// SetDeviceVolume calls setDeviceVolume on the remote Binder endpoint.
+// SetDeviceVolume invokes setDeviceVolume on the Binder endpoint without a service reply.
 //
-// Example: call SetDeviceVolume on the IBluetoothVolumeControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothVolumeControlProxy) SetDeviceVolume(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1071,9 +1071,9 @@ func (p *BluetoothVolumeControlProxy) SetDeviceVolume(
 	return _err
 }
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint without a service reply.
 //
-// Example: call RegisterCallback on the IBluetoothVolumeControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothVolumeControlProxy) RegisterCallback(
 	ctx context.Context,
 	callback IBluetoothVolumeControlCallback,
@@ -1149,9 +1149,9 @@ func (p *BluetoothVolumeControlProxy) RegisterCallback(
 	return _err
 }
 
-// UnregisterCallback calls unregisterCallback on the remote Binder endpoint.
+// UnregisterCallback invokes unregisterCallback on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterCallback on the IBluetoothVolumeControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothVolumeControlProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IBluetoothVolumeControlCallback,
@@ -1227,9 +1227,9 @@ func (p *BluetoothVolumeControlProxy) UnregisterCallback(
 	return _err
 }
 
-// NotifyNewRegisteredCallback calls notifyNewRegisteredCallback on the remote Binder endpoint.
+// NotifyNewRegisteredCallback invokes notifyNewRegisteredCallback on the Binder endpoint without a service reply.
 //
-// Example: call NotifyNewRegisteredCallback on the IBluetoothVolumeControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothVolumeControlProxy) NotifyNewRegisteredCallback(
 	ctx context.Context,
 	callback IBluetoothVolumeControlCallback,
@@ -1305,9 +1305,9 @@ func (p *BluetoothVolumeControlProxy) NotifyNewRegisteredCallback(
 	return _err
 }
 
-// GetNumberOfAudioInputControlServices calls getNumberOfAudioInputControlServices on the remote Binder endpoint.
+// GetNumberOfAudioInputControlServices invokes getNumberOfAudioInputControlServices on the Binder endpoint and processes its reply.
 //
-// Example: call GetNumberOfAudioInputControlServices on the IBluetoothVolumeControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothVolumeControlProxy) GetNumberOfAudioInputControlServices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1409,9 +1409,9 @@ func (p *BluetoothVolumeControlProxy) GetNumberOfAudioInputControlServices(
 	return _result, nil
 }
 
-// RegisterAudioInputControlCallback calls registerAudioInputControlCallback on the remote Binder endpoint.
+// RegisterAudioInputControlCallback invokes registerAudioInputControlCallback on the Binder endpoint without a service reply.
 //
-// Example: call RegisterAudioInputControlCallback on the IBluetoothVolumeControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothVolumeControlProxy) RegisterAudioInputControlCallback(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1501,9 +1501,9 @@ func (p *BluetoothVolumeControlProxy) RegisterAudioInputControlCallback(
 	return _err
 }
 
-// UnregisterAudioInputControlCallback calls unregisterAudioInputControlCallback on the remote Binder endpoint.
+// UnregisterAudioInputControlCallback invokes unregisterAudioInputControlCallback on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterAudioInputControlCallback on the IBluetoothVolumeControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothVolumeControlProxy) UnregisterAudioInputControlCallback(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1593,9 +1593,9 @@ func (p *BluetoothVolumeControlProxy) UnregisterAudioInputControlCallback(
 	return _err
 }
 
-// GetAudioInputGainSettingUnit calls getAudioInputGainSettingUnit on the remote Binder endpoint.
+// GetAudioInputGainSettingUnit invokes getAudioInputGainSettingUnit on the Binder endpoint and processes its reply.
 //
-// Example: call GetAudioInputGainSettingUnit on the IBluetoothVolumeControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingUnit(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1701,9 +1701,9 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingUnit(
 	return _result, nil
 }
 
-// GetAudioInputGainSettingMin calls getAudioInputGainSettingMin on the remote Binder endpoint.
+// GetAudioInputGainSettingMin invokes getAudioInputGainSettingMin on the Binder endpoint and processes its reply.
 //
-// Example: call GetAudioInputGainSettingMin on the IBluetoothVolumeControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingMin(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1809,9 +1809,9 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingMin(
 	return _result, nil
 }
 
-// GetAudioInputGainSettingMax calls getAudioInputGainSettingMax on the remote Binder endpoint.
+// GetAudioInputGainSettingMax invokes getAudioInputGainSettingMax on the Binder endpoint and processes its reply.
 //
-// Example: call GetAudioInputGainSettingMax on the IBluetoothVolumeControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingMax(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -1917,9 +1917,9 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingMax(
 	return _result, nil
 }
 
-// GetAudioInputDescription calls getAudioInputDescription on the remote Binder endpoint.
+// GetAudioInputDescription invokes getAudioInputDescription on the Binder endpoint and processes its reply.
 //
-// Example: call GetAudioInputDescription on the IBluetoothVolumeControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothVolumeControlProxy) GetAudioInputDescription(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2025,9 +2025,9 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputDescription(
 	return _result, nil
 }
 
-// IsAudioInputDescriptionWritable calls isAudioInputDescriptionWritable on the remote Binder endpoint.
+// IsAudioInputDescriptionWritable invokes isAudioInputDescriptionWritable on the Binder endpoint and processes its reply.
 //
-// Example: call IsAudioInputDescriptionWritable on the IBluetoothVolumeControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothVolumeControlProxy) IsAudioInputDescriptionWritable(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2133,9 +2133,9 @@ func (p *BluetoothVolumeControlProxy) IsAudioInputDescriptionWritable(
 	return _result, nil
 }
 
-// SetAudioInputDescription calls setAudioInputDescription on the remote Binder endpoint.
+// SetAudioInputDescription invokes setAudioInputDescription on the Binder endpoint and processes its reply.
 //
-// Example: call SetAudioInputDescription on the IBluetoothVolumeControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothVolumeControlProxy) SetAudioInputDescription(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2245,9 +2245,9 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputDescription(
 	return _result, nil
 }
 
-// GetAudioInputStatus calls getAudioInputStatus on the remote Binder endpoint.
+// GetAudioInputStatus invokes getAudioInputStatus on the Binder endpoint and processes its reply.
 //
-// Example: call GetAudioInputStatus on the IBluetoothVolumeControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothVolumeControlProxy) GetAudioInputStatus(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2353,9 +2353,9 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputStatus(
 	return _result, nil
 }
 
-// GetAudioInputType calls getAudioInputType on the remote Binder endpoint.
+// GetAudioInputType invokes getAudioInputType on the Binder endpoint and processes its reply.
 //
-// Example: call GetAudioInputType on the IBluetoothVolumeControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothVolumeControlProxy) GetAudioInputType(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2461,9 +2461,9 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputType(
 	return _result, nil
 }
 
-// GetAudioInputGainSetting calls getAudioInputGainSetting on the remote Binder endpoint.
+// GetAudioInputGainSetting invokes getAudioInputGainSetting on the Binder endpoint and processes its reply.
 //
-// Example: call GetAudioInputGainSetting on the IBluetoothVolumeControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothVolumeControlProxy) GetAudioInputGainSetting(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2569,9 +2569,9 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSetting(
 	return _result, nil
 }
 
-// SetAudioInputGainSetting calls setAudioInputGainSetting on the remote Binder endpoint.
+// SetAudioInputGainSetting invokes setAudioInputGainSetting on the Binder endpoint and processes its reply.
 //
-// Example: call SetAudioInputGainSetting on the IBluetoothVolumeControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothVolumeControlProxy) SetAudioInputGainSetting(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2681,9 +2681,9 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputGainSetting(
 	return _result, nil
 }
 
-// GetAudioInputGainMode calls getAudioInputGainMode on the remote Binder endpoint.
+// GetAudioInputGainMode invokes getAudioInputGainMode on the Binder endpoint and processes its reply.
 //
-// Example: call GetAudioInputGainMode on the IBluetoothVolumeControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothVolumeControlProxy) GetAudioInputGainMode(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2789,9 +2789,9 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainMode(
 	return _result, nil
 }
 
-// SetAudioInputGainMode calls setAudioInputGainMode on the remote Binder endpoint.
+// SetAudioInputGainMode invokes setAudioInputGainMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetAudioInputGainMode on the IBluetoothVolumeControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothVolumeControlProxy) SetAudioInputGainMode(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -2901,9 +2901,9 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputGainMode(
 	return _result, nil
 }
 
-// GetAudioInputMute calls getAudioInputMute on the remote Binder endpoint.
+// GetAudioInputMute invokes getAudioInputMute on the Binder endpoint and processes its reply.
 //
-// Example: call GetAudioInputMute on the IBluetoothVolumeControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothVolumeControlProxy) GetAudioInputMute(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -3009,9 +3009,9 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputMute(
 	return _result, nil
 }
 
-// SetAudioInputMute calls setAudioInputMute on the remote Binder endpoint.
+// SetAudioInputMute invokes setAudioInputMute on the Binder endpoint and processes its reply.
 //
-// Example: call SetAudioInputMute on the IBluetoothVolumeControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothVolumeControlProxy) SetAudioInputMute(
 	ctx context.Context,
 	attributionSource content.AttributionSource,

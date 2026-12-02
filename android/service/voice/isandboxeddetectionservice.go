@@ -73,9 +73,9 @@ func (p *SandboxedDetectionServiceProxy) AsBinder() binder.IBinder {
 
 var _ ISandboxedDetectionService = (*SandboxedDetectionServiceProxy)(nil)
 
-// DetectFromDspSource calls detectFromDspSource on the remote Binder endpoint.
+// DetectFromDspSource invokes detectFromDspSource on the Binder endpoint without a service reply.
 //
-// Example: call DetectFromDspSource on the ISandboxedDetectionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SandboxedDetectionServiceProxy) DetectFromDspSource(
 	ctx context.Context,
 	event soundtrigger.SoundTriggerKeyphraseRecognitionEvent,
@@ -165,9 +165,9 @@ func (p *SandboxedDetectionServiceProxy) DetectFromDspSource(
 	return _err
 }
 
-// DetectFromMicrophoneSource calls detectFromMicrophoneSource on the remote Binder endpoint.
+// DetectFromMicrophoneSource invokes detectFromMicrophoneSource on the Binder endpoint without a service reply.
 //
-// Example: call DetectFromMicrophoneSource on the ISandboxedDetectionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SandboxedDetectionServiceProxy) DetectFromMicrophoneSource(
 	ctx context.Context,
 	audioStream int32,
@@ -261,9 +261,9 @@ func (p *SandboxedDetectionServiceProxy) DetectFromMicrophoneSource(
 	return _err
 }
 
-// DetectWithVisualSignals calls detectWithVisualSignals on the remote Binder endpoint.
+// DetectWithVisualSignals invokes detectWithVisualSignals on the Binder endpoint without a service reply.
 //
-// Example: call DetectWithVisualSignals on the ISandboxedDetectionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SandboxedDetectionServiceProxy) DetectWithVisualSignals(
 	ctx context.Context,
 	callback IDetectorSessionVisualQueryDetectionCallback,
@@ -329,9 +329,9 @@ func (p *SandboxedDetectionServiceProxy) DetectWithVisualSignals(
 	return _err
 }
 
-// UpdateState calls updateState on the remote Binder endpoint.
+// UpdateState invokes updateState on the Binder endpoint without a service reply.
 //
-// Example: call UpdateState on the ISandboxedDetectionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SandboxedDetectionServiceProxy) UpdateState(
 	ctx context.Context,
 	options os.PersistableBundle,
@@ -417,9 +417,9 @@ func (p *SandboxedDetectionServiceProxy) UpdateState(
 	return _err
 }
 
-// UpdateAudioFlinger calls updateAudioFlinger on the remote Binder endpoint.
+// UpdateAudioFlinger invokes updateAudioFlinger on the Binder endpoint without a service reply.
 //
-// Example: call UpdateAudioFlinger on the ISandboxedDetectionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SandboxedDetectionServiceProxy) UpdateAudioFlinger(
 	ctx context.Context,
 	audioFlinger binder.IBinder,
@@ -485,9 +485,9 @@ func (p *SandboxedDetectionServiceProxy) UpdateAudioFlinger(
 	return _err
 }
 
-// UpdateContentCaptureManager calls updateContentCaptureManager on the remote Binder endpoint.
+// UpdateContentCaptureManager invokes updateContentCaptureManager on the Binder endpoint without a service reply.
 //
-// Example: call UpdateContentCaptureManager on the ISandboxedDetectionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SandboxedDetectionServiceProxy) UpdateContentCaptureManager(
 	ctx context.Context,
 	contentCaptureManager contentcapture.IContentCaptureManager,
@@ -563,9 +563,9 @@ func (p *SandboxedDetectionServiceProxy) UpdateContentCaptureManager(
 	return _err
 }
 
-// UpdateRecognitionServiceManager calls updateRecognitionServiceManager on the remote Binder endpoint.
+// UpdateRecognitionServiceManager invokes updateRecognitionServiceManager on the Binder endpoint without a service reply.
 //
-// Example: call UpdateRecognitionServiceManager on the ISandboxedDetectionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SandboxedDetectionServiceProxy) UpdateRecognitionServiceManager(
 	ctx context.Context,
 	recognitionServiceManager speech.IRecognitionServiceManager,
@@ -631,9 +631,9 @@ func (p *SandboxedDetectionServiceProxy) UpdateRecognitionServiceManager(
 	return _err
 }
 
-// Ping calls ping on the remote Binder endpoint.
+// Ping invokes ping on the Binder endpoint without a service reply.
 //
-// Example: call Ping on the ISandboxedDetectionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SandboxedDetectionServiceProxy) Ping(
 	ctx context.Context,
 	callback os.IRemoteCallback,
@@ -699,9 +699,9 @@ func (p *SandboxedDetectionServiceProxy) Ping(
 	return _err
 }
 
-// StopDetection calls stopDetection on the remote Binder endpoint.
+// StopDetection invokes stopDetection on the Binder endpoint without a service reply.
 //
-// Example: call StopDetection on the ISandboxedDetectionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SandboxedDetectionServiceProxy) StopDetection(
 	ctx context.Context,
 ) (_err error) {
@@ -759,9 +759,9 @@ func (p *SandboxedDetectionServiceProxy) StopDetection(
 	return _err
 }
 
-// RegisterRemoteStorageService calls registerRemoteStorageService on the remote Binder endpoint.
+// RegisterRemoteStorageService invokes registerRemoteStorageService on the Binder endpoint without a service reply.
 //
-// Example: call RegisterRemoteStorageService on the ISandboxedDetectionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SandboxedDetectionServiceProxy) RegisterRemoteStorageService(
 	ctx context.Context,
 	detectorSessionStorageService IDetectorSessionStorageService,

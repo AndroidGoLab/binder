@@ -55,9 +55,9 @@ func (p *SocketKeepaliveCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISocketKeepaliveCallback = (*SocketKeepaliveCallbackProxy)(nil)
 
-// OnStarted calls onStarted on the remote Binder endpoint.
+// OnStarted invokes onStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnStarted on the ISocketKeepaliveCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SocketKeepaliveCallbackProxy) OnStarted(
 	ctx context.Context,
 ) (_err error) {
@@ -115,9 +115,9 @@ func (p *SocketKeepaliveCallbackProxy) OnStarted(
 	return _err
 }
 
-// OnStopped calls onStopped on the remote Binder endpoint.
+// OnStopped invokes onStopped on the Binder endpoint without a service reply.
 //
-// Example: call OnStopped on the ISocketKeepaliveCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SocketKeepaliveCallbackProxy) OnStopped(
 	ctx context.Context,
 ) (_err error) {
@@ -175,9 +175,9 @@ func (p *SocketKeepaliveCallbackProxy) OnStopped(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the ISocketKeepaliveCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SocketKeepaliveCallbackProxy) OnError(
 	ctx context.Context,
 	error_ int32,
@@ -239,9 +239,9 @@ func (p *SocketKeepaliveCallbackProxy) OnError(
 	return _err
 }
 
-// OnDataReceived calls onDataReceived on the remote Binder endpoint.
+// OnDataReceived invokes onDataReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnDataReceived on the ISocketKeepaliveCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SocketKeepaliveCallbackProxy) OnDataReceived(
 	ctx context.Context,
 ) (_err error) {
@@ -299,9 +299,9 @@ func (p *SocketKeepaliveCallbackProxy) OnDataReceived(
 	return _err
 }
 
-// OnPaused calls onPaused on the remote Binder endpoint.
+// OnPaused invokes onPaused on the Binder endpoint without a service reply.
 //
-// Example: call OnPaused on the ISocketKeepaliveCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SocketKeepaliveCallbackProxy) OnPaused(
 	ctx context.Context,
 ) (_err error) {
@@ -359,9 +359,9 @@ func (p *SocketKeepaliveCallbackProxy) OnPaused(
 	return _err
 }
 
-// OnResumed calls onResumed on the remote Binder endpoint.
+// OnResumed invokes onResumed on the Binder endpoint without a service reply.
 //
-// Example: call OnResumed on the ISocketKeepaliveCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SocketKeepaliveCallbackProxy) OnResumed(
 	ctx context.Context,
 ) (_err error) {

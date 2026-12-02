@@ -119,9 +119,9 @@ func (p *TaskStackListenerProxy) AsBinder() binder.IBinder {
 
 var _ ITaskStackListener = (*TaskStackListenerProxy)(nil)
 
-// OnTaskStackChanged calls onTaskStackChanged on the remote Binder endpoint.
+// OnTaskStackChanged invokes onTaskStackChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTaskStackChanged on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnTaskStackChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -179,9 +179,9 @@ func (p *TaskStackListenerProxy) OnTaskStackChanged(
 	return _err
 }
 
-// OnActivityPinned calls onActivityPinned on the remote Binder endpoint.
+// OnActivityPinned invokes onActivityPinned on the Binder endpoint without a service reply.
 //
-// Example: call OnActivityPinned on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnActivityPinned(
 	ctx context.Context,
 	packageName string,
@@ -255,9 +255,9 @@ func (p *TaskStackListenerProxy) OnActivityPinned(
 	return _err
 }
 
-// OnActivityUnpinned calls onActivityUnpinned on the remote Binder endpoint.
+// OnActivityUnpinned invokes onActivityUnpinned on the Binder endpoint without a service reply.
 //
-// Example: call OnActivityUnpinned on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnActivityUnpinned(
 	ctx context.Context,
 ) (_err error) {
@@ -315,9 +315,9 @@ func (p *TaskStackListenerProxy) OnActivityUnpinned(
 	return _err
 }
 
-// OnActivityRestartAttempt calls onActivityRestartAttempt on the remote Binder endpoint.
+// OnActivityRestartAttempt invokes onActivityRestartAttempt on the Binder endpoint without a service reply.
 //
-// Example: call OnActivityRestartAttempt on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnActivityRestartAttempt(
 	ctx context.Context,
 	task ActivityManagerRunningTaskInfo,
@@ -397,9 +397,9 @@ func (p *TaskStackListenerProxy) OnActivityRestartAttempt(
 	return _err
 }
 
-// OnActivityForcedResizable calls onActivityForcedResizable on the remote Binder endpoint.
+// OnActivityForcedResizable invokes onActivityForcedResizable on the Binder endpoint without a service reply.
 //
-// Example: call OnActivityForcedResizable on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnActivityForcedResizable(
 	ctx context.Context,
 	packageName string,
@@ -469,9 +469,9 @@ func (p *TaskStackListenerProxy) OnActivityForcedResizable(
 	return _err
 }
 
-// OnActivityDismissingDockedTask calls onActivityDismissingDockedTask on the remote Binder endpoint.
+// OnActivityDismissingDockedTask invokes onActivityDismissingDockedTask on the Binder endpoint without a service reply.
 //
-// Example: call OnActivityDismissingDockedTask on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnActivityDismissingDockedTask(
 	ctx context.Context,
 ) (_err error) {
@@ -529,9 +529,9 @@ func (p *TaskStackListenerProxy) OnActivityDismissingDockedTask(
 	return _err
 }
 
-// OnActivityLaunchOnSecondaryDisplayFailed calls onActivityLaunchOnSecondaryDisplayFailed on the remote Binder endpoint.
+// OnActivityLaunchOnSecondaryDisplayFailed invokes onActivityLaunchOnSecondaryDisplayFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnActivityLaunchOnSecondaryDisplayFailed on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnActivityLaunchOnSecondaryDisplayFailed(
 	ctx context.Context,
 	taskInfo ActivityManagerRunningTaskInfo,
@@ -603,9 +603,9 @@ func (p *TaskStackListenerProxy) OnActivityLaunchOnSecondaryDisplayFailed(
 	return _err
 }
 
-// OnActivityLaunchOnSecondaryDisplayRerouted calls onActivityLaunchOnSecondaryDisplayRerouted on the remote Binder endpoint.
+// OnActivityLaunchOnSecondaryDisplayRerouted invokes onActivityLaunchOnSecondaryDisplayRerouted on the Binder endpoint without a service reply.
 //
-// Example: call OnActivityLaunchOnSecondaryDisplayRerouted on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnActivityLaunchOnSecondaryDisplayRerouted(
 	ctx context.Context,
 	taskInfo ActivityManagerRunningTaskInfo,
@@ -677,9 +677,9 @@ func (p *TaskStackListenerProxy) OnActivityLaunchOnSecondaryDisplayRerouted(
 	return _err
 }
 
-// OnTaskCreated calls onTaskCreated on the remote Binder endpoint.
+// OnTaskCreated invokes onTaskCreated on the Binder endpoint without a service reply.
 //
-// Example: call OnTaskCreated on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnTaskCreated(
 	ctx context.Context,
 	taskId int32,
@@ -751,9 +751,9 @@ func (p *TaskStackListenerProxy) OnTaskCreated(
 	return _err
 }
 
-// OnTaskRemoved calls onTaskRemoved on the remote Binder endpoint.
+// OnTaskRemoved invokes onTaskRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnTaskRemoved on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnTaskRemoved(
 	ctx context.Context,
 	taskId int32,
@@ -815,9 +815,9 @@ func (p *TaskStackListenerProxy) OnTaskRemoved(
 	return _err
 }
 
-// OnTaskMovedToFront calls onTaskMovedToFront on the remote Binder endpoint.
+// OnTaskMovedToFront invokes onTaskMovedToFront on the Binder endpoint without a service reply.
 //
-// Example: call OnTaskMovedToFront on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnTaskMovedToFront(
 	ctx context.Context,
 	taskInfo ActivityManagerRunningTaskInfo,
@@ -885,9 +885,9 @@ func (p *TaskStackListenerProxy) OnTaskMovedToFront(
 	return _err
 }
 
-// OnTaskDescriptionChanged calls onTaskDescriptionChanged on the remote Binder endpoint.
+// OnTaskDescriptionChanged invokes onTaskDescriptionChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTaskDescriptionChanged on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnTaskDescriptionChanged(
 	ctx context.Context,
 	taskInfo ActivityManagerRunningTaskInfo,
@@ -955,9 +955,9 @@ func (p *TaskStackListenerProxy) OnTaskDescriptionChanged(
 	return _err
 }
 
-// OnActivityRequestedOrientationChanged calls onActivityRequestedOrientationChanged on the remote Binder endpoint.
+// OnActivityRequestedOrientationChanged invokes onActivityRequestedOrientationChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnActivityRequestedOrientationChanged on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnActivityRequestedOrientationChanged(
 	ctx context.Context,
 	taskId int32,
@@ -1023,9 +1023,9 @@ func (p *TaskStackListenerProxy) OnActivityRequestedOrientationChanged(
 	return _err
 }
 
-// OnTaskRemovalStarted calls onTaskRemovalStarted on the remote Binder endpoint.
+// OnTaskRemovalStarted invokes onTaskRemovalStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnTaskRemovalStarted on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnTaskRemovalStarted(
 	ctx context.Context,
 	taskInfo ActivityManagerRunningTaskInfo,
@@ -1093,9 +1093,9 @@ func (p *TaskStackListenerProxy) OnTaskRemovalStarted(
 	return _err
 }
 
-// OnTaskProfileLocked calls onTaskProfileLocked on the remote Binder endpoint.
+// OnTaskProfileLocked invokes onTaskProfileLocked on the Binder endpoint without a service reply.
 //
-// Example: call OnTaskProfileLocked on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnTaskProfileLocked(
 	ctx context.Context,
 	taskInfo ActivityManagerRunningTaskInfo,
@@ -1167,9 +1167,9 @@ func (p *TaskStackListenerProxy) OnTaskProfileLocked(
 	return _err
 }
 
-// OnTaskSnapshotChanged calls onTaskSnapshotChanged on the remote Binder endpoint.
+// OnTaskSnapshotChanged invokes onTaskSnapshotChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTaskSnapshotChanged on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnTaskSnapshotChanged(
 	ctx context.Context,
 	taskId int32,
@@ -1241,9 +1241,9 @@ func (p *TaskStackListenerProxy) OnTaskSnapshotChanged(
 	return _err
 }
 
-// OnBackPressedOnTaskRoot calls onBackPressedOnTaskRoot on the remote Binder endpoint.
+// OnBackPressedOnTaskRoot invokes onBackPressedOnTaskRoot on the Binder endpoint without a service reply.
 //
-// Example: call OnBackPressedOnTaskRoot on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnBackPressedOnTaskRoot(
 	ctx context.Context,
 	taskInfo ActivityManagerRunningTaskInfo,
@@ -1311,9 +1311,9 @@ func (p *TaskStackListenerProxy) OnBackPressedOnTaskRoot(
 	return _err
 }
 
-// OnTaskDisplayChanged calls onTaskDisplayChanged on the remote Binder endpoint.
+// OnTaskDisplayChanged invokes onTaskDisplayChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTaskDisplayChanged on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnTaskDisplayChanged(
 	ctx context.Context,
 	taskId int32,
@@ -1379,9 +1379,9 @@ func (p *TaskStackListenerProxy) OnTaskDisplayChanged(
 	return _err
 }
 
-// OnRecentTaskListUpdated calls onRecentTaskListUpdated on the remote Binder endpoint.
+// OnRecentTaskListUpdated invokes onRecentTaskListUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnRecentTaskListUpdated on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnRecentTaskListUpdated(
 	ctx context.Context,
 ) (_err error) {
@@ -1439,9 +1439,9 @@ func (p *TaskStackListenerProxy) OnRecentTaskListUpdated(
 	return _err
 }
 
-// OnRecentTaskListFrozenChanged calls onRecentTaskListFrozenChanged on the remote Binder endpoint.
+// OnRecentTaskListFrozenChanged invokes onRecentTaskListFrozenChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnRecentTaskListFrozenChanged on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnRecentTaskListFrozenChanged(
 	ctx context.Context,
 	frozen bool,
@@ -1503,9 +1503,9 @@ func (p *TaskStackListenerProxy) OnRecentTaskListFrozenChanged(
 	return _err
 }
 
-// OnTaskFocusChanged calls onTaskFocusChanged on the remote Binder endpoint.
+// OnTaskFocusChanged invokes onTaskFocusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTaskFocusChanged on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnTaskFocusChanged(
 	ctx context.Context,
 	taskId int32,
@@ -1571,9 +1571,9 @@ func (p *TaskStackListenerProxy) OnTaskFocusChanged(
 	return _err
 }
 
-// OnTaskRequestedOrientationChanged calls onTaskRequestedOrientationChanged on the remote Binder endpoint.
+// OnTaskRequestedOrientationChanged invokes onTaskRequestedOrientationChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTaskRequestedOrientationChanged on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnTaskRequestedOrientationChanged(
 	ctx context.Context,
 	taskId int32,
@@ -1639,9 +1639,9 @@ func (p *TaskStackListenerProxy) OnTaskRequestedOrientationChanged(
 	return _err
 }
 
-// OnActivityRotation calls onActivityRotation on the remote Binder endpoint.
+// OnActivityRotation invokes onActivityRotation on the Binder endpoint without a service reply.
 //
-// Example: call OnActivityRotation on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnActivityRotation(
 	ctx context.Context,
 	displayId int32,
@@ -1703,9 +1703,9 @@ func (p *TaskStackListenerProxy) OnActivityRotation(
 	return _err
 }
 
-// OnTaskMovedToBack calls onTaskMovedToBack on the remote Binder endpoint.
+// OnTaskMovedToBack invokes onTaskMovedToBack on the Binder endpoint without a service reply.
 //
-// Example: call OnTaskMovedToBack on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnTaskMovedToBack(
 	ctx context.Context,
 	taskInfo ActivityManagerRunningTaskInfo,
@@ -1773,9 +1773,9 @@ func (p *TaskStackListenerProxy) OnTaskMovedToBack(
 	return _err
 }
 
-// OnLockTaskModeChanged calls onLockTaskModeChanged on the remote Binder endpoint.
+// OnLockTaskModeChanged invokes onLockTaskModeChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnLockTaskModeChanged on the ITaskStackListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskStackListenerProxy) OnLockTaskModeChanged(
 	ctx context.Context,
 	mode int32,

@@ -40,9 +40,9 @@ func (p *AudioServerStateDispatcherProxy) AsBinder() binder.IBinder {
 
 var _ IAudioServerStateDispatcher = (*AudioServerStateDispatcherProxy)(nil)
 
-// DispatchAudioServerStateChange calls dispatchAudioServerStateChange on the remote Binder endpoint.
+// DispatchAudioServerStateChange invokes dispatchAudioServerStateChange on the Binder endpoint without a service reply.
 //
-// Example: call DispatchAudioServerStateChange on the IAudioServerStateDispatcher service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioServerStateDispatcherProxy) DispatchAudioServerStateChange(
 	ctx context.Context,
 	state bool,

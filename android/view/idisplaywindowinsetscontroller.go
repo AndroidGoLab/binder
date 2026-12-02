@@ -54,9 +54,9 @@ func (p *DisplayWindowInsetsControllerProxy) AsBinder() binder.IBinder {
 
 var _ IDisplayWindowInsetsController = (*DisplayWindowInsetsControllerProxy)(nil)
 
-// TopFocusedWindowChanged calls topFocusedWindowChanged on the remote Binder endpoint.
+// TopFocusedWindowChanged invokes topFocusedWindowChanged on the Binder endpoint without a service reply.
 //
-// Example: call TopFocusedWindowChanged on the IDisplayWindowInsetsController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayWindowInsetsControllerProxy) TopFocusedWindowChanged(
 	ctx context.Context,
 	component contentTypes.ComponentName,
@@ -128,9 +128,9 @@ func (p *DisplayWindowInsetsControllerProxy) TopFocusedWindowChanged(
 	return _err
 }
 
-// InsetsChanged calls insetsChanged on the remote Binder endpoint.
+// InsetsChanged invokes insetsChanged on the Binder endpoint without a service reply.
 //
-// Example: call InsetsChanged on the IDisplayWindowInsetsController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayWindowInsetsControllerProxy) InsetsChanged(
 	ctx context.Context,
 	insetsState InsetsState,
@@ -198,9 +198,9 @@ func (p *DisplayWindowInsetsControllerProxy) InsetsChanged(
 	return _err
 }
 
-// InsetsControlChanged calls insetsControlChanged on the remote Binder endpoint.
+// InsetsControlChanged invokes insetsControlChanged on the Binder endpoint without a service reply.
 //
-// Example: call InsetsControlChanged on the IDisplayWindowInsetsController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayWindowInsetsControllerProxy) InsetsControlChanged(
 	ctx context.Context,
 	insetsState InsetsState,
@@ -292,9 +292,9 @@ func (p *DisplayWindowInsetsControllerProxy) InsetsControlChanged(
 	return _err
 }
 
-// ShowInsets calls showInsets on the remote Binder endpoint.
+// ShowInsets invokes showInsets on the Binder endpoint without a service reply.
 //
-// Example: call ShowInsets on the IDisplayWindowInsetsController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayWindowInsetsControllerProxy) ShowInsets(
 	ctx context.Context,
 	types int32,
@@ -378,9 +378,9 @@ func (p *DisplayWindowInsetsControllerProxy) ShowInsets(
 	return _err
 }
 
-// HideInsets calls hideInsets on the remote Binder endpoint.
+// HideInsets invokes hideInsets on the Binder endpoint without a service reply.
 //
-// Example: call HideInsets on the IDisplayWindowInsetsController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayWindowInsetsControllerProxy) HideInsets(
 	ctx context.Context,
 	types int32,

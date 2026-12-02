@@ -43,9 +43,9 @@ func (p *EthernetServiceListenerProxy) AsBinder() binder.IBinder {
 
 var _ IEthernetServiceListener = (*EthernetServiceListenerProxy)(nil)
 
-// OnEthernetStateChanged calls onEthernetStateChanged on the remote Binder endpoint.
+// OnEthernetStateChanged invokes onEthernetStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnEthernetStateChanged on the IEthernetServiceListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EthernetServiceListenerProxy) OnEthernetStateChanged(
 	ctx context.Context,
 	state int32,
@@ -107,9 +107,9 @@ func (p *EthernetServiceListenerProxy) OnEthernetStateChanged(
 	return _err
 }
 
-// OnInterfaceStateChanged calls onInterfaceStateChanged on the remote Binder endpoint.
+// OnInterfaceStateChanged invokes onInterfaceStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnInterfaceStateChanged on the IEthernetServiceListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EthernetServiceListenerProxy) OnInterfaceStateChanged(
 	ctx context.Context,
 	iface string,

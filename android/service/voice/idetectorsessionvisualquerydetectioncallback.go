@@ -55,9 +55,9 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) AsBinder() binder.IBi
 
 var _ IDetectorSessionVisualQueryDetectionCallback = (*DetectorSessionVisualQueryDetectionCallbackProxy)(nil)
 
-// OnAttentionGained calls onAttentionGained on the remote Binder endpoint.
+// OnAttentionGained invokes onAttentionGained on the Binder endpoint without a service reply.
 //
-// Example: call OnAttentionGained on the IDetectorSessionVisualQueryDetectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnAttentionGained(
 	ctx context.Context,
 	attentionResult VisualQueryAttentionResult,
@@ -125,9 +125,9 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnAttentionGained(
 	return _err
 }
 
-// OnAttentionLost calls onAttentionLost on the remote Binder endpoint.
+// OnAttentionLost invokes onAttentionLost on the Binder endpoint without a service reply.
 //
-// Example: call OnAttentionLost on the IDetectorSessionVisualQueryDetectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnAttentionLost(
 	ctx context.Context,
 	interactionIntention int32,
@@ -189,9 +189,9 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnAttentionLost(
 	return _err
 }
 
-// OnQueryDetected calls onQueryDetected on the remote Binder endpoint.
+// OnQueryDetected invokes onQueryDetected on the Binder endpoint without a service reply.
 //
-// Example: call OnQueryDetected on the IDetectorSessionVisualQueryDetectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryDetected(
 	ctx context.Context,
 	partialQuery string,
@@ -253,9 +253,9 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryDetected(
 	return _err
 }
 
-// OnResultDetected calls onResultDetected on the remote Binder endpoint.
+// OnResultDetected invokes onResultDetected on the Binder endpoint without a service reply.
 //
-// Example: call OnResultDetected on the IDetectorSessionVisualQueryDetectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnResultDetected(
 	ctx context.Context,
 	partialResult VisualQueryDetectedResult,
@@ -323,9 +323,9 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnResultDetected(
 	return _err
 }
 
-// OnQueryFinished calls onQueryFinished on the remote Binder endpoint.
+// OnQueryFinished invokes onQueryFinished on the Binder endpoint without a service reply.
 //
-// Example: call OnQueryFinished on the IDetectorSessionVisualQueryDetectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryFinished(
 	ctx context.Context,
 ) (_err error) {
@@ -383,9 +383,9 @@ func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryFinished(
 	return _err
 }
 
-// OnQueryRejected calls onQueryRejected on the remote Binder endpoint.
+// OnQueryRejected invokes onQueryRejected on the Binder endpoint without a service reply.
 //
-// Example: call OnQueryRejected on the IDetectorSessionVisualQueryDetectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DetectorSessionVisualQueryDetectionCallbackProxy) OnQueryRejected(
 	ctx context.Context,
 ) (_err error) {

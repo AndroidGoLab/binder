@@ -40,9 +40,9 @@ func (p *TagRemovedCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITagRemovedCallback = (*TagRemovedCallbackProxy)(nil)
 
-// OnTagRemoved calls onTagRemoved on the remote Binder endpoint.
+// OnTagRemoved invokes onTagRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnTagRemoved on the ITagRemovedCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TagRemovedCallbackProxy) OnTagRemoved(
 	ctx context.Context,
 ) (_err error) {

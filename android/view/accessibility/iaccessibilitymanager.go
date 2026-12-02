@@ -171,9 +171,9 @@ func (p *AccessibilityManagerProxy) AsBinder() binder.IBinder {
 
 var _ IAccessibilityManager = (*AccessibilityManagerProxy)(nil)
 
-// Interrupt calls interrupt on the remote Binder endpoint.
+// Interrupt invokes interrupt on the Binder endpoint without a service reply.
 //
-// Example: call Interrupt on the IAccessibilityManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityManagerProxy) Interrupt(
 	ctx context.Context,
 ) (_err error) {
@@ -235,9 +235,9 @@ func (p *AccessibilityManagerProxy) Interrupt(
 	return _err
 }
 
-// SendAccessibilityEvent calls sendAccessibilityEvent on the remote Binder endpoint.
+// SendAccessibilityEvent invokes sendAccessibilityEvent on the Binder endpoint without a service reply.
 //
-// Example: call SendAccessibilityEvent on the IAccessibilityManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityManagerProxy) SendAccessibilityEvent(
 	ctx context.Context,
 	uiEvent AccessibilityEvent,
@@ -309,9 +309,9 @@ func (p *AccessibilityManagerProxy) SendAccessibilityEvent(
 	return _err
 }
 
-// AddClient calls addClient on the remote Binder endpoint.
+// AddClient invokes addClient on the Binder endpoint and processes its reply.
 //
-// Example: call AddClient on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) AddClient(
 	ctx context.Context,
 	client IAccessibilityManagerClient,
@@ -405,9 +405,9 @@ func (p *AccessibilityManagerProxy) AddClient(
 	return _result, nil
 }
 
-// RemoveClient calls removeClient on the remote Binder endpoint.
+// RemoveClient invokes removeClient on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveClient on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) RemoveClient(
 	ctx context.Context,
 	client IAccessibilityManagerClient,
@@ -501,9 +501,9 @@ func (p *AccessibilityManagerProxy) RemoveClient(
 	return _result, nil
 }
 
-// GetInstalledAccessibilityServiceList calls getInstalledAccessibilityServiceList on the remote Binder endpoint.
+// GetInstalledAccessibilityServiceList invokes getInstalledAccessibilityServiceList on the Binder endpoint and processes its reply.
 //
-// Example: call GetInstalledAccessibilityServiceList on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) GetInstalledAccessibilityServiceList(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -594,9 +594,9 @@ func (p *AccessibilityManagerProxy) GetInstalledAccessibilityServiceList(
 	return _result, nil
 }
 
-// GetEnabledAccessibilityServiceList calls getEnabledAccessibilityServiceList on the remote Binder endpoint.
+// GetEnabledAccessibilityServiceList invokes getEnabledAccessibilityServiceList on the Binder endpoint and processes its reply.
 //
-// Example: call GetEnabledAccessibilityServiceList on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) GetEnabledAccessibilityServiceList(
 	ctx context.Context,
 	feedbackType int32,
@@ -704,9 +704,9 @@ func (p *AccessibilityManagerProxy) GetEnabledAccessibilityServiceList(
 	return _result, nil
 }
 
-// AddAccessibilityInteractionConnection calls addAccessibilityInteractionConnection on the remote Binder endpoint.
+// AddAccessibilityInteractionConnection invokes addAccessibilityInteractionConnection on the Binder endpoint and processes its reply.
 //
-// Example: call AddAccessibilityInteractionConnection on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) AddAccessibilityInteractionConnection(
 	ctx context.Context,
 	windowToken view.IWindow,
@@ -820,9 +820,9 @@ func (p *AccessibilityManagerProxy) AddAccessibilityInteractionConnection(
 	return _result, nil
 }
 
-// RemoveAccessibilityInteractionConnection calls removeAccessibilityInteractionConnection on the remote Binder endpoint.
+// RemoveAccessibilityInteractionConnection invokes removeAccessibilityInteractionConnection on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveAccessibilityInteractionConnection on the IAccessibilityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccessibilityManagerProxy) RemoveAccessibilityInteractionConnection(
 	ctx context.Context,
 	windowToken view.IWindow,
@@ -907,9 +907,9 @@ func (p *AccessibilityManagerProxy) RemoveAccessibilityInteractionConnection(
 	return nil
 }
 
-// SetPictureInPictureActionReplacingConnection calls setPictureInPictureActionReplacingConnection on the remote Binder endpoint.
+// SetPictureInPictureActionReplacingConnection invokes setPictureInPictureActionReplacingConnection on the Binder endpoint and processes its reply.
 //
-// Example: call SetPictureInPictureActionReplacingConnection on the IAccessibilityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccessibilityManagerProxy) SetPictureInPictureActionReplacingConnection(
 	ctx context.Context,
 	connection IAccessibilityInteractionConnection,
@@ -994,9 +994,9 @@ func (p *AccessibilityManagerProxy) SetPictureInPictureActionReplacingConnection
 	return nil
 }
 
-// RegisterUiTestAutomationService calls registerUiTestAutomationService on the remote Binder endpoint.
+// RegisterUiTestAutomationService invokes registerUiTestAutomationService on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterUiTestAutomationService on the IAccessibilityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccessibilityManagerProxy) RegisterUiTestAutomationService(
 	ctx context.Context,
 	owner binder.IBinder,
@@ -1107,9 +1107,9 @@ func (p *AccessibilityManagerProxy) RegisterUiTestAutomationService(
 	return nil
 }
 
-// UnregisterUiTestAutomationService calls unregisterUiTestAutomationService on the remote Binder endpoint.
+// UnregisterUiTestAutomationService invokes unregisterUiTestAutomationService on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterUiTestAutomationService on the IAccessibilityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccessibilityManagerProxy) UnregisterUiTestAutomationService(
 	ctx context.Context,
 	client types.IAccessibilityServiceClient,
@@ -1194,9 +1194,9 @@ func (p *AccessibilityManagerProxy) UnregisterUiTestAutomationService(
 	return nil
 }
 
-// GetWindowToken calls getWindowToken on the remote Binder endpoint.
+// GetWindowToken invokes getWindowToken on the Binder endpoint and processes its reply.
 //
-// Example: call GetWindowToken on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) GetWindowToken(
 	ctx context.Context,
 	windowId int32,
@@ -1287,9 +1287,9 @@ func (p *AccessibilityManagerProxy) GetWindowToken(
 	return _result, nil
 }
 
-// NotifyAccessibilityButtonClicked calls notifyAccessibilityButtonClicked on the remote Binder endpoint.
+// NotifyAccessibilityButtonClicked invokes notifyAccessibilityButtonClicked on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyAccessibilityButtonClicked on the IAccessibilityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccessibilityManagerProxy) NotifyAccessibilityButtonClicked(
 	ctx context.Context,
 	displayId int32,
@@ -1366,9 +1366,9 @@ func (p *AccessibilityManagerProxy) NotifyAccessibilityButtonClicked(
 	return nil
 }
 
-// NotifyAccessibilityButtonVisibilityChanged calls notifyAccessibilityButtonVisibilityChanged on the remote Binder endpoint.
+// NotifyAccessibilityButtonVisibilityChanged invokes notifyAccessibilityButtonVisibilityChanged on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyAccessibilityButtonVisibilityChanged on the IAccessibilityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccessibilityManagerProxy) NotifyAccessibilityButtonVisibilityChanged(
 	ctx context.Context,
 	available bool,
@@ -1441,9 +1441,9 @@ func (p *AccessibilityManagerProxy) NotifyAccessibilityButtonVisibilityChanged(
 	return nil
 }
 
-// PerformAccessibilityShortcut calls performAccessibilityShortcut on the remote Binder endpoint.
+// PerformAccessibilityShortcut invokes performAccessibilityShortcut on the Binder endpoint and processes its reply.
 //
-// Example: call PerformAccessibilityShortcut on the IAccessibilityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccessibilityManagerProxy) PerformAccessibilityShortcut(
 	ctx context.Context,
 	targetName string,
@@ -1516,9 +1516,9 @@ func (p *AccessibilityManagerProxy) PerformAccessibilityShortcut(
 	return nil
 }
 
-// GetAccessibilityShortcutTargets calls getAccessibilityShortcutTargets on the remote Binder endpoint.
+// GetAccessibilityShortcutTargets invokes getAccessibilityShortcutTargets on the Binder endpoint and processes its reply.
 //
-// Example: call GetAccessibilityShortcutTargets on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) GetAccessibilityShortcutTargets(
 	ctx context.Context,
 	shortcutType int32,
@@ -1609,9 +1609,9 @@ func (p *AccessibilityManagerProxy) GetAccessibilityShortcutTargets(
 	return _result, nil
 }
 
-// SendFingerprintGesture calls sendFingerprintGesture on the remote Binder endpoint.
+// SendFingerprintGesture invokes sendFingerprintGesture on the Binder endpoint and processes its reply.
 //
-// Example: call SendFingerprintGesture on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) SendFingerprintGesture(
 	ctx context.Context,
 	gestureKeyCode int32,
@@ -1689,9 +1689,9 @@ func (p *AccessibilityManagerProxy) SendFingerprintGesture(
 	return _result, nil
 }
 
-// GetAccessibilityWindowId calls getAccessibilityWindowId on the remote Binder endpoint.
+// GetAccessibilityWindowId invokes getAccessibilityWindowId on the Binder endpoint and processes its reply.
 //
-// Example: call GetAccessibilityWindowId on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) GetAccessibilityWindowId(
 	ctx context.Context,
 	windowToken binder.IBinder,
@@ -1781,9 +1781,9 @@ func (p *AccessibilityManagerProxy) GetAccessibilityWindowId(
 	return _result, nil
 }
 
-// GetRecommendedTimeoutMillis calls getRecommendedTimeoutMillis on the remote Binder endpoint.
+// GetRecommendedTimeoutMillis invokes getRecommendedTimeoutMillis on the Binder endpoint and processes its reply.
 //
-// Example: call GetRecommendedTimeoutMillis on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) GetRecommendedTimeoutMillis(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -1857,9 +1857,9 @@ func (p *AccessibilityManagerProxy) GetRecommendedTimeoutMillis(
 	return _result, nil
 }
 
-// RegisterSystemAction calls registerSystemAction on the remote Binder endpoint.
+// RegisterSystemAction invokes registerSystemAction on the Binder endpoint without a service reply.
 //
-// Example: call RegisterSystemAction on the IAccessibilityManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityManagerProxy) RegisterSystemAction(
 	ctx context.Context,
 	action app.RemoteAction,
@@ -1931,9 +1931,9 @@ func (p *AccessibilityManagerProxy) RegisterSystemAction(
 	return _err
 }
 
-// UnregisterSystemAction calls unregisterSystemAction on the remote Binder endpoint.
+// UnregisterSystemAction invokes unregisterSystemAction on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterSystemAction on the IAccessibilityManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityManagerProxy) UnregisterSystemAction(
 	ctx context.Context,
 	actionId int32,
@@ -1995,9 +1995,9 @@ func (p *AccessibilityManagerProxy) UnregisterSystemAction(
 	return _err
 }
 
-// SetMagnificationConnection calls setMagnificationConnection on the remote Binder endpoint.
+// SetMagnificationConnection invokes setMagnificationConnection on the Binder endpoint without a service reply.
 //
-// Example: call SetMagnificationConnection on the IAccessibilityManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityManagerProxy) SetMagnificationConnection(
 	ctx context.Context,
 	connection IMagnificationConnection,
@@ -2063,9 +2063,9 @@ func (p *AccessibilityManagerProxy) SetMagnificationConnection(
 	return _err
 }
 
-// AssociateEmbeddedHierarchy calls associateEmbeddedHierarchy on the remote Binder endpoint.
+// AssociateEmbeddedHierarchy invokes associateEmbeddedHierarchy on the Binder endpoint and processes its reply.
 //
-// Example: call AssociateEmbeddedHierarchy on the IAccessibilityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccessibilityManagerProxy) AssociateEmbeddedHierarchy(
 	ctx context.Context,
 	host binder.IBinder,
@@ -2158,9 +2158,9 @@ func (p *AccessibilityManagerProxy) AssociateEmbeddedHierarchy(
 	return nil
 }
 
-// DisassociateEmbeddedHierarchy calls disassociateEmbeddedHierarchy on the remote Binder endpoint.
+// DisassociateEmbeddedHierarchy invokes disassociateEmbeddedHierarchy on the Binder endpoint and processes its reply.
 //
-// Example: call DisassociateEmbeddedHierarchy on the IAccessibilityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccessibilityManagerProxy) DisassociateEmbeddedHierarchy(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2245,9 +2245,9 @@ func (p *AccessibilityManagerProxy) DisassociateEmbeddedHierarchy(
 	return nil
 }
 
-// GetFocusStrokeWidth calls getFocusStrokeWidth on the remote Binder endpoint.
+// GetFocusStrokeWidth invokes getFocusStrokeWidth on the Binder endpoint and processes its reply.
 //
-// Example: call GetFocusStrokeWidth on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) GetFocusStrokeWidth(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2321,9 +2321,9 @@ func (p *AccessibilityManagerProxy) GetFocusStrokeWidth(
 	return _result, nil
 }
 
-// GetFocusColor calls getFocusColor on the remote Binder endpoint.
+// GetFocusColor invokes getFocusColor on the Binder endpoint and processes its reply.
 //
-// Example: call GetFocusColor on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) GetFocusColor(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2397,9 +2397,9 @@ func (p *AccessibilityManagerProxy) GetFocusColor(
 	return _result, nil
 }
 
-// IsAudioDescriptionByDefaultEnabled calls isAudioDescriptionByDefaultEnabled on the remote Binder endpoint.
+// IsAudioDescriptionByDefaultEnabled invokes isAudioDescriptionByDefaultEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsAudioDescriptionByDefaultEnabled on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) IsAudioDescriptionByDefaultEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2473,9 +2473,9 @@ func (p *AccessibilityManagerProxy) IsAudioDescriptionByDefaultEnabled(
 	return _result, nil
 }
 
-// SetSystemAudioCaptioningEnabled calls setSystemAudioCaptioningEnabled on the remote Binder endpoint.
+// SetSystemAudioCaptioningEnabled invokes setSystemAudioCaptioningEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetSystemAudioCaptioningEnabled on the IAccessibilityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccessibilityManagerProxy) SetSystemAudioCaptioningEnabled(
 	ctx context.Context,
 	isEnabled bool,
@@ -2552,9 +2552,9 @@ func (p *AccessibilityManagerProxy) SetSystemAudioCaptioningEnabled(
 	return nil
 }
 
-// IsSystemAudioCaptioningUiEnabled calls isSystemAudioCaptioningUiEnabled on the remote Binder endpoint.
+// IsSystemAudioCaptioningUiEnabled invokes isSystemAudioCaptioningUiEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsSystemAudioCaptioningUiEnabled on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) IsSystemAudioCaptioningUiEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2632,9 +2632,9 @@ func (p *AccessibilityManagerProxy) IsSystemAudioCaptioningUiEnabled(
 	return _result, nil
 }
 
-// SetSystemAudioCaptioningUiEnabled calls setSystemAudioCaptioningUiEnabled on the remote Binder endpoint.
+// SetSystemAudioCaptioningUiEnabled invokes setSystemAudioCaptioningUiEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetSystemAudioCaptioningUiEnabled on the IAccessibilityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccessibilityManagerProxy) SetSystemAudioCaptioningUiEnabled(
 	ctx context.Context,
 	isEnabled bool,
@@ -2711,9 +2711,9 @@ func (p *AccessibilityManagerProxy) SetSystemAudioCaptioningUiEnabled(
 	return nil
 }
 
-// SetAccessibilityWindowAttributes calls setAccessibilityWindowAttributes on the remote Binder endpoint.
+// SetAccessibilityWindowAttributes invokes setAccessibilityWindowAttributes on the Binder endpoint without a service reply.
 //
-// Example: call SetAccessibilityWindowAttributes on the IAccessibilityManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityManagerProxy) SetAccessibilityWindowAttributes(
 	ctx context.Context,
 	displayId int32,
@@ -2793,9 +2793,9 @@ func (p *AccessibilityManagerProxy) SetAccessibilityWindowAttributes(
 	return _err
 }
 
-// RegisterProxyForDisplay calls registerProxyForDisplay on the remote Binder endpoint.
+// RegisterProxyForDisplay invokes registerProxyForDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterProxyForDisplay on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) RegisterProxyForDisplay(
 	ctx context.Context,
 	proxy types.IAccessibilityServiceClient,
@@ -2889,9 +2889,9 @@ func (p *AccessibilityManagerProxy) RegisterProxyForDisplay(
 	return _result, nil
 }
 
-// UnregisterProxyForDisplay calls unregisterProxyForDisplay on the remote Binder endpoint.
+// UnregisterProxyForDisplay invokes unregisterProxyForDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterProxyForDisplay on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) UnregisterProxyForDisplay(
 	ctx context.Context,
 	displayId int32,
@@ -2969,9 +2969,9 @@ func (p *AccessibilityManagerProxy) UnregisterProxyForDisplay(
 	return _result, nil
 }
 
-// InjectInputEventToInputFilter calls injectInputEventToInputFilter on the remote Binder endpoint.
+// InjectInputEventToInputFilter invokes injectInputEventToInputFilter on the Binder endpoint and processes its reply.
 //
-// Example: call InjectInputEventToInputFilter on the IAccessibilityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccessibilityManagerProxy) InjectInputEventToInputFilter(
 	ctx context.Context,
 	event view.InputEvent,
@@ -3050,9 +3050,9 @@ func (p *AccessibilityManagerProxy) InjectInputEventToInputFilter(
 	return nil
 }
 
-// StartFlashNotificationSequence calls startFlashNotificationSequence on the remote Binder endpoint.
+// StartFlashNotificationSequence invokes startFlashNotificationSequence on the Binder endpoint and processes its reply.
 //
-// Example: call StartFlashNotificationSequence on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) StartFlashNotificationSequence(
 	ctx context.Context,
 	opPkg string,
@@ -3150,9 +3150,9 @@ func (p *AccessibilityManagerProxy) StartFlashNotificationSequence(
 	return _result, nil
 }
 
-// StopFlashNotificationSequence calls stopFlashNotificationSequence on the remote Binder endpoint.
+// StopFlashNotificationSequence invokes stopFlashNotificationSequence on the Binder endpoint and processes its reply.
 //
-// Example: call StopFlashNotificationSequence on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) StopFlashNotificationSequence(
 	ctx context.Context,
 	opPkg string,
@@ -3230,9 +3230,9 @@ func (p *AccessibilityManagerProxy) StopFlashNotificationSequence(
 	return _result, nil
 }
 
-// StartFlashNotificationEvent calls startFlashNotificationEvent on the remote Binder endpoint.
+// StartFlashNotificationEvent invokes startFlashNotificationEvent on the Binder endpoint and processes its reply.
 //
-// Example: call StartFlashNotificationEvent on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) StartFlashNotificationEvent(
 	ctx context.Context,
 	opPkg string,
@@ -3318,9 +3318,9 @@ func (p *AccessibilityManagerProxy) StartFlashNotificationEvent(
 	return _result, nil
 }
 
-// IsAccessibilityTargetAllowed calls isAccessibilityTargetAllowed on the remote Binder endpoint.
+// IsAccessibilityTargetAllowed invokes isAccessibilityTargetAllowed on the Binder endpoint and processes its reply.
 //
-// Example: call IsAccessibilityTargetAllowed on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) IsAccessibilityTargetAllowed(
 	ctx context.Context,
 	packageName string,
@@ -3406,9 +3406,9 @@ func (p *AccessibilityManagerProxy) IsAccessibilityTargetAllowed(
 	return _result, nil
 }
 
-// SendRestrictedDialogIntent calls sendRestrictedDialogIntent on the remote Binder endpoint.
+// SendRestrictedDialogIntent invokes sendRestrictedDialogIntent on the Binder endpoint and processes its reply.
 //
-// Example: call SendRestrictedDialogIntent on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) SendRestrictedDialogIntent(
 	ctx context.Context,
 	packageName string,
@@ -3494,9 +3494,9 @@ func (p *AccessibilityManagerProxy) SendRestrictedDialogIntent(
 	return _result, nil
 }
 
-// IsAccessibilityServiceWarningRequired calls isAccessibilityServiceWarningRequired on the remote Binder endpoint.
+// IsAccessibilityServiceWarningRequired invokes isAccessibilityServiceWarningRequired on the Binder endpoint and processes its reply.
 //
-// Example: call IsAccessibilityServiceWarningRequired on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) IsAccessibilityServiceWarningRequired(
 	ctx context.Context,
 	info types.AccessibilityServiceInfo,
@@ -3588,9 +3588,9 @@ func (p *AccessibilityManagerProxy) IsAccessibilityServiceWarningRequired(
 	return _result, nil
 }
 
-// GetWindowTransformationSpec calls getWindowTransformationSpec on the remote Binder endpoint.
+// GetWindowTransformationSpec invokes getWindowTransformationSpec on the Binder endpoint and processes its reply.
 //
-// Example: call GetWindowTransformationSpec on the IAccessibilityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessibilityManagerProxy) GetWindowTransformationSpec(
 	ctx context.Context,
 	windowId int32,
@@ -3673,9 +3673,9 @@ func (p *AccessibilityManagerProxy) GetWindowTransformationSpec(
 	return _result, nil
 }
 
-// AttachAccessibilityOverlayToDisplay calls attachAccessibilityOverlayToDisplay on the remote Binder endpoint.
+// AttachAccessibilityOverlayToDisplay invokes attachAccessibilityOverlayToDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call AttachAccessibilityOverlayToDisplay on the IAccessibilityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccessibilityManagerProxy) AttachAccessibilityOverlayToDisplay(
 	ctx context.Context,
 	displayId int32,
@@ -3758,9 +3758,9 @@ func (p *AccessibilityManagerProxy) AttachAccessibilityOverlayToDisplay(
 	return nil
 }
 
-// NotifyQuickSettingsTilesChanged calls notifyQuickSettingsTilesChanged on the remote Binder endpoint.
+// NotifyQuickSettingsTilesChanged invokes notifyQuickSettingsTilesChanged on the Binder endpoint without a service reply.
 //
-// Example: call NotifyQuickSettingsTilesChanged on the IAccessibilityManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityManagerProxy) NotifyQuickSettingsTilesChanged(
 	ctx context.Context,
 	tileComponentNames []content.ComponentName,

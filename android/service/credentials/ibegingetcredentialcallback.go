@@ -47,9 +47,9 @@ func (p *BeginGetCredentialCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBeginGetCredentialCallback = (*BeginGetCredentialCallbackProxy)(nil)
 
-// OnSuccess calls onSuccess on the remote Binder endpoint.
+// OnSuccess invokes onSuccess on the Binder endpoint without a service reply.
 //
-// Example: call OnSuccess on the IBeginGetCredentialCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BeginGetCredentialCallbackProxy) OnSuccess(
 	ctx context.Context,
 	response BeginGetCredentialResponse,
@@ -117,9 +117,9 @@ func (p *BeginGetCredentialCallbackProxy) OnSuccess(
 	return _err
 }
 
-// OnFailure calls onFailure on the remote Binder endpoint.
+// OnFailure invokes onFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnFailure on the IBeginGetCredentialCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BeginGetCredentialCallbackProxy) OnFailure(
 	ctx context.Context,
 	errorType string,
@@ -185,9 +185,9 @@ func (p *BeginGetCredentialCallbackProxy) OnFailure(
 	return _err
 }
 
-// OnCancellable calls onCancellable on the remote Binder endpoint.
+// OnCancellable invokes onCancellable on the Binder endpoint without a service reply.
 //
-// Example: call OnCancellable on the IBeginGetCredentialCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BeginGetCredentialCallbackProxy) OnCancellable(
 	ctx context.Context,
 	cancellation os.ICancellationSignal,

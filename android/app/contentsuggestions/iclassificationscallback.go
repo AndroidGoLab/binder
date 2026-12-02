@@ -40,9 +40,9 @@ func (p *ClassificationsCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IClassificationsCallback = (*ClassificationsCallbackProxy)(nil)
 
-// OnContentClassificationsAvailable calls onContentClassificationsAvailable on the remote Binder endpoint.
+// OnContentClassificationsAvailable invokes onContentClassificationsAvailable on the Binder endpoint without a service reply.
 //
-// Example: call OnContentClassificationsAvailable on the IClassificationsCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ClassificationsCallbackProxy) OnContentClassificationsAvailable(
 	ctx context.Context,
 	statusCode int32,

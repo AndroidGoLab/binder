@@ -40,9 +40,9 @@ func (p *CommunicationDeviceDispatcherProxy) AsBinder() binder.IBinder {
 
 var _ ICommunicationDeviceDispatcher = (*CommunicationDeviceDispatcherProxy)(nil)
 
-// DispatchCommunicationDeviceChanged calls dispatchCommunicationDeviceChanged on the remote Binder endpoint.
+// DispatchCommunicationDeviceChanged invokes dispatchCommunicationDeviceChanged on the Binder endpoint without a service reply.
 //
-// Example: call DispatchCommunicationDeviceChanged on the ICommunicationDeviceDispatcher service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CommunicationDeviceDispatcherProxy) DispatchCommunicationDeviceChanged(
 	ctx context.Context,
 	portId int32,

@@ -44,9 +44,9 @@ func (p *ConfigProxy) AsBinder() binder.IBinder {
 
 var _ IConfig = (*ConfigProxy)(nil)
 
-// GetSurroundSoundConfig calls getSurroundSoundConfig on the remote Binder endpoint.
+// GetSurroundSoundConfig invokes getSurroundSoundConfig on the Binder endpoint and processes its reply.
 //
-// Example: call GetSurroundSoundConfig on the IConfig service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConfigProxy) GetSurroundSoundConfig(
 	ctx context.Context,
 ) (_result SurroundSoundConfig, _err error) {
@@ -125,9 +125,9 @@ func (p *ConfigProxy) GetSurroundSoundConfig(
 	return _result, nil
 }
 
-// GetEngineConfig calls getEngineConfig on the remote Binder endpoint.
+// GetEngineConfig invokes getEngineConfig on the Binder endpoint and processes its reply.
 //
-// Example: call GetEngineConfig on the IConfig service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ConfigProxy) GetEngineConfig(
 	ctx context.Context,
 ) (_result common.AudioHalEngineConfig, _err error) {

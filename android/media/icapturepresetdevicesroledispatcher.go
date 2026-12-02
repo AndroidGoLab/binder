@@ -40,9 +40,9 @@ func (p *CapturePresetDevicesRoleDispatcherProxy) AsBinder() binder.IBinder {
 
 var _ ICapturePresetDevicesRoleDispatcher = (*CapturePresetDevicesRoleDispatcherProxy)(nil)
 
-// DispatchDevicesRoleChanged calls dispatchDevicesRoleChanged on the remote Binder endpoint.
+// DispatchDevicesRoleChanged invokes dispatchDevicesRoleChanged on the Binder endpoint without a service reply.
 //
-// Example: call DispatchDevicesRoleChanged on the ICapturePresetDevicesRoleDispatcher service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CapturePresetDevicesRoleDispatcherProxy) DispatchDevicesRoleChanged(
 	ctx context.Context,
 	capturePreset int32,

@@ -46,9 +46,9 @@ func (p *GroupCallCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGroupCallCallback = (*GroupCallCallbackProxy)(nil)
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IGroupCallCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GroupCallCallbackProxy) OnError(
 	ctx context.Context,
 	errorCode int32,
@@ -114,9 +114,9 @@ func (p *GroupCallCallbackProxy) OnError(
 	return _err
 }
 
-// OnGroupCallStateChanged calls onGroupCallStateChanged on the remote Binder endpoint.
+// OnGroupCallStateChanged invokes onGroupCallStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnGroupCallStateChanged on the IGroupCallCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GroupCallCallbackProxy) OnGroupCallStateChanged(
 	ctx context.Context,
 	state int32,
@@ -182,9 +182,9 @@ func (p *GroupCallCallbackProxy) OnGroupCallStateChanged(
 	return _err
 }
 
-// OnBroadcastSignalStrengthUpdated calls onBroadcastSignalStrengthUpdated on the remote Binder endpoint.
+// OnBroadcastSignalStrengthUpdated invokes onBroadcastSignalStrengthUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnBroadcastSignalStrengthUpdated on the IGroupCallCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GroupCallCallbackProxy) OnBroadcastSignalStrengthUpdated(
 	ctx context.Context,
 	signalStrength int32,

@@ -49,9 +49,9 @@ func (p *DrmPluginListenerProxy) AsBinder() binder.IBinder {
 
 var _ IDrmPluginListener = (*DrmPluginListenerProxy)(nil)
 
-// OnEvent calls onEvent on the remote Binder endpoint.
+// OnEvent invokes onEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnEvent on the IDrmPluginListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DrmPluginListenerProxy) OnEvent(
 	ctx context.Context,
 	eventType EventType,
@@ -137,9 +137,9 @@ func (p *DrmPluginListenerProxy) OnEvent(
 	return _err
 }
 
-// OnExpirationUpdate calls onExpirationUpdate on the remote Binder endpoint.
+// OnExpirationUpdate invokes onExpirationUpdate on the Binder endpoint without a service reply.
 //
-// Example: call OnExpirationUpdate on the IDrmPluginListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DrmPluginListenerProxy) OnExpirationUpdate(
 	ctx context.Context,
 	sessionId []byte,
@@ -213,9 +213,9 @@ func (p *DrmPluginListenerProxy) OnExpirationUpdate(
 	return _err
 }
 
-// OnKeysChange calls onKeysChange on the remote Binder endpoint.
+// OnKeysChange invokes onKeysChange on the Binder endpoint without a service reply.
 //
-// Example: call OnKeysChange on the IDrmPluginListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DrmPluginListenerProxy) OnKeysChange(
 	ctx context.Context,
 	sessionId []byte,
@@ -309,9 +309,9 @@ func (p *DrmPluginListenerProxy) OnKeysChange(
 	return _err
 }
 
-// OnSessionLostState calls onSessionLostState on the remote Binder endpoint.
+// OnSessionLostState invokes onSessionLostState on the Binder endpoint without a service reply.
 //
-// Example: call OnSessionLostState on the IDrmPluginListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DrmPluginListenerProxy) OnSessionLostState(
 	ctx context.Context,
 	sessionId []byte,

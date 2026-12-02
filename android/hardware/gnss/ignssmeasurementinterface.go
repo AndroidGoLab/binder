@@ -46,9 +46,9 @@ func (p *GnssMeasurementInterfaceProxy) AsBinder() binder.IBinder {
 
 var _ IGnssMeasurementInterface = (*GnssMeasurementInterfaceProxy)(nil)
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetCallback on the IGnssMeasurementInterface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssMeasurementInterfaceProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssMeasurementCallback,
@@ -141,9 +141,9 @@ func (p *GnssMeasurementInterfaceProxy) SetCallback(
 	return nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the IGnssMeasurementInterface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssMeasurementInterfaceProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -212,9 +212,9 @@ func (p *GnssMeasurementInterfaceProxy) Close(
 	return nil
 }
 
-// SetCallbackWithOptions calls setCallbackWithOptions on the remote Binder endpoint.
+// SetCallbackWithOptions invokes setCallbackWithOptions on the Binder endpoint and processes its reply.
 //
-// Example: call SetCallbackWithOptions on the IGnssMeasurementInterface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssMeasurementInterfaceProxy) SetCallbackWithOptions(
 	ctx context.Context,
 	callback IGnssMeasurementCallback,

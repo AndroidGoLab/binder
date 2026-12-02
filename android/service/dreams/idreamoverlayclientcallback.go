@@ -40,9 +40,9 @@ func (p *DreamOverlayClientCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IDreamOverlayClientCallback = (*DreamOverlayClientCallbackProxy)(nil)
 
-// OnDreamOverlayClient calls onDreamOverlayClient on the remote Binder endpoint.
+// OnDreamOverlayClient invokes onDreamOverlayClient on the Binder endpoint and processes its reply.
 //
-// Example: call OnDreamOverlayClient on the IDreamOverlayClientCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DreamOverlayClientCallbackProxy) OnDreamOverlayClient(
 	ctx context.Context,
 	client IDreamOverlayClient,

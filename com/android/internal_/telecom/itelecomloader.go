@@ -40,9 +40,9 @@ func (p *TelecomLoaderProxy) AsBinder() binder.IBinder {
 
 var _ ITelecomLoader = (*TelecomLoaderProxy)(nil)
 
-// CreateTelecomService calls createTelecomService on the remote Binder endpoint.
+// CreateTelecomService invokes createTelecomService on the Binder endpoint and processes its reply.
 //
-// Example: call CreateTelecomService on the ITelecomLoader service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomLoaderProxy) CreateTelecomService(
 	ctx context.Context,
 	retriever IInternalServiceRetriever,

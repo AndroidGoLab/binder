@@ -159,9 +159,9 @@ func (p *VirtualDeviceProxy) AsBinder() binder.IBinder {
 
 var _ IVirtualDevice = (*VirtualDeviceProxy)(nil)
 
-// GetAssociationId calls getAssociationId on the remote Binder endpoint.
+// GetAssociationId invokes getAssociationId on the Binder endpoint and processes its reply.
 //
-// Example: call GetAssociationId on the IVirtualDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceProxy) GetAssociationId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -235,9 +235,9 @@ func (p *VirtualDeviceProxy) GetAssociationId(
 	return _result, nil
 }
 
-// GetDeviceId calls getDeviceId on the remote Binder endpoint.
+// GetDeviceId invokes getDeviceId on the Binder endpoint and processes its reply.
 //
-// Example: call GetDeviceId on the IVirtualDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceProxy) GetDeviceId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -311,9 +311,9 @@ func (p *VirtualDeviceProxy) GetDeviceId(
 	return _result, nil
 }
 
-// GetPersistentDeviceId calls getPersistentDeviceId on the remote Binder endpoint.
+// GetPersistentDeviceId invokes getPersistentDeviceId on the Binder endpoint and processes its reply.
 //
-// Example: call GetPersistentDeviceId on the IVirtualDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceProxy) GetPersistentDeviceId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -387,9 +387,9 @@ func (p *VirtualDeviceProxy) GetPersistentDeviceId(
 	return _result, nil
 }
 
-// GetDisplayIds calls getDisplayIds on the remote Binder endpoint.
+// GetDisplayIds invokes getDisplayIds on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayIds on the IVirtualDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceProxy) GetDisplayIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -476,9 +476,9 @@ func (p *VirtualDeviceProxy) GetDisplayIds(
 	return _result, nil
 }
 
-// GetDevicePolicy calls getDevicePolicy on the remote Binder endpoint.
+// GetDevicePolicy invokes getDevicePolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetDevicePolicy on the IVirtualDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceProxy) GetDevicePolicy(
 	ctx context.Context,
 	policyType int32,
@@ -556,9 +556,9 @@ func (p *VirtualDeviceProxy) GetDevicePolicy(
 	return _result, nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the IVirtualDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -627,9 +627,9 @@ func (p *VirtualDeviceProxy) Close(
 	return nil
 }
 
-// SetDevicePolicy calls setDevicePolicy on the remote Binder endpoint.
+// SetDevicePolicy invokes setDevicePolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetDevicePolicy on the IVirtualDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceProxy) SetDevicePolicy(
 	ctx context.Context,
 	policyType int32,
@@ -706,9 +706,9 @@ func (p *VirtualDeviceProxy) SetDevicePolicy(
 	return nil
 }
 
-// AddActivityPolicyExemption calls addActivityPolicyExemption on the remote Binder endpoint.
+// AddActivityPolicyExemption invokes addActivityPolicyExemption on the Binder endpoint and processes its reply.
 //
-// Example: call AddActivityPolicyExemption on the IVirtualDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceProxy) AddActivityPolicyExemption(
 	ctx context.Context,
 	exemption content.ComponentName,
@@ -787,9 +787,9 @@ func (p *VirtualDeviceProxy) AddActivityPolicyExemption(
 	return nil
 }
 
-// RemoveActivityPolicyExemption calls removeActivityPolicyExemption on the remote Binder endpoint.
+// RemoveActivityPolicyExemption invokes removeActivityPolicyExemption on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveActivityPolicyExemption on the IVirtualDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceProxy) RemoveActivityPolicyExemption(
 	ctx context.Context,
 	exemption content.ComponentName,
@@ -868,9 +868,9 @@ func (p *VirtualDeviceProxy) RemoveActivityPolicyExemption(
 	return nil
 }
 
-// OnAudioSessionStarting calls onAudioSessionStarting on the remote Binder endpoint.
+// OnAudioSessionStarting invokes onAudioSessionStarting on the Binder endpoint and processes its reply.
 //
-// Example: call OnAudioSessionStarting on the IVirtualDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceProxy) OnAudioSessionStarting(
 	ctx context.Context,
 	displayId int32,
@@ -967,9 +967,9 @@ func (p *VirtualDeviceProxy) OnAudioSessionStarting(
 	return nil
 }
 
-// OnAudioSessionEnded calls onAudioSessionEnded on the remote Binder endpoint.
+// OnAudioSessionEnded invokes onAudioSessionEnded on the Binder endpoint and processes its reply.
 //
-// Example: call OnAudioSessionEnded on the IVirtualDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceProxy) OnAudioSessionEnded(
 	ctx context.Context,
 ) (_err error) {
@@ -1038,9 +1038,9 @@ func (p *VirtualDeviceProxy) OnAudioSessionEnded(
 	return nil
 }
 
-// CreateVirtualDpad calls createVirtualDpad on the remote Binder endpoint.
+// CreateVirtualDpad invokes createVirtualDpad on the Binder endpoint and processes its reply.
 //
-// Example: call CreateVirtualDpad on the IVirtualDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceProxy) CreateVirtualDpad(
 	ctx context.Context,
 	config input.VirtualDpadConfig,
@@ -1135,9 +1135,9 @@ func (p *VirtualDeviceProxy) CreateVirtualDpad(
 	return nil
 }
 
-// CreateVirtualKeyboard calls createVirtualKeyboard on the remote Binder endpoint.
+// CreateVirtualKeyboard invokes createVirtualKeyboard on the Binder endpoint and processes its reply.
 //
-// Example: call CreateVirtualKeyboard on the IVirtualDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceProxy) CreateVirtualKeyboard(
 	ctx context.Context,
 	config input.VirtualKeyboardConfig,
@@ -1232,9 +1232,9 @@ func (p *VirtualDeviceProxy) CreateVirtualKeyboard(
 	return nil
 }
 
-// CreateVirtualMouse calls createVirtualMouse on the remote Binder endpoint.
+// CreateVirtualMouse invokes createVirtualMouse on the Binder endpoint and processes its reply.
 //
-// Example: call CreateVirtualMouse on the IVirtualDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceProxy) CreateVirtualMouse(
 	ctx context.Context,
 	config input.VirtualMouseConfig,
@@ -1329,9 +1329,9 @@ func (p *VirtualDeviceProxy) CreateVirtualMouse(
 	return nil
 }
 
-// CreateVirtualTouchscreen calls createVirtualTouchscreen on the remote Binder endpoint.
+// CreateVirtualTouchscreen invokes createVirtualTouchscreen on the Binder endpoint and processes its reply.
 //
-// Example: call CreateVirtualTouchscreen on the IVirtualDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceProxy) CreateVirtualTouchscreen(
 	ctx context.Context,
 	config input.VirtualTouchscreenConfig,
@@ -1426,9 +1426,9 @@ func (p *VirtualDeviceProxy) CreateVirtualTouchscreen(
 	return nil
 }
 
-// CreateVirtualNavigationTouchpad calls createVirtualNavigationTouchpad on the remote Binder endpoint.
+// CreateVirtualNavigationTouchpad invokes createVirtualNavigationTouchpad on the Binder endpoint and processes its reply.
 //
-// Example: call CreateVirtualNavigationTouchpad on the IVirtualDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceProxy) CreateVirtualNavigationTouchpad(
 	ctx context.Context,
 	config input.VirtualNavigationTouchpadConfig,
@@ -1523,9 +1523,9 @@ func (p *VirtualDeviceProxy) CreateVirtualNavigationTouchpad(
 	return nil
 }
 
-// CreateVirtualStylus calls createVirtualStylus on the remote Binder endpoint.
+// CreateVirtualStylus invokes createVirtualStylus on the Binder endpoint and processes its reply.
 //
-// Example: call CreateVirtualStylus on the IVirtualDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceProxy) CreateVirtualStylus(
 	ctx context.Context,
 	config input.VirtualStylusConfig,
@@ -1620,9 +1620,9 @@ func (p *VirtualDeviceProxy) CreateVirtualStylus(
 	return nil
 }
 
-// UnregisterInputDevice calls unregisterInputDevice on the remote Binder endpoint.
+// UnregisterInputDevice invokes unregisterInputDevice on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterInputDevice on the IVirtualDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceProxy) UnregisterInputDevice(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1707,9 +1707,9 @@ func (p *VirtualDeviceProxy) UnregisterInputDevice(
 	return nil
 }
 
-// GetInputDeviceId calls getInputDeviceId on the remote Binder endpoint.
+// GetInputDeviceId invokes getInputDeviceId on the Binder endpoint and processes its reply.
 //
-// Example: call GetInputDeviceId on the IVirtualDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceProxy) GetInputDeviceId(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1799,9 +1799,9 @@ func (p *VirtualDeviceProxy) GetInputDeviceId(
 	return _result, nil
 }
 
-// SendDpadKeyEvent calls sendDpadKeyEvent on the remote Binder endpoint.
+// SendDpadKeyEvent invokes sendDpadKeyEvent on the Binder endpoint and processes its reply.
 //
-// Example: call SendDpadKeyEvent on the IVirtualDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceProxy) SendDpadKeyEvent(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1901,9 +1901,9 @@ func (p *VirtualDeviceProxy) SendDpadKeyEvent(
 	return _result, nil
 }
 
-// SendKeyEvent calls sendKeyEvent on the remote Binder endpoint.
+// SendKeyEvent invokes sendKeyEvent on the Binder endpoint and processes its reply.
 //
-// Example: call SendKeyEvent on the IVirtualDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceProxy) SendKeyEvent(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2003,9 +2003,9 @@ func (p *VirtualDeviceProxy) SendKeyEvent(
 	return _result, nil
 }
 
-// SendButtonEvent calls sendButtonEvent on the remote Binder endpoint.
+// SendButtonEvent invokes sendButtonEvent on the Binder endpoint and processes its reply.
 //
-// Example: call SendButtonEvent on the IVirtualDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceProxy) SendButtonEvent(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2105,9 +2105,9 @@ func (p *VirtualDeviceProxy) SendButtonEvent(
 	return _result, nil
 }
 
-// SendRelativeEvent calls sendRelativeEvent on the remote Binder endpoint.
+// SendRelativeEvent invokes sendRelativeEvent on the Binder endpoint and processes its reply.
 //
-// Example: call SendRelativeEvent on the IVirtualDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceProxy) SendRelativeEvent(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2207,9 +2207,9 @@ func (p *VirtualDeviceProxy) SendRelativeEvent(
 	return _result, nil
 }
 
-// SendScrollEvent calls sendScrollEvent on the remote Binder endpoint.
+// SendScrollEvent invokes sendScrollEvent on the Binder endpoint and processes its reply.
 //
-// Example: call SendScrollEvent on the IVirtualDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceProxy) SendScrollEvent(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2309,9 +2309,9 @@ func (p *VirtualDeviceProxy) SendScrollEvent(
 	return _result, nil
 }
 
-// SendTouchEvent calls sendTouchEvent on the remote Binder endpoint.
+// SendTouchEvent invokes sendTouchEvent on the Binder endpoint and processes its reply.
 //
-// Example: call SendTouchEvent on the IVirtualDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceProxy) SendTouchEvent(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2411,9 +2411,9 @@ func (p *VirtualDeviceProxy) SendTouchEvent(
 	return _result, nil
 }
 
-// SendStylusMotionEvent calls sendStylusMotionEvent on the remote Binder endpoint.
+// SendStylusMotionEvent invokes sendStylusMotionEvent on the Binder endpoint and processes its reply.
 //
-// Example: call SendStylusMotionEvent on the IVirtualDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceProxy) SendStylusMotionEvent(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2513,9 +2513,9 @@ func (p *VirtualDeviceProxy) SendStylusMotionEvent(
 	return _result, nil
 }
 
-// SendStylusButtonEvent calls sendStylusButtonEvent on the remote Binder endpoint.
+// SendStylusButtonEvent invokes sendStylusButtonEvent on the Binder endpoint and processes its reply.
 //
-// Example: call SendStylusButtonEvent on the IVirtualDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceProxy) SendStylusButtonEvent(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2615,9 +2615,9 @@ func (p *VirtualDeviceProxy) SendStylusButtonEvent(
 	return _result, nil
 }
 
-// GetVirtualSensorList calls getVirtualSensorList on the remote Binder endpoint.
+// GetVirtualSensorList invokes getVirtualSensorList on the Binder endpoint and processes its reply.
 //
-// Example: call GetVirtualSensorList on the IVirtualDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceProxy) GetVirtualSensorList(
 	ctx context.Context,
 ) (_result []sensor.VirtualSensor, _err error) {
@@ -2717,9 +2717,9 @@ func (p *VirtualDeviceProxy) GetVirtualSensorList(
 	return _result, nil
 }
 
-// SendSensorEvent calls sendSensorEvent on the remote Binder endpoint.
+// SendSensorEvent invokes sendSensorEvent on the Binder endpoint and processes its reply.
 //
-// Example: call SendSensorEvent on the IVirtualDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceProxy) SendSensorEvent(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2819,9 +2819,9 @@ func (p *VirtualDeviceProxy) SendSensorEvent(
 	return _result, nil
 }
 
-// LaunchPendingIntent calls launchPendingIntent on the remote Binder endpoint.
+// LaunchPendingIntent invokes launchPendingIntent on the Binder endpoint and processes its reply.
 //
-// Example: call LaunchPendingIntent on the IVirtualDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceProxy) LaunchPendingIntent(
 	ctx context.Context,
 	displayId int32,
@@ -2922,9 +2922,9 @@ func (p *VirtualDeviceProxy) LaunchPendingIntent(
 	return nil
 }
 
-// GetCursorPosition calls getCursorPosition on the remote Binder endpoint.
+// GetCursorPosition invokes getCursorPosition on the Binder endpoint and processes its reply.
 //
-// Example: call GetCursorPosition on the IVirtualDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceProxy) GetCursorPosition(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3019,9 +3019,9 @@ func (p *VirtualDeviceProxy) GetCursorPosition(
 	return _result, nil
 }
 
-// SetShowPointerIcon calls setShowPointerIcon on the remote Binder endpoint.
+// SetShowPointerIcon invokes setShowPointerIcon on the Binder endpoint and processes its reply.
 //
-// Example: call SetShowPointerIcon on the IVirtualDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceProxy) SetShowPointerIcon(
 	ctx context.Context,
 	showPointerIcon bool,
@@ -3094,9 +3094,9 @@ func (p *VirtualDeviceProxy) SetShowPointerIcon(
 	return nil
 }
 
-// SetDisplayImePolicy calls setDisplayImePolicy on the remote Binder endpoint.
+// SetDisplayImePolicy invokes setDisplayImePolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetDisplayImePolicy on the IVirtualDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceProxy) SetDisplayImePolicy(
 	ctx context.Context,
 	displayId int32,
@@ -3173,9 +3173,9 @@ func (p *VirtualDeviceProxy) SetDisplayImePolicy(
 	return nil
 }
 
-// RegisterIntentInterceptor calls registerIntentInterceptor on the remote Binder endpoint.
+// RegisterIntentInterceptor invokes registerIntentInterceptor on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterIntentInterceptor on the IVirtualDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceProxy) RegisterIntentInterceptor(
 	ctx context.Context,
 	intentInterceptor IVirtualDeviceIntentInterceptor,
@@ -3270,9 +3270,9 @@ func (p *VirtualDeviceProxy) RegisterIntentInterceptor(
 	return nil
 }
 
-// UnregisterIntentInterceptor calls unregisterIntentInterceptor on the remote Binder endpoint.
+// UnregisterIntentInterceptor invokes unregisterIntentInterceptor on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterIntentInterceptor on the IVirtualDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceProxy) UnregisterIntentInterceptor(
 	ctx context.Context,
 	intentInterceptor IVirtualDeviceIntentInterceptor,
@@ -3357,9 +3357,9 @@ func (p *VirtualDeviceProxy) UnregisterIntentInterceptor(
 	return nil
 }
 
-// RegisterVirtualCamera calls registerVirtualCamera on the remote Binder endpoint.
+// RegisterVirtualCamera invokes registerVirtualCamera on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterVirtualCamera on the IVirtualDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceProxy) RegisterVirtualCamera(
 	ctx context.Context,
 	camera virtualCamera.VirtualCameraConfig,
@@ -3438,9 +3438,9 @@ func (p *VirtualDeviceProxy) RegisterVirtualCamera(
 	return nil
 }
 
-// UnregisterVirtualCamera calls unregisterVirtualCamera on the remote Binder endpoint.
+// UnregisterVirtualCamera invokes unregisterVirtualCamera on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterVirtualCamera on the IVirtualDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceProxy) UnregisterVirtualCamera(
 	ctx context.Context,
 	camera virtualCamera.VirtualCameraConfig,
@@ -3519,9 +3519,9 @@ func (p *VirtualDeviceProxy) UnregisterVirtualCamera(
 	return nil
 }
 
-// GetVirtualCameraId calls getVirtualCameraId on the remote Binder endpoint.
+// GetVirtualCameraId invokes getVirtualCameraId on the Binder endpoint and processes its reply.
 //
-// Example: call GetVirtualCameraId on the IVirtualDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceProxy) GetVirtualCameraId(
 	ctx context.Context,
 	camera virtualCamera.VirtualCameraConfig,

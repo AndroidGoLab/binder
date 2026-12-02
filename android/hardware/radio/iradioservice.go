@@ -46,9 +46,9 @@ func (p *RadioServiceProxy) AsBinder() binder.IBinder {
 
 var _ IRadioService = (*RadioServiceProxy)(nil)
 
-// ListModules calls listModules on the remote Binder endpoint.
+// ListModules invokes listModules on the Binder endpoint and processes its reply.
 //
-// Example: call ListModules on the IRadioService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RadioServiceProxy) ListModules(
 	ctx context.Context,
 ) (_result []RadioManagerModuleProperties, _err error) {
@@ -140,9 +140,9 @@ func (p *RadioServiceProxy) ListModules(
 	return _result, nil
 }
 
-// OpenTuner calls openTuner on the remote Binder endpoint.
+// OpenTuner invokes openTuner on the Binder endpoint and processes its reply.
 //
-// Example: call OpenTuner on the IRadioService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RadioServiceProxy) OpenTuner(
 	ctx context.Context,
 	moduleId int32,
@@ -253,9 +253,9 @@ func (p *RadioServiceProxy) OpenTuner(
 	return _result, nil
 }
 
-// AddAnnouncementListener calls addAnnouncementListener on the remote Binder endpoint.
+// AddAnnouncementListener invokes addAnnouncementListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddAnnouncementListener on the IRadioService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RadioServiceProxy) AddAnnouncementListener(
 	ctx context.Context,
 	enabledTypes []int32,

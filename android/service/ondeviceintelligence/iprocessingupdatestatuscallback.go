@@ -44,9 +44,9 @@ func (p *ProcessingUpdateStatusCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IProcessingUpdateStatusCallback = (*ProcessingUpdateStatusCallbackProxy)(nil)
 
-// OnSuccess calls onSuccess on the remote Binder endpoint.
+// OnSuccess invokes onSuccess on the Binder endpoint and processes its reply.
 //
-// Example: call OnSuccess on the IProcessingUpdateStatusCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ProcessingUpdateStatusCallbackProxy) OnSuccess(
 	ctx context.Context,
 	statusParams os.PersistableBundle,
@@ -125,9 +125,9 @@ func (p *ProcessingUpdateStatusCallbackProxy) OnSuccess(
 	return nil
 }
 
-// OnFailure calls onFailure on the remote Binder endpoint.
+// OnFailure invokes onFailure on the Binder endpoint and processes its reply.
 //
-// Example: call OnFailure on the IProcessingUpdateStatusCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ProcessingUpdateStatusCallbackProxy) OnFailure(
 	ctx context.Context,
 	errorCode int32,

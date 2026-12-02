@@ -47,9 +47,9 @@ func (p *AssociationRequestCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAssociationRequestCallback = (*AssociationRequestCallbackProxy)(nil)
 
-// OnAssociationPending calls onAssociationPending on the remote Binder endpoint.
+// OnAssociationPending invokes onAssociationPending on the Binder endpoint without a service reply.
 //
-// Example: call OnAssociationPending on the IAssociationRequestCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AssociationRequestCallbackProxy) OnAssociationPending(
 	ctx context.Context,
 	pendingIntent app.PendingIntent,
@@ -117,9 +117,9 @@ func (p *AssociationRequestCallbackProxy) OnAssociationPending(
 	return _err
 }
 
-// OnAssociationCreated calls onAssociationCreated on the remote Binder endpoint.
+// OnAssociationCreated invokes onAssociationCreated on the Binder endpoint without a service reply.
 //
-// Example: call OnAssociationCreated on the IAssociationRequestCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AssociationRequestCallbackProxy) OnAssociationCreated(
 	ctx context.Context,
 	associationInfo AssociationInfo,
@@ -187,9 +187,9 @@ func (p *AssociationRequestCallbackProxy) OnAssociationCreated(
 	return _err
 }
 
-// OnFailure calls onFailure on the remote Binder endpoint.
+// OnFailure invokes onFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnFailure on the IAssociationRequestCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AssociationRequestCallbackProxy) OnFailure(
 	ctx context.Context,
 	error_ string,

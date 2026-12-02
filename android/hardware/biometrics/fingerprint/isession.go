@@ -105,9 +105,9 @@ func (p *SessionProxy) AsBinder() binder.IBinder {
 
 var _ ISession = (*SessionProxy)(nil)
 
-// GenerateChallenge calls generateChallenge on the remote Binder endpoint.
+// GenerateChallenge invokes generateChallenge on the Binder endpoint and processes its reply.
 //
-// Example: call GenerateChallenge on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) GenerateChallenge(
 	ctx context.Context,
 ) (_err error) {
@@ -176,9 +176,9 @@ func (p *SessionProxy) GenerateChallenge(
 	return nil
 }
 
-// RevokeChallenge calls revokeChallenge on the remote Binder endpoint.
+// RevokeChallenge invokes revokeChallenge on the Binder endpoint and processes its reply.
 //
-// Example: call RevokeChallenge on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) RevokeChallenge(
 	ctx context.Context,
 	challenge int64,
@@ -251,9 +251,9 @@ func (p *SessionProxy) RevokeChallenge(
 	return nil
 }
 
-// Enroll calls enroll on the remote Binder endpoint.
+// Enroll invokes enroll on the Binder endpoint and processes its reply.
 //
-// Example: call Enroll on the ISession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SessionProxy) Enroll(
 	ctx context.Context,
 	hat keymaster.HardwareAuthToken,
@@ -348,9 +348,9 @@ func (p *SessionProxy) Enroll(
 	return _result, nil
 }
 
-// Authenticate calls authenticate on the remote Binder endpoint.
+// Authenticate invokes authenticate on the Binder endpoint and processes its reply.
 //
-// Example: call Authenticate on the ISession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SessionProxy) Authenticate(
 	ctx context.Context,
 	operationId int64,
@@ -439,9 +439,9 @@ func (p *SessionProxy) Authenticate(
 	return _result, nil
 }
 
-// DetectInteraction calls detectInteraction on the remote Binder endpoint.
+// DetectInteraction invokes detectInteraction on the Binder endpoint and processes its reply.
 //
-// Example: call DetectInteraction on the ISession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SessionProxy) DetectInteraction(
 	ctx context.Context,
 ) (_result common.ICancellationSignal, _err error) {
@@ -526,9 +526,9 @@ func (p *SessionProxy) DetectInteraction(
 	return _result, nil
 }
 
-// EnumerateEnrollments calls enumerateEnrollments on the remote Binder endpoint.
+// EnumerateEnrollments invokes enumerateEnrollments on the Binder endpoint and processes its reply.
 //
-// Example: call EnumerateEnrollments on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) EnumerateEnrollments(
 	ctx context.Context,
 ) (_err error) {
@@ -597,9 +597,9 @@ func (p *SessionProxy) EnumerateEnrollments(
 	return nil
 }
 
-// RemoveEnrollments calls removeEnrollments on the remote Binder endpoint.
+// RemoveEnrollments invokes removeEnrollments on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveEnrollments on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) RemoveEnrollments(
 	ctx context.Context,
 	enrollmentIds []int32,
@@ -682,9 +682,9 @@ func (p *SessionProxy) RemoveEnrollments(
 	return nil
 }
 
-// GetAuthenticatorId calls getAuthenticatorId on the remote Binder endpoint.
+// GetAuthenticatorId invokes getAuthenticatorId on the Binder endpoint and processes its reply.
 //
-// Example: call GetAuthenticatorId on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) GetAuthenticatorId(
 	ctx context.Context,
 ) (_err error) {
@@ -753,9 +753,9 @@ func (p *SessionProxy) GetAuthenticatorId(
 	return nil
 }
 
-// InvalidateAuthenticatorId calls invalidateAuthenticatorId on the remote Binder endpoint.
+// InvalidateAuthenticatorId invokes invalidateAuthenticatorId on the Binder endpoint and processes its reply.
 //
-// Example: call InvalidateAuthenticatorId on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) InvalidateAuthenticatorId(
 	ctx context.Context,
 ) (_err error) {
@@ -824,9 +824,9 @@ func (p *SessionProxy) InvalidateAuthenticatorId(
 	return nil
 }
 
-// ResetLockout calls resetLockout on the remote Binder endpoint.
+// ResetLockout invokes resetLockout on the Binder endpoint and processes its reply.
 //
-// Example: call ResetLockout on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) ResetLockout(
 	ctx context.Context,
 	hat keymaster.HardwareAuthToken,
@@ -905,9 +905,9 @@ func (p *SessionProxy) ResetLockout(
 	return nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -976,9 +976,9 @@ func (p *SessionProxy) Close(
 	return nil
 }
 
-// OnPointerDown calls onPointerDown on the remote Binder endpoint.
+// OnPointerDown invokes onPointerDown on the Binder endpoint and processes its reply.
 //
-// Example: call OnPointerDown on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) OnPointerDown(
 	ctx context.Context,
 	pointerId int32,
@@ -1067,9 +1067,9 @@ func (p *SessionProxy) OnPointerDown(
 	return nil
 }
 
-// OnPointerUp calls onPointerUp on the remote Binder endpoint.
+// OnPointerUp invokes onPointerUp on the Binder endpoint and processes its reply.
 //
-// Example: call OnPointerUp on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) OnPointerUp(
 	ctx context.Context,
 	pointerId int32,
@@ -1142,9 +1142,9 @@ func (p *SessionProxy) OnPointerUp(
 	return nil
 }
 
-// OnUiReady calls onUiReady on the remote Binder endpoint.
+// OnUiReady invokes onUiReady on the Binder endpoint and processes its reply.
 //
-// Example: call OnUiReady on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) OnUiReady(
 	ctx context.Context,
 ) (_err error) {
@@ -1213,9 +1213,9 @@ func (p *SessionProxy) OnUiReady(
 	return nil
 }
 
-// AuthenticateWithContext calls authenticateWithContext on the remote Binder endpoint.
+// AuthenticateWithContext invokes authenticateWithContext on the Binder endpoint and processes its reply.
 //
-// Example: call AuthenticateWithContext on the ISession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SessionProxy) AuthenticateWithContext(
 	ctx context.Context,
 	operationId int64,
@@ -1314,9 +1314,9 @@ func (p *SessionProxy) AuthenticateWithContext(
 	return _result, nil
 }
 
-// EnrollWithContext calls enrollWithContext on the remote Binder endpoint.
+// EnrollWithContext invokes enrollWithContext on the Binder endpoint and processes its reply.
 //
-// Example: call EnrollWithContext on the ISession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SessionProxy) EnrollWithContext(
 	ctx context.Context,
 	hat keymaster.HardwareAuthToken,
@@ -1421,9 +1421,9 @@ func (p *SessionProxy) EnrollWithContext(
 	return _result, nil
 }
 
-// DetectInteractionWithContext calls detectInteractionWithContext on the remote Binder endpoint.
+// DetectInteractionWithContext invokes detectInteractionWithContext on the Binder endpoint and processes its reply.
 //
-// Example: call DetectInteractionWithContext on the ISession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SessionProxy) DetectInteractionWithContext(
 	ctx context.Context,
 	context_ common.OperationContext,
@@ -1518,9 +1518,9 @@ func (p *SessionProxy) DetectInteractionWithContext(
 	return _result, nil
 }
 
-// OnPointerDownWithContext calls onPointerDownWithContext on the remote Binder endpoint.
+// OnPointerDownWithContext invokes onPointerDownWithContext on the Binder endpoint and processes its reply.
 //
-// Example: call OnPointerDownWithContext on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) OnPointerDownWithContext(
 	ctx context.Context,
 	context_ PointerContext,
@@ -1599,9 +1599,9 @@ func (p *SessionProxy) OnPointerDownWithContext(
 	return nil
 }
 
-// OnPointerUpWithContext calls onPointerUpWithContext on the remote Binder endpoint.
+// OnPointerUpWithContext invokes onPointerUpWithContext on the Binder endpoint and processes its reply.
 //
-// Example: call OnPointerUpWithContext on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) OnPointerUpWithContext(
 	ctx context.Context,
 	context_ PointerContext,
@@ -1680,9 +1680,9 @@ func (p *SessionProxy) OnPointerUpWithContext(
 	return nil
 }
 
-// OnContextChanged calls onContextChanged on the remote Binder endpoint.
+// OnContextChanged invokes onContextChanged on the Binder endpoint and processes its reply.
 //
-// Example: call OnContextChanged on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) OnContextChanged(
 	ctx context.Context,
 	context_ common.OperationContext,
@@ -1761,9 +1761,9 @@ func (p *SessionProxy) OnContextChanged(
 	return nil
 }
 
-// OnPointerCancelWithContext calls onPointerCancelWithContext on the remote Binder endpoint.
+// OnPointerCancelWithContext invokes onPointerCancelWithContext on the Binder endpoint and processes its reply.
 //
-// Example: call OnPointerCancelWithContext on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) OnPointerCancelWithContext(
 	ctx context.Context,
 	context_ PointerContext,
@@ -1842,9 +1842,9 @@ func (p *SessionProxy) OnPointerCancelWithContext(
 	return nil
 }
 
-// SetIgnoreDisplayTouches calls setIgnoreDisplayTouches on the remote Binder endpoint.
+// SetIgnoreDisplayTouches invokes setIgnoreDisplayTouches on the Binder endpoint and processes its reply.
 //
-// Example: call SetIgnoreDisplayTouches on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) SetIgnoreDisplayTouches(
 	ctx context.Context,
 	shouldIgnore bool,

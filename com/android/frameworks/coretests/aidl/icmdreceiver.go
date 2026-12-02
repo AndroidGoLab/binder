@@ -46,9 +46,9 @@ func (p *CmdReceiverProxy) AsBinder() binder.IBinder {
 
 var _ ICmdReceiver = (*CmdReceiverProxy)(nil)
 
-// DoSomeWork calls doSomeWork on the remote Binder endpoint.
+// DoSomeWork invokes doSomeWork on the Binder endpoint and processes its reply.
 //
-// Example: call DoSomeWork on the ICmdReceiver service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CmdReceiverProxy) DoSomeWork(
 	ctx context.Context,
 	durationMs int32,
@@ -121,9 +121,9 @@ func (p *CmdReceiverProxy) DoSomeWork(
 	return nil
 }
 
-// ShowApplicationOverlay calls showApplicationOverlay on the remote Binder endpoint.
+// ShowApplicationOverlay invokes showApplicationOverlay on the Binder endpoint and processes its reply.
 //
-// Example: call ShowApplicationOverlay on the ICmdReceiver service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CmdReceiverProxy) ShowApplicationOverlay(
 	ctx context.Context,
 ) (_err error) {
@@ -192,9 +192,9 @@ func (p *CmdReceiverProxy) ShowApplicationOverlay(
 	return nil
 }
 
-// FinishHost calls finishHost on the remote Binder endpoint.
+// FinishHost invokes finishHost on the Binder endpoint and processes its reply.
 //
-// Example: call FinishHost on the ICmdReceiver service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CmdReceiverProxy) FinishHost(
 	ctx context.Context,
 ) (_err error) {

@@ -43,9 +43,9 @@ func (p *NestedProxy) AsBinder() binder.IBinder {
 
 var _ INested = (*NestedProxy)(nil)
 
-// ProtectedByAccessNetworkState calls ProtectedByAccessNetworkState on the remote Binder endpoint.
+// ProtectedByAccessNetworkState invokes ProtectedByAccessNetworkState on the Binder endpoint and processes its reply.
 //
-// Example: call ProtectedByAccessNetworkState on the INested service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NestedProxy) ProtectedByAccessNetworkState(
 	ctx context.Context,
 ) (_err error) {
@@ -114,9 +114,9 @@ func (p *NestedProxy) ProtectedByAccessNetworkState(
 	return nil
 }
 
-// ProtectedByReadSyncSettings calls ProtectedByReadSyncSettings on the remote Binder endpoint.
+// ProtectedByReadSyncSettings invokes ProtectedByReadSyncSettings on the Binder endpoint and processes its reply.
 //
-// Example: call ProtectedByReadSyncSettings on the INested service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NestedProxy) ProtectedByReadSyncSettings(
 	ctx context.Context,
 ) (_err error) {

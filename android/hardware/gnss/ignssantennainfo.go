@@ -43,9 +43,9 @@ func (p *GnssAntennaInfoProxy) AsBinder() binder.IBinder {
 
 var _ IGnssAntennaInfo = (*GnssAntennaInfoProxy)(nil)
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetCallback on the IGnssAntennaInfo service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssAntennaInfoProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssAntennaInfoCallback,
@@ -130,9 +130,9 @@ func (p *GnssAntennaInfoProxy) SetCallback(
 	return nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the IGnssAntennaInfo service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssAntennaInfoProxy) Close(
 	ctx context.Context,
 ) (_err error) {

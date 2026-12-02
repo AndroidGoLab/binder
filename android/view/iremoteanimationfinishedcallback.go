@@ -40,9 +40,9 @@ func (p *RemoteAnimationFinishedCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteAnimationFinishedCallback = (*RemoteAnimationFinishedCallbackProxy)(nil)
 
-// OnAnimationFinished calls onAnimationFinished on the remote Binder endpoint.
+// OnAnimationFinished invokes onAnimationFinished on the Binder endpoint without a service reply.
 //
-// Example: call OnAnimationFinished on the IRemoteAnimationFinishedCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteAnimationFinishedCallbackProxy) OnAnimationFinished(
 	ctx context.Context,
 ) (_err error) {

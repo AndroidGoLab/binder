@@ -62,9 +62,9 @@ func (p *BluetoothPanProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothPan = (*BluetoothPanProxy)(nil)
 
-// IsTetheringOn calls isTetheringOn on the remote Binder endpoint.
+// IsTetheringOn invokes isTetheringOn on the Binder endpoint and processes its reply.
 //
-// Example: call IsTetheringOn on the IBluetoothPan service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothPanProxy) IsTetheringOn(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -156,9 +156,9 @@ func (p *BluetoothPanProxy) IsTetheringOn(
 	return _result, nil
 }
 
-// SetBluetoothTethering calls setBluetoothTethering on the remote Binder endpoint.
+// SetBluetoothTethering invokes setBluetoothTethering on the Binder endpoint and processes its reply.
 //
-// Example: call SetBluetoothTethering on the IBluetoothPan service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothPanProxy) SetBluetoothTethering(
 	ctx context.Context,
 	callback IBluetoothPanCallback,
@@ -261,9 +261,9 @@ func (p *BluetoothPanProxy) SetBluetoothTethering(
 	return nil
 }
 
-// Connect calls connect on the remote Binder endpoint.
+// Connect invokes connect on the Binder endpoint and processes its reply.
 //
-// Example: call Connect on the IBluetoothPan service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothPanProxy) Connect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -365,9 +365,9 @@ func (p *BluetoothPanProxy) Connect(
 	return _result, nil
 }
 
-// Disconnect calls disconnect on the remote Binder endpoint.
+// Disconnect invokes disconnect on the Binder endpoint and processes its reply.
 //
-// Example: call Disconnect on the IBluetoothPan service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothPanProxy) Disconnect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -469,9 +469,9 @@ func (p *BluetoothPanProxy) Disconnect(
 	return _result, nil
 }
 
-// GetConnectedDevices calls getConnectedDevices on the remote Binder endpoint.
+// GetConnectedDevices invokes getConnectedDevices on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectedDevices on the IBluetoothPan service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothPanProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -581,9 +581,9 @@ func (p *BluetoothPanProxy) GetConnectedDevices(
 	return _result, nil
 }
 
-// GetDevicesMatchingConnectionStates calls getDevicesMatchingConnectionStates on the remote Binder endpoint.
+// GetDevicesMatchingConnectionStates invokes getDevicesMatchingConnectionStates on the Binder endpoint and processes its reply.
 //
-// Example: call GetDevicesMatchingConnectionStates on the IBluetoothPan service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothPanProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
@@ -711,9 +711,9 @@ func (p *BluetoothPanProxy) GetDevicesMatchingConnectionStates(
 	return _result, nil
 }
 
-// GetConnectionState calls getConnectionState on the remote Binder endpoint.
+// GetConnectionState invokes getConnectionState on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectionState on the IBluetoothPan service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothPanProxy) GetConnectionState(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -815,9 +815,9 @@ func (p *BluetoothPanProxy) GetConnectionState(
 	return _result, nil
 }
 
-// SetConnectionPolicy calls setConnectionPolicy on the remote Binder endpoint.
+// SetConnectionPolicy invokes setConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetConnectionPolicy on the IBluetoothPan service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothPanProxy) SetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,

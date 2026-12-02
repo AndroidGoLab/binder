@@ -49,9 +49,9 @@ func (p *InterceptorProxy) AsBinder() binder.IBinder {
 
 var _ IInterceptor = (*InterceptorProxy)(nil)
 
-// CreateSocket calls createSocket on the remote Binder endpoint.
+// CreateSocket invokes createSocket on the Binder endpoint and processes its reply.
 //
-// Example: call CreateSocket on the IInterceptor service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InterceptorProxy) CreateSocket(
 	ctx context.Context,
 	nlFamily int32,
@@ -142,9 +142,9 @@ func (p *InterceptorProxy) CreateSocket(
 	return _result, nil
 }
 
-// CloseSocket calls closeSocket on the remote Binder endpoint.
+// CloseSocket invokes closeSocket on the Binder endpoint and processes its reply.
 //
-// Example: call CloseSocket on the IInterceptor service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InterceptorProxy) CloseSocket(
 	ctx context.Context,
 	handle InterceptedSocket,
@@ -223,9 +223,9 @@ func (p *InterceptorProxy) CloseSocket(
 	return nil
 }
 
-// SubscribeGroup calls subscribeGroup on the remote Binder endpoint.
+// SubscribeGroup invokes subscribeGroup on the Binder endpoint and processes its reply.
 //
-// Example: call SubscribeGroup on the IInterceptor service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InterceptorProxy) SubscribeGroup(
 	ctx context.Context,
 	handle InterceptedSocket,
@@ -308,9 +308,9 @@ func (p *InterceptorProxy) SubscribeGroup(
 	return nil
 }
 
-// UnsubscribeGroup calls unsubscribeGroup on the remote Binder endpoint.
+// UnsubscribeGroup invokes unsubscribeGroup on the Binder endpoint and processes its reply.
 //
-// Example: call UnsubscribeGroup on the IInterceptor service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InterceptorProxy) UnsubscribeGroup(
 	ctx context.Context,
 	handle InterceptedSocket,

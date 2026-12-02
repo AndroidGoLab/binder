@@ -40,9 +40,9 @@ func (p *ActivityRecognitionHardwareWatcherProxy) AsBinder() binder.IBinder {
 
 var _ IActivityRecognitionHardwareWatcher = (*ActivityRecognitionHardwareWatcherProxy)(nil)
 
-// OnInstanceChanged calls onInstanceChanged on the remote Binder endpoint.
+// OnInstanceChanged invokes onInstanceChanged on the Binder endpoint and processes its reply.
 //
-// Example: call OnInstanceChanged on the IActivityRecognitionHardwareWatcher service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityRecognitionHardwareWatcherProxy) OnInstanceChanged(
 	ctx context.Context,
 	instance IActivityRecognitionHardware,

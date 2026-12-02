@@ -40,9 +40,9 @@ func (p *OnAssociationsChangedListenerProxy) AsBinder() binder.IBinder {
 
 var _ IOnAssociationsChangedListener = (*OnAssociationsChangedListenerProxy)(nil)
 
-// OnAssociationsChanged calls onAssociationsChanged on the remote Binder endpoint.
+// OnAssociationsChanged invokes onAssociationsChanged on the Binder endpoint and processes its reply.
 //
-// Example: call OnAssociationsChanged on the IOnAssociationsChangedListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OnAssociationsChangedListenerProxy) OnAssociationsChanged(
 	ctx context.Context,
 	associations []AssociationInfo,

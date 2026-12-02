@@ -61,9 +61,9 @@ func (p *UsbCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IUsbCallback = (*UsbCallbackProxy)(nil)
 
-// NotifyPortStatusChange calls notifyPortStatusChange on the remote Binder endpoint.
+// NotifyPortStatusChange invokes notifyPortStatusChange on the Binder endpoint without a service reply.
 //
-// Example: call NotifyPortStatusChange on the IUsbCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbCallbackProxy) NotifyPortStatusChange(
 	ctx context.Context,
 	currentPortStatus []PortStatus,
@@ -145,9 +145,9 @@ func (p *UsbCallbackProxy) NotifyPortStatusChange(
 	return _err
 }
 
-// NotifyRoleSwitchStatus calls notifyRoleSwitchStatus on the remote Binder endpoint.
+// NotifyRoleSwitchStatus invokes notifyRoleSwitchStatus on the Binder endpoint without a service reply.
 //
-// Example: call NotifyRoleSwitchStatus on the IUsbCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbCallbackProxy) NotifyRoleSwitchStatus(
 	ctx context.Context,
 	portName string,
@@ -227,9 +227,9 @@ func (p *UsbCallbackProxy) NotifyRoleSwitchStatus(
 	return _err
 }
 
-// NotifyEnableUsbDataStatus calls notifyEnableUsbDataStatus on the remote Binder endpoint.
+// NotifyEnableUsbDataStatus invokes notifyEnableUsbDataStatus on the Binder endpoint without a service reply.
 //
-// Example: call NotifyEnableUsbDataStatus on the IUsbCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbCallbackProxy) NotifyEnableUsbDataStatus(
 	ctx context.Context,
 	portName string,
@@ -303,9 +303,9 @@ func (p *UsbCallbackProxy) NotifyEnableUsbDataStatus(
 	return _err
 }
 
-// NotifyEnableUsbDataWhileDockedStatus calls notifyEnableUsbDataWhileDockedStatus on the remote Binder endpoint.
+// NotifyEnableUsbDataWhileDockedStatus invokes notifyEnableUsbDataWhileDockedStatus on the Binder endpoint without a service reply.
 //
-// Example: call NotifyEnableUsbDataWhileDockedStatus on the IUsbCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbCallbackProxy) NotifyEnableUsbDataWhileDockedStatus(
 	ctx context.Context,
 	portName string,
@@ -375,9 +375,9 @@ func (p *UsbCallbackProxy) NotifyEnableUsbDataWhileDockedStatus(
 	return _err
 }
 
-// NotifyContaminantEnabledStatus calls notifyContaminantEnabledStatus on the remote Binder endpoint.
+// NotifyContaminantEnabledStatus invokes notifyContaminantEnabledStatus on the Binder endpoint without a service reply.
 //
-// Example: call NotifyContaminantEnabledStatus on the IUsbCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbCallbackProxy) NotifyContaminantEnabledStatus(
 	ctx context.Context,
 	portName string,
@@ -451,9 +451,9 @@ func (p *UsbCallbackProxy) NotifyContaminantEnabledStatus(
 	return _err
 }
 
-// NotifyQueryPortStatus calls notifyQueryPortStatus on the remote Binder endpoint.
+// NotifyQueryPortStatus invokes notifyQueryPortStatus on the Binder endpoint without a service reply.
 //
-// Example: call NotifyQueryPortStatus on the IUsbCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbCallbackProxy) NotifyQueryPortStatus(
 	ctx context.Context,
 	portName string,
@@ -523,9 +523,9 @@ func (p *UsbCallbackProxy) NotifyQueryPortStatus(
 	return _err
 }
 
-// NotifyLimitPowerTransferStatus calls notifyLimitPowerTransferStatus on the remote Binder endpoint.
+// NotifyLimitPowerTransferStatus invokes notifyLimitPowerTransferStatus on the Binder endpoint without a service reply.
 //
-// Example: call NotifyLimitPowerTransferStatus on the IUsbCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbCallbackProxy) NotifyLimitPowerTransferStatus(
 	ctx context.Context,
 	portName string,
@@ -599,9 +599,9 @@ func (p *UsbCallbackProxy) NotifyLimitPowerTransferStatus(
 	return _err
 }
 
-// NotifyResetUsbPortStatus calls notifyResetUsbPortStatus on the remote Binder endpoint.
+// NotifyResetUsbPortStatus invokes notifyResetUsbPortStatus on the Binder endpoint without a service reply.
 //
-// Example: call NotifyResetUsbPortStatus on the IUsbCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbCallbackProxy) NotifyResetUsbPortStatus(
 	ctx context.Context,
 	portName string,

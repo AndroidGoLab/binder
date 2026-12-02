@@ -40,9 +40,9 @@ func (p *GnssDebugProxy) AsBinder() binder.IBinder {
 
 var _ IGnssDebug = (*GnssDebugProxy)(nil)
 
-// GetDebugData calls getDebugData on the remote Binder endpoint.
+// GetDebugData invokes getDebugData on the Binder endpoint and processes its reply.
 //
-// Example: call GetDebugData on the IGnssDebug service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GnssDebugProxy) GetDebugData(
 	ctx context.Context,
 ) (_result IGnssDebugDebugData, _err error) {

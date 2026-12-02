@@ -76,9 +76,9 @@ func (p *TvInputServiceProxy) AsBinder() binder.IBinder {
 
 var _ ITvInputService = (*TvInputServiceProxy)(nil)
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint without a service reply.
 //
-// Example: call RegisterCallback on the ITvInputService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputServiceProxy) RegisterCallback(
 	ctx context.Context,
 	callback ITvInputServiceCallback,
@@ -144,9 +144,9 @@ func (p *TvInputServiceProxy) RegisterCallback(
 	return _err
 }
 
-// UnregisterCallback calls unregisterCallback on the remote Binder endpoint.
+// UnregisterCallback invokes unregisterCallback on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterCallback on the ITvInputService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputServiceProxy) UnregisterCallback(
 	ctx context.Context,
 	callback ITvInputServiceCallback,
@@ -212,9 +212,9 @@ func (p *TvInputServiceProxy) UnregisterCallback(
 	return _err
 }
 
-// CreateSession calls createSession on the remote Binder endpoint.
+// CreateSession invokes createSession on the Binder endpoint without a service reply.
 //
-// Example: call CreateSession on the ITvInputService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputServiceProxy) CreateSession(
 	ctx context.Context,
 	channel view.InputChannel,
@@ -308,9 +308,9 @@ func (p *TvInputServiceProxy) CreateSession(
 	return _err
 }
 
-// CreateRecordingSession calls createRecordingSession on the remote Binder endpoint.
+// CreateRecordingSession invokes createRecordingSession on the Binder endpoint without a service reply.
 //
-// Example: call CreateRecordingSession on the ITvInputService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputServiceProxy) CreateRecordingSession(
 	ctx context.Context,
 	callback ITvInputSessionCallback,
@@ -384,9 +384,9 @@ func (p *TvInputServiceProxy) CreateRecordingSession(
 	return _err
 }
 
-// GetAvailableExtensionInterfaceNames calls getAvailableExtensionInterfaceNames on the remote Binder endpoint.
+// GetAvailableExtensionInterfaceNames invokes getAvailableExtensionInterfaceNames on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvailableExtensionInterfaceNames on the ITvInputService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputServiceProxy) GetAvailableExtensionInterfaceNames(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -473,9 +473,9 @@ func (p *TvInputServiceProxy) GetAvailableExtensionInterfaceNames(
 	return _result, nil
 }
 
-// GetExtensionInterface calls getExtensionInterface on the remote Binder endpoint.
+// GetExtensionInterface invokes getExtensionInterface on the Binder endpoint and processes its reply.
 //
-// Example: call GetExtensionInterface on the ITvInputService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputServiceProxy) GetExtensionInterface(
 	ctx context.Context,
 	name string,
@@ -562,9 +562,9 @@ func (p *TvInputServiceProxy) GetExtensionInterface(
 	return _result, nil
 }
 
-// GetExtensionInterfacePermission calls getExtensionInterfacePermission on the remote Binder endpoint.
+// GetExtensionInterfacePermission invokes getExtensionInterfacePermission on the Binder endpoint and processes its reply.
 //
-// Example: call GetExtensionInterfacePermission on the ITvInputService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputServiceProxy) GetExtensionInterfacePermission(
 	ctx context.Context,
 	name string,
@@ -642,9 +642,9 @@ func (p *TvInputServiceProxy) GetExtensionInterfacePermission(
 	return _result, nil
 }
 
-// NotifyHardwareAdded calls notifyHardwareAdded on the remote Binder endpoint.
+// NotifyHardwareAdded invokes notifyHardwareAdded on the Binder endpoint without a service reply.
 //
-// Example: call NotifyHardwareAdded on the ITvInputService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputServiceProxy) NotifyHardwareAdded(
 	ctx context.Context,
 	hardwareInfo TvInputHardwareInfo,
@@ -712,9 +712,9 @@ func (p *TvInputServiceProxy) NotifyHardwareAdded(
 	return _err
 }
 
-// NotifyHardwareRemoved calls notifyHardwareRemoved on the remote Binder endpoint.
+// NotifyHardwareRemoved invokes notifyHardwareRemoved on the Binder endpoint without a service reply.
 //
-// Example: call NotifyHardwareRemoved on the ITvInputService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputServiceProxy) NotifyHardwareRemoved(
 	ctx context.Context,
 	hardwareInfo TvInputHardwareInfo,
@@ -782,9 +782,9 @@ func (p *TvInputServiceProxy) NotifyHardwareRemoved(
 	return _err
 }
 
-// NotifyHdmiDeviceAdded calls notifyHdmiDeviceAdded on the remote Binder endpoint.
+// NotifyHdmiDeviceAdded invokes notifyHdmiDeviceAdded on the Binder endpoint without a service reply.
 //
-// Example: call NotifyHdmiDeviceAdded on the ITvInputService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputServiceProxy) NotifyHdmiDeviceAdded(
 	ctx context.Context,
 	deviceInfo hdmi.HdmiDeviceInfo,
@@ -852,9 +852,9 @@ func (p *TvInputServiceProxy) NotifyHdmiDeviceAdded(
 	return _err
 }
 
-// NotifyHdmiDeviceRemoved calls notifyHdmiDeviceRemoved on the remote Binder endpoint.
+// NotifyHdmiDeviceRemoved invokes notifyHdmiDeviceRemoved on the Binder endpoint without a service reply.
 //
-// Example: call NotifyHdmiDeviceRemoved on the ITvInputService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputServiceProxy) NotifyHdmiDeviceRemoved(
 	ctx context.Context,
 	deviceInfo hdmi.HdmiDeviceInfo,
@@ -922,9 +922,9 @@ func (p *TvInputServiceProxy) NotifyHdmiDeviceRemoved(
 	return _err
 }
 
-// NotifyHdmiDeviceUpdated calls notifyHdmiDeviceUpdated on the remote Binder endpoint.
+// NotifyHdmiDeviceUpdated invokes notifyHdmiDeviceUpdated on the Binder endpoint without a service reply.
 //
-// Example: call NotifyHdmiDeviceUpdated on the ITvInputService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputServiceProxy) NotifyHdmiDeviceUpdated(
 	ctx context.Context,
 	deviceInfo hdmi.HdmiDeviceInfo,

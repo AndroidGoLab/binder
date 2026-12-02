@@ -43,9 +43,9 @@ func (p *LogcatManagerServiceProxy) AsBinder() binder.IBinder {
 
 var _ ILogcatManagerService = (*LogcatManagerServiceProxy)(nil)
 
-// StartThread calls startThread on the remote Binder endpoint.
+// StartThread invokes startThread on the Binder endpoint without a service reply.
 //
-// Example: call StartThread on the ILogcatManagerService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LogcatManagerServiceProxy) StartThread(
 	ctx context.Context,
 	uid int32,
@@ -119,9 +119,9 @@ func (p *LogcatManagerServiceProxy) StartThread(
 	return _err
 }
 
-// FinishThread calls finishThread on the remote Binder endpoint.
+// FinishThread invokes finishThread on the Binder endpoint without a service reply.
 //
-// Example: call FinishThread on the ILogcatManagerService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LogcatManagerServiceProxy) FinishThread(
 	ctx context.Context,
 	uid int32,

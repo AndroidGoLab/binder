@@ -40,9 +40,9 @@ func (p *UidFrozenStateChangedCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IUidFrozenStateChangedCallback = (*UidFrozenStateChangedCallbackProxy)(nil)
 
-// OnUidFrozenStateChanged calls onUidFrozenStateChanged on the remote Binder endpoint.
+// OnUidFrozenStateChanged invokes onUidFrozenStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnUidFrozenStateChanged on the IUidFrozenStateChangedCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UidFrozenStateChangedCallbackProxy) OnUidFrozenStateChanged(
 	ctx context.Context,
 	uids []int32,

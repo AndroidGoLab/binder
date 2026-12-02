@@ -43,9 +43,9 @@ func (p *TetheringOffloadCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITetheringOffloadCallback = (*TetheringOffloadCallbackProxy)(nil)
 
-// OnEvent calls onEvent on the remote Binder endpoint.
+// OnEvent invokes onEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnEvent on the ITetheringOffloadCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TetheringOffloadCallbackProxy) OnEvent(
 	ctx context.Context,
 	event OffloadCallbackEvent,
@@ -107,9 +107,9 @@ func (p *TetheringOffloadCallbackProxy) OnEvent(
 	return _err
 }
 
-// UpdateTimeout calls updateTimeout on the remote Binder endpoint.
+// UpdateTimeout invokes updateTimeout on the Binder endpoint without a service reply.
 //
-// Example: call UpdateTimeout on the ITetheringOffloadCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TetheringOffloadCallbackProxy) UpdateTimeout(
 	ctx context.Context,
 	params NatTimeoutUpdate,

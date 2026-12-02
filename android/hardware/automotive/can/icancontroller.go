@@ -49,9 +49,9 @@ func (p *CanControllerProxy) AsBinder() binder.IBinder {
 
 var _ ICanController = (*CanControllerProxy)(nil)
 
-// GetSupportedInterfaceTypes calls getSupportedInterfaceTypes on the remote Binder endpoint.
+// GetSupportedInterfaceTypes invokes getSupportedInterfaceTypes on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedInterfaceTypes on the ICanController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CanControllerProxy) GetSupportedInterfaceTypes(
 	ctx context.Context,
 ) (_result []InterfaceType, _err error) {
@@ -139,9 +139,9 @@ func (p *CanControllerProxy) GetSupportedInterfaceTypes(
 	return _result, nil
 }
 
-// GetInterfaceName calls getInterfaceName on the remote Binder endpoint.
+// GetInterfaceName invokes getInterfaceName on the Binder endpoint and processes its reply.
 //
-// Example: call GetInterfaceName on the ICanController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CanControllerProxy) GetInterfaceName(
 	ctx context.Context,
 	busName string,
@@ -219,9 +219,9 @@ func (p *CanControllerProxy) GetInterfaceName(
 	return _result, nil
 }
 
-// UpBus calls upBus on the remote Binder endpoint.
+// UpBus invokes upBus on the Binder endpoint and processes its reply.
 //
-// Example: call UpBus on the ICanController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CanControllerProxy) UpBus(
 	ctx context.Context,
 	config BusConfig,
@@ -305,9 +305,9 @@ func (p *CanControllerProxy) UpBus(
 	return _result, nil
 }
 
-// DownBus calls downBus on the remote Binder endpoint.
+// DownBus invokes downBus on the Binder endpoint and processes its reply.
 //
-// Example: call DownBus on the ICanController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CanControllerProxy) DownBus(
 	ctx context.Context,
 	name string,

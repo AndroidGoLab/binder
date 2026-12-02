@@ -47,9 +47,9 @@ func (p *InputSurfaceProxy) AsBinder() binder.IBinder {
 
 var _ IInputSurface = (*InputSurfaceProxy)(nil)
 
-// GetSurface calls getSurface on the remote Binder endpoint.
+// GetSurface invokes getSurface on the Binder endpoint and processes its reply.
 //
-// Example: call GetSurface on the IInputSurface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputSurfaceProxy) GetSurface(
 	ctx context.Context,
 ) (_result view.Surface, _err error) {
@@ -128,9 +128,9 @@ func (p *InputSurfaceProxy) GetSurface(
 	return _result, nil
 }
 
-// GetConfigurable calls getConfigurable on the remote Binder endpoint.
+// GetConfigurable invokes getConfigurable on the Binder endpoint and processes its reply.
 //
-// Example: call GetConfigurable on the IInputSurface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputSurfaceProxy) GetConfigurable(
 	ctx context.Context,
 ) (_result IConfigurable, _err error) {
@@ -215,9 +215,9 @@ func (p *InputSurfaceProxy) GetConfigurable(
 	return _result, nil
 }
 
-// Connect calls connect on the remote Binder endpoint.
+// Connect invokes connect on the Binder endpoint and processes its reply.
 //
-// Example: call Connect on the IInputSurface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputSurfaceProxy) Connect(
 	ctx context.Context,
 	sink IInputSink,

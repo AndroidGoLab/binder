@@ -46,9 +46,9 @@ func (p *InjectGlobalEventProxy) AsBinder() binder.IBinder {
 
 var _ IInjectGlobalEvent = (*InjectGlobalEventProxy)(nil)
 
-// TriggerRestart calls triggerRestart on the remote Binder endpoint.
+// TriggerRestart invokes triggerRestart on the Binder endpoint without a service reply.
 //
-// Example: call TriggerRestart on the IInjectGlobalEvent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InjectGlobalEventProxy) TriggerRestart(
 	ctx context.Context,
 ) (_err error) {
@@ -106,9 +106,9 @@ func (p *InjectGlobalEventProxy) TriggerRestart(
 	return _err
 }
 
-// SetResourceContention calls setResourceContention on the remote Binder endpoint.
+// SetResourceContention invokes setResourceContention on the Binder endpoint without a service reply.
 //
-// Example: call SetResourceContention on the IInjectGlobalEvent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InjectGlobalEventProxy) SetResourceContention(
 	ctx context.Context,
 	isContended bool,
@@ -178,9 +178,9 @@ func (p *InjectGlobalEventProxy) SetResourceContention(
 	return _err
 }
 
-// TriggerOnResourcesAvailable calls triggerOnResourcesAvailable on the remote Binder endpoint.
+// TriggerOnResourcesAvailable invokes triggerOnResourcesAvailable on the Binder endpoint without a service reply.
 //
-// Example: call TriggerOnResourcesAvailable on the IInjectGlobalEvent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InjectGlobalEventProxy) TriggerOnResourcesAvailable(
 	ctx context.Context,
 ) (_err error) {

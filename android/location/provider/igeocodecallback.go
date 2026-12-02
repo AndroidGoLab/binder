@@ -44,9 +44,9 @@ func (p *GeocodeCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGeocodeCallback = (*GeocodeCallbackProxy)(nil)
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IGeocodeCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GeocodeCallbackProxy) OnError(
 	ctx context.Context,
 	error_ string,
@@ -108,9 +108,9 @@ func (p *GeocodeCallbackProxy) OnError(
 	return _err
 }
 
-// OnResults calls onResults on the remote Binder endpoint.
+// OnResults invokes onResults on the Binder endpoint without a service reply.
 //
-// Example: call OnResults on the IGeocodeCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GeocodeCallbackProxy) OnResults(
 	ctx context.Context,
 	results []types.Address,

@@ -44,9 +44,9 @@ func (p *SpellCheckerSessionListenerProxy) AsBinder() binder.IBinder {
 
 var _ ISpellCheckerSessionListener = (*SpellCheckerSessionListenerProxy)(nil)
 
-// OnGetSuggestions calls onGetSuggestions on the remote Binder endpoint.
+// OnGetSuggestions invokes onGetSuggestions on the Binder endpoint without a service reply.
 //
-// Example: call OnGetSuggestions on the ISpellCheckerSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SpellCheckerSessionListenerProxy) OnGetSuggestions(
 	ctx context.Context,
 	results []viewTextservice.SuggestionsInfo,
@@ -128,9 +128,9 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSuggestions(
 	return _err
 }
 
-// OnGetSentenceSuggestions calls onGetSentenceSuggestions on the remote Binder endpoint.
+// OnGetSentenceSuggestions invokes onGetSentenceSuggestions on the Binder endpoint without a service reply.
 //
-// Example: call OnGetSentenceSuggestions on the ISpellCheckerSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SpellCheckerSessionListenerProxy) OnGetSentenceSuggestions(
 	ctx context.Context,
 	result []viewTextservice.SentenceSuggestionsInfo,

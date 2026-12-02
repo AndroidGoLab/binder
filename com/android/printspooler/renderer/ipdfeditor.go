@@ -53,9 +53,9 @@ func (p *PdfEditorProxy) AsBinder() binder.IBinder {
 
 var _ IPdfEditor = (*PdfEditorProxy)(nil)
 
-// OpenDocument calls openDocument on the remote Binder endpoint.
+// OpenDocument invokes openDocument on the Binder endpoint and processes its reply.
 //
-// Example: call OpenDocument on the IPdfEditor service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PdfEditorProxy) OpenDocument(
 	ctx context.Context,
 	source int32,
@@ -133,9 +133,9 @@ func (p *PdfEditorProxy) OpenDocument(
 	return _result, nil
 }
 
-// RemovePages calls removePages on the remote Binder endpoint.
+// RemovePages invokes removePages on the Binder endpoint and processes its reply.
 //
-// Example: call RemovePages on the IPdfEditor service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PdfEditorProxy) RemovePages(
 	ctx context.Context,
 	pages []print.PageRange,
@@ -228,9 +228,9 @@ func (p *PdfEditorProxy) RemovePages(
 	return nil
 }
 
-// ApplyPrintAttributes calls applyPrintAttributes on the remote Binder endpoint.
+// ApplyPrintAttributes invokes applyPrintAttributes on the Binder endpoint and processes its reply.
 //
-// Example: call ApplyPrintAttributes on the IPdfEditor service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PdfEditorProxy) ApplyPrintAttributes(
 	ctx context.Context,
 	attributes print.PrintAttributes,
@@ -309,9 +309,9 @@ func (p *PdfEditorProxy) ApplyPrintAttributes(
 	return nil
 }
 
-// Write calls write on the remote Binder endpoint.
+// Write invokes write on the Binder endpoint and processes its reply.
 //
-// Example: call Write on the IPdfEditor service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PdfEditorProxy) Write(
 	ctx context.Context,
 	destination int32,
@@ -384,9 +384,9 @@ func (p *PdfEditorProxy) Write(
 	return nil
 }
 
-// CloseDocument calls closeDocument on the remote Binder endpoint.
+// CloseDocument invokes closeDocument on the Binder endpoint and processes its reply.
 //
-// Example: call CloseDocument on the IPdfEditor service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PdfEditorProxy) CloseDocument(
 	ctx context.Context,
 ) (_err error) {

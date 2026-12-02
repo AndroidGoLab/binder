@@ -55,9 +55,9 @@ func (p *TunerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITunerCallback = (*TunerCallbackProxy)(nil)
 
-// OnTuneFailed calls onTuneFailed on the remote Binder endpoint.
+// OnTuneFailed invokes onTuneFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnTuneFailed on the ITunerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TunerCallbackProxy) OnTuneFailed(
 	ctx context.Context,
 	result Result,
@@ -129,9 +129,9 @@ func (p *TunerCallbackProxy) OnTuneFailed(
 	return _err
 }
 
-// OnCurrentProgramInfoChanged calls onCurrentProgramInfoChanged on the remote Binder endpoint.
+// OnCurrentProgramInfoChanged invokes onCurrentProgramInfoChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCurrentProgramInfoChanged on the ITunerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TunerCallbackProxy) OnCurrentProgramInfoChanged(
 	ctx context.Context,
 	info ProgramInfo,
@@ -199,9 +199,9 @@ func (p *TunerCallbackProxy) OnCurrentProgramInfoChanged(
 	return _err
 }
 
-// OnProgramListUpdated calls onProgramListUpdated on the remote Binder endpoint.
+// OnProgramListUpdated invokes onProgramListUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnProgramListUpdated on the ITunerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TunerCallbackProxy) OnProgramListUpdated(
 	ctx context.Context,
 	chunk ProgramListChunk,
@@ -269,9 +269,9 @@ func (p *TunerCallbackProxy) OnProgramListUpdated(
 	return _err
 }
 
-// OnAntennaStateChange calls onAntennaStateChange on the remote Binder endpoint.
+// OnAntennaStateChange invokes onAntennaStateChange on the Binder endpoint without a service reply.
 //
-// Example: call OnAntennaStateChange on the ITunerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TunerCallbackProxy) OnAntennaStateChange(
 	ctx context.Context,
 	connected bool,
@@ -333,9 +333,9 @@ func (p *TunerCallbackProxy) OnAntennaStateChange(
 	return _err
 }
 
-// OnConfigFlagUpdated calls onConfigFlagUpdated on the remote Binder endpoint.
+// OnConfigFlagUpdated invokes onConfigFlagUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnConfigFlagUpdated on the ITunerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TunerCallbackProxy) OnConfigFlagUpdated(
 	ctx context.Context,
 	flag ConfigFlag,
@@ -401,9 +401,9 @@ func (p *TunerCallbackProxy) OnConfigFlagUpdated(
 	return _err
 }
 
-// OnParametersUpdated calls onParametersUpdated on the remote Binder endpoint.
+// OnParametersUpdated invokes onParametersUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnParametersUpdated on the ITunerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TunerCallbackProxy) OnParametersUpdated(
 	ctx context.Context,
 	parameters []VendorKeyValue,

@@ -43,9 +43,9 @@ func (p *TvInputHardwareCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITvInputHardwareCallback = (*TvInputHardwareCallbackProxy)(nil)
 
-// OnReleased calls onReleased on the remote Binder endpoint.
+// OnReleased invokes onReleased on the Binder endpoint without a service reply.
 //
-// Example: call OnReleased on the ITvInputHardwareCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputHardwareCallbackProxy) OnReleased(
 	ctx context.Context,
 ) (_err error) {
@@ -103,9 +103,9 @@ func (p *TvInputHardwareCallbackProxy) OnReleased(
 	return _err
 }
 
-// OnStreamConfigChanged calls onStreamConfigChanged on the remote Binder endpoint.
+// OnStreamConfigChanged invokes onStreamConfigChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStreamConfigChanged on the ITvInputHardwareCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInputHardwareCallbackProxy) OnStreamConfigChanged(
 	ctx context.Context,
 	configs []TvStreamConfig,

@@ -76,9 +76,9 @@ func (p *DeviceProxy) AsBinder() binder.IBinder {
 
 var _ IDevice = (*DeviceProxy)(nil)
 
-// Allocate calls allocate on the remote Binder endpoint.
+// Allocate invokes allocate on the Binder endpoint and processes its reply.
 //
-// Example: call Allocate on the IDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DeviceProxy) Allocate(
 	ctx context.Context,
 	desc BufferDesc,
@@ -235,9 +235,9 @@ func (p *DeviceProxy) Allocate(
 	return _result, nil
 }
 
-// GetCapabilities calls getCapabilities on the remote Binder endpoint.
+// GetCapabilities invokes getCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: call GetCapabilities on the IDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DeviceProxy) GetCapabilities(
 	ctx context.Context,
 ) (_result Capabilities, _err error) {
@@ -316,9 +316,9 @@ func (p *DeviceProxy) GetCapabilities(
 	return _result, nil
 }
 
-// GetNumberOfCacheFilesNeeded calls getNumberOfCacheFilesNeeded on the remote Binder endpoint.
+// GetNumberOfCacheFilesNeeded invokes getNumberOfCacheFilesNeeded on the Binder endpoint and processes its reply.
 //
-// Example: call GetNumberOfCacheFilesNeeded on the IDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DeviceProxy) GetNumberOfCacheFilesNeeded(
 	ctx context.Context,
 ) (_result NumberOfCacheFiles, _err error) {
@@ -397,9 +397,9 @@ func (p *DeviceProxy) GetNumberOfCacheFilesNeeded(
 	return _result, nil
 }
 
-// GetSupportedExtensions calls getSupportedExtensions on the remote Binder endpoint.
+// GetSupportedExtensions invokes getSupportedExtensions on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedExtensions on the IDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DeviceProxy) GetSupportedExtensions(
 	ctx context.Context,
 ) (_result []Extension, _err error) {
@@ -491,9 +491,9 @@ func (p *DeviceProxy) GetSupportedExtensions(
 	return _result, nil
 }
 
-// GetSupportedOperations calls getSupportedOperations on the remote Binder endpoint.
+// GetSupportedOperations invokes getSupportedOperations on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedOperations on the IDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DeviceProxy) GetSupportedOperations(
 	ctx context.Context,
 	model Model,
@@ -590,9 +590,9 @@ func (p *DeviceProxy) GetSupportedOperations(
 	return _result, nil
 }
 
-// GetType calls getType on the remote Binder endpoint.
+// GetType invokes getType on the Binder endpoint and processes its reply.
 //
-// Example: call GetType on the IDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DeviceProxy) GetType(
 	ctx context.Context,
 ) (_result DeviceType, _err error) {
@@ -667,9 +667,9 @@ func (p *DeviceProxy) GetType(
 	return _result, nil
 }
 
-// GetVersionString calls getVersionString on the remote Binder endpoint.
+// GetVersionString invokes getVersionString on the Binder endpoint and processes its reply.
 //
-// Example: call GetVersionString on the IDevice service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DeviceProxy) GetVersionString(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -743,9 +743,9 @@ func (p *DeviceProxy) GetVersionString(
 	return _result, nil
 }
 
-// PrepareModel calls prepareModel on the remote Binder endpoint.
+// PrepareModel invokes prepareModel on the Binder endpoint and processes its reply.
 //
-// Example: call PrepareModel on the IDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DeviceProxy) PrepareModel(
 	ctx context.Context,
 	model Model,
@@ -892,9 +892,9 @@ func (p *DeviceProxy) PrepareModel(
 	return nil
 }
 
-// PrepareModelFromCache calls prepareModelFromCache on the remote Binder endpoint.
+// PrepareModelFromCache invokes prepareModelFromCache on the Binder endpoint and processes its reply.
 //
-// Example: call PrepareModelFromCache on the IDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DeviceProxy) PrepareModelFromCache(
 	ctx context.Context,
 	deadlineNs int64,
@@ -1023,9 +1023,9 @@ func (p *DeviceProxy) PrepareModelFromCache(
 	return nil
 }
 
-// PrepareModelWithConfig calls prepareModelWithConfig on the remote Binder endpoint.
+// PrepareModelWithConfig invokes prepareModelWithConfig on the Binder endpoint and processes its reply.
 //
-// Example: call PrepareModelWithConfig on the IDevice service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DeviceProxy) PrepareModelWithConfig(
 	ctx context.Context,
 	model Model,

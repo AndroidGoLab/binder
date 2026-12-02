@@ -61,9 +61,9 @@ func (p *EffectProxy) AsBinder() binder.IBinder {
 
 var _ IEffect = (*EffectProxy)(nil)
 
-// Open calls open on the remote Binder endpoint.
+// Open invokes open on the Binder endpoint and processes its reply.
 //
-// Example: call Open on the IEffect service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EffectProxy) Open(
 	ctx context.Context,
 	common ParameterCommon,
@@ -170,9 +170,9 @@ func (p *EffectProxy) Open(
 	return _result, nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the IEffect service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *EffectProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -241,9 +241,9 @@ func (p *EffectProxy) Close(
 	return nil
 }
 
-// GetDescriptor calls getDescriptor on the remote Binder endpoint.
+// GetDescriptor invokes getDescriptor on the Binder endpoint and processes its reply.
 //
-// Example: call GetDescriptor on the IEffect service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EffectProxy) GetDescriptor(
 	ctx context.Context,
 ) (_result Descriptor, _err error) {
@@ -322,9 +322,9 @@ func (p *EffectProxy) GetDescriptor(
 	return _result, nil
 }
 
-// Command calls command on the remote Binder endpoint.
+// Command invokes command on the Binder endpoint and processes its reply.
 //
-// Example: call Command on the IEffect service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *EffectProxy) Command(
 	ctx context.Context,
 	commandId CommandId,
@@ -397,9 +397,9 @@ func (p *EffectProxy) Command(
 	return nil
 }
 
-// GetState calls getState on the remote Binder endpoint.
+// GetState invokes getState on the Binder endpoint and processes its reply.
 //
-// Example: call GetState on the IEffect service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EffectProxy) GetState(
 	ctx context.Context,
 ) (_result State, _err error) {
@@ -474,9 +474,9 @@ func (p *EffectProxy) GetState(
 	return _result, nil
 }
 
-// SetParameter calls setParameter on the remote Binder endpoint.
+// SetParameter invokes setParameter on the Binder endpoint and processes its reply.
 //
-// Example: call SetParameter on the IEffect service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *EffectProxy) SetParameter(
 	ctx context.Context,
 	param Parameter,
@@ -555,9 +555,9 @@ func (p *EffectProxy) SetParameter(
 	return nil
 }
 
-// GetParameter calls getParameter on the remote Binder endpoint.
+// GetParameter invokes getParameter on the Binder endpoint and processes its reply.
 //
-// Example: call GetParameter on the IEffect service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EffectProxy) GetParameter(
 	ctx context.Context,
 	paramId ParameterId,
@@ -646,9 +646,9 @@ func (p *EffectProxy) GetParameter(
 	return _result, nil
 }
 
-// Reopen calls reopen on the remote Binder endpoint.
+// Reopen invokes reopen on the Binder endpoint and processes its reply.
 //
-// Example: call Reopen on the IEffect service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EffectProxy) Reopen(
 	ctx context.Context,
 ) (_result IEffectOpenEffectReturn, _err error) {

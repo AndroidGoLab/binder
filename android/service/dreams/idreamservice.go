@@ -47,9 +47,9 @@ func (p *DreamServiceProxy) AsBinder() binder.IBinder {
 
 var _ IDreamService = (*DreamServiceProxy)(nil)
 
-// Attach calls attach on the remote Binder endpoint.
+// Attach invokes attach on the Binder endpoint without a service reply.
 //
-// Example: call Attach on the IDreamService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DreamServiceProxy) Attach(
 	ctx context.Context,
 	windowToken binder.IBinder,
@@ -131,9 +131,9 @@ func (p *DreamServiceProxy) Attach(
 	return _err
 }
 
-// Detach calls detach on the remote Binder endpoint.
+// Detach invokes detach on the Binder endpoint without a service reply.
 //
-// Example: call Detach on the IDreamService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DreamServiceProxy) Detach(
 	ctx context.Context,
 ) (_err error) {
@@ -191,9 +191,9 @@ func (p *DreamServiceProxy) Detach(
 	return _err
 }
 
-// WakeUp calls wakeUp on the remote Binder endpoint.
+// WakeUp invokes wakeUp on the Binder endpoint without a service reply.
 //
-// Example: call WakeUp on the IDreamService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DreamServiceProxy) WakeUp(
 	ctx context.Context,
 ) (_err error) {

@@ -43,9 +43,9 @@ func (p *InputContentUriTokenProxy) AsBinder() binder.IBinder {
 
 var _ IInputContentUriToken = (*InputContentUriTokenProxy)(nil)
 
-// Take calls take on the remote Binder endpoint.
+// Take invokes take on the Binder endpoint and processes its reply.
 //
-// Example: call Take on the IInputContentUriToken service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputContentUriTokenProxy) Take(
 	ctx context.Context,
 ) (_err error) {
@@ -114,9 +114,9 @@ func (p *InputContentUriTokenProxy) Take(
 	return nil
 }
 
-// Release calls release on the remote Binder endpoint.
+// Release invokes release on the Binder endpoint and processes its reply.
 //
-// Example: call Release on the IInputContentUriToken service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputContentUriTokenProxy) Release(
 	ctx context.Context,
 ) (_err error) {

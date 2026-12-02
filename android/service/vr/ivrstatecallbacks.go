@@ -40,9 +40,9 @@ func (p *VrStateCallbacksProxy) AsBinder() binder.IBinder {
 
 var _ IVrStateCallbacks = (*VrStateCallbacksProxy)(nil)
 
-// OnVrStateChanged calls onVrStateChanged on the remote Binder endpoint.
+// OnVrStateChanged invokes onVrStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnVrStateChanged on the IVrStateCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VrStateCallbacksProxy) OnVrStateChanged(
 	ctx context.Context,
 	enabled bool,

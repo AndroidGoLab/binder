@@ -112,9 +112,9 @@ func (p *BluetoothHapClientProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothHapClient = (*BluetoothHapClientProxy)(nil)
 
-// GetConnectedDevices calls getConnectedDevices on the remote Binder endpoint.
+// GetConnectedDevices invokes getConnectedDevices on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectedDevices on the IBluetoothHapClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHapClientProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -224,9 +224,9 @@ func (p *BluetoothHapClientProxy) GetConnectedDevices(
 	return _result, nil
 }
 
-// GetDevicesMatchingConnectionStates calls getDevicesMatchingConnectionStates on the remote Binder endpoint.
+// GetDevicesMatchingConnectionStates invokes getDevicesMatchingConnectionStates on the Binder endpoint and processes its reply.
 //
-// Example: call GetDevicesMatchingConnectionStates on the IBluetoothHapClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHapClientProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
@@ -354,9 +354,9 @@ func (p *BluetoothHapClientProxy) GetDevicesMatchingConnectionStates(
 	return _result, nil
 }
 
-// GetConnectionState calls getConnectionState on the remote Binder endpoint.
+// GetConnectionState invokes getConnectionState on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectionState on the IBluetoothHapClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHapClientProxy) GetConnectionState(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -458,9 +458,9 @@ func (p *BluetoothHapClientProxy) GetConnectionState(
 	return _result, nil
 }
 
-// SetConnectionPolicy calls setConnectionPolicy on the remote Binder endpoint.
+// SetConnectionPolicy invokes setConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetConnectionPolicy on the IBluetoothHapClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHapClientProxy) SetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -566,9 +566,9 @@ func (p *BluetoothHapClientProxy) SetConnectionPolicy(
 	return _result, nil
 }
 
-// GetConnectionPolicy calls getConnectionPolicy on the remote Binder endpoint.
+// GetConnectionPolicy invokes getConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectionPolicy on the IBluetoothHapClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHapClientProxy) GetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -670,9 +670,9 @@ func (p *BluetoothHapClientProxy) GetConnectionPolicy(
 	return _result, nil
 }
 
-// GetHapGroup calls getHapGroup on the remote Binder endpoint.
+// GetHapGroup invokes getHapGroup on the Binder endpoint and processes its reply.
 //
-// Example: call GetHapGroup on the IBluetoothHapClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHapClientProxy) GetHapGroup(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -774,9 +774,9 @@ func (p *BluetoothHapClientProxy) GetHapGroup(
 	return _result, nil
 }
 
-// GetActivePresetIndex calls getActivePresetIndex on the remote Binder endpoint.
+// GetActivePresetIndex invokes getActivePresetIndex on the Binder endpoint and processes its reply.
 //
-// Example: call GetActivePresetIndex on the IBluetoothHapClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHapClientProxy) GetActivePresetIndex(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -878,9 +878,9 @@ func (p *BluetoothHapClientProxy) GetActivePresetIndex(
 	return _result, nil
 }
 
-// GetActivePresetInfo calls getActivePresetInfo on the remote Binder endpoint.
+// GetActivePresetInfo invokes getActivePresetInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetActivePresetInfo on the IBluetoothHapClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHapClientProxy) GetActivePresetInfo(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -987,9 +987,9 @@ func (p *BluetoothHapClientProxy) GetActivePresetInfo(
 	return _result, nil
 }
 
-// SelectPreset calls selectPreset on the remote Binder endpoint.
+// SelectPreset invokes selectPreset on the Binder endpoint without a service reply.
 //
-// Example: call SelectPreset on the IBluetoothHapClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothHapClientProxy) SelectPreset(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1071,9 +1071,9 @@ func (p *BluetoothHapClientProxy) SelectPreset(
 	return _err
 }
 
-// SelectPresetForGroup calls selectPresetForGroup on the remote Binder endpoint.
+// SelectPresetForGroup invokes selectPresetForGroup on the Binder endpoint without a service reply.
 //
-// Example: call SelectPresetForGroup on the IBluetoothHapClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothHapClientProxy) SelectPresetForGroup(
 	ctx context.Context,
 	groupId int32,
@@ -1149,9 +1149,9 @@ func (p *BluetoothHapClientProxy) SelectPresetForGroup(
 	return _err
 }
 
-// SwitchToNextPreset calls switchToNextPreset on the remote Binder endpoint.
+// SwitchToNextPreset invokes switchToNextPreset on the Binder endpoint without a service reply.
 //
-// Example: call SwitchToNextPreset on the IBluetoothHapClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothHapClientProxy) SwitchToNextPreset(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1229,9 +1229,9 @@ func (p *BluetoothHapClientProxy) SwitchToNextPreset(
 	return _err
 }
 
-// SwitchToNextPresetForGroup calls switchToNextPresetForGroup on the remote Binder endpoint.
+// SwitchToNextPresetForGroup invokes switchToNextPresetForGroup on the Binder endpoint without a service reply.
 //
-// Example: call SwitchToNextPresetForGroup on the IBluetoothHapClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothHapClientProxy) SwitchToNextPresetForGroup(
 	ctx context.Context,
 	groupId int32,
@@ -1303,9 +1303,9 @@ func (p *BluetoothHapClientProxy) SwitchToNextPresetForGroup(
 	return _err
 }
 
-// SwitchToPreviousPreset calls switchToPreviousPreset on the remote Binder endpoint.
+// SwitchToPreviousPreset invokes switchToPreviousPreset on the Binder endpoint without a service reply.
 //
-// Example: call SwitchToPreviousPreset on the IBluetoothHapClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothHapClientProxy) SwitchToPreviousPreset(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1383,9 +1383,9 @@ func (p *BluetoothHapClientProxy) SwitchToPreviousPreset(
 	return _err
 }
 
-// SwitchToPreviousPresetForGroup calls switchToPreviousPresetForGroup on the remote Binder endpoint.
+// SwitchToPreviousPresetForGroup invokes switchToPreviousPresetForGroup on the Binder endpoint without a service reply.
 //
-// Example: call SwitchToPreviousPresetForGroup on the IBluetoothHapClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothHapClientProxy) SwitchToPreviousPresetForGroup(
 	ctx context.Context,
 	groupId int32,
@@ -1457,9 +1457,9 @@ func (p *BluetoothHapClientProxy) SwitchToPreviousPresetForGroup(
 	return _err
 }
 
-// GetPresetInfo calls getPresetInfo on the remote Binder endpoint.
+// GetPresetInfo invokes getPresetInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetPresetInfo on the IBluetoothHapClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHapClientProxy) GetPresetInfo(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1570,9 +1570,9 @@ func (p *BluetoothHapClientProxy) GetPresetInfo(
 	return _result, nil
 }
 
-// GetAllPresetInfo calls getAllPresetInfo on the remote Binder endpoint.
+// GetAllPresetInfo invokes getAllPresetInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllPresetInfo on the IBluetoothHapClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHapClientProxy) GetAllPresetInfo(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1692,9 +1692,9 @@ func (p *BluetoothHapClientProxy) GetAllPresetInfo(
 	return _result, nil
 }
 
-// GetFeatures calls getFeatures on the remote Binder endpoint.
+// GetFeatures invokes getFeatures on the Binder endpoint and processes its reply.
 //
-// Example: call GetFeatures on the IBluetoothHapClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHapClientProxy) GetFeatures(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1796,9 +1796,9 @@ func (p *BluetoothHapClientProxy) GetFeatures(
 	return _result, nil
 }
 
-// SetPresetName calls setPresetName on the remote Binder endpoint.
+// SetPresetName invokes setPresetName on the Binder endpoint without a service reply.
 //
-// Example: call SetPresetName on the IBluetoothHapClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothHapClientProxy) SetPresetName(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1884,9 +1884,9 @@ func (p *BluetoothHapClientProxy) SetPresetName(
 	return _err
 }
 
-// SetPresetNameForGroup calls setPresetNameForGroup on the remote Binder endpoint.
+// SetPresetNameForGroup invokes setPresetNameForGroup on the Binder endpoint without a service reply.
 //
-// Example: call SetPresetNameForGroup on the IBluetoothHapClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothHapClientProxy) SetPresetNameForGroup(
 	ctx context.Context,
 	groupId int32,
@@ -1966,9 +1966,9 @@ func (p *BluetoothHapClientProxy) SetPresetNameForGroup(
 	return _err
 }
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterCallback on the IBluetoothHapClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothHapClientProxy) RegisterCallback(
 	ctx context.Context,
 	callback IBluetoothHapClientCallback,
@@ -2063,9 +2063,9 @@ func (p *BluetoothHapClientProxy) RegisterCallback(
 	return nil
 }
 
-// UnregisterCallback calls unregisterCallback on the remote Binder endpoint.
+// UnregisterCallback invokes unregisterCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterCallback on the IBluetoothHapClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothHapClientProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IBluetoothHapClientCallback,

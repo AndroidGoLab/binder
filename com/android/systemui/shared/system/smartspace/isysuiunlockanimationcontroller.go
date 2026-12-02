@@ -43,9 +43,9 @@ func (p *SysuiUnlockAnimationControllerProxy) AsBinder() binder.IBinder {
 
 var _ ISysuiUnlockAnimationController = (*SysuiUnlockAnimationControllerProxy)(nil)
 
-// SetLauncherUnlockController calls setLauncherUnlockController on the remote Binder endpoint.
+// SetLauncherUnlockController invokes setLauncherUnlockController on the Binder endpoint without a service reply.
 //
-// Example: call SetLauncherUnlockController on the ISysuiUnlockAnimationController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SysuiUnlockAnimationControllerProxy) SetLauncherUnlockController(
 	ctx context.Context,
 	activityClass string,
@@ -115,9 +115,9 @@ func (p *SysuiUnlockAnimationControllerProxy) SetLauncherUnlockController(
 	return _err
 }
 
-// OnLauncherSmartspaceStateUpdated calls onLauncherSmartspaceStateUpdated on the remote Binder endpoint.
+// OnLauncherSmartspaceStateUpdated invokes onLauncherSmartspaceStateUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnLauncherSmartspaceStateUpdated on the ISysuiUnlockAnimationController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SysuiUnlockAnimationControllerProxy) OnLauncherSmartspaceStateUpdated(
 	ctx context.Context,
 	state SmartspaceState,

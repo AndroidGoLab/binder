@@ -40,9 +40,9 @@ func (p *InvalidationCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IInvalidationCallback = (*InvalidationCallbackProxy)(nil)
 
-// OnCompleted calls onCompleted on the remote Binder endpoint.
+// OnCompleted invokes onCompleted on the Binder endpoint and processes its reply.
 //
-// Example: call OnCompleted on the IInvalidationCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InvalidationCallbackProxy) OnCompleted(
 	ctx context.Context,
 ) (_err error) {

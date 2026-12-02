@@ -55,9 +55,9 @@ func (p *RequestProcessorImplProxy) AsBinder() binder.IBinder {
 
 var _ IRequestProcessorImpl = (*RequestProcessorImplProxy)(nil)
 
-// SetImageProcessor calls setImageProcessor on the remote Binder endpoint.
+// SetImageProcessor invokes setImageProcessor on the Binder endpoint and processes its reply.
 //
-// Example: call SetImageProcessor on the IRequestProcessorImpl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RequestProcessorImplProxy) SetImageProcessor(
 	ctx context.Context,
 	outputConfigId OutputConfigId,
@@ -152,9 +152,9 @@ func (p *RequestProcessorImplProxy) SetImageProcessor(
 	return nil
 }
 
-// Submit calls submit on the remote Binder endpoint.
+// Submit invokes submit on the Binder endpoint and processes its reply.
 //
-// Example: call Submit on the IRequestProcessorImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RequestProcessorImplProxy) Submit(
 	ctx context.Context,
 	request Request,
@@ -254,9 +254,9 @@ func (p *RequestProcessorImplProxy) Submit(
 	return _result, nil
 }
 
-// SubmitBurst calls submitBurst on the remote Binder endpoint.
+// SubmitBurst invokes submitBurst on the Binder endpoint and processes its reply.
 //
-// Example: call SubmitBurst on the IRequestProcessorImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RequestProcessorImplProxy) SubmitBurst(
 	ctx context.Context,
 	requests []Request,
@@ -370,9 +370,9 @@ func (p *RequestProcessorImplProxy) SubmitBurst(
 	return _result, nil
 }
 
-// SetRepeating calls setRepeating on the remote Binder endpoint.
+// SetRepeating invokes setRepeating on the Binder endpoint and processes its reply.
 //
-// Example: call SetRepeating on the IRequestProcessorImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RequestProcessorImplProxy) SetRepeating(
 	ctx context.Context,
 	request Request,
@@ -472,9 +472,9 @@ func (p *RequestProcessorImplProxy) SetRepeating(
 	return _result, nil
 }
 
-// AbortCaptures calls abortCaptures on the remote Binder endpoint.
+// AbortCaptures invokes abortCaptures on the Binder endpoint and processes its reply.
 //
-// Example: call AbortCaptures on the IRequestProcessorImpl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RequestProcessorImplProxy) AbortCaptures(
 	ctx context.Context,
 ) (_err error) {
@@ -543,9 +543,9 @@ func (p *RequestProcessorImplProxy) AbortCaptures(
 	return nil
 }
 
-// StopRepeating calls stopRepeating on the remote Binder endpoint.
+// StopRepeating invokes stopRepeating on the Binder endpoint and processes its reply.
 //
-// Example: call StopRepeating on the IRequestProcessorImpl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RequestProcessorImplProxy) StopRepeating(
 	ctx context.Context,
 ) (_err error) {

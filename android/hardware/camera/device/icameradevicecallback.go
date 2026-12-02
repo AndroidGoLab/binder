@@ -49,9 +49,9 @@ func (p *CameraDeviceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ICameraDeviceCallback = (*CameraDeviceCallbackProxy)(nil)
 
-// Notify calls notify on the remote Binder endpoint.
+// Notify invokes notify on the Binder endpoint and processes its reply.
 //
-// Example: call Notify on the ICameraDeviceCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CameraDeviceCallbackProxy) Notify(
 	ctx context.Context,
 	msgs []NotifyMsg,
@@ -140,9 +140,9 @@ func (p *CameraDeviceCallbackProxy) Notify(
 	return nil
 }
 
-// ProcessCaptureResult calls processCaptureResult on the remote Binder endpoint.
+// ProcessCaptureResult invokes processCaptureResult on the Binder endpoint and processes its reply.
 //
-// Example: call ProcessCaptureResult on the ICameraDeviceCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CameraDeviceCallbackProxy) ProcessCaptureResult(
 	ctx context.Context,
 	results []CaptureResult,
@@ -231,9 +231,9 @@ func (p *CameraDeviceCallbackProxy) ProcessCaptureResult(
 	return nil
 }
 
-// RequestStreamBuffers calls requestStreamBuffers on the remote Binder endpoint.
+// RequestStreamBuffers invokes requestStreamBuffers on the Binder endpoint and processes its reply.
 //
-// Example: call RequestStreamBuffers on the ICameraDeviceCallback service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 	ctx context.Context,
 	bufReqs []BufferRequest,
@@ -380,9 +380,9 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 	return _result, _outBuffers, nil
 }
 
-// ReturnStreamBuffers calls returnStreamBuffers on the remote Binder endpoint.
+// ReturnStreamBuffers invokes returnStreamBuffers on the Binder endpoint and processes its reply.
 //
-// Example: call ReturnStreamBuffers on the ICameraDeviceCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CameraDeviceCallbackProxy) ReturnStreamBuffers(
 	ctx context.Context,
 	buffers []StreamBuffer,

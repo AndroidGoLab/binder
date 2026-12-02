@@ -260,9 +260,9 @@ func (p *AudioFlingerServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAudioFlingerService = (*AudioFlingerServiceProxy)(nil)
 
-// CreateTrack calls createTrack on the remote Binder endpoint.
+// CreateTrack invokes createTrack on the Binder endpoint and processes its reply.
 //
-// Example: call CreateTrack on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) CreateTrack(
 	ctx context.Context,
 	request CreateTrackRequest,
@@ -359,9 +359,9 @@ func (p *AudioFlingerServiceProxy) CreateTrack(
 	return _result, nil
 }
 
-// CreateRecord calls createRecord on the remote Binder endpoint.
+// CreateRecord invokes createRecord on the Binder endpoint and processes its reply.
 //
-// Example: call CreateRecord on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) CreateRecord(
 	ctx context.Context,
 	request CreateRecordRequest,
@@ -458,9 +458,9 @@ func (p *AudioFlingerServiceProxy) CreateRecord(
 	return _result, nil
 }
 
-// SampleRate calls sampleRate on the remote Binder endpoint.
+// SampleRate invokes sampleRate on the Binder endpoint and processes its reply.
 //
-// Example: call SampleRate on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) SampleRate(
 	ctx context.Context,
 	ioHandle int32,
@@ -538,9 +538,9 @@ func (p *AudioFlingerServiceProxy) SampleRate(
 	return _result, nil
 }
 
-// Format calls format on the remote Binder endpoint.
+// Format invokes format on the Binder endpoint and processes its reply.
 //
-// Example: call Format on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) Format(
 	ctx context.Context,
 	output int32,
@@ -623,9 +623,9 @@ func (p *AudioFlingerServiceProxy) Format(
 	return _result, nil
 }
 
-// FrameCount calls frameCount on the remote Binder endpoint.
+// FrameCount invokes frameCount on the Binder endpoint and processes its reply.
 //
-// Example: call FrameCount on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) FrameCount(
 	ctx context.Context,
 	ioHandle int32,
@@ -703,9 +703,9 @@ func (p *AudioFlingerServiceProxy) FrameCount(
 	return _result, nil
 }
 
-// Latency calls latency on the remote Binder endpoint.
+// Latency invokes latency on the Binder endpoint and processes its reply.
 //
-// Example: call Latency on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) Latency(
 	ctx context.Context,
 	output int32,
@@ -783,9 +783,9 @@ func (p *AudioFlingerServiceProxy) Latency(
 	return _result, nil
 }
 
-// SetMasterVolume calls setMasterVolume on the remote Binder endpoint.
+// SetMasterVolume invokes setMasterVolume on the Binder endpoint and processes its reply.
 //
-// Example: call SetMasterVolume on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) SetMasterVolume(
 	ctx context.Context,
 	value float32,
@@ -858,9 +858,9 @@ func (p *AudioFlingerServiceProxy) SetMasterVolume(
 	return nil
 }
 
-// SetMasterMute calls setMasterMute on the remote Binder endpoint.
+// SetMasterMute invokes setMasterMute on the Binder endpoint and processes its reply.
 //
-// Example: call SetMasterMute on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) SetMasterMute(
 	ctx context.Context,
 	muted bool,
@@ -933,9 +933,9 @@ func (p *AudioFlingerServiceProxy) SetMasterMute(
 	return nil
 }
 
-// MasterVolume calls masterVolume on the remote Binder endpoint.
+// MasterVolume invokes masterVolume on the Binder endpoint and processes its reply.
 //
-// Example: call MasterVolume on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) MasterVolume(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -1009,9 +1009,9 @@ func (p *AudioFlingerServiceProxy) MasterVolume(
 	return _result, nil
 }
 
-// MasterMute calls masterMute on the remote Binder endpoint.
+// MasterMute invokes masterMute on the Binder endpoint and processes its reply.
 //
-// Example: call MasterMute on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) MasterMute(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1085,9 +1085,9 @@ func (p *AudioFlingerServiceProxy) MasterMute(
 	return _result, nil
 }
 
-// SetMasterBalance calls setMasterBalance on the remote Binder endpoint.
+// SetMasterBalance invokes setMasterBalance on the Binder endpoint and processes its reply.
 //
-// Example: call SetMasterBalance on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) SetMasterBalance(
 	ctx context.Context,
 	balance float32,
@@ -1160,9 +1160,9 @@ func (p *AudioFlingerServiceProxy) SetMasterBalance(
 	return nil
 }
 
-// GetMasterBalance calls getMasterBalance on the remote Binder endpoint.
+// GetMasterBalance invokes getMasterBalance on the Binder endpoint and processes its reply.
 //
-// Example: call GetMasterBalance on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) GetMasterBalance(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -1236,9 +1236,9 @@ func (p *AudioFlingerServiceProxy) GetMasterBalance(
 	return _result, nil
 }
 
-// SetStreamVolume calls setStreamVolume on the remote Binder endpoint.
+// SetStreamVolume invokes setStreamVolume on the Binder endpoint and processes its reply.
 //
-// Example: call SetStreamVolume on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) SetStreamVolume(
 	ctx context.Context,
 	stream common.AudioStreamType,
@@ -1319,9 +1319,9 @@ func (p *AudioFlingerServiceProxy) SetStreamVolume(
 	return nil
 }
 
-// SetStreamMute calls setStreamMute on the remote Binder endpoint.
+// SetStreamMute invokes setStreamMute on the Binder endpoint and processes its reply.
 //
-// Example: call SetStreamMute on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) SetStreamMute(
 	ctx context.Context,
 	stream common.AudioStreamType,
@@ -1398,9 +1398,9 @@ func (p *AudioFlingerServiceProxy) SetStreamMute(
 	return nil
 }
 
-// StreamVolume calls streamVolume on the remote Binder endpoint.
+// StreamVolume invokes streamVolume on the Binder endpoint and processes its reply.
 //
-// Example: call StreamVolume on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) StreamVolume(
 	ctx context.Context,
 	stream common.AudioStreamType,
@@ -1482,9 +1482,9 @@ func (p *AudioFlingerServiceProxy) StreamVolume(
 	return _result, nil
 }
 
-// StreamMute calls streamMute on the remote Binder endpoint.
+// StreamMute invokes streamMute on the Binder endpoint and processes its reply.
 //
-// Example: call StreamMute on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) StreamMute(
 	ctx context.Context,
 	stream common.AudioStreamType,
@@ -1562,9 +1562,9 @@ func (p *AudioFlingerServiceProxy) StreamMute(
 	return _result, nil
 }
 
-// SetMode calls setMode on the remote Binder endpoint.
+// SetMode invokes setMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetMode on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) SetMode(
 	ctx context.Context,
 	mode common.AudioMode,
@@ -1637,9 +1637,9 @@ func (p *AudioFlingerServiceProxy) SetMode(
 	return nil
 }
 
-// SetMicMute calls setMicMute on the remote Binder endpoint.
+// SetMicMute invokes setMicMute on the Binder endpoint and processes its reply.
 //
-// Example: call SetMicMute on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) SetMicMute(
 	ctx context.Context,
 	state bool,
@@ -1712,9 +1712,9 @@ func (p *AudioFlingerServiceProxy) SetMicMute(
 	return nil
 }
 
-// GetMicMute calls getMicMute on the remote Binder endpoint.
+// GetMicMute invokes getMicMute on the Binder endpoint and processes its reply.
 //
-// Example: call GetMicMute on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) GetMicMute(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1788,9 +1788,9 @@ func (p *AudioFlingerServiceProxy) GetMicMute(
 	return _result, nil
 }
 
-// SetRecordSilenced calls setRecordSilenced on the remote Binder endpoint.
+// SetRecordSilenced invokes setRecordSilenced on the Binder endpoint and processes its reply.
 //
-// Example: call SetRecordSilenced on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) SetRecordSilenced(
 	ctx context.Context,
 	portId int32,
@@ -1867,9 +1867,9 @@ func (p *AudioFlingerServiceProxy) SetRecordSilenced(
 	return nil
 }
 
-// SetParameters calls setParameters on the remote Binder endpoint.
+// SetParameters invokes setParameters on the Binder endpoint and processes its reply.
 //
-// Example: call SetParameters on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) SetParameters(
 	ctx context.Context,
 	ioHandle int32,
@@ -1946,9 +1946,9 @@ func (p *AudioFlingerServiceProxy) SetParameters(
 	return nil
 }
 
-// GetParameters calls getParameters on the remote Binder endpoint.
+// GetParameters invokes getParameters on the Binder endpoint and processes its reply.
 //
-// Example: call GetParameters on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) GetParameters(
 	ctx context.Context,
 	ioHandle int32,
@@ -2030,9 +2030,9 @@ func (p *AudioFlingerServiceProxy) GetParameters(
 	return _result, nil
 }
 
-// RegisterClient calls registerClient on the remote Binder endpoint.
+// RegisterClient invokes registerClient on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterClient on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) RegisterClient(
 	ctx context.Context,
 	client IAudioFlingerClient,
@@ -2117,9 +2117,9 @@ func (p *AudioFlingerServiceProxy) RegisterClient(
 	return nil
 }
 
-// GetInputBufferSize calls getInputBufferSize on the remote Binder endpoint.
+// GetInputBufferSize invokes getInputBufferSize on the Binder endpoint and processes its reply.
 //
-// Example: call GetInputBufferSize on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) GetInputBufferSize(
 	ctx context.Context,
 	sampleRate int32,
@@ -2217,9 +2217,9 @@ func (p *AudioFlingerServiceProxy) GetInputBufferSize(
 	return _result, nil
 }
 
-// OpenOutput calls openOutput on the remote Binder endpoint.
+// OpenOutput invokes openOutput on the Binder endpoint and processes its reply.
 //
-// Example: call OpenOutput on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) OpenOutput(
 	ctx context.Context,
 	request OpenOutputRequest,
@@ -2308,9 +2308,9 @@ func (p *AudioFlingerServiceProxy) OpenOutput(
 	return _result, nil
 }
 
-// OpenDuplicateOutput calls openDuplicateOutput on the remote Binder endpoint.
+// OpenDuplicateOutput invokes openDuplicateOutput on the Binder endpoint and processes its reply.
 //
-// Example: call OpenDuplicateOutput on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) OpenDuplicateOutput(
 	ctx context.Context,
 	output1 int32,
@@ -2392,9 +2392,9 @@ func (p *AudioFlingerServiceProxy) OpenDuplicateOutput(
 	return _result, nil
 }
 
-// CloseOutput calls closeOutput on the remote Binder endpoint.
+// CloseOutput invokes closeOutput on the Binder endpoint and processes its reply.
 //
-// Example: call CloseOutput on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) CloseOutput(
 	ctx context.Context,
 	output int32,
@@ -2467,9 +2467,9 @@ func (p *AudioFlingerServiceProxy) CloseOutput(
 	return nil
 }
 
-// SuspendOutput calls suspendOutput on the remote Binder endpoint.
+// SuspendOutput invokes suspendOutput on the Binder endpoint and processes its reply.
 //
-// Example: call SuspendOutput on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) SuspendOutput(
 	ctx context.Context,
 	output int32,
@@ -2542,9 +2542,9 @@ func (p *AudioFlingerServiceProxy) SuspendOutput(
 	return nil
 }
 
-// RestoreOutput calls restoreOutput on the remote Binder endpoint.
+// RestoreOutput invokes restoreOutput on the Binder endpoint and processes its reply.
 //
-// Example: call RestoreOutput on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) RestoreOutput(
 	ctx context.Context,
 	output int32,
@@ -2617,9 +2617,9 @@ func (p *AudioFlingerServiceProxy) RestoreOutput(
 	return nil
 }
 
-// OpenInput calls openInput on the remote Binder endpoint.
+// OpenInput invokes openInput on the Binder endpoint and processes its reply.
 //
-// Example: call OpenInput on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) OpenInput(
 	ctx context.Context,
 	request OpenInputRequest,
@@ -2708,9 +2708,9 @@ func (p *AudioFlingerServiceProxy) OpenInput(
 	return _result, nil
 }
 
-// CloseInput calls closeInput on the remote Binder endpoint.
+// CloseInput invokes closeInput on the Binder endpoint and processes its reply.
 //
-// Example: call CloseInput on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) CloseInput(
 	ctx context.Context,
 	input int32,
@@ -2783,9 +2783,9 @@ func (p *AudioFlingerServiceProxy) CloseInput(
 	return nil
 }
 
-// SetVoiceVolume calls setVoiceVolume on the remote Binder endpoint.
+// SetVoiceVolume invokes setVoiceVolume on the Binder endpoint and processes its reply.
 //
-// Example: call SetVoiceVolume on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) SetVoiceVolume(
 	ctx context.Context,
 	volume float32,
@@ -2858,9 +2858,9 @@ func (p *AudioFlingerServiceProxy) SetVoiceVolume(
 	return nil
 }
 
-// GetRenderPosition calls getRenderPosition on the remote Binder endpoint.
+// GetRenderPosition invokes getRenderPosition on the Binder endpoint and processes its reply.
 //
-// Example: call GetRenderPosition on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) GetRenderPosition(
 	ctx context.Context,
 	output int32,
@@ -2943,9 +2943,9 @@ func (p *AudioFlingerServiceProxy) GetRenderPosition(
 	return _result, nil
 }
 
-// GetInputFramesLost calls getInputFramesLost on the remote Binder endpoint.
+// GetInputFramesLost invokes getInputFramesLost on the Binder endpoint and processes its reply.
 //
-// Example: call GetInputFramesLost on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) GetInputFramesLost(
 	ctx context.Context,
 	ioHandle int32,
@@ -3023,9 +3023,9 @@ func (p *AudioFlingerServiceProxy) GetInputFramesLost(
 	return _result, nil
 }
 
-// NewAudioUniqueId calls newAudioUniqueId on the remote Binder endpoint.
+// NewAudioUniqueId invokes newAudioUniqueId on the Binder endpoint and processes its reply.
 //
-// Example: call NewAudioUniqueId on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) NewAudioUniqueId(
 	ctx context.Context,
 	use AudioUniqueIdUse,
@@ -3103,9 +3103,9 @@ func (p *AudioFlingerServiceProxy) NewAudioUniqueId(
 	return _result, nil
 }
 
-// AcquireAudioSessionId calls acquireAudioSessionId on the remote Binder endpoint.
+// AcquireAudioSessionId invokes acquireAudioSessionId on the Binder endpoint and processes its reply.
 //
-// Example: call AcquireAudioSessionId on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) AcquireAudioSessionId(
 	ctx context.Context,
 	audioSession int32,
@@ -3186,9 +3186,9 @@ func (p *AudioFlingerServiceProxy) AcquireAudioSessionId(
 	return nil
 }
 
-// ReleaseAudioSessionId calls releaseAudioSessionId on the remote Binder endpoint.
+// ReleaseAudioSessionId invokes releaseAudioSessionId on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseAudioSessionId on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) ReleaseAudioSessionId(
 	ctx context.Context,
 	audioSession int32,
@@ -3265,9 +3265,9 @@ func (p *AudioFlingerServiceProxy) ReleaseAudioSessionId(
 	return nil
 }
 
-// QueryNumberEffects calls queryNumberEffects on the remote Binder endpoint.
+// QueryNumberEffects invokes queryNumberEffects on the Binder endpoint and processes its reply.
 //
-// Example: call QueryNumberEffects on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) QueryNumberEffects(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3341,9 +3341,9 @@ func (p *AudioFlingerServiceProxy) QueryNumberEffects(
 	return _result, nil
 }
 
-// QueryEffect calls queryEffect on the remote Binder endpoint.
+// QueryEffect invokes queryEffect on the Binder endpoint and processes its reply.
 //
-// Example: call QueryEffect on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) QueryEffect(
 	ctx context.Context,
 	index int32,
@@ -3426,9 +3426,9 @@ func (p *AudioFlingerServiceProxy) QueryEffect(
 	return _result, nil
 }
 
-// GetEffectDescriptor calls getEffectDescriptor on the remote Binder endpoint.
+// GetEffectDescriptor invokes getEffectDescriptor on the Binder endpoint and processes its reply.
 //
-// Example: call GetEffectDescriptor on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) GetEffectDescriptor(
 	ctx context.Context,
 	effectUUID common.AudioUuid,
@@ -3531,9 +3531,9 @@ func (p *AudioFlingerServiceProxy) GetEffectDescriptor(
 	return _result, nil
 }
 
-// CreateEffect calls createEffect on the remote Binder endpoint.
+// CreateEffect invokes createEffect on the Binder endpoint and processes its reply.
 //
-// Example: call CreateEffect on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) CreateEffect(
 	ctx context.Context,
 	request CreateEffectRequest,
@@ -3630,9 +3630,9 @@ func (p *AudioFlingerServiceProxy) CreateEffect(
 	return _result, nil
 }
 
-// MoveEffects calls moveEffects on the remote Binder endpoint.
+// MoveEffects invokes moveEffects on the Binder endpoint and processes its reply.
 //
-// Example: call MoveEffects on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) MoveEffects(
 	ctx context.Context,
 	session int32,
@@ -3713,9 +3713,9 @@ func (p *AudioFlingerServiceProxy) MoveEffects(
 	return nil
 }
 
-// SetEffectSuspended calls setEffectSuspended on the remote Binder endpoint.
+// SetEffectSuspended invokes setEffectSuspended on the Binder endpoint and processes its reply.
 //
-// Example: call SetEffectSuspended on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) SetEffectSuspended(
 	ctx context.Context,
 	effectId int32,
@@ -3796,9 +3796,9 @@ func (p *AudioFlingerServiceProxy) SetEffectSuspended(
 	return nil
 }
 
-// LoadHwModule calls loadHwModule on the remote Binder endpoint.
+// LoadHwModule invokes loadHwModule on the Binder endpoint and processes its reply.
 //
-// Example: call LoadHwModule on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) LoadHwModule(
 	ctx context.Context,
 	name string,
@@ -3876,9 +3876,9 @@ func (p *AudioFlingerServiceProxy) LoadHwModule(
 	return _result, nil
 }
 
-// GetPrimaryOutputSamplingRate calls getPrimaryOutputSamplingRate on the remote Binder endpoint.
+// GetPrimaryOutputSamplingRate invokes getPrimaryOutputSamplingRate on the Binder endpoint and processes its reply.
 //
-// Example: call GetPrimaryOutputSamplingRate on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) GetPrimaryOutputSamplingRate(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3952,9 +3952,9 @@ func (p *AudioFlingerServiceProxy) GetPrimaryOutputSamplingRate(
 	return _result, nil
 }
 
-// GetPrimaryOutputFrameCount calls getPrimaryOutputFrameCount on the remote Binder endpoint.
+// GetPrimaryOutputFrameCount invokes getPrimaryOutputFrameCount on the Binder endpoint and processes its reply.
 //
-// Example: call GetPrimaryOutputFrameCount on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) GetPrimaryOutputFrameCount(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -4028,9 +4028,9 @@ func (p *AudioFlingerServiceProxy) GetPrimaryOutputFrameCount(
 	return _result, nil
 }
 
-// SetLowRamDevice calls setLowRamDevice on the remote Binder endpoint.
+// SetLowRamDevice invokes setLowRamDevice on the Binder endpoint and processes its reply.
 //
-// Example: call SetLowRamDevice on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) SetLowRamDevice(
 	ctx context.Context,
 	isLowRamDevice bool,
@@ -4107,9 +4107,9 @@ func (p *AudioFlingerServiceProxy) SetLowRamDevice(
 	return nil
 }
 
-// GetAudioPort calls getAudioPort on the remote Binder endpoint.
+// GetAudioPort invokes getAudioPort on the Binder endpoint and processes its reply.
 //
-// Example: call GetAudioPort on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) GetAudioPort(
 	ctx context.Context,
 	port AudioPortFw,
@@ -4198,9 +4198,9 @@ func (p *AudioFlingerServiceProxy) GetAudioPort(
 	return _result, nil
 }
 
-// CreateAudioPatch calls createAudioPatch on the remote Binder endpoint.
+// CreateAudioPatch invokes createAudioPatch on the Binder endpoint and processes its reply.
 //
-// Example: call CreateAudioPatch on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) CreateAudioPatch(
 	ctx context.Context,
 	patch AudioPatchFw,
@@ -4284,9 +4284,9 @@ func (p *AudioFlingerServiceProxy) CreateAudioPatch(
 	return _result, nil
 }
 
-// ReleaseAudioPatch calls releaseAudioPatch on the remote Binder endpoint.
+// ReleaseAudioPatch invokes releaseAudioPatch on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseAudioPatch on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) ReleaseAudioPatch(
 	ctx context.Context,
 	handle int32,
@@ -4359,9 +4359,9 @@ func (p *AudioFlingerServiceProxy) ReleaseAudioPatch(
 	return nil
 }
 
-// ListAudioPatches calls listAudioPatches on the remote Binder endpoint.
+// ListAudioPatches invokes listAudioPatches on the Binder endpoint and processes its reply.
 //
-// Example: call ListAudioPatches on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) ListAudioPatches(
 	ctx context.Context,
 	maxCount int32,
@@ -4457,9 +4457,9 @@ func (p *AudioFlingerServiceProxy) ListAudioPatches(
 	return _result, nil
 }
 
-// SetAudioPortConfig calls setAudioPortConfig on the remote Binder endpoint.
+// SetAudioPortConfig invokes setAudioPortConfig on the Binder endpoint and processes its reply.
 //
-// Example: call SetAudioPortConfig on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) SetAudioPortConfig(
 	ctx context.Context,
 	config AudioPortConfigFw,
@@ -4538,9 +4538,9 @@ func (p *AudioFlingerServiceProxy) SetAudioPortConfig(
 	return nil
 }
 
-// GetAudioHwSyncForSession calls getAudioHwSyncForSession on the remote Binder endpoint.
+// GetAudioHwSyncForSession invokes getAudioHwSyncForSession on the Binder endpoint and processes its reply.
 //
-// Example: call GetAudioHwSyncForSession on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) GetAudioHwSyncForSession(
 	ctx context.Context,
 	sessionId int32,
@@ -4618,9 +4618,9 @@ func (p *AudioFlingerServiceProxy) GetAudioHwSyncForSession(
 	return _result, nil
 }
 
-// SystemReady calls systemReady on the remote Binder endpoint.
+// SystemReady invokes systemReady on the Binder endpoint without a service reply.
 //
-// Example: call SystemReady on the IAudioFlingerService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioFlingerServiceProxy) SystemReady(
 	ctx context.Context,
 ) (_err error) {
@@ -4678,9 +4678,9 @@ func (p *AudioFlingerServiceProxy) SystemReady(
 	return _err
 }
 
-// AudioPolicyReady calls audioPolicyReady on the remote Binder endpoint.
+// AudioPolicyReady invokes audioPolicyReady on the Binder endpoint without a service reply.
 //
-// Example: call AudioPolicyReady on the IAudioFlingerService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioFlingerServiceProxy) AudioPolicyReady(
 	ctx context.Context,
 ) (_err error) {
@@ -4738,9 +4738,9 @@ func (p *AudioFlingerServiceProxy) AudioPolicyReady(
 	return _err
 }
 
-// FrameCountHAL calls frameCountHAL on the remote Binder endpoint.
+// FrameCountHAL invokes frameCountHAL on the Binder endpoint and processes its reply.
 //
-// Example: call FrameCountHAL on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) FrameCountHAL(
 	ctx context.Context,
 	ioHandle int32,
@@ -4818,9 +4818,9 @@ func (p *AudioFlingerServiceProxy) FrameCountHAL(
 	return _result, nil
 }
 
-// GetMicrophones calls getMicrophones on the remote Binder endpoint.
+// GetMicrophones invokes getMicrophones on the Binder endpoint and processes its reply.
 //
-// Example: call GetMicrophones on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) GetMicrophones(
 	ctx context.Context,
 ) (_result []MicrophoneInfoFw, _err error) {
@@ -4912,9 +4912,9 @@ func (p *AudioFlingerServiceProxy) GetMicrophones(
 	return _result, nil
 }
 
-// SetAudioHalPids calls setAudioHalPids on the remote Binder endpoint.
+// SetAudioHalPids invokes setAudioHalPids on the Binder endpoint and processes its reply.
 //
-// Example: call SetAudioHalPids on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) SetAudioHalPids(
 	ctx context.Context,
 	pids []int32,
@@ -4997,9 +4997,9 @@ func (p *AudioFlingerServiceProxy) SetAudioHalPids(
 	return nil
 }
 
-// SetVibratorInfos calls setVibratorInfos on the remote Binder endpoint.
+// SetVibratorInfos invokes setVibratorInfos on the Binder endpoint and processes its reply.
 //
-// Example: call SetVibratorInfos on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) SetVibratorInfos(
 	ctx context.Context,
 	vibratorInfos []AudioVibratorInfo,
@@ -5088,9 +5088,9 @@ func (p *AudioFlingerServiceProxy) SetVibratorInfos(
 	return nil
 }
 
-// UpdateSecondaryOutputs calls updateSecondaryOutputs on the remote Binder endpoint.
+// UpdateSecondaryOutputs invokes updateSecondaryOutputs on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateSecondaryOutputs on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) UpdateSecondaryOutputs(
 	ctx context.Context,
 	trackSecondaryOutputInfos []TrackSecondaryOutputInfo,
@@ -5179,9 +5179,9 @@ func (p *AudioFlingerServiceProxy) UpdateSecondaryOutputs(
 	return nil
 }
 
-// GetMmapPolicyInfos calls getMmapPolicyInfos on the remote Binder endpoint.
+// GetMmapPolicyInfos invokes getMmapPolicyInfos on the Binder endpoint and processes its reply.
 //
-// Example: call GetMmapPolicyInfos on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) GetMmapPolicyInfos(
 	ctx context.Context,
 	policyType common.AudioMMapPolicyType,
@@ -5277,9 +5277,9 @@ func (p *AudioFlingerServiceProxy) GetMmapPolicyInfos(
 	return _result, nil
 }
 
-// GetAAudioMixerBurstCount calls getAAudioMixerBurstCount on the remote Binder endpoint.
+// GetAAudioMixerBurstCount invokes getAAudioMixerBurstCount on the Binder endpoint and processes its reply.
 //
-// Example: call GetAAudioMixerBurstCount on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) GetAAudioMixerBurstCount(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -5353,9 +5353,9 @@ func (p *AudioFlingerServiceProxy) GetAAudioMixerBurstCount(
 	return _result, nil
 }
 
-// GetAAudioHardwareBurstMinUsec calls getAAudioHardwareBurstMinUsec on the remote Binder endpoint.
+// GetAAudioHardwareBurstMinUsec invokes getAAudioHardwareBurstMinUsec on the Binder endpoint and processes its reply.
 //
-// Example: call GetAAudioHardwareBurstMinUsec on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) GetAAudioHardwareBurstMinUsec(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -5429,9 +5429,9 @@ func (p *AudioFlingerServiceProxy) GetAAudioHardwareBurstMinUsec(
 	return _result, nil
 }
 
-// SetDeviceConnectedState calls setDeviceConnectedState on the remote Binder endpoint.
+// SetDeviceConnectedState invokes setDeviceConnectedState on the Binder endpoint and processes its reply.
 //
-// Example: call SetDeviceConnectedState on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) SetDeviceConnectedState(
 	ctx context.Context,
 	devicePort AudioPortFw,
@@ -5514,9 +5514,9 @@ func (p *AudioFlingerServiceProxy) SetDeviceConnectedState(
 	return nil
 }
 
-// SetSimulateDeviceConnections calls setSimulateDeviceConnections on the remote Binder endpoint.
+// SetSimulateDeviceConnections invokes setSimulateDeviceConnections on the Binder endpoint and processes its reply.
 //
-// Example: call SetSimulateDeviceConnections on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) SetSimulateDeviceConnections(
 	ctx context.Context,
 	enabled bool,
@@ -5589,9 +5589,9 @@ func (p *AudioFlingerServiceProxy) SetSimulateDeviceConnections(
 	return nil
 }
 
-// SetRequestedLatencyMode calls setRequestedLatencyMode on the remote Binder endpoint.
+// SetRequestedLatencyMode invokes setRequestedLatencyMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetRequestedLatencyMode on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) SetRequestedLatencyMode(
 	ctx context.Context,
 	output int32,
@@ -5668,9 +5668,9 @@ func (p *AudioFlingerServiceProxy) SetRequestedLatencyMode(
 	return nil
 }
 
-// GetSupportedLatencyModes calls getSupportedLatencyModes on the remote Binder endpoint.
+// GetSupportedLatencyModes invokes getSupportedLatencyModes on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedLatencyModes on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) GetSupportedLatencyModes(
 	ctx context.Context,
 	output int32,
@@ -5762,9 +5762,9 @@ func (p *AudioFlingerServiceProxy) GetSupportedLatencyModes(
 	return _result, nil
 }
 
-// SupportsBluetoothVariableLatency calls supportsBluetoothVariableLatency on the remote Binder endpoint.
+// SupportsBluetoothVariableLatency invokes supportsBluetoothVariableLatency on the Binder endpoint and processes its reply.
 //
-// Example: call SupportsBluetoothVariableLatency on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) SupportsBluetoothVariableLatency(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5838,9 +5838,9 @@ func (p *AudioFlingerServiceProxy) SupportsBluetoothVariableLatency(
 	return _result, nil
 }
 
-// SetBluetoothVariableLatencyEnabled calls setBluetoothVariableLatencyEnabled on the remote Binder endpoint.
+// SetBluetoothVariableLatencyEnabled invokes setBluetoothVariableLatencyEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetBluetoothVariableLatencyEnabled on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) SetBluetoothVariableLatencyEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -5913,9 +5913,9 @@ func (p *AudioFlingerServiceProxy) SetBluetoothVariableLatencyEnabled(
 	return nil
 }
 
-// IsBluetoothVariableLatencyEnabled calls isBluetoothVariableLatencyEnabled on the remote Binder endpoint.
+// IsBluetoothVariableLatencyEnabled invokes isBluetoothVariableLatencyEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsBluetoothVariableLatencyEnabled on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) IsBluetoothVariableLatencyEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5989,9 +5989,9 @@ func (p *AudioFlingerServiceProxy) IsBluetoothVariableLatencyEnabled(
 	return _result, nil
 }
 
-// GetSoundDoseInterface calls getSoundDoseInterface on the remote Binder endpoint.
+// GetSoundDoseInterface invokes getSoundDoseInterface on the Binder endpoint and processes its reply.
 //
-// Example: call GetSoundDoseInterface on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) GetSoundDoseInterface(
 	ctx context.Context,
 	callback ISoundDoseCallback,
@@ -6084,9 +6084,9 @@ func (p *AudioFlingerServiceProxy) GetSoundDoseInterface(
 	return _result, nil
 }
 
-// InvalidateTracks calls invalidateTracks on the remote Binder endpoint.
+// InvalidateTracks invokes invalidateTracks on the Binder endpoint and processes its reply.
 //
-// Example: call InvalidateTracks on the IAudioFlingerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioFlingerServiceProxy) InvalidateTracks(
 	ctx context.Context,
 	portIds []int32,
@@ -6169,9 +6169,9 @@ func (p *AudioFlingerServiceProxy) InvalidateTracks(
 	return nil
 }
 
-// GetAudioPolicyConfig calls getAudioPolicyConfig on the remote Binder endpoint.
+// GetAudioPolicyConfig invokes getAudioPolicyConfig on the Binder endpoint and processes its reply.
 //
-// Example: call GetAudioPolicyConfig on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) GetAudioPolicyConfig(
 	ctx context.Context,
 ) (_result AudioPolicyConfig, _err error) {
@@ -6250,9 +6250,9 @@ func (p *AudioFlingerServiceProxy) GetAudioPolicyConfig(
 	return _result, nil
 }
 
-// GetAudioMixPort calls getAudioMixPort on the remote Binder endpoint.
+// GetAudioMixPort invokes getAudioMixPort on the Binder endpoint and processes its reply.
 //
-// Example: call GetAudioMixPort on the IAudioFlingerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioFlingerServiceProxy) GetAudioMixPort(
 	ctx context.Context,
 	devicePort AudioPortFw,

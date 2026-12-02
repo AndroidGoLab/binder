@@ -43,9 +43,9 @@ func (p *SearchManagerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISearchManagerCallback = (*SearchManagerCallbackProxy)(nil)
 
-// OnDismiss calls onDismiss on the remote Binder endpoint.
+// OnDismiss invokes onDismiss on the Binder endpoint without a service reply.
 //
-// Example: call OnDismiss on the ISearchManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SearchManagerCallbackProxy) OnDismiss(
 	ctx context.Context,
 ) (_err error) {
@@ -103,9 +103,9 @@ func (p *SearchManagerCallbackProxy) OnDismiss(
 	return _err
 }
 
-// OnCancel calls onCancel on the remote Binder endpoint.
+// OnCancel invokes onCancel on the Binder endpoint without a service reply.
 //
-// Example: call OnCancel on the ISearchManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SearchManagerCallbackProxy) OnCancel(
 	ctx context.Context,
 ) (_err error) {

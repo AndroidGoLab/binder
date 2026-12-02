@@ -43,9 +43,9 @@ func (p *GnssPowerIndicationProxy) AsBinder() binder.IBinder {
 
 var _ IGnssPowerIndication = (*GnssPowerIndicationProxy)(nil)
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetCallback on the IGnssPowerIndication service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssPowerIndicationProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssPowerIndicationCallback,
@@ -130,9 +130,9 @@ func (p *GnssPowerIndicationProxy) SetCallback(
 	return nil
 }
 
-// RequestGnssPowerStats calls requestGnssPowerStats on the remote Binder endpoint.
+// RequestGnssPowerStats invokes requestGnssPowerStats on the Binder endpoint without a service reply.
 //
-// Example: call RequestGnssPowerStats on the IGnssPowerIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GnssPowerIndicationProxy) RequestGnssPowerStats(
 	ctx context.Context,
 ) (_err error) {

@@ -87,9 +87,9 @@ func (p *OverviewProxyProxy) AsBinder() binder.IBinder {
 
 var _ IOverviewProxy = (*OverviewProxyProxy)(nil)
 
-// OnActiveNavBarRegionChanges calls onActiveNavBarRegionChanges on the remote Binder endpoint.
+// OnActiveNavBarRegionChanges invokes onActiveNavBarRegionChanges on the Binder endpoint without a service reply.
 //
-// Example: call OnActiveNavBarRegionChanges on the IOverviewProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OverviewProxyProxy) OnActiveNavBarRegionChanges(
 	ctx context.Context,
 	activeRegion graphics.Region,
@@ -157,9 +157,9 @@ func (p *OverviewProxyProxy) OnActiveNavBarRegionChanges(
 	return _err
 }
 
-// OnInitialize calls onInitialize on the remote Binder endpoint.
+// OnInitialize invokes onInitialize on the Binder endpoint without a service reply.
 //
-// Example: call OnInitialize on the IOverviewProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OverviewProxyProxy) OnInitialize(
 	ctx context.Context,
 	params os.Bundle,
@@ -227,9 +227,9 @@ func (p *OverviewProxyProxy) OnInitialize(
 	return _err
 }
 
-// OnOverviewToggle calls onOverviewToggle on the remote Binder endpoint.
+// OnOverviewToggle invokes onOverviewToggle on the Binder endpoint without a service reply.
 //
-// Example: call OnOverviewToggle on the IOverviewProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OverviewProxyProxy) OnOverviewToggle(
 	ctx context.Context,
 ) (_err error) {
@@ -287,9 +287,9 @@ func (p *OverviewProxyProxy) OnOverviewToggle(
 	return _err
 }
 
-// OnOverviewShown calls onOverviewShown on the remote Binder endpoint.
+// OnOverviewShown invokes onOverviewShown on the Binder endpoint without a service reply.
 //
-// Example: call OnOverviewShown on the IOverviewProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OverviewProxyProxy) OnOverviewShown(
 	ctx context.Context,
 	triggeredFromAltTab bool,
@@ -351,9 +351,9 @@ func (p *OverviewProxyProxy) OnOverviewShown(
 	return _err
 }
 
-// OnOverviewHidden calls onOverviewHidden on the remote Binder endpoint.
+// OnOverviewHidden invokes onOverviewHidden on the Binder endpoint without a service reply.
 //
-// Example: call OnOverviewHidden on the IOverviewProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OverviewProxyProxy) OnOverviewHidden(
 	ctx context.Context,
 	triggeredFromAltTab bool,
@@ -419,9 +419,9 @@ func (p *OverviewProxyProxy) OnOverviewHidden(
 	return _err
 }
 
-// OnAssistantAvailable calls onAssistantAvailable on the remote Binder endpoint.
+// OnAssistantAvailable invokes onAssistantAvailable on the Binder endpoint without a service reply.
 //
-// Example: call OnAssistantAvailable on the IOverviewProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OverviewProxyProxy) OnAssistantAvailable(
 	ctx context.Context,
 	available bool,
@@ -487,9 +487,9 @@ func (p *OverviewProxyProxy) OnAssistantAvailable(
 	return _err
 }
 
-// OnAssistantVisibilityChanged calls onAssistantVisibilityChanged on the remote Binder endpoint.
+// OnAssistantVisibilityChanged invokes onAssistantVisibilityChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnAssistantVisibilityChanged on the IOverviewProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OverviewProxyProxy) OnAssistantVisibilityChanged(
 	ctx context.Context,
 	visibility float32,
@@ -551,9 +551,9 @@ func (p *OverviewProxyProxy) OnAssistantVisibilityChanged(
 	return _err
 }
 
-// OnAssistantOverrideInvoked calls onAssistantOverrideInvoked on the remote Binder endpoint.
+// OnAssistantOverrideInvoked invokes onAssistantOverrideInvoked on the Binder endpoint without a service reply.
 //
-// Example: call OnAssistantOverrideInvoked on the IOverviewProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OverviewProxyProxy) OnAssistantOverrideInvoked(
 	ctx context.Context,
 	invocationType int32,
@@ -615,9 +615,9 @@ func (p *OverviewProxyProxy) OnAssistantOverrideInvoked(
 	return _err
 }
 
-// OnSystemUiStateChanged calls onSystemUiStateChanged on the remote Binder endpoint.
+// OnSystemUiStateChanged invokes onSystemUiStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSystemUiStateChanged on the IOverviewProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OverviewProxyProxy) OnSystemUiStateChanged(
 	ctx context.Context,
 	stateFlags int32,
@@ -679,9 +679,9 @@ func (p *OverviewProxyProxy) OnSystemUiStateChanged(
 	return _err
 }
 
-// OnRotationProposal calls onRotationProposal on the remote Binder endpoint.
+// OnRotationProposal invokes onRotationProposal on the Binder endpoint without a service reply.
 //
-// Example: call OnRotationProposal on the IOverviewProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OverviewProxyProxy) OnRotationProposal(
 	ctx context.Context,
 	rotation int32,
@@ -747,9 +747,9 @@ func (p *OverviewProxyProxy) OnRotationProposal(
 	return _err
 }
 
-// Disable calls disable on the remote Binder endpoint.
+// Disable invokes disable on the Binder endpoint without a service reply.
 //
-// Example: call Disable on the IOverviewProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OverviewProxyProxy) Disable(
 	ctx context.Context,
 	displayId int32,
@@ -823,9 +823,9 @@ func (p *OverviewProxyProxy) Disable(
 	return _err
 }
 
-// OnSystemBarAttributesChanged calls onSystemBarAttributesChanged on the remote Binder endpoint.
+// OnSystemBarAttributesChanged invokes onSystemBarAttributesChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSystemBarAttributesChanged on the IOverviewProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OverviewProxyProxy) OnSystemBarAttributesChanged(
 	ctx context.Context,
 	displayId int32,
@@ -891,9 +891,9 @@ func (p *OverviewProxyProxy) OnSystemBarAttributesChanged(
 	return _err
 }
 
-// OnNavButtonsDarkIntensityChanged calls onNavButtonsDarkIntensityChanged on the remote Binder endpoint.
+// OnNavButtonsDarkIntensityChanged invokes onNavButtonsDarkIntensityChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnNavButtonsDarkIntensityChanged on the IOverviewProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OverviewProxyProxy) OnNavButtonsDarkIntensityChanged(
 	ctx context.Context,
 	darkIntensity float32,
@@ -955,9 +955,9 @@ func (p *OverviewProxyProxy) OnNavButtonsDarkIntensityChanged(
 	return _err
 }
 
-// OnNavigationBarLumaSamplingEnabled calls onNavigationBarLumaSamplingEnabled on the remote Binder endpoint.
+// OnNavigationBarLumaSamplingEnabled invokes onNavigationBarLumaSamplingEnabled on the Binder endpoint without a service reply.
 //
-// Example: call OnNavigationBarLumaSamplingEnabled on the IOverviewProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OverviewProxyProxy) OnNavigationBarLumaSamplingEnabled(
 	ctx context.Context,
 	displayId int32,
@@ -1023,9 +1023,9 @@ func (p *OverviewProxyProxy) OnNavigationBarLumaSamplingEnabled(
 	return _err
 }
 
-// EnterStageSplitFromRunningApp calls enterStageSplitFromRunningApp on the remote Binder endpoint.
+// EnterStageSplitFromRunningApp invokes enterStageSplitFromRunningApp on the Binder endpoint without a service reply.
 //
-// Example: call EnterStageSplitFromRunningApp on the IOverviewProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OverviewProxyProxy) EnterStageSplitFromRunningApp(
 	ctx context.Context,
 	leftOrTop bool,
@@ -1087,9 +1087,9 @@ func (p *OverviewProxyProxy) EnterStageSplitFromRunningApp(
 	return _err
 }
 
-// OnTaskbarToggled calls onTaskbarToggled on the remote Binder endpoint.
+// OnTaskbarToggled invokes onTaskbarToggled on the Binder endpoint without a service reply.
 //
-// Example: call OnTaskbarToggled on the IOverviewProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OverviewProxyProxy) OnTaskbarToggled(
 	ctx context.Context,
 ) (_err error) {

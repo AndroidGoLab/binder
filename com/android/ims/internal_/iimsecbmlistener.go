@@ -43,9 +43,9 @@ func (p *ImsEcbmListenerProxy) AsBinder() binder.IBinder {
 
 var _ IImsEcbmListener = (*ImsEcbmListenerProxy)(nil)
 
-// EnteredECBM calls enteredECBM on the remote Binder endpoint.
+// EnteredECBM invokes enteredECBM on the Binder endpoint without a service reply.
 //
-// Example: call EnteredECBM on the IImsEcbmListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsEcbmListenerProxy) EnteredECBM(
 	ctx context.Context,
 ) (_err error) {
@@ -103,9 +103,9 @@ func (p *ImsEcbmListenerProxy) EnteredECBM(
 	return _err
 }
 
-// ExitedECBM calls exitedECBM on the remote Binder endpoint.
+// ExitedECBM invokes exitedECBM on the Binder endpoint without a service reply.
 //
-// Example: call ExitedECBM on the IImsEcbmListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsEcbmListenerProxy) ExitedECBM(
 	ctx context.Context,
 ) (_err error) {

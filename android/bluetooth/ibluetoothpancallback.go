@@ -43,9 +43,9 @@ func (p *BluetoothPanCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothPanCallback = (*BluetoothPanCallbackProxy)(nil)
 
-// OnAvailable calls onAvailable on the remote Binder endpoint.
+// OnAvailable invokes onAvailable on the Binder endpoint without a service reply.
 //
-// Example: call OnAvailable on the IBluetoothPanCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothPanCallbackProxy) OnAvailable(
 	ctx context.Context,
 	iface string,
@@ -107,9 +107,9 @@ func (p *BluetoothPanCallbackProxy) OnAvailable(
 	return _err
 }
 
-// OnUnavailable calls onUnavailable on the remote Binder endpoint.
+// OnUnavailable invokes onUnavailable on the Binder endpoint without a service reply.
 //
-// Example: call OnUnavailable on the IBluetoothPanCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothPanCallbackProxy) OnUnavailable(
 	ctx context.Context,
 ) (_err error) {

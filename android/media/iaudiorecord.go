@@ -55,9 +55,9 @@ func (p *AudioRecordProxy) AsBinder() binder.IBinder {
 
 var _ IAudioRecord = (*AudioRecordProxy)(nil)
 
-// Start calls start on the remote Binder endpoint.
+// Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: call Start on the IAudioRecord service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioRecordProxy) Start(
 	ctx context.Context,
 	event int32,
@@ -134,9 +134,9 @@ func (p *AudioRecordProxy) Start(
 	return nil
 }
 
-// Stop calls stop on the remote Binder endpoint.
+// Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: call Stop on the IAudioRecord service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioRecordProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -205,9 +205,9 @@ func (p *AudioRecordProxy) Stop(
 	return nil
 }
 
-// GetActiveMicrophones calls getActiveMicrophones on the remote Binder endpoint.
+// GetActiveMicrophones invokes getActiveMicrophones on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveMicrophones on the IAudioRecord service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AudioRecordProxy) GetActiveMicrophones(
 	ctx context.Context,
 	activeMicrophonesLen int,
@@ -328,9 +328,9 @@ func (p *AudioRecordProxy) GetActiveMicrophones(
 	return _outActiveMicrophones, nil
 }
 
-// SetPreferredMicrophoneDirection calls setPreferredMicrophoneDirection on the remote Binder endpoint.
+// SetPreferredMicrophoneDirection invokes setPreferredMicrophoneDirection on the Binder endpoint and processes its reply.
 //
-// Example: call SetPreferredMicrophoneDirection on the IAudioRecord service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioRecordProxy) SetPreferredMicrophoneDirection(
 	ctx context.Context,
 	direction int32,
@@ -403,9 +403,9 @@ func (p *AudioRecordProxy) SetPreferredMicrophoneDirection(
 	return nil
 }
 
-// SetPreferredMicrophoneFieldDimension calls setPreferredMicrophoneFieldDimension on the remote Binder endpoint.
+// SetPreferredMicrophoneFieldDimension invokes setPreferredMicrophoneFieldDimension on the Binder endpoint and processes its reply.
 //
-// Example: call SetPreferredMicrophoneFieldDimension on the IAudioRecord service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioRecordProxy) SetPreferredMicrophoneFieldDimension(
 	ctx context.Context,
 	zoom float32,
@@ -478,9 +478,9 @@ func (p *AudioRecordProxy) SetPreferredMicrophoneFieldDimension(
 	return nil
 }
 
-// ShareAudioHistory calls shareAudioHistory on the remote Binder endpoint.
+// ShareAudioHistory invokes shareAudioHistory on the Binder endpoint and processes its reply.
 //
-// Example: call ShareAudioHistory on the IAudioRecord service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioRecordProxy) ShareAudioHistory(
 	ctx context.Context,
 	sharedAudioPackageName string,

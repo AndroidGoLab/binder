@@ -40,9 +40,9 @@ func (p *UiModeManagerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IUiModeManagerCallback = (*UiModeManagerCallbackProxy)(nil)
 
-// NotifyContrastChanged calls notifyContrastChanged on the remote Binder endpoint.
+// NotifyContrastChanged invokes notifyContrastChanged on the Binder endpoint without a service reply.
 //
-// Example: call NotifyContrastChanged on the IUiModeManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UiModeManagerCallbackProxy) NotifyContrastChanged(
 	ctx context.Context,
 	contrast float32,

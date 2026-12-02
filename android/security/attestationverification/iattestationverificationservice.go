@@ -42,9 +42,9 @@ func (p *AttestationVerificationServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAttestationVerificationService = (*AttestationVerificationServiceProxy)(nil)
 
-// OnVerifyAttestation calls onVerifyAttestation on the remote Binder endpoint.
+// OnVerifyAttestation invokes onVerifyAttestation on the Binder endpoint without a service reply.
 //
-// Example: call OnVerifyAttestation on the IAttestationVerificationService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AttestationVerificationServiceProxy) OnVerifyAttestation(
 	ctx context.Context,
 	requirements os.Bundle,

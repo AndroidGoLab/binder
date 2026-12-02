@@ -56,9 +56,9 @@ func (p *SearchUiServiceProxy) AsBinder() binder.IBinder {
 
 var _ ISearchUiService = (*SearchUiServiceProxy)(nil)
 
-// OnCreateSearchSession calls onCreateSearchSession on the remote Binder endpoint.
+// OnCreateSearchSession invokes onCreateSearchSession on the Binder endpoint without a service reply.
 //
-// Example: call OnCreateSearchSession on the ISearchUiService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SearchUiServiceProxy) OnCreateSearchSession(
 	ctx context.Context,
 	context_ appSearch.SearchContext,
@@ -136,9 +136,9 @@ func (p *SearchUiServiceProxy) OnCreateSearchSession(
 	return _err
 }
 
-// OnQuery calls onQuery on the remote Binder endpoint.
+// OnQuery invokes onQuery on the Binder endpoint without a service reply.
 //
-// Example: call OnQuery on the ISearchUiService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SearchUiServiceProxy) OnQuery(
 	ctx context.Context,
 	sessionId appSearch.SearchSessionId,
@@ -224,9 +224,9 @@ func (p *SearchUiServiceProxy) OnQuery(
 	return _err
 }
 
-// OnNotifyEvent calls onNotifyEvent on the remote Binder endpoint.
+// OnNotifyEvent invokes onNotifyEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnNotifyEvent on the ISearchUiService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SearchUiServiceProxy) OnNotifyEvent(
 	ctx context.Context,
 	sessionId appSearch.SearchSessionId,
@@ -314,9 +314,9 @@ func (p *SearchUiServiceProxy) OnNotifyEvent(
 	return _err
 }
 
-// OnRegisterEmptyQueryResultUpdateCallback calls onRegisterEmptyQueryResultUpdateCallback on the remote Binder endpoint.
+// OnRegisterEmptyQueryResultUpdateCallback invokes onRegisterEmptyQueryResultUpdateCallback on the Binder endpoint without a service reply.
 //
-// Example: call OnRegisterEmptyQueryResultUpdateCallback on the ISearchUiService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SearchUiServiceProxy) OnRegisterEmptyQueryResultUpdateCallback(
 	ctx context.Context,
 	sessionId appSearch.SearchSessionId,
@@ -392,9 +392,9 @@ func (p *SearchUiServiceProxy) OnRegisterEmptyQueryResultUpdateCallback(
 	return _err
 }
 
-// OnUnregisterEmptyQueryResultUpdateCallback calls onUnregisterEmptyQueryResultUpdateCallback on the remote Binder endpoint.
+// OnUnregisterEmptyQueryResultUpdateCallback invokes onUnregisterEmptyQueryResultUpdateCallback on the Binder endpoint without a service reply.
 //
-// Example: call OnUnregisterEmptyQueryResultUpdateCallback on the ISearchUiService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SearchUiServiceProxy) OnUnregisterEmptyQueryResultUpdateCallback(
 	ctx context.Context,
 	sessionId appSearch.SearchSessionId,
@@ -470,9 +470,9 @@ func (p *SearchUiServiceProxy) OnUnregisterEmptyQueryResultUpdateCallback(
 	return _err
 }
 
-// OnDestroy calls onDestroy on the remote Binder endpoint.
+// OnDestroy invokes onDestroy on the Binder endpoint without a service reply.
 //
-// Example: call OnDestroy on the ISearchUiService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SearchUiServiceProxy) OnDestroy(
 	ctx context.Context,
 	sessionId appSearch.SearchSessionId,

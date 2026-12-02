@@ -43,9 +43,9 @@ func (p *DspHotwordDetectionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IDspHotwordDetectionCallback = (*DspHotwordDetectionCallbackProxy)(nil)
 
-// OnDetected calls onDetected on the remote Binder endpoint.
+// OnDetected invokes onDetected on the Binder endpoint without a service reply.
 //
-// Example: call OnDetected on the IDspHotwordDetectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DspHotwordDetectionCallbackProxy) OnDetected(
 	ctx context.Context,
 	hotwordDetectedResult HotwordDetectedResult,
@@ -113,9 +113,9 @@ func (p *DspHotwordDetectionCallbackProxy) OnDetected(
 	return _err
 }
 
-// OnRejected calls onRejected on the remote Binder endpoint.
+// OnRejected invokes onRejected on the Binder endpoint without a service reply.
 //
-// Example: call OnRejected on the IDspHotwordDetectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DspHotwordDetectionCallbackProxy) OnRejected(
 	ctx context.Context,
 	result HotwordRejectedResult,

@@ -41,9 +41,9 @@ func (p *TransactionReadyCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITransactionReadyCallback = (*TransactionReadyCallbackProxy)(nil)
 
-// OnTransactionReady calls onTransactionReady on the remote Binder endpoint.
+// OnTransactionReady invokes onTransactionReady on the Binder endpoint and processes its reply.
 //
-// Example: call OnTransactionReady on the ITransactionReadyCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TransactionReadyCallbackProxy) OnTransactionReady(
 	ctx context.Context,
 	t *types.SurfaceControlTransaction,

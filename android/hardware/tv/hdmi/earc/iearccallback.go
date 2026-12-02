@@ -43,9 +43,9 @@ func (p *EArcCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IEArcCallback = (*EArcCallbackProxy)(nil)
 
-// OnStateChange calls onStateChange on the remote Binder endpoint.
+// OnStateChange invokes onStateChange on the Binder endpoint without a service reply.
 //
-// Example: call OnStateChange on the IEArcCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EArcCallbackProxy) OnStateChange(
 	ctx context.Context,
 	status IEArcStatus,
@@ -111,9 +111,9 @@ func (p *EArcCallbackProxy) OnStateChange(
 	return _err
 }
 
-// OnCapabilitiesReported calls onCapabilitiesReported on the remote Binder endpoint.
+// OnCapabilitiesReported invokes onCapabilitiesReported on the Binder endpoint without a service reply.
 //
-// Example: call OnCapabilitiesReported on the IEArcCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EArcCallbackProxy) OnCapabilitiesReported(
 	ctx context.Context,
 	rawCapabilities []byte,

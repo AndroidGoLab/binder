@@ -40,9 +40,9 @@ func (p *TextToSpeechManagerProxy) AsBinder() binder.IBinder {
 
 var _ ITextToSpeechManager = (*TextToSpeechManagerProxy)(nil)
 
-// CreateSession calls createSession on the remote Binder endpoint.
+// CreateSession invokes createSession on the Binder endpoint without a service reply.
 //
-// Example: call CreateSession on the ITextToSpeechManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextToSpeechManagerProxy) CreateSession(
 	ctx context.Context,
 	engine string,

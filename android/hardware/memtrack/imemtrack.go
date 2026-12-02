@@ -43,9 +43,9 @@ func (p *MemtrackProxy) AsBinder() binder.IBinder {
 
 var _ IMemtrack = (*MemtrackProxy)(nil)
 
-// GetMemory calls getMemory on the remote Binder endpoint.
+// GetMemory invokes getMemory on the Binder endpoint and processes its reply.
 //
-// Example: call GetMemory on the IMemtrack service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MemtrackProxy) GetMemory(
 	ctx context.Context,
 	pid int32,
@@ -145,9 +145,9 @@ func (p *MemtrackProxy) GetMemory(
 	return _result, nil
 }
 
-// GetGpuDeviceInfo calls getGpuDeviceInfo on the remote Binder endpoint.
+// GetGpuDeviceInfo invokes getGpuDeviceInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetGpuDeviceInfo on the IMemtrack service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MemtrackProxy) GetGpuDeviceInfo(
 	ctx context.Context,
 ) (_result []DeviceInfo, _err error) {

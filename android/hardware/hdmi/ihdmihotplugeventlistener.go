@@ -40,9 +40,9 @@ func (p *HdmiHotplugEventListenerProxy) AsBinder() binder.IBinder {
 
 var _ IHdmiHotplugEventListener = (*HdmiHotplugEventListenerProxy)(nil)
 
-// OnReceived calls onReceived on the remote Binder endpoint.
+// OnReceived invokes onReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnReceived on the IHdmiHotplugEventListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HdmiHotplugEventListenerProxy) OnReceived(
 	ctx context.Context,
 	event HdmiHotplugEvent,

@@ -40,9 +40,9 @@ func (p *DevicesForAttributesCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IDevicesForAttributesCallback = (*DevicesForAttributesCallbackProxy)(nil)
 
-// OnDevicesForAttributesChanged calls onDevicesForAttributesChanged on the remote Binder endpoint.
+// OnDevicesForAttributesChanged invokes onDevicesForAttributesChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnDevicesForAttributesChanged on the IDevicesForAttributesCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DevicesForAttributesCallbackProxy) OnDevicesForAttributesChanged(
 	ctx context.Context,
 	attributes AudioAttributes,

@@ -40,9 +40,9 @@ func (p *TaskFragmentOrganizerProxy) AsBinder() binder.IBinder {
 
 var _ ITaskFragmentOrganizer = (*TaskFragmentOrganizerProxy)(nil)
 
-// OnTransactionReady calls onTransactionReady on the remote Binder endpoint.
+// OnTransactionReady invokes onTransactionReady on the Binder endpoint without a service reply.
 //
-// Example: call OnTransactionReady on the ITaskFragmentOrganizer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskFragmentOrganizerProxy) OnTransactionReady(
 	ctx context.Context,
 	transaction TaskFragmentTransaction,

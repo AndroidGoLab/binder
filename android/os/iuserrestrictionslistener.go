@@ -40,9 +40,9 @@ func (p *UserRestrictionsListenerProxy) AsBinder() binder.IBinder {
 
 var _ IUserRestrictionsListener = (*UserRestrictionsListenerProxy)(nil)
 
-// OnUserRestrictionsChanged calls onUserRestrictionsChanged on the remote Binder endpoint.
+// OnUserRestrictionsChanged invokes onUserRestrictionsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnUserRestrictionsChanged on the IUserRestrictionsListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UserRestrictionsListenerProxy) OnUserRestrictionsChanged(
 	ctx context.Context,
 	newRestrictions Bundle,

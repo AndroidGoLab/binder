@@ -69,9 +69,9 @@ func (p *IdentityCredentialStoreProxy) AsBinder() binder.IBinder {
 
 var _ IIdentityCredentialStore = (*IdentityCredentialStoreProxy)(nil)
 
-// GetHardwareInformation calls getHardwareInformation on the remote Binder endpoint.
+// GetHardwareInformation invokes getHardwareInformation on the Binder endpoint and processes its reply.
 //
-// Example: call GetHardwareInformation on the IIdentityCredentialStore service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IdentityCredentialStoreProxy) GetHardwareInformation(
 	ctx context.Context,
 ) (_result HardwareInformation, _err error) {
@@ -150,9 +150,9 @@ func (p *IdentityCredentialStoreProxy) GetHardwareInformation(
 	return _result, nil
 }
 
-// CreateCredential calls createCredential on the remote Binder endpoint.
+// CreateCredential invokes createCredential on the Binder endpoint and processes its reply.
 //
-// Example: call CreateCredential on the IIdentityCredentialStore service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IdentityCredentialStoreProxy) CreateCredential(
 	ctx context.Context,
 	docType string,
@@ -245,9 +245,9 @@ func (p *IdentityCredentialStoreProxy) CreateCredential(
 	return _result, nil
 }
 
-// GetCredential calls getCredential on the remote Binder endpoint.
+// GetCredential invokes getCredential on the Binder endpoint and processes its reply.
 //
-// Example: call GetCredential on the IIdentityCredentialStore service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IdentityCredentialStoreProxy) GetCredential(
 	ctx context.Context,
 	cipherSuite CipherSuite,
@@ -348,9 +348,9 @@ func (p *IdentityCredentialStoreProxy) GetCredential(
 	return _result, nil
 }
 
-// CreatePresentationSession calls createPresentationSession on the remote Binder endpoint.
+// CreatePresentationSession invokes createPresentationSession on the Binder endpoint and processes its reply.
 //
-// Example: call CreatePresentationSession on the IIdentityCredentialStore service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IdentityCredentialStoreProxy) CreatePresentationSession(
 	ctx context.Context,
 	cipherSuite CipherSuite,
@@ -439,9 +439,9 @@ func (p *IdentityCredentialStoreProxy) CreatePresentationSession(
 	return _result, nil
 }
 
-// GetRemotelyProvisionedComponent calls getRemotelyProvisionedComponent on the remote Binder endpoint.
+// GetRemotelyProvisionedComponent invokes getRemotelyProvisionedComponent on the Binder endpoint and processes its reply.
 //
-// Example: call GetRemotelyProvisionedComponent on the IIdentityCredentialStore service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IdentityCredentialStoreProxy) GetRemotelyProvisionedComponent(
 	ctx context.Context,
 ) (_result keymint.IRemotelyProvisionedComponent, _err error) {

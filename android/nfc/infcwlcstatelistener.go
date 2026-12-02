@@ -40,9 +40,9 @@ func (p *NfcWlcStateListenerProxy) AsBinder() binder.IBinder {
 
 var _ INfcWlcStateListener = (*NfcWlcStateListenerProxy)(nil)
 
-// OnWlcStateChanged calls onWlcStateChanged on the remote Binder endpoint.
+// OnWlcStateChanged invokes onWlcStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnWlcStateChanged on the INfcWlcStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NfcWlcStateListenerProxy) OnWlcStateChanged(
 	ctx context.Context,
 	wlcListenerDeviceInfo WlcListenerDeviceInfo,

@@ -46,9 +46,9 @@ func (p *CarPowerPolicySystemNotificationProxy) AsBinder() binder.IBinder {
 
 var _ ICarPowerPolicySystemNotification = (*CarPowerPolicySystemNotificationProxy)(nil)
 
-// NotifyCarServiceReady calls notifyCarServiceReady on the remote Binder endpoint.
+// NotifyCarServiceReady invokes notifyCarServiceReady on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyCarServiceReady on the ICarPowerPolicySystemNotification service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CarPowerPolicySystemNotificationProxy) NotifyCarServiceReady(
 	ctx context.Context,
 ) (_result PolicyState, _err error) {
@@ -127,9 +127,9 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyCarServiceReady(
 	return _result, nil
 }
 
-// NotifyPowerPolicyChange calls notifyPowerPolicyChange on the remote Binder endpoint.
+// NotifyPowerPolicyChange invokes notifyPowerPolicyChange on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyPowerPolicyChange on the ICarPowerPolicySystemNotification service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyChange(
 	ctx context.Context,
 	policyId string,
@@ -206,9 +206,9 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyChange(
 	return nil
 }
 
-// NotifyPowerPolicyDefinition calls notifyPowerPolicyDefinition on the remote Binder endpoint.
+// NotifyPowerPolicyDefinition invokes notifyPowerPolicyDefinition on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyPowerPolicyDefinition on the ICarPowerPolicySystemNotification service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyDefinition(
 	ctx context.Context,
 	policyId string,

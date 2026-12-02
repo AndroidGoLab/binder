@@ -50,9 +50,9 @@ func (p *SipDelegateProxy) AsBinder() binder.IBinder {
 
 var _ ISipDelegate = (*SipDelegateProxy)(nil)
 
-// SendMessage calls sendMessage on the remote Binder endpoint.
+// SendMessage invokes sendMessage on the Binder endpoint without a service reply.
 //
-// Example: call SendMessage on the ISipDelegate service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SipDelegateProxy) SendMessage(
 	ctx context.Context,
 	sipMessage ims.SipMessage,
@@ -124,9 +124,9 @@ func (p *SipDelegateProxy) SendMessage(
 	return _err
 }
 
-// NotifyMessageReceived calls notifyMessageReceived on the remote Binder endpoint.
+// NotifyMessageReceived invokes notifyMessageReceived on the Binder endpoint without a service reply.
 //
-// Example: call NotifyMessageReceived on the ISipDelegate service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SipDelegateProxy) NotifyMessageReceived(
 	ctx context.Context,
 	viaTransactionId string,
@@ -188,9 +188,9 @@ func (p *SipDelegateProxy) NotifyMessageReceived(
 	return _err
 }
 
-// NotifyMessageReceiveError calls notifyMessageReceiveError on the remote Binder endpoint.
+// NotifyMessageReceiveError invokes notifyMessageReceiveError on the Binder endpoint without a service reply.
 //
-// Example: call NotifyMessageReceiveError on the ISipDelegate service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SipDelegateProxy) NotifyMessageReceiveError(
 	ctx context.Context,
 	viaTransactionId string,
@@ -256,9 +256,9 @@ func (p *SipDelegateProxy) NotifyMessageReceiveError(
 	return _err
 }
 
-// CleanupSession calls cleanupSession on the remote Binder endpoint.
+// CleanupSession invokes cleanupSession on the Binder endpoint without a service reply.
 //
-// Example: call CleanupSession on the ISipDelegate service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SipDelegateProxy) CleanupSession(
 	ctx context.Context,
 	callId string,

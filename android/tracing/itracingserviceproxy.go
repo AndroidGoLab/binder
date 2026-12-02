@@ -43,9 +43,9 @@ func (p *TracingServiceProxyProxy) AsBinder() binder.IBinder {
 
 var _ ITracingServiceProxy = (*TracingServiceProxyProxy)(nil)
 
-// NotifyTraceSessionEnded calls notifyTraceSessionEnded on the remote Binder endpoint.
+// NotifyTraceSessionEnded invokes notifyTraceSessionEnded on the Binder endpoint without a service reply.
 //
-// Example: call NotifyTraceSessionEnded on the ITracingServiceProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TracingServiceProxyProxy) NotifyTraceSessionEnded(
 	ctx context.Context,
 	sessionStolen bool,
@@ -107,9 +107,9 @@ func (p *TracingServiceProxyProxy) NotifyTraceSessionEnded(
 	return _err
 }
 
-// ReportTrace calls reportTrace on the remote Binder endpoint.
+// ReportTrace invokes reportTrace on the Binder endpoint without a service reply.
 //
-// Example: call ReportTrace on the ITracingServiceProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TracingServiceProxyProxy) ReportTrace(
 	ctx context.Context,
 	params TraceReportParams,

@@ -43,9 +43,9 @@ func (p *AudioFocusDispatcherProxy) AsBinder() binder.IBinder {
 
 var _ IAudioFocusDispatcher = (*AudioFocusDispatcherProxy)(nil)
 
-// DispatchAudioFocusChange calls dispatchAudioFocusChange on the remote Binder endpoint.
+// DispatchAudioFocusChange invokes dispatchAudioFocusChange on the Binder endpoint without a service reply.
 //
-// Example: call DispatchAudioFocusChange on the IAudioFocusDispatcher service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioFocusDispatcherProxy) DispatchAudioFocusChange(
 	ctx context.Context,
 	focusChange int32,
@@ -111,9 +111,9 @@ func (p *AudioFocusDispatcherProxy) DispatchAudioFocusChange(
 	return _err
 }
 
-// DispatchFocusResultFromExtPolicy calls dispatchFocusResultFromExtPolicy on the remote Binder endpoint.
+// DispatchFocusResultFromExtPolicy invokes dispatchFocusResultFromExtPolicy on the Binder endpoint without a service reply.
 //
-// Example: call DispatchFocusResultFromExtPolicy on the IAudioFocusDispatcher service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioFocusDispatcherProxy) DispatchFocusResultFromExtPolicy(
 	ctx context.Context,
 	requestResult int32,

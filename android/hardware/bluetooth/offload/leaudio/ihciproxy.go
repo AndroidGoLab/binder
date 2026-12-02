@@ -43,9 +43,9 @@ func (p *HciProxyProxy) AsBinder() binder.IBinder {
 
 var _ IHciProxy = (*HciProxyProxy)(nil)
 
-// RegisterCallbacks calls registerCallbacks on the remote Binder endpoint.
+// RegisterCallbacks invokes registerCallbacks on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterCallbacks on the IHciProxy service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HciProxyProxy) RegisterCallbacks(
 	ctx context.Context,
 	callbacks IHciProxyCallbacks,
@@ -130,9 +130,9 @@ func (p *HciProxyProxy) RegisterCallbacks(
 	return nil
 }
 
-// SendPacket calls sendPacket on the remote Binder endpoint.
+// SendPacket invokes sendPacket on the Binder endpoint without a service reply.
 //
-// Example: call SendPacket on the IHciProxy service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HciProxyProxy) SendPacket(
 	ctx context.Context,
 	handle int32,

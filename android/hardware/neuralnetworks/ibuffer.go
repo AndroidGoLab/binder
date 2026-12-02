@@ -43,9 +43,9 @@ func (p *BufferProxy) AsBinder() binder.IBinder {
 
 var _ IBuffer = (*BufferProxy)(nil)
 
-// CopyFrom calls copyFrom on the remote Binder endpoint.
+// CopyFrom invokes copyFrom on the Binder endpoint and processes its reply.
 //
-// Example: call CopyFrom on the IBuffer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BufferProxy) CopyFrom(
 	ctx context.Context,
 	src Memory,
@@ -138,9 +138,9 @@ func (p *BufferProxy) CopyFrom(
 	return nil
 }
 
-// CopyTo calls copyTo on the remote Binder endpoint.
+// CopyTo invokes copyTo on the Binder endpoint and processes its reply.
 //
-// Example: call CopyTo on the IBuffer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BufferProxy) CopyTo(
 	ctx context.Context,
 	dst Memory,

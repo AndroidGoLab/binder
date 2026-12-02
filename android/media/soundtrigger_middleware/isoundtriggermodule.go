@@ -68,9 +68,9 @@ func (p *SoundTriggerModuleProxy) AsBinder() binder.IBinder {
 
 var _ ISoundTriggerModule = (*SoundTriggerModuleProxy)(nil)
 
-// LoadModel calls loadModel on the remote Binder endpoint.
+// LoadModel invokes loadModel on the Binder endpoint and processes its reply.
 //
-// Example: call LoadModel on the ISoundTriggerModule service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SoundTriggerModuleProxy) LoadModel(
 	ctx context.Context,
 	model soundtrigger.SoundModel,
@@ -154,9 +154,9 @@ func (p *SoundTriggerModuleProxy) LoadModel(
 	return _result, nil
 }
 
-// LoadPhraseModel calls loadPhraseModel on the remote Binder endpoint.
+// LoadPhraseModel invokes loadPhraseModel on the Binder endpoint and processes its reply.
 //
-// Example: call LoadPhraseModel on the ISoundTriggerModule service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SoundTriggerModuleProxy) LoadPhraseModel(
 	ctx context.Context,
 	model soundtrigger.PhraseSoundModel,
@@ -240,9 +240,9 @@ func (p *SoundTriggerModuleProxy) LoadPhraseModel(
 	return _result, nil
 }
 
-// UnloadModel calls unloadModel on the remote Binder endpoint.
+// UnloadModel invokes unloadModel on the Binder endpoint and processes its reply.
 //
-// Example: call UnloadModel on the ISoundTriggerModule service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SoundTriggerModuleProxy) UnloadModel(
 	ctx context.Context,
 	modelHandle int32,
@@ -315,9 +315,9 @@ func (p *SoundTriggerModuleProxy) UnloadModel(
 	return nil
 }
 
-// StartRecognition calls startRecognition on the remote Binder endpoint.
+// StartRecognition invokes startRecognition on the Binder endpoint and processes its reply.
 //
-// Example: call StartRecognition on the ISoundTriggerModule service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SoundTriggerModuleProxy) StartRecognition(
 	ctx context.Context,
 	modelHandle int32,
@@ -414,9 +414,9 @@ func (p *SoundTriggerModuleProxy) StartRecognition(
 	return _result, nil
 }
 
-// StopRecognition calls stopRecognition on the remote Binder endpoint.
+// StopRecognition invokes stopRecognition on the Binder endpoint and processes its reply.
 //
-// Example: call StopRecognition on the ISoundTriggerModule service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SoundTriggerModuleProxy) StopRecognition(
 	ctx context.Context,
 	modelHandle int32,
@@ -489,9 +489,9 @@ func (p *SoundTriggerModuleProxy) StopRecognition(
 	return nil
 }
 
-// ForceRecognitionEvent calls forceRecognitionEvent on the remote Binder endpoint.
+// ForceRecognitionEvent invokes forceRecognitionEvent on the Binder endpoint and processes its reply.
 //
-// Example: call ForceRecognitionEvent on the ISoundTriggerModule service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SoundTriggerModuleProxy) ForceRecognitionEvent(
 	ctx context.Context,
 	modelHandle int32,
@@ -564,9 +564,9 @@ func (p *SoundTriggerModuleProxy) ForceRecognitionEvent(
 	return nil
 }
 
-// SetModelParameter calls setModelParameter on the remote Binder endpoint.
+// SetModelParameter invokes setModelParameter on the Binder endpoint and processes its reply.
 //
-// Example: call SetModelParameter on the ISoundTriggerModule service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SoundTriggerModuleProxy) SetModelParameter(
 	ctx context.Context,
 	modelHandle int32,
@@ -647,9 +647,9 @@ func (p *SoundTriggerModuleProxy) SetModelParameter(
 	return nil
 }
 
-// GetModelParameter calls getModelParameter on the remote Binder endpoint.
+// GetModelParameter invokes getModelParameter on the Binder endpoint and processes its reply.
 //
-// Example: call GetModelParameter on the ISoundTriggerModule service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SoundTriggerModuleProxy) GetModelParameter(
 	ctx context.Context,
 	modelHandle int32,
@@ -731,9 +731,9 @@ func (p *SoundTriggerModuleProxy) GetModelParameter(
 	return _result, nil
 }
 
-// QueryModelParameterSupport calls queryModelParameterSupport on the remote Binder endpoint.
+// QueryModelParameterSupport invokes queryModelParameterSupport on the Binder endpoint and processes its reply.
 //
-// Example: call QueryModelParameterSupport on the ISoundTriggerModule service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SoundTriggerModuleProxy) QueryModelParameterSupport(
 	ctx context.Context,
 	modelHandle int32,
@@ -820,9 +820,9 @@ func (p *SoundTriggerModuleProxy) QueryModelParameterSupport(
 	return _result, nil
 }
 
-// Detach calls detach on the remote Binder endpoint.
+// Detach invokes detach on the Binder endpoint and processes its reply.
 //
-// Example: call Detach on the ISoundTriggerModule service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SoundTriggerModuleProxy) Detach(
 	ctx context.Context,
 ) (_err error) {

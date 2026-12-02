@@ -69,9 +69,9 @@ func (p *NetdProxy) AsBinder() binder.IBinder {
 
 var _ INetd = (*NetdProxy)(nil)
 
-// AddInterfaceToOemNetwork calls addInterfaceToOemNetwork on the remote Binder endpoint.
+// AddInterfaceToOemNetwork invokes addInterfaceToOemNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call AddInterfaceToOemNetwork on the INetd service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetdProxy) AddInterfaceToOemNetwork(
 	ctx context.Context,
 	networkHandle int64,
@@ -148,9 +148,9 @@ func (p *NetdProxy) AddInterfaceToOemNetwork(
 	return nil
 }
 
-// AddRouteToOemNetwork calls addRouteToOemNetwork on the remote Binder endpoint.
+// AddRouteToOemNetwork invokes addRouteToOemNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call AddRouteToOemNetwork on the INetd service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetdProxy) AddRouteToOemNetwork(
 	ctx context.Context,
 	networkHandle int64,
@@ -235,9 +235,9 @@ func (p *NetdProxy) AddRouteToOemNetwork(
 	return nil
 }
 
-// CreateOemNetwork calls createOemNetwork on the remote Binder endpoint.
+// CreateOemNetwork invokes createOemNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call CreateOemNetwork on the INetd service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetdProxy) CreateOemNetwork(
 	ctx context.Context,
 ) (_result INetdOemNetwork, _err error) {
@@ -316,9 +316,9 @@ func (p *NetdProxy) CreateOemNetwork(
 	return _result, nil
 }
 
-// DestroyOemNetwork calls destroyOemNetwork on the remote Binder endpoint.
+// DestroyOemNetwork invokes destroyOemNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call DestroyOemNetwork on the INetd service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetdProxy) DestroyOemNetwork(
 	ctx context.Context,
 	networkHandle int64,
@@ -391,9 +391,9 @@ func (p *NetdProxy) DestroyOemNetwork(
 	return nil
 }
 
-// RemoveInterfaceFromOemNetwork calls removeInterfaceFromOemNetwork on the remote Binder endpoint.
+// RemoveInterfaceFromOemNetwork invokes removeInterfaceFromOemNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveInterfaceFromOemNetwork on the INetd service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetdProxy) RemoveInterfaceFromOemNetwork(
 	ctx context.Context,
 	networkHandle int64,
@@ -470,9 +470,9 @@ func (p *NetdProxy) RemoveInterfaceFromOemNetwork(
 	return nil
 }
 
-// RemoveRouteFromOemNetwork calls removeRouteFromOemNetwork on the remote Binder endpoint.
+// RemoveRouteFromOemNetwork invokes removeRouteFromOemNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveRouteFromOemNetwork on the INetd service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetdProxy) RemoveRouteFromOemNetwork(
 	ctx context.Context,
 	networkHandle int64,
@@ -557,9 +557,9 @@ func (p *NetdProxy) RemoveRouteFromOemNetwork(
 	return nil
 }
 
-// SetForwardingBetweenInterfaces calls setForwardingBetweenInterfaces on the remote Binder endpoint.
+// SetForwardingBetweenInterfaces invokes setForwardingBetweenInterfaces on the Binder endpoint and processes its reply.
 //
-// Example: call SetForwardingBetweenInterfaces on the INetd service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetdProxy) SetForwardingBetweenInterfaces(
 	ctx context.Context,
 	inputIfName string,
@@ -640,9 +640,9 @@ func (p *NetdProxy) SetForwardingBetweenInterfaces(
 	return nil
 }
 
-// SetIpForwardEnable calls setIpForwardEnable on the remote Binder endpoint.
+// SetIpForwardEnable invokes setIpForwardEnable on the Binder endpoint and processes its reply.
 //
-// Example: call SetIpForwardEnable on the INetd service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *NetdProxy) SetIpForwardEnable(
 	ctx context.Context,
 	enable bool,

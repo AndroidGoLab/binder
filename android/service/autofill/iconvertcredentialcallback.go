@@ -43,9 +43,9 @@ func (p *ConvertCredentialCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IConvertCredentialCallback = (*ConvertCredentialCallbackProxy)(nil)
 
-// OnSuccess calls onSuccess on the remote Binder endpoint.
+// OnSuccess invokes onSuccess on the Binder endpoint without a service reply.
 //
-// Example: call OnSuccess on the IConvertCredentialCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConvertCredentialCallbackProxy) OnSuccess(
 	ctx context.Context,
 	convertCredentialResponse ConvertCredentialResponse,
@@ -113,9 +113,9 @@ func (p *ConvertCredentialCallbackProxy) OnSuccess(
 	return _err
 }
 
-// OnFailure calls onFailure on the remote Binder endpoint.
+// OnFailure invokes onFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnFailure on the IConvertCredentialCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConvertCredentialCallbackProxy) OnFailure(
 	ctx context.Context,
 	message string,

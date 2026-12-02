@@ -43,9 +43,9 @@ func (p *OneHandedProxy) AsBinder() binder.IBinder {
 
 var _ IOneHanded = (*OneHandedProxy)(nil)
 
-// StartOneHanded calls startOneHanded on the remote Binder endpoint.
+// StartOneHanded invokes startOneHanded on the Binder endpoint without a service reply.
 //
-// Example: call StartOneHanded on the IOneHanded service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OneHandedProxy) StartOneHanded(
 	ctx context.Context,
 ) (_err error) {
@@ -103,9 +103,9 @@ func (p *OneHandedProxy) StartOneHanded(
 	return _err
 }
 
-// StopOneHanded calls stopOneHanded on the remote Binder endpoint.
+// StopOneHanded invokes stopOneHanded on the Binder endpoint without a service reply.
 //
-// Example: call StopOneHanded on the IOneHanded service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OneHandedProxy) StopOneHanded(
 	ctx context.Context,
 ) (_err error) {

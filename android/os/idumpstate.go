@@ -63,9 +63,9 @@ func (p *DumpstateProxy) AsBinder() binder.IBinder {
 
 var _ IDumpstate = (*DumpstateProxy)(nil)
 
-// PreDumpUiData calls preDumpUiData on the remote Binder endpoint.
+// PreDumpUiData invokes preDumpUiData on the Binder endpoint and processes its reply.
 //
-// Example: call PreDumpUiData on the IDumpstate service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DumpstateProxy) PreDumpUiData(
 	ctx context.Context,
 ) (_err error) {
@@ -138,9 +138,9 @@ func (p *DumpstateProxy) PreDumpUiData(
 	return nil
 }
 
-// StartBugreport calls startBugreport on the remote Binder endpoint.
+// StartBugreport invokes startBugreport on the Binder endpoint and processes its reply.
 //
-// Example: call StartBugreport on the IDumpstate service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DumpstateProxy) StartBugreport(
 	ctx context.Context,
 	bugreportFd int32,
@@ -252,9 +252,9 @@ func (p *DumpstateProxy) StartBugreport(
 	return nil
 }
 
-// CancelBugreport calls cancelBugreport on the remote Binder endpoint.
+// CancelBugreport invokes cancelBugreport on the Binder endpoint and processes its reply.
 //
-// Example: call CancelBugreport on the IDumpstate service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DumpstateProxy) CancelBugreport(
 	ctx context.Context,
 ) (_err error) {
@@ -330,9 +330,9 @@ func (p *DumpstateProxy) CancelBugreport(
 	return nil
 }
 
-// RetrieveBugreport calls retrieveBugreport on the remote Binder endpoint.
+// RetrieveBugreport invokes retrieveBugreport on the Binder endpoint and processes its reply.
 //
-// Example: call RetrieveBugreport on the IDumpstate service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DumpstateProxy) RetrieveBugreport(
 	ctx context.Context,
 	bugreportFd int32,

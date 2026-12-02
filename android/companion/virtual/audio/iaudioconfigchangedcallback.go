@@ -44,9 +44,9 @@ func (p *AudioConfigChangedCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAudioConfigChangedCallback = (*AudioConfigChangedCallbackProxy)(nil)
 
-// OnPlaybackConfigChanged calls onPlaybackConfigChanged on the remote Binder endpoint.
+// OnPlaybackConfigChanged invokes onPlaybackConfigChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnPlaybackConfigChanged on the IAudioConfigChangedCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioConfigChangedCallbackProxy) OnPlaybackConfigChanged(
 	ctx context.Context,
 	configs []media.AudioPlaybackConfiguration,
@@ -128,9 +128,9 @@ func (p *AudioConfigChangedCallbackProxy) OnPlaybackConfigChanged(
 	return _err
 }
 
-// OnRecordingConfigChanged calls onRecordingConfigChanged on the remote Binder endpoint.
+// OnRecordingConfigChanged invokes onRecordingConfigChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnRecordingConfigChanged on the IAudioConfigChangedCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioConfigChangedCallbackProxy) OnRecordingConfigChanged(
 	ctx context.Context,
 	configs []media.AudioRecordingConfiguration,

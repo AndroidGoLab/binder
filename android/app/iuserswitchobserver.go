@@ -53,9 +53,9 @@ func (p *UserSwitchObserverProxy) AsBinder() binder.IBinder {
 
 var _ IUserSwitchObserver = (*UserSwitchObserverProxy)(nil)
 
-// OnBeforeUserSwitching calls onBeforeUserSwitching on the remote Binder endpoint.
+// OnBeforeUserSwitching invokes onBeforeUserSwitching on the Binder endpoint without a service reply.
 //
-// Example: call OnBeforeUserSwitching on the IUserSwitchObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UserSwitchObserverProxy) OnBeforeUserSwitching(
 	ctx context.Context,
 	newUserId int32,
@@ -117,9 +117,9 @@ func (p *UserSwitchObserverProxy) OnBeforeUserSwitching(
 	return _err
 }
 
-// OnUserSwitching calls onUserSwitching on the remote Binder endpoint.
+// OnUserSwitching invokes onUserSwitching on the Binder endpoint without a service reply.
 //
-// Example: call OnUserSwitching on the IUserSwitchObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UserSwitchObserverProxy) OnUserSwitching(
 	ctx context.Context,
 	newUserId int32,
@@ -189,9 +189,9 @@ func (p *UserSwitchObserverProxy) OnUserSwitching(
 	return _err
 }
 
-// OnUserSwitchComplete calls onUserSwitchComplete on the remote Binder endpoint.
+// OnUserSwitchComplete invokes onUserSwitchComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnUserSwitchComplete on the IUserSwitchObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UserSwitchObserverProxy) OnUserSwitchComplete(
 	ctx context.Context,
 	newUserId int32,
@@ -253,9 +253,9 @@ func (p *UserSwitchObserverProxy) OnUserSwitchComplete(
 	return _err
 }
 
-// OnForegroundProfileSwitch calls onForegroundProfileSwitch on the remote Binder endpoint.
+// OnForegroundProfileSwitch invokes onForegroundProfileSwitch on the Binder endpoint without a service reply.
 //
-// Example: call OnForegroundProfileSwitch on the IUserSwitchObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UserSwitchObserverProxy) OnForegroundProfileSwitch(
 	ctx context.Context,
 	newProfileId int32,
@@ -317,9 +317,9 @@ func (p *UserSwitchObserverProxy) OnForegroundProfileSwitch(
 	return _err
 }
 
-// OnLockedBootComplete calls onLockedBootComplete on the remote Binder endpoint.
+// OnLockedBootComplete invokes onLockedBootComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnLockedBootComplete on the IUserSwitchObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UserSwitchObserverProxy) OnLockedBootComplete(
 	ctx context.Context,
 	newUserId int32,

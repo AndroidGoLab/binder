@@ -68,9 +68,9 @@ func (p *GeofenceHardwareProxy) AsBinder() binder.IBinder {
 
 var _ IGeofenceHardware = (*GeofenceHardwareProxy)(nil)
 
-// SetGpsGeofenceHardware calls setGpsGeofenceHardware on the remote Binder endpoint.
+// SetGpsGeofenceHardware invokes setGpsGeofenceHardware on the Binder endpoint and processes its reply.
 //
-// Example: call SetGpsGeofenceHardware on the IGeofenceHardware service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GeofenceHardwareProxy) SetGpsGeofenceHardware(
 	ctx context.Context,
 	service androidLocation.IGpsGeofenceHardware,
@@ -155,9 +155,9 @@ func (p *GeofenceHardwareProxy) SetGpsGeofenceHardware(
 	return nil
 }
 
-// SetFusedGeofenceHardware calls setFusedGeofenceHardware on the remote Binder endpoint.
+// SetFusedGeofenceHardware invokes setFusedGeofenceHardware on the Binder endpoint and processes its reply.
 //
-// Example: call SetFusedGeofenceHardware on the IGeofenceHardware service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GeofenceHardwareProxy) SetFusedGeofenceHardware(
 	ctx context.Context,
 	service androidLocation.IFusedGeofenceHardware,
@@ -242,9 +242,9 @@ func (p *GeofenceHardwareProxy) SetFusedGeofenceHardware(
 	return nil
 }
 
-// GetMonitoringTypes calls getMonitoringTypes on the remote Binder endpoint.
+// GetMonitoringTypes invokes getMonitoringTypes on the Binder endpoint and processes its reply.
 //
-// Example: call GetMonitoringTypes on the IGeofenceHardware service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GeofenceHardwareProxy) GetMonitoringTypes(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -331,9 +331,9 @@ func (p *GeofenceHardwareProxy) GetMonitoringTypes(
 	return _result, nil
 }
 
-// GetStatusOfMonitoringType calls getStatusOfMonitoringType on the remote Binder endpoint.
+// GetStatusOfMonitoringType invokes getStatusOfMonitoringType on the Binder endpoint and processes its reply.
 //
-// Example: call GetStatusOfMonitoringType on the IGeofenceHardware service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GeofenceHardwareProxy) GetStatusOfMonitoringType(
 	ctx context.Context,
 	monitoringType int32,
@@ -411,9 +411,9 @@ func (p *GeofenceHardwareProxy) GetStatusOfMonitoringType(
 	return _result, nil
 }
 
-// AddCircularFence calls addCircularFence on the remote Binder endpoint.
+// AddCircularFence invokes addCircularFence on the Binder endpoint and processes its reply.
 //
-// Example: call AddCircularFence on the IGeofenceHardware service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GeofenceHardwareProxy) AddCircularFence(
 	ctx context.Context,
 	monitoringType int32,
@@ -517,9 +517,9 @@ func (p *GeofenceHardwareProxy) AddCircularFence(
 	return _result, nil
 }
 
-// RemoveGeofence calls removeGeofence on the remote Binder endpoint.
+// RemoveGeofence invokes removeGeofence on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveGeofence on the IGeofenceHardware service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GeofenceHardwareProxy) RemoveGeofence(
 	ctx context.Context,
 	id int32,
@@ -601,9 +601,9 @@ func (p *GeofenceHardwareProxy) RemoveGeofence(
 	return _result, nil
 }
 
-// PauseGeofence calls pauseGeofence on the remote Binder endpoint.
+// PauseGeofence invokes pauseGeofence on the Binder endpoint and processes its reply.
 //
-// Example: call PauseGeofence on the IGeofenceHardware service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GeofenceHardwareProxy) PauseGeofence(
 	ctx context.Context,
 	id int32,
@@ -685,9 +685,9 @@ func (p *GeofenceHardwareProxy) PauseGeofence(
 	return _result, nil
 }
 
-// ResumeGeofence calls resumeGeofence on the remote Binder endpoint.
+// ResumeGeofence invokes resumeGeofence on the Binder endpoint and processes its reply.
 //
-// Example: call ResumeGeofence on the IGeofenceHardware service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GeofenceHardwareProxy) ResumeGeofence(
 	ctx context.Context,
 	id int32,
@@ -773,9 +773,9 @@ func (p *GeofenceHardwareProxy) ResumeGeofence(
 	return _result, nil
 }
 
-// RegisterForMonitorStateChangeCallback calls registerForMonitorStateChangeCallback on the remote Binder endpoint.
+// RegisterForMonitorStateChangeCallback invokes registerForMonitorStateChangeCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterForMonitorStateChangeCallback on the IGeofenceHardware service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GeofenceHardwareProxy) RegisterForMonitorStateChangeCallback(
 	ctx context.Context,
 	monitoringType int32,
@@ -869,9 +869,9 @@ func (p *GeofenceHardwareProxy) RegisterForMonitorStateChangeCallback(
 	return _result, nil
 }
 
-// UnregisterForMonitorStateChangeCallback calls unregisterForMonitorStateChangeCallback on the remote Binder endpoint.
+// UnregisterForMonitorStateChangeCallback invokes unregisterForMonitorStateChangeCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterForMonitorStateChangeCallback on the IGeofenceHardware service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GeofenceHardwareProxy) UnregisterForMonitorStateChangeCallback(
 	ctx context.Context,
 	monitoringType int32,

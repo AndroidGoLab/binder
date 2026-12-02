@@ -41,9 +41,9 @@ func (p *CacheQuotaServiceProxy) AsBinder() binder.IBinder {
 
 var _ ICacheQuotaService = (*CacheQuotaServiceProxy)(nil)
 
-// ComputeCacheQuotaHints calls computeCacheQuotaHints on the remote Binder endpoint.
+// ComputeCacheQuotaHints invokes computeCacheQuotaHints on the Binder endpoint without a service reply.
 //
-// Example: call ComputeCacheQuotaHints on the ICacheQuotaService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CacheQuotaServiceProxy) ComputeCacheQuotaHints(
 	ctx context.Context,
 	callback os.RemoteCallback,

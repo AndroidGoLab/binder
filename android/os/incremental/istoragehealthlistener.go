@@ -47,9 +47,9 @@ func (p *StorageHealthListenerProxy) AsBinder() binder.IBinder {
 
 var _ IStorageHealthListener = (*StorageHealthListenerProxy)(nil)
 
-// OnHealthStatus calls onHealthStatus on the remote Binder endpoint.
+// OnHealthStatus invokes onHealthStatus on the Binder endpoint without a service reply.
 //
-// Example: call OnHealthStatus on the IStorageHealthListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StorageHealthListenerProxy) OnHealthStatus(
 	ctx context.Context,
 	storageId int32,

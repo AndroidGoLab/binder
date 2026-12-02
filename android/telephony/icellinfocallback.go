@@ -43,9 +43,9 @@ func (p *CellInfoCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ICellInfoCallback = (*CellInfoCallbackProxy)(nil)
 
-// OnCellInfo calls onCellInfo on the remote Binder endpoint.
+// OnCellInfo invokes onCellInfo on the Binder endpoint without a service reply.
 //
-// Example: call OnCellInfo on the ICellInfoCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CellInfoCallbackProxy) OnCellInfo(
 	ctx context.Context,
 	state []CellInfo,
@@ -127,9 +127,9 @@ func (p *CellInfoCallbackProxy) OnCellInfo(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the ICellInfoCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CellInfoCallbackProxy) OnError(
 	ctx context.Context,
 	errorCode int32,

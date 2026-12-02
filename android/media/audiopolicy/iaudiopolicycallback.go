@@ -59,9 +59,9 @@ func (p *AudioPolicyCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAudioPolicyCallback = (*AudioPolicyCallbackProxy)(nil)
 
-// NotifyAudioFocusGrant calls notifyAudioFocusGrant on the remote Binder endpoint.
+// NotifyAudioFocusGrant invokes notifyAudioFocusGrant on the Binder endpoint without a service reply.
 //
-// Example: call NotifyAudioFocusGrant on the IAudioPolicyCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioPolicyCallbackProxy) NotifyAudioFocusGrant(
 	ctx context.Context,
 	afi types.AudioFocusInfo,
@@ -133,9 +133,9 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusGrant(
 	return _err
 }
 
-// NotifyAudioFocusLoss calls notifyAudioFocusLoss on the remote Binder endpoint.
+// NotifyAudioFocusLoss invokes notifyAudioFocusLoss on the Binder endpoint without a service reply.
 //
-// Example: call NotifyAudioFocusLoss on the IAudioPolicyCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioPolicyCallbackProxy) NotifyAudioFocusLoss(
 	ctx context.Context,
 	afi types.AudioFocusInfo,
@@ -207,9 +207,9 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusLoss(
 	return _err
 }
 
-// NotifyAudioFocusRequest calls notifyAudioFocusRequest on the remote Binder endpoint.
+// NotifyAudioFocusRequest invokes notifyAudioFocusRequest on the Binder endpoint without a service reply.
 //
-// Example: call NotifyAudioFocusRequest on the IAudioPolicyCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioPolicyCallbackProxy) NotifyAudioFocusRequest(
 	ctx context.Context,
 	afi types.AudioFocusInfo,
@@ -281,9 +281,9 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusRequest(
 	return _err
 }
 
-// NotifyAudioFocusAbandon calls notifyAudioFocusAbandon on the remote Binder endpoint.
+// NotifyAudioFocusAbandon invokes notifyAudioFocusAbandon on the Binder endpoint without a service reply.
 //
-// Example: call NotifyAudioFocusAbandon on the IAudioPolicyCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioPolicyCallbackProxy) NotifyAudioFocusAbandon(
 	ctx context.Context,
 	afi types.AudioFocusInfo,
@@ -351,9 +351,9 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusAbandon(
 	return _err
 }
 
-// NotifyMixStateUpdate calls notifyMixStateUpdate on the remote Binder endpoint.
+// NotifyMixStateUpdate invokes notifyMixStateUpdate on the Binder endpoint without a service reply.
 //
-// Example: call NotifyMixStateUpdate on the IAudioPolicyCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioPolicyCallbackProxy) NotifyMixStateUpdate(
 	ctx context.Context,
 	regId string,
@@ -419,9 +419,9 @@ func (p *AudioPolicyCallbackProxy) NotifyMixStateUpdate(
 	return _err
 }
 
-// NotifyVolumeAdjust calls notifyVolumeAdjust on the remote Binder endpoint.
+// NotifyVolumeAdjust invokes notifyVolumeAdjust on the Binder endpoint without a service reply.
 //
-// Example: call NotifyVolumeAdjust on the IAudioPolicyCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioPolicyCallbackProxy) NotifyVolumeAdjust(
 	ctx context.Context,
 	adjustment int32,
@@ -483,9 +483,9 @@ func (p *AudioPolicyCallbackProxy) NotifyVolumeAdjust(
 	return _err
 }
 
-// NotifyUnregistration calls notifyUnregistration on the remote Binder endpoint.
+// NotifyUnregistration invokes notifyUnregistration on the Binder endpoint without a service reply.
 //
-// Example: call NotifyUnregistration on the IAudioPolicyCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioPolicyCallbackProxy) NotifyUnregistration(
 	ctx context.Context,
 ) (_err error) {

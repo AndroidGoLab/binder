@@ -59,9 +59,9 @@ func (p *ImsVideoCallCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IImsVideoCallCallback = (*ImsVideoCallCallbackProxy)(nil)
 
-// ReceiveSessionModifyRequest calls receiveSessionModifyRequest on the remote Binder endpoint.
+// ReceiveSessionModifyRequest invokes receiveSessionModifyRequest on the Binder endpoint without a service reply.
 //
-// Example: call ReceiveSessionModifyRequest on the IImsVideoCallCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsVideoCallCallbackProxy) ReceiveSessionModifyRequest(
 	ctx context.Context,
 	videoProfile telecom.VideoProfile,
@@ -129,9 +129,9 @@ func (p *ImsVideoCallCallbackProxy) ReceiveSessionModifyRequest(
 	return _err
 }
 
-// ReceiveSessionModifyResponse calls receiveSessionModifyResponse on the remote Binder endpoint.
+// ReceiveSessionModifyResponse invokes receiveSessionModifyResponse on the Binder endpoint without a service reply.
 //
-// Example: call ReceiveSessionModifyResponse on the IImsVideoCallCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsVideoCallCallbackProxy) ReceiveSessionModifyResponse(
 	ctx context.Context,
 	status int32,
@@ -213,9 +213,9 @@ func (p *ImsVideoCallCallbackProxy) ReceiveSessionModifyResponse(
 	return _err
 }
 
-// HandleCallSessionEvent calls handleCallSessionEvent on the remote Binder endpoint.
+// HandleCallSessionEvent invokes handleCallSessionEvent on the Binder endpoint without a service reply.
 //
-// Example: call HandleCallSessionEvent on the IImsVideoCallCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsVideoCallCallbackProxy) HandleCallSessionEvent(
 	ctx context.Context,
 	event int32,
@@ -277,9 +277,9 @@ func (p *ImsVideoCallCallbackProxy) HandleCallSessionEvent(
 	return _err
 }
 
-// ChangePeerDimensions calls changePeerDimensions on the remote Binder endpoint.
+// ChangePeerDimensions invokes changePeerDimensions on the Binder endpoint without a service reply.
 //
-// Example: call ChangePeerDimensions on the IImsVideoCallCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsVideoCallCallbackProxy) ChangePeerDimensions(
 	ctx context.Context,
 	width int32,
@@ -345,9 +345,9 @@ func (p *ImsVideoCallCallbackProxy) ChangePeerDimensions(
 	return _err
 }
 
-// ChangeCallDataUsage calls changeCallDataUsage on the remote Binder endpoint.
+// ChangeCallDataUsage invokes changeCallDataUsage on the Binder endpoint without a service reply.
 //
-// Example: call ChangeCallDataUsage on the IImsVideoCallCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsVideoCallCallbackProxy) ChangeCallDataUsage(
 	ctx context.Context,
 	dataUsage int64,
@@ -409,9 +409,9 @@ func (p *ImsVideoCallCallbackProxy) ChangeCallDataUsage(
 	return _err
 }
 
-// ChangeCameraCapabilities calls changeCameraCapabilities on the remote Binder endpoint.
+// ChangeCameraCapabilities invokes changeCameraCapabilities on the Binder endpoint without a service reply.
 //
-// Example: call ChangeCameraCapabilities on the IImsVideoCallCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsVideoCallCallbackProxy) ChangeCameraCapabilities(
 	ctx context.Context,
 	cameraCapabilities telecom.VideoProfileCameraCapabilities,
@@ -479,9 +479,9 @@ func (p *ImsVideoCallCallbackProxy) ChangeCameraCapabilities(
 	return _err
 }
 
-// ChangeVideoQuality calls changeVideoQuality on the remote Binder endpoint.
+// ChangeVideoQuality invokes changeVideoQuality on the Binder endpoint without a service reply.
 //
-// Example: call ChangeVideoQuality on the IImsVideoCallCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsVideoCallCallbackProxy) ChangeVideoQuality(
 	ctx context.Context,
 	videoQuality int32,

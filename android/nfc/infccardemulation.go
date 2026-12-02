@@ -99,9 +99,9 @@ func (p *NfcCardEmulationProxy) AsBinder() binder.IBinder {
 
 var _ INfcCardEmulation = (*NfcCardEmulationProxy)(nil)
 
-// IsDefaultServiceForCategory calls isDefaultServiceForCategory on the remote Binder endpoint.
+// IsDefaultServiceForCategory invokes isDefaultServiceForCategory on the Binder endpoint and processes its reply.
 //
-// Example: call IsDefaultServiceForCategory on the INfcCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcCardEmulationProxy) IsDefaultServiceForCategory(
 	ctx context.Context,
 	service content.ComponentName,
@@ -193,9 +193,9 @@ func (p *NfcCardEmulationProxy) IsDefaultServiceForCategory(
 	return _result, nil
 }
 
-// IsDefaultServiceForAid calls isDefaultServiceForAid on the remote Binder endpoint.
+// IsDefaultServiceForAid invokes isDefaultServiceForAid on the Binder endpoint and processes its reply.
 //
-// Example: call IsDefaultServiceForAid on the INfcCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcCardEmulationProxy) IsDefaultServiceForAid(
 	ctx context.Context,
 	service content.ComponentName,
@@ -287,9 +287,9 @@ func (p *NfcCardEmulationProxy) IsDefaultServiceForAid(
 	return _result, nil
 }
 
-// SetDefaultServiceForCategory calls setDefaultServiceForCategory on the remote Binder endpoint.
+// SetDefaultServiceForCategory invokes setDefaultServiceForCategory on the Binder endpoint and processes its reply.
 //
-// Example: call SetDefaultServiceForCategory on the INfcCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcCardEmulationProxy) SetDefaultServiceForCategory(
 	ctx context.Context,
 	service content.ComponentName,
@@ -381,9 +381,9 @@ func (p *NfcCardEmulationProxy) SetDefaultServiceForCategory(
 	return _result, nil
 }
 
-// SetDefaultForNextTap calls setDefaultForNextTap on the remote Binder endpoint.
+// SetDefaultForNextTap invokes setDefaultForNextTap on the Binder endpoint and processes its reply.
 //
-// Example: call SetDefaultForNextTap on the INfcCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcCardEmulationProxy) SetDefaultForNextTap(
 	ctx context.Context,
 	service content.ComponentName,
@@ -471,9 +471,9 @@ func (p *NfcCardEmulationProxy) SetDefaultForNextTap(
 	return _result, nil
 }
 
-// SetShouldDefaultToObserveModeForService calls setShouldDefaultToObserveModeForService on the remote Binder endpoint.
+// SetShouldDefaultToObserveModeForService invokes setShouldDefaultToObserveModeForService on the Binder endpoint and processes its reply.
 //
-// Example: call SetShouldDefaultToObserveModeForService on the INfcCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcCardEmulationProxy) SetShouldDefaultToObserveModeForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -565,9 +565,9 @@ func (p *NfcCardEmulationProxy) SetShouldDefaultToObserveModeForService(
 	return _result, nil
 }
 
-// RegisterAidGroupForService calls registerAidGroupForService on the remote Binder endpoint.
+// RegisterAidGroupForService invokes registerAidGroupForService on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterAidGroupForService on the INfcCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcCardEmulationProxy) RegisterAidGroupForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -665,9 +665,9 @@ func (p *NfcCardEmulationProxy) RegisterAidGroupForService(
 	return _result, nil
 }
 
-// RegisterPollingLoopFilterForService calls registerPollingLoopFilterForService on the remote Binder endpoint.
+// RegisterPollingLoopFilterForService invokes registerPollingLoopFilterForService on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterPollingLoopFilterForService on the INfcCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcCardEmulationProxy) RegisterPollingLoopFilterForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -763,9 +763,9 @@ func (p *NfcCardEmulationProxy) RegisterPollingLoopFilterForService(
 	return _result, nil
 }
 
-// SetOffHostForService calls setOffHostForService on the remote Binder endpoint.
+// SetOffHostForService invokes setOffHostForService on the Binder endpoint and processes its reply.
 //
-// Example: call SetOffHostForService on the INfcCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcCardEmulationProxy) SetOffHostForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -857,9 +857,9 @@ func (p *NfcCardEmulationProxy) SetOffHostForService(
 	return _result, nil
 }
 
-// UnsetOffHostForService calls unsetOffHostForService on the remote Binder endpoint.
+// UnsetOffHostForService invokes unsetOffHostForService on the Binder endpoint and processes its reply.
 //
-// Example: call UnsetOffHostForService on the INfcCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcCardEmulationProxy) UnsetOffHostForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -947,9 +947,9 @@ func (p *NfcCardEmulationProxy) UnsetOffHostForService(
 	return _result, nil
 }
 
-// GetAidGroupForService calls getAidGroupForService on the remote Binder endpoint.
+// GetAidGroupForService invokes getAidGroupForService on the Binder endpoint and processes its reply.
 //
-// Example: call GetAidGroupForService on the INfcCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcCardEmulationProxy) GetAidGroupForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -1046,9 +1046,9 @@ func (p *NfcCardEmulationProxy) GetAidGroupForService(
 	return _result, nil
 }
 
-// RemoveAidGroupForService calls removeAidGroupForService on the remote Binder endpoint.
+// RemoveAidGroupForService invokes removeAidGroupForService on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveAidGroupForService on the INfcCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcCardEmulationProxy) RemoveAidGroupForService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -1140,9 +1140,9 @@ func (p *NfcCardEmulationProxy) RemoveAidGroupForService(
 	return _result, nil
 }
 
-// GetServices calls getServices on the remote Binder endpoint.
+// GetServices invokes getServices on the Binder endpoint and processes its reply.
 //
-// Example: call GetServices on the INfcCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcCardEmulationProxy) GetServices(
 	ctx context.Context,
 	category string,
@@ -1250,9 +1250,9 @@ func (p *NfcCardEmulationProxy) GetServices(
 	return _result, nil
 }
 
-// SetPreferredService calls setPreferredService on the remote Binder endpoint.
+// SetPreferredService invokes setPreferredService on the Binder endpoint and processes its reply.
 //
-// Example: call SetPreferredService on the INfcCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcCardEmulationProxy) SetPreferredService(
 	ctx context.Context,
 	service content.ComponentName,
@@ -1336,9 +1336,9 @@ func (p *NfcCardEmulationProxy) SetPreferredService(
 	return _result, nil
 }
 
-// UnsetPreferredService calls unsetPreferredService on the remote Binder endpoint.
+// UnsetPreferredService invokes unsetPreferredService on the Binder endpoint and processes its reply.
 //
-// Example: call UnsetPreferredService on the INfcCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcCardEmulationProxy) UnsetPreferredService(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1412,9 +1412,9 @@ func (p *NfcCardEmulationProxy) UnsetPreferredService(
 	return _result, nil
 }
 
-// SupportsAidPrefixRegistration calls supportsAidPrefixRegistration on the remote Binder endpoint.
+// SupportsAidPrefixRegistration invokes supportsAidPrefixRegistration on the Binder endpoint and processes its reply.
 //
-// Example: call SupportsAidPrefixRegistration on the INfcCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcCardEmulationProxy) SupportsAidPrefixRegistration(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1488,9 +1488,9 @@ func (p *NfcCardEmulationProxy) SupportsAidPrefixRegistration(
 	return _result, nil
 }
 
-// GetPreferredPaymentService calls getPreferredPaymentService on the remote Binder endpoint.
+// GetPreferredPaymentService invokes getPreferredPaymentService on the Binder endpoint and processes its reply.
 //
-// Example: call GetPreferredPaymentService on the INfcCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcCardEmulationProxy) GetPreferredPaymentService(
 	ctx context.Context,
 ) (_result cardemulation.ApduServiceInfo, _err error) {
@@ -1581,9 +1581,9 @@ func (p *NfcCardEmulationProxy) GetPreferredPaymentService(
 	return _result, nil
 }
 
-// SetServiceEnabledForCategoryOther calls setServiceEnabledForCategoryOther on the remote Binder endpoint.
+// SetServiceEnabledForCategoryOther invokes setServiceEnabledForCategoryOther on the Binder endpoint and processes its reply.
 //
-// Example: call SetServiceEnabledForCategoryOther on the INfcCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcCardEmulationProxy) SetServiceEnabledForCategoryOther(
 	ctx context.Context,
 	app content.ComponentName,
@@ -1675,9 +1675,9 @@ func (p *NfcCardEmulationProxy) SetServiceEnabledForCategoryOther(
 	return _result, nil
 }
 
-// IsDefaultPaymentRegistered calls isDefaultPaymentRegistered on the remote Binder endpoint.
+// IsDefaultPaymentRegistered invokes isDefaultPaymentRegistered on the Binder endpoint and processes its reply.
 //
-// Example: call IsDefaultPaymentRegistered on the INfcCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcCardEmulationProxy) IsDefaultPaymentRegistered(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1751,9 +1751,9 @@ func (p *NfcCardEmulationProxy) IsDefaultPaymentRegistered(
 	return _result, nil
 }
 
-// OverrideRoutingTable calls overrideRoutingTable on the remote Binder endpoint.
+// OverrideRoutingTable invokes overrideRoutingTable on the Binder endpoint and processes its reply.
 //
-// Example: call OverrideRoutingTable on the INfcCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcCardEmulationProxy) OverrideRoutingTable(
 	ctx context.Context,
 	protocol string,
@@ -1839,9 +1839,9 @@ func (p *NfcCardEmulationProxy) OverrideRoutingTable(
 	return _result, nil
 }
 
-// RecoverRoutingTable calls recoverRoutingTable on the remote Binder endpoint.
+// RecoverRoutingTable invokes recoverRoutingTable on the Binder endpoint and processes its reply.
 //
-// Example: call RecoverRoutingTable on the INfcCardEmulation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NfcCardEmulationProxy) RecoverRoutingTable(
 	ctx context.Context,
 ) (_result bool, _err error) {

@@ -43,9 +43,9 @@ func (p *IncidentAuthListenerProxy) AsBinder() binder.IBinder {
 
 var _ IIncidentAuthListener = (*IncidentAuthListenerProxy)(nil)
 
-// OnReportApproved calls onReportApproved on the remote Binder endpoint.
+// OnReportApproved invokes onReportApproved on the Binder endpoint without a service reply.
 //
-// Example: call OnReportApproved on the IIncidentAuthListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *IncidentAuthListenerProxy) OnReportApproved(
 	ctx context.Context,
 ) (_err error) {
@@ -103,9 +103,9 @@ func (p *IncidentAuthListenerProxy) OnReportApproved(
 	return _err
 }
 
-// OnReportDenied calls onReportDenied on the remote Binder endpoint.
+// OnReportDenied invokes onReportDenied on the Binder endpoint without a service reply.
 //
-// Example: call OnReportDenied on the IIncidentAuthListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *IncidentAuthListenerProxy) OnReportDenied(
 	ctx context.Context,
 ) (_err error) {

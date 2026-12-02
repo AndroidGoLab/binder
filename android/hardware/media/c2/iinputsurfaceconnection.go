@@ -43,9 +43,9 @@ func (p *InputSurfaceConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IInputSurfaceConnection = (*InputSurfaceConnectionProxy)(nil)
 
-// Disconnect calls disconnect on the remote Binder endpoint.
+// Disconnect invokes disconnect on the Binder endpoint and processes its reply.
 //
-// Example: call Disconnect on the IInputSurfaceConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputSurfaceConnectionProxy) Disconnect(
 	ctx context.Context,
 ) (_err error) {
@@ -114,9 +114,9 @@ func (p *InputSurfaceConnectionProxy) Disconnect(
 	return nil
 }
 
-// SignalEndOfStream calls signalEndOfStream on the remote Binder endpoint.
+// SignalEndOfStream invokes signalEndOfStream on the Binder endpoint and processes its reply.
 //
-// Example: call SignalEndOfStream on the IInputSurfaceConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputSurfaceConnectionProxy) SignalEndOfStream(
 	ctx context.Context,
 ) (_err error) {

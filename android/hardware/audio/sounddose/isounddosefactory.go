@@ -41,9 +41,9 @@ func (p *SoundDoseFactoryProxy) AsBinder() binder.IBinder {
 
 var _ ISoundDoseFactory = (*SoundDoseFactoryProxy)(nil)
 
-// GetSoundDose calls getSoundDose on the remote Binder endpoint.
+// GetSoundDose invokes getSoundDose on the Binder endpoint and processes its reply.
 //
-// Example: call GetSoundDose on the ISoundDoseFactory service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SoundDoseFactoryProxy) GetSoundDose(
 	ctx context.Context,
 	module string,

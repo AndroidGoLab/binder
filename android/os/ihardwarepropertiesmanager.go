@@ -46,9 +46,9 @@ func (p *HardwarePropertiesManagerProxy) AsBinder() binder.IBinder {
 
 var _ IHardwarePropertiesManager = (*HardwarePropertiesManagerProxy)(nil)
 
-// GetDeviceTemperatures calls getDeviceTemperatures on the remote Binder endpoint.
+// GetDeviceTemperatures invokes getDeviceTemperatures on the Binder endpoint and processes its reply.
 //
-// Example: call GetDeviceTemperatures on the IHardwarePropertiesManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HardwarePropertiesManagerProxy) GetDeviceTemperatures(
 	ctx context.Context,
 	type_ int32,
@@ -147,9 +147,9 @@ func (p *HardwarePropertiesManagerProxy) GetDeviceTemperatures(
 	return _result, nil
 }
 
-// GetCpuUsages calls getCpuUsages on the remote Binder endpoint.
+// GetCpuUsages invokes getCpuUsages on the Binder endpoint and processes its reply.
 //
-// Example: call GetCpuUsages on the IHardwarePropertiesManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HardwarePropertiesManagerProxy) GetCpuUsages(
 	ctx context.Context,
 ) (_result []CpuUsageInfo, _err error) {
@@ -245,9 +245,9 @@ func (p *HardwarePropertiesManagerProxy) GetCpuUsages(
 	return _result, nil
 }
 
-// GetFanSpeeds calls getFanSpeeds on the remote Binder endpoint.
+// GetFanSpeeds invokes getFanSpeeds on the Binder endpoint and processes its reply.
 //
-// Example: call GetFanSpeeds on the IHardwarePropertiesManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HardwarePropertiesManagerProxy) GetFanSpeeds(
 	ctx context.Context,
 ) (_result []float32, _err error) {

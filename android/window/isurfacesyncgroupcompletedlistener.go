@@ -40,9 +40,9 @@ func (p *SurfaceSyncGroupCompletedListenerProxy) AsBinder() binder.IBinder {
 
 var _ ISurfaceSyncGroupCompletedListener = (*SurfaceSyncGroupCompletedListenerProxy)(nil)
 
-// OnSurfaceSyncGroupComplete calls onSurfaceSyncGroupComplete on the remote Binder endpoint.
+// OnSurfaceSyncGroupComplete invokes onSurfaceSyncGroupComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnSurfaceSyncGroupComplete on the ISurfaceSyncGroupCompletedListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SurfaceSyncGroupCompletedListenerProxy) OnSurfaceSyncGroupComplete(
 	ctx context.Context,
 ) (_err error) {

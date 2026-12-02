@@ -63,9 +63,9 @@ func (p *VehicleProxy) AsBinder() binder.IBinder {
 
 var _ IVehicle = (*VehicleProxy)(nil)
 
-// GetAllPropConfigs calls getAllPropConfigs on the remote Binder endpoint.
+// GetAllPropConfigs invokes getAllPropConfigs on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllPropConfigs on the IVehicle service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VehicleProxy) GetAllPropConfigs(
 	ctx context.Context,
 ) (_result VehiclePropConfigs, _err error) {
@@ -144,9 +144,9 @@ func (p *VehicleProxy) GetAllPropConfigs(
 	return _result, nil
 }
 
-// GetPropConfigs calls getPropConfigs on the remote Binder endpoint.
+// GetPropConfigs invokes getPropConfigs on the Binder endpoint and processes its reply.
 //
-// Example: call GetPropConfigs on the IVehicle service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VehicleProxy) GetPropConfigs(
 	ctx context.Context,
 	props []int32,
@@ -239,9 +239,9 @@ func (p *VehicleProxy) GetPropConfigs(
 	return _result, nil
 }
 
-// GetValues calls getValues on the remote Binder endpoint.
+// GetValues invokes getValues on the Binder endpoint and processes its reply.
 //
-// Example: call GetValues on the IVehicle service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VehicleProxy) GetValues(
 	ctx context.Context,
 	callback IVehicleCallback,
@@ -336,9 +336,9 @@ func (p *VehicleProxy) GetValues(
 	return nil
 }
 
-// SetValues calls setValues on the remote Binder endpoint.
+// SetValues invokes setValues on the Binder endpoint and processes its reply.
 //
-// Example: call SetValues on the IVehicle service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VehicleProxy) SetValues(
 	ctx context.Context,
 	callback IVehicleCallback,
@@ -433,9 +433,9 @@ func (p *VehicleProxy) SetValues(
 	return nil
 }
 
-// Subscribe calls subscribe on the remote Binder endpoint.
+// Subscribe invokes subscribe on the Binder endpoint and processes its reply.
 //
-// Example: call Subscribe on the IVehicle service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VehicleProxy) Subscribe(
 	ctx context.Context,
 	callback IVehicleCallback,
@@ -544,9 +544,9 @@ func (p *VehicleProxy) Subscribe(
 	return nil
 }
 
-// Unsubscribe calls unsubscribe on the remote Binder endpoint.
+// Unsubscribe invokes unsubscribe on the Binder endpoint and processes its reply.
 //
-// Example: call Unsubscribe on the IVehicle service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VehicleProxy) Unsubscribe(
 	ctx context.Context,
 	callback IVehicleCallback,
@@ -645,9 +645,9 @@ func (p *VehicleProxy) Unsubscribe(
 	return nil
 }
 
-// ReturnSharedMemory calls returnSharedMemory on the remote Binder endpoint.
+// ReturnSharedMemory invokes returnSharedMemory on the Binder endpoint and processes its reply.
 //
-// Example: call ReturnSharedMemory on the IVehicle service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VehicleProxy) ReturnSharedMemory(
 	ctx context.Context,
 	callback IVehicleCallback,

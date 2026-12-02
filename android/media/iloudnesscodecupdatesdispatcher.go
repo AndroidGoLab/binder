@@ -41,9 +41,9 @@ func (p *LoudnessCodecUpdatesDispatcherProxy) AsBinder() binder.IBinder {
 
 var _ ILoudnessCodecUpdatesDispatcher = (*LoudnessCodecUpdatesDispatcherProxy)(nil)
 
-// DispatchLoudnessCodecParameterChange calls dispatchLoudnessCodecParameterChange on the remote Binder endpoint.
+// DispatchLoudnessCodecParameterChange invokes dispatchLoudnessCodecParameterChange on the Binder endpoint without a service reply.
 //
-// Example: call DispatchLoudnessCodecParameterChange on the ILoudnessCodecUpdatesDispatcher service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LoudnessCodecUpdatesDispatcherProxy) DispatchLoudnessCodecParameterChange(
 	ctx context.Context,
 	sessionId int32,

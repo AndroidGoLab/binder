@@ -40,9 +40,9 @@ func (p *StartingWindowListenerProxy) AsBinder() binder.IBinder {
 
 var _ IStartingWindowListener = (*StartingWindowListenerProxy)(nil)
 
-// OnTaskLaunching calls onTaskLaunching on the remote Binder endpoint.
+// OnTaskLaunching invokes onTaskLaunching on the Binder endpoint without a service reply.
 //
-// Example: call OnTaskLaunching on the IStartingWindowListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StartingWindowListenerProxy) OnTaskLaunching(
 	ctx context.Context,
 	taskId int32,

@@ -52,9 +52,9 @@ func (p *SuspendControlServiceInternalProxy) AsBinder() binder.IBinder {
 
 var _ ISuspendControlServiceInternal = (*SuspendControlServiceInternalProxy)(nil)
 
-// EnableAutosuspend calls enableAutosuspend on the remote Binder endpoint.
+// EnableAutosuspend invokes enableAutosuspend on the Binder endpoint and processes its reply.
 //
-// Example: call EnableAutosuspend on the ISuspendControlServiceInternal service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SuspendControlServiceInternalProxy) EnableAutosuspend(
 	ctx context.Context,
 	token binder.IBinder,
@@ -144,9 +144,9 @@ func (p *SuspendControlServiceInternalProxy) EnableAutosuspend(
 	return _result, nil
 }
 
-// ForceSuspend calls forceSuspend on the remote Binder endpoint.
+// ForceSuspend invokes forceSuspend on the Binder endpoint and processes its reply.
 //
-// Example: call ForceSuspend on the ISuspendControlServiceInternal service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SuspendControlServiceInternalProxy) ForceSuspend(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -220,9 +220,9 @@ func (p *SuspendControlServiceInternalProxy) ForceSuspend(
 	return _result, nil
 }
 
-// GetWakeLockStats calls getWakeLockStats on the remote Binder endpoint.
+// GetWakeLockStats invokes getWakeLockStats on the Binder endpoint and processes its reply.
 //
-// Example: call GetWakeLockStats on the ISuspendControlServiceInternal service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SuspendControlServiceInternalProxy) GetWakeLockStats(
 	ctx context.Context,
 ) (_result []WakeLockInfo, _err error) {
@@ -314,9 +314,9 @@ func (p *SuspendControlServiceInternalProxy) GetWakeLockStats(
 	return _result, nil
 }
 
-// GetWakeupStats calls getWakeupStats on the remote Binder endpoint.
+// GetWakeupStats invokes getWakeupStats on the Binder endpoint and processes its reply.
 //
-// Example: call GetWakeupStats on the ISuspendControlServiceInternal service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SuspendControlServiceInternalProxy) GetWakeupStats(
 	ctx context.Context,
 ) (_result []WakeupInfo, _err error) {
@@ -408,9 +408,9 @@ func (p *SuspendControlServiceInternalProxy) GetWakeupStats(
 	return _result, nil
 }
 
-// GetSuspendStats calls getSuspendStats on the remote Binder endpoint.
+// GetSuspendStats invokes getSuspendStats on the Binder endpoint and processes its reply.
 //
-// Example: call GetSuspendStats on the ISuspendControlServiceInternal service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SuspendControlServiceInternalProxy) GetSuspendStats(
 	ctx context.Context,
 ) (_result SuspendInfo, _err error) {

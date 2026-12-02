@@ -244,9 +244,9 @@ func (p *TvInputManagerProxy) AsBinder() binder.IBinder {
 
 var _ ITvInputManager = (*TvInputManagerProxy)(nil)
 
-// GetTvInputList calls getTvInputList on the remote Binder endpoint.
+// GetTvInputList invokes getTvInputList on the Binder endpoint and processes its reply.
 //
-// Example: call GetTvInputList on the ITvInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputManagerProxy) GetTvInputList(
 	ctx context.Context,
 ) (_result []TvInputInfo, _err error) {
@@ -350,9 +350,9 @@ func (p *TvInputManagerProxy) GetTvInputList(
 	return _result, nil
 }
 
-// GetTvInputInfo calls getTvInputInfo on the remote Binder endpoint.
+// GetTvInputInfo invokes getTvInputInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetTvInputInfo on the ITvInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputManagerProxy) GetTvInputInfo(
 	ctx context.Context,
 	inputId string,
@@ -447,9 +447,9 @@ func (p *TvInputManagerProxy) GetTvInputInfo(
 	return _result, nil
 }
 
-// UpdateTvInputInfo calls updateTvInputInfo on the remote Binder endpoint.
+// UpdateTvInputInfo invokes updateTvInputInfo on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateTvInputInfo on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) UpdateTvInputInfo(
 	ctx context.Context,
 	inputInfo TvInputInfo,
@@ -540,9 +540,9 @@ func (p *TvInputManagerProxy) UpdateTvInputInfo(
 	return nil
 }
 
-// GetTvInputState calls getTvInputState on the remote Binder endpoint.
+// GetTvInputState invokes getTvInputState on the Binder endpoint and processes its reply.
 //
-// Example: call GetTvInputState on the ITvInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputManagerProxy) GetTvInputState(
 	ctx context.Context,
 	inputId string,
@@ -624,9 +624,9 @@ func (p *TvInputManagerProxy) GetTvInputState(
 	return _result, nil
 }
 
-// GetAvailableExtensionInterfaceNames calls getAvailableExtensionInterfaceNames on the remote Binder endpoint.
+// GetAvailableExtensionInterfaceNames invokes getAvailableExtensionInterfaceNames on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvailableExtensionInterfaceNames on the ITvInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputManagerProxy) GetAvailableExtensionInterfaceNames(
 	ctx context.Context,
 	inputId string,
@@ -721,9 +721,9 @@ func (p *TvInputManagerProxy) GetAvailableExtensionInterfaceNames(
 	return _result, nil
 }
 
-// GetExtensionInterface calls getExtensionInterface on the remote Binder endpoint.
+// GetExtensionInterface invokes getExtensionInterface on the Binder endpoint and processes its reply.
 //
-// Example: call GetExtensionInterface on the ITvInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputManagerProxy) GetExtensionInterface(
 	ctx context.Context,
 	inputId string,
@@ -818,9 +818,9 @@ func (p *TvInputManagerProxy) GetExtensionInterface(
 	return _result, nil
 }
 
-// GetTvContentRatingSystemList calls getTvContentRatingSystemList on the remote Binder endpoint.
+// GetTvContentRatingSystemList invokes getTvContentRatingSystemList on the Binder endpoint and processes its reply.
 //
-// Example: call GetTvContentRatingSystemList on the ITvInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputManagerProxy) GetTvContentRatingSystemList(
 	ctx context.Context,
 ) (_result []TvContentRatingSystemInfo, _err error) {
@@ -916,9 +916,9 @@ func (p *TvInputManagerProxy) GetTvContentRatingSystemList(
 	return _result, nil
 }
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterCallback on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) RegisterCallback(
 	ctx context.Context,
 	callback ITvInputManagerCallback,
@@ -1007,9 +1007,9 @@ func (p *TvInputManagerProxy) RegisterCallback(
 	return nil
 }
 
-// UnregisterCallback calls unregisterCallback on the remote Binder endpoint.
+// UnregisterCallback invokes unregisterCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterCallback on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) UnregisterCallback(
 	ctx context.Context,
 	callback ITvInputManagerCallback,
@@ -1098,9 +1098,9 @@ func (p *TvInputManagerProxy) UnregisterCallback(
 	return nil
 }
 
-// IsParentalControlsEnabled calls isParentalControlsEnabled on the remote Binder endpoint.
+// IsParentalControlsEnabled invokes isParentalControlsEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsParentalControlsEnabled on the ITvInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputManagerProxy) IsParentalControlsEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1178,9 +1178,9 @@ func (p *TvInputManagerProxy) IsParentalControlsEnabled(
 	return _result, nil
 }
 
-// SetParentalControlsEnabled calls setParentalControlsEnabled on the remote Binder endpoint.
+// SetParentalControlsEnabled invokes setParentalControlsEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetParentalControlsEnabled on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) SetParentalControlsEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -1257,9 +1257,9 @@ func (p *TvInputManagerProxy) SetParentalControlsEnabled(
 	return nil
 }
 
-// IsRatingBlocked calls isRatingBlocked on the remote Binder endpoint.
+// IsRatingBlocked invokes isRatingBlocked on the Binder endpoint and processes its reply.
 //
-// Example: call IsRatingBlocked on the ITvInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputManagerProxy) IsRatingBlocked(
 	ctx context.Context,
 	rating string,
@@ -1341,9 +1341,9 @@ func (p *TvInputManagerProxy) IsRatingBlocked(
 	return _result, nil
 }
 
-// GetBlockedRatings calls getBlockedRatings on the remote Binder endpoint.
+// GetBlockedRatings invokes getBlockedRatings on the Binder endpoint and processes its reply.
 //
-// Example: call GetBlockedRatings on the ITvInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputManagerProxy) GetBlockedRatings(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -1434,9 +1434,9 @@ func (p *TvInputManagerProxy) GetBlockedRatings(
 	return _result, nil
 }
 
-// AddBlockedRating calls addBlockedRating on the remote Binder endpoint.
+// AddBlockedRating invokes addBlockedRating on the Binder endpoint and processes its reply.
 //
-// Example: call AddBlockedRating on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) AddBlockedRating(
 	ctx context.Context,
 	rating string,
@@ -1513,9 +1513,9 @@ func (p *TvInputManagerProxy) AddBlockedRating(
 	return nil
 }
 
-// RemoveBlockedRating calls removeBlockedRating on the remote Binder endpoint.
+// RemoveBlockedRating invokes removeBlockedRating on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveBlockedRating on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) RemoveBlockedRating(
 	ctx context.Context,
 	rating string,
@@ -1592,9 +1592,9 @@ func (p *TvInputManagerProxy) RemoveBlockedRating(
 	return nil
 }
 
-// CreateSession calls createSession on the remote Binder endpoint.
+// CreateSession invokes createSession on the Binder endpoint and processes its reply.
 //
-// Example: call CreateSession on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) CreateSession(
 	ctx context.Context,
 	client ITvInputClient,
@@ -1705,9 +1705,9 @@ func (p *TvInputManagerProxy) CreateSession(
 	return nil
 }
 
-// ReleaseSession calls releaseSession on the remote Binder endpoint.
+// ReleaseSession invokes releaseSession on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseSession on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) ReleaseSession(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -1796,9 +1796,9 @@ func (p *TvInputManagerProxy) ReleaseSession(
 	return nil
 }
 
-// GetClientPid calls getClientPid on the remote Binder endpoint.
+// GetClientPid invokes getClientPid on the Binder endpoint and processes its reply.
 //
-// Example: call GetClientPid on the ITvInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputManagerProxy) GetClientPid(
 	ctx context.Context,
 	sessionId string,
@@ -1876,9 +1876,9 @@ func (p *TvInputManagerProxy) GetClientPid(
 	return _result, nil
 }
 
-// GetClientPriority calls getClientPriority on the remote Binder endpoint.
+// GetClientPriority invokes getClientPriority on the Binder endpoint and processes its reply.
 //
-// Example: call GetClientPriority on the ITvInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputManagerProxy) GetClientPriority(
 	ctx context.Context,
 	useCase int32,
@@ -1960,9 +1960,9 @@ func (p *TvInputManagerProxy) GetClientPriority(
 	return _result, nil
 }
 
-// SetMainSession calls setMainSession on the remote Binder endpoint.
+// SetMainSession invokes setMainSession on the Binder endpoint and processes its reply.
 //
-// Example: call SetMainSession on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) SetMainSession(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2051,9 +2051,9 @@ func (p *TvInputManagerProxy) SetMainSession(
 	return nil
 }
 
-// SetSurface calls setSurface on the remote Binder endpoint.
+// SetSurface invokes setSurface on the Binder endpoint and processes its reply.
 //
-// Example: call SetSurface on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) SetSurface(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2152,9 +2152,9 @@ func (p *TvInputManagerProxy) SetSurface(
 	return nil
 }
 
-// DispatchSurfaceChanged calls dispatchSurfaceChanged on the remote Binder endpoint.
+// DispatchSurfaceChanged invokes dispatchSurfaceChanged on the Binder endpoint and processes its reply.
 //
-// Example: call DispatchSurfaceChanged on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) DispatchSurfaceChanged(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2255,9 +2255,9 @@ func (p *TvInputManagerProxy) DispatchSurfaceChanged(
 	return nil
 }
 
-// SetVolume calls setVolume on the remote Binder endpoint.
+// SetVolume invokes setVolume on the Binder endpoint and processes its reply.
 //
-// Example: call SetVolume on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) SetVolume(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2350,9 +2350,9 @@ func (p *TvInputManagerProxy) SetVolume(
 	return nil
 }
 
-// Tune calls tune on the remote Binder endpoint.
+// Tune invokes tune on the Binder endpoint and processes its reply.
 //
-// Example: call Tune on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) Tune(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2461,9 +2461,9 @@ func (p *TvInputManagerProxy) Tune(
 	return nil
 }
 
-// SetCaptionEnabled calls setCaptionEnabled on the remote Binder endpoint.
+// SetCaptionEnabled invokes setCaptionEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetCaptionEnabled on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) SetCaptionEnabled(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2556,9 +2556,9 @@ func (p *TvInputManagerProxy) SetCaptionEnabled(
 	return nil
 }
 
-// SelectTrack calls selectTrack on the remote Binder endpoint.
+// SelectTrack invokes selectTrack on the Binder endpoint and processes its reply.
 //
-// Example: call SelectTrack on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) SelectTrack(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2655,9 +2655,9 @@ func (p *TvInputManagerProxy) SelectTrack(
 	return nil
 }
 
-// SelectAudioPresentation calls selectAudioPresentation on the remote Binder endpoint.
+// SelectAudioPresentation invokes selectAudioPresentation on the Binder endpoint and processes its reply.
 //
-// Example: call SelectAudioPresentation on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) SelectAudioPresentation(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2754,9 +2754,9 @@ func (p *TvInputManagerProxy) SelectAudioPresentation(
 	return nil
 }
 
-// SetInteractiveAppNotificationEnabled calls setInteractiveAppNotificationEnabled on the remote Binder endpoint.
+// SetInteractiveAppNotificationEnabled invokes setInteractiveAppNotificationEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetInteractiveAppNotificationEnabled on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) SetInteractiveAppNotificationEnabled(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2849,9 +2849,9 @@ func (p *TvInputManagerProxy) SetInteractiveAppNotificationEnabled(
 	return nil
 }
 
-// SendAppPrivateCommand calls sendAppPrivateCommand on the remote Binder endpoint.
+// SendAppPrivateCommand invokes sendAppPrivateCommand on the Binder endpoint and processes its reply.
 //
-// Example: call SendAppPrivateCommand on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) SendAppPrivateCommand(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -2954,9 +2954,9 @@ func (p *TvInputManagerProxy) SendAppPrivateCommand(
 	return nil
 }
 
-// CreateOverlayView calls createOverlayView on the remote Binder endpoint.
+// CreateOverlayView invokes createOverlayView on the Binder endpoint and processes its reply.
 //
-// Example: call CreateOverlayView on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) CreateOverlayView(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -3063,9 +3063,9 @@ func (p *TvInputManagerProxy) CreateOverlayView(
 	return nil
 }
 
-// RelayoutOverlayView calls relayoutOverlayView on the remote Binder endpoint.
+// RelayoutOverlayView invokes relayoutOverlayView on the Binder endpoint and processes its reply.
 //
-// Example: call RelayoutOverlayView on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) RelayoutOverlayView(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -3164,9 +3164,9 @@ func (p *TvInputManagerProxy) RelayoutOverlayView(
 	return nil
 }
 
-// RemoveOverlayView calls removeOverlayView on the remote Binder endpoint.
+// RemoveOverlayView invokes removeOverlayView on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveOverlayView on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) RemoveOverlayView(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -3255,9 +3255,9 @@ func (p *TvInputManagerProxy) RemoveOverlayView(
 	return nil
 }
 
-// UnblockContent calls unblockContent on the remote Binder endpoint.
+// UnblockContent invokes unblockContent on the Binder endpoint and processes its reply.
 //
-// Example: call UnblockContent on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) UnblockContent(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -3350,9 +3350,9 @@ func (p *TvInputManagerProxy) UnblockContent(
 	return nil
 }
 
-// TimeShiftPlay calls timeShiftPlay on the remote Binder endpoint.
+// TimeShiftPlay invokes timeShiftPlay on the Binder endpoint and processes its reply.
 //
-// Example: call TimeShiftPlay on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) TimeShiftPlay(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -3451,9 +3451,9 @@ func (p *TvInputManagerProxy) TimeShiftPlay(
 	return nil
 }
 
-// TimeShiftPause calls timeShiftPause on the remote Binder endpoint.
+// TimeShiftPause invokes timeShiftPause on the Binder endpoint and processes its reply.
 //
-// Example: call TimeShiftPause on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) TimeShiftPause(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -3542,9 +3542,9 @@ func (p *TvInputManagerProxy) TimeShiftPause(
 	return nil
 }
 
-// TimeShiftResume calls timeShiftResume on the remote Binder endpoint.
+// TimeShiftResume invokes timeShiftResume on the Binder endpoint and processes its reply.
 //
-// Example: call TimeShiftResume on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) TimeShiftResume(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -3633,9 +3633,9 @@ func (p *TvInputManagerProxy) TimeShiftResume(
 	return nil
 }
 
-// TimeShiftSeekTo calls timeShiftSeekTo on the remote Binder endpoint.
+// TimeShiftSeekTo invokes timeShiftSeekTo on the Binder endpoint and processes its reply.
 //
-// Example: call TimeShiftSeekTo on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) TimeShiftSeekTo(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -3728,9 +3728,9 @@ func (p *TvInputManagerProxy) TimeShiftSeekTo(
 	return nil
 }
 
-// TimeShiftSetPlaybackParams calls timeShiftSetPlaybackParams on the remote Binder endpoint.
+// TimeShiftSetPlaybackParams invokes timeShiftSetPlaybackParams on the Binder endpoint and processes its reply.
 //
-// Example: call TimeShiftSetPlaybackParams on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) TimeShiftSetPlaybackParams(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -3829,9 +3829,9 @@ func (p *TvInputManagerProxy) TimeShiftSetPlaybackParams(
 	return nil
 }
 
-// TimeShiftSetMode calls timeShiftSetMode on the remote Binder endpoint.
+// TimeShiftSetMode invokes timeShiftSetMode on the Binder endpoint and processes its reply.
 //
-// Example: call TimeShiftSetMode on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) TimeShiftSetMode(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -3924,9 +3924,9 @@ func (p *TvInputManagerProxy) TimeShiftSetMode(
 	return nil
 }
 
-// TimeShiftEnablePositionTracking calls timeShiftEnablePositionTracking on the remote Binder endpoint.
+// TimeShiftEnablePositionTracking invokes timeShiftEnablePositionTracking on the Binder endpoint and processes its reply.
 //
-// Example: call TimeShiftEnablePositionTracking on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) TimeShiftEnablePositionTracking(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -4019,9 +4019,9 @@ func (p *TvInputManagerProxy) TimeShiftEnablePositionTracking(
 	return nil
 }
 
-// GetCurrentTunedInfos calls getCurrentTunedInfos on the remote Binder endpoint.
+// GetCurrentTunedInfos invokes getCurrentTunedInfos on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentTunedInfos on the ITvInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputManagerProxy) GetCurrentTunedInfos(
 	ctx context.Context,
 ) (_result []TunedInfo, _err error) {
@@ -4117,9 +4117,9 @@ func (p *TvInputManagerProxy) GetCurrentTunedInfos(
 	return _result, nil
 }
 
-// StartRecording calls startRecording on the remote Binder endpoint.
+// StartRecording invokes startRecording on the Binder endpoint and processes its reply.
 //
-// Example: call StartRecording on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) StartRecording(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -4228,9 +4228,9 @@ func (p *TvInputManagerProxy) StartRecording(
 	return nil
 }
 
-// StopRecording calls stopRecording on the remote Binder endpoint.
+// StopRecording invokes stopRecording on the Binder endpoint and processes its reply.
 //
-// Example: call StopRecording on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) StopRecording(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -4319,9 +4319,9 @@ func (p *TvInputManagerProxy) StopRecording(
 	return nil
 }
 
-// PauseRecording calls pauseRecording on the remote Binder endpoint.
+// PauseRecording invokes pauseRecording on the Binder endpoint and processes its reply.
 //
-// Example: call PauseRecording on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) PauseRecording(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -4420,9 +4420,9 @@ func (p *TvInputManagerProxy) PauseRecording(
 	return nil
 }
 
-// ResumeRecording calls resumeRecording on the remote Binder endpoint.
+// ResumeRecording invokes resumeRecording on the Binder endpoint and processes its reply.
 //
-// Example: call ResumeRecording on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) ResumeRecording(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -4521,9 +4521,9 @@ func (p *TvInputManagerProxy) ResumeRecording(
 	return nil
 }
 
-// ResumePlayback calls resumePlayback on the remote Binder endpoint.
+// ResumePlayback invokes resumePlayback on the Binder endpoint and processes its reply.
 //
-// Example: call ResumePlayback on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) ResumePlayback(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -4612,9 +4612,9 @@ func (p *TvInputManagerProxy) ResumePlayback(
 	return nil
 }
 
-// StopPlayback calls stopPlayback on the remote Binder endpoint.
+// StopPlayback invokes stopPlayback on the Binder endpoint and processes its reply.
 //
-// Example: call StopPlayback on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) StopPlayback(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -4707,9 +4707,9 @@ func (p *TvInputManagerProxy) StopPlayback(
 	return nil
 }
 
-// RequestBroadcastInfo calls requestBroadcastInfo on the remote Binder endpoint.
+// RequestBroadcastInfo invokes requestBroadcastInfo on the Binder endpoint and processes its reply.
 //
-// Example: call RequestBroadcastInfo on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) RequestBroadcastInfo(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -4808,9 +4808,9 @@ func (p *TvInputManagerProxy) RequestBroadcastInfo(
 	return nil
 }
 
-// RemoveBroadcastInfo calls removeBroadcastInfo on the remote Binder endpoint.
+// RemoveBroadcastInfo invokes removeBroadcastInfo on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveBroadcastInfo on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) RemoveBroadcastInfo(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -4903,9 +4903,9 @@ func (p *TvInputManagerProxy) RemoveBroadcastInfo(
 	return nil
 }
 
-// RequestAd calls requestAd on the remote Binder endpoint.
+// RequestAd invokes requestAd on the Binder endpoint and processes its reply.
 //
-// Example: call RequestAd on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) RequestAd(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -5004,9 +5004,9 @@ func (p *TvInputManagerProxy) RequestAd(
 	return nil
 }
 
-// NotifyAdBufferReady calls notifyAdBufferReady on the remote Binder endpoint.
+// NotifyAdBufferReady invokes notifyAdBufferReady on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyAdBufferReady on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) NotifyAdBufferReady(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -5105,9 +5105,9 @@ func (p *TvInputManagerProxy) NotifyAdBufferReady(
 	return nil
 }
 
-// NotifyTvMessage calls notifyTvMessage on the remote Binder endpoint.
+// NotifyTvMessage invokes notifyTvMessage on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyTvMessage on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) NotifyTvMessage(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -5210,9 +5210,9 @@ func (p *TvInputManagerProxy) NotifyTvMessage(
 	return nil
 }
 
-// SetTvMessageEnabled calls setTvMessageEnabled on the remote Binder endpoint.
+// SetTvMessageEnabled invokes setTvMessageEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetTvMessageEnabled on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) SetTvMessageEnabled(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -5309,9 +5309,9 @@ func (p *TvInputManagerProxy) SetTvMessageEnabled(
 	return nil
 }
 
-// GetHardwareList calls getHardwareList on the remote Binder endpoint.
+// GetHardwareList invokes getHardwareList on the Binder endpoint and processes its reply.
 //
-// Example: call GetHardwareList on the ITvInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputManagerProxy) GetHardwareList(
 	ctx context.Context,
 ) (_result []TvInputHardwareInfo, _err error) {
@@ -5403,9 +5403,9 @@ func (p *TvInputManagerProxy) GetHardwareList(
 	return _result, nil
 }
 
-// AcquireTvInputHardware calls acquireTvInputHardware on the remote Binder endpoint.
+// AcquireTvInputHardware invokes acquireTvInputHardware on the Binder endpoint and processes its reply.
 //
-// Example: call AcquireTvInputHardware on the ITvInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputManagerProxy) AcquireTvInputHardware(
 	ctx context.Context,
 	deviceId int32,
@@ -5524,9 +5524,9 @@ func (p *TvInputManagerProxy) AcquireTvInputHardware(
 	return _result, nil
 }
 
-// ReleaseTvInputHardware calls releaseTvInputHardware on the remote Binder endpoint.
+// ReleaseTvInputHardware invokes releaseTvInputHardware on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseTvInputHardware on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) ReleaseTvInputHardware(
 	ctx context.Context,
 	deviceId int32,
@@ -5619,9 +5619,9 @@ func (p *TvInputManagerProxy) ReleaseTvInputHardware(
 	return nil
 }
 
-// GetAvailableTvStreamConfigList calls getAvailableTvStreamConfigList on the remote Binder endpoint.
+// GetAvailableTvStreamConfigList invokes getAvailableTvStreamConfigList on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvailableTvStreamConfigList on the ITvInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputManagerProxy) GetAvailableTvStreamConfigList(
 	ctx context.Context,
 	inputId string,
@@ -5721,9 +5721,9 @@ func (p *TvInputManagerProxy) GetAvailableTvStreamConfigList(
 	return _result, nil
 }
 
-// CaptureFrame calls captureFrame on the remote Binder endpoint.
+// CaptureFrame invokes captureFrame on the Binder endpoint and processes its reply.
 //
-// Example: call CaptureFrame on the ITvInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputManagerProxy) CaptureFrame(
 	ctx context.Context,
 	inputId string,
@@ -5825,9 +5825,9 @@ func (p *TvInputManagerProxy) CaptureFrame(
 	return _result, nil
 }
 
-// IsSingleSessionActive calls isSingleSessionActive on the remote Binder endpoint.
+// IsSingleSessionActive invokes isSingleSessionActive on the Binder endpoint and processes its reply.
 //
-// Example: call IsSingleSessionActive on the ITvInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputManagerProxy) IsSingleSessionActive(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5905,9 +5905,9 @@ func (p *TvInputManagerProxy) IsSingleSessionActive(
 	return _result, nil
 }
 
-// GetDvbDeviceList calls getDvbDeviceList on the remote Binder endpoint.
+// GetDvbDeviceList invokes getDvbDeviceList on the Binder endpoint and processes its reply.
 //
-// Example: call GetDvbDeviceList on the ITvInputManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputManagerProxy) GetDvbDeviceList(
 	ctx context.Context,
 ) (_result []DvbDeviceInfo, _err error) {
@@ -5999,9 +5999,9 @@ func (p *TvInputManagerProxy) GetDvbDeviceList(
 	return _result, nil
 }
 
-// OpenDvbDevice calls openDvbDevice on the remote Binder endpoint.
+// OpenDvbDevice invokes openDvbDevice on the Binder endpoint and processes its reply.
 //
-// Example: call OpenDvbDevice on the ITvInputManager service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *TvInputManagerProxy) OpenDvbDevice(
 	ctx context.Context,
 	info DvbDeviceInfo,
@@ -6089,9 +6089,9 @@ func (p *TvInputManagerProxy) OpenDvbDevice(
 	return _result, nil
 }
 
-// SendTvInputNotifyIntent calls sendTvInputNotifyIntent on the remote Binder endpoint.
+// SendTvInputNotifyIntent invokes sendTvInputNotifyIntent on the Binder endpoint and processes its reply.
 //
-// Example: call SendTvInputNotifyIntent on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) SendTvInputNotifyIntent(
 	ctx context.Context,
 	intent content.Intent,
@@ -6182,9 +6182,9 @@ func (p *TvInputManagerProxy) SendTvInputNotifyIntent(
 	return nil
 }
 
-// RequestChannelBrowsable calls requestChannelBrowsable on the remote Binder endpoint.
+// RequestChannelBrowsable invokes requestChannelBrowsable on the Binder endpoint and processes its reply.
 //
-// Example: call RequestChannelBrowsable on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) RequestChannelBrowsable(
 	ctx context.Context,
 	channelUri net.Uri,
@@ -6275,9 +6275,9 @@ func (p *TvInputManagerProxy) RequestChannelBrowsable(
 	return nil
 }
 
-// AddHardwareDevice calls addHardwareDevice on the remote Binder endpoint.
+// AddHardwareDevice invokes addHardwareDevice on the Binder endpoint and processes its reply.
 //
-// Example: call AddHardwareDevice on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) AddHardwareDevice(
 	ctx context.Context,
 	deviceId int32,
@@ -6350,9 +6350,9 @@ func (p *TvInputManagerProxy) AddHardwareDevice(
 	return nil
 }
 
-// RemoveHardwareDevice calls removeHardwareDevice on the remote Binder endpoint.
+// RemoveHardwareDevice invokes removeHardwareDevice on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveHardwareDevice on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) RemoveHardwareDevice(
 	ctx context.Context,
 	deviceId int32,
@@ -6425,9 +6425,9 @@ func (p *TvInputManagerProxy) RemoveHardwareDevice(
 	return nil
 }
 
-// SetVideoFrozen calls setVideoFrozen on the remote Binder endpoint.
+// SetVideoFrozen invokes setVideoFrozen on the Binder endpoint and processes its reply.
 //
-// Example: call SetVideoFrozen on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) SetVideoFrozen(
 	ctx context.Context,
 	sessionToken binder.IBinder,
@@ -6520,9 +6520,9 @@ func (p *TvInputManagerProxy) SetVideoFrozen(
 	return nil
 }
 
-// NotifyTvAdSessionData calls notifyTvAdSessionData on the remote Binder endpoint.
+// NotifyTvAdSessionData invokes notifyTvAdSessionData on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyTvAdSessionData on the ITvInputManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputManagerProxy) NotifyTvAdSessionData(
 	ctx context.Context,
 	sessionToken binder.IBinder,

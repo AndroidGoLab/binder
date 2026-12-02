@@ -83,9 +83,9 @@ func (p *RadioVoiceIndicationProxy) AsBinder() binder.IBinder {
 
 var _ IRadioVoiceIndication = (*RadioVoiceIndicationProxy)(nil)
 
-// CallRing calls callRing on the remote Binder endpoint.
+// CallRing invokes callRing on the Binder endpoint without a service reply.
 //
-// Example: call CallRing on the IRadioVoiceIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioVoiceIndicationProxy) CallRing(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -161,9 +161,9 @@ func (p *RadioVoiceIndicationProxy) CallRing(
 	return _err
 }
 
-// CallStateChanged calls callStateChanged on the remote Binder endpoint.
+// CallStateChanged invokes callStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call CallStateChanged on the IRadioVoiceIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioVoiceIndicationProxy) CallStateChanged(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -225,9 +225,9 @@ func (p *RadioVoiceIndicationProxy) CallStateChanged(
 	return _err
 }
 
-// CdmaCallWaiting calls cdmaCallWaiting on the remote Binder endpoint.
+// CdmaCallWaiting invokes cdmaCallWaiting on the Binder endpoint without a service reply.
 //
-// Example: call CdmaCallWaiting on the IRadioVoiceIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioVoiceIndicationProxy) CdmaCallWaiting(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -299,9 +299,9 @@ func (p *RadioVoiceIndicationProxy) CdmaCallWaiting(
 	return _err
 }
 
-// CdmaInfoRec calls cdmaInfoRec on the remote Binder endpoint.
+// CdmaInfoRec invokes cdmaInfoRec on the Binder endpoint without a service reply.
 //
-// Example: call CdmaInfoRec on the IRadioVoiceIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioVoiceIndicationProxy) CdmaInfoRec(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -383,9 +383,9 @@ func (p *RadioVoiceIndicationProxy) CdmaInfoRec(
 	return _err
 }
 
-// CdmaOtaProvisionStatus calls cdmaOtaProvisionStatus on the remote Binder endpoint.
+// CdmaOtaProvisionStatus invokes cdmaOtaProvisionStatus on the Binder endpoint without a service reply.
 //
-// Example: call CdmaOtaProvisionStatus on the IRadioVoiceIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioVoiceIndicationProxy) CdmaOtaProvisionStatus(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -451,9 +451,9 @@ func (p *RadioVoiceIndicationProxy) CdmaOtaProvisionStatus(
 	return _err
 }
 
-// CurrentEmergencyNumberList calls currentEmergencyNumberList on the remote Binder endpoint.
+// CurrentEmergencyNumberList invokes currentEmergencyNumberList on the Binder endpoint without a service reply.
 //
-// Example: call CurrentEmergencyNumberList on the IRadioVoiceIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioVoiceIndicationProxy) CurrentEmergencyNumberList(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -535,9 +535,9 @@ func (p *RadioVoiceIndicationProxy) CurrentEmergencyNumberList(
 	return _err
 }
 
-// EnterEmergencyCallbackMode calls enterEmergencyCallbackMode on the remote Binder endpoint.
+// EnterEmergencyCallbackMode invokes enterEmergencyCallbackMode on the Binder endpoint without a service reply.
 //
-// Example: call EnterEmergencyCallbackMode on the IRadioVoiceIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioVoiceIndicationProxy) EnterEmergencyCallbackMode(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -599,9 +599,9 @@ func (p *RadioVoiceIndicationProxy) EnterEmergencyCallbackMode(
 	return _err
 }
 
-// ExitEmergencyCallbackMode calls exitEmergencyCallbackMode on the remote Binder endpoint.
+// ExitEmergencyCallbackMode invokes exitEmergencyCallbackMode on the Binder endpoint without a service reply.
 //
-// Example: call ExitEmergencyCallbackMode on the IRadioVoiceIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioVoiceIndicationProxy) ExitEmergencyCallbackMode(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -663,9 +663,9 @@ func (p *RadioVoiceIndicationProxy) ExitEmergencyCallbackMode(
 	return _err
 }
 
-// IndicateRingbackTone calls indicateRingbackTone on the remote Binder endpoint.
+// IndicateRingbackTone invokes indicateRingbackTone on the Binder endpoint without a service reply.
 //
-// Example: call IndicateRingbackTone on the IRadioVoiceIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioVoiceIndicationProxy) IndicateRingbackTone(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -731,9 +731,9 @@ func (p *RadioVoiceIndicationProxy) IndicateRingbackTone(
 	return _err
 }
 
-// OnSupplementaryServiceIndication calls onSupplementaryServiceIndication on the remote Binder endpoint.
+// OnSupplementaryServiceIndication invokes onSupplementaryServiceIndication on the Binder endpoint without a service reply.
 //
-// Example: call OnSupplementaryServiceIndication on the IRadioVoiceIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioVoiceIndicationProxy) OnSupplementaryServiceIndication(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -805,9 +805,9 @@ func (p *RadioVoiceIndicationProxy) OnSupplementaryServiceIndication(
 	return _err
 }
 
-// OnUssd calls onUssd on the remote Binder endpoint.
+// OnUssd invokes onUssd on the Binder endpoint without a service reply.
 //
-// Example: call OnUssd on the IRadioVoiceIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioVoiceIndicationProxy) OnUssd(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -877,9 +877,9 @@ func (p *RadioVoiceIndicationProxy) OnUssd(
 	return _err
 }
 
-// ResendIncallMute calls resendIncallMute on the remote Binder endpoint.
+// ResendIncallMute invokes resendIncallMute on the Binder endpoint without a service reply.
 //
-// Example: call ResendIncallMute on the IRadioVoiceIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioVoiceIndicationProxy) ResendIncallMute(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -941,9 +941,9 @@ func (p *RadioVoiceIndicationProxy) ResendIncallMute(
 	return _err
 }
 
-// SrvccStateNotify calls srvccStateNotify on the remote Binder endpoint.
+// SrvccStateNotify invokes srvccStateNotify on the Binder endpoint without a service reply.
 //
-// Example: call SrvccStateNotify on the IRadioVoiceIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioVoiceIndicationProxy) SrvccStateNotify(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -1009,9 +1009,9 @@ func (p *RadioVoiceIndicationProxy) SrvccStateNotify(
 	return _err
 }
 
-// StkCallControlAlphaNotify calls stkCallControlAlphaNotify on the remote Binder endpoint.
+// StkCallControlAlphaNotify invokes stkCallControlAlphaNotify on the Binder endpoint without a service reply.
 //
-// Example: call StkCallControlAlphaNotify on the IRadioVoiceIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioVoiceIndicationProxy) StkCallControlAlphaNotify(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -1077,9 +1077,9 @@ func (p *RadioVoiceIndicationProxy) StkCallControlAlphaNotify(
 	return _err
 }
 
-// StkCallSetup calls stkCallSetup on the remote Binder endpoint.
+// StkCallSetup invokes stkCallSetup on the Binder endpoint without a service reply.
 //
-// Example: call StkCallSetup on the IRadioVoiceIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioVoiceIndicationProxy) StkCallSetup(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,

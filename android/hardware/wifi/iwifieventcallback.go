@@ -49,9 +49,9 @@ func (p *WifiEventCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IWifiEventCallback = (*WifiEventCallbackProxy)(nil)
 
-// OnFailure calls onFailure on the remote Binder endpoint.
+// OnFailure invokes onFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnFailure on the IWifiEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiEventCallbackProxy) OnFailure(
 	ctx context.Context,
 	status WifiStatusCode,
@@ -113,9 +113,9 @@ func (p *WifiEventCallbackProxy) OnFailure(
 	return _err
 }
 
-// OnStart calls onStart on the remote Binder endpoint.
+// OnStart invokes onStart on the Binder endpoint without a service reply.
 //
-// Example: call OnStart on the IWifiEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiEventCallbackProxy) OnStart(
 	ctx context.Context,
 ) (_err error) {
@@ -173,9 +173,9 @@ func (p *WifiEventCallbackProxy) OnStart(
 	return _err
 }
 
-// OnStop calls onStop on the remote Binder endpoint.
+// OnStop invokes onStop on the Binder endpoint without a service reply.
 //
-// Example: call OnStop on the IWifiEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiEventCallbackProxy) OnStop(
 	ctx context.Context,
 ) (_err error) {
@@ -233,9 +233,9 @@ func (p *WifiEventCallbackProxy) OnStop(
 	return _err
 }
 
-// OnSubsystemRestart calls onSubsystemRestart on the remote Binder endpoint.
+// OnSubsystemRestart invokes onSubsystemRestart on the Binder endpoint without a service reply.
 //
-// Example: call OnSubsystemRestart on the IWifiEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiEventCallbackProxy) OnSubsystemRestart(
 	ctx context.Context,
 	status WifiStatusCode,

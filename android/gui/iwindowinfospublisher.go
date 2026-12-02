@@ -40,9 +40,9 @@ func (p *WindowInfosPublisherProxy) AsBinder() binder.IBinder {
 
 var _ IWindowInfosPublisher = (*WindowInfosPublisherProxy)(nil)
 
-// AckWindowInfosReceived calls ackWindowInfosReceived on the remote Binder endpoint.
+// AckWindowInfosReceived invokes ackWindowInfosReceived on the Binder endpoint without a service reply.
 //
-// Example: call AckWindowInfosReceived on the IWindowInfosPublisher service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowInfosPublisherProxy) AckWindowInfosReceived(
 	ctx context.Context,
 	vsyncId int64,

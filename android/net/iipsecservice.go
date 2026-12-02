@@ -85,9 +85,9 @@ func (p *IpSecServiceProxy) AsBinder() binder.IBinder {
 
 var _ IIpSecService = (*IpSecServiceProxy)(nil)
 
-// AllocateSecurityParameterIndex calls allocateSecurityParameterIndex on the remote Binder endpoint.
+// AllocateSecurityParameterIndex invokes allocateSecurityParameterIndex on the Binder endpoint and processes its reply.
 //
-// Example: call AllocateSecurityParameterIndex on the IIpSecService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IpSecServiceProxy) AllocateSecurityParameterIndex(
 	ctx context.Context,
 	destinationAddress string,
@@ -190,9 +190,9 @@ func (p *IpSecServiceProxy) AllocateSecurityParameterIndex(
 	return _result, nil
 }
 
-// ReleaseSecurityParameterIndex calls releaseSecurityParameterIndex on the remote Binder endpoint.
+// ReleaseSecurityParameterIndex invokes releaseSecurityParameterIndex on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseSecurityParameterIndex on the IIpSecService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IpSecServiceProxy) ReleaseSecurityParameterIndex(
 	ctx context.Context,
 	resourceId int32,
@@ -265,9 +265,9 @@ func (p *IpSecServiceProxy) ReleaseSecurityParameterIndex(
 	return nil
 }
 
-// OpenUdpEncapsulationSocket calls openUdpEncapsulationSocket on the remote Binder endpoint.
+// OpenUdpEncapsulationSocket invokes openUdpEncapsulationSocket on the Binder endpoint and processes its reply.
 //
-// Example: call OpenUdpEncapsulationSocket on the IIpSecService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IpSecServiceProxy) OpenUdpEncapsulationSocket(
 	ctx context.Context,
 	port int32,
@@ -366,9 +366,9 @@ func (p *IpSecServiceProxy) OpenUdpEncapsulationSocket(
 	return _result, nil
 }
 
-// CloseUdpEncapsulationSocket calls closeUdpEncapsulationSocket on the remote Binder endpoint.
+// CloseUdpEncapsulationSocket invokes closeUdpEncapsulationSocket on the Binder endpoint and processes its reply.
 //
-// Example: call CloseUdpEncapsulationSocket on the IIpSecService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IpSecServiceProxy) CloseUdpEncapsulationSocket(
 	ctx context.Context,
 	resourceId int32,
@@ -441,9 +441,9 @@ func (p *IpSecServiceProxy) CloseUdpEncapsulationSocket(
 	return nil
 }
 
-// CreateTunnelInterface calls createTunnelInterface on the remote Binder endpoint.
+// CreateTunnelInterface invokes createTunnelInterface on the Binder endpoint and processes its reply.
 //
-// Example: call CreateTunnelInterface on the IIpSecService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IpSecServiceProxy) CreateTunnelInterface(
 	ctx context.Context,
 	localAddr string,
@@ -560,9 +560,9 @@ func (p *IpSecServiceProxy) CreateTunnelInterface(
 	return _result, nil
 }
 
-// AddAddressToTunnelInterface calls addAddressToTunnelInterface on the remote Binder endpoint.
+// AddAddressToTunnelInterface invokes addAddressToTunnelInterface on the Binder endpoint and processes its reply.
 //
-// Example: call AddAddressToTunnelInterface on the IIpSecService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IpSecServiceProxy) AddAddressToTunnelInterface(
 	ctx context.Context,
 	tunnelResourceId int32,
@@ -646,9 +646,9 @@ func (p *IpSecServiceProxy) AddAddressToTunnelInterface(
 	return nil
 }
 
-// RemoveAddressFromTunnelInterface calls removeAddressFromTunnelInterface on the remote Binder endpoint.
+// RemoveAddressFromTunnelInterface invokes removeAddressFromTunnelInterface on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveAddressFromTunnelInterface on the IIpSecService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IpSecServiceProxy) RemoveAddressFromTunnelInterface(
 	ctx context.Context,
 	tunnelResourceId int32,
@@ -732,9 +732,9 @@ func (p *IpSecServiceProxy) RemoveAddressFromTunnelInterface(
 	return nil
 }
 
-// SetNetworkForTunnelInterface calls setNetworkForTunnelInterface on the remote Binder endpoint.
+// SetNetworkForTunnelInterface invokes setNetworkForTunnelInterface on the Binder endpoint and processes its reply.
 //
-// Example: call SetNetworkForTunnelInterface on the IIpSecService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IpSecServiceProxy) SetNetworkForTunnelInterface(
 	ctx context.Context,
 	tunnelResourceId int32,
@@ -821,9 +821,9 @@ func (p *IpSecServiceProxy) SetNetworkForTunnelInterface(
 	return nil
 }
 
-// DeleteTunnelInterface calls deleteTunnelInterface on the remote Binder endpoint.
+// DeleteTunnelInterface invokes deleteTunnelInterface on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteTunnelInterface on the IIpSecService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IpSecServiceProxy) DeleteTunnelInterface(
 	ctx context.Context,
 	resourceId int32,
@@ -900,9 +900,9 @@ func (p *IpSecServiceProxy) DeleteTunnelInterface(
 	return nil
 }
 
-// CreateTransform calls createTransform on the remote Binder endpoint.
+// CreateTransform invokes createTransform on the Binder endpoint and processes its reply.
 //
-// Example: call CreateTransform on the IIpSecService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IpSecServiceProxy) CreateTransform(
 	ctx context.Context,
 	c *IpSecConfig,
@@ -1008,9 +1008,9 @@ func (p *IpSecServiceProxy) CreateTransform(
 	return _result, nil
 }
 
-// MigrateTransform calls migrateTransform on the remote Binder endpoint.
+// MigrateTransform invokes migrateTransform on the Binder endpoint and processes its reply.
 //
-// Example: call MigrateTransform on the IIpSecService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IpSecServiceProxy) MigrateTransform(
 	ctx context.Context,
 	transformId int32,
@@ -1095,9 +1095,9 @@ func (p *IpSecServiceProxy) MigrateTransform(
 	return nil
 }
 
-// DeleteTransform calls deleteTransform on the remote Binder endpoint.
+// DeleteTransform invokes deleteTransform on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteTransform on the IIpSecService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IpSecServiceProxy) DeleteTransform(
 	ctx context.Context,
 	transformId int32,
@@ -1170,9 +1170,9 @@ func (p *IpSecServiceProxy) DeleteTransform(
 	return nil
 }
 
-// GetTransformState calls getTransformState on the remote Binder endpoint.
+// GetTransformState invokes getTransformState on the Binder endpoint and processes its reply.
 //
-// Example: call GetTransformState on the IIpSecService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IpSecServiceProxy) GetTransformState(
 	ctx context.Context,
 	transformId int32,
@@ -1255,9 +1255,9 @@ func (p *IpSecServiceProxy) GetTransformState(
 	return _result, nil
 }
 
-// ApplyTransportModeTransform calls applyTransportModeTransform on the remote Binder endpoint.
+// ApplyTransportModeTransform invokes applyTransportModeTransform on the Binder endpoint and processes its reply.
 //
-// Example: call ApplyTransportModeTransform on the IIpSecService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IpSecServiceProxy) ApplyTransportModeTransform(
 	ctx context.Context,
 	socket int32,
@@ -1338,9 +1338,9 @@ func (p *IpSecServiceProxy) ApplyTransportModeTransform(
 	return nil
 }
 
-// ApplyTunnelModeTransform calls applyTunnelModeTransform on the remote Binder endpoint.
+// ApplyTunnelModeTransform invokes applyTunnelModeTransform on the Binder endpoint and processes its reply.
 //
-// Example: call ApplyTunnelModeTransform on the IIpSecService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IpSecServiceProxy) ApplyTunnelModeTransform(
 	ctx context.Context,
 	tunnelResourceId int32,
@@ -1425,9 +1425,9 @@ func (p *IpSecServiceProxy) ApplyTunnelModeTransform(
 	return nil
 }
 
-// RemoveTransportModeTransforms calls removeTransportModeTransforms on the remote Binder endpoint.
+// RemoveTransportModeTransforms invokes removeTransportModeTransforms on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveTransportModeTransforms on the IIpSecService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IpSecServiceProxy) RemoveTransportModeTransforms(
 	ctx context.Context,
 	socket int32,

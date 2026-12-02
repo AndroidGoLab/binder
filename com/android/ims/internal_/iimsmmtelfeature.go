@@ -91,9 +91,9 @@ func (p *ImsMMTelFeatureProxy) AsBinder() binder.IBinder {
 
 var _ IImsMMTelFeature = (*ImsMMTelFeatureProxy)(nil)
 
-// StartSession calls startSession on the remote Binder endpoint.
+// StartSession invokes startSession on the Binder endpoint and processes its reply.
 //
-// Example: call StartSession on the IImsMMTelFeature service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsMMTelFeatureProxy) StartSession(
 	ctx context.Context,
 	incomingCallIntent types.PendingIntent,
@@ -193,9 +193,9 @@ func (p *ImsMMTelFeatureProxy) StartSession(
 	return _result, nil
 }
 
-// EndSession calls endSession on the remote Binder endpoint.
+// EndSession invokes endSession on the Binder endpoint and processes its reply.
 //
-// Example: call EndSession on the IImsMMTelFeature service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsMMTelFeatureProxy) EndSession(
 	ctx context.Context,
 	sessionId int32,
@@ -268,9 +268,9 @@ func (p *ImsMMTelFeatureProxy) EndSession(
 	return nil
 }
 
-// IsConnected calls isConnected on the remote Binder endpoint.
+// IsConnected invokes isConnected on the Binder endpoint and processes its reply.
 //
-// Example: call IsConnected on the IImsMMTelFeature service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsMMTelFeatureProxy) IsConnected(
 	ctx context.Context,
 	callSessionType int32,
@@ -352,9 +352,9 @@ func (p *ImsMMTelFeatureProxy) IsConnected(
 	return _result, nil
 }
 
-// IsOpened calls isOpened on the remote Binder endpoint.
+// IsOpened invokes isOpened on the Binder endpoint and processes its reply.
 //
-// Example: call IsOpened on the IImsMMTelFeature service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsMMTelFeatureProxy) IsOpened(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -428,9 +428,9 @@ func (p *ImsMMTelFeatureProxy) IsOpened(
 	return _result, nil
 }
 
-// GetFeatureStatus calls getFeatureStatus on the remote Binder endpoint.
+// GetFeatureStatus invokes getFeatureStatus on the Binder endpoint and processes its reply.
 //
-// Example: call GetFeatureStatus on the IImsMMTelFeature service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsMMTelFeatureProxy) GetFeatureStatus(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -504,9 +504,9 @@ func (p *ImsMMTelFeatureProxy) GetFeatureStatus(
 	return _result, nil
 }
 
-// AddRegistrationListener calls addRegistrationListener on the remote Binder endpoint.
+// AddRegistrationListener invokes addRegistrationListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddRegistrationListener on the IImsMMTelFeature service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsMMTelFeatureProxy) AddRegistrationListener(
 	ctx context.Context,
 	listener IImsRegistrationListener,
@@ -591,9 +591,9 @@ func (p *ImsMMTelFeatureProxy) AddRegistrationListener(
 	return nil
 }
 
-// RemoveRegistrationListener calls removeRegistrationListener on the remote Binder endpoint.
+// RemoveRegistrationListener invokes removeRegistrationListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveRegistrationListener on the IImsMMTelFeature service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsMMTelFeatureProxy) RemoveRegistrationListener(
 	ctx context.Context,
 	listener IImsRegistrationListener,
@@ -678,9 +678,9 @@ func (p *ImsMMTelFeatureProxy) RemoveRegistrationListener(
 	return nil
 }
 
-// CreateCallProfile calls createCallProfile on the remote Binder endpoint.
+// CreateCallProfile invokes createCallProfile on the Binder endpoint and processes its reply.
 //
-// Example: call CreateCallProfile on the IImsMMTelFeature service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsMMTelFeatureProxy) CreateCallProfile(
 	ctx context.Context,
 	sessionId int32,
@@ -771,9 +771,9 @@ func (p *ImsMMTelFeatureProxy) CreateCallProfile(
 	return _result, nil
 }
 
-// CreateCallSession calls createCallSession on the remote Binder endpoint.
+// CreateCallSession invokes createCallSession on the Binder endpoint and processes its reply.
 //
-// Example: call CreateCallSession on the IImsMMTelFeature service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsMMTelFeatureProxy) CreateCallSession(
 	ctx context.Context,
 	sessionId int32,
@@ -872,9 +872,9 @@ func (p *ImsMMTelFeatureProxy) CreateCallSession(
 	return _result, nil
 }
 
-// GetPendingCallSession calls getPendingCallSession on the remote Binder endpoint.
+// GetPendingCallSession invokes getPendingCallSession on the Binder endpoint and processes its reply.
 //
-// Example: call GetPendingCallSession on the IImsMMTelFeature service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsMMTelFeatureProxy) GetPendingCallSession(
 	ctx context.Context,
 	sessionId int32,
@@ -967,9 +967,9 @@ func (p *ImsMMTelFeatureProxy) GetPendingCallSession(
 	return _result, nil
 }
 
-// GetUtInterface calls getUtInterface on the remote Binder endpoint.
+// GetUtInterface invokes getUtInterface on the Binder endpoint and processes its reply.
 //
-// Example: call GetUtInterface on the IImsMMTelFeature service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsMMTelFeatureProxy) GetUtInterface(
 	ctx context.Context,
 ) (_result IImsUt, _err error) {
@@ -1054,9 +1054,9 @@ func (p *ImsMMTelFeatureProxy) GetUtInterface(
 	return _result, nil
 }
 
-// GetConfigInterface calls getConfigInterface on the remote Binder endpoint.
+// GetConfigInterface invokes getConfigInterface on the Binder endpoint and processes its reply.
 //
-// Example: call GetConfigInterface on the IImsMMTelFeature service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsMMTelFeatureProxy) GetConfigInterface(
 	ctx context.Context,
 ) (_result IImsConfig, _err error) {
@@ -1141,9 +1141,9 @@ func (p *ImsMMTelFeatureProxy) GetConfigInterface(
 	return _result, nil
 }
 
-// TurnOnIms calls turnOnIms on the remote Binder endpoint.
+// TurnOnIms invokes turnOnIms on the Binder endpoint and processes its reply.
 //
-// Example: call TurnOnIms on the IImsMMTelFeature service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsMMTelFeatureProxy) TurnOnIms(
 	ctx context.Context,
 ) (_err error) {
@@ -1212,9 +1212,9 @@ func (p *ImsMMTelFeatureProxy) TurnOnIms(
 	return nil
 }
 
-// TurnOffIms calls turnOffIms on the remote Binder endpoint.
+// TurnOffIms invokes turnOffIms on the Binder endpoint and processes its reply.
 //
-// Example: call TurnOffIms on the IImsMMTelFeature service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsMMTelFeatureProxy) TurnOffIms(
 	ctx context.Context,
 ) (_err error) {
@@ -1283,9 +1283,9 @@ func (p *ImsMMTelFeatureProxy) TurnOffIms(
 	return nil
 }
 
-// GetEcbmInterface calls getEcbmInterface on the remote Binder endpoint.
+// GetEcbmInterface invokes getEcbmInterface on the Binder endpoint and processes its reply.
 //
-// Example: call GetEcbmInterface on the IImsMMTelFeature service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsMMTelFeatureProxy) GetEcbmInterface(
 	ctx context.Context,
 ) (_result IImsEcbm, _err error) {
@@ -1370,9 +1370,9 @@ func (p *ImsMMTelFeatureProxy) GetEcbmInterface(
 	return _result, nil
 }
 
-// SetUiTTYMode calls setUiTTYMode on the remote Binder endpoint.
+// SetUiTTYMode invokes setUiTTYMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetUiTTYMode on the IImsMMTelFeature service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsMMTelFeatureProxy) SetUiTTYMode(
 	ctx context.Context,
 	uiTtyMode int32,
@@ -1455,9 +1455,9 @@ func (p *ImsMMTelFeatureProxy) SetUiTTYMode(
 	return nil
 }
 
-// GetMultiEndpointInterface calls getMultiEndpointInterface on the remote Binder endpoint.
+// GetMultiEndpointInterface invokes getMultiEndpointInterface on the Binder endpoint and processes its reply.
 //
-// Example: call GetMultiEndpointInterface on the IImsMMTelFeature service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsMMTelFeatureProxy) GetMultiEndpointInterface(
 	ctx context.Context,
 ) (_result IImsMultiEndpoint, _err error) {

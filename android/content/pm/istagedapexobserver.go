@@ -40,9 +40,9 @@ func (p *StagedApexObserverProxy) AsBinder() binder.IBinder {
 
 var _ IStagedApexObserver = (*StagedApexObserverProxy)(nil)
 
-// OnApexStaged calls onApexStaged on the remote Binder endpoint.
+// OnApexStaged invokes onApexStaged on the Binder endpoint without a service reply.
 //
-// Example: call OnApexStaged on the IStagedApexObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StagedApexObserverProxy) OnApexStaged(
 	ctx context.Context,
 	event ApexStagedEvent,

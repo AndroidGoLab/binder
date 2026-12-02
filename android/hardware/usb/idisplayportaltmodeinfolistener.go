@@ -40,9 +40,9 @@ func (p *DisplayPortAltModeInfoListenerProxy) AsBinder() binder.IBinder {
 
 var _ IDisplayPortAltModeInfoListener = (*DisplayPortAltModeInfoListenerProxy)(nil)
 
-// OnDisplayPortAltModeInfoChanged calls onDisplayPortAltModeInfoChanged on the remote Binder endpoint.
+// OnDisplayPortAltModeInfoChanged invokes onDisplayPortAltModeInfoChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnDisplayPortAltModeInfoChanged on the IDisplayPortAltModeInfoListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayPortAltModeInfoListenerProxy) OnDisplayPortAltModeInfoChanged(
 	ctx context.Context,
 	portId string,

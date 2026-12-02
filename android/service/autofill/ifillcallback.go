@@ -47,9 +47,9 @@ func (p *FillCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IFillCallback = (*FillCallbackProxy)(nil)
 
-// OnCancellable calls onCancellable on the remote Binder endpoint.
+// OnCancellable invokes onCancellable on the Binder endpoint without a service reply.
 //
-// Example: call OnCancellable on the IFillCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FillCallbackProxy) OnCancellable(
 	ctx context.Context,
 	cancellation os.ICancellationSignal,
@@ -115,9 +115,9 @@ func (p *FillCallbackProxy) OnCancellable(
 	return _err
 }
 
-// OnSuccess calls onSuccess on the remote Binder endpoint.
+// OnSuccess invokes onSuccess on the Binder endpoint without a service reply.
 //
-// Example: call OnSuccess on the IFillCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FillCallbackProxy) OnSuccess(
 	ctx context.Context,
 	response FillResponse,
@@ -185,9 +185,9 @@ func (p *FillCallbackProxy) OnSuccess(
 	return _err
 }
 
-// OnFailure calls onFailure on the remote Binder endpoint.
+// OnFailure invokes onFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnFailure on the IFillCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FillCallbackProxy) OnFailure(
 	ctx context.Context,
 	requestId int32,

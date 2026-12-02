@@ -84,9 +84,9 @@ func (p *VirtualDeviceManagerProxy) AsBinder() binder.IBinder {
 
 var _ IVirtualDeviceManager = (*VirtualDeviceManagerProxy)(nil)
 
-// CreateVirtualDevice calls createVirtualDevice on the remote Binder endpoint.
+// CreateVirtualDevice invokes createVirtualDevice on the Binder endpoint and processes its reply.
 //
-// Example: call CreateVirtualDevice on the IVirtualDeviceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceManagerProxy) CreateVirtualDevice(
 	ctx context.Context,
 	token binder.IBinder,
@@ -219,9 +219,9 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDevice(
 	return _result, nil
 }
 
-// GetVirtualDevices calls getVirtualDevices on the remote Binder endpoint.
+// GetVirtualDevices invokes getVirtualDevices on the Binder endpoint and processes its reply.
 //
-// Example: call GetVirtualDevices on the IVirtualDeviceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceManagerProxy) GetVirtualDevices(
 	ctx context.Context,
 ) (_result []VirtualDevice, _err error) {
@@ -321,9 +321,9 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevices(
 	return _result, nil
 }
 
-// GetVirtualDevice calls getVirtualDevice on the remote Binder endpoint.
+// GetVirtualDevice invokes getVirtualDevice on the Binder endpoint and processes its reply.
 //
-// Example: call GetVirtualDevice on the IVirtualDeviceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceManagerProxy) GetVirtualDevice(
 	ctx context.Context,
 	deviceId int32,
@@ -414,9 +414,9 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevice(
 	return _result, nil
 }
 
-// RegisterVirtualDeviceListener calls registerVirtualDeviceListener on the remote Binder endpoint.
+// RegisterVirtualDeviceListener invokes registerVirtualDeviceListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterVirtualDeviceListener on the IVirtualDeviceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceManagerProxy) RegisterVirtualDeviceListener(
 	ctx context.Context,
 	listener IVirtualDeviceListener,
@@ -501,9 +501,9 @@ func (p *VirtualDeviceManagerProxy) RegisterVirtualDeviceListener(
 	return nil
 }
 
-// UnregisterVirtualDeviceListener calls unregisterVirtualDeviceListener on the remote Binder endpoint.
+// UnregisterVirtualDeviceListener invokes unregisterVirtualDeviceListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterVirtualDeviceListener on the IVirtualDeviceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceManagerProxy) UnregisterVirtualDeviceListener(
 	ctx context.Context,
 	listener IVirtualDeviceListener,
@@ -588,9 +588,9 @@ func (p *VirtualDeviceManagerProxy) UnregisterVirtualDeviceListener(
 	return nil
 }
 
-// GetDeviceIdForDisplayId calls getDeviceIdForDisplayId on the remote Binder endpoint.
+// GetDeviceIdForDisplayId invokes getDeviceIdForDisplayId on the Binder endpoint and processes its reply.
 //
-// Example: call GetDeviceIdForDisplayId on the IVirtualDeviceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceManagerProxy) GetDeviceIdForDisplayId(
 	ctx context.Context,
 	displayId int32,
@@ -668,9 +668,9 @@ func (p *VirtualDeviceManagerProxy) GetDeviceIdForDisplayId(
 	return _result, nil
 }
 
-// GetDisplayNameForPersistentDeviceId calls getDisplayNameForPersistentDeviceId on the remote Binder endpoint.
+// GetDisplayNameForPersistentDeviceId invokes getDisplayNameForPersistentDeviceId on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayNameForPersistentDeviceId on the IVirtualDeviceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceManagerProxy) GetDisplayNameForPersistentDeviceId(
 	ctx context.Context,
 	persistentDeviceId string,
@@ -756,9 +756,9 @@ func (p *VirtualDeviceManagerProxy) GetDisplayNameForPersistentDeviceId(
 	return _result, nil
 }
 
-// IsValidVirtualDeviceId calls isValidVirtualDeviceId on the remote Binder endpoint.
+// IsValidVirtualDeviceId invokes isValidVirtualDeviceId on the Binder endpoint and processes its reply.
 //
-// Example: call IsValidVirtualDeviceId on the IVirtualDeviceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceManagerProxy) IsValidVirtualDeviceId(
 	ctx context.Context,
 	deviceId int32,
@@ -836,9 +836,9 @@ func (p *VirtualDeviceManagerProxy) IsValidVirtualDeviceId(
 	return _result, nil
 }
 
-// GetDevicePolicy calls getDevicePolicy on the remote Binder endpoint.
+// GetDevicePolicy invokes getDevicePolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetDevicePolicy on the IVirtualDeviceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceManagerProxy) GetDevicePolicy(
 	ctx context.Context,
 	deviceId int32,
@@ -920,9 +920,9 @@ func (p *VirtualDeviceManagerProxy) GetDevicePolicy(
 	return _result, nil
 }
 
-// CreateVirtualDisplay calls createVirtualDisplay on the remote Binder endpoint.
+// CreateVirtualDisplay invokes createVirtualDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call CreateVirtualDisplay on the IVirtualDeviceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceManagerProxy) CreateVirtualDisplay(
 	ctx context.Context,
 	virtualDisplayConfig display.VirtualDisplayConfig,
@@ -1034,9 +1034,9 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDisplay(
 	return _result, nil
 }
 
-// GetAudioPlaybackSessionId calls getAudioPlaybackSessionId on the remote Binder endpoint.
+// GetAudioPlaybackSessionId invokes getAudioPlaybackSessionId on the Binder endpoint and processes its reply.
 //
-// Example: call GetAudioPlaybackSessionId on the IVirtualDeviceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceManagerProxy) GetAudioPlaybackSessionId(
 	ctx context.Context,
 	deviceId int32,
@@ -1114,9 +1114,9 @@ func (p *VirtualDeviceManagerProxy) GetAudioPlaybackSessionId(
 	return _result, nil
 }
 
-// GetAudioRecordingSessionId calls getAudioRecordingSessionId on the remote Binder endpoint.
+// GetAudioRecordingSessionId invokes getAudioRecordingSessionId on the Binder endpoint and processes its reply.
 //
-// Example: call GetAudioRecordingSessionId on the IVirtualDeviceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceManagerProxy) GetAudioRecordingSessionId(
 	ctx context.Context,
 	deviceId int32,
@@ -1194,9 +1194,9 @@ func (p *VirtualDeviceManagerProxy) GetAudioRecordingSessionId(
 	return _result, nil
 }
 
-// PlaySoundEffect calls playSoundEffect on the remote Binder endpoint.
+// PlaySoundEffect invokes playSoundEffect on the Binder endpoint and processes its reply.
 //
-// Example: call PlaySoundEffect on the IVirtualDeviceManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualDeviceManagerProxy) PlaySoundEffect(
 	ctx context.Context,
 	deviceId int32,
@@ -1273,9 +1273,9 @@ func (p *VirtualDeviceManagerProxy) PlaySoundEffect(
 	return nil
 }
 
-// IsVirtualDeviceOwnedMirrorDisplay calls isVirtualDeviceOwnedMirrorDisplay on the remote Binder endpoint.
+// IsVirtualDeviceOwnedMirrorDisplay invokes isVirtualDeviceOwnedMirrorDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call IsVirtualDeviceOwnedMirrorDisplay on the IVirtualDeviceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceManagerProxy) IsVirtualDeviceOwnedMirrorDisplay(
 	ctx context.Context,
 	displayId int32,
@@ -1353,9 +1353,9 @@ func (p *VirtualDeviceManagerProxy) IsVirtualDeviceOwnedMirrorDisplay(
 	return _result, nil
 }
 
-// GetAllPersistentDeviceIds calls getAllPersistentDeviceIds on the remote Binder endpoint.
+// GetAllPersistentDeviceIds invokes getAllPersistentDeviceIds on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllPersistentDeviceIds on the IVirtualDeviceManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VirtualDeviceManagerProxy) GetAllPersistentDeviceIds(
 	ctx context.Context,
 ) (_result []string, _err error) {

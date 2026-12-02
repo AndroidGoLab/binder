@@ -40,9 +40,9 @@ func (p *SecurityStateManagerProxy) AsBinder() binder.IBinder {
 
 var _ ISecurityStateManager = (*SecurityStateManagerProxy)(nil)
 
-// GetGlobalSecurityState calls getGlobalSecurityState on the remote Binder endpoint.
+// GetGlobalSecurityState invokes getGlobalSecurityState on the Binder endpoint and processes its reply.
 //
-// Example: call GetGlobalSecurityState on the ISecurityStateManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SecurityStateManagerProxy) GetGlobalSecurityState(
 	ctx context.Context,
 ) (_result Bundle, _err error) {

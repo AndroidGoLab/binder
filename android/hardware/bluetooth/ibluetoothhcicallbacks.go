@@ -52,9 +52,9 @@ func (p *BluetoothHciCallbacksProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothHciCallbacks = (*BluetoothHciCallbacksProxy)(nil)
 
-// AclDataReceived calls aclDataReceived on the remote Binder endpoint.
+// AclDataReceived invokes aclDataReceived on the Binder endpoint and processes its reply.
 //
-// Example: call AclDataReceived on the IBluetoothHciCallbacks service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothHciCallbacksProxy) AclDataReceived(
 	ctx context.Context,
 	data []byte,
@@ -135,9 +135,9 @@ func (p *BluetoothHciCallbacksProxy) AclDataReceived(
 	return nil
 }
 
-// HciEventReceived calls hciEventReceived on the remote Binder endpoint.
+// HciEventReceived invokes hciEventReceived on the Binder endpoint and processes its reply.
 //
-// Example: call HciEventReceived on the IBluetoothHciCallbacks service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothHciCallbacksProxy) HciEventReceived(
 	ctx context.Context,
 	event []byte,
@@ -218,9 +218,9 @@ func (p *BluetoothHciCallbacksProxy) HciEventReceived(
 	return nil
 }
 
-// InitializationComplete calls initializationComplete on the remote Binder endpoint.
+// InitializationComplete invokes initializationComplete on the Binder endpoint and processes its reply.
 //
-// Example: call InitializationComplete on the IBluetoothHciCallbacks service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothHciCallbacksProxy) InitializationComplete(
 	ctx context.Context,
 	status Status,
@@ -293,9 +293,9 @@ func (p *BluetoothHciCallbacksProxy) InitializationComplete(
 	return nil
 }
 
-// IsoDataReceived calls isoDataReceived on the remote Binder endpoint.
+// IsoDataReceived invokes isoDataReceived on the Binder endpoint and processes its reply.
 //
-// Example: call IsoDataReceived on the IBluetoothHciCallbacks service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothHciCallbacksProxy) IsoDataReceived(
 	ctx context.Context,
 	data []byte,
@@ -376,9 +376,9 @@ func (p *BluetoothHciCallbacksProxy) IsoDataReceived(
 	return nil
 }
 
-// ScoDataReceived calls scoDataReceived on the remote Binder endpoint.
+// ScoDataReceived invokes scoDataReceived on the Binder endpoint and processes its reply.
 //
-// Example: call ScoDataReceived on the IBluetoothHciCallbacks service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothHciCallbacksProxy) ScoDataReceived(
 	ctx context.Context,
 	data []byte,

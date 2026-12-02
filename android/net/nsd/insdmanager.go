@@ -40,9 +40,9 @@ func (p *NsdManagerProxy) AsBinder() binder.IBinder {
 
 var _ INsdManager = (*NsdManagerProxy)(nil)
 
-// Connect calls connect on the remote Binder endpoint.
+// Connect invokes connect on the Binder endpoint and processes its reply.
 //
-// Example: call Connect on the INsdManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NsdManagerProxy) Connect(
 	ctx context.Context,
 	cb INsdManagerCallback,

@@ -49,9 +49,9 @@ func (p *RecentsAnimationRunnerProxy) AsBinder() binder.IBinder {
 
 var _ IRecentsAnimationRunner = (*RecentsAnimationRunnerProxy)(nil)
 
-// OnAnimationCanceled calls onAnimationCanceled on the remote Binder endpoint.
+// OnAnimationCanceled invokes onAnimationCanceled on the Binder endpoint without a service reply.
 //
-// Example: call OnAnimationCanceled on the IRecentsAnimationRunner service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecentsAnimationRunnerProxy) OnAnimationCanceled(
 	ctx context.Context,
 	taskIds []int32,
@@ -151,9 +151,9 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationCanceled(
 	return _err
 }
 
-// OnAnimationStart calls onAnimationStart on the remote Binder endpoint.
+// OnAnimationStart invokes onAnimationStart on the Binder endpoint without a service reply.
 //
-// Example: call OnAnimationStart on the IRecentsAnimationRunner service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecentsAnimationRunnerProxy) OnAnimationStart(
 	ctx context.Context,
 	controller IRecentsAnimationController,
@@ -297,9 +297,9 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationStart(
 	return _err
 }
 
-// OnTasksAppeared calls onTasksAppeared on the remote Binder endpoint.
+// OnTasksAppeared invokes onTasksAppeared on the Binder endpoint without a service reply.
 //
-// Example: call OnTasksAppeared on the IRecentsAnimationRunner service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecentsAnimationRunnerProxy) OnTasksAppeared(
 	ctx context.Context,
 	app []RemoteAnimationTarget,

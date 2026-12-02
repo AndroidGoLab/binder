@@ -46,9 +46,9 @@ func (p *MediaRouterClientProxy) AsBinder() binder.IBinder {
 
 var _ IMediaRouterClient = (*MediaRouterClientProxy)(nil)
 
-// OnStateChanged calls onStateChanged on the remote Binder endpoint.
+// OnStateChanged invokes onStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStateChanged on the IMediaRouterClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaRouterClientProxy) OnStateChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -106,9 +106,9 @@ func (p *MediaRouterClientProxy) OnStateChanged(
 	return _err
 }
 
-// OnRestoreRoute calls onRestoreRoute on the remote Binder endpoint.
+// OnRestoreRoute invokes onRestoreRoute on the Binder endpoint without a service reply.
 //
-// Example: call OnRestoreRoute on the IMediaRouterClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaRouterClientProxy) OnRestoreRoute(
 	ctx context.Context,
 ) (_err error) {
@@ -166,9 +166,9 @@ func (p *MediaRouterClientProxy) OnRestoreRoute(
 	return _err
 }
 
-// OnGroupRouteSelected calls onGroupRouteSelected on the remote Binder endpoint.
+// OnGroupRouteSelected invokes onGroupRouteSelected on the Binder endpoint without a service reply.
 //
-// Example: call OnGroupRouteSelected on the IMediaRouterClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaRouterClientProxy) OnGroupRouteSelected(
 	ctx context.Context,
 	routeId string,

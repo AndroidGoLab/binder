@@ -49,9 +49,9 @@ func (p *KeyguardStateCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IKeyguardStateCallback = (*KeyguardStateCallbackProxy)(nil)
 
-// OnShowingStateChanged calls onShowingStateChanged on the remote Binder endpoint.
+// OnShowingStateChanged invokes onShowingStateChanged on the Binder endpoint and processes its reply.
 //
-// Example: call OnShowingStateChanged on the IKeyguardStateCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *KeyguardStateCallbackProxy) OnShowingStateChanged(
 	ctx context.Context,
 	showing bool,
@@ -128,9 +128,9 @@ func (p *KeyguardStateCallbackProxy) OnShowingStateChanged(
 	return nil
 }
 
-// OnSimSecureStateChanged calls onSimSecureStateChanged on the remote Binder endpoint.
+// OnSimSecureStateChanged invokes onSimSecureStateChanged on the Binder endpoint and processes its reply.
 //
-// Example: call OnSimSecureStateChanged on the IKeyguardStateCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *KeyguardStateCallbackProxy) OnSimSecureStateChanged(
 	ctx context.Context,
 	simSecure bool,
@@ -203,9 +203,9 @@ func (p *KeyguardStateCallbackProxy) OnSimSecureStateChanged(
 	return nil
 }
 
-// OnInputRestrictedStateChanged calls onInputRestrictedStateChanged on the remote Binder endpoint.
+// OnInputRestrictedStateChanged invokes onInputRestrictedStateChanged on the Binder endpoint and processes its reply.
 //
-// Example: call OnInputRestrictedStateChanged on the IKeyguardStateCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *KeyguardStateCallbackProxy) OnInputRestrictedStateChanged(
 	ctx context.Context,
 	inputRestricted bool,
@@ -278,9 +278,9 @@ func (p *KeyguardStateCallbackProxy) OnInputRestrictedStateChanged(
 	return nil
 }
 
-// OnTrustedChanged calls onTrustedChanged on the remote Binder endpoint.
+// OnTrustedChanged invokes onTrustedChanged on the Binder endpoint and processes its reply.
 //
-// Example: call OnTrustedChanged on the IKeyguardStateCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *KeyguardStateCallbackProxy) OnTrustedChanged(
 	ctx context.Context,
 	trusted bool,

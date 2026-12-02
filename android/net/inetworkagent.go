@@ -91,9 +91,9 @@ func (p *NetworkAgentProxy) AsBinder() binder.IBinder {
 
 var _ INetworkAgent = (*NetworkAgentProxy)(nil)
 
-// OnRegistered calls onRegistered on the remote Binder endpoint.
+// OnRegistered invokes onRegistered on the Binder endpoint without a service reply.
 //
-// Example: call OnRegistered on the INetworkAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentProxy) OnRegistered(
 	ctx context.Context,
 	registry INetworkAgentRegistry,
@@ -159,9 +159,9 @@ func (p *NetworkAgentProxy) OnRegistered(
 	return _err
 }
 
-// OnDisconnected calls onDisconnected on the remote Binder endpoint.
+// OnDisconnected invokes onDisconnected on the Binder endpoint without a service reply.
 //
-// Example: call OnDisconnected on the INetworkAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentProxy) OnDisconnected(
 	ctx context.Context,
 ) (_err error) {
@@ -219,9 +219,9 @@ func (p *NetworkAgentProxy) OnDisconnected(
 	return _err
 }
 
-// OnBandwidthUpdateRequested calls onBandwidthUpdateRequested on the remote Binder endpoint.
+// OnBandwidthUpdateRequested invokes onBandwidthUpdateRequested on the Binder endpoint without a service reply.
 //
-// Example: call OnBandwidthUpdateRequested on the INetworkAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentProxy) OnBandwidthUpdateRequested(
 	ctx context.Context,
 ) (_err error) {
@@ -279,9 +279,9 @@ func (p *NetworkAgentProxy) OnBandwidthUpdateRequested(
 	return _err
 }
 
-// OnValidationStatusChanged calls onValidationStatusChanged on the remote Binder endpoint.
+// OnValidationStatusChanged invokes onValidationStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnValidationStatusChanged on the INetworkAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentProxy) OnValidationStatusChanged(
 	ctx context.Context,
 	validationStatus int32,
@@ -347,9 +347,9 @@ func (p *NetworkAgentProxy) OnValidationStatusChanged(
 	return _err
 }
 
-// OnSaveAcceptUnvalidated calls onSaveAcceptUnvalidated on the remote Binder endpoint.
+// OnSaveAcceptUnvalidated invokes onSaveAcceptUnvalidated on the Binder endpoint without a service reply.
 //
-// Example: call OnSaveAcceptUnvalidated on the INetworkAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentProxy) OnSaveAcceptUnvalidated(
 	ctx context.Context,
 	acceptUnvalidated bool,
@@ -411,9 +411,9 @@ func (p *NetworkAgentProxy) OnSaveAcceptUnvalidated(
 	return _err
 }
 
-// OnStartNattSocketKeepalive calls onStartNattSocketKeepalive on the remote Binder endpoint.
+// OnStartNattSocketKeepalive invokes onStartNattSocketKeepalive on the Binder endpoint without a service reply.
 //
-// Example: call OnStartNattSocketKeepalive on the INetworkAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentProxy) OnStartNattSocketKeepalive(
 	ctx context.Context,
 	slot int32,
@@ -486,9 +486,9 @@ func (p *NetworkAgentProxy) OnStartNattSocketKeepalive(
 	return _err
 }
 
-// OnStartTcpSocketKeepalive calls onStartTcpSocketKeepalive on the remote Binder endpoint.
+// OnStartTcpSocketKeepalive invokes onStartTcpSocketKeepalive on the Binder endpoint without a service reply.
 //
-// Example: call OnStartTcpSocketKeepalive on the INetworkAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentProxy) OnStartTcpSocketKeepalive(
 	ctx context.Context,
 	slot int32,
@@ -561,9 +561,9 @@ func (p *NetworkAgentProxy) OnStartTcpSocketKeepalive(
 	return _err
 }
 
-// OnStopSocketKeepalive calls onStopSocketKeepalive on the remote Binder endpoint.
+// OnStopSocketKeepalive invokes onStopSocketKeepalive on the Binder endpoint without a service reply.
 //
-// Example: call OnStopSocketKeepalive on the INetworkAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentProxy) OnStopSocketKeepalive(
 	ctx context.Context,
 	slot int32,
@@ -625,9 +625,9 @@ func (p *NetworkAgentProxy) OnStopSocketKeepalive(
 	return _err
 }
 
-// OnSignalStrengthThresholdsUpdated calls onSignalStrengthThresholdsUpdated on the remote Binder endpoint.
+// OnSignalStrengthThresholdsUpdated invokes onSignalStrengthThresholdsUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnSignalStrengthThresholdsUpdated on the INetworkAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentProxy) OnSignalStrengthThresholdsUpdated(
 	ctx context.Context,
 	thresholds []int32,
@@ -703,9 +703,9 @@ func (p *NetworkAgentProxy) OnSignalStrengthThresholdsUpdated(
 	return _err
 }
 
-// OnPreventAutomaticReconnect calls onPreventAutomaticReconnect on the remote Binder endpoint.
+// OnPreventAutomaticReconnect invokes onPreventAutomaticReconnect on the Binder endpoint without a service reply.
 //
-// Example: call OnPreventAutomaticReconnect on the INetworkAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentProxy) OnPreventAutomaticReconnect(
 	ctx context.Context,
 ) (_err error) {
@@ -763,9 +763,9 @@ func (p *NetworkAgentProxy) OnPreventAutomaticReconnect(
 	return _err
 }
 
-// OnAddNattKeepalivePacketFilter calls onAddNattKeepalivePacketFilter on the remote Binder endpoint.
+// OnAddNattKeepalivePacketFilter invokes onAddNattKeepalivePacketFilter on the Binder endpoint without a service reply.
 //
-// Example: call OnAddNattKeepalivePacketFilter on the INetworkAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentProxy) OnAddNattKeepalivePacketFilter(
 	ctx context.Context,
 	slot int32,
@@ -834,9 +834,9 @@ func (p *NetworkAgentProxy) OnAddNattKeepalivePacketFilter(
 	return _err
 }
 
-// OnAddTcpKeepalivePacketFilter calls onAddTcpKeepalivePacketFilter on the remote Binder endpoint.
+// OnAddTcpKeepalivePacketFilter invokes onAddTcpKeepalivePacketFilter on the Binder endpoint without a service reply.
 //
-// Example: call OnAddTcpKeepalivePacketFilter on the INetworkAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentProxy) OnAddTcpKeepalivePacketFilter(
 	ctx context.Context,
 	slot int32,
@@ -905,9 +905,9 @@ func (p *NetworkAgentProxy) OnAddTcpKeepalivePacketFilter(
 	return _err
 }
 
-// OnRemoveKeepalivePacketFilter calls onRemoveKeepalivePacketFilter on the remote Binder endpoint.
+// OnRemoveKeepalivePacketFilter invokes onRemoveKeepalivePacketFilter on the Binder endpoint without a service reply.
 //
-// Example: call OnRemoveKeepalivePacketFilter on the INetworkAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentProxy) OnRemoveKeepalivePacketFilter(
 	ctx context.Context,
 	slot int32,
@@ -969,9 +969,9 @@ func (p *NetworkAgentProxy) OnRemoveKeepalivePacketFilter(
 	return _err
 }
 
-// OnQosFilterCallbackRegistered calls onQosFilterCallbackRegistered on the remote Binder endpoint.
+// OnQosFilterCallbackRegistered invokes onQosFilterCallbackRegistered on the Binder endpoint without a service reply.
 //
-// Example: call OnQosFilterCallbackRegistered on the INetworkAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentProxy) OnQosFilterCallbackRegistered(
 	ctx context.Context,
 	qosCallbackId int32,
@@ -1040,9 +1040,9 @@ func (p *NetworkAgentProxy) OnQosFilterCallbackRegistered(
 	return _err
 }
 
-// OnQosCallbackUnregistered calls onQosCallbackUnregistered on the remote Binder endpoint.
+// OnQosCallbackUnregistered invokes onQosCallbackUnregistered on the Binder endpoint without a service reply.
 //
-// Example: call OnQosCallbackUnregistered on the INetworkAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentProxy) OnQosCallbackUnregistered(
 	ctx context.Context,
 	qosCallbackId int32,
@@ -1104,9 +1104,9 @@ func (p *NetworkAgentProxy) OnQosCallbackUnregistered(
 	return _err
 }
 
-// OnNetworkCreated calls onNetworkCreated on the remote Binder endpoint.
+// OnNetworkCreated invokes onNetworkCreated on the Binder endpoint without a service reply.
 //
-// Example: call OnNetworkCreated on the INetworkAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentProxy) OnNetworkCreated(
 	ctx context.Context,
 ) (_err error) {
@@ -1164,9 +1164,9 @@ func (p *NetworkAgentProxy) OnNetworkCreated(
 	return _err
 }
 
-// OnNetworkDestroyed calls onNetworkDestroyed on the remote Binder endpoint.
+// OnNetworkDestroyed invokes onNetworkDestroyed on the Binder endpoint without a service reply.
 //
-// Example: call OnNetworkDestroyed on the INetworkAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentProxy) OnNetworkDestroyed(
 	ctx context.Context,
 ) (_err error) {
@@ -1224,9 +1224,9 @@ func (p *NetworkAgentProxy) OnNetworkDestroyed(
 	return _err
 }
 
-// OnDscpPolicyStatusUpdated calls onDscpPolicyStatusUpdated on the remote Binder endpoint.
+// OnDscpPolicyStatusUpdated invokes onDscpPolicyStatusUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnDscpPolicyStatusUpdated on the INetworkAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentProxy) OnDscpPolicyStatusUpdated(
 	ctx context.Context,
 	policyId int32,

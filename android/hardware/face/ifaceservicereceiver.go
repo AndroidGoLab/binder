@@ -73,9 +73,9 @@ func (p *FaceServiceReceiverProxy) AsBinder() binder.IBinder {
 
 var _ IFaceServiceReceiver = (*FaceServiceReceiverProxy)(nil)
 
-// OnEnrollResult calls onEnrollResult on the remote Binder endpoint.
+// OnEnrollResult invokes onEnrollResult on the Binder endpoint without a service reply.
 //
-// Example: call OnEnrollResult on the IFaceServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FaceServiceReceiverProxy) OnEnrollResult(
 	ctx context.Context,
 	face Face,
@@ -147,9 +147,9 @@ func (p *FaceServiceReceiverProxy) OnEnrollResult(
 	return _err
 }
 
-// OnAcquired calls onAcquired on the remote Binder endpoint.
+// OnAcquired invokes onAcquired on the Binder endpoint without a service reply.
 //
-// Example: call OnAcquired on the IFaceServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FaceServiceReceiverProxy) OnAcquired(
 	ctx context.Context,
 	acquiredInfo int32,
@@ -215,9 +215,9 @@ func (p *FaceServiceReceiverProxy) OnAcquired(
 	return _err
 }
 
-// OnAuthenticationSucceeded calls onAuthenticationSucceeded on the remote Binder endpoint.
+// OnAuthenticationSucceeded invokes onAuthenticationSucceeded on the Binder endpoint without a service reply.
 //
-// Example: call OnAuthenticationSucceeded on the IFaceServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FaceServiceReceiverProxy) OnAuthenticationSucceeded(
 	ctx context.Context,
 	face Face,
@@ -293,9 +293,9 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationSucceeded(
 	return _err
 }
 
-// OnFaceDetected calls onFaceDetected on the remote Binder endpoint.
+// OnFaceDetected invokes onFaceDetected on the Binder endpoint without a service reply.
 //
-// Example: call OnFaceDetected on the IFaceServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FaceServiceReceiverProxy) OnFaceDetected(
 	ctx context.Context,
 	sensorId int32,
@@ -365,9 +365,9 @@ func (p *FaceServiceReceiverProxy) OnFaceDetected(
 	return _err
 }
 
-// OnAuthenticationFailed calls onAuthenticationFailed on the remote Binder endpoint.
+// OnAuthenticationFailed invokes onAuthenticationFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnAuthenticationFailed on the IFaceServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FaceServiceReceiverProxy) OnAuthenticationFailed(
 	ctx context.Context,
 ) (_err error) {
@@ -425,9 +425,9 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationFailed(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IFaceServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FaceServiceReceiverProxy) OnError(
 	ctx context.Context,
 	error_ int32,
@@ -493,9 +493,9 @@ func (p *FaceServiceReceiverProxy) OnError(
 	return _err
 }
 
-// OnRemoved calls onRemoved on the remote Binder endpoint.
+// OnRemoved invokes onRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnRemoved on the IFaceServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FaceServiceReceiverProxy) OnRemoved(
 	ctx context.Context,
 	face Face,
@@ -567,9 +567,9 @@ func (p *FaceServiceReceiverProxy) OnRemoved(
 	return _err
 }
 
-// OnFeatureSet calls onFeatureSet on the remote Binder endpoint.
+// OnFeatureSet invokes onFeatureSet on the Binder endpoint without a service reply.
 //
-// Example: call OnFeatureSet on the IFaceServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FaceServiceReceiverProxy) OnFeatureSet(
 	ctx context.Context,
 	success bool,
@@ -635,9 +635,9 @@ func (p *FaceServiceReceiverProxy) OnFeatureSet(
 	return _err
 }
 
-// OnFeatureGet calls onFeatureGet on the remote Binder endpoint.
+// OnFeatureGet invokes onFeatureGet on the Binder endpoint without a service reply.
 //
-// Example: call OnFeatureGet on the IFaceServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FaceServiceReceiverProxy) OnFeatureGet(
 	ctx context.Context,
 	success bool,
@@ -735,9 +735,9 @@ func (p *FaceServiceReceiverProxy) OnFeatureGet(
 	return _err
 }
 
-// OnChallengeGenerated calls onChallengeGenerated on the remote Binder endpoint.
+// OnChallengeGenerated invokes onChallengeGenerated on the Binder endpoint without a service reply.
 //
-// Example: call OnChallengeGenerated on the IFaceServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FaceServiceReceiverProxy) OnChallengeGenerated(
 	ctx context.Context,
 	sensorId int32,
@@ -807,9 +807,9 @@ func (p *FaceServiceReceiverProxy) OnChallengeGenerated(
 	return _err
 }
 
-// OnAuthenticationFrame calls onAuthenticationFrame on the remote Binder endpoint.
+// OnAuthenticationFrame invokes onAuthenticationFrame on the Binder endpoint without a service reply.
 //
-// Example: call OnAuthenticationFrame on the IFaceServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FaceServiceReceiverProxy) OnAuthenticationFrame(
 	ctx context.Context,
 	frame FaceAuthenticationFrame,
@@ -877,9 +877,9 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationFrame(
 	return _err
 }
 
-// OnEnrollmentFrame calls onEnrollmentFrame on the remote Binder endpoint.
+// OnEnrollmentFrame invokes onEnrollmentFrame on the Binder endpoint without a service reply.
 //
-// Example: call OnEnrollmentFrame on the IFaceServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FaceServiceReceiverProxy) OnEnrollmentFrame(
 	ctx context.Context,
 	frame FaceEnrollFrame,

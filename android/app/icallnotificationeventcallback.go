@@ -44,9 +44,9 @@ func (p *CallNotificationEventCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ICallNotificationEventCallback = (*CallNotificationEventCallbackProxy)(nil)
 
-// OnCallNotificationPosted calls onCallNotificationPosted on the remote Binder endpoint.
+// OnCallNotificationPosted invokes onCallNotificationPosted on the Binder endpoint without a service reply.
 //
-// Example: call OnCallNotificationPosted on the ICallNotificationEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallNotificationEventCallbackProxy) OnCallNotificationPosted(
 	ctx context.Context,
 	packageName string,
@@ -118,9 +118,9 @@ func (p *CallNotificationEventCallbackProxy) OnCallNotificationPosted(
 	return _err
 }
 
-// OnCallNotificationRemoved calls onCallNotificationRemoved on the remote Binder endpoint.
+// OnCallNotificationRemoved invokes onCallNotificationRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnCallNotificationRemoved on the ICallNotificationEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallNotificationEventCallbackProxy) OnCallNotificationRemoved(
 	ctx context.Context,
 	packageName string,

@@ -43,9 +43,9 @@ func (p *TimeZoneProviderProxy) AsBinder() binder.IBinder {
 
 var _ ITimeZoneProvider = (*TimeZoneProviderProxy)(nil)
 
-// StartUpdates calls startUpdates on the remote Binder endpoint.
+// StartUpdates invokes startUpdates on the Binder endpoint without a service reply.
 //
-// Example: call StartUpdates on the ITimeZoneProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TimeZoneProviderProxy) StartUpdates(
 	ctx context.Context,
 	manager ITimeZoneProviderManager,
@@ -119,9 +119,9 @@ func (p *TimeZoneProviderProxy) StartUpdates(
 	return _err
 }
 
-// StopUpdates calls stopUpdates on the remote Binder endpoint.
+// StopUpdates invokes stopUpdates on the Binder endpoint without a service reply.
 //
-// Example: call StopUpdates on the ITimeZoneProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TimeZoneProviderProxy) StopUpdates(
 	ctx context.Context,
 ) (_err error) {

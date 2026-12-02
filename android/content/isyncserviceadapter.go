@@ -44,9 +44,9 @@ func (p *SyncServiceAdapterProxy) AsBinder() binder.IBinder {
 
 var _ ISyncServiceAdapter = (*SyncServiceAdapterProxy)(nil)
 
-// StartSync calls startSync on the remote Binder endpoint.
+// StartSync invokes startSync on the Binder endpoint without a service reply.
 //
-// Example: call StartSync on the ISyncServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SyncServiceAdapterProxy) StartSync(
 	ctx context.Context,
 	syncContext ISyncContext,
@@ -122,9 +122,9 @@ func (p *SyncServiceAdapterProxy) StartSync(
 	return _err
 }
 
-// CancelSync calls cancelSync on the remote Binder endpoint.
+// CancelSync invokes cancelSync on the Binder endpoint without a service reply.
 //
-// Example: call CancelSync on the ISyncServiceAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SyncServiceAdapterProxy) CancelSync(
 	ctx context.Context,
 	syncContext ISyncContext,

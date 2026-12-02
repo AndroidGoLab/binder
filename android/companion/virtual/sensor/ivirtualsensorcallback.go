@@ -50,9 +50,9 @@ func (p *VirtualSensorCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IVirtualSensorCallback = (*VirtualSensorCallbackProxy)(nil)
 
-// OnConfigurationChanged calls onConfigurationChanged on the remote Binder endpoint.
+// OnConfigurationChanged invokes onConfigurationChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnConfigurationChanged on the IVirtualSensorCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VirtualSensorCallbackProxy) OnConfigurationChanged(
 	ctx context.Context,
 	sensor VirtualSensor,
@@ -132,9 +132,9 @@ func (p *VirtualSensorCallbackProxy) OnConfigurationChanged(
 	return _err
 }
 
-// OnDirectChannelCreated calls onDirectChannelCreated on the remote Binder endpoint.
+// OnDirectChannelCreated invokes onDirectChannelCreated on the Binder endpoint without a service reply.
 //
-// Example: call OnDirectChannelCreated on the IVirtualSensorCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VirtualSensorCallbackProxy) OnDirectChannelCreated(
 	ctx context.Context,
 	channelHandle int32,
@@ -206,9 +206,9 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelCreated(
 	return _err
 }
 
-// OnDirectChannelDestroyed calls onDirectChannelDestroyed on the remote Binder endpoint.
+// OnDirectChannelDestroyed invokes onDirectChannelDestroyed on the Binder endpoint without a service reply.
 //
-// Example: call OnDirectChannelDestroyed on the IVirtualSensorCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VirtualSensorCallbackProxy) OnDirectChannelDestroyed(
 	ctx context.Context,
 	channelHandle int32,
@@ -270,9 +270,9 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelDestroyed(
 	return _err
 }
 
-// OnDirectChannelConfigured calls onDirectChannelConfigured on the remote Binder endpoint.
+// OnDirectChannelConfigured invokes onDirectChannelConfigured on the Binder endpoint without a service reply.
 //
-// Example: call OnDirectChannelConfigured on the IVirtualSensorCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VirtualSensorCallbackProxy) OnDirectChannelConfigured(
 	ctx context.Context,
 	channelHandle int32,

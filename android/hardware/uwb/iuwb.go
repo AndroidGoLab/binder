@@ -43,9 +43,9 @@ func (p *UwbProxy) AsBinder() binder.IBinder {
 
 var _ IUwb = (*UwbProxy)(nil)
 
-// GetChips calls getChips on the remote Binder endpoint.
+// GetChips invokes getChips on the Binder endpoint and processes its reply.
 //
-// Example: call GetChips on the IUwb service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UwbProxy) GetChips(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -132,9 +132,9 @@ func (p *UwbProxy) GetChips(
 	return _result, nil
 }
 
-// GetChip calls getChip on the remote Binder endpoint.
+// GetChip invokes getChip on the Binder endpoint and processes its reply.
 //
-// Example: call GetChip on the IUwb service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UwbProxy) GetChip(
 	ctx context.Context,
 	name string,

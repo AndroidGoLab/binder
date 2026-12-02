@@ -44,9 +44,9 @@ func (p *OptionsRequestCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IOptionsRequestCallback = (*OptionsRequestCallbackProxy)(nil)
 
-// RespondToCapabilityRequest calls respondToCapabilityRequest on the remote Binder endpoint.
+// RespondToCapabilityRequest invokes respondToCapabilityRequest on the Binder endpoint without a service reply.
 //
-// Example: call RespondToCapabilityRequest on the IOptionsRequestCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OptionsRequestCallbackProxy) RespondToCapabilityRequest(
 	ctx context.Context,
 	ownCapabilities ims.RcsContactUceCapability,
@@ -118,9 +118,9 @@ func (p *OptionsRequestCallbackProxy) RespondToCapabilityRequest(
 	return _err
 }
 
-// RespondToCapabilityRequestWithError calls respondToCapabilityRequestWithError on the remote Binder endpoint.
+// RespondToCapabilityRequestWithError invokes respondToCapabilityRequestWithError on the Binder endpoint without a service reply.
 //
-// Example: call RespondToCapabilityRequestWithError on the IOptionsRequestCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OptionsRequestCallbackProxy) RespondToCapabilityRequestWithError(
 	ctx context.Context,
 	code int32,

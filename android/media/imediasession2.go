@@ -50,9 +50,9 @@ func (p *MediaSession2Proxy) AsBinder() binder.IBinder {
 
 var _ IMediaSession2 = (*MediaSession2Proxy)(nil)
 
-// Connect calls connect on the remote Binder endpoint.
+// Connect invokes connect on the Binder endpoint without a service reply.
 //
-// Example: call Connect on the IMediaSession2 service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaSession2Proxy) Connect(
 	ctx context.Context,
 	caller *Controller2Link,
@@ -131,9 +131,9 @@ func (p *MediaSession2Proxy) Connect(
 	return _err
 }
 
-// Disconnect calls disconnect on the remote Binder endpoint.
+// Disconnect invokes disconnect on the Binder endpoint without a service reply.
 //
-// Example: call Disconnect on the IMediaSession2 service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaSession2Proxy) Disconnect(
 	ctx context.Context,
 	caller *Controller2Link,
@@ -202,9 +202,9 @@ func (p *MediaSession2Proxy) Disconnect(
 	return _err
 }
 
-// SendSessionCommand calls sendSessionCommand on the remote Binder endpoint.
+// SendSessionCommand invokes sendSessionCommand on the Binder endpoint without a service reply.
 //
-// Example: call SendSessionCommand on the IMediaSession2 service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaSession2Proxy) SendSessionCommand(
 	ctx context.Context,
 	caller *Controller2Link,
@@ -300,9 +300,9 @@ func (p *MediaSession2Proxy) SendSessionCommand(
 	return _err
 }
 
-// CancelSessionCommand calls cancelSessionCommand on the remote Binder endpoint.
+// CancelSessionCommand invokes cancelSessionCommand on the Binder endpoint without a service reply.
 //
-// Example: call CancelSessionCommand on the IMediaSession2 service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaSession2Proxy) CancelSessionCommand(
 	ctx context.Context,
 	caller *Controller2Link,

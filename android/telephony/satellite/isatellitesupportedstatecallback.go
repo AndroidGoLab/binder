@@ -40,9 +40,9 @@ func (p *SatelliteSupportedStateCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISatelliteSupportedStateCallback = (*SatelliteSupportedStateCallbackProxy)(nil)
 
-// OnSatelliteSupportedStateChanged calls onSatelliteSupportedStateChanged on the remote Binder endpoint.
+// OnSatelliteSupportedStateChanged invokes onSatelliteSupportedStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSatelliteSupportedStateChanged on the ISatelliteSupportedStateCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SatelliteSupportedStateCallbackProxy) OnSatelliteSupportedStateChanged(
 	ctx context.Context,
 	supported bool,

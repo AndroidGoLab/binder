@@ -40,9 +40,9 @@ func (p *GnssAntennaInfoListenerProxy) AsBinder() binder.IBinder {
 
 var _ IGnssAntennaInfoListener = (*GnssAntennaInfoListenerProxy)(nil)
 
-// OnGnssAntennaInfoChanged calls onGnssAntennaInfoChanged on the remote Binder endpoint.
+// OnGnssAntennaInfoChanged invokes onGnssAntennaInfoChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnGnssAntennaInfoChanged on the IGnssAntennaInfoListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GnssAntennaInfoListenerProxy) OnGnssAntennaInfoChanged(
 	ctx context.Context,
 	antennaInfos []GnssAntennaInfo,

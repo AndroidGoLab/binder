@@ -44,9 +44,9 @@ func (p *SecureClockProxy) AsBinder() binder.IBinder {
 
 var _ ISecureClock = (*SecureClockProxy)(nil)
 
-// GenerateTimeStamp calls generateTimeStamp on the remote Binder endpoint.
+// GenerateTimeStamp invokes generateTimeStamp on the Binder endpoint and processes its reply.
 //
-// Example: call GenerateTimeStamp on the ISecureClock service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SecureClockProxy) GenerateTimeStamp(
 	ctx context.Context,
 	challenge int64,

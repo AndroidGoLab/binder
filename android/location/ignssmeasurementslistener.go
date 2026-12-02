@@ -43,9 +43,9 @@ func (p *GnssMeasurementsListenerProxy) AsBinder() binder.IBinder {
 
 var _ IGnssMeasurementsListener = (*GnssMeasurementsListenerProxy)(nil)
 
-// OnGnssMeasurementsReceived calls onGnssMeasurementsReceived on the remote Binder endpoint.
+// OnGnssMeasurementsReceived invokes onGnssMeasurementsReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnGnssMeasurementsReceived on the IGnssMeasurementsListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GnssMeasurementsListenerProxy) OnGnssMeasurementsReceived(
 	ctx context.Context,
 	event GnssMeasurementsEvent,
@@ -113,9 +113,9 @@ func (p *GnssMeasurementsListenerProxy) OnGnssMeasurementsReceived(
 	return _err
 }
 
-// OnStatusChanged calls onStatusChanged on the remote Binder endpoint.
+// OnStatusChanged invokes onStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStatusChanged on the IGnssMeasurementsListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GnssMeasurementsListenerProxy) OnStatusChanged(
 	ctx context.Context,
 	status int32,

@@ -145,9 +145,9 @@ func (p *WallpaperManagerProxy) AsBinder() binder.IBinder {
 
 var _ IWallpaperManager = (*WallpaperManagerProxy)(nil)
 
-// SetWallpaper calls setWallpaper on the remote Binder endpoint.
+// SetWallpaper invokes setWallpaper on the Binder endpoint and processes its reply.
 //
-// Example: call SetWallpaper on the IWallpaperManager service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *WallpaperManagerProxy) SetWallpaper(
 	ctx context.Context,
 	name string,
@@ -329,9 +329,9 @@ func (p *WallpaperManagerProxy) SetWallpaper(
 	return _result, _outExtras, nil
 }
 
-// SetWallpaperComponentChecked calls setWallpaperComponentChecked on the remote Binder endpoint.
+// SetWallpaperComponentChecked invokes setWallpaperComponentChecked on the Binder endpoint and processes its reply.
 //
-// Example: call SetWallpaperComponentChecked on the IWallpaperManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WallpaperManagerProxy) SetWallpaperComponentChecked(
 	ctx context.Context,
 	name content.ComponentName,
@@ -421,9 +421,9 @@ func (p *WallpaperManagerProxy) SetWallpaperComponentChecked(
 	return nil
 }
 
-// SetWallpaperComponent calls setWallpaperComponent on the remote Binder endpoint.
+// SetWallpaperComponent invokes setWallpaperComponent on the Binder endpoint and processes its reply.
 //
-// Example: call SetWallpaperComponent on the IWallpaperManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WallpaperManagerProxy) SetWallpaperComponent(
 	ctx context.Context,
 	name content.ComponentName,
@@ -502,9 +502,9 @@ func (p *WallpaperManagerProxy) SetWallpaperComponent(
 	return nil
 }
 
-// GetWallpaper calls getWallpaper on the remote Binder endpoint.
+// GetWallpaper invokes getWallpaper on the Binder endpoint and processes its reply.
 //
-// Example: call GetWallpaper on the IWallpaperManager service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *WallpaperManagerProxy) GetWallpaper(
 	ctx context.Context,
 	callingPkg string,
@@ -637,9 +637,9 @@ func (p *WallpaperManagerProxy) GetWallpaper(
 	return _result, _outOutParams, nil
 }
 
-// GetWallpaperWithFeature calls getWallpaperWithFeature on the remote Binder endpoint.
+// GetWallpaperWithFeature invokes getWallpaperWithFeature on the Binder endpoint and processes its reply.
 //
-// Example: call GetWallpaperWithFeature on the IWallpaperManager service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *WallpaperManagerProxy) GetWallpaperWithFeature(
 	ctx context.Context,
 	callingPkg string,
@@ -779,9 +779,9 @@ func (p *WallpaperManagerProxy) GetWallpaperWithFeature(
 	return _result, _outOutParams, nil
 }
 
-// GetBitmapCrops calls getBitmapCrops on the remote Binder endpoint.
+// GetBitmapCrops invokes getBitmapCrops on the Binder endpoint and processes its reply.
 //
-// Example: call GetBitmapCrops on the IWallpaperManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WallpaperManagerProxy) GetBitmapCrops(
 	ctx context.Context,
 	displaySizes []graphics.Point,
@@ -900,9 +900,9 @@ func (p *WallpaperManagerProxy) GetBitmapCrops(
 	return _result, nil
 }
 
-// GetFutureBitmapCrops calls getFutureBitmapCrops on the remote Binder endpoint.
+// GetFutureBitmapCrops invokes getFutureBitmapCrops on the Binder endpoint and processes its reply.
 //
-// Example: call GetFutureBitmapCrops on the IWallpaperManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WallpaperManagerProxy) GetFutureBitmapCrops(
 	ctx context.Context,
 	bitmapSize graphics.Point,
@@ -1061,9 +1061,9 @@ func (p *WallpaperManagerProxy) GetFutureBitmapCrops(
 	return _result, nil
 }
 
-// GetBitmapCrop calls getBitmapCrop on the remote Binder endpoint.
+// GetBitmapCrop invokes getBitmapCrop on the Binder endpoint and processes its reply.
 //
-// Example: call GetBitmapCrop on the IWallpaperManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WallpaperManagerProxy) GetBitmapCrop(
 	ctx context.Context,
 	bitmapSize graphics.Point,
@@ -1194,9 +1194,9 @@ func (p *WallpaperManagerProxy) GetBitmapCrop(
 	return _result, nil
 }
 
-// GetWallpaperIdForUser calls getWallpaperIdForUser on the remote Binder endpoint.
+// GetWallpaperIdForUser invokes getWallpaperIdForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetWallpaperIdForUser on the IWallpaperManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WallpaperManagerProxy) GetWallpaperIdForUser(
 	ctx context.Context,
 	which int32,
@@ -1278,9 +1278,9 @@ func (p *WallpaperManagerProxy) GetWallpaperIdForUser(
 	return _result, nil
 }
 
-// GetWallpaperInfo calls getWallpaperInfo on the remote Binder endpoint.
+// GetWallpaperInfo invokes getWallpaperInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetWallpaperInfo on the IWallpaperManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WallpaperManagerProxy) GetWallpaperInfo(
 	ctx context.Context,
 ) (_result WallpaperInfo, _err error) {
@@ -1371,9 +1371,9 @@ func (p *WallpaperManagerProxy) GetWallpaperInfo(
 	return _result, nil
 }
 
-// GetWallpaperInfoWithFlags calls getWallpaperInfoWithFlags on the remote Binder endpoint.
+// GetWallpaperInfoWithFlags invokes getWallpaperInfoWithFlags on the Binder endpoint and processes its reply.
 //
-// Example: call GetWallpaperInfoWithFlags on the IWallpaperManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WallpaperManagerProxy) GetWallpaperInfoWithFlags(
 	ctx context.Context,
 	which int32,
@@ -1468,9 +1468,9 @@ func (p *WallpaperManagerProxy) GetWallpaperInfoWithFlags(
 	return _result, nil
 }
 
-// GetWallpaperInfoFile calls getWallpaperInfoFile on the remote Binder endpoint.
+// GetWallpaperInfoFile invokes getWallpaperInfoFile on the Binder endpoint and processes its reply.
 //
-// Example: call GetWallpaperInfoFile on the IWallpaperManager service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *WallpaperManagerProxy) GetWallpaperInfoFile(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1548,9 +1548,9 @@ func (p *WallpaperManagerProxy) GetWallpaperInfoFile(
 	return _result, nil
 }
 
-// ClearWallpaper calls clearWallpaper on the remote Binder endpoint.
+// ClearWallpaper invokes clearWallpaper on the Binder endpoint and processes its reply.
 //
-// Example: call ClearWallpaper on the IWallpaperManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WallpaperManagerProxy) ClearWallpaper(
 	ctx context.Context,
 	which int32,
@@ -1630,9 +1630,9 @@ func (p *WallpaperManagerProxy) ClearWallpaper(
 	return nil
 }
 
-// HasNamedWallpaper calls hasNamedWallpaper on the remote Binder endpoint.
+// HasNamedWallpaper invokes hasNamedWallpaper on the Binder endpoint and processes its reply.
 //
-// Example: call HasNamedWallpaper on the IWallpaperManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WallpaperManagerProxy) HasNamedWallpaper(
 	ctx context.Context,
 	name string,
@@ -1710,9 +1710,9 @@ func (p *WallpaperManagerProxy) HasNamedWallpaper(
 	return _result, nil
 }
 
-// SetDimensionHints calls setDimensionHints on the remote Binder endpoint.
+// SetDimensionHints invokes setDimensionHints on the Binder endpoint and processes its reply.
 //
-// Example: call SetDimensionHints on the IWallpaperManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WallpaperManagerProxy) SetDimensionHints(
 	ctx context.Context,
 	width int32,
@@ -1797,9 +1797,9 @@ func (p *WallpaperManagerProxy) SetDimensionHints(
 	return nil
 }
 
-// GetWidthHint calls getWidthHint on the remote Binder endpoint.
+// GetWidthHint invokes getWidthHint on the Binder endpoint and processes its reply.
 //
-// Example: call GetWidthHint on the IWallpaperManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WallpaperManagerProxy) GetWidthHint(
 	ctx context.Context,
 	displayId int32,
@@ -1877,9 +1877,9 @@ func (p *WallpaperManagerProxy) GetWidthHint(
 	return _result, nil
 }
 
-// GetHeightHint calls getHeightHint on the remote Binder endpoint.
+// GetHeightHint invokes getHeightHint on the Binder endpoint and processes its reply.
 //
-// Example: call GetHeightHint on the IWallpaperManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WallpaperManagerProxy) GetHeightHint(
 	ctx context.Context,
 	displayId int32,
@@ -1957,9 +1957,9 @@ func (p *WallpaperManagerProxy) GetHeightHint(
 	return _result, nil
 }
 
-// SetDisplayPadding calls setDisplayPadding on the remote Binder endpoint.
+// SetDisplayPadding invokes setDisplayPadding on the Binder endpoint and processes its reply.
 //
-// Example: call SetDisplayPadding on the IWallpaperManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WallpaperManagerProxy) SetDisplayPadding(
 	ctx context.Context,
 	padding graphics.Rect,
@@ -2046,9 +2046,9 @@ func (p *WallpaperManagerProxy) SetDisplayPadding(
 	return nil
 }
 
-// GetName calls getName on the remote Binder endpoint.
+// GetName invokes getName on the Binder endpoint and processes its reply.
 //
-// Example: call GetName on the IWallpaperManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WallpaperManagerProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2122,9 +2122,9 @@ func (p *WallpaperManagerProxy) GetName(
 	return _result, nil
 }
 
-// SettingsRestored calls settingsRestored on the remote Binder endpoint.
+// SettingsRestored invokes settingsRestored on the Binder endpoint and processes its reply.
 //
-// Example: call SettingsRestored on the IWallpaperManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WallpaperManagerProxy) SettingsRestored(
 	ctx context.Context,
 ) (_err error) {
@@ -2193,9 +2193,9 @@ func (p *WallpaperManagerProxy) SettingsRestored(
 	return nil
 }
 
-// IsWallpaperSupported calls isWallpaperSupported on the remote Binder endpoint.
+// IsWallpaperSupported invokes isWallpaperSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsWallpaperSupported on the IWallpaperManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WallpaperManagerProxy) IsWallpaperSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2273,9 +2273,9 @@ func (p *WallpaperManagerProxy) IsWallpaperSupported(
 	return _result, nil
 }
 
-// IsSetWallpaperAllowed calls isSetWallpaperAllowed on the remote Binder endpoint.
+// IsSetWallpaperAllowed invokes isSetWallpaperAllowed on the Binder endpoint and processes its reply.
 //
-// Example: call IsSetWallpaperAllowed on the IWallpaperManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WallpaperManagerProxy) IsSetWallpaperAllowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2353,9 +2353,9 @@ func (p *WallpaperManagerProxy) IsSetWallpaperAllowed(
 	return _result, nil
 }
 
-// IsWallpaperBackupEligible calls isWallpaperBackupEligible on the remote Binder endpoint.
+// IsWallpaperBackupEligible invokes isWallpaperBackupEligible on the Binder endpoint and processes its reply.
 //
-// Example: call IsWallpaperBackupEligible on the IWallpaperManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WallpaperManagerProxy) IsWallpaperBackupEligible(
 	ctx context.Context,
 	which int32,
@@ -2437,9 +2437,9 @@ func (p *WallpaperManagerProxy) IsWallpaperBackupEligible(
 	return _result, nil
 }
 
-// GetWallpaperColors calls getWallpaperColors on the remote Binder endpoint.
+// GetWallpaperColors invokes getWallpaperColors on the Binder endpoint and processes its reply.
 //
-// Example: call GetWallpaperColors on the IWallpaperManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WallpaperManagerProxy) GetWallpaperColors(
 	ctx context.Context,
 	which int32,
@@ -2530,9 +2530,9 @@ func (p *WallpaperManagerProxy) GetWallpaperColors(
 	return _result, nil
 }
 
-// RemoveOnLocalColorsChangedListener calls removeOnLocalColorsChangedListener on the remote Binder endpoint.
+// RemoveOnLocalColorsChangedListener invokes removeOnLocalColorsChangedListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveOnLocalColorsChangedListener on the IWallpaperManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WallpaperManagerProxy) RemoveOnLocalColorsChangedListener(
 	ctx context.Context,
 	callback ILocalWallpaperColorConsumer,
@@ -2653,9 +2653,9 @@ func (p *WallpaperManagerProxy) RemoveOnLocalColorsChangedListener(
 	return nil
 }
 
-// AddOnLocalColorsChangedListener calls addOnLocalColorsChangedListener on the remote Binder endpoint.
+// AddOnLocalColorsChangedListener invokes addOnLocalColorsChangedListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddOnLocalColorsChangedListener on the IWallpaperManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WallpaperManagerProxy) AddOnLocalColorsChangedListener(
 	ctx context.Context,
 	callback ILocalWallpaperColorConsumer,
@@ -2776,9 +2776,9 @@ func (p *WallpaperManagerProxy) AddOnLocalColorsChangedListener(
 	return nil
 }
 
-// RegisterWallpaperColorsCallback calls registerWallpaperColorsCallback on the remote Binder endpoint.
+// RegisterWallpaperColorsCallback invokes registerWallpaperColorsCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterWallpaperColorsCallback on the IWallpaperManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WallpaperManagerProxy) RegisterWallpaperColorsCallback(
 	ctx context.Context,
 	cb IWallpaperManagerCallback,
@@ -2871,9 +2871,9 @@ func (p *WallpaperManagerProxy) RegisterWallpaperColorsCallback(
 	return nil
 }
 
-// UnregisterWallpaperColorsCallback calls unregisterWallpaperColorsCallback on the remote Binder endpoint.
+// UnregisterWallpaperColorsCallback invokes unregisterWallpaperColorsCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterWallpaperColorsCallback on the IWallpaperManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WallpaperManagerProxy) UnregisterWallpaperColorsCallback(
 	ctx context.Context,
 	cb IWallpaperManagerCallback,
@@ -2966,9 +2966,9 @@ func (p *WallpaperManagerProxy) UnregisterWallpaperColorsCallback(
 	return nil
 }
 
-// SetInAmbientMode calls setInAmbientMode on the remote Binder endpoint.
+// SetInAmbientMode invokes setInAmbientMode on the Binder endpoint without a service reply.
 //
-// Example: call SetInAmbientMode on the IWallpaperManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperManagerProxy) SetInAmbientMode(
 	ctx context.Context,
 	inAmbientMode bool,
@@ -3034,9 +3034,9 @@ func (p *WallpaperManagerProxy) SetInAmbientMode(
 	return _err
 }
 
-// NotifyWakingUp calls notifyWakingUp on the remote Binder endpoint.
+// NotifyWakingUp invokes notifyWakingUp on the Binder endpoint without a service reply.
 //
-// Example: call NotifyWakingUp on the IWallpaperManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperManagerProxy) NotifyWakingUp(
 	ctx context.Context,
 	x int32,
@@ -3112,9 +3112,9 @@ func (p *WallpaperManagerProxy) NotifyWakingUp(
 	return _err
 }
 
-// NotifyGoingToSleep calls notifyGoingToSleep on the remote Binder endpoint.
+// NotifyGoingToSleep invokes notifyGoingToSleep on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyGoingToSleep on the IWallpaperManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WallpaperManagerProxy) NotifyGoingToSleep(
 	ctx context.Context,
 	x int32,
@@ -3209,9 +3209,9 @@ func (p *WallpaperManagerProxy) NotifyGoingToSleep(
 	return nil
 }
 
-// SetWallpaperDimAmount calls setWallpaperDimAmount on the remote Binder endpoint.
+// SetWallpaperDimAmount invokes setWallpaperDimAmount on the Binder endpoint without a service reply.
 //
-// Example: call SetWallpaperDimAmount on the IWallpaperManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperManagerProxy) SetWallpaperDimAmount(
 	ctx context.Context,
 	dimAmount float32,
@@ -3273,9 +3273,9 @@ func (p *WallpaperManagerProxy) SetWallpaperDimAmount(
 	return _err
 }
 
-// GetWallpaperDimAmount calls getWallpaperDimAmount on the remote Binder endpoint.
+// GetWallpaperDimAmount invokes getWallpaperDimAmount on the Binder endpoint and processes its reply.
 //
-// Example: call GetWallpaperDimAmount on the IWallpaperManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WallpaperManagerProxy) GetWallpaperDimAmount(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -3349,9 +3349,9 @@ func (p *WallpaperManagerProxy) GetWallpaperDimAmount(
 	return _result, nil
 }
 
-// LockScreenWallpaperExists calls lockScreenWallpaperExists on the remote Binder endpoint.
+// LockScreenWallpaperExists invokes lockScreenWallpaperExists on the Binder endpoint and processes its reply.
 //
-// Example: call LockScreenWallpaperExists on the IWallpaperManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WallpaperManagerProxy) LockScreenWallpaperExists(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3425,9 +3425,9 @@ func (p *WallpaperManagerProxy) LockScreenWallpaperExists(
 	return _result, nil
 }
 
-// IsStaticWallpaper calls isStaticWallpaper on the remote Binder endpoint.
+// IsStaticWallpaper invokes isStaticWallpaper on the Binder endpoint and processes its reply.
 //
-// Example: call IsStaticWallpaper on the IWallpaperManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WallpaperManagerProxy) IsStaticWallpaper(
 	ctx context.Context,
 	which int32,

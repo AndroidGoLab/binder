@@ -40,9 +40,9 @@ func (p *ResourcesReclaimListenerProxy) AsBinder() binder.IBinder {
 
 var _ IResourcesReclaimListener = (*ResourcesReclaimListenerProxy)(nil)
 
-// OnReclaimResources calls onReclaimResources on the remote Binder endpoint.
+// OnReclaimResources invokes onReclaimResources on the Binder endpoint and processes its reply.
 //
-// Example: call OnReclaimResources on the IResourcesReclaimListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ResourcesReclaimListenerProxy) OnReclaimResources(
 	ctx context.Context,
 ) (_err error) {

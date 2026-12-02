@@ -66,9 +66,9 @@ func (p *PipProxy) AsBinder() binder.IBinder {
 
 var _ IPip = (*PipProxy)(nil)
 
-// StartSwipePipToHome calls startSwipePipToHome on the remote Binder endpoint.
+// StartSwipePipToHome invokes startSwipePipToHome on the Binder endpoint and processes its reply.
 //
-// Example: call StartSwipePipToHome on the IPip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PipProxy) StartSwipePipToHome(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -191,9 +191,9 @@ func (p *PipProxy) StartSwipePipToHome(
 	return _result, nil
 }
 
-// StopSwipePipToHome calls stopSwipePipToHome on the remote Binder endpoint.
+// StopSwipePipToHome invokes stopSwipePipToHome on the Binder endpoint without a service reply.
 //
-// Example: call StopSwipePipToHome on the IPip service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PipProxy) StopSwipePipToHome(
 	ctx context.Context,
 	taskId int32,
@@ -305,9 +305,9 @@ func (p *PipProxy) StopSwipePipToHome(
 	return _err
 }
 
-// AbortSwipePipToHome calls abortSwipePipToHome on the remote Binder endpoint.
+// AbortSwipePipToHome invokes abortSwipePipToHome on the Binder endpoint without a service reply.
 //
-// Example: call AbortSwipePipToHome on the IPip service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PipProxy) AbortSwipePipToHome(
 	ctx context.Context,
 	taskId int32,
@@ -379,9 +379,9 @@ func (p *PipProxy) AbortSwipePipToHome(
 	return _err
 }
 
-// SetPipAnimationListener calls setPipAnimationListener on the remote Binder endpoint.
+// SetPipAnimationListener invokes setPipAnimationListener on the Binder endpoint without a service reply.
 //
-// Example: call SetPipAnimationListener on the IPip service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PipProxy) SetPipAnimationListener(
 	ctx context.Context,
 	listener IPipAnimationListener,
@@ -447,9 +447,9 @@ func (p *PipProxy) SetPipAnimationListener(
 	return _err
 }
 
-// SetShelfHeight calls setShelfHeight on the remote Binder endpoint.
+// SetShelfHeight invokes setShelfHeight on the Binder endpoint without a service reply.
 //
-// Example: call SetShelfHeight on the IPip service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PipProxy) SetShelfHeight(
 	ctx context.Context,
 	visible bool,
@@ -515,9 +515,9 @@ func (p *PipProxy) SetShelfHeight(
 	return _err
 }
 
-// SetPipAnimationTypeToAlpha calls setPipAnimationTypeToAlpha on the remote Binder endpoint.
+// SetPipAnimationTypeToAlpha invokes setPipAnimationTypeToAlpha on the Binder endpoint without a service reply.
 //
-// Example: call SetPipAnimationTypeToAlpha on the IPip service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PipProxy) SetPipAnimationTypeToAlpha(
 	ctx context.Context,
 ) (_err error) {
@@ -575,9 +575,9 @@ func (p *PipProxy) SetPipAnimationTypeToAlpha(
 	return _err
 }
 
-// SetLauncherKeepClearAreaHeight calls setLauncherKeepClearAreaHeight on the remote Binder endpoint.
+// SetLauncherKeepClearAreaHeight invokes setLauncherKeepClearAreaHeight on the Binder endpoint without a service reply.
 //
-// Example: call SetLauncherKeepClearAreaHeight on the IPip service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PipProxy) SetLauncherKeepClearAreaHeight(
 	ctx context.Context,
 	visible bool,
@@ -643,9 +643,9 @@ func (p *PipProxy) SetLauncherKeepClearAreaHeight(
 	return _err
 }
 
-// SetLauncherAppIconSize calls setLauncherAppIconSize on the remote Binder endpoint.
+// SetLauncherAppIconSize invokes setLauncherAppIconSize on the Binder endpoint without a service reply.
 //
-// Example: call SetLauncherAppIconSize on the IPip service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PipProxy) SetLauncherAppIconSize(
 	ctx context.Context,
 	iconSizePx int32,

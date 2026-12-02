@@ -49,9 +49,9 @@ func (p *QualifiedNetworksServiceProxy) AsBinder() binder.IBinder {
 
 var _ IQualifiedNetworksService = (*QualifiedNetworksServiceProxy)(nil)
 
-// CreateNetworkAvailabilityProvider calls createNetworkAvailabilityProvider on the remote Binder endpoint.
+// CreateNetworkAvailabilityProvider invokes createNetworkAvailabilityProvider on the Binder endpoint without a service reply.
 //
-// Example: call CreateNetworkAvailabilityProvider on the IQualifiedNetworksService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *QualifiedNetworksServiceProxy) CreateNetworkAvailabilityProvider(
 	ctx context.Context,
 	slotId int32,
@@ -121,9 +121,9 @@ func (p *QualifiedNetworksServiceProxy) CreateNetworkAvailabilityProvider(
 	return _err
 }
 
-// RemoveNetworkAvailabilityProvider calls removeNetworkAvailabilityProvider on the remote Binder endpoint.
+// RemoveNetworkAvailabilityProvider invokes removeNetworkAvailabilityProvider on the Binder endpoint without a service reply.
 //
-// Example: call RemoveNetworkAvailabilityProvider on the IQualifiedNetworksService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *QualifiedNetworksServiceProxy) RemoveNetworkAvailabilityProvider(
 	ctx context.Context,
 	slotId int32,
@@ -185,9 +185,9 @@ func (p *QualifiedNetworksServiceProxy) RemoveNetworkAvailabilityProvider(
 	return _err
 }
 
-// ReportThrottleStatusChanged calls reportThrottleStatusChanged on the remote Binder endpoint.
+// ReportThrottleStatusChanged invokes reportThrottleStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call ReportThrottleStatusChanged on the IQualifiedNetworksService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *QualifiedNetworksServiceProxy) ReportThrottleStatusChanged(
 	ctx context.Context,
 	slotId int32,
@@ -273,9 +273,9 @@ func (p *QualifiedNetworksServiceProxy) ReportThrottleStatusChanged(
 	return _err
 }
 
-// ReportEmergencyDataNetworkPreferredTransportChanged calls reportEmergencyDataNetworkPreferredTransportChanged on the remote Binder endpoint.
+// ReportEmergencyDataNetworkPreferredTransportChanged invokes reportEmergencyDataNetworkPreferredTransportChanged on the Binder endpoint without a service reply.
 //
-// Example: call ReportEmergencyDataNetworkPreferredTransportChanged on the IQualifiedNetworksService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *QualifiedNetworksServiceProxy) ReportEmergencyDataNetworkPreferredTransportChanged(
 	ctx context.Context,
 	slotId int32,

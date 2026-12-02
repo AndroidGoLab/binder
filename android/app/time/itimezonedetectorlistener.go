@@ -40,9 +40,9 @@ func (p *TimeZoneDetectorListenerProxy) AsBinder() binder.IBinder {
 
 var _ ITimeZoneDetectorListener = (*TimeZoneDetectorListenerProxy)(nil)
 
-// OnChange calls onChange on the remote Binder endpoint.
+// OnChange invokes onChange on the Binder endpoint without a service reply.
 //
-// Example: call OnChange on the ITimeZoneDetectorListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TimeZoneDetectorListenerProxy) OnChange(
 	ctx context.Context,
 ) (_err error) {

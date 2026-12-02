@@ -43,9 +43,9 @@ func (p *BluetoothOobDataCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothOobDataCallback = (*BluetoothOobDataCallbackProxy)(nil)
 
-// OnOobData calls onOobData on the remote Binder endpoint.
+// OnOobData invokes onOobData on the Binder endpoint without a service reply.
 //
-// Example: call OnOobData on the IBluetoothOobDataCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothOobDataCallbackProxy) OnOobData(
 	ctx context.Context,
 	transport int32,
@@ -117,9 +117,9 @@ func (p *BluetoothOobDataCallbackProxy) OnOobData(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IBluetoothOobDataCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothOobDataCallbackProxy) OnError(
 	ctx context.Context,
 	errorCode int32,

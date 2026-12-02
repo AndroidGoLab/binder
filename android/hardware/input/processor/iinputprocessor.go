@@ -47,9 +47,9 @@ func (p *InputProcessorProxy) AsBinder() binder.IBinder {
 
 var _ IInputProcessor = (*InputProcessorProxy)(nil)
 
-// Classify calls classify on the remote Binder endpoint.
+// Classify invokes classify on the Binder endpoint and processes its reply.
 //
-// Example: call Classify on the IInputProcessor service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputProcessorProxy) Classify(
 	ctx context.Context,
 	event common.MotionEvent,
@@ -134,9 +134,9 @@ func (p *InputProcessorProxy) Classify(
 	return _result, nil
 }
 
-// Reset calls reset on the remote Binder endpoint.
+// Reset invokes reset on the Binder endpoint and processes its reply.
 //
-// Example: call Reset on the IInputProcessor service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputProcessorProxy) Reset(
 	ctx context.Context,
 ) (_err error) {
@@ -205,9 +205,9 @@ func (p *InputProcessorProxy) Reset(
 	return nil
 }
 
-// ResetDevice calls resetDevice on the remote Binder endpoint.
+// ResetDevice invokes resetDevice on the Binder endpoint and processes its reply.
 //
-// Example: call ResetDevice on the IInputProcessor service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputProcessorProxy) ResetDevice(
 	ctx context.Context,
 	deviceId int32,

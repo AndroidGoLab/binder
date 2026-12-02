@@ -40,9 +40,9 @@ func (p *BluetoothQualityReportReadyCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothQualityReportReadyCallback = (*BluetoothQualityReportReadyCallbackProxy)(nil)
 
-// OnBluetoothQualityReportReady calls onBluetoothQualityReportReady on the remote Binder endpoint.
+// OnBluetoothQualityReportReady invokes onBluetoothQualityReportReady on the Binder endpoint without a service reply.
 //
-// Example: call OnBluetoothQualityReportReady on the IBluetoothQualityReportReadyCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothQualityReportReadyCallbackProxy) OnBluetoothQualityReportReady(
 	ctx context.Context,
 	device BluetoothDevice,

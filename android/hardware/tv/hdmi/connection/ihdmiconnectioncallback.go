@@ -40,9 +40,9 @@ func (p *HdmiConnectionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IHdmiConnectionCallback = (*HdmiConnectionCallbackProxy)(nil)
 
-// OnHotplugEvent calls onHotplugEvent on the remote Binder endpoint.
+// OnHotplugEvent invokes onHotplugEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnHotplugEvent on the IHdmiConnectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HdmiConnectionCallbackProxy) OnHotplugEvent(
 	ctx context.Context,
 	connected bool,

@@ -43,9 +43,9 @@ func (p *SupplicantCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISupplicantCallback = (*SupplicantCallbackProxy)(nil)
 
-// OnInterfaceCreated calls onInterfaceCreated on the remote Binder endpoint.
+// OnInterfaceCreated invokes onInterfaceCreated on the Binder endpoint without a service reply.
 //
-// Example: call OnInterfaceCreated on the ISupplicantCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantCallbackProxy) OnInterfaceCreated(
 	ctx context.Context,
 	ifaceName string,
@@ -107,9 +107,9 @@ func (p *SupplicantCallbackProxy) OnInterfaceCreated(
 	return _err
 }
 
-// OnInterfaceRemoved calls onInterfaceRemoved on the remote Binder endpoint.
+// OnInterfaceRemoved invokes onInterfaceRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnInterfaceRemoved on the ISupplicantCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantCallbackProxy) OnInterfaceRemoved(
 	ctx context.Context,
 	ifaceName string,

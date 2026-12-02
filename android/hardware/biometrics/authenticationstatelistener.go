@@ -52,9 +52,9 @@ func (p *AuthenticationStateListenerProxy) AsBinder() binder.IBinder {
 
 var _ AuthenticationStateListener = (*AuthenticationStateListenerProxy)(nil)
 
-// OnAuthenticationStarted calls onAuthenticationStarted on the remote Binder endpoint.
+// OnAuthenticationStarted invokes onAuthenticationStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnAuthenticationStarted on the AuthenticationStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AuthenticationStateListenerProxy) OnAuthenticationStarted(
 	ctx context.Context,
 	requestReason int32,
@@ -116,9 +116,9 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationStarted(
 	return _err
 }
 
-// OnAuthenticationStopped calls onAuthenticationStopped on the remote Binder endpoint.
+// OnAuthenticationStopped invokes onAuthenticationStopped on the Binder endpoint without a service reply.
 //
-// Example: call OnAuthenticationStopped on the AuthenticationStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AuthenticationStateListenerProxy) OnAuthenticationStopped(
 	ctx context.Context,
 ) (_err error) {
@@ -176,9 +176,9 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationStopped(
 	return _err
 }
 
-// OnAuthenticationSucceeded calls onAuthenticationSucceeded on the remote Binder endpoint.
+// OnAuthenticationSucceeded invokes onAuthenticationSucceeded on the Binder endpoint without a service reply.
 //
-// Example: call OnAuthenticationSucceeded on the AuthenticationStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AuthenticationStateListenerProxy) OnAuthenticationSucceeded(
 	ctx context.Context,
 	requestReason int32,
@@ -244,9 +244,9 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationSucceeded(
 	return _err
 }
 
-// OnAuthenticationFailed calls onAuthenticationFailed on the remote Binder endpoint.
+// OnAuthenticationFailed invokes onAuthenticationFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnAuthenticationFailed on the AuthenticationStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AuthenticationStateListenerProxy) OnAuthenticationFailed(
 	ctx context.Context,
 	requestReason int32,
@@ -312,9 +312,9 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationFailed(
 	return _err
 }
 
-// OnAuthenticationAcquired calls onAuthenticationAcquired on the remote Binder endpoint.
+// OnAuthenticationAcquired invokes onAuthenticationAcquired on the Binder endpoint without a service reply.
 //
-// Example: call OnAuthenticationAcquired on the AuthenticationStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AuthenticationStateListenerProxy) OnAuthenticationAcquired(
 	ctx context.Context,
 	biometricSourceType BiometricSourceType,

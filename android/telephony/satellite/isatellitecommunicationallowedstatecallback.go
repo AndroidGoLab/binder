@@ -40,9 +40,9 @@ func (p *SatelliteCommunicationAllowedStateCallbackProxy) AsBinder() binder.IBin
 
 var _ ISatelliteCommunicationAllowedStateCallback = (*SatelliteCommunicationAllowedStateCallbackProxy)(nil)
 
-// OnSatelliteCommunicationAllowedStateChanged calls onSatelliteCommunicationAllowedStateChanged on the remote Binder endpoint.
+// OnSatelliteCommunicationAllowedStateChanged invokes onSatelliteCommunicationAllowedStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSatelliteCommunicationAllowedStateChanged on the ISatelliteCommunicationAllowedStateCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SatelliteCommunicationAllowedStateCallbackProxy) OnSatelliteCommunicationAllowedStateChanged(
 	ctx context.Context,
 	isAllowed bool,

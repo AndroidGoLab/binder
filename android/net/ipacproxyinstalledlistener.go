@@ -40,9 +40,9 @@ func (p *PacProxyInstalledListenerProxy) AsBinder() binder.IBinder {
 
 var _ IPacProxyInstalledListener = (*PacProxyInstalledListenerProxy)(nil)
 
-// OnPacProxyInstalled calls onPacProxyInstalled on the remote Binder endpoint.
+// OnPacProxyInstalled invokes onPacProxyInstalled on the Binder endpoint without a service reply.
 //
-// Example: call OnPacProxyInstalled on the IPacProxyInstalledListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PacProxyInstalledListenerProxy) OnPacProxyInstalled(
 	ctx context.Context,
 	network Network,

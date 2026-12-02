@@ -40,9 +40,9 @@ func (p *ChooserTargetResultProxy) AsBinder() binder.IBinder {
 
 var _ IChooserTargetResult = (*ChooserTargetResultProxy)(nil)
 
-// SendResult calls sendResult on the remote Binder endpoint.
+// SendResult invokes sendResult on the Binder endpoint without a service reply.
 //
-// Example: call SendResult on the IChooserTargetResult service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ChooserTargetResultProxy) SendResult(
 	ctx context.Context,
 	targets []ChooserTarget,

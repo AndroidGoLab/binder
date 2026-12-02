@@ -40,9 +40,9 @@ func (p *InputFilterHostProxy) AsBinder() binder.IBinder {
 
 var _ IInputFilterHost = (*InputFilterHostProxy)(nil)
 
-// SendInputEvent calls sendInputEvent on the remote Binder endpoint.
+// SendInputEvent invokes sendInputEvent on the Binder endpoint without a service reply.
 //
-// Example: call SendInputEvent on the IInputFilterHost service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputFilterHostProxy) SendInputEvent(
 	ctx context.Context,
 	event InputEvent,

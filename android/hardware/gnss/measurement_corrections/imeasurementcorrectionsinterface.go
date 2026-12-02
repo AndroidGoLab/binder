@@ -43,9 +43,9 @@ func (p *MeasurementCorrectionsInterfaceProxy) AsBinder() binder.IBinder {
 
 var _ IMeasurementCorrectionsInterface = (*MeasurementCorrectionsInterfaceProxy)(nil)
 
-// SetCorrections calls setCorrections on the remote Binder endpoint.
+// SetCorrections invokes setCorrections on the Binder endpoint and processes its reply.
 //
-// Example: call SetCorrections on the IMeasurementCorrectionsInterface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MeasurementCorrectionsInterfaceProxy) SetCorrections(
 	ctx context.Context,
 	corrections MeasurementCorrections,
@@ -124,9 +124,9 @@ func (p *MeasurementCorrectionsInterfaceProxy) SetCorrections(
 	return nil
 }
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetCallback on the IMeasurementCorrectionsInterface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MeasurementCorrectionsInterfaceProxy) SetCallback(
 	ctx context.Context,
 	callback IMeasurementCorrectionsCallback,

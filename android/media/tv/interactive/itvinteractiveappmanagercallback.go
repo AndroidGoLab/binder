@@ -52,9 +52,9 @@ func (p *TvInteractiveAppManagerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITvInteractiveAppManagerCallback = (*TvInteractiveAppManagerCallbackProxy)(nil)
 
-// OnInteractiveAppServiceAdded calls onInteractiveAppServiceAdded on the remote Binder endpoint.
+// OnInteractiveAppServiceAdded invokes onInteractiveAppServiceAdded on the Binder endpoint without a service reply.
 //
-// Example: call OnInteractiveAppServiceAdded on the ITvInteractiveAppManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppManagerCallbackProxy) OnInteractiveAppServiceAdded(
 	ctx context.Context,
 	iAppServiceId string,
@@ -116,9 +116,9 @@ func (p *TvInteractiveAppManagerCallbackProxy) OnInteractiveAppServiceAdded(
 	return _err
 }
 
-// OnInteractiveAppServiceRemoved calls onInteractiveAppServiceRemoved on the remote Binder endpoint.
+// OnInteractiveAppServiceRemoved invokes onInteractiveAppServiceRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnInteractiveAppServiceRemoved on the ITvInteractiveAppManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppManagerCallbackProxy) OnInteractiveAppServiceRemoved(
 	ctx context.Context,
 	iAppServiceId string,
@@ -180,9 +180,9 @@ func (p *TvInteractiveAppManagerCallbackProxy) OnInteractiveAppServiceRemoved(
 	return _err
 }
 
-// OnInteractiveAppServiceUpdated calls onInteractiveAppServiceUpdated on the remote Binder endpoint.
+// OnInteractiveAppServiceUpdated invokes onInteractiveAppServiceUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnInteractiveAppServiceUpdated on the ITvInteractiveAppManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppManagerCallbackProxy) OnInteractiveAppServiceUpdated(
 	ctx context.Context,
 	iAppServiceId string,
@@ -244,9 +244,9 @@ func (p *TvInteractiveAppManagerCallbackProxy) OnInteractiveAppServiceUpdated(
 	return _err
 }
 
-// OnTvInteractiveAppServiceInfoUpdated calls onTvInteractiveAppServiceInfoUpdated on the remote Binder endpoint.
+// OnTvInteractiveAppServiceInfoUpdated invokes onTvInteractiveAppServiceInfoUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnTvInteractiveAppServiceInfoUpdated on the ITvInteractiveAppManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppManagerCallbackProxy) OnTvInteractiveAppServiceInfoUpdated(
 	ctx context.Context,
 	tvIAppInfo TvInteractiveAppServiceInfo,
@@ -314,9 +314,9 @@ func (p *TvInteractiveAppManagerCallbackProxy) OnTvInteractiveAppServiceInfoUpda
 	return _err
 }
 
-// OnStateChanged calls onStateChanged on the remote Binder endpoint.
+// OnStateChanged invokes onStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStateChanged on the ITvInteractiveAppManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvInteractiveAppManagerCallbackProxy) OnStateChanged(
 	ctx context.Context,
 	iAppServiceId string,

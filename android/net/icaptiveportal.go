@@ -43,9 +43,9 @@ func (p *CaptivePortalProxy) AsBinder() binder.IBinder {
 
 var _ ICaptivePortal = (*CaptivePortalProxy)(nil)
 
-// AppRequest calls appRequest on the remote Binder endpoint.
+// AppRequest invokes appRequest on the Binder endpoint without a service reply.
 //
-// Example: call AppRequest on the ICaptivePortal service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CaptivePortalProxy) AppRequest(
 	ctx context.Context,
 	request int32,
@@ -107,9 +107,9 @@ func (p *CaptivePortalProxy) AppRequest(
 	return _err
 }
 
-// AppResponse calls appResponse on the remote Binder endpoint.
+// AppResponse invokes appResponse on the Binder endpoint without a service reply.
 //
-// Example: call AppResponse on the ICaptivePortal service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CaptivePortalProxy) AppResponse(
 	ctx context.Context,
 	response int32,

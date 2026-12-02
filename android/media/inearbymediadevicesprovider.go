@@ -43,9 +43,9 @@ func (p *NearbyMediaDevicesProviderProxy) AsBinder() binder.IBinder {
 
 var _ INearbyMediaDevicesProvider = (*NearbyMediaDevicesProviderProxy)(nil)
 
-// RegisterNearbyDevicesCallback calls registerNearbyDevicesCallback on the remote Binder endpoint.
+// RegisterNearbyDevicesCallback invokes registerNearbyDevicesCallback on the Binder endpoint without a service reply.
 //
-// Example: call RegisterNearbyDevicesCallback on the INearbyMediaDevicesProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NearbyMediaDevicesProviderProxy) RegisterNearbyDevicesCallback(
 	ctx context.Context,
 	callback INearbyMediaDevicesUpdateCallback,
@@ -111,9 +111,9 @@ func (p *NearbyMediaDevicesProviderProxy) RegisterNearbyDevicesCallback(
 	return _err
 }
 
-// UnregisterNearbyDevicesCallback calls unregisterNearbyDevicesCallback on the remote Binder endpoint.
+// UnregisterNearbyDevicesCallback invokes unregisterNearbyDevicesCallback on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterNearbyDevicesCallback on the INearbyMediaDevicesProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NearbyMediaDevicesProviderProxy) UnregisterNearbyDevicesCallback(
 	ctx context.Context,
 	callback INearbyMediaDevicesUpdateCallback,

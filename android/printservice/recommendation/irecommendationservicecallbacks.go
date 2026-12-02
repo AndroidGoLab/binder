@@ -40,9 +40,9 @@ func (p *RecommendationServiceCallbacksProxy) AsBinder() binder.IBinder {
 
 var _ IRecommendationServiceCallbacks = (*RecommendationServiceCallbacksProxy)(nil)
 
-// OnRecommendationsUpdated calls onRecommendationsUpdated on the remote Binder endpoint.
+// OnRecommendationsUpdated invokes onRecommendationsUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnRecommendationsUpdated on the IRecommendationServiceCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecommendationServiceCallbacksProxy) OnRecommendationsUpdated(
 	ctx context.Context,
 	recommendations []RecommendationInfo,

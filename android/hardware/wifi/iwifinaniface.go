@@ -111,9 +111,9 @@ func (p *WifiNanIfaceProxy) AsBinder() binder.IBinder {
 
 var _ IWifiNanIface = (*WifiNanIfaceProxy)(nil)
 
-// GetName calls getName on the remote Binder endpoint.
+// GetName invokes getName on the Binder endpoint and processes its reply.
 //
-// Example: call GetName on the IWifiNanIface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiNanIfaceProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -187,9 +187,9 @@ func (p *WifiNanIfaceProxy) GetName(
 	return _result, nil
 }
 
-// ConfigRequest calls configRequest on the remote Binder endpoint.
+// ConfigRequest invokes configRequest on the Binder endpoint and processes its reply.
 //
-// Example: call ConfigRequest on the IWifiNanIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiNanIfaceProxy) ConfigRequest(
 	ctx context.Context,
 	cmdId uint16,
@@ -282,9 +282,9 @@ func (p *WifiNanIfaceProxy) ConfigRequest(
 	return nil
 }
 
-// CreateDataInterfaceRequest calls createDataInterfaceRequest on the remote Binder endpoint.
+// CreateDataInterfaceRequest invokes createDataInterfaceRequest on the Binder endpoint and processes its reply.
 //
-// Example: call CreateDataInterfaceRequest on the IWifiNanIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiNanIfaceProxy) CreateDataInterfaceRequest(
 	ctx context.Context,
 	cmdId uint16,
@@ -361,9 +361,9 @@ func (p *WifiNanIfaceProxy) CreateDataInterfaceRequest(
 	return nil
 }
 
-// DeleteDataInterfaceRequest calls deleteDataInterfaceRequest on the remote Binder endpoint.
+// DeleteDataInterfaceRequest invokes deleteDataInterfaceRequest on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteDataInterfaceRequest on the IWifiNanIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiNanIfaceProxy) DeleteDataInterfaceRequest(
 	ctx context.Context,
 	cmdId uint16,
@@ -440,9 +440,9 @@ func (p *WifiNanIfaceProxy) DeleteDataInterfaceRequest(
 	return nil
 }
 
-// DisableRequest calls disableRequest on the remote Binder endpoint.
+// DisableRequest invokes disableRequest on the Binder endpoint and processes its reply.
 //
-// Example: call DisableRequest on the IWifiNanIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiNanIfaceProxy) DisableRequest(
 	ctx context.Context,
 	cmdId uint16,
@@ -515,9 +515,9 @@ func (p *WifiNanIfaceProxy) DisableRequest(
 	return nil
 }
 
-// EnableRequest calls enableRequest on the remote Binder endpoint.
+// EnableRequest invokes enableRequest on the Binder endpoint and processes its reply.
 //
-// Example: call EnableRequest on the IWifiNanIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiNanIfaceProxy) EnableRequest(
 	ctx context.Context,
 	cmdId uint16,
@@ -610,9 +610,9 @@ func (p *WifiNanIfaceProxy) EnableRequest(
 	return nil
 }
 
-// GetCapabilitiesRequest calls getCapabilitiesRequest on the remote Binder endpoint.
+// GetCapabilitiesRequest invokes getCapabilitiesRequest on the Binder endpoint and processes its reply.
 //
-// Example: call GetCapabilitiesRequest on the IWifiNanIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiNanIfaceProxy) GetCapabilitiesRequest(
 	ctx context.Context,
 	cmdId uint16,
@@ -685,9 +685,9 @@ func (p *WifiNanIfaceProxy) GetCapabilitiesRequest(
 	return nil
 }
 
-// InitiateDataPathRequest calls initiateDataPathRequest on the remote Binder endpoint.
+// InitiateDataPathRequest invokes initiateDataPathRequest on the Binder endpoint and processes its reply.
 //
-// Example: call InitiateDataPathRequest on the IWifiNanIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiNanIfaceProxy) InitiateDataPathRequest(
 	ctx context.Context,
 	cmdId uint16,
@@ -770,9 +770,9 @@ func (p *WifiNanIfaceProxy) InitiateDataPathRequest(
 	return nil
 }
 
-// RegisterEventCallback calls registerEventCallback on the remote Binder endpoint.
+// RegisterEventCallback invokes registerEventCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterEventCallback on the IWifiNanIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiNanIfaceProxy) RegisterEventCallback(
 	ctx context.Context,
 	callback IWifiNanIfaceEventCallback,
@@ -857,9 +857,9 @@ func (p *WifiNanIfaceProxy) RegisterEventCallback(
 	return nil
 }
 
-// RespondToDataPathIndicationRequest calls respondToDataPathIndicationRequest on the remote Binder endpoint.
+// RespondToDataPathIndicationRequest invokes respondToDataPathIndicationRequest on the Binder endpoint and processes its reply.
 //
-// Example: call RespondToDataPathIndicationRequest on the IWifiNanIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiNanIfaceProxy) RespondToDataPathIndicationRequest(
 	ctx context.Context,
 	cmdId uint16,
@@ -942,9 +942,9 @@ func (p *WifiNanIfaceProxy) RespondToDataPathIndicationRequest(
 	return nil
 }
 
-// StartPublishRequest calls startPublishRequest on the remote Binder endpoint.
+// StartPublishRequest invokes startPublishRequest on the Binder endpoint and processes its reply.
 //
-// Example: call StartPublishRequest on the IWifiNanIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiNanIfaceProxy) StartPublishRequest(
 	ctx context.Context,
 	cmdId uint16,
@@ -1027,9 +1027,9 @@ func (p *WifiNanIfaceProxy) StartPublishRequest(
 	return nil
 }
 
-// StartSubscribeRequest calls startSubscribeRequest on the remote Binder endpoint.
+// StartSubscribeRequest invokes startSubscribeRequest on the Binder endpoint and processes its reply.
 //
-// Example: call StartSubscribeRequest on the IWifiNanIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiNanIfaceProxy) StartSubscribeRequest(
 	ctx context.Context,
 	cmdId uint16,
@@ -1112,9 +1112,9 @@ func (p *WifiNanIfaceProxy) StartSubscribeRequest(
 	return nil
 }
 
-// StopPublishRequest calls stopPublishRequest on the remote Binder endpoint.
+// StopPublishRequest invokes stopPublishRequest on the Binder endpoint and processes its reply.
 //
-// Example: call StopPublishRequest on the IWifiNanIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiNanIfaceProxy) StopPublishRequest(
 	ctx context.Context,
 	cmdId uint16,
@@ -1191,9 +1191,9 @@ func (p *WifiNanIfaceProxy) StopPublishRequest(
 	return nil
 }
 
-// StopSubscribeRequest calls stopSubscribeRequest on the remote Binder endpoint.
+// StopSubscribeRequest invokes stopSubscribeRequest on the Binder endpoint and processes its reply.
 //
-// Example: call StopSubscribeRequest on the IWifiNanIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiNanIfaceProxy) StopSubscribeRequest(
 	ctx context.Context,
 	cmdId uint16,
@@ -1270,9 +1270,9 @@ func (p *WifiNanIfaceProxy) StopSubscribeRequest(
 	return nil
 }
 
-// TerminateDataPathRequest calls terminateDataPathRequest on the remote Binder endpoint.
+// TerminateDataPathRequest invokes terminateDataPathRequest on the Binder endpoint and processes its reply.
 //
-// Example: call TerminateDataPathRequest on the IWifiNanIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiNanIfaceProxy) TerminateDataPathRequest(
 	ctx context.Context,
 	cmdId uint16,
@@ -1349,9 +1349,9 @@ func (p *WifiNanIfaceProxy) TerminateDataPathRequest(
 	return nil
 }
 
-// SuspendRequest calls suspendRequest on the remote Binder endpoint.
+// SuspendRequest invokes suspendRequest on the Binder endpoint and processes its reply.
 //
-// Example: call SuspendRequest on the IWifiNanIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiNanIfaceProxy) SuspendRequest(
 	ctx context.Context,
 	cmdId uint16,
@@ -1428,9 +1428,9 @@ func (p *WifiNanIfaceProxy) SuspendRequest(
 	return nil
 }
 
-// ResumeRequest calls resumeRequest on the remote Binder endpoint.
+// ResumeRequest invokes resumeRequest on the Binder endpoint and processes its reply.
 //
-// Example: call ResumeRequest on the IWifiNanIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiNanIfaceProxy) ResumeRequest(
 	ctx context.Context,
 	cmdId uint16,
@@ -1507,9 +1507,9 @@ func (p *WifiNanIfaceProxy) ResumeRequest(
 	return nil
 }
 
-// TransmitFollowupRequest calls transmitFollowupRequest on the remote Binder endpoint.
+// TransmitFollowupRequest invokes transmitFollowupRequest on the Binder endpoint and processes its reply.
 //
-// Example: call TransmitFollowupRequest on the IWifiNanIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiNanIfaceProxy) TransmitFollowupRequest(
 	ctx context.Context,
 	cmdId uint16,
@@ -1592,9 +1592,9 @@ func (p *WifiNanIfaceProxy) TransmitFollowupRequest(
 	return nil
 }
 
-// InitiatePairingRequest calls initiatePairingRequest on the remote Binder endpoint.
+// InitiatePairingRequest invokes initiatePairingRequest on the Binder endpoint and processes its reply.
 //
-// Example: call InitiatePairingRequest on the IWifiNanIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiNanIfaceProxy) InitiatePairingRequest(
 	ctx context.Context,
 	cmdId uint16,
@@ -1677,9 +1677,9 @@ func (p *WifiNanIfaceProxy) InitiatePairingRequest(
 	return nil
 }
 
-// RespondToPairingIndicationRequest calls respondToPairingIndicationRequest on the remote Binder endpoint.
+// RespondToPairingIndicationRequest invokes respondToPairingIndicationRequest on the Binder endpoint and processes its reply.
 //
-// Example: call RespondToPairingIndicationRequest on the IWifiNanIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiNanIfaceProxy) RespondToPairingIndicationRequest(
 	ctx context.Context,
 	cmdId uint16,
@@ -1762,9 +1762,9 @@ func (p *WifiNanIfaceProxy) RespondToPairingIndicationRequest(
 	return nil
 }
 
-// InitiateBootstrappingRequest calls initiateBootstrappingRequest on the remote Binder endpoint.
+// InitiateBootstrappingRequest invokes initiateBootstrappingRequest on the Binder endpoint and processes its reply.
 //
-// Example: call InitiateBootstrappingRequest on the IWifiNanIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiNanIfaceProxy) InitiateBootstrappingRequest(
 	ctx context.Context,
 	cmdId uint16,
@@ -1847,9 +1847,9 @@ func (p *WifiNanIfaceProxy) InitiateBootstrappingRequest(
 	return nil
 }
 
-// RespondToBootstrappingIndicationRequest calls respondToBootstrappingIndicationRequest on the remote Binder endpoint.
+// RespondToBootstrappingIndicationRequest invokes respondToBootstrappingIndicationRequest on the Binder endpoint and processes its reply.
 //
-// Example: call RespondToBootstrappingIndicationRequest on the IWifiNanIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiNanIfaceProxy) RespondToBootstrappingIndicationRequest(
 	ctx context.Context,
 	cmdId uint16,
@@ -1932,9 +1932,9 @@ func (p *WifiNanIfaceProxy) RespondToBootstrappingIndicationRequest(
 	return nil
 }
 
-// TerminatePairingRequest calls terminatePairingRequest on the remote Binder endpoint.
+// TerminatePairingRequest invokes terminatePairingRequest on the Binder endpoint and processes its reply.
 //
-// Example: call TerminatePairingRequest on the IWifiNanIface service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiNanIfaceProxy) TerminatePairingRequest(
 	ctx context.Context,
 	cmdId uint16,

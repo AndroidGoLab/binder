@@ -40,9 +40,9 @@ func (p *TranslationServiceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITranslationServiceCallback = (*TranslationServiceCallbackProxy)(nil)
 
-// UpdateTranslationCapability calls updateTranslationCapability on the remote Binder endpoint.
+// UpdateTranslationCapability invokes updateTranslationCapability on the Binder endpoint without a service reply.
 //
-// Example: call UpdateTranslationCapability on the ITranslationServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranslationServiceCallbackProxy) UpdateTranslationCapability(
 	ctx context.Context,
 	capability TranslationCapability,

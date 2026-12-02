@@ -54,9 +54,9 @@ func (p *AppIntegrityManagerProxy) AsBinder() binder.IBinder {
 
 var _ IAppIntegrityManager = (*AppIntegrityManagerProxy)(nil)
 
-// UpdateRuleSet calls updateRuleSet on the remote Binder endpoint.
+// UpdateRuleSet invokes updateRuleSet on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateRuleSet on the IAppIntegrityManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AppIntegrityManagerProxy) UpdateRuleSet(
 	ctx context.Context,
 	version string,
@@ -157,9 +157,9 @@ func (p *AppIntegrityManagerProxy) UpdateRuleSet(
 	return nil
 }
 
-// GetCurrentRuleSetVersion calls getCurrentRuleSetVersion on the remote Binder endpoint.
+// GetCurrentRuleSetVersion invokes getCurrentRuleSetVersion on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentRuleSetVersion on the IAppIntegrityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppIntegrityManagerProxy) GetCurrentRuleSetVersion(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -233,9 +233,9 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetVersion(
 	return _result, nil
 }
 
-// GetCurrentRuleSetProvider calls getCurrentRuleSetProvider on the remote Binder endpoint.
+// GetCurrentRuleSetProvider invokes getCurrentRuleSetProvider on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentRuleSetProvider on the IAppIntegrityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppIntegrityManagerProxy) GetCurrentRuleSetProvider(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -309,9 +309,9 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetProvider(
 	return _result, nil
 }
 
-// GetCurrentRules calls getCurrentRules on the remote Binder endpoint.
+// GetCurrentRules invokes getCurrentRules on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentRules on the IAppIntegrityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppIntegrityManagerProxy) GetCurrentRules(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -390,9 +390,9 @@ func (p *AppIntegrityManagerProxy) GetCurrentRules(
 	return _result, nil
 }
 
-// GetWhitelistedRuleProviders calls getWhitelistedRuleProviders on the remote Binder endpoint.
+// GetWhitelistedRuleProviders invokes getWhitelistedRuleProviders on the Binder endpoint and processes its reply.
 //
-// Example: call GetWhitelistedRuleProviders on the IAppIntegrityManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppIntegrityManagerProxy) GetWhitelistedRuleProviders(
 	ctx context.Context,
 ) (_result []string, _err error) {

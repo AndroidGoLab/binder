@@ -54,9 +54,9 @@ func (p *ExternalStorageServiceProxy) AsBinder() binder.IBinder {
 
 var _ IExternalStorageService = (*ExternalStorageServiceProxy)(nil)
 
-// StartSession calls startSession on the remote Binder endpoint.
+// StartSession invokes startSession on the Binder endpoint without a service reply.
 //
-// Example: call StartSession on the IExternalStorageService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ExternalStorageServiceProxy) StartSession(
 	ctx context.Context,
 	sessionId string,
@@ -144,9 +144,9 @@ func (p *ExternalStorageServiceProxy) StartSession(
 	return _err
 }
 
-// EndSession calls endSession on the remote Binder endpoint.
+// EndSession invokes endSession on the Binder endpoint without a service reply.
 //
-// Example: call EndSession on the IExternalStorageService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ExternalStorageServiceProxy) EndSession(
 	ctx context.Context,
 	sessionId string,
@@ -218,9 +218,9 @@ func (p *ExternalStorageServiceProxy) EndSession(
 	return _err
 }
 
-// NotifyVolumeStateChanged calls notifyVolumeStateChanged on the remote Binder endpoint.
+// NotifyVolumeStateChanged invokes notifyVolumeStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call NotifyVolumeStateChanged on the IExternalStorageService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ExternalStorageServiceProxy) NotifyVolumeStateChanged(
 	ctx context.Context,
 	sessionId string,
@@ -302,9 +302,9 @@ func (p *ExternalStorageServiceProxy) NotifyVolumeStateChanged(
 	return _err
 }
 
-// FreeCache calls freeCache on the remote Binder endpoint.
+// FreeCache invokes freeCache on the Binder endpoint without a service reply.
 //
-// Example: call FreeCache on the IExternalStorageService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ExternalStorageServiceProxy) FreeCache(
 	ctx context.Context,
 	sessionId string,
@@ -384,9 +384,9 @@ func (p *ExternalStorageServiceProxy) FreeCache(
 	return _err
 }
 
-// NotifyAnrDelayStarted calls notifyAnrDelayStarted on the remote Binder endpoint.
+// NotifyAnrDelayStarted invokes notifyAnrDelayStarted on the Binder endpoint without a service reply.
 //
-// Example: call NotifyAnrDelayStarted on the IExternalStorageService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ExternalStorageServiceProxy) NotifyAnrDelayStarted(
 	ctx context.Context,
 	packageName string,

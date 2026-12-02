@@ -49,9 +49,9 @@ func (p *RestoreObserverProxy) AsBinder() binder.IBinder {
 
 var _ IRestoreObserver = (*RestoreObserverProxy)(nil)
 
-// RestoreSetsAvailable calls restoreSetsAvailable on the remote Binder endpoint.
+// RestoreSetsAvailable invokes restoreSetsAvailable on the Binder endpoint without a service reply.
 //
-// Example: call RestoreSetsAvailable on the IRestoreObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RestoreObserverProxy) RestoreSetsAvailable(
 	ctx context.Context,
 	result []RestoreSet,
@@ -133,9 +133,9 @@ func (p *RestoreObserverProxy) RestoreSetsAvailable(
 	return _err
 }
 
-// RestoreStarting calls restoreStarting on the remote Binder endpoint.
+// RestoreStarting invokes restoreStarting on the Binder endpoint without a service reply.
 //
-// Example: call RestoreStarting on the IRestoreObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RestoreObserverProxy) RestoreStarting(
 	ctx context.Context,
 	numPackages int32,
@@ -197,9 +197,9 @@ func (p *RestoreObserverProxy) RestoreStarting(
 	return _err
 }
 
-// OnUpdate calls onUpdate on the remote Binder endpoint.
+// OnUpdate invokes onUpdate on the Binder endpoint without a service reply.
 //
-// Example: call OnUpdate on the IRestoreObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RestoreObserverProxy) OnUpdate(
 	ctx context.Context,
 	nowBeingRestored int32,
@@ -265,9 +265,9 @@ func (p *RestoreObserverProxy) OnUpdate(
 	return _err
 }
 
-// RestoreFinished calls restoreFinished on the remote Binder endpoint.
+// RestoreFinished invokes restoreFinished on the Binder endpoint without a service reply.
 //
-// Example: call RestoreFinished on the IRestoreObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RestoreObserverProxy) RestoreFinished(
 	ctx context.Context,
 	error_ int32,

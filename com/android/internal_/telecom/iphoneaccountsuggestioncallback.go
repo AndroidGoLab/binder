@@ -41,9 +41,9 @@ func (p *PhoneAccountSuggestionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IPhoneAccountSuggestionCallback = (*PhoneAccountSuggestionCallbackProxy)(nil)
 
-// SuggestPhoneAccounts calls suggestPhoneAccounts on the remote Binder endpoint.
+// SuggestPhoneAccounts invokes suggestPhoneAccounts on the Binder endpoint without a service reply.
 //
-// Example: call SuggestPhoneAccounts on the IPhoneAccountSuggestionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneAccountSuggestionCallbackProxy) SuggestPhoneAccounts(
 	ctx context.Context,
 	number string,

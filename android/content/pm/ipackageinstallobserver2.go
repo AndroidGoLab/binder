@@ -45,9 +45,9 @@ func (p *PackageInstallObserver2Proxy) AsBinder() binder.IBinder {
 
 var _ IPackageInstallObserver2 = (*PackageInstallObserver2Proxy)(nil)
 
-// OnUserActionRequired calls onUserActionRequired on the remote Binder endpoint.
+// OnUserActionRequired invokes onUserActionRequired on the Binder endpoint without a service reply.
 //
-// Example: call OnUserActionRequired on the IPackageInstallObserver2 service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PackageInstallObserver2Proxy) OnUserActionRequired(
 	ctx context.Context,
 	intent content.Intent,
@@ -115,9 +115,9 @@ func (p *PackageInstallObserver2Proxy) OnUserActionRequired(
 	return _err
 }
 
-// OnPackageInstalled calls onPackageInstalled on the remote Binder endpoint.
+// OnPackageInstalled invokes onPackageInstalled on the Binder endpoint without a service reply.
 //
-// Example: call OnPackageInstalled on the IPackageInstallObserver2 service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PackageInstallObserver2Proxy) OnPackageInstalled(
 	ctx context.Context,
 	basePackageName string,

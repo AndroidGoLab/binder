@@ -54,9 +54,9 @@ func (p *CameraServiceProxy) AsBinder() binder.IBinder {
 
 var _ ICameraService = (*CameraServiceProxy)(nil)
 
-// AddListener calls addListener on the remote Binder endpoint.
+// AddListener invokes addListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddListener on the ICameraService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraServiceProxy) AddListener(
 	ctx context.Context,
 	listener ICameraServiceListener,
@@ -164,9 +164,9 @@ func (p *CameraServiceProxy) AddListener(
 	return _result, nil
 }
 
-// ConnectDevice calls connectDevice on the remote Binder endpoint.
+// ConnectDevice invokes connectDevice on the Binder endpoint and processes its reply.
 //
-// Example: call ConnectDevice on the ICameraService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraServiceProxy) ConnectDevice(
 	ctx context.Context,
 	callback device.ICameraDeviceCallback,
@@ -263,9 +263,9 @@ func (p *CameraServiceProxy) ConnectDevice(
 	return _result, nil
 }
 
-// GetCameraCharacteristics calls getCameraCharacteristics on the remote Binder endpoint.
+// GetCameraCharacteristics invokes getCameraCharacteristics on the Binder endpoint and processes its reply.
 //
-// Example: call GetCameraCharacteristics on the ICameraService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraServiceProxy) GetCameraCharacteristics(
 	ctx context.Context,
 	cameraId string,
@@ -348,9 +348,9 @@ func (p *CameraServiceProxy) GetCameraCharacteristics(
 	return _result, nil
 }
 
-// GetCameraVendorTagSections calls getCameraVendorTagSections on the remote Binder endpoint.
+// GetCameraVendorTagSections invokes getCameraVendorTagSections on the Binder endpoint and processes its reply.
 //
-// Example: call GetCameraVendorTagSections on the ICameraService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CameraServiceProxy) GetCameraVendorTagSections(
 	ctx context.Context,
 ) (_result []common.ProviderIdAndVendorTagSections, _err error) {
@@ -442,9 +442,9 @@ func (p *CameraServiceProxy) GetCameraVendorTagSections(
 	return _result, nil
 }
 
-// RemoveListener calls removeListener on the remote Binder endpoint.
+// RemoveListener invokes removeListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveListener on the ICameraService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CameraServiceProxy) RemoveListener(
 	ctx context.Context,
 	listener ICameraServiceListener,

@@ -43,9 +43,9 @@ func (p *BluetoothLmpEventCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothLmpEventCallback = (*BluetoothLmpEventCallbackProxy)(nil)
 
-// OnEventGenerated calls onEventGenerated on the remote Binder endpoint.
+// OnEventGenerated invokes onEventGenerated on the Binder endpoint and processes its reply.
 //
-// Example: call OnEventGenerated on the IBluetoothLmpEventCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothLmpEventCallbackProxy) OnEventGenerated(
 	ctx context.Context,
 	timestamp Timestamp,
@@ -152,9 +152,9 @@ func (p *BluetoothLmpEventCallbackProxy) OnEventGenerated(
 	return nil
 }
 
-// OnRegistered calls onRegistered on the remote Binder endpoint.
+// OnRegistered invokes onRegistered on the Binder endpoint and processes its reply.
 //
-// Example: call OnRegistered on the IBluetoothLmpEventCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothLmpEventCallbackProxy) OnRegistered(
 	ctx context.Context,
 	status bool,

@@ -142,9 +142,9 @@ func (p *InCallAdapterProxy) AsBinder() binder.IBinder {
 
 var _ IInCallAdapter = (*InCallAdapterProxy)(nil)
 
-// AnswerCall calls answerCall on the remote Binder endpoint.
+// AnswerCall invokes answerCall on the Binder endpoint without a service reply.
 //
-// Example: call AnswerCall on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) AnswerCall(
 	ctx context.Context,
 	callId string,
@@ -210,9 +210,9 @@ func (p *InCallAdapterProxy) AnswerCall(
 	return _err
 }
 
-// DeflectCall calls deflectCall on the remote Binder endpoint.
+// DeflectCall invokes deflectCall on the Binder endpoint without a service reply.
 //
-// Example: call DeflectCall on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) DeflectCall(
 	ctx context.Context,
 	callId string,
@@ -284,9 +284,9 @@ func (p *InCallAdapterProxy) DeflectCall(
 	return _err
 }
 
-// RejectCall calls rejectCall on the remote Binder endpoint.
+// RejectCall invokes rejectCall on the Binder endpoint without a service reply.
 //
-// Example: call RejectCall on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) RejectCall(
 	ctx context.Context,
 	callId string,
@@ -356,9 +356,9 @@ func (p *InCallAdapterProxy) RejectCall(
 	return _err
 }
 
-// RejectCallWithReason calls rejectCallWithReason on the remote Binder endpoint.
+// RejectCallWithReason invokes rejectCallWithReason on the Binder endpoint without a service reply.
 //
-// Example: call RejectCallWithReason on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) RejectCallWithReason(
 	ctx context.Context,
 	callId string,
@@ -424,9 +424,9 @@ func (p *InCallAdapterProxy) RejectCallWithReason(
 	return _err
 }
 
-// TransferCall calls transferCall on the remote Binder endpoint.
+// TransferCall invokes transferCall on the Binder endpoint without a service reply.
 //
-// Example: call TransferCall on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) TransferCall(
 	ctx context.Context,
 	callId string,
@@ -502,9 +502,9 @@ func (p *InCallAdapterProxy) TransferCall(
 	return _err
 }
 
-// ConsultativeTransfer calls consultativeTransfer on the remote Binder endpoint.
+// ConsultativeTransfer invokes consultativeTransfer on the Binder endpoint without a service reply.
 //
-// Example: call ConsultativeTransfer on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) ConsultativeTransfer(
 	ctx context.Context,
 	callId string,
@@ -570,9 +570,9 @@ func (p *InCallAdapterProxy) ConsultativeTransfer(
 	return _err
 }
 
-// DisconnectCall calls disconnectCall on the remote Binder endpoint.
+// DisconnectCall invokes disconnectCall on the Binder endpoint without a service reply.
 //
-// Example: call DisconnectCall on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) DisconnectCall(
 	ctx context.Context,
 	callId string,
@@ -634,9 +634,9 @@ func (p *InCallAdapterProxy) DisconnectCall(
 	return _err
 }
 
-// HoldCall calls holdCall on the remote Binder endpoint.
+// HoldCall invokes holdCall on the Binder endpoint without a service reply.
 //
-// Example: call HoldCall on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) HoldCall(
 	ctx context.Context,
 	callId string,
@@ -698,9 +698,9 @@ func (p *InCallAdapterProxy) HoldCall(
 	return _err
 }
 
-// UnholdCall calls unholdCall on the remote Binder endpoint.
+// UnholdCall invokes unholdCall on the Binder endpoint without a service reply.
 //
-// Example: call UnholdCall on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) UnholdCall(
 	ctx context.Context,
 	callId string,
@@ -762,9 +762,9 @@ func (p *InCallAdapterProxy) UnholdCall(
 	return _err
 }
 
-// Mute calls mute on the remote Binder endpoint.
+// Mute invokes mute on the Binder endpoint without a service reply.
 //
-// Example: call Mute on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) Mute(
 	ctx context.Context,
 	shouldMute bool,
@@ -826,9 +826,9 @@ func (p *InCallAdapterProxy) Mute(
 	return _err
 }
 
-// SetAudioRoute calls setAudioRoute on the remote Binder endpoint.
+// SetAudioRoute invokes setAudioRoute on the Binder endpoint without a service reply.
 //
-// Example: call SetAudioRoute on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) SetAudioRoute(
 	ctx context.Context,
 	route int32,
@@ -894,9 +894,9 @@ func (p *InCallAdapterProxy) SetAudioRoute(
 	return _err
 }
 
-// RequestCallEndpointChange calls requestCallEndpointChange on the remote Binder endpoint.
+// RequestCallEndpointChange invokes requestCallEndpointChange on the Binder endpoint without a service reply.
 //
-// Example: call RequestCallEndpointChange on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) RequestCallEndpointChange(
 	ctx context.Context,
 	endpoint androidTelecom.CallEndpoint,
@@ -974,9 +974,9 @@ func (p *InCallAdapterProxy) RequestCallEndpointChange(
 	return _err
 }
 
-// EnterBackgroundAudioProcessing calls enterBackgroundAudioProcessing on the remote Binder endpoint.
+// EnterBackgroundAudioProcessing invokes enterBackgroundAudioProcessing on the Binder endpoint without a service reply.
 //
-// Example: call EnterBackgroundAudioProcessing on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) EnterBackgroundAudioProcessing(
 	ctx context.Context,
 	callId string,
@@ -1038,9 +1038,9 @@ func (p *InCallAdapterProxy) EnterBackgroundAudioProcessing(
 	return _err
 }
 
-// ExitBackgroundAudioProcessing calls exitBackgroundAudioProcessing on the remote Binder endpoint.
+// ExitBackgroundAudioProcessing invokes exitBackgroundAudioProcessing on the Binder endpoint without a service reply.
 //
-// Example: call ExitBackgroundAudioProcessing on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) ExitBackgroundAudioProcessing(
 	ctx context.Context,
 	callId string,
@@ -1106,9 +1106,9 @@ func (p *InCallAdapterProxy) ExitBackgroundAudioProcessing(
 	return _err
 }
 
-// PlayDtmfTone calls playDtmfTone on the remote Binder endpoint.
+// PlayDtmfTone invokes playDtmfTone on the Binder endpoint without a service reply.
 //
-// Example: call PlayDtmfTone on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) PlayDtmfTone(
 	ctx context.Context,
 	callId string,
@@ -1174,9 +1174,9 @@ func (p *InCallAdapterProxy) PlayDtmfTone(
 	return _err
 }
 
-// StopDtmfTone calls stopDtmfTone on the remote Binder endpoint.
+// StopDtmfTone invokes stopDtmfTone on the Binder endpoint without a service reply.
 //
-// Example: call StopDtmfTone on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) StopDtmfTone(
 	ctx context.Context,
 	callId string,
@@ -1238,9 +1238,9 @@ func (p *InCallAdapterProxy) StopDtmfTone(
 	return _err
 }
 
-// PostDialContinue calls postDialContinue on the remote Binder endpoint.
+// PostDialContinue invokes postDialContinue on the Binder endpoint without a service reply.
 //
-// Example: call PostDialContinue on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) PostDialContinue(
 	ctx context.Context,
 	callId string,
@@ -1306,9 +1306,9 @@ func (p *InCallAdapterProxy) PostDialContinue(
 	return _err
 }
 
-// PhoneAccountSelected calls phoneAccountSelected on the remote Binder endpoint.
+// PhoneAccountSelected invokes phoneAccountSelected on the Binder endpoint without a service reply.
 //
-// Example: call PhoneAccountSelected on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) PhoneAccountSelected(
 	ctx context.Context,
 	callId string,
@@ -1384,9 +1384,9 @@ func (p *InCallAdapterProxy) PhoneAccountSelected(
 	return _err
 }
 
-// Conference calls conference on the remote Binder endpoint.
+// Conference invokes conference on the Binder endpoint without a service reply.
 //
-// Example: call Conference on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) Conference(
 	ctx context.Context,
 	callId string,
@@ -1452,9 +1452,9 @@ func (p *InCallAdapterProxy) Conference(
 	return _err
 }
 
-// SplitFromConference calls splitFromConference on the remote Binder endpoint.
+// SplitFromConference invokes splitFromConference on the Binder endpoint without a service reply.
 //
-// Example: call SplitFromConference on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) SplitFromConference(
 	ctx context.Context,
 	callId string,
@@ -1516,9 +1516,9 @@ func (p *InCallAdapterProxy) SplitFromConference(
 	return _err
 }
 
-// MergeConference calls mergeConference on the remote Binder endpoint.
+// MergeConference invokes mergeConference on the Binder endpoint without a service reply.
 //
-// Example: call MergeConference on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) MergeConference(
 	ctx context.Context,
 	callId string,
@@ -1580,9 +1580,9 @@ func (p *InCallAdapterProxy) MergeConference(
 	return _err
 }
 
-// SwapConference calls swapConference on the remote Binder endpoint.
+// SwapConference invokes swapConference on the Binder endpoint without a service reply.
 //
-// Example: call SwapConference on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) SwapConference(
 	ctx context.Context,
 	callId string,
@@ -1644,9 +1644,9 @@ func (p *InCallAdapterProxy) SwapConference(
 	return _err
 }
 
-// AddConferenceParticipants calls addConferenceParticipants on the remote Binder endpoint.
+// AddConferenceParticipants invokes addConferenceParticipants on the Binder endpoint without a service reply.
 //
-// Example: call AddConferenceParticipants on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) AddConferenceParticipants(
 	ctx context.Context,
 	callId string,
@@ -1732,9 +1732,9 @@ func (p *InCallAdapterProxy) AddConferenceParticipants(
 	return _err
 }
 
-// TurnOnProximitySensor calls turnOnProximitySensor on the remote Binder endpoint.
+// TurnOnProximitySensor invokes turnOnProximitySensor on the Binder endpoint without a service reply.
 //
-// Example: call TurnOnProximitySensor on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) TurnOnProximitySensor(
 	ctx context.Context,
 ) (_err error) {
@@ -1792,9 +1792,9 @@ func (p *InCallAdapterProxy) TurnOnProximitySensor(
 	return _err
 }
 
-// TurnOffProximitySensor calls turnOffProximitySensor on the remote Binder endpoint.
+// TurnOffProximitySensor invokes turnOffProximitySensor on the Binder endpoint without a service reply.
 //
-// Example: call TurnOffProximitySensor on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) TurnOffProximitySensor(
 	ctx context.Context,
 	screenOnImmediately bool,
@@ -1856,9 +1856,9 @@ func (p *InCallAdapterProxy) TurnOffProximitySensor(
 	return _err
 }
 
-// PullExternalCall calls pullExternalCall on the remote Binder endpoint.
+// PullExternalCall invokes pullExternalCall on the Binder endpoint without a service reply.
 //
-// Example: call PullExternalCall on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) PullExternalCall(
 	ctx context.Context,
 	callId string,
@@ -1920,9 +1920,9 @@ func (p *InCallAdapterProxy) PullExternalCall(
 	return _err
 }
 
-// SendCallEvent calls sendCallEvent on the remote Binder endpoint.
+// SendCallEvent invokes sendCallEvent on the Binder endpoint without a service reply.
 //
-// Example: call SendCallEvent on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) SendCallEvent(
 	ctx context.Context,
 	callId string,
@@ -2002,9 +2002,9 @@ func (p *InCallAdapterProxy) SendCallEvent(
 	return _err
 }
 
-// PutExtras calls putExtras on the remote Binder endpoint.
+// PutExtras invokes putExtras on the Binder endpoint without a service reply.
 //
-// Example: call PutExtras on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) PutExtras(
 	ctx context.Context,
 	callId string,
@@ -2076,9 +2076,9 @@ func (p *InCallAdapterProxy) PutExtras(
 	return _err
 }
 
-// RemoveExtras calls removeExtras on the remote Binder endpoint.
+// RemoveExtras invokes removeExtras on the Binder endpoint without a service reply.
 //
-// Example: call RemoveExtras on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) RemoveExtras(
 	ctx context.Context,
 	callId string,
@@ -2158,9 +2158,9 @@ func (p *InCallAdapterProxy) RemoveExtras(
 	return _err
 }
 
-// SendRttRequest calls sendRttRequest on the remote Binder endpoint.
+// SendRttRequest invokes sendRttRequest on the Binder endpoint without a service reply.
 //
-// Example: call SendRttRequest on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) SendRttRequest(
 	ctx context.Context,
 	callId string,
@@ -2222,9 +2222,9 @@ func (p *InCallAdapterProxy) SendRttRequest(
 	return _err
 }
 
-// RespondToRttRequest calls respondToRttRequest on the remote Binder endpoint.
+// RespondToRttRequest invokes respondToRttRequest on the Binder endpoint without a service reply.
 //
-// Example: call RespondToRttRequest on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) RespondToRttRequest(
 	ctx context.Context,
 	callId string,
@@ -2294,9 +2294,9 @@ func (p *InCallAdapterProxy) RespondToRttRequest(
 	return _err
 }
 
-// StopRtt calls stopRtt on the remote Binder endpoint.
+// StopRtt invokes stopRtt on the Binder endpoint without a service reply.
 //
-// Example: call StopRtt on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) StopRtt(
 	ctx context.Context,
 	callId string,
@@ -2358,9 +2358,9 @@ func (p *InCallAdapterProxy) StopRtt(
 	return _err
 }
 
-// SetRttMode calls setRttMode on the remote Binder endpoint.
+// SetRttMode invokes setRttMode on the Binder endpoint without a service reply.
 //
-// Example: call SetRttMode on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) SetRttMode(
 	ctx context.Context,
 	callId string,
@@ -2426,9 +2426,9 @@ func (p *InCallAdapterProxy) SetRttMode(
 	return _err
 }
 
-// HandoverTo calls handoverTo on the remote Binder endpoint.
+// HandoverTo invokes handoverTo on the Binder endpoint without a service reply.
 //
-// Example: call HandoverTo on the IInCallAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InCallAdapterProxy) HandoverTo(
 	ctx context.Context,
 	callId string,

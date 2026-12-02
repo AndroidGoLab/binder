@@ -40,9 +40,9 @@ func (p *ImsStreamMediaSessionProxy) AsBinder() binder.IBinder {
 
 var _ IImsStreamMediaSession = (*ImsStreamMediaSessionProxy)(nil)
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the IImsStreamMediaSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsStreamMediaSessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {

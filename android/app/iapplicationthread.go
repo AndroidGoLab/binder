@@ -235,9 +235,9 @@ func (p *ApplicationThreadProxy) AsBinder() binder.IBinder {
 
 var _ IApplicationThread = (*ApplicationThreadProxy)(nil)
 
-// ScheduleReceiver calls scheduleReceiver on the remote Binder endpoint.
+// ScheduleReceiver invokes scheduleReceiver on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleReceiver on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleReceiver(
 	ctx context.Context,
 	intent content.Intent,
@@ -367,9 +367,9 @@ func (p *ApplicationThreadProxy) ScheduleReceiver(
 	return _err
 }
 
-// ScheduleReceiverList calls scheduleReceiverList on the remote Binder endpoint.
+// ScheduleReceiverList invokes scheduleReceiverList on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleReceiverList on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleReceiverList(
 	ctx context.Context,
 	info []ReceiverInfo,
@@ -451,9 +451,9 @@ func (p *ApplicationThreadProxy) ScheduleReceiverList(
 	return _err
 }
 
-// ScheduleCreateService calls scheduleCreateService on the remote Binder endpoint.
+// ScheduleCreateService invokes scheduleCreateService on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleCreateService on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleCreateService(
 	ctx context.Context,
 	token binder.IBinder,
@@ -543,9 +543,9 @@ func (p *ApplicationThreadProxy) ScheduleCreateService(
 	return _err
 }
 
-// ScheduleStopService calls scheduleStopService on the remote Binder endpoint.
+// ScheduleStopService invokes scheduleStopService on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleStopService on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleStopService(
 	ctx context.Context,
 	token binder.IBinder,
@@ -611,9 +611,9 @@ func (p *ApplicationThreadProxy) ScheduleStopService(
 	return _err
 }
 
-// BindApplication calls bindApplication on the remote Binder endpoint.
+// BindApplication invokes bindApplication on the Binder endpoint without a service reply.
 //
-// Example: call BindApplication on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) BindApplication(
 	ctx context.Context,
 	packageName string,
@@ -883,9 +883,9 @@ func (p *ApplicationThreadProxy) BindApplication(
 	return _err
 }
 
-// RunIsolatedEntryPoint calls runIsolatedEntryPoint on the remote Binder endpoint.
+// RunIsolatedEntryPoint invokes runIsolatedEntryPoint on the Binder endpoint without a service reply.
 //
-// Example: call RunIsolatedEntryPoint on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) RunIsolatedEntryPoint(
 	ctx context.Context,
 	entryPoint string,
@@ -965,9 +965,9 @@ func (p *ApplicationThreadProxy) RunIsolatedEntryPoint(
 	return _err
 }
 
-// ScheduleExit calls scheduleExit on the remote Binder endpoint.
+// ScheduleExit invokes scheduleExit on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleExit on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleExit(
 	ctx context.Context,
 ) (_err error) {
@@ -1025,9 +1025,9 @@ func (p *ApplicationThreadProxy) ScheduleExit(
 	return _err
 }
 
-// ScheduleServiceArgs calls scheduleServiceArgs on the remote Binder endpoint.
+// ScheduleServiceArgs invokes scheduleServiceArgs on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleServiceArgs on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleServiceArgs(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1103,9 +1103,9 @@ func (p *ApplicationThreadProxy) ScheduleServiceArgs(
 	return _err
 }
 
-// UpdateTimeZone calls updateTimeZone on the remote Binder endpoint.
+// UpdateTimeZone invokes updateTimeZone on the Binder endpoint without a service reply.
 //
-// Example: call UpdateTimeZone on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) UpdateTimeZone(
 	ctx context.Context,
 ) (_err error) {
@@ -1163,9 +1163,9 @@ func (p *ApplicationThreadProxy) UpdateTimeZone(
 	return _err
 }
 
-// ProcessInBackground calls processInBackground on the remote Binder endpoint.
+// ProcessInBackground invokes processInBackground on the Binder endpoint without a service reply.
 //
-// Example: call ProcessInBackground on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ProcessInBackground(
 	ctx context.Context,
 ) (_err error) {
@@ -1223,9 +1223,9 @@ func (p *ApplicationThreadProxy) ProcessInBackground(
 	return _err
 }
 
-// ScheduleBindService calls scheduleBindService on the remote Binder endpoint.
+// ScheduleBindService invokes scheduleBindService on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleBindService on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleBindService(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1313,9 +1313,9 @@ func (p *ApplicationThreadProxy) ScheduleBindService(
 	return _err
 }
 
-// ScheduleUnbindService calls scheduleUnbindService on the remote Binder endpoint.
+// ScheduleUnbindService invokes scheduleUnbindService on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleUnbindService on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleUnbindService(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1391,9 +1391,9 @@ func (p *ApplicationThreadProxy) ScheduleUnbindService(
 	return _err
 }
 
-// DumpService calls dumpService on the remote Binder endpoint.
+// DumpService invokes dumpService on the Binder endpoint without a service reply.
 //
-// Example: call DumpService on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) DumpService(
 	ctx context.Context,
 	fd int32,
@@ -1481,9 +1481,9 @@ func (p *ApplicationThreadProxy) DumpService(
 	return _err
 }
 
-// ScheduleRegisteredReceiver calls scheduleRegisteredReceiver on the remote Binder endpoint.
+// ScheduleRegisteredReceiver invokes scheduleRegisteredReceiver on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleRegisteredReceiver on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleRegisteredReceiver(
 	ctx context.Context,
 	receiver content.IIntentReceiver,
@@ -1605,9 +1605,9 @@ func (p *ApplicationThreadProxy) ScheduleRegisteredReceiver(
 	return _err
 }
 
-// ScheduleLowMemory calls scheduleLowMemory on the remote Binder endpoint.
+// ScheduleLowMemory invokes scheduleLowMemory on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleLowMemory on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleLowMemory(
 	ctx context.Context,
 ) (_err error) {
@@ -1665,9 +1665,9 @@ func (p *ApplicationThreadProxy) ScheduleLowMemory(
 	return _err
 }
 
-// ProfilerControl calls profilerControl on the remote Binder endpoint.
+// ProfilerControl invokes profilerControl on the Binder endpoint without a service reply.
 //
-// Example: call ProfilerControl on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ProfilerControl(
 	ctx context.Context,
 	start bool,
@@ -1743,9 +1743,9 @@ func (p *ApplicationThreadProxy) ProfilerControl(
 	return _err
 }
 
-// SetSchedulingGroup calls setSchedulingGroup on the remote Binder endpoint.
+// SetSchedulingGroup invokes setSchedulingGroup on the Binder endpoint without a service reply.
 //
-// Example: call SetSchedulingGroup on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) SetSchedulingGroup(
 	ctx context.Context,
 	group int32,
@@ -1807,9 +1807,9 @@ func (p *ApplicationThreadProxy) SetSchedulingGroup(
 	return _err
 }
 
-// ScheduleCreateBackupAgent calls scheduleCreateBackupAgent on the remote Binder endpoint.
+// ScheduleCreateBackupAgent invokes scheduleCreateBackupAgent on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleCreateBackupAgent on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleCreateBackupAgent(
 	ctx context.Context,
 	app types.ApplicationInfo,
@@ -1889,9 +1889,9 @@ func (p *ApplicationThreadProxy) ScheduleCreateBackupAgent(
 	return _err
 }
 
-// ScheduleDestroyBackupAgent calls scheduleDestroyBackupAgent on the remote Binder endpoint.
+// ScheduleDestroyBackupAgent invokes scheduleDestroyBackupAgent on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleDestroyBackupAgent on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleDestroyBackupAgent(
 	ctx context.Context,
 	app types.ApplicationInfo,
@@ -1963,9 +1963,9 @@ func (p *ApplicationThreadProxy) ScheduleDestroyBackupAgent(
 	return _err
 }
 
-// ScheduleOnNewSceneTransitionInfo calls scheduleOnNewSceneTransitionInfo on the remote Binder endpoint.
+// ScheduleOnNewSceneTransitionInfo invokes scheduleOnNewSceneTransitionInfo on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleOnNewSceneTransitionInfo on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleOnNewSceneTransitionInfo(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2041,9 +2041,9 @@ func (p *ApplicationThreadProxy) ScheduleOnNewSceneTransitionInfo(
 	return _err
 }
 
-// ScheduleSuicide calls scheduleSuicide on the remote Binder endpoint.
+// ScheduleSuicide invokes scheduleSuicide on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleSuicide on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleSuicide(
 	ctx context.Context,
 ) (_err error) {
@@ -2101,9 +2101,9 @@ func (p *ApplicationThreadProxy) ScheduleSuicide(
 	return _err
 }
 
-// DispatchPackageBroadcast calls dispatchPackageBroadcast on the remote Binder endpoint.
+// DispatchPackageBroadcast invokes dispatchPackageBroadcast on the Binder endpoint without a service reply.
 //
-// Example: call DispatchPackageBroadcast on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) DispatchPackageBroadcast(
 	ctx context.Context,
 	cmd int32,
@@ -2183,9 +2183,9 @@ func (p *ApplicationThreadProxy) DispatchPackageBroadcast(
 	return _err
 }
 
-// ScheduleCrash calls scheduleCrash on the remote Binder endpoint.
+// ScheduleCrash invokes scheduleCrash on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleCrash on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleCrash(
 	ctx context.Context,
 	msg string,
@@ -2261,9 +2261,9 @@ func (p *ApplicationThreadProxy) ScheduleCrash(
 	return _err
 }
 
-// DumpHeap calls dumpHeap on the remote Binder endpoint.
+// DumpHeap invokes dumpHeap on the Binder endpoint without a service reply.
 //
-// Example: call DumpHeap on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) DumpHeap(
 	ctx context.Context,
 	managed bool,
@@ -2351,9 +2351,9 @@ func (p *ApplicationThreadProxy) DumpHeap(
 	return _err
 }
 
-// DumpActivity calls dumpActivity on the remote Binder endpoint.
+// DumpActivity invokes dumpActivity on the Binder endpoint without a service reply.
 //
-// Example: call DumpActivity on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) DumpActivity(
 	ctx context.Context,
 	fd int32,
@@ -2445,9 +2445,9 @@ func (p *ApplicationThreadProxy) DumpActivity(
 	return _err
 }
 
-// DumpResources calls dumpResources on the remote Binder endpoint.
+// DumpResources invokes dumpResources on the Binder endpoint without a service reply.
 //
-// Example: call DumpResources on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) DumpResources(
 	ctx context.Context,
 	fd int32,
@@ -2519,9 +2519,9 @@ func (p *ApplicationThreadProxy) DumpResources(
 	return _err
 }
 
-// ClearDnsCache calls clearDnsCache on the remote Binder endpoint.
+// ClearDnsCache invokes clearDnsCache on the Binder endpoint without a service reply.
 //
-// Example: call ClearDnsCache on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ClearDnsCache(
 	ctx context.Context,
 ) (_err error) {
@@ -2579,9 +2579,9 @@ func (p *ApplicationThreadProxy) ClearDnsCache(
 	return _err
 }
 
-// UpdateHttpProxy calls updateHttpProxy on the remote Binder endpoint.
+// UpdateHttpProxy invokes updateHttpProxy on the Binder endpoint without a service reply.
 //
-// Example: call UpdateHttpProxy on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) UpdateHttpProxy(
 	ctx context.Context,
 ) (_err error) {
@@ -2639,9 +2639,9 @@ func (p *ApplicationThreadProxy) UpdateHttpProxy(
 	return _err
 }
 
-// SetCoreSettings calls setCoreSettings on the remote Binder endpoint.
+// SetCoreSettings invokes setCoreSettings on the Binder endpoint without a service reply.
 //
-// Example: call SetCoreSettings on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) SetCoreSettings(
 	ctx context.Context,
 	coreSettings os.Bundle,
@@ -2709,9 +2709,9 @@ func (p *ApplicationThreadProxy) SetCoreSettings(
 	return _err
 }
 
-// UpdatePackageCompatibilityInfo calls updatePackageCompatibilityInfo on the remote Binder endpoint.
+// UpdatePackageCompatibilityInfo invokes updatePackageCompatibilityInfo on the Binder endpoint without a service reply.
 //
-// Example: call UpdatePackageCompatibilityInfo on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) UpdatePackageCompatibilityInfo(
 	ctx context.Context,
 	pkg string,
@@ -2783,9 +2783,9 @@ func (p *ApplicationThreadProxy) UpdatePackageCompatibilityInfo(
 	return _err
 }
 
-// ScheduleTrimMemory calls scheduleTrimMemory on the remote Binder endpoint.
+// ScheduleTrimMemory invokes scheduleTrimMemory on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleTrimMemory on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleTrimMemory(
 	ctx context.Context,
 	level int32,
@@ -2847,9 +2847,9 @@ func (p *ApplicationThreadProxy) ScheduleTrimMemory(
 	return _err
 }
 
-// DumpMemInfo calls dumpMemInfo on the remote Binder endpoint.
+// DumpMemInfo invokes dumpMemInfo on the Binder endpoint without a service reply.
 //
-// Example: call DumpMemInfo on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) DumpMemInfo(
 	ctx context.Context,
 	fd int32,
@@ -2963,9 +2963,9 @@ func (p *ApplicationThreadProxy) DumpMemInfo(
 	return _err
 }
 
-// DumpMemInfoProto calls dumpMemInfoProto on the remote Binder endpoint.
+// DumpMemInfoProto invokes dumpMemInfoProto on the Binder endpoint without a service reply.
 //
-// Example: call DumpMemInfoProto on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) DumpMemInfoProto(
 	ctx context.Context,
 	fd int32,
@@ -3071,9 +3071,9 @@ func (p *ApplicationThreadProxy) DumpMemInfoProto(
 	return _err
 }
 
-// DumpGfxInfo calls dumpGfxInfo on the remote Binder endpoint.
+// DumpGfxInfo invokes dumpGfxInfo on the Binder endpoint without a service reply.
 //
-// Example: call DumpGfxInfo on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) DumpGfxInfo(
 	ctx context.Context,
 	fd int32,
@@ -3153,9 +3153,9 @@ func (p *ApplicationThreadProxy) DumpGfxInfo(
 	return _err
 }
 
-// DumpCacheInfo calls dumpCacheInfo on the remote Binder endpoint.
+// DumpCacheInfo invokes dumpCacheInfo on the Binder endpoint without a service reply.
 //
-// Example: call DumpCacheInfo on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) DumpCacheInfo(
 	ctx context.Context,
 	fd int32,
@@ -3235,9 +3235,9 @@ func (p *ApplicationThreadProxy) DumpCacheInfo(
 	return _err
 }
 
-// DumpProvider calls dumpProvider on the remote Binder endpoint.
+// DumpProvider invokes dumpProvider on the Binder endpoint without a service reply.
 //
-// Example: call DumpProvider on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) DumpProvider(
 	ctx context.Context,
 	fd int32,
@@ -3325,9 +3325,9 @@ func (p *ApplicationThreadProxy) DumpProvider(
 	return _err
 }
 
-// DumpDbInfo calls dumpDbInfo on the remote Binder endpoint.
+// DumpDbInfo invokes dumpDbInfo on the Binder endpoint without a service reply.
 //
-// Example: call DumpDbInfo on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) DumpDbInfo(
 	ctx context.Context,
 	fd int32,
@@ -3407,9 +3407,9 @@ func (p *ApplicationThreadProxy) DumpDbInfo(
 	return _err
 }
 
-// UnstableProviderDied calls unstableProviderDied on the remote Binder endpoint.
+// UnstableProviderDied invokes unstableProviderDied on the Binder endpoint without a service reply.
 //
-// Example: call UnstableProviderDied on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) UnstableProviderDied(
 	ctx context.Context,
 	provider binder.IBinder,
@@ -3475,9 +3475,9 @@ func (p *ApplicationThreadProxy) UnstableProviderDied(
 	return _err
 }
 
-// RequestAssistContextExtras calls requestAssistContextExtras on the remote Binder endpoint.
+// RequestAssistContextExtras invokes requestAssistContextExtras on the Binder endpoint without a service reply.
 //
-// Example: call RequestAssistContextExtras on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) RequestAssistContextExtras(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -3563,9 +3563,9 @@ func (p *ApplicationThreadProxy) RequestAssistContextExtras(
 	return _err
 }
 
-// ScheduleTranslucentConversionComplete calls scheduleTranslucentConversionComplete on the remote Binder endpoint.
+// ScheduleTranslucentConversionComplete invokes scheduleTranslucentConversionComplete on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleTranslucentConversionComplete on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleTranslucentConversionComplete(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3635,9 +3635,9 @@ func (p *ApplicationThreadProxy) ScheduleTranslucentConversionComplete(
 	return _err
 }
 
-// SetProcessState calls setProcessState on the remote Binder endpoint.
+// SetProcessState invokes setProcessState on the Binder endpoint without a service reply.
 //
-// Example: call SetProcessState on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) SetProcessState(
 	ctx context.Context,
 	state int32,
@@ -3699,9 +3699,9 @@ func (p *ApplicationThreadProxy) SetProcessState(
 	return _err
 }
 
-// ScheduleInstallProvider calls scheduleInstallProvider on the remote Binder endpoint.
+// ScheduleInstallProvider invokes scheduleInstallProvider on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleInstallProvider on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleInstallProvider(
 	ctx context.Context,
 	provider types.ProviderInfo,
@@ -3769,9 +3769,9 @@ func (p *ApplicationThreadProxy) ScheduleInstallProvider(
 	return _err
 }
 
-// UpdateTimePrefs calls updateTimePrefs on the remote Binder endpoint.
+// UpdateTimePrefs invokes updateTimePrefs on the Binder endpoint without a service reply.
 //
-// Example: call UpdateTimePrefs on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) UpdateTimePrefs(
 	ctx context.Context,
 	timeFormatPreference int32,
@@ -3833,9 +3833,9 @@ func (p *ApplicationThreadProxy) UpdateTimePrefs(
 	return _err
 }
 
-// ScheduleEnterAnimationComplete calls scheduleEnterAnimationComplete on the remote Binder endpoint.
+// ScheduleEnterAnimationComplete invokes scheduleEnterAnimationComplete on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleEnterAnimationComplete on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleEnterAnimationComplete(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3901,9 +3901,9 @@ func (p *ApplicationThreadProxy) ScheduleEnterAnimationComplete(
 	return _err
 }
 
-// NotifyCleartextNetwork calls notifyCleartextNetwork on the remote Binder endpoint.
+// NotifyCleartextNetwork invokes notifyCleartextNetwork on the Binder endpoint without a service reply.
 //
-// Example: call NotifyCleartextNetwork on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) NotifyCleartextNetwork(
 	ctx context.Context,
 	firstPacket []byte,
@@ -3965,9 +3965,9 @@ func (p *ApplicationThreadProxy) NotifyCleartextNetwork(
 	return _err
 }
 
-// StartBinderTracking calls startBinderTracking on the remote Binder endpoint.
+// StartBinderTracking invokes startBinderTracking on the Binder endpoint without a service reply.
 //
-// Example: call StartBinderTracking on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) StartBinderTracking(
 	ctx context.Context,
 ) (_err error) {
@@ -4025,9 +4025,9 @@ func (p *ApplicationThreadProxy) StartBinderTracking(
 	return _err
 }
 
-// StopBinderTrackingAndDump calls stopBinderTrackingAndDump on the remote Binder endpoint.
+// StopBinderTrackingAndDump invokes stopBinderTrackingAndDump on the Binder endpoint without a service reply.
 //
-// Example: call StopBinderTrackingAndDump on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) StopBinderTrackingAndDump(
 	ctx context.Context,
 	fd int32,
@@ -4089,9 +4089,9 @@ func (p *ApplicationThreadProxy) StopBinderTrackingAndDump(
 	return _err
 }
 
-// ScheduleLocalVoiceInteractionStarted calls scheduleLocalVoiceInteractionStarted on the remote Binder endpoint.
+// ScheduleLocalVoiceInteractionStarted invokes scheduleLocalVoiceInteractionStarted on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleLocalVoiceInteractionStarted on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleLocalVoiceInteractionStarted(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4165,9 +4165,9 @@ func (p *ApplicationThreadProxy) ScheduleLocalVoiceInteractionStarted(
 	return _err
 }
 
-// HandleTrustStorageUpdate calls handleTrustStorageUpdate on the remote Binder endpoint.
+// HandleTrustStorageUpdate invokes handleTrustStorageUpdate on the Binder endpoint without a service reply.
 //
-// Example: call HandleTrustStorageUpdate on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) HandleTrustStorageUpdate(
 	ctx context.Context,
 ) (_err error) {
@@ -4225,9 +4225,9 @@ func (p *ApplicationThreadProxy) HandleTrustStorageUpdate(
 	return _err
 }
 
-// AttachAgent calls attachAgent on the remote Binder endpoint.
+// AttachAgent invokes attachAgent on the Binder endpoint without a service reply.
 //
-// Example: call AttachAgent on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) AttachAgent(
 	ctx context.Context,
 	path string,
@@ -4289,9 +4289,9 @@ func (p *ApplicationThreadProxy) AttachAgent(
 	return _err
 }
 
-// AttachStartupAgents calls attachStartupAgents on the remote Binder endpoint.
+// AttachStartupAgents invokes attachStartupAgents on the Binder endpoint without a service reply.
 //
-// Example: call AttachStartupAgents on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) AttachStartupAgents(
 	ctx context.Context,
 	dataDir string,
@@ -4353,9 +4353,9 @@ func (p *ApplicationThreadProxy) AttachStartupAgents(
 	return _err
 }
 
-// ScheduleApplicationInfoChanged calls scheduleApplicationInfoChanged on the remote Binder endpoint.
+// ScheduleApplicationInfoChanged invokes scheduleApplicationInfoChanged on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleApplicationInfoChanged on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleApplicationInfoChanged(
 	ctx context.Context,
 	ai types.ApplicationInfo,
@@ -4423,9 +4423,9 @@ func (p *ApplicationThreadProxy) ScheduleApplicationInfoChanged(
 	return _err
 }
 
-// SetNetworkBlockSeq calls setNetworkBlockSeq on the remote Binder endpoint.
+// SetNetworkBlockSeq invokes setNetworkBlockSeq on the Binder endpoint without a service reply.
 //
-// Example: call SetNetworkBlockSeq on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) SetNetworkBlockSeq(
 	ctx context.Context,
 	procStateSeq int64,
@@ -4487,9 +4487,9 @@ func (p *ApplicationThreadProxy) SetNetworkBlockSeq(
 	return _err
 }
 
-// ScheduleTransaction calls scheduleTransaction on the remote Binder endpoint.
+// ScheduleTransaction invokes scheduleTransaction on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleTransaction on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleTransaction(
 	ctx context.Context,
 	transaction servertransaction.ClientTransaction,
@@ -4557,9 +4557,9 @@ func (p *ApplicationThreadProxy) ScheduleTransaction(
 	return _err
 }
 
-// ScheduleTaskFragmentTransaction calls scheduleTaskFragmentTransaction on the remote Binder endpoint.
+// ScheduleTaskFragmentTransaction invokes scheduleTaskFragmentTransaction on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleTaskFragmentTransaction on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleTaskFragmentTransaction(
 	ctx context.Context,
 	organizer window.ITaskFragmentOrganizer,
@@ -4635,9 +4635,9 @@ func (p *ApplicationThreadProxy) ScheduleTaskFragmentTransaction(
 	return _err
 }
 
-// RequestDirectActions calls requestDirectActions on the remote Binder endpoint.
+// RequestDirectActions invokes requestDirectActions on the Binder endpoint without a service reply.
 //
-// Example: call RequestDirectActions on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) RequestDirectActions(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -4731,9 +4731,9 @@ func (p *ApplicationThreadProxy) RequestDirectActions(
 	return _err
 }
 
-// PerformDirectAction calls performDirectAction on the remote Binder endpoint.
+// PerformDirectAction invokes performDirectAction on the Binder endpoint without a service reply.
 //
-// Example: call PerformDirectAction on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) PerformDirectAction(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -4833,9 +4833,9 @@ func (p *ApplicationThreadProxy) PerformDirectAction(
 	return _err
 }
 
-// NotifyContentProviderPublishStatus calls notifyContentProviderPublishStatus on the remote Binder endpoint.
+// NotifyContentProviderPublishStatus invokes notifyContentProviderPublishStatus on the Binder endpoint without a service reply.
 //
-// Example: call NotifyContentProviderPublishStatus on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) NotifyContentProviderPublishStatus(
 	ctx context.Context,
 	holder ContentProviderHolder,
@@ -4915,9 +4915,9 @@ func (p *ApplicationThreadProxy) NotifyContentProviderPublishStatus(
 	return _err
 }
 
-// InstrumentWithoutRestart calls instrumentWithoutRestart on the remote Binder endpoint.
+// InstrumentWithoutRestart invokes instrumentWithoutRestart on the Binder endpoint without a service reply.
 //
-// Example: call InstrumentWithoutRestart on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) InstrumentWithoutRestart(
 	ctx context.Context,
 	instrumentationName content.ComponentName,
@@ -5021,9 +5021,9 @@ func (p *ApplicationThreadProxy) InstrumentWithoutRestart(
 	return _err
 }
 
-// UpdateUiTranslationState calls updateUiTranslationState on the remote Binder endpoint.
+// UpdateUiTranslationState invokes updateUiTranslationState on the Binder endpoint without a service reply.
 //
-// Example: call UpdateUiTranslationState on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) UpdateUiTranslationState(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -5147,9 +5147,9 @@ func (p *ApplicationThreadProxy) UpdateUiTranslationState(
 	return _err
 }
 
-// ScheduleTimeoutService calls scheduleTimeoutService on the remote Binder endpoint.
+// ScheduleTimeoutService invokes scheduleTimeoutService on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleTimeoutService on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleTimeoutService(
 	ctx context.Context,
 	token binder.IBinder,
@@ -5219,9 +5219,9 @@ func (p *ApplicationThreadProxy) ScheduleTimeoutService(
 	return _err
 }
 
-// ScheduleTimeoutServiceForType calls scheduleTimeoutServiceForType on the remote Binder endpoint.
+// ScheduleTimeoutServiceForType invokes scheduleTimeoutServiceForType on the Binder endpoint without a service reply.
 //
-// Example: call ScheduleTimeoutServiceForType on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) ScheduleTimeoutServiceForType(
 	ctx context.Context,
 	token binder.IBinder,
@@ -5295,9 +5295,9 @@ func (p *ApplicationThreadProxy) ScheduleTimeoutServiceForType(
 	return _err
 }
 
-// SchedulePing calls schedulePing on the remote Binder endpoint.
+// SchedulePing invokes schedulePing on the Binder endpoint without a service reply.
 //
-// Example: call SchedulePing on the IApplicationThread service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ApplicationThreadProxy) SchedulePing(
 	ctx context.Context,
 	pong os.RemoteCallback,

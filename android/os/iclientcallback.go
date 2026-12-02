@@ -40,9 +40,9 @@ func (p *ClientCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IClientCallback = (*ClientCallbackProxy)(nil)
 
-// OnClients calls onClients on the remote Binder endpoint.
+// OnClients invokes onClients on the Binder endpoint without a service reply.
 //
-// Example: call OnClients on the IClientCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ClientCallbackProxy) OnClients(
 	ctx context.Context,
 	registered binder.IBinder,

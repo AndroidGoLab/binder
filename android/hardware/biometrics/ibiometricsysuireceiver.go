@@ -55,9 +55,9 @@ func (p *BiometricSysuiReceiverProxy) AsBinder() binder.IBinder {
 
 var _ IBiometricSysuiReceiver = (*BiometricSysuiReceiverProxy)(nil)
 
-// OnDialogDismissed calls onDialogDismissed on the remote Binder endpoint.
+// OnDialogDismissed invokes onDialogDismissed on the Binder endpoint without a service reply.
 //
-// Example: call OnDialogDismissed on the IBiometricSysuiReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricSysuiReceiverProxy) OnDialogDismissed(
 	ctx context.Context,
 	reason int32,
@@ -123,9 +123,9 @@ func (p *BiometricSysuiReceiverProxy) OnDialogDismissed(
 	return _err
 }
 
-// OnTryAgainPressed calls onTryAgainPressed on the remote Binder endpoint.
+// OnTryAgainPressed invokes onTryAgainPressed on the Binder endpoint without a service reply.
 //
-// Example: call OnTryAgainPressed on the IBiometricSysuiReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricSysuiReceiverProxy) OnTryAgainPressed(
 	ctx context.Context,
 ) (_err error) {
@@ -183,9 +183,9 @@ func (p *BiometricSysuiReceiverProxy) OnTryAgainPressed(
 	return _err
 }
 
-// OnDeviceCredentialPressed calls onDeviceCredentialPressed on the remote Binder endpoint.
+// OnDeviceCredentialPressed invokes onDeviceCredentialPressed on the Binder endpoint without a service reply.
 //
-// Example: call OnDeviceCredentialPressed on the IBiometricSysuiReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricSysuiReceiverProxy) OnDeviceCredentialPressed(
 	ctx context.Context,
 ) (_err error) {
@@ -243,9 +243,9 @@ func (p *BiometricSysuiReceiverProxy) OnDeviceCredentialPressed(
 	return _err
 }
 
-// OnSystemEvent calls onSystemEvent on the remote Binder endpoint.
+// OnSystemEvent invokes onSystemEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnSystemEvent on the IBiometricSysuiReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricSysuiReceiverProxy) OnSystemEvent(
 	ctx context.Context,
 	event int32,
@@ -307,9 +307,9 @@ func (p *BiometricSysuiReceiverProxy) OnSystemEvent(
 	return _err
 }
 
-// OnDialogAnimatedIn calls onDialogAnimatedIn on the remote Binder endpoint.
+// OnDialogAnimatedIn invokes onDialogAnimatedIn on the Binder endpoint without a service reply.
 //
-// Example: call OnDialogAnimatedIn on the IBiometricSysuiReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricSysuiReceiverProxy) OnDialogAnimatedIn(
 	ctx context.Context,
 	startFingerprintNow bool,
@@ -371,9 +371,9 @@ func (p *BiometricSysuiReceiverProxy) OnDialogAnimatedIn(
 	return _err
 }
 
-// OnStartFingerprintNow calls onStartFingerprintNow on the remote Binder endpoint.
+// OnStartFingerprintNow invokes onStartFingerprintNow on the Binder endpoint without a service reply.
 //
-// Example: call OnStartFingerprintNow on the IBiometricSysuiReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricSysuiReceiverProxy) OnStartFingerprintNow(
 	ctx context.Context,
 ) (_err error) {

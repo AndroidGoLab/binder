@@ -40,9 +40,9 @@ func (p *GetDefaultSmdpAddressCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGetDefaultSmdpAddressCallback = (*GetDefaultSmdpAddressCallbackProxy)(nil)
 
-// OnComplete calls onComplete on the remote Binder endpoint.
+// OnComplete invokes onComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnComplete on the IGetDefaultSmdpAddressCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GetDefaultSmdpAddressCallbackProxy) OnComplete(
 	ctx context.Context,
 	resultCode int32,

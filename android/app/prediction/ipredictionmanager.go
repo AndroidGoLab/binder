@@ -66,9 +66,9 @@ func (p *PredictionManagerProxy) AsBinder() binder.IBinder {
 
 var _ IPredictionManager = (*PredictionManagerProxy)(nil)
 
-// CreatePredictionSession calls createPredictionSession on the remote Binder endpoint.
+// CreatePredictionSession invokes createPredictionSession on the Binder endpoint and processes its reply.
 //
-// Example: call CreatePredictionSession on the IPredictionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PredictionManagerProxy) CreatePredictionSession(
 	ctx context.Context,
 	context_ AppPredictionContext,
@@ -173,9 +173,9 @@ func (p *PredictionManagerProxy) CreatePredictionSession(
 	return nil
 }
 
-// NotifyAppTargetEvent calls notifyAppTargetEvent on the remote Binder endpoint.
+// NotifyAppTargetEvent invokes notifyAppTargetEvent on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyAppTargetEvent on the IPredictionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PredictionManagerProxy) NotifyAppTargetEvent(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,
@@ -264,9 +264,9 @@ func (p *PredictionManagerProxy) NotifyAppTargetEvent(
 	return nil
 }
 
-// NotifyLaunchLocationShown calls notifyLaunchLocationShown on the remote Binder endpoint.
+// NotifyLaunchLocationShown invokes notifyLaunchLocationShown on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyLaunchLocationShown on the IPredictionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PredictionManagerProxy) NotifyLaunchLocationShown(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,
@@ -359,9 +359,9 @@ func (p *PredictionManagerProxy) NotifyLaunchLocationShown(
 	return nil
 }
 
-// SortAppTargets calls sortAppTargets on the remote Binder endpoint.
+// SortAppTargets invokes sortAppTargets on the Binder endpoint and processes its reply.
 //
-// Example: call SortAppTargets on the IPredictionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PredictionManagerProxy) SortAppTargets(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,
@@ -466,9 +466,9 @@ func (p *PredictionManagerProxy) SortAppTargets(
 	return nil
 }
 
-// RegisterPredictionUpdates calls registerPredictionUpdates on the remote Binder endpoint.
+// RegisterPredictionUpdates invokes registerPredictionUpdates on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterPredictionUpdates on the IPredictionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PredictionManagerProxy) RegisterPredictionUpdates(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,
@@ -563,9 +563,9 @@ func (p *PredictionManagerProxy) RegisterPredictionUpdates(
 	return nil
 }
 
-// UnregisterPredictionUpdates calls unregisterPredictionUpdates on the remote Binder endpoint.
+// UnregisterPredictionUpdates invokes unregisterPredictionUpdates on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterPredictionUpdates on the IPredictionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PredictionManagerProxy) UnregisterPredictionUpdates(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,
@@ -660,9 +660,9 @@ func (p *PredictionManagerProxy) UnregisterPredictionUpdates(
 	return nil
 }
 
-// RequestPredictionUpdate calls requestPredictionUpdate on the remote Binder endpoint.
+// RequestPredictionUpdate invokes requestPredictionUpdate on the Binder endpoint and processes its reply.
 //
-// Example: call RequestPredictionUpdate on the IPredictionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PredictionManagerProxy) RequestPredictionUpdate(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,
@@ -741,9 +741,9 @@ func (p *PredictionManagerProxy) RequestPredictionUpdate(
 	return nil
 }
 
-// OnDestroyPredictionSession calls onDestroyPredictionSession on the remote Binder endpoint.
+// OnDestroyPredictionSession invokes onDestroyPredictionSession on the Binder endpoint and processes its reply.
 //
-// Example: call OnDestroyPredictionSession on the IPredictionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PredictionManagerProxy) OnDestroyPredictionSession(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,
@@ -822,9 +822,9 @@ func (p *PredictionManagerProxy) OnDestroyPredictionSession(
 	return nil
 }
 
-// RequestServiceFeatures calls requestServiceFeatures on the remote Binder endpoint.
+// RequestServiceFeatures invokes requestServiceFeatures on the Binder endpoint and processes its reply.
 //
-// Example: call RequestServiceFeatures on the IPredictionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PredictionManagerProxy) RequestServiceFeatures(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,

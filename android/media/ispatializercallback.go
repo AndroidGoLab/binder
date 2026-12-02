@@ -43,9 +43,9 @@ func (p *SpatializerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISpatializerCallback = (*SpatializerCallbackProxy)(nil)
 
-// DispatchSpatializerEnabledChanged calls dispatchSpatializerEnabledChanged on the remote Binder endpoint.
+// DispatchSpatializerEnabledChanged invokes dispatchSpatializerEnabledChanged on the Binder endpoint without a service reply.
 //
-// Example: call DispatchSpatializerEnabledChanged on the ISpatializerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SpatializerCallbackProxy) DispatchSpatializerEnabledChanged(
 	ctx context.Context,
 	enabled bool,
@@ -107,9 +107,9 @@ func (p *SpatializerCallbackProxy) DispatchSpatializerEnabledChanged(
 	return _err
 }
 
-// DispatchSpatializerAvailableChanged calls dispatchSpatializerAvailableChanged on the remote Binder endpoint.
+// DispatchSpatializerAvailableChanged invokes dispatchSpatializerAvailableChanged on the Binder endpoint without a service reply.
 //
-// Example: call DispatchSpatializerAvailableChanged on the ISpatializerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SpatializerCallbackProxy) DispatchSpatializerAvailableChanged(
 	ctx context.Context,
 	available bool,

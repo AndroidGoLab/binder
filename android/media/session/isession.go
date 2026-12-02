@@ -95,9 +95,9 @@ func (p *SessionProxy) AsBinder() binder.IBinder {
 
 var _ ISession = (*SessionProxy)(nil)
 
-// SendEvent calls sendEvent on the remote Binder endpoint.
+// SendEvent invokes sendEvent on the Binder endpoint and processes its reply.
 //
-// Example: call SendEvent on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) SendEvent(
 	ctx context.Context,
 	event string,
@@ -188,9 +188,9 @@ func (p *SessionProxy) SendEvent(
 	return nil
 }
 
-// GetController calls getController on the remote Binder endpoint.
+// GetController invokes getController on the Binder endpoint and processes its reply.
 //
-// Example: call GetController on the ISession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SessionProxy) GetController(
 	ctx context.Context,
 ) (_result ISessionController, _err error) {
@@ -275,9 +275,9 @@ func (p *SessionProxy) GetController(
 	return _result, nil
 }
 
-// SetFlags calls setFlags on the remote Binder endpoint.
+// SetFlags invokes setFlags on the Binder endpoint and processes its reply.
 //
-// Example: call SetFlags on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) SetFlags(
 	ctx context.Context,
 	flags int32,
@@ -350,9 +350,9 @@ func (p *SessionProxy) SetFlags(
 	return nil
 }
 
-// SetActive calls setActive on the remote Binder endpoint.
+// SetActive invokes setActive on the Binder endpoint and processes its reply.
 //
-// Example: call SetActive on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) SetActive(
 	ctx context.Context,
 	active bool,
@@ -425,9 +425,9 @@ func (p *SessionProxy) SetActive(
 	return nil
 }
 
-// SetMediaButtonReceiver calls setMediaButtonReceiver on the remote Binder endpoint.
+// SetMediaButtonReceiver invokes setMediaButtonReceiver on the Binder endpoint and processes its reply.
 //
-// Example: call SetMediaButtonReceiver on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) SetMediaButtonReceiver(
 	ctx context.Context,
 	mbr types.PendingIntent,
@@ -514,9 +514,9 @@ func (p *SessionProxy) SetMediaButtonReceiver(
 	return nil
 }
 
-// SetMediaButtonBroadcastReceiver calls setMediaButtonBroadcastReceiver on the remote Binder endpoint.
+// SetMediaButtonBroadcastReceiver invokes setMediaButtonBroadcastReceiver on the Binder endpoint and processes its reply.
 //
-// Example: call SetMediaButtonBroadcastReceiver on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) SetMediaButtonBroadcastReceiver(
 	ctx context.Context,
 	broadcastReceiver content.ComponentName,
@@ -595,9 +595,9 @@ func (p *SessionProxy) SetMediaButtonBroadcastReceiver(
 	return nil
 }
 
-// SetLaunchPendingIntent calls setLaunchPendingIntent on the remote Binder endpoint.
+// SetLaunchPendingIntent invokes setLaunchPendingIntent on the Binder endpoint and processes its reply.
 //
-// Example: call SetLaunchPendingIntent on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) SetLaunchPendingIntent(
 	ctx context.Context,
 	pi types.PendingIntent,
@@ -684,9 +684,9 @@ func (p *SessionProxy) SetLaunchPendingIntent(
 	return nil
 }
 
-// DestroySession calls destroySession on the remote Binder endpoint.
+// DestroySession invokes destroySession on the Binder endpoint and processes its reply.
 //
-// Example: call DestroySession on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) DestroySession(
 	ctx context.Context,
 ) (_err error) {
@@ -755,9 +755,9 @@ func (p *SessionProxy) DestroySession(
 	return nil
 }
 
-// SetMetadata calls setMetadata on the remote Binder endpoint.
+// SetMetadata invokes setMetadata on the Binder endpoint and processes its reply.
 //
-// Example: call SetMetadata on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) SetMetadata(
 	ctx context.Context,
 	metadata mediaTypes.MediaMetadata,
@@ -844,9 +844,9 @@ func (p *SessionProxy) SetMetadata(
 	return nil
 }
 
-// SetPlaybackState calls setPlaybackState on the remote Binder endpoint.
+// SetPlaybackState invokes setPlaybackState on the Binder endpoint and processes its reply.
 //
-// Example: call SetPlaybackState on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) SetPlaybackState(
 	ctx context.Context,
 	state PlaybackState,
@@ -933,9 +933,9 @@ func (p *SessionProxy) SetPlaybackState(
 	return nil
 }
 
-// ResetQueue calls resetQueue on the remote Binder endpoint.
+// ResetQueue invokes resetQueue on the Binder endpoint and processes its reply.
 //
-// Example: call ResetQueue on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) ResetQueue(
 	ctx context.Context,
 ) (_err error) {
@@ -1004,9 +1004,9 @@ func (p *SessionProxy) ResetQueue(
 	return nil
 }
 
-// GetBinderForSetQueue calls getBinderForSetQueue on the remote Binder endpoint.
+// GetBinderForSetQueue invokes getBinderForSetQueue on the Binder endpoint and processes its reply.
 //
-// Example: call GetBinderForSetQueue on the ISession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SessionProxy) GetBinderForSetQueue(
 	ctx context.Context,
 ) (_result binder.IBinder, _err error) {
@@ -1089,9 +1089,9 @@ func (p *SessionProxy) GetBinderForSetQueue(
 	return _result, nil
 }
 
-// SetQueueTitle calls setQueueTitle on the remote Binder endpoint.
+// SetQueueTitle invokes setQueueTitle on the Binder endpoint and processes its reply.
 //
-// Example: call SetQueueTitle on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) SetQueueTitle(
 	ctx context.Context,
 	title string,
@@ -1172,9 +1172,9 @@ func (p *SessionProxy) SetQueueTitle(
 	return nil
 }
 
-// SetExtras calls setExtras on the remote Binder endpoint.
+// SetExtras invokes setExtras on the Binder endpoint and processes its reply.
 //
-// Example: call SetExtras on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) SetExtras(
 	ctx context.Context,
 	extras os.Bundle,
@@ -1261,9 +1261,9 @@ func (p *SessionProxy) SetExtras(
 	return nil
 }
 
-// SetRatingType calls setRatingType on the remote Binder endpoint.
+// SetRatingType invokes setRatingType on the Binder endpoint and processes its reply.
 //
-// Example: call SetRatingType on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) SetRatingType(
 	ctx context.Context,
 	type_ int32,
@@ -1336,9 +1336,9 @@ func (p *SessionProxy) SetRatingType(
 	return nil
 }
 
-// SetPlaybackToLocal calls setPlaybackToLocal on the remote Binder endpoint.
+// SetPlaybackToLocal invokes setPlaybackToLocal on the Binder endpoint and processes its reply.
 //
-// Example: call SetPlaybackToLocal on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) SetPlaybackToLocal(
 	ctx context.Context,
 	attributes mediaTypes.AudioAttributes,
@@ -1417,9 +1417,9 @@ func (p *SessionProxy) SetPlaybackToLocal(
 	return nil
 }
 
-// SetPlaybackToRemote calls setPlaybackToRemote on the remote Binder endpoint.
+// SetPlaybackToRemote invokes setPlaybackToRemote on the Binder endpoint and processes its reply.
 //
-// Example: call SetPlaybackToRemote on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) SetPlaybackToRemote(
 	ctx context.Context,
 	control int32,
@@ -1500,9 +1500,9 @@ func (p *SessionProxy) SetPlaybackToRemote(
 	return nil
 }
 
-// SetCurrentVolume calls setCurrentVolume on the remote Binder endpoint.
+// SetCurrentVolume invokes setCurrentVolume on the Binder endpoint and processes its reply.
 //
-// Example: call SetCurrentVolume on the ISession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SessionProxy) SetCurrentVolume(
 	ctx context.Context,
 	currentVolume int32,

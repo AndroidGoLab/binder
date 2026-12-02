@@ -247,9 +247,9 @@ func (p *SurfaceComposerProxy) AsBinder() binder.IBinder {
 
 var _ ISurfaceComposer = (*SurfaceComposerProxy)(nil)
 
-// BootFinished calls bootFinished on the remote Binder endpoint.
+// BootFinished invokes bootFinished on the Binder endpoint and processes its reply.
 //
-// Example: call BootFinished on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) BootFinished(
 	ctx context.Context,
 ) (_err error) {
@@ -318,9 +318,9 @@ func (p *SurfaceComposerProxy) BootFinished(
 	return nil
 }
 
-// CreateDisplayEventConnection calls createDisplayEventConnection on the remote Binder endpoint.
+// CreateDisplayEventConnection invokes createDisplayEventConnection on the Binder endpoint and processes its reply.
 //
-// Example: call CreateDisplayEventConnection on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) CreateDisplayEventConnection(
 	ctx context.Context,
 	vsyncSource ISurfaceComposerVsyncSource,
@@ -421,9 +421,9 @@ func (p *SurfaceComposerProxy) CreateDisplayEventConnection(
 	return _result, nil
 }
 
-// CreateConnection calls createConnection on the remote Binder endpoint.
+// CreateConnection invokes createConnection on the Binder endpoint and processes its reply.
 //
-// Example: call CreateConnection on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) CreateConnection(
 	ctx context.Context,
 ) (_result ISurfaceComposerClient, _err error) {
@@ -508,9 +508,9 @@ func (p *SurfaceComposerProxy) CreateConnection(
 	return _result, nil
 }
 
-// CreateDisplay calls createDisplay on the remote Binder endpoint.
+// CreateDisplay invokes createDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call CreateDisplay on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) CreateDisplay(
 	ctx context.Context,
 	displayName string,
@@ -605,9 +605,9 @@ func (p *SurfaceComposerProxy) CreateDisplay(
 	return _result, nil
 }
 
-// DestroyDisplay calls destroyDisplay on the remote Binder endpoint.
+// DestroyDisplay invokes destroyDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call DestroyDisplay on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) DestroyDisplay(
 	ctx context.Context,
 	display binder.IBinder,
@@ -692,9 +692,9 @@ func (p *SurfaceComposerProxy) DestroyDisplay(
 	return nil
 }
 
-// GetPhysicalDisplayIds calls getPhysicalDisplayIds on the remote Binder endpoint.
+// GetPhysicalDisplayIds invokes getPhysicalDisplayIds on the Binder endpoint and processes its reply.
 //
-// Example: call GetPhysicalDisplayIds on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetPhysicalDisplayIds(
 	ctx context.Context,
 ) (_result []int64, _err error) {
@@ -781,9 +781,9 @@ func (p *SurfaceComposerProxy) GetPhysicalDisplayIds(
 	return _result, nil
 }
 
-// GetPhysicalDisplayToken calls getPhysicalDisplayToken on the remote Binder endpoint.
+// GetPhysicalDisplayToken invokes getPhysicalDisplayToken on the Binder endpoint and processes its reply.
 //
-// Example: call GetPhysicalDisplayToken on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetPhysicalDisplayToken(
 	ctx context.Context,
 	displayId int64,
@@ -870,9 +870,9 @@ func (p *SurfaceComposerProxy) GetPhysicalDisplayToken(
 	return _result, nil
 }
 
-// GetSupportedFrameTimestamps calls getSupportedFrameTimestamps on the remote Binder endpoint.
+// GetSupportedFrameTimestamps invokes getSupportedFrameTimestamps on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedFrameTimestamps on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetSupportedFrameTimestamps(
 	ctx context.Context,
 ) (_result []FrameEvent, _err error) {
@@ -960,9 +960,9 @@ func (p *SurfaceComposerProxy) GetSupportedFrameTimestamps(
 	return _result, nil
 }
 
-// SetPowerMode calls setPowerMode on the remote Binder endpoint.
+// SetPowerMode invokes setPowerMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetPowerMode on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) SetPowerMode(
 	ctx context.Context,
 	display binder.IBinder,
@@ -1051,9 +1051,9 @@ func (p *SurfaceComposerProxy) SetPowerMode(
 	return nil
 }
 
-// GetDisplayStats calls getDisplayStats on the remote Binder endpoint.
+// GetDisplayStats invokes getDisplayStats on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayStats on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetDisplayStats(
 	ctx context.Context,
 	display binder.IBinder,
@@ -1148,9 +1148,9 @@ func (p *SurfaceComposerProxy) GetDisplayStats(
 	return _result, nil
 }
 
-// GetDisplayState calls getDisplayState on the remote Binder endpoint.
+// GetDisplayState invokes getDisplayState on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayState on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetDisplayState(
 	ctx context.Context,
 	display binder.IBinder,
@@ -1245,9 +1245,9 @@ func (p *SurfaceComposerProxy) GetDisplayState(
 	return _result, nil
 }
 
-// GetStaticDisplayInfo calls getStaticDisplayInfo on the remote Binder endpoint.
+// GetStaticDisplayInfo invokes getStaticDisplayInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetStaticDisplayInfo on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetStaticDisplayInfo(
 	ctx context.Context,
 	displayId int64,
@@ -1330,9 +1330,9 @@ func (p *SurfaceComposerProxy) GetStaticDisplayInfo(
 	return _result, nil
 }
 
-// GetDynamicDisplayInfoFromId calls getDynamicDisplayInfoFromId on the remote Binder endpoint.
+// GetDynamicDisplayInfoFromId invokes getDynamicDisplayInfoFromId on the Binder endpoint and processes its reply.
 //
-// Example: call GetDynamicDisplayInfoFromId on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromId(
 	ctx context.Context,
 	displayId int64,
@@ -1415,9 +1415,9 @@ func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromId(
 	return _result, nil
 }
 
-// GetDynamicDisplayInfoFromToken calls getDynamicDisplayInfoFromToken on the remote Binder endpoint.
+// GetDynamicDisplayInfoFromToken invokes getDynamicDisplayInfoFromToken on the Binder endpoint and processes its reply.
 //
-// Example: call GetDynamicDisplayInfoFromToken on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromToken(
 	ctx context.Context,
 	display binder.IBinder,
@@ -1512,9 +1512,9 @@ func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromToken(
 	return _result, nil
 }
 
-// GetDisplayNativePrimaries calls getDisplayNativePrimaries on the remote Binder endpoint.
+// GetDisplayNativePrimaries invokes getDisplayNativePrimaries on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayNativePrimaries on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetDisplayNativePrimaries(
 	ctx context.Context,
 	display binder.IBinder,
@@ -1609,9 +1609,9 @@ func (p *SurfaceComposerProxy) GetDisplayNativePrimaries(
 	return _result, nil
 }
 
-// SetActiveColorMode calls setActiveColorMode on the remote Binder endpoint.
+// SetActiveColorMode invokes setActiveColorMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetActiveColorMode on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) SetActiveColorMode(
 	ctx context.Context,
 	display binder.IBinder,
@@ -1700,9 +1700,9 @@ func (p *SurfaceComposerProxy) SetActiveColorMode(
 	return nil
 }
 
-// SetBootDisplayMode calls setBootDisplayMode on the remote Binder endpoint.
+// SetBootDisplayMode invokes setBootDisplayMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetBootDisplayMode on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) SetBootDisplayMode(
 	ctx context.Context,
 	display binder.IBinder,
@@ -1791,9 +1791,9 @@ func (p *SurfaceComposerProxy) SetBootDisplayMode(
 	return nil
 }
 
-// ClearBootDisplayMode calls clearBootDisplayMode on the remote Binder endpoint.
+// ClearBootDisplayMode invokes clearBootDisplayMode on the Binder endpoint and processes its reply.
 //
-// Example: call ClearBootDisplayMode on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) ClearBootDisplayMode(
 	ctx context.Context,
 	display binder.IBinder,
@@ -1878,9 +1878,9 @@ func (p *SurfaceComposerProxy) ClearBootDisplayMode(
 	return nil
 }
 
-// GetBootDisplayModeSupport calls getBootDisplayModeSupport on the remote Binder endpoint.
+// GetBootDisplayModeSupport invokes getBootDisplayModeSupport on the Binder endpoint and processes its reply.
 //
-// Example: call GetBootDisplayModeSupport on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetBootDisplayModeSupport(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1954,9 +1954,9 @@ func (p *SurfaceComposerProxy) GetBootDisplayModeSupport(
 	return _result, nil
 }
 
-// GetHdrConversionCapabilities calls getHdrConversionCapabilities on the remote Binder endpoint.
+// GetHdrConversionCapabilities invokes getHdrConversionCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: call GetHdrConversionCapabilities on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetHdrConversionCapabilities(
 	ctx context.Context,
 ) (_result []HdrConversionCapability, _err error) {
@@ -2048,9 +2048,9 @@ func (p *SurfaceComposerProxy) GetHdrConversionCapabilities(
 	return _result, nil
 }
 
-// SetHdrConversionStrategy calls setHdrConversionStrategy on the remote Binder endpoint.
+// SetHdrConversionStrategy invokes setHdrConversionStrategy on the Binder endpoint and processes its reply.
 //
-// Example: call SetHdrConversionStrategy on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) SetHdrConversionStrategy(
 	ctx context.Context,
 	hdrConversionStrategy HdrConversionStrategy,
@@ -2134,9 +2134,9 @@ func (p *SurfaceComposerProxy) SetHdrConversionStrategy(
 	return _result, nil
 }
 
-// GetHdrOutputConversionSupport calls getHdrOutputConversionSupport on the remote Binder endpoint.
+// GetHdrOutputConversionSupport invokes getHdrOutputConversionSupport on the Binder endpoint and processes its reply.
 //
-// Example: call GetHdrOutputConversionSupport on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetHdrOutputConversionSupport(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2210,9 +2210,9 @@ func (p *SurfaceComposerProxy) GetHdrOutputConversionSupport(
 	return _result, nil
 }
 
-// SetAutoLowLatencyMode calls setAutoLowLatencyMode on the remote Binder endpoint.
+// SetAutoLowLatencyMode invokes setAutoLowLatencyMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetAutoLowLatencyMode on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) SetAutoLowLatencyMode(
 	ctx context.Context,
 	display binder.IBinder,
@@ -2301,9 +2301,9 @@ func (p *SurfaceComposerProxy) SetAutoLowLatencyMode(
 	return nil
 }
 
-// SetGameContentType calls setGameContentType on the remote Binder endpoint.
+// SetGameContentType invokes setGameContentType on the Binder endpoint and processes its reply.
 //
-// Example: call SetGameContentType on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) SetGameContentType(
 	ctx context.Context,
 	display binder.IBinder,
@@ -2392,9 +2392,9 @@ func (p *SurfaceComposerProxy) SetGameContentType(
 	return nil
 }
 
-// CaptureDisplay calls captureDisplay on the remote Binder endpoint.
+// CaptureDisplay invokes captureDisplay on the Binder endpoint without a service reply.
 //
-// Example: call CaptureDisplay on the ISurfaceComposer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SurfaceComposerProxy) CaptureDisplay(
 	ctx context.Context,
 	args DisplayCaptureArgs,
@@ -2470,9 +2470,9 @@ func (p *SurfaceComposerProxy) CaptureDisplay(
 	return _err
 }
 
-// CaptureDisplayById calls captureDisplayById on the remote Binder endpoint.
+// CaptureDisplayById invokes captureDisplayById on the Binder endpoint without a service reply.
 //
-// Example: call CaptureDisplayById on the ISurfaceComposer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SurfaceComposerProxy) CaptureDisplayById(
 	ctx context.Context,
 	displayId int64,
@@ -2520,9 +2520,9 @@ func (p *SurfaceComposerProxy) CaptureDisplayById(
 	return _err
 }
 
-// CaptureLayersSync calls captureLayersSync on the remote Binder endpoint.
+// CaptureLayersSync invokes captureLayersSync on the Binder endpoint and processes its reply.
 //
-// Example: call CaptureLayersSync on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) CaptureLayersSync(
 	ctx context.Context,
 	args LayerCaptureArgs,
@@ -2619,9 +2619,9 @@ func (p *SurfaceComposerProxy) CaptureLayersSync(
 	return _result, nil
 }
 
-// CaptureLayers calls captureLayers on the remote Binder endpoint.
+// CaptureLayers invokes captureLayers on the Binder endpoint without a service reply.
 //
-// Example: call CaptureLayers on the ISurfaceComposer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SurfaceComposerProxy) CaptureLayers(
 	ctx context.Context,
 	args LayerCaptureArgs,
@@ -2697,9 +2697,9 @@ func (p *SurfaceComposerProxy) CaptureLayers(
 	return _err
 }
 
-// ClearAnimationFrameStats calls clearAnimationFrameStats on the remote Binder endpoint.
+// ClearAnimationFrameStats invokes clearAnimationFrameStats on the Binder endpoint and processes its reply.
 //
-// Example: call ClearAnimationFrameStats on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) ClearAnimationFrameStats(
 	ctx context.Context,
 ) (_err error) {
@@ -2768,9 +2768,9 @@ func (p *SurfaceComposerProxy) ClearAnimationFrameStats(
 	return nil
 }
 
-// GetAnimationFrameStats calls getAnimationFrameStats on the remote Binder endpoint.
+// GetAnimationFrameStats invokes getAnimationFrameStats on the Binder endpoint and processes its reply.
 //
-// Example: call GetAnimationFrameStats on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetAnimationFrameStats(
 	ctx context.Context,
 ) (_result FrameStats, _err error) {
@@ -2849,9 +2849,9 @@ func (p *SurfaceComposerProxy) GetAnimationFrameStats(
 	return _result, nil
 }
 
-// OverrideHdrTypes calls overrideHdrTypes on the remote Binder endpoint.
+// OverrideHdrTypes invokes overrideHdrTypes on the Binder endpoint and processes its reply.
 //
-// Example: call OverrideHdrTypes on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) OverrideHdrTypes(
 	ctx context.Context,
 	display binder.IBinder,
@@ -2950,9 +2950,9 @@ func (p *SurfaceComposerProxy) OverrideHdrTypes(
 	return nil
 }
 
-// OnPullAtom calls onPullAtom on the remote Binder endpoint.
+// OnPullAtom invokes onPullAtom on the Binder endpoint and processes its reply.
 //
-// Example: call OnPullAtom on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) OnPullAtom(
 	ctx context.Context,
 	atomId int32,
@@ -3035,9 +3035,9 @@ func (p *SurfaceComposerProxy) OnPullAtom(
 	return _result, nil
 }
 
-// GetLayerDebugInfo calls getLayerDebugInfo on the remote Binder endpoint.
+// GetLayerDebugInfo invokes getLayerDebugInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetLayerDebugInfo on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetLayerDebugInfo(
 	ctx context.Context,
 ) (_result []LayerDebugInfo, _err error) {
@@ -3129,9 +3129,9 @@ func (p *SurfaceComposerProxy) GetLayerDebugInfo(
 	return _result, nil
 }
 
-// GetCompositionPreference calls getCompositionPreference on the remote Binder endpoint.
+// GetCompositionPreference invokes getCompositionPreference on the Binder endpoint and processes its reply.
 //
-// Example: call GetCompositionPreference on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetCompositionPreference(
 	ctx context.Context,
 ) (_result CompositionPreference, _err error) {
@@ -3210,9 +3210,9 @@ func (p *SurfaceComposerProxy) GetCompositionPreference(
 	return _result, nil
 }
 
-// GetDisplayedContentSamplingAttributes calls getDisplayedContentSamplingAttributes on the remote Binder endpoint.
+// GetDisplayedContentSamplingAttributes invokes getDisplayedContentSamplingAttributes on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayedContentSamplingAttributes on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetDisplayedContentSamplingAttributes(
 	ctx context.Context,
 	display binder.IBinder,
@@ -3307,9 +3307,9 @@ func (p *SurfaceComposerProxy) GetDisplayedContentSamplingAttributes(
 	return _result, nil
 }
 
-// SetDisplayContentSamplingEnabled calls setDisplayContentSamplingEnabled on the remote Binder endpoint.
+// SetDisplayContentSamplingEnabled invokes setDisplayContentSamplingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetDisplayContentSamplingEnabled on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) SetDisplayContentSamplingEnabled(
 	ctx context.Context,
 	display binder.IBinder,
@@ -3406,9 +3406,9 @@ func (p *SurfaceComposerProxy) SetDisplayContentSamplingEnabled(
 	return nil
 }
 
-// GetDisplayedContentSample calls getDisplayedContentSample on the remote Binder endpoint.
+// GetDisplayedContentSample invokes getDisplayedContentSample on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayedContentSample on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetDisplayedContentSample(
 	ctx context.Context,
 	display binder.IBinder,
@@ -3511,9 +3511,9 @@ func (p *SurfaceComposerProxy) GetDisplayedContentSample(
 	return _result, nil
 }
 
-// GetProtectedContentSupport calls getProtectedContentSupport on the remote Binder endpoint.
+// GetProtectedContentSupport invokes getProtectedContentSupport on the Binder endpoint and processes its reply.
 //
-// Example: call GetProtectedContentSupport on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetProtectedContentSupport(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3587,9 +3587,9 @@ func (p *SurfaceComposerProxy) GetProtectedContentSupport(
 	return _result, nil
 }
 
-// IsWideColorDisplay calls isWideColorDisplay on the remote Binder endpoint.
+// IsWideColorDisplay invokes isWideColorDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call IsWideColorDisplay on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) IsWideColorDisplay(
 	ctx context.Context,
 	token binder.IBinder,
@@ -3679,9 +3679,9 @@ func (p *SurfaceComposerProxy) IsWideColorDisplay(
 	return _result, nil
 }
 
-// AddRegionSamplingListener calls addRegionSamplingListener on the remote Binder endpoint.
+// AddRegionSamplingListener invokes addRegionSamplingListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddRegionSamplingListener on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) AddRegionSamplingListener(
 	ctx context.Context,
 	samplingArea ARect,
@@ -3784,9 +3784,9 @@ func (p *SurfaceComposerProxy) AddRegionSamplingListener(
 	return nil
 }
 
-// RemoveRegionSamplingListener calls removeRegionSamplingListener on the remote Binder endpoint.
+// RemoveRegionSamplingListener invokes removeRegionSamplingListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveRegionSamplingListener on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) RemoveRegionSamplingListener(
 	ctx context.Context,
 	listener IRegionSamplingListener,
@@ -3871,9 +3871,9 @@ func (p *SurfaceComposerProxy) RemoveRegionSamplingListener(
 	return nil
 }
 
-// AddFpsListener calls addFpsListener on the remote Binder endpoint.
+// AddFpsListener invokes addFpsListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddFpsListener on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) AddFpsListener(
 	ctx context.Context,
 	taskId int32,
@@ -3962,9 +3962,9 @@ func (p *SurfaceComposerProxy) AddFpsListener(
 	return nil
 }
 
-// RemoveFpsListener calls removeFpsListener on the remote Binder endpoint.
+// RemoveFpsListener invokes removeFpsListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveFpsListener on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) RemoveFpsListener(
 	ctx context.Context,
 	listener IFpsListener,
@@ -4049,9 +4049,9 @@ func (p *SurfaceComposerProxy) RemoveFpsListener(
 	return nil
 }
 
-// AddTunnelModeEnabledListener calls addTunnelModeEnabledListener on the remote Binder endpoint.
+// AddTunnelModeEnabledListener invokes addTunnelModeEnabledListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddTunnelModeEnabledListener on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) AddTunnelModeEnabledListener(
 	ctx context.Context,
 	listener ITunnelModeEnabledListener,
@@ -4136,9 +4136,9 @@ func (p *SurfaceComposerProxy) AddTunnelModeEnabledListener(
 	return nil
 }
 
-// RemoveTunnelModeEnabledListener calls removeTunnelModeEnabledListener on the remote Binder endpoint.
+// RemoveTunnelModeEnabledListener invokes removeTunnelModeEnabledListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveTunnelModeEnabledListener on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) RemoveTunnelModeEnabledListener(
 	ctx context.Context,
 	listener ITunnelModeEnabledListener,
@@ -4223,9 +4223,9 @@ func (p *SurfaceComposerProxy) RemoveTunnelModeEnabledListener(
 	return nil
 }
 
-// SetDesiredDisplayModeSpecs calls setDesiredDisplayModeSpecs on the remote Binder endpoint.
+// SetDesiredDisplayModeSpecs invokes setDesiredDisplayModeSpecs on the Binder endpoint and processes its reply.
 //
-// Example: call SetDesiredDisplayModeSpecs on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) SetDesiredDisplayModeSpecs(
 	ctx context.Context,
 	displayToken binder.IBinder,
@@ -4320,9 +4320,9 @@ func (p *SurfaceComposerProxy) SetDesiredDisplayModeSpecs(
 	return nil
 }
 
-// GetDesiredDisplayModeSpecs calls getDesiredDisplayModeSpecs on the remote Binder endpoint.
+// GetDesiredDisplayModeSpecs invokes getDesiredDisplayModeSpecs on the Binder endpoint and processes its reply.
 //
-// Example: call GetDesiredDisplayModeSpecs on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetDesiredDisplayModeSpecs(
 	ctx context.Context,
 	displayToken binder.IBinder,
@@ -4417,9 +4417,9 @@ func (p *SurfaceComposerProxy) GetDesiredDisplayModeSpecs(
 	return _result, nil
 }
 
-// GetDisplayBrightnessSupport calls getDisplayBrightnessSupport on the remote Binder endpoint.
+// GetDisplayBrightnessSupport invokes getDisplayBrightnessSupport on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayBrightnessSupport on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetDisplayBrightnessSupport(
 	ctx context.Context,
 	displayToken binder.IBinder,
@@ -4509,9 +4509,9 @@ func (p *SurfaceComposerProxy) GetDisplayBrightnessSupport(
 	return _result, nil
 }
 
-// SetDisplayBrightness calls setDisplayBrightness on the remote Binder endpoint.
+// SetDisplayBrightness invokes setDisplayBrightness on the Binder endpoint and processes its reply.
 //
-// Example: call SetDisplayBrightness on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) SetDisplayBrightness(
 	ctx context.Context,
 	displayToken binder.IBinder,
@@ -4606,9 +4606,9 @@ func (p *SurfaceComposerProxy) SetDisplayBrightness(
 	return nil
 }
 
-// AddHdrLayerInfoListener calls addHdrLayerInfoListener on the remote Binder endpoint.
+// AddHdrLayerInfoListener invokes addHdrLayerInfoListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddHdrLayerInfoListener on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) AddHdrLayerInfoListener(
 	ctx context.Context,
 	displayToken binder.IBinder,
@@ -4701,9 +4701,9 @@ func (p *SurfaceComposerProxy) AddHdrLayerInfoListener(
 	return nil
 }
 
-// RemoveHdrLayerInfoListener calls removeHdrLayerInfoListener on the remote Binder endpoint.
+// RemoveHdrLayerInfoListener invokes removeHdrLayerInfoListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveHdrLayerInfoListener on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) RemoveHdrLayerInfoListener(
 	ctx context.Context,
 	displayToken binder.IBinder,
@@ -4796,9 +4796,9 @@ func (p *SurfaceComposerProxy) RemoveHdrLayerInfoListener(
 	return nil
 }
 
-// NotifyPowerBoost calls notifyPowerBoost on the remote Binder endpoint.
+// NotifyPowerBoost invokes notifyPowerBoost on the Binder endpoint without a service reply.
 //
-// Example: call NotifyPowerBoost on the ISurfaceComposer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SurfaceComposerProxy) NotifyPowerBoost(
 	ctx context.Context,
 	boostId int32,
@@ -4860,9 +4860,9 @@ func (p *SurfaceComposerProxy) NotifyPowerBoost(
 	return _err
 }
 
-// SetGlobalShadowSettings calls setGlobalShadowSettings on the remote Binder endpoint.
+// SetGlobalShadowSettings invokes setGlobalShadowSettings on the Binder endpoint without a service reply.
 //
-// Example: call SetGlobalShadowSettings on the ISurfaceComposer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SurfaceComposerProxy) SetGlobalShadowSettings(
 	ctx context.Context,
 	ambientColor Color,
@@ -4952,9 +4952,9 @@ func (p *SurfaceComposerProxy) SetGlobalShadowSettings(
 	return _err
 }
 
-// GetDisplayDecorationSupport calls getDisplayDecorationSupport on the remote Binder endpoint.
+// GetDisplayDecorationSupport invokes getDisplayDecorationSupport on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayDecorationSupport on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetDisplayDecorationSupport(
 	ctx context.Context,
 	displayToken binder.IBinder,
@@ -5049,9 +5049,9 @@ func (p *SurfaceComposerProxy) GetDisplayDecorationSupport(
 	return _result, nil
 }
 
-// SetGameModeFrameRateOverride calls setGameModeFrameRateOverride on the remote Binder endpoint.
+// SetGameModeFrameRateOverride invokes setGameModeFrameRateOverride on the Binder endpoint and processes its reply.
 //
-// Example: call SetGameModeFrameRateOverride on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) SetGameModeFrameRateOverride(
 	ctx context.Context,
 	uid int32,
@@ -5128,9 +5128,9 @@ func (p *SurfaceComposerProxy) SetGameModeFrameRateOverride(
 	return nil
 }
 
-// SetGameDefaultFrameRateOverride calls setGameDefaultFrameRateOverride on the remote Binder endpoint.
+// SetGameDefaultFrameRateOverride invokes setGameDefaultFrameRateOverride on the Binder endpoint and processes its reply.
 //
-// Example: call SetGameDefaultFrameRateOverride on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) SetGameDefaultFrameRateOverride(
 	ctx context.Context,
 	uid int32,
@@ -5207,9 +5207,9 @@ func (p *SurfaceComposerProxy) SetGameDefaultFrameRateOverride(
 	return nil
 }
 
-// UpdateSmallAreaDetection calls updateSmallAreaDetection on the remote Binder endpoint.
+// UpdateSmallAreaDetection invokes updateSmallAreaDetection on the Binder endpoint without a service reply.
 //
-// Example: call UpdateSmallAreaDetection on the ISurfaceComposer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SurfaceComposerProxy) UpdateSmallAreaDetection(
 	ctx context.Context,
 	appIds []int32,
@@ -5295,9 +5295,9 @@ func (p *SurfaceComposerProxy) UpdateSmallAreaDetection(
 	return _err
 }
 
-// SetSmallAreaDetectionThreshold calls setSmallAreaDetectionThreshold on the remote Binder endpoint.
+// SetSmallAreaDetectionThreshold invokes setSmallAreaDetectionThreshold on the Binder endpoint without a service reply.
 //
-// Example: call SetSmallAreaDetectionThreshold on the ISurfaceComposer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SurfaceComposerProxy) SetSmallAreaDetectionThreshold(
 	ctx context.Context,
 	appId int32,
@@ -5363,9 +5363,9 @@ func (p *SurfaceComposerProxy) SetSmallAreaDetectionThreshold(
 	return _err
 }
 
-// EnableRefreshRateOverlay calls enableRefreshRateOverlay on the remote Binder endpoint.
+// EnableRefreshRateOverlay invokes enableRefreshRateOverlay on the Binder endpoint and processes its reply.
 //
-// Example: call EnableRefreshRateOverlay on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) EnableRefreshRateOverlay(
 	ctx context.Context,
 	active bool,
@@ -5438,9 +5438,9 @@ func (p *SurfaceComposerProxy) EnableRefreshRateOverlay(
 	return nil
 }
 
-// SetDebugFlash calls setDebugFlash on the remote Binder endpoint.
+// SetDebugFlash invokes setDebugFlash on the Binder endpoint and processes its reply.
 //
-// Example: call SetDebugFlash on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) SetDebugFlash(
 	ctx context.Context,
 	delay int32,
@@ -5513,9 +5513,9 @@ func (p *SurfaceComposerProxy) SetDebugFlash(
 	return nil
 }
 
-// ScheduleComposite calls scheduleComposite on the remote Binder endpoint.
+// ScheduleComposite invokes scheduleComposite on the Binder endpoint and processes its reply.
 //
-// Example: call ScheduleComposite on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) ScheduleComposite(
 	ctx context.Context,
 ) (_err error) {
@@ -5584,9 +5584,9 @@ func (p *SurfaceComposerProxy) ScheduleComposite(
 	return nil
 }
 
-// ScheduleCommit calls scheduleCommit on the remote Binder endpoint.
+// ScheduleCommit invokes scheduleCommit on the Binder endpoint and processes its reply.
 //
-// Example: call ScheduleCommit on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) ScheduleCommit(
 	ctx context.Context,
 ) (_err error) {
@@ -5655,9 +5655,9 @@ func (p *SurfaceComposerProxy) ScheduleCommit(
 	return nil
 }
 
-// ForceClientComposition calls forceClientComposition on the remote Binder endpoint.
+// ForceClientComposition invokes forceClientComposition on the Binder endpoint and processes its reply.
 //
-// Example: call ForceClientComposition on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) ForceClientComposition(
 	ctx context.Context,
 	enabled bool,
@@ -5730,9 +5730,9 @@ func (p *SurfaceComposerProxy) ForceClientComposition(
 	return nil
 }
 
-// GetGpuContextPriority calls getGpuContextPriority on the remote Binder endpoint.
+// GetGpuContextPriority invokes getGpuContextPriority on the Binder endpoint and processes its reply.
 //
-// Example: call GetGpuContextPriority on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetGpuContextPriority(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -5806,9 +5806,9 @@ func (p *SurfaceComposerProxy) GetGpuContextPriority(
 	return _result, nil
 }
 
-// GetMaxAcquiredBufferCount calls getMaxAcquiredBufferCount on the remote Binder endpoint.
+// GetMaxAcquiredBufferCount invokes getMaxAcquiredBufferCount on the Binder endpoint and processes its reply.
 //
-// Example: call GetMaxAcquiredBufferCount on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetMaxAcquiredBufferCount(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -5882,9 +5882,9 @@ func (p *SurfaceComposerProxy) GetMaxAcquiredBufferCount(
 	return _result, nil
 }
 
-// AddWindowInfosListener calls addWindowInfosListener on the remote Binder endpoint.
+// AddWindowInfosListener invokes addWindowInfosListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddWindowInfosListener on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) AddWindowInfosListener(
 	ctx context.Context,
 	windowInfosListener IWindowInfosListener,
@@ -5979,9 +5979,9 @@ func (p *SurfaceComposerProxy) AddWindowInfosListener(
 	return _result, nil
 }
 
-// RemoveWindowInfosListener calls removeWindowInfosListener on the remote Binder endpoint.
+// RemoveWindowInfosListener invokes removeWindowInfosListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveWindowInfosListener on the ISurfaceComposer service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SurfaceComposerProxy) RemoveWindowInfosListener(
 	ctx context.Context,
 	windowInfosListener IWindowInfosListener,
@@ -6066,9 +6066,9 @@ func (p *SurfaceComposerProxy) RemoveWindowInfosListener(
 	return nil
 }
 
-// GetOverlaySupport calls getOverlaySupport on the remote Binder endpoint.
+// GetOverlaySupport invokes getOverlaySupport on the Binder endpoint and processes its reply.
 //
-// Example: call GetOverlaySupport on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetOverlaySupport(
 	ctx context.Context,
 ) (_result OverlayProperties, _err error) {
@@ -6147,9 +6147,9 @@ func (p *SurfaceComposerProxy) GetOverlaySupport(
 	return _result, nil
 }
 
-// GetStalledTransactionInfo calls getStalledTransactionInfo on the remote Binder endpoint.
+// GetStalledTransactionInfo invokes getStalledTransactionInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetStalledTransactionInfo on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetStalledTransactionInfo(
 	ctx context.Context,
 	pid int32,
@@ -6232,9 +6232,9 @@ func (p *SurfaceComposerProxy) GetStalledTransactionInfo(
 	return _result, nil
 }
 
-// GetSchedulingPolicy calls getSchedulingPolicy on the remote Binder endpoint.
+// GetSchedulingPolicy invokes getSchedulingPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetSchedulingPolicy on the ISurfaceComposer service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceComposerProxy) GetSchedulingPolicy(
 	ctx context.Context,
 ) (_result SchedulingPolicy, _err error) {

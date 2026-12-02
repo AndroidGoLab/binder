@@ -62,9 +62,9 @@ func (p *OptionsServiceProxy) AsBinder() binder.IBinder {
 
 var _ IOptionsService = (*OptionsServiceProxy)(nil)
 
-// GetVersion calls getVersion on the remote Binder endpoint.
+// GetVersion invokes getVersion on the Binder endpoint and processes its reply.
 //
-// Example: call GetVersion on the IOptionsService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OptionsServiceProxy) GetVersion(
 	ctx context.Context,
 	optionsServiceHandle int32,
@@ -147,9 +147,9 @@ func (p *OptionsServiceProxy) GetVersion(
 	return _result, nil
 }
 
-// AddListener calls addListener on the remote Binder endpoint.
+// AddListener invokes addListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddListener on the IOptionsService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OptionsServiceProxy) AddListener(
 	ctx context.Context,
 	optionsServiceHandle int32,
@@ -289,9 +289,9 @@ func (p *OptionsServiceProxy) AddListener(
 	return _result, _outOptionsServiceListenerHdl, nil
 }
 
-// RemoveListener calls removeListener on the remote Binder endpoint.
+// RemoveListener invokes removeListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveListener on the IOptionsService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OptionsServiceProxy) RemoveListener(
 	ctx context.Context,
 	optionsServiceHandle int32,
@@ -384,9 +384,9 @@ func (p *OptionsServiceProxy) RemoveListener(
 	return _result, nil
 }
 
-// SetMyInfo calls setMyInfo on the remote Binder endpoint.
+// SetMyInfo invokes setMyInfo on the Binder endpoint and processes its reply.
 //
-// Example: call SetMyInfo on the IOptionsService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OptionsServiceProxy) SetMyInfo(
 	ctx context.Context,
 	optionsServiceHandle int32,
@@ -483,9 +483,9 @@ func (p *OptionsServiceProxy) SetMyInfo(
 	return _result, nil
 }
 
-// GetMyInfo calls getMyInfo on the remote Binder endpoint.
+// GetMyInfo invokes getMyInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetMyInfo on the IOptionsService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OptionsServiceProxy) GetMyInfo(
 	ctx context.Context,
 	optionsServiceHandle int32,
@@ -572,9 +572,9 @@ func (p *OptionsServiceProxy) GetMyInfo(
 	return _result, nil
 }
 
-// GetContactCap calls getContactCap on the remote Binder endpoint.
+// GetContactCap invokes getContactCap on the Binder endpoint and processes its reply.
 //
-// Example: call GetContactCap on the IOptionsService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OptionsServiceProxy) GetContactCap(
 	ctx context.Context,
 	optionsServiceHandle int32,
@@ -665,9 +665,9 @@ func (p *OptionsServiceProxy) GetContactCap(
 	return _result, nil
 }
 
-// GetContactListCap calls getContactListCap on the remote Binder endpoint.
+// GetContactListCap invokes getContactListCap on the Binder endpoint and processes its reply.
 //
-// Example: call GetContactListCap on the IOptionsService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OptionsServiceProxy) GetContactListCap(
 	ctx context.Context,
 	optionsServiceHandle int32,
@@ -772,9 +772,9 @@ func (p *OptionsServiceProxy) GetContactListCap(
 	return _result, nil
 }
 
-// ResponseIncomingOptions calls responseIncomingOptions on the remote Binder endpoint.
+// ResponseIncomingOptions invokes responseIncomingOptions on the Binder endpoint and processes its reply.
 //
-// Example: call ResponseIncomingOptions on the IOptionsService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OptionsServiceProxy) ResponseIncomingOptions(
 	ctx context.Context,
 	optionsServiceHandle int32,

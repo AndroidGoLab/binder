@@ -177,9 +177,9 @@ func (p *AccountManagerProxy) AsBinder() binder.IBinder {
 
 var _ IAccountManager = (*AccountManagerProxy)(nil)
 
-// GetPassword calls getPassword on the remote Binder endpoint.
+// GetPassword invokes getPassword on the Binder endpoint and processes its reply.
 //
-// Example: call GetPassword on the IAccountManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccountManagerProxy) GetPassword(
 	ctx context.Context,
 	account Account,
@@ -263,9 +263,9 @@ func (p *AccountManagerProxy) GetPassword(
 	return _result, nil
 }
 
-// GetUserData calls getUserData on the remote Binder endpoint.
+// GetUserData invokes getUserData on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserData on the IAccountManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccountManagerProxy) GetUserData(
 	ctx context.Context,
 	account Account,
@@ -353,9 +353,9 @@ func (p *AccountManagerProxy) GetUserData(
 	return _result, nil
 }
 
-// GetAuthenticatorTypes calls getAuthenticatorTypes on the remote Binder endpoint.
+// GetAuthenticatorTypes invokes getAuthenticatorTypes on the Binder endpoint and processes its reply.
 //
-// Example: call GetAuthenticatorTypes on the IAccountManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccountManagerProxy) GetAuthenticatorTypes(
 	ctx context.Context,
 ) (_result []AuthenticatorDescription, _err error) {
@@ -451,9 +451,9 @@ func (p *AccountManagerProxy) GetAuthenticatorTypes(
 	return _result, nil
 }
 
-// GetAccountsForPackage calls getAccountsForPackage on the remote Binder endpoint.
+// GetAccountsForPackage invokes getAccountsForPackage on the Binder endpoint and processes its reply.
 //
-// Example: call GetAccountsForPackage on the IAccountManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccountManagerProxy) GetAccountsForPackage(
 	ctx context.Context,
 	packageName string,
@@ -557,9 +557,9 @@ func (p *AccountManagerProxy) GetAccountsForPackage(
 	return _result, nil
 }
 
-// GetAccountsByTypeForPackage calls getAccountsByTypeForPackage on the remote Binder endpoint.
+// GetAccountsByTypeForPackage invokes getAccountsByTypeForPackage on the Binder endpoint and processes its reply.
 //
-// Example: call GetAccountsByTypeForPackage on the IAccountManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccountManagerProxy) GetAccountsByTypeForPackage(
 	ctx context.Context,
 	type_ string,
@@ -663,9 +663,9 @@ func (p *AccountManagerProxy) GetAccountsByTypeForPackage(
 	return _result, nil
 }
 
-// GetAccountsAsUser calls getAccountsAsUser on the remote Binder endpoint.
+// GetAccountsAsUser invokes getAccountsAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetAccountsAsUser on the IAccountManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccountManagerProxy) GetAccountsAsUser(
 	ctx context.Context,
 	accountType string,
@@ -768,9 +768,9 @@ func (p *AccountManagerProxy) GetAccountsAsUser(
 	return _result, nil
 }
 
-// HasFeatures calls hasFeatures on the remote Binder endpoint.
+// HasFeatures invokes hasFeatures on the Binder endpoint and processes its reply.
 //
-// Example: call HasFeatures on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) HasFeatures(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -890,9 +890,9 @@ func (p *AccountManagerProxy) HasFeatures(
 	return nil
 }
 
-// GetAccountByTypeAndFeatures calls getAccountByTypeAndFeatures on the remote Binder endpoint.
+// GetAccountByTypeAndFeatures invokes getAccountByTypeAndFeatures on the Binder endpoint and processes its reply.
 //
-// Example: call GetAccountByTypeAndFeatures on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) GetAccountByTypeAndFeatures(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -1003,9 +1003,9 @@ func (p *AccountManagerProxy) GetAccountByTypeAndFeatures(
 	return nil
 }
 
-// GetAccountsByFeatures calls getAccountsByFeatures on the remote Binder endpoint.
+// GetAccountsByFeatures invokes getAccountsByFeatures on the Binder endpoint and processes its reply.
 //
-// Example: call GetAccountsByFeatures on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) GetAccountsByFeatures(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -1116,9 +1116,9 @@ func (p *AccountManagerProxy) GetAccountsByFeatures(
 	return nil
 }
 
-// AddAccountExplicitly calls addAccountExplicitly on the remote Binder endpoint.
+// AddAccountExplicitly invokes addAccountExplicitly on the Binder endpoint and processes its reply.
 //
-// Example: call AddAccountExplicitly on the IAccountManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccountManagerProxy) AddAccountExplicitly(
 	ctx context.Context,
 	account Account,
@@ -1228,9 +1228,9 @@ func (p *AccountManagerProxy) AddAccountExplicitly(
 	return _result, nil
 }
 
-// RemoveAccountAsUser calls removeAccountAsUser on the remote Binder endpoint.
+// RemoveAccountAsUser invokes removeAccountAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveAccountAsUser on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) RemoveAccountAsUser(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -1333,9 +1333,9 @@ func (p *AccountManagerProxy) RemoveAccountAsUser(
 	return nil
 }
 
-// RemoveAccountExplicitly calls removeAccountExplicitly on the remote Binder endpoint.
+// RemoveAccountExplicitly invokes removeAccountExplicitly on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveAccountExplicitly on the IAccountManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccountManagerProxy) RemoveAccountExplicitly(
 	ctx context.Context,
 	account Account,
@@ -1419,9 +1419,9 @@ func (p *AccountManagerProxy) RemoveAccountExplicitly(
 	return _result, nil
 }
 
-// CopyAccountToUser calls copyAccountToUser on the remote Binder endpoint.
+// CopyAccountToUser invokes copyAccountToUser on the Binder endpoint and processes its reply.
 //
-// Example: call CopyAccountToUser on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) CopyAccountToUser(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -1524,9 +1524,9 @@ func (p *AccountManagerProxy) CopyAccountToUser(
 	return nil
 }
 
-// InvalidateAuthToken calls invalidateAuthToken on the remote Binder endpoint.
+// InvalidateAuthToken invokes invalidateAuthToken on the Binder endpoint and processes its reply.
 //
-// Example: call InvalidateAuthToken on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) InvalidateAuthToken(
 	ctx context.Context,
 	accountType string,
@@ -1603,9 +1603,9 @@ func (p *AccountManagerProxy) InvalidateAuthToken(
 	return nil
 }
 
-// PeekAuthToken calls peekAuthToken on the remote Binder endpoint.
+// PeekAuthToken invokes peekAuthToken on the Binder endpoint and processes its reply.
 //
-// Example: call PeekAuthToken on the IAccountManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccountManagerProxy) PeekAuthToken(
 	ctx context.Context,
 	account Account,
@@ -1693,9 +1693,9 @@ func (p *AccountManagerProxy) PeekAuthToken(
 	return _result, nil
 }
 
-// SetAuthToken calls setAuthToken on the remote Binder endpoint.
+// SetAuthToken invokes setAuthToken on the Binder endpoint and processes its reply.
 //
-// Example: call SetAuthToken on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) SetAuthToken(
 	ctx context.Context,
 	account Account,
@@ -1782,9 +1782,9 @@ func (p *AccountManagerProxy) SetAuthToken(
 	return nil
 }
 
-// SetPassword calls setPassword on the remote Binder endpoint.
+// SetPassword invokes setPassword on the Binder endpoint and processes its reply.
 //
-// Example: call SetPassword on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) SetPassword(
 	ctx context.Context,
 	account Account,
@@ -1867,9 +1867,9 @@ func (p *AccountManagerProxy) SetPassword(
 	return nil
 }
 
-// ClearPassword calls clearPassword on the remote Binder endpoint.
+// ClearPassword invokes clearPassword on the Binder endpoint and processes its reply.
 //
-// Example: call ClearPassword on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) ClearPassword(
 	ctx context.Context,
 	account Account,
@@ -1948,9 +1948,9 @@ func (p *AccountManagerProxy) ClearPassword(
 	return nil
 }
 
-// SetUserData calls setUserData on the remote Binder endpoint.
+// SetUserData invokes setUserData on the Binder endpoint and processes its reply.
 //
-// Example: call SetUserData on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) SetUserData(
 	ctx context.Context,
 	account Account,
@@ -2037,9 +2037,9 @@ func (p *AccountManagerProxy) SetUserData(
 	return nil
 }
 
-// UpdateAppPermission calls updateAppPermission on the remote Binder endpoint.
+// UpdateAppPermission invokes updateAppPermission on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateAppPermission on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) UpdateAppPermission(
 	ctx context.Context,
 	account Account,
@@ -2130,9 +2130,9 @@ func (p *AccountManagerProxy) UpdateAppPermission(
 	return nil
 }
 
-// GetAuthToken calls getAuthToken on the remote Binder endpoint.
+// GetAuthToken invokes getAuthToken on the Binder endpoint and processes its reply.
 //
-// Example: call GetAuthToken on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) GetAuthToken(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -2249,9 +2249,9 @@ func (p *AccountManagerProxy) GetAuthToken(
 	return nil
 }
 
-// AddAccount calls addAccount on the remote Binder endpoint.
+// AddAccount invokes addAccount on the Binder endpoint and processes its reply.
 //
-// Example: call AddAccount on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) AddAccount(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -2376,9 +2376,9 @@ func (p *AccountManagerProxy) AddAccount(
 	return nil
 }
 
-// AddAccountAsUser calls addAccountAsUser on the remote Binder endpoint.
+// AddAccountAsUser invokes addAccountAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call AddAccountAsUser on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) AddAccountAsUser(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -2507,9 +2507,9 @@ func (p *AccountManagerProxy) AddAccountAsUser(
 	return nil
 }
 
-// UpdateCredentials calls updateCredentials on the remote Binder endpoint.
+// UpdateCredentials invokes updateCredentials on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateCredentials on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) UpdateCredentials(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -2622,9 +2622,9 @@ func (p *AccountManagerProxy) UpdateCredentials(
 	return nil
 }
 
-// EditProperties calls editProperties on the remote Binder endpoint.
+// EditProperties invokes editProperties on the Binder endpoint and processes its reply.
 //
-// Example: call EditProperties on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) EditProperties(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -2717,9 +2717,9 @@ func (p *AccountManagerProxy) EditProperties(
 	return nil
 }
 
-// ConfirmCredentialsAsUser calls confirmCredentialsAsUser on the remote Binder endpoint.
+// ConfirmCredentialsAsUser invokes confirmCredentialsAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call ConfirmCredentialsAsUser on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) ConfirmCredentialsAsUser(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -2832,9 +2832,9 @@ func (p *AccountManagerProxy) ConfirmCredentialsAsUser(
 	return nil
 }
 
-// AccountAuthenticated calls accountAuthenticated on the remote Binder endpoint.
+// AccountAuthenticated invokes accountAuthenticated on the Binder endpoint and processes its reply.
 //
-// Example: call AccountAuthenticated on the IAccountManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccountManagerProxy) AccountAuthenticated(
 	ctx context.Context,
 	account Account,
@@ -2918,9 +2918,9 @@ func (p *AccountManagerProxy) AccountAuthenticated(
 	return _result, nil
 }
 
-// GetAuthTokenLabel calls getAuthTokenLabel on the remote Binder endpoint.
+// GetAuthTokenLabel invokes getAuthTokenLabel on the Binder endpoint and processes its reply.
 //
-// Example: call GetAuthTokenLabel on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) GetAuthTokenLabel(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -3013,9 +3013,9 @@ func (p *AccountManagerProxy) GetAuthTokenLabel(
 	return nil
 }
 
-// AddSharedAccountsFromParentUser calls addSharedAccountsFromParentUser on the remote Binder endpoint.
+// AddSharedAccountsFromParentUser invokes addSharedAccountsFromParentUser on the Binder endpoint and processes its reply.
 //
-// Example: call AddSharedAccountsFromParentUser on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) AddSharedAccountsFromParentUser(
 	ctx context.Context,
 	parentUserId int32,
@@ -3095,9 +3095,9 @@ func (p *AccountManagerProxy) AddSharedAccountsFromParentUser(
 	return nil
 }
 
-// RenameAccount calls renameAccount on the remote Binder endpoint.
+// RenameAccount invokes renameAccount on the Binder endpoint and processes its reply.
 //
-// Example: call RenameAccount on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) RenameAccount(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -3196,9 +3196,9 @@ func (p *AccountManagerProxy) RenameAccount(
 	return nil
 }
 
-// GetPreviousName calls getPreviousName on the remote Binder endpoint.
+// GetPreviousName invokes getPreviousName on the Binder endpoint and processes its reply.
 //
-// Example: call GetPreviousName on the IAccountManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccountManagerProxy) GetPreviousName(
 	ctx context.Context,
 	account Account,
@@ -3282,9 +3282,9 @@ func (p *AccountManagerProxy) GetPreviousName(
 	return _result, nil
 }
 
-// StartAddAccountSession calls startAddAccountSession on the remote Binder endpoint.
+// StartAddAccountSession invokes startAddAccountSession on the Binder endpoint and processes its reply.
 //
-// Example: call StartAddAccountSession on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) StartAddAccountSession(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -3409,9 +3409,9 @@ func (p *AccountManagerProxy) StartAddAccountSession(
 	return nil
 }
 
-// StartUpdateCredentialsSession calls startUpdateCredentialsSession on the remote Binder endpoint.
+// StartUpdateCredentialsSession invokes startUpdateCredentialsSession on the Binder endpoint and processes its reply.
 //
-// Example: call StartUpdateCredentialsSession on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) StartUpdateCredentialsSession(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -3524,9 +3524,9 @@ func (p *AccountManagerProxy) StartUpdateCredentialsSession(
 	return nil
 }
 
-// FinishSessionAsUser calls finishSessionAsUser on the remote Binder endpoint.
+// FinishSessionAsUser invokes finishSessionAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call FinishSessionAsUser on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) FinishSessionAsUser(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -3639,9 +3639,9 @@ func (p *AccountManagerProxy) FinishSessionAsUser(
 	return nil
 }
 
-// SomeUserHasAccount calls someUserHasAccount on the remote Binder endpoint.
+// SomeUserHasAccount invokes someUserHasAccount on the Binder endpoint and processes its reply.
 //
-// Example: call SomeUserHasAccount on the IAccountManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccountManagerProxy) SomeUserHasAccount(
 	ctx context.Context,
 	account Account,
@@ -3725,9 +3725,9 @@ func (p *AccountManagerProxy) SomeUserHasAccount(
 	return _result, nil
 }
 
-// IsCredentialsUpdateSuggested calls isCredentialsUpdateSuggested on the remote Binder endpoint.
+// IsCredentialsUpdateSuggested invokes isCredentialsUpdateSuggested on the Binder endpoint and processes its reply.
 //
-// Example: call IsCredentialsUpdateSuggested on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) IsCredentialsUpdateSuggested(
 	ctx context.Context,
 	response IAccountManagerResponse,
@@ -3826,9 +3826,9 @@ func (p *AccountManagerProxy) IsCredentialsUpdateSuggested(
 	return nil
 }
 
-// GetPackagesAndVisibilityForAccount calls getPackagesAndVisibilityForAccount on the remote Binder endpoint.
+// GetPackagesAndVisibilityForAccount invokes getPackagesAndVisibilityForAccount on the Binder endpoint and processes its reply.
 //
-// Example: call GetPackagesAndVisibilityForAccount on the IAccountManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccountManagerProxy) GetPackagesAndVisibilityForAccount(
 	ctx context.Context,
 	account Account,
@@ -3928,9 +3928,9 @@ func (p *AccountManagerProxy) GetPackagesAndVisibilityForAccount(
 	return _result, nil
 }
 
-// AddAccountExplicitlyWithVisibility calls addAccountExplicitlyWithVisibility on the remote Binder endpoint.
+// AddAccountExplicitlyWithVisibility invokes addAccountExplicitlyWithVisibility on the Binder endpoint and processes its reply.
 //
-// Example: call AddAccountExplicitlyWithVisibility on the IAccountManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccountManagerProxy) AddAccountExplicitlyWithVisibility(
 	ctx context.Context,
 	account Account,
@@ -4060,9 +4060,9 @@ func (p *AccountManagerProxy) AddAccountExplicitlyWithVisibility(
 	return _result, nil
 }
 
-// SetAccountVisibility calls setAccountVisibility on the remote Binder endpoint.
+// SetAccountVisibility invokes setAccountVisibility on the Binder endpoint and processes its reply.
 //
-// Example: call SetAccountVisibility on the IAccountManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccountManagerProxy) SetAccountVisibility(
 	ctx context.Context,
 	a Account,
@@ -4154,9 +4154,9 @@ func (p *AccountManagerProxy) SetAccountVisibility(
 	return _result, nil
 }
 
-// GetAccountVisibility calls getAccountVisibility on the remote Binder endpoint.
+// GetAccountVisibility invokes getAccountVisibility on the Binder endpoint and processes its reply.
 //
-// Example: call GetAccountVisibility on the IAccountManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccountManagerProxy) GetAccountVisibility(
 	ctx context.Context,
 	a Account,
@@ -4244,9 +4244,9 @@ func (p *AccountManagerProxy) GetAccountVisibility(
 	return _result, nil
 }
 
-// GetAccountsAndVisibilityForPackage calls getAccountsAndVisibilityForPackage on the remote Binder endpoint.
+// GetAccountsAndVisibilityForPackage invokes getAccountsAndVisibilityForPackage on the Binder endpoint and processes its reply.
 //
-// Example: call GetAccountsAndVisibilityForPackage on the IAccountManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccountManagerProxy) GetAccountsAndVisibilityForPackage(
 	ctx context.Context,
 	packageName string,
@@ -4344,9 +4344,9 @@ func (p *AccountManagerProxy) GetAccountsAndVisibilityForPackage(
 	return _result, nil
 }
 
-// RegisterAccountListener calls registerAccountListener on the remote Binder endpoint.
+// RegisterAccountListener invokes registerAccountListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterAccountListener on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) RegisterAccountListener(
 	ctx context.Context,
 	accountTypes []string,
@@ -4437,9 +4437,9 @@ func (p *AccountManagerProxy) RegisterAccountListener(
 	return nil
 }
 
-// UnregisterAccountListener calls unregisterAccountListener on the remote Binder endpoint.
+// UnregisterAccountListener invokes unregisterAccountListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterAccountListener on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) UnregisterAccountListener(
 	ctx context.Context,
 	accountTypes []string,
@@ -4530,9 +4530,9 @@ func (p *AccountManagerProxy) UnregisterAccountListener(
 	return nil
 }
 
-// HasAccountAccess calls hasAccountAccess on the remote Binder endpoint.
+// HasAccountAccess invokes hasAccountAccess on the Binder endpoint and processes its reply.
 //
-// Example: call HasAccountAccess on the IAccountManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccountManagerProxy) HasAccountAccess(
 	ctx context.Context,
 	account Account,
@@ -4630,9 +4630,9 @@ func (p *AccountManagerProxy) HasAccountAccess(
 	return _result, nil
 }
 
-// CreateRequestAccountAccessIntentSenderAsUser calls createRequestAccountAccessIntentSenderAsUser on the remote Binder endpoint.
+// CreateRequestAccountAccessIntentSenderAsUser invokes createRequestAccountAccessIntentSenderAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call CreateRequestAccountAccessIntentSenderAsUser on the IAccountManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccountManagerProxy) CreateRequestAccountAccessIntentSenderAsUser(
 	ctx context.Context,
 	account Account,
@@ -4743,9 +4743,9 @@ func (p *AccountManagerProxy) CreateRequestAccountAccessIntentSenderAsUser(
 	return _result, nil
 }
 
-// OnAccountAccessed calls onAccountAccessed on the remote Binder endpoint.
+// OnAccountAccessed invokes onAccountAccessed on the Binder endpoint and processes its reply.
 //
-// Example: call OnAccountAccessed on the IAccountManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AccountManagerProxy) OnAccountAccessed(
 	ctx context.Context,
 	token string,

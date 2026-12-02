@@ -49,9 +49,9 @@ func (p *HdmiRecordListenerProxy) AsBinder() binder.IBinder {
 
 var _ IHdmiRecordListener = (*HdmiRecordListenerProxy)(nil)
 
-// GetOneTouchRecordSource calls getOneTouchRecordSource on the remote Binder endpoint.
+// GetOneTouchRecordSource invokes getOneTouchRecordSource on the Binder endpoint and processes its reply.
 //
-// Example: call GetOneTouchRecordSource on the IHdmiRecordListener service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiRecordListenerProxy) GetOneTouchRecordSource(
 	ctx context.Context,
 	recorderAddress int32,
@@ -129,9 +129,9 @@ func (p *HdmiRecordListenerProxy) GetOneTouchRecordSource(
 	return _result, nil
 }
 
-// OnOneTouchRecordResult calls onOneTouchRecordResult on the remote Binder endpoint.
+// OnOneTouchRecordResult invokes onOneTouchRecordResult on the Binder endpoint and processes its reply.
 //
-// Example: call OnOneTouchRecordResult on the IHdmiRecordListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiRecordListenerProxy) OnOneTouchRecordResult(
 	ctx context.Context,
 	recorderAddress int32,
@@ -208,9 +208,9 @@ func (p *HdmiRecordListenerProxy) OnOneTouchRecordResult(
 	return nil
 }
 
-// OnTimerRecordingResult calls onTimerRecordingResult on the remote Binder endpoint.
+// OnTimerRecordingResult invokes onTimerRecordingResult on the Binder endpoint and processes its reply.
 //
-// Example: call OnTimerRecordingResult on the IHdmiRecordListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiRecordListenerProxy) OnTimerRecordingResult(
 	ctx context.Context,
 	recorderAddress int32,
@@ -287,9 +287,9 @@ func (p *HdmiRecordListenerProxy) OnTimerRecordingResult(
 	return nil
 }
 
-// OnClearTimerRecordingResult calls onClearTimerRecordingResult on the remote Binder endpoint.
+// OnClearTimerRecordingResult invokes onClearTimerRecordingResult on the Binder endpoint and processes its reply.
 //
-// Example: call OnClearTimerRecordingResult on the IHdmiRecordListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiRecordListenerProxy) OnClearTimerRecordingResult(
 	ctx context.Context,
 	recorderAddress int32,

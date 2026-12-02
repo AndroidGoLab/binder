@@ -55,9 +55,9 @@ func (p *HintSessionProxy) AsBinder() binder.IBinder {
 
 var _ IHintSession = (*HintSessionProxy)(nil)
 
-// UpdateTargetWorkDuration calls updateTargetWorkDuration on the remote Binder endpoint.
+// UpdateTargetWorkDuration invokes updateTargetWorkDuration on the Binder endpoint without a service reply.
 //
-// Example: call UpdateTargetWorkDuration on the IHintSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HintSessionProxy) UpdateTargetWorkDuration(
 	ctx context.Context,
 	targetDurationNanos int64,
@@ -119,9 +119,9 @@ func (p *HintSessionProxy) UpdateTargetWorkDuration(
 	return _err
 }
 
-// ReportActualWorkDuration calls reportActualWorkDuration on the remote Binder endpoint.
+// ReportActualWorkDuration invokes reportActualWorkDuration on the Binder endpoint without a service reply.
 //
-// Example: call ReportActualWorkDuration on the IHintSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HintSessionProxy) ReportActualWorkDuration(
 	ctx context.Context,
 	actualDurationNanos []int64,
@@ -215,9 +215,9 @@ func (p *HintSessionProxy) ReportActualWorkDuration(
 	return _err
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint without a service reply.
 //
-// Example: call Close on the IHintSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HintSessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -275,9 +275,9 @@ func (p *HintSessionProxy) Close(
 	return _err
 }
 
-// SendHint calls sendHint on the remote Binder endpoint.
+// SendHint invokes sendHint on the Binder endpoint without a service reply.
 //
-// Example: call SendHint on the IHintSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HintSessionProxy) SendHint(
 	ctx context.Context,
 	hint int32,
@@ -339,9 +339,9 @@ func (p *HintSessionProxy) SendHint(
 	return _err
 }
 
-// SetMode calls setMode on the remote Binder endpoint.
+// SetMode invokes setMode on the Binder endpoint without a service reply.
 //
-// Example: call SetMode on the IHintSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HintSessionProxy) SetMode(
 	ctx context.Context,
 	mode int32,
@@ -407,9 +407,9 @@ func (p *HintSessionProxy) SetMode(
 	return _err
 }
 
-// ReportActualWorkDuration2 calls reportActualWorkDuration2 on the remote Binder endpoint.
+// ReportActualWorkDuration2 invokes reportActualWorkDuration2 on the Binder endpoint without a service reply.
 //
-// Example: call ReportActualWorkDuration2 on the IHintSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HintSessionProxy) ReportActualWorkDuration2(
 	ctx context.Context,
 	workDurations []WorkDuration,

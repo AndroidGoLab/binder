@@ -46,9 +46,9 @@ func (p *CarTelemetryProxy) AsBinder() binder.IBinder {
 
 var _ ICarTelemetry = (*CarTelemetryProxy)(nil)
 
-// Write calls write on the remote Binder endpoint.
+// Write invokes write on the Binder endpoint and processes its reply.
 //
-// Example: call Write on the ICarTelemetry service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CarTelemetryProxy) Write(
 	ctx context.Context,
 	dataList []CarData,
@@ -137,9 +137,9 @@ func (p *CarTelemetryProxy) Write(
 	return nil
 }
 
-// AddCallback calls addCallback on the remote Binder endpoint.
+// AddCallback invokes addCallback on the Binder endpoint and processes its reply.
 //
-// Example: call AddCallback on the ICarTelemetry service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CarTelemetryProxy) AddCallback(
 	ctx context.Context,
 	config CallbackConfig,
@@ -234,9 +234,9 @@ func (p *CarTelemetryProxy) AddCallback(
 	return nil
 }
 
-// RemoveCallback calls removeCallback on the remote Binder endpoint.
+// RemoveCallback invokes removeCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveCallback on the ICarTelemetry service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CarTelemetryProxy) RemoveCallback(
 	ctx context.Context,
 	callback ICarTelemetryCallback,

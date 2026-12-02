@@ -43,9 +43,9 @@ func (p *RemoteAnimationRunnerProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteAnimationRunner = (*RemoteAnimationRunnerProxy)(nil)
 
-// OnAnimationStart calls onAnimationStart on the remote Binder endpoint.
+// OnAnimationStart invokes onAnimationStart on the Binder endpoint without a service reply.
 //
-// Example: call OnAnimationStart on the IRemoteAnimationRunner service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteAnimationRunnerProxy) OnAnimationStart(
 	ctx context.Context,
 	transit int32,
@@ -187,9 +187,9 @@ func (p *RemoteAnimationRunnerProxy) OnAnimationStart(
 	return _err
 }
 
-// OnAnimationCancelled calls onAnimationCancelled on the remote Binder endpoint.
+// OnAnimationCancelled invokes onAnimationCancelled on the Binder endpoint without a service reply.
 //
-// Example: call OnAnimationCancelled on the IRemoteAnimationRunner service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteAnimationRunnerProxy) OnAnimationCancelled(
 	ctx context.Context,
 ) (_err error) {

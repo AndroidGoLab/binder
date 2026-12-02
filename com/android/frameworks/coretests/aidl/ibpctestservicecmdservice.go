@@ -52,9 +52,9 @@ func (p *BpcTestServiceCmdServiceProxy) AsBinder() binder.IBinder {
 
 var _ IBpcTestServiceCmdService = (*BpcTestServiceCmdServiceProxy)(nil)
 
-// ForceGc calls forceGc on the remote Binder endpoint.
+// ForceGc invokes forceGc on the Binder endpoint and processes its reply.
 //
-// Example: call ForceGc on the IBpcTestServiceCmdService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BpcTestServiceCmdServiceProxy) ForceGc(
 	ctx context.Context,
 ) (_err error) {
@@ -123,9 +123,9 @@ func (p *BpcTestServiceCmdServiceProxy) ForceGc(
 	return nil
 }
 
-// GetBinderProxyCount calls getBinderProxyCount on the remote Binder endpoint.
+// GetBinderProxyCount invokes getBinderProxyCount on the Binder endpoint and processes its reply.
 //
-// Example: call GetBinderProxyCount on the IBpcTestServiceCmdService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BpcTestServiceCmdServiceProxy) GetBinderProxyCount(
 	ctx context.Context,
 	uid int32,
@@ -203,9 +203,9 @@ func (p *BpcTestServiceCmdServiceProxy) GetBinderProxyCount(
 	return _result, nil
 }
 
-// SetBinderProxyWatermarks calls setBinderProxyWatermarks on the remote Binder endpoint.
+// SetBinderProxyWatermarks invokes setBinderProxyWatermarks on the Binder endpoint and processes its reply.
 //
-// Example: call SetBinderProxyWatermarks on the IBpcTestServiceCmdService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyWatermarks(
 	ctx context.Context,
 	high int32,
@@ -282,9 +282,9 @@ func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyWatermarks(
 	return nil
 }
 
-// EnableBinderProxyLimit calls enableBinderProxyLimit on the remote Binder endpoint.
+// EnableBinderProxyLimit invokes enableBinderProxyLimit on the Binder endpoint and processes its reply.
 //
-// Example: call EnableBinderProxyLimit on the IBpcTestServiceCmdService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BpcTestServiceCmdServiceProxy) EnableBinderProxyLimit(
 	ctx context.Context,
 	enable bool,
@@ -357,9 +357,9 @@ func (p *BpcTestServiceCmdServiceProxy) EnableBinderProxyLimit(
 	return nil
 }
 
-// SetBinderProxyCountCallback calls setBinderProxyCountCallback on the remote Binder endpoint.
+// SetBinderProxyCountCallback invokes setBinderProxyCountCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetBinderProxyCountCallback on the IBpcTestServiceCmdService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyCountCallback(
 	ctx context.Context,
 	observer IBpcCallbackObserver,

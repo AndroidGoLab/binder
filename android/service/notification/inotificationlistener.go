@@ -105,9 +105,9 @@ func (p *NotificationListenerProxy) AsBinder() binder.IBinder {
 
 var _ INotificationListener = (*NotificationListenerProxy)(nil)
 
-// OnListenerConnected calls onListenerConnected on the remote Binder endpoint.
+// OnListenerConnected invokes onListenerConnected on the Binder endpoint without a service reply.
 //
-// Example: call OnListenerConnected on the INotificationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NotificationListenerProxy) OnListenerConnected(
 	ctx context.Context,
 	update NotificationRankingUpdate,
@@ -175,9 +175,9 @@ func (p *NotificationListenerProxy) OnListenerConnected(
 	return _err
 }
 
-// OnNotificationPosted calls onNotificationPosted on the remote Binder endpoint.
+// OnNotificationPosted invokes onNotificationPosted on the Binder endpoint without a service reply.
 //
-// Example: call OnNotificationPosted on the INotificationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NotificationListenerProxy) OnNotificationPosted(
 	ctx context.Context,
 	notificationHolder IStatusBarNotificationHolder,
@@ -253,9 +253,9 @@ func (p *NotificationListenerProxy) OnNotificationPosted(
 	return _err
 }
 
-// OnStatusBarIconsBehaviorChanged calls onStatusBarIconsBehaviorChanged on the remote Binder endpoint.
+// OnStatusBarIconsBehaviorChanged invokes onStatusBarIconsBehaviorChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStatusBarIconsBehaviorChanged on the INotificationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NotificationListenerProxy) OnStatusBarIconsBehaviorChanged(
 	ctx context.Context,
 	hideSilentStatusIcons bool,
@@ -317,9 +317,9 @@ func (p *NotificationListenerProxy) OnStatusBarIconsBehaviorChanged(
 	return _err
 }
 
-// OnNotificationRemoved calls onNotificationRemoved on the remote Binder endpoint.
+// OnNotificationRemoved invokes onNotificationRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnNotificationRemoved on the INotificationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NotificationListenerProxy) OnNotificationRemoved(
 	ctx context.Context,
 	notificationHolder IStatusBarNotificationHolder,
@@ -409,9 +409,9 @@ func (p *NotificationListenerProxy) OnNotificationRemoved(
 	return _err
 }
 
-// OnNotificationRankingUpdate calls onNotificationRankingUpdate on the remote Binder endpoint.
+// OnNotificationRankingUpdate invokes onNotificationRankingUpdate on the Binder endpoint without a service reply.
 //
-// Example: call OnNotificationRankingUpdate on the INotificationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NotificationListenerProxy) OnNotificationRankingUpdate(
 	ctx context.Context,
 	update NotificationRankingUpdate,
@@ -479,9 +479,9 @@ func (p *NotificationListenerProxy) OnNotificationRankingUpdate(
 	return _err
 }
 
-// OnListenerHintsChanged calls onListenerHintsChanged on the remote Binder endpoint.
+// OnListenerHintsChanged invokes onListenerHintsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnListenerHintsChanged on the INotificationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NotificationListenerProxy) OnListenerHintsChanged(
 	ctx context.Context,
 	hints int32,
@@ -543,9 +543,9 @@ func (p *NotificationListenerProxy) OnListenerHintsChanged(
 	return _err
 }
 
-// OnInterruptionFilterChanged calls onInterruptionFilterChanged on the remote Binder endpoint.
+// OnInterruptionFilterChanged invokes onInterruptionFilterChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnInterruptionFilterChanged on the INotificationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NotificationListenerProxy) OnInterruptionFilterChanged(
 	ctx context.Context,
 	interruptionFilter int32,
@@ -607,9 +607,9 @@ func (p *NotificationListenerProxy) OnInterruptionFilterChanged(
 	return _err
 }
 
-// OnNotificationChannelModification calls onNotificationChannelModification on the remote Binder endpoint.
+// OnNotificationChannelModification invokes onNotificationChannelModification on the Binder endpoint without a service reply.
 //
-// Example: call OnNotificationChannelModification on the INotificationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NotificationListenerProxy) OnNotificationChannelModification(
 	ctx context.Context,
 	pkgName string,
@@ -695,9 +695,9 @@ func (p *NotificationListenerProxy) OnNotificationChannelModification(
 	return _err
 }
 
-// OnNotificationChannelGroupModification calls onNotificationChannelGroupModification on the remote Binder endpoint.
+// OnNotificationChannelGroupModification invokes onNotificationChannelGroupModification on the Binder endpoint without a service reply.
 //
-// Example: call OnNotificationChannelGroupModification on the INotificationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NotificationListenerProxy) OnNotificationChannelGroupModification(
 	ctx context.Context,
 	pkgName string,
@@ -783,9 +783,9 @@ func (p *NotificationListenerProxy) OnNotificationChannelGroupModification(
 	return _err
 }
 
-// OnNotificationEnqueuedWithChannel calls onNotificationEnqueuedWithChannel on the remote Binder endpoint.
+// OnNotificationEnqueuedWithChannel invokes onNotificationEnqueuedWithChannel on the Binder endpoint without a service reply.
 //
-// Example: call OnNotificationEnqueuedWithChannel on the INotificationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NotificationListenerProxy) OnNotificationEnqueuedWithChannel(
 	ctx context.Context,
 	notificationHolder IStatusBarNotificationHolder,
@@ -871,9 +871,9 @@ func (p *NotificationListenerProxy) OnNotificationEnqueuedWithChannel(
 	return _err
 }
 
-// OnNotificationSnoozedUntilContext calls onNotificationSnoozedUntilContext on the remote Binder endpoint.
+// OnNotificationSnoozedUntilContext invokes onNotificationSnoozedUntilContext on the Binder endpoint without a service reply.
 //
-// Example: call OnNotificationSnoozedUntilContext on the INotificationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NotificationListenerProxy) OnNotificationSnoozedUntilContext(
 	ctx context.Context,
 	notificationHolder IStatusBarNotificationHolder,
@@ -943,9 +943,9 @@ func (p *NotificationListenerProxy) OnNotificationSnoozedUntilContext(
 	return _err
 }
 
-// OnNotificationsSeen calls onNotificationsSeen on the remote Binder endpoint.
+// OnNotificationsSeen invokes onNotificationsSeen on the Binder endpoint without a service reply.
 //
-// Example: call OnNotificationsSeen on the INotificationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NotificationListenerProxy) OnNotificationsSeen(
 	ctx context.Context,
 	keys []string,
@@ -1021,9 +1021,9 @@ func (p *NotificationListenerProxy) OnNotificationsSeen(
 	return _err
 }
 
-// OnPanelRevealed calls onPanelRevealed on the remote Binder endpoint.
+// OnPanelRevealed invokes onPanelRevealed on the Binder endpoint without a service reply.
 //
-// Example: call OnPanelRevealed on the INotificationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NotificationListenerProxy) OnPanelRevealed(
 	ctx context.Context,
 	items int32,
@@ -1085,9 +1085,9 @@ func (p *NotificationListenerProxy) OnPanelRevealed(
 	return _err
 }
 
-// OnPanelHidden calls onPanelHidden on the remote Binder endpoint.
+// OnPanelHidden invokes onPanelHidden on the Binder endpoint without a service reply.
 //
-// Example: call OnPanelHidden on the INotificationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NotificationListenerProxy) OnPanelHidden(
 	ctx context.Context,
 ) (_err error) {
@@ -1145,9 +1145,9 @@ func (p *NotificationListenerProxy) OnPanelHidden(
 	return _err
 }
 
-// OnNotificationVisibilityChanged calls onNotificationVisibilityChanged on the remote Binder endpoint.
+// OnNotificationVisibilityChanged invokes onNotificationVisibilityChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnNotificationVisibilityChanged on the INotificationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NotificationListenerProxy) OnNotificationVisibilityChanged(
 	ctx context.Context,
 	key string,
@@ -1213,9 +1213,9 @@ func (p *NotificationListenerProxy) OnNotificationVisibilityChanged(
 	return _err
 }
 
-// OnNotificationExpansionChanged calls onNotificationExpansionChanged on the remote Binder endpoint.
+// OnNotificationExpansionChanged invokes onNotificationExpansionChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnNotificationExpansionChanged on the INotificationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NotificationListenerProxy) OnNotificationExpansionChanged(
 	ctx context.Context,
 	key string,
@@ -1285,9 +1285,9 @@ func (p *NotificationListenerProxy) OnNotificationExpansionChanged(
 	return _err
 }
 
-// OnNotificationDirectReply calls onNotificationDirectReply on the remote Binder endpoint.
+// OnNotificationDirectReply invokes onNotificationDirectReply on the Binder endpoint without a service reply.
 //
-// Example: call OnNotificationDirectReply on the INotificationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NotificationListenerProxy) OnNotificationDirectReply(
 	ctx context.Context,
 	key string,
@@ -1349,9 +1349,9 @@ func (p *NotificationListenerProxy) OnNotificationDirectReply(
 	return _err
 }
 
-// OnSuggestedReplySent calls onSuggestedReplySent on the remote Binder endpoint.
+// OnSuggestedReplySent invokes onSuggestedReplySent on the Binder endpoint without a service reply.
 //
-// Example: call OnSuggestedReplySent on the INotificationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NotificationListenerProxy) OnSuggestedReplySent(
 	ctx context.Context,
 	key string,
@@ -1421,9 +1421,9 @@ func (p *NotificationListenerProxy) OnSuggestedReplySent(
 	return _err
 }
 
-// OnActionClicked calls onActionClicked on the remote Binder endpoint.
+// OnActionClicked invokes onActionClicked on the Binder endpoint without a service reply.
 //
-// Example: call OnActionClicked on the INotificationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NotificationListenerProxy) OnActionClicked(
 	ctx context.Context,
 	key string,
@@ -1499,9 +1499,9 @@ func (p *NotificationListenerProxy) OnActionClicked(
 	return _err
 }
 
-// OnNotificationClicked calls onNotificationClicked on the remote Binder endpoint.
+// OnNotificationClicked invokes onNotificationClicked on the Binder endpoint without a service reply.
 //
-// Example: call OnNotificationClicked on the INotificationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NotificationListenerProxy) OnNotificationClicked(
 	ctx context.Context,
 	key string,
@@ -1563,9 +1563,9 @@ func (p *NotificationListenerProxy) OnNotificationClicked(
 	return _err
 }
 
-// OnAllowedAdjustmentsChanged calls onAllowedAdjustmentsChanged on the remote Binder endpoint.
+// OnAllowedAdjustmentsChanged invokes onAllowedAdjustmentsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnAllowedAdjustmentsChanged on the INotificationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NotificationListenerProxy) OnAllowedAdjustmentsChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -1623,9 +1623,9 @@ func (p *NotificationListenerProxy) OnAllowedAdjustmentsChanged(
 	return _err
 }
 
-// OnNotificationFeedbackReceived calls onNotificationFeedbackReceived on the remote Binder endpoint.
+// OnNotificationFeedbackReceived invokes onNotificationFeedbackReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnNotificationFeedbackReceived on the INotificationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NotificationListenerProxy) OnNotificationFeedbackReceived(
 	ctx context.Context,
 	key string,

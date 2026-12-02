@@ -40,9 +40,9 @@ func (p *AccessorProxy) AsBinder() binder.IBinder {
 
 var _ IAccessor = (*AccessorProxy)(nil)
 
-// Connect calls connect on the remote Binder endpoint.
+// Connect invokes connect on the Binder endpoint and processes its reply.
 //
-// Example: call Connect on the IAccessor service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AccessorProxy) Connect(
 	ctx context.Context,
 	observer IObserver,

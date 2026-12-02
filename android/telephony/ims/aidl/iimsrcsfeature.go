@@ -69,9 +69,9 @@ func (p *ImsRcsFeatureProxy) AsBinder() binder.IBinder {
 
 var _ IImsRcsFeature = (*ImsRcsFeatureProxy)(nil)
 
-// QueryCapabilityStatus calls queryCapabilityStatus on the remote Binder endpoint.
+// QueryCapabilityStatus invokes queryCapabilityStatus on the Binder endpoint and processes its reply.
 //
-// Example: call QueryCapabilityStatus on the IImsRcsFeature service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsRcsFeatureProxy) QueryCapabilityStatus(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -145,9 +145,9 @@ func (p *ImsRcsFeatureProxy) QueryCapabilityStatus(
 	return _result, nil
 }
 
-// GetFeatureState calls getFeatureState on the remote Binder endpoint.
+// GetFeatureState invokes getFeatureState on the Binder endpoint and processes its reply.
 //
-// Example: call GetFeatureState on the IImsRcsFeature service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsRcsFeatureProxy) GetFeatureState(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -221,9 +221,9 @@ func (p *ImsRcsFeatureProxy) GetFeatureState(
 	return _result, nil
 }
 
-// AddCapabilityCallback calls addCapabilityCallback on the remote Binder endpoint.
+// AddCapabilityCallback invokes addCapabilityCallback on the Binder endpoint without a service reply.
 //
-// Example: call AddCapabilityCallback on the IImsRcsFeature service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRcsFeatureProxy) AddCapabilityCallback(
 	ctx context.Context,
 	c IImsCapabilityCallback,
@@ -289,9 +289,9 @@ func (p *ImsRcsFeatureProxy) AddCapabilityCallback(
 	return _err
 }
 
-// RemoveCapabilityCallback calls removeCapabilityCallback on the remote Binder endpoint.
+// RemoveCapabilityCallback invokes removeCapabilityCallback on the Binder endpoint without a service reply.
 //
-// Example: call RemoveCapabilityCallback on the IImsRcsFeature service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRcsFeatureProxy) RemoveCapabilityCallback(
 	ctx context.Context,
 	c IImsCapabilityCallback,
@@ -357,9 +357,9 @@ func (p *ImsRcsFeatureProxy) RemoveCapabilityCallback(
 	return _err
 }
 
-// ChangeCapabilitiesConfiguration calls changeCapabilitiesConfiguration on the remote Binder endpoint.
+// ChangeCapabilitiesConfiguration invokes changeCapabilitiesConfiguration on the Binder endpoint without a service reply.
 //
-// Example: call ChangeCapabilitiesConfiguration on the IImsRcsFeature service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRcsFeatureProxy) ChangeCapabilitiesConfiguration(
 	ctx context.Context,
 	r feature.CapabilityChangeRequest,
@@ -435,9 +435,9 @@ func (p *ImsRcsFeatureProxy) ChangeCapabilitiesConfiguration(
 	return _err
 }
 
-// QueryCapabilityConfiguration calls queryCapabilityConfiguration on the remote Binder endpoint.
+// QueryCapabilityConfiguration invokes queryCapabilityConfiguration on the Binder endpoint without a service reply.
 //
-// Example: call QueryCapabilityConfiguration on the IImsRcsFeature service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRcsFeatureProxy) QueryCapabilityConfiguration(
 	ctx context.Context,
 	capability int32,
@@ -511,9 +511,9 @@ func (p *ImsRcsFeatureProxy) QueryCapabilityConfiguration(
 	return _err
 }
 
-// SetCapabilityExchangeEventListener calls setCapabilityExchangeEventListener on the remote Binder endpoint.
+// SetCapabilityExchangeEventListener invokes setCapabilityExchangeEventListener on the Binder endpoint without a service reply.
 //
-// Example: call SetCapabilityExchangeEventListener on the IImsRcsFeature service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRcsFeatureProxy) SetCapabilityExchangeEventListener(
 	ctx context.Context,
 	listener ICapabilityExchangeEventListener,
@@ -579,9 +579,9 @@ func (p *ImsRcsFeatureProxy) SetCapabilityExchangeEventListener(
 	return _err
 }
 
-// PublishCapabilities calls publishCapabilities on the remote Binder endpoint.
+// PublishCapabilities invokes publishCapabilities on the Binder endpoint without a service reply.
 //
-// Example: call PublishCapabilities on the IImsRcsFeature service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRcsFeatureProxy) PublishCapabilities(
 	ctx context.Context,
 	pidfXml string,
@@ -651,9 +651,9 @@ func (p *ImsRcsFeatureProxy) PublishCapabilities(
 	return _err
 }
 
-// SubscribeForCapabilities calls subscribeForCapabilities on the remote Binder endpoint.
+// SubscribeForCapabilities invokes subscribeForCapabilities on the Binder endpoint without a service reply.
 //
-// Example: call SubscribeForCapabilities on the IImsRcsFeature service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRcsFeatureProxy) SubscribeForCapabilities(
 	ctx context.Context,
 	uris []types.Uri,
@@ -743,9 +743,9 @@ func (p *ImsRcsFeatureProxy) SubscribeForCapabilities(
 	return _err
 }
 
-// SendOptionsCapabilityRequest calls sendOptionsCapabilityRequest on the remote Binder endpoint.
+// SendOptionsCapabilityRequest invokes sendOptionsCapabilityRequest on the Binder endpoint without a service reply.
 //
-// Example: call SendOptionsCapabilityRequest on the IImsRcsFeature service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRcsFeatureProxy) SendOptionsCapabilityRequest(
 	ctx context.Context,
 	contactUri types.Uri,

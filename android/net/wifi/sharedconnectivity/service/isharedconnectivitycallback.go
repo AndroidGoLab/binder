@@ -56,9 +56,9 @@ func (p *SharedConnectivityCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISharedConnectivityCallback = (*SharedConnectivityCallbackProxy)(nil)
 
-// OnHotspotNetworksUpdated calls onHotspotNetworksUpdated on the remote Binder endpoint.
+// OnHotspotNetworksUpdated invokes onHotspotNetworksUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnHotspotNetworksUpdated on the ISharedConnectivityCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SharedConnectivityCallbackProxy) OnHotspotNetworksUpdated(
 	ctx context.Context,
 	networks []app.HotspotNetwork,
@@ -131,9 +131,9 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworksUpdated(
 	return _err
 }
 
-// OnHotspotNetworkConnectionStatusChanged calls onHotspotNetworkConnectionStatusChanged on the remote Binder endpoint.
+// OnHotspotNetworkConnectionStatusChanged invokes onHotspotNetworkConnectionStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnHotspotNetworkConnectionStatusChanged on the ISharedConnectivityCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SharedConnectivityCallbackProxy) OnHotspotNetworkConnectionStatusChanged(
 	ctx context.Context,
 	status *app.HotspotNetworkConnectionStatus,
@@ -198,9 +198,9 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworkConnectionStatusChange
 	return _err
 }
 
-// OnKnownNetworksUpdated calls onKnownNetworksUpdated on the remote Binder endpoint.
+// OnKnownNetworksUpdated invokes onKnownNetworksUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnKnownNetworksUpdated on the ISharedConnectivityCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SharedConnectivityCallbackProxy) OnKnownNetworksUpdated(
 	ctx context.Context,
 	networks []app.KnownNetwork,
@@ -273,9 +273,9 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworksUpdated(
 	return _err
 }
 
-// OnKnownNetworkConnectionStatusChanged calls onKnownNetworkConnectionStatusChanged on the remote Binder endpoint.
+// OnKnownNetworkConnectionStatusChanged invokes onKnownNetworkConnectionStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnKnownNetworkConnectionStatusChanged on the ISharedConnectivityCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SharedConnectivityCallbackProxy) OnKnownNetworkConnectionStatusChanged(
 	ctx context.Context,
 	status *app.KnownNetworkConnectionStatus,
@@ -340,9 +340,9 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworkConnectionStatusChanged(
 	return _err
 }
 
-// OnSharedConnectivitySettingsChanged calls onSharedConnectivitySettingsChanged on the remote Binder endpoint.
+// OnSharedConnectivitySettingsChanged invokes onSharedConnectivitySettingsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSharedConnectivitySettingsChanged on the ISharedConnectivityCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SharedConnectivityCallbackProxy) OnSharedConnectivitySettingsChanged(
 	ctx context.Context,
 	state *app.SharedConnectivitySettingsState,
@@ -407,9 +407,9 @@ func (p *SharedConnectivityCallbackProxy) OnSharedConnectivitySettingsChanged(
 	return _err
 }
 
-// OnServiceConnected calls onServiceConnected on the remote Binder endpoint.
+// OnServiceConnected invokes onServiceConnected on the Binder endpoint without a service reply.
 //
-// Example: call OnServiceConnected on the ISharedConnectivityCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SharedConnectivityCallbackProxy) OnServiceConnected(
 	ctx context.Context,
 ) (_err error) {

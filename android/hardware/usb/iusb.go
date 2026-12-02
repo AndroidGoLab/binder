@@ -61,9 +61,9 @@ func (p *UsbProxy) AsBinder() binder.IBinder {
 
 var _ IUsb = (*UsbProxy)(nil)
 
-// EnableContaminantPresenceDetection calls enableContaminantPresenceDetection on the remote Binder endpoint.
+// EnableContaminantPresenceDetection invokes enableContaminantPresenceDetection on the Binder endpoint without a service reply.
 //
-// Example: call EnableContaminantPresenceDetection on the IUsb service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbProxy) EnableContaminantPresenceDetection(
 	ctx context.Context,
 	portName string,
@@ -133,9 +133,9 @@ func (p *UsbProxy) EnableContaminantPresenceDetection(
 	return _err
 }
 
-// EnableUsbData calls enableUsbData on the remote Binder endpoint.
+// EnableUsbData invokes enableUsbData on the Binder endpoint without a service reply.
 //
-// Example: call EnableUsbData on the IUsb service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbProxy) EnableUsbData(
 	ctx context.Context,
 	portName string,
@@ -205,9 +205,9 @@ func (p *UsbProxy) EnableUsbData(
 	return _err
 }
 
-// EnableUsbDataWhileDocked calls enableUsbDataWhileDocked on the remote Binder endpoint.
+// EnableUsbDataWhileDocked invokes enableUsbDataWhileDocked on the Binder endpoint without a service reply.
 //
-// Example: call EnableUsbDataWhileDocked on the IUsb service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbProxy) EnableUsbDataWhileDocked(
 	ctx context.Context,
 	portName string,
@@ -273,9 +273,9 @@ func (p *UsbProxy) EnableUsbDataWhileDocked(
 	return _err
 }
 
-// QueryPortStatus calls queryPortStatus on the remote Binder endpoint.
+// QueryPortStatus invokes queryPortStatus on the Binder endpoint without a service reply.
 //
-// Example: call QueryPortStatus on the IUsb service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbProxy) QueryPortStatus(
 	ctx context.Context,
 	transactionId int64,
@@ -337,9 +337,9 @@ func (p *UsbProxy) QueryPortStatus(
 	return _err
 }
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint without a service reply.
 //
-// Example: call SetCallback on the IUsb service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbProxy) SetCallback(
 	ctx context.Context,
 	callback IUsbCallback,
@@ -405,9 +405,9 @@ func (p *UsbProxy) SetCallback(
 	return _err
 }
 
-// SwitchRole calls switchRole on the remote Binder endpoint.
+// SwitchRole invokes switchRole on the Binder endpoint without a service reply.
 //
-// Example: call SwitchRole on the IUsb service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbProxy) SwitchRole(
 	ctx context.Context,
 	portName string,
@@ -483,9 +483,9 @@ func (p *UsbProxy) SwitchRole(
 	return _err
 }
 
-// LimitPowerTransfer calls limitPowerTransfer on the remote Binder endpoint.
+// LimitPowerTransfer invokes limitPowerTransfer on the Binder endpoint without a service reply.
 //
-// Example: call LimitPowerTransfer on the IUsb service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbProxy) LimitPowerTransfer(
 	ctx context.Context,
 	portName string,
@@ -555,9 +555,9 @@ func (p *UsbProxy) LimitPowerTransfer(
 	return _err
 }
 
-// ResetUsbPort calls resetUsbPort on the remote Binder endpoint.
+// ResetUsbPort invokes resetUsbPort on the Binder endpoint without a service reply.
 //
-// Example: call ResetUsbPort on the IUsb service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbProxy) ResetUsbPort(
 	ctx context.Context,
 	portName string,

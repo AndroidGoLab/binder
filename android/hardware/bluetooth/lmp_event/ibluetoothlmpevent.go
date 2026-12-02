@@ -43,9 +43,9 @@ func (p *BluetoothLmpEventProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothLmpEvent = (*BluetoothLmpEventProxy)(nil)
 
-// RegisterForLmpEvents calls registerForLmpEvents on the remote Binder endpoint.
+// RegisterForLmpEvents invokes registerForLmpEvents on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterForLmpEvents on the IBluetoothLmpEvent service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothLmpEventProxy) RegisterForLmpEvents(
 	ctx context.Context,
 	callback IBluetoothLmpEventCallback,
@@ -160,9 +160,9 @@ func (p *BluetoothLmpEventProxy) RegisterForLmpEvents(
 	return nil
 }
 
-// UnregisterLmpEvents calls unregisterLmpEvents on the remote Binder endpoint.
+// UnregisterLmpEvents invokes unregisterLmpEvents on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterLmpEvents on the IBluetoothLmpEvent service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothLmpEventProxy) UnregisterLmpEvents(
 	ctx context.Context,
 	addressType AddressType,

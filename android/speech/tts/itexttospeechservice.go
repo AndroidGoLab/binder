@@ -84,9 +84,9 @@ func (p *TextToSpeechServiceProxy) AsBinder() binder.IBinder {
 
 var _ ITextToSpeechService = (*TextToSpeechServiceProxy)(nil)
 
-// Speak calls speak on the remote Binder endpoint.
+// Speak invokes speak on the Binder endpoint and processes its reply.
 //
-// Example: call Speak on the ITextToSpeechService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TextToSpeechServiceProxy) Speak(
 	ctx context.Context,
 	callingInstance binder.IBinder,
@@ -198,9 +198,9 @@ func (p *TextToSpeechServiceProxy) Speak(
 	return _result, nil
 }
 
-// SynthesizeToFileDescriptor calls synthesizeToFileDescriptor on the remote Binder endpoint.
+// SynthesizeToFileDescriptor invokes synthesizeToFileDescriptor on the Binder endpoint and processes its reply.
 //
-// Example: call SynthesizeToFileDescriptor on the ITextToSpeechService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TextToSpeechServiceProxy) SynthesizeToFileDescriptor(
 	ctx context.Context,
 	callingInstance binder.IBinder,
@@ -312,9 +312,9 @@ func (p *TextToSpeechServiceProxy) SynthesizeToFileDescriptor(
 	return _result, nil
 }
 
-// PlayAudio calls playAudio on the remote Binder endpoint.
+// PlayAudio invokes playAudio on the Binder endpoint and processes its reply.
 //
-// Example: call PlayAudio on the ITextToSpeechService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TextToSpeechServiceProxy) PlayAudio(
 	ctx context.Context,
 	callingInstance binder.IBinder,
@@ -432,9 +432,9 @@ func (p *TextToSpeechServiceProxy) PlayAudio(
 	return _result, nil
 }
 
-// PlaySilence calls playSilence on the remote Binder endpoint.
+// PlaySilence invokes playSilence on the Binder endpoint and processes its reply.
 //
-// Example: call PlaySilence on the ITextToSpeechService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TextToSpeechServiceProxy) PlaySilence(
 	ctx context.Context,
 	callingInstance binder.IBinder,
@@ -536,9 +536,9 @@ func (p *TextToSpeechServiceProxy) PlaySilence(
 	return _result, nil
 }
 
-// IsSpeaking calls isSpeaking on the remote Binder endpoint.
+// IsSpeaking invokes isSpeaking on the Binder endpoint and processes its reply.
 //
-// Example: call IsSpeaking on the ITextToSpeechService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TextToSpeechServiceProxy) IsSpeaking(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -612,9 +612,9 @@ func (p *TextToSpeechServiceProxy) IsSpeaking(
 	return _result, nil
 }
 
-// Stop calls stop on the remote Binder endpoint.
+// Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: call Stop on the ITextToSpeechService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TextToSpeechServiceProxy) Stop(
 	ctx context.Context,
 	callingInstance binder.IBinder,
@@ -704,9 +704,9 @@ func (p *TextToSpeechServiceProxy) Stop(
 	return _result, nil
 }
 
-// GetLanguage calls getLanguage on the remote Binder endpoint.
+// GetLanguage invokes getLanguage on the Binder endpoint and processes its reply.
 //
-// Example: call GetLanguage on the ITextToSpeechService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TextToSpeechServiceProxy) GetLanguage(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -793,9 +793,9 @@ func (p *TextToSpeechServiceProxy) GetLanguage(
 	return _result, nil
 }
 
-// GetClientDefaultLanguage calls getClientDefaultLanguage on the remote Binder endpoint.
+// GetClientDefaultLanguage invokes getClientDefaultLanguage on the Binder endpoint and processes its reply.
 //
-// Example: call GetClientDefaultLanguage on the ITextToSpeechService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TextToSpeechServiceProxy) GetClientDefaultLanguage(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -882,9 +882,9 @@ func (p *TextToSpeechServiceProxy) GetClientDefaultLanguage(
 	return _result, nil
 }
 
-// IsLanguageAvailable calls isLanguageAvailable on the remote Binder endpoint.
+// IsLanguageAvailable invokes isLanguageAvailable on the Binder endpoint and processes its reply.
 //
-// Example: call IsLanguageAvailable on the ITextToSpeechService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TextToSpeechServiceProxy) IsLanguageAvailable(
 	ctx context.Context,
 	lang string,
@@ -970,9 +970,9 @@ func (p *TextToSpeechServiceProxy) IsLanguageAvailable(
 	return _result, nil
 }
 
-// GetFeaturesForLanguage calls getFeaturesForLanguage on the remote Binder endpoint.
+// GetFeaturesForLanguage invokes getFeaturesForLanguage on the Binder endpoint and processes its reply.
 //
-// Example: call GetFeaturesForLanguage on the ITextToSpeechService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TextToSpeechServiceProxy) GetFeaturesForLanguage(
 	ctx context.Context,
 	lang string,
@@ -1071,9 +1071,9 @@ func (p *TextToSpeechServiceProxy) GetFeaturesForLanguage(
 	return _result, nil
 }
 
-// LoadLanguage calls loadLanguage on the remote Binder endpoint.
+// LoadLanguage invokes loadLanguage on the Binder endpoint and processes its reply.
 //
-// Example: call LoadLanguage on the ITextToSpeechService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TextToSpeechServiceProxy) LoadLanguage(
 	ctx context.Context,
 	caller binder.IBinder,
@@ -1175,9 +1175,9 @@ func (p *TextToSpeechServiceProxy) LoadLanguage(
 	return _result, nil
 }
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetCallback on the ITextToSpeechService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TextToSpeechServiceProxy) SetCallback(
 	ctx context.Context,
 	caller binder.IBinder,
@@ -1270,9 +1270,9 @@ func (p *TextToSpeechServiceProxy) SetCallback(
 	return nil
 }
 
-// GetVoices calls getVoices on the remote Binder endpoint.
+// GetVoices invokes getVoices on the Binder endpoint and processes its reply.
 //
-// Example: call GetVoices on the ITextToSpeechService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TextToSpeechServiceProxy) GetVoices(
 	ctx context.Context,
 ) (_result []Voice, _err error) {
@@ -1364,9 +1364,9 @@ func (p *TextToSpeechServiceProxy) GetVoices(
 	return _result, nil
 }
 
-// LoadVoice calls loadVoice on the remote Binder endpoint.
+// LoadVoice invokes loadVoice on the Binder endpoint and processes its reply.
 //
-// Example: call LoadVoice on the ITextToSpeechService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TextToSpeechServiceProxy) LoadVoice(
 	ctx context.Context,
 	caller binder.IBinder,
@@ -1460,9 +1460,9 @@ func (p *TextToSpeechServiceProxy) LoadVoice(
 	return _result, nil
 }
 
-// GetDefaultVoiceNameFor calls getDefaultVoiceNameFor on the remote Binder endpoint.
+// GetDefaultVoiceNameFor invokes getDefaultVoiceNameFor on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultVoiceNameFor on the ITextToSpeechService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TextToSpeechServiceProxy) GetDefaultVoiceNameFor(
 	ctx context.Context,
 	lang string,

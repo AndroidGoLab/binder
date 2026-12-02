@@ -53,9 +53,9 @@ func (p *PeriodicAdvertisingCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IPeriodicAdvertisingCallback = (*PeriodicAdvertisingCallbackProxy)(nil)
 
-// OnSyncEstablished calls onSyncEstablished on the remote Binder endpoint.
+// OnSyncEstablished invokes onSyncEstablished on the Binder endpoint without a service reply.
 //
-// Example: call OnSyncEstablished on the IPeriodicAdvertisingCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PeriodicAdvertisingCallbackProxy) OnSyncEstablished(
 	ctx context.Context,
 	syncHandle int32,
@@ -143,9 +143,9 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncEstablished(
 	return _err
 }
 
-// OnPeriodicAdvertisingReport calls onPeriodicAdvertisingReport on the remote Binder endpoint.
+// OnPeriodicAdvertisingReport invokes onPeriodicAdvertisingReport on the Binder endpoint without a service reply.
 //
-// Example: call OnPeriodicAdvertisingReport on the IPeriodicAdvertisingCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PeriodicAdvertisingCallbackProxy) OnPeriodicAdvertisingReport(
 	ctx context.Context,
 	report PeriodicAdvertisingReport,
@@ -213,9 +213,9 @@ func (p *PeriodicAdvertisingCallbackProxy) OnPeriodicAdvertisingReport(
 	return _err
 }
 
-// OnSyncLost calls onSyncLost on the remote Binder endpoint.
+// OnSyncLost invokes onSyncLost on the Binder endpoint without a service reply.
 //
-// Example: call OnSyncLost on the IPeriodicAdvertisingCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PeriodicAdvertisingCallbackProxy) OnSyncLost(
 	ctx context.Context,
 	syncHandle int32,
@@ -277,9 +277,9 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncLost(
 	return _err
 }
 
-// OnSyncTransferred calls onSyncTransferred on the remote Binder endpoint.
+// OnSyncTransferred invokes onSyncTransferred on the Binder endpoint without a service reply.
 //
-// Example: call OnSyncTransferred on the IPeriodicAdvertisingCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PeriodicAdvertisingCallbackProxy) OnSyncTransferred(
 	ctx context.Context,
 	device types.BluetoothDevice,
@@ -351,9 +351,9 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncTransferred(
 	return _err
 }
 
-// OnBigInfoAdvertisingReport calls onBigInfoAdvertisingReport on the remote Binder endpoint.
+// OnBigInfoAdvertisingReport invokes onBigInfoAdvertisingReport on the Binder endpoint without a service reply.
 //
-// Example: call OnBigInfoAdvertisingReport on the IPeriodicAdvertisingCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PeriodicAdvertisingCallbackProxy) OnBigInfoAdvertisingReport(
 	ctx context.Context,
 	syncHandle int32,

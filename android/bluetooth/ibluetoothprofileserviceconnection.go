@@ -44,9 +44,9 @@ func (p *BluetoothProfileServiceConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothProfileServiceConnection = (*BluetoothProfileServiceConnectionProxy)(nil)
 
-// OnServiceConnected calls onServiceConnected on the remote Binder endpoint.
+// OnServiceConnected invokes onServiceConnected on the Binder endpoint without a service reply.
 //
-// Example: call OnServiceConnected on the IBluetoothProfileServiceConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothProfileServiceConnectionProxy) OnServiceConnected(
 	ctx context.Context,
 	comp content.ComponentName,
@@ -122,9 +122,9 @@ func (p *BluetoothProfileServiceConnectionProxy) OnServiceConnected(
 	return _err
 }
 
-// OnServiceDisconnected calls onServiceDisconnected on the remote Binder endpoint.
+// OnServiceDisconnected invokes onServiceDisconnected on the Binder endpoint without a service reply.
 //
-// Example: call OnServiceDisconnected on the IBluetoothProfileServiceConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothProfileServiceConnectionProxy) OnServiceDisconnected(
 	ctx context.Context,
 	comp content.ComponentName,

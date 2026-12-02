@@ -58,9 +58,9 @@ func (p *BpcTestAppCmdServiceProxy) AsBinder() binder.IBinder {
 
 var _ IBpcTestAppCmdService = (*BpcTestAppCmdServiceProxy)(nil)
 
-// CreateSystemBinders calls createSystemBinders on the remote Binder endpoint.
+// CreateSystemBinders invokes createSystemBinders on the Binder endpoint and processes its reply.
 //
-// Example: call CreateSystemBinders on the IBpcTestAppCmdService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BpcTestAppCmdServiceProxy) CreateSystemBinders(
 	ctx context.Context,
 	count int32,
@@ -133,9 +133,9 @@ func (p *BpcTestAppCmdServiceProxy) CreateSystemBinders(
 	return nil
 }
 
-// ReleaseSystemBinders calls releaseSystemBinders on the remote Binder endpoint.
+// ReleaseSystemBinders invokes releaseSystemBinders on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseSystemBinders on the IBpcTestAppCmdService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BpcTestAppCmdServiceProxy) ReleaseSystemBinders(
 	ctx context.Context,
 	count int32,
@@ -208,9 +208,9 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseSystemBinders(
 	return nil
 }
 
-// CreateTestBinders calls createTestBinders on the remote Binder endpoint.
+// CreateTestBinders invokes createTestBinders on the Binder endpoint and processes its reply.
 //
-// Example: call CreateTestBinders on the IBpcTestAppCmdService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BpcTestAppCmdServiceProxy) CreateTestBinders(
 	ctx context.Context,
 	count int32,
@@ -283,9 +283,9 @@ func (p *BpcTestAppCmdServiceProxy) CreateTestBinders(
 	return nil
 }
 
-// ReleaseTestBinders calls releaseTestBinders on the remote Binder endpoint.
+// ReleaseTestBinders invokes releaseTestBinders on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseTestBinders on the IBpcTestAppCmdService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BpcTestAppCmdServiceProxy) ReleaseTestBinders(
 	ctx context.Context,
 	count int32,
@@ -358,9 +358,9 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseTestBinders(
 	return nil
 }
 
-// ReleaseAllBinders calls releaseAllBinders on the remote Binder endpoint.
+// ReleaseAllBinders invokes releaseAllBinders on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseAllBinders on the IBpcTestAppCmdService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BpcTestAppCmdServiceProxy) ReleaseAllBinders(
 	ctx context.Context,
 ) (_err error) {
@@ -429,9 +429,9 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseAllBinders(
 	return nil
 }
 
-// BindToTestService calls bindToTestService on the remote Binder endpoint.
+// BindToTestService invokes bindToTestService on the Binder endpoint and processes its reply.
 //
-// Example: call BindToTestService on the IBpcTestAppCmdService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BpcTestAppCmdServiceProxy) BindToTestService(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -505,9 +505,9 @@ func (p *BpcTestAppCmdServiceProxy) BindToTestService(
 	return _result, nil
 }
 
-// UnbindFromTestService calls unbindFromTestService on the remote Binder endpoint.
+// UnbindFromTestService invokes unbindFromTestService on the Binder endpoint and processes its reply.
 //
-// Example: call UnbindFromTestService on the IBpcTestAppCmdService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BpcTestAppCmdServiceProxy) UnbindFromTestService(
 	ctx context.Context,
 ) (_err error) {

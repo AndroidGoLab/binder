@@ -77,9 +77,9 @@ func (p *BlobStoreManagerProxy) AsBinder() binder.IBinder {
 
 var _ IBlobStoreManager = (*BlobStoreManagerProxy)(nil)
 
-// CreateSession calls createSession on the remote Binder endpoint.
+// CreateSession invokes createSession on the Binder endpoint and processes its reply.
 //
-// Example: call CreateSession on the IBlobStoreManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BlobStoreManagerProxy) CreateSession(
 	ctx context.Context,
 	handle BlobHandle,
@@ -167,9 +167,9 @@ func (p *BlobStoreManagerProxy) CreateSession(
 	return _result, nil
 }
 
-// OpenSession calls openSession on the remote Binder endpoint.
+// OpenSession invokes openSession on the Binder endpoint and processes its reply.
 //
-// Example: call OpenSession on the IBlobStoreManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BlobStoreManagerProxy) OpenSession(
 	ctx context.Context,
 	sessionId int64,
@@ -262,9 +262,9 @@ func (p *BlobStoreManagerProxy) OpenSession(
 	return _result, nil
 }
 
-// OpenBlob calls openBlob on the remote Binder endpoint.
+// OpenBlob invokes openBlob on the Binder endpoint and processes its reply.
 //
-// Example: call OpenBlob on the IBlobStoreManager service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *BlobStoreManagerProxy) OpenBlob(
 	ctx context.Context,
 	handle BlobHandle,
@@ -352,9 +352,9 @@ func (p *BlobStoreManagerProxy) OpenBlob(
 	return _result, nil
 }
 
-// AbandonSession calls abandonSession on the remote Binder endpoint.
+// AbandonSession invokes abandonSession on the Binder endpoint and processes its reply.
 //
-// Example: call AbandonSession on the IBlobStoreManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BlobStoreManagerProxy) AbandonSession(
 	ctx context.Context,
 	sessionId int64,
@@ -431,9 +431,9 @@ func (p *BlobStoreManagerProxy) AbandonSession(
 	return nil
 }
 
-// AcquireLease calls acquireLease on the remote Binder endpoint.
+// AcquireLease invokes acquireLease on the Binder endpoint and processes its reply.
 //
-// Example: call AcquireLease on the IBlobStoreManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BlobStoreManagerProxy) AcquireLease(
 	ctx context.Context,
 	handle BlobHandle,
@@ -536,9 +536,9 @@ func (p *BlobStoreManagerProxy) AcquireLease(
 	return nil
 }
 
-// ReleaseLease calls releaseLease on the remote Binder endpoint.
+// ReleaseLease invokes releaseLease on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseLease on the IBlobStoreManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BlobStoreManagerProxy) ReleaseLease(
 	ctx context.Context,
 	handle BlobHandle,
@@ -621,9 +621,9 @@ func (p *BlobStoreManagerProxy) ReleaseLease(
 	return nil
 }
 
-// ReleaseAllLeases calls releaseAllLeases on the remote Binder endpoint.
+// ReleaseAllLeases invokes releaseAllLeases on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseAllLeases on the IBlobStoreManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BlobStoreManagerProxy) ReleaseAllLeases(
 	ctx context.Context,
 	packageName string,
@@ -696,9 +696,9 @@ func (p *BlobStoreManagerProxy) ReleaseAllLeases(
 	return nil
 }
 
-// GetRemainingLeaseQuotaBytes calls getRemainingLeaseQuotaBytes on the remote Binder endpoint.
+// GetRemainingLeaseQuotaBytes invokes getRemainingLeaseQuotaBytes on the Binder endpoint and processes its reply.
 //
-// Example: call GetRemainingLeaseQuotaBytes on the IBlobStoreManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BlobStoreManagerProxy) GetRemainingLeaseQuotaBytes(
 	ctx context.Context,
 	packageName string,
@@ -776,9 +776,9 @@ func (p *BlobStoreManagerProxy) GetRemainingLeaseQuotaBytes(
 	return _result, nil
 }
 
-// WaitForIdle calls waitForIdle on the remote Binder endpoint.
+// WaitForIdle invokes waitForIdle on the Binder endpoint and processes its reply.
 //
-// Example: call WaitForIdle on the IBlobStoreManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BlobStoreManagerProxy) WaitForIdle(
 	ctx context.Context,
 	callback os.RemoteCallback,
@@ -865,9 +865,9 @@ func (p *BlobStoreManagerProxy) WaitForIdle(
 	return nil
 }
 
-// QueryBlobsForUser calls queryBlobsForUser on the remote Binder endpoint.
+// QueryBlobsForUser invokes queryBlobsForUser on the Binder endpoint and processes its reply.
 //
-// Example: call QueryBlobsForUser on the IBlobStoreManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BlobStoreManagerProxy) QueryBlobsForUser(
 	ctx context.Context,
 ) (_result []BlobInfo, _err error) {
@@ -963,9 +963,9 @@ func (p *BlobStoreManagerProxy) QueryBlobsForUser(
 	return _result, nil
 }
 
-// DeleteBlob calls deleteBlob on the remote Binder endpoint.
+// DeleteBlob invokes deleteBlob on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteBlob on the IBlobStoreManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BlobStoreManagerProxy) DeleteBlob(
 	ctx context.Context,
 	blobId int64,
@@ -1038,9 +1038,9 @@ func (p *BlobStoreManagerProxy) DeleteBlob(
 	return nil
 }
 
-// GetLeasedBlobs calls getLeasedBlobs on the remote Binder endpoint.
+// GetLeasedBlobs invokes getLeasedBlobs on the Binder endpoint and processes its reply.
 //
-// Example: call GetLeasedBlobs on the IBlobStoreManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BlobStoreManagerProxy) GetLeasedBlobs(
 	ctx context.Context,
 	packageName string,
@@ -1136,9 +1136,9 @@ func (p *BlobStoreManagerProxy) GetLeasedBlobs(
 	return _result, nil
 }
 
-// GetLeaseInfo calls getLeaseInfo on the remote Binder endpoint.
+// GetLeaseInfo invokes getLeaseInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetLeaseInfo on the IBlobStoreManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BlobStoreManagerProxy) GetLeaseInfo(
 	ctx context.Context,
 	blobHandle BlobHandle,

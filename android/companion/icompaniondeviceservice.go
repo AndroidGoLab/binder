@@ -46,9 +46,9 @@ func (p *CompanionDeviceServiceProxy) AsBinder() binder.IBinder {
 
 var _ ICompanionDeviceService = (*CompanionDeviceServiceProxy)(nil)
 
-// OnDeviceAppeared calls onDeviceAppeared on the remote Binder endpoint.
+// OnDeviceAppeared invokes onDeviceAppeared on the Binder endpoint without a service reply.
 //
-// Example: call OnDeviceAppeared on the ICompanionDeviceService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CompanionDeviceServiceProxy) OnDeviceAppeared(
 	ctx context.Context,
 	associationInfo AssociationInfo,
@@ -116,9 +116,9 @@ func (p *CompanionDeviceServiceProxy) OnDeviceAppeared(
 	return _err
 }
 
-// OnDeviceDisappeared calls onDeviceDisappeared on the remote Binder endpoint.
+// OnDeviceDisappeared invokes onDeviceDisappeared on the Binder endpoint without a service reply.
 //
-// Example: call OnDeviceDisappeared on the ICompanionDeviceService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CompanionDeviceServiceProxy) OnDeviceDisappeared(
 	ctx context.Context,
 	associationInfo AssociationInfo,
@@ -186,9 +186,9 @@ func (p *CompanionDeviceServiceProxy) OnDeviceDisappeared(
 	return _err
 }
 
-// OnDevicePresenceEvent calls onDevicePresenceEvent on the remote Binder endpoint.
+// OnDevicePresenceEvent invokes onDevicePresenceEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnDevicePresenceEvent on the ICompanionDeviceService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CompanionDeviceServiceProxy) OnDevicePresenceEvent(
 	ctx context.Context,
 	event DevicePresenceEvent,

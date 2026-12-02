@@ -44,9 +44,9 @@ func (p *RadioConfigIndicationProxy) AsBinder() binder.IBinder {
 
 var _ IRadioConfigIndication = (*RadioConfigIndicationProxy)(nil)
 
-// SimSlotsStatusChanged calls simSlotsStatusChanged on the remote Binder endpoint.
+// SimSlotsStatusChanged invokes simSlotsStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call SimSlotsStatusChanged on the IRadioConfigIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioConfigIndicationProxy) SimSlotsStatusChanged(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -128,9 +128,9 @@ func (p *RadioConfigIndicationProxy) SimSlotsStatusChanged(
 	return _err
 }
 
-// OnSimultaneousCallingSupportChanged calls onSimultaneousCallingSupportChanged on the remote Binder endpoint.
+// OnSimultaneousCallingSupportChanged invokes onSimultaneousCallingSupportChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSimultaneousCallingSupportChanged on the IRadioConfigIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioConfigIndicationProxy) OnSimultaneousCallingSupportChanged(
 	ctx context.Context,
 	enabledLogicalSlots []int32,

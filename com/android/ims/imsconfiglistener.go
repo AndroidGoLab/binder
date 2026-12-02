@@ -49,9 +49,9 @@ func (p *msConfigListenerProxy) AsBinder() binder.IBinder {
 
 var _ ImsConfigListener = (*msConfigListenerProxy)(nil)
 
-// OnGetFeatureResponse calls onGetFeatureResponse on the remote Binder endpoint.
+// OnGetFeatureResponse invokes onGetFeatureResponse on the Binder endpoint without a service reply.
 //
-// Example: call OnGetFeatureResponse on the ImsConfigListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *msConfigListenerProxy) OnGetFeatureResponse(
 	ctx context.Context,
 	feature int32,
@@ -125,9 +125,9 @@ func (p *msConfigListenerProxy) OnGetFeatureResponse(
 	return _err
 }
 
-// OnSetFeatureResponse calls onSetFeatureResponse on the remote Binder endpoint.
+// OnSetFeatureResponse invokes onSetFeatureResponse on the Binder endpoint without a service reply.
 //
-// Example: call OnSetFeatureResponse on the ImsConfigListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *msConfigListenerProxy) OnSetFeatureResponse(
 	ctx context.Context,
 	feature int32,
@@ -201,9 +201,9 @@ func (p *msConfigListenerProxy) OnSetFeatureResponse(
 	return _err
 }
 
-// OnGetVideoQuality calls onGetVideoQuality on the remote Binder endpoint.
+// OnGetVideoQuality invokes onGetVideoQuality on the Binder endpoint without a service reply.
 //
-// Example: call OnGetVideoQuality on the ImsConfigListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *msConfigListenerProxy) OnGetVideoQuality(
 	ctx context.Context,
 	status int32,
@@ -269,9 +269,9 @@ func (p *msConfigListenerProxy) OnGetVideoQuality(
 	return _err
 }
 
-// OnSetVideoQuality calls onSetVideoQuality on the remote Binder endpoint.
+// OnSetVideoQuality invokes onSetVideoQuality on the Binder endpoint without a service reply.
 //
-// Example: call OnSetVideoQuality on the ImsConfigListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *msConfigListenerProxy) OnSetVideoQuality(
 	ctx context.Context,
 	status int32,

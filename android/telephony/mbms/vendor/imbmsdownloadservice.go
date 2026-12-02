@@ -80,9 +80,9 @@ func (p *MbmsDownloadServiceProxy) AsBinder() binder.IBinder {
 
 var _ IMbmsDownloadService = (*MbmsDownloadServiceProxy)(nil)
 
-// Initialize calls initialize on the remote Binder endpoint.
+// Initialize invokes initialize on the Binder endpoint and processes its reply.
 //
-// Example: call Initialize on the IMbmsDownloadService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MbmsDownloadServiceProxy) Initialize(
 	ctx context.Context,
 	subId int32,
@@ -176,9 +176,9 @@ func (p *MbmsDownloadServiceProxy) Initialize(
 	return _result, nil
 }
 
-// RequestUpdateFileServices calls requestUpdateFileServices on the remote Binder endpoint.
+// RequestUpdateFileServices invokes requestUpdateFileServices on the Binder endpoint and processes its reply.
 //
-// Example: call RequestUpdateFileServices on the IMbmsDownloadService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MbmsDownloadServiceProxy) RequestUpdateFileServices(
 	ctx context.Context,
 	subId int32,
@@ -274,9 +274,9 @@ func (p *MbmsDownloadServiceProxy) RequestUpdateFileServices(
 	return _result, nil
 }
 
-// SetTempFileRootDirectory calls setTempFileRootDirectory on the remote Binder endpoint.
+// SetTempFileRootDirectory invokes setTempFileRootDirectory on the Binder endpoint and processes its reply.
 //
-// Example: call SetTempFileRootDirectory on the IMbmsDownloadService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MbmsDownloadServiceProxy) SetTempFileRootDirectory(
 	ctx context.Context,
 	subId int32,
@@ -358,9 +358,9 @@ func (p *MbmsDownloadServiceProxy) SetTempFileRootDirectory(
 	return _result, nil
 }
 
-// AddServiceAnnouncement calls addServiceAnnouncement on the remote Binder endpoint.
+// AddServiceAnnouncement invokes addServiceAnnouncement on the Binder endpoint and processes its reply.
 //
-// Example: call AddServiceAnnouncement on the IMbmsDownloadService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MbmsDownloadServiceProxy) AddServiceAnnouncement(
 	ctx context.Context,
 	subId int32,
@@ -442,9 +442,9 @@ func (p *MbmsDownloadServiceProxy) AddServiceAnnouncement(
 	return _result, nil
 }
 
-// Download calls download on the remote Binder endpoint.
+// Download invokes download on the Binder endpoint and processes its reply.
 //
-// Example: call Download on the IMbmsDownloadService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MbmsDownloadServiceProxy) Download(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
@@ -528,9 +528,9 @@ func (p *MbmsDownloadServiceProxy) Download(
 	return _result, nil
 }
 
-// AddStatusListener calls addStatusListener on the remote Binder endpoint.
+// AddStatusListener invokes addStatusListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddStatusListener on the IMbmsDownloadService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MbmsDownloadServiceProxy) AddStatusListener(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
@@ -630,9 +630,9 @@ func (p *MbmsDownloadServiceProxy) AddStatusListener(
 	return _result, nil
 }
 
-// RemoveStatusListener calls removeStatusListener on the remote Binder endpoint.
+// RemoveStatusListener invokes removeStatusListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveStatusListener on the IMbmsDownloadService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MbmsDownloadServiceProxy) RemoveStatusListener(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
@@ -732,9 +732,9 @@ func (p *MbmsDownloadServiceProxy) RemoveStatusListener(
 	return _result, nil
 }
 
-// AddProgressListener calls addProgressListener on the remote Binder endpoint.
+// AddProgressListener invokes addProgressListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddProgressListener on the IMbmsDownloadService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MbmsDownloadServiceProxy) AddProgressListener(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
@@ -834,9 +834,9 @@ func (p *MbmsDownloadServiceProxy) AddProgressListener(
 	return _result, nil
 }
 
-// RemoveProgressListener calls removeProgressListener on the remote Binder endpoint.
+// RemoveProgressListener invokes removeProgressListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveProgressListener on the IMbmsDownloadService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MbmsDownloadServiceProxy) RemoveProgressListener(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
@@ -936,9 +936,9 @@ func (p *MbmsDownloadServiceProxy) RemoveProgressListener(
 	return _result, nil
 }
 
-// ListPendingDownloads calls listPendingDownloads on the remote Binder endpoint.
+// ListPendingDownloads invokes listPendingDownloads on the Binder endpoint and processes its reply.
 //
-// Example: call ListPendingDownloads on the IMbmsDownloadService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MbmsDownloadServiceProxy) ListPendingDownloads(
 	ctx context.Context,
 	subscriptionId int32,
@@ -1034,9 +1034,9 @@ func (p *MbmsDownloadServiceProxy) ListPendingDownloads(
 	return _result, nil
 }
 
-// CancelDownload calls cancelDownload on the remote Binder endpoint.
+// CancelDownload invokes cancelDownload on the Binder endpoint and processes its reply.
 //
-// Example: call CancelDownload on the IMbmsDownloadService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MbmsDownloadServiceProxy) CancelDownload(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
@@ -1120,9 +1120,9 @@ func (p *MbmsDownloadServiceProxy) CancelDownload(
 	return _result, nil
 }
 
-// RequestDownloadState calls requestDownloadState on the remote Binder endpoint.
+// RequestDownloadState invokes requestDownloadState on the Binder endpoint and processes its reply.
 //
-// Example: call RequestDownloadState on the IMbmsDownloadService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MbmsDownloadServiceProxy) RequestDownloadState(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
@@ -1224,9 +1224,9 @@ func (p *MbmsDownloadServiceProxy) RequestDownloadState(
 	return _result, nil
 }
 
-// ResetDownloadKnowledge calls resetDownloadKnowledge on the remote Binder endpoint.
+// ResetDownloadKnowledge invokes resetDownloadKnowledge on the Binder endpoint and processes its reply.
 //
-// Example: call ResetDownloadKnowledge on the IMbmsDownloadService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MbmsDownloadServiceProxy) ResetDownloadKnowledge(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
@@ -1310,9 +1310,9 @@ func (p *MbmsDownloadServiceProxy) ResetDownloadKnowledge(
 	return _result, nil
 }
 
-// Dispose calls dispose on the remote Binder endpoint.
+// Dispose invokes dispose on the Binder endpoint and processes its reply.
 //
-// Example: call Dispose on the IMbmsDownloadService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MbmsDownloadServiceProxy) Dispose(
 	ctx context.Context,
 	subId int32,

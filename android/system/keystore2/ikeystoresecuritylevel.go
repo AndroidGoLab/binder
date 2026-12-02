@@ -60,9 +60,9 @@ func (p *KeystoreSecurityLevelProxy) AsBinder() binder.IBinder {
 
 var _ IKeystoreSecurityLevel = (*KeystoreSecurityLevelProxy)(nil)
 
-// CreateOperation calls createOperation on the remote Binder endpoint.
+// CreateOperation invokes createOperation on the Binder endpoint and processes its reply.
 //
-// Example: call CreateOperation on the IKeystoreSecurityLevel service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeystoreSecurityLevelProxy) CreateOperation(
 	ctx context.Context,
 	key KeyDescriptor,
@@ -183,9 +183,9 @@ func (p *KeystoreSecurityLevelProxy) CreateOperation(
 	return _result, nil
 }
 
-// GenerateKey calls generateKey on the remote Binder endpoint.
+// GenerateKey invokes generateKey on the Binder endpoint and processes its reply.
 //
-// Example: call GenerateKey on the IKeystoreSecurityLevel service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeystoreSecurityLevelProxy) GenerateKey(
 	ctx context.Context,
 	key KeyDescriptor,
@@ -328,9 +328,9 @@ func (p *KeystoreSecurityLevelProxy) GenerateKey(
 	return _result, nil
 }
 
-// ImportKey calls importKey on the remote Binder endpoint.
+// ImportKey invokes importKey on the Binder endpoint and processes its reply.
 //
-// Example: call ImportKey on the IKeystoreSecurityLevel service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeystoreSecurityLevelProxy) ImportKey(
 	ctx context.Context,
 	key KeyDescriptor,
@@ -473,9 +473,9 @@ func (p *KeystoreSecurityLevelProxy) ImportKey(
 	return _result, nil
 }
 
-// ImportWrappedKey calls importWrappedKey on the remote Binder endpoint.
+// ImportWrappedKey invokes importWrappedKey on the Binder endpoint and processes its reply.
 //
-// Example: call ImportWrappedKey on the IKeystoreSecurityLevel service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 	ctx context.Context,
 	key KeyDescriptor,
@@ -618,9 +618,9 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 	return _result, nil
 }
 
-// ConvertStorageKeyToEphemeral calls convertStorageKeyToEphemeral on the remote Binder endpoint.
+// ConvertStorageKeyToEphemeral invokes convertStorageKeyToEphemeral on the Binder endpoint and processes its reply.
 //
-// Example: call ConvertStorageKeyToEphemeral on the IKeystoreSecurityLevel service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeystoreSecurityLevelProxy) ConvertStorageKeyToEphemeral(
 	ctx context.Context,
 	storageKey KeyDescriptor,
@@ -709,9 +709,9 @@ func (p *KeystoreSecurityLevelProxy) ConvertStorageKeyToEphemeral(
 	return _result, nil
 }
 
-// DeleteKey calls deleteKey on the remote Binder endpoint.
+// DeleteKey invokes deleteKey on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteKey on the IKeystoreSecurityLevel service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *KeystoreSecurityLevelProxy) DeleteKey(
 	ctx context.Context,
 	key KeyDescriptor,

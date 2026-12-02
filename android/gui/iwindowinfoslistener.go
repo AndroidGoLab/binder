@@ -40,9 +40,9 @@ func (p *WindowInfosListenerProxy) AsBinder() binder.IBinder {
 
 var _ IWindowInfosListener = (*WindowInfosListenerProxy)(nil)
 
-// OnWindowInfosChanged calls onWindowInfosChanged on the remote Binder endpoint.
+// OnWindowInfosChanged invokes onWindowInfosChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnWindowInfosChanged on the IWindowInfosListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowInfosListenerProxy) OnWindowInfosChanged(
 	ctx context.Context,
 	update WindowInfosUpdate,

@@ -40,9 +40,9 @@ func (p *FpsListenerProxy) AsBinder() binder.IBinder {
 
 var _ IFpsListener = (*FpsListenerProxy)(nil)
 
-// OnFpsReported calls onFpsReported on the remote Binder endpoint.
+// OnFpsReported invokes onFpsReported on the Binder endpoint without a service reply.
 //
-// Example: call OnFpsReported on the IFpsListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FpsListenerProxy) OnFpsReported(
 	ctx context.Context,
 	fps float32,

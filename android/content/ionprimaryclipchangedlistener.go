@@ -40,9 +40,9 @@ func (p *OnPrimaryClipChangedListenerProxy) AsBinder() binder.IBinder {
 
 var _ IOnPrimaryClipChangedListener = (*OnPrimaryClipChangedListenerProxy)(nil)
 
-// DispatchPrimaryClipChanged calls dispatchPrimaryClipChanged on the remote Binder endpoint.
+// DispatchPrimaryClipChanged invokes dispatchPrimaryClipChanged on the Binder endpoint without a service reply.
 //
-// Example: call DispatchPrimaryClipChanged on the IOnPrimaryClipChangedListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnPrimaryClipChangedListenerProxy) DispatchPrimaryClipChanged(
 	ctx context.Context,
 ) (_err error) {

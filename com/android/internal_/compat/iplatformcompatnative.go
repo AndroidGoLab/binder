@@ -49,9 +49,9 @@ func (p *PlatformCompatNativeProxy) AsBinder() binder.IBinder {
 
 var _ IPlatformCompatNative = (*PlatformCompatNativeProxy)(nil)
 
-// ReportChangeByPackageName calls reportChangeByPackageName on the remote Binder endpoint.
+// ReportChangeByPackageName invokes reportChangeByPackageName on the Binder endpoint and processes its reply.
 //
-// Example: call ReportChangeByPackageName on the IPlatformCompatNative service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PlatformCompatNativeProxy) ReportChangeByPackageName(
 	ctx context.Context,
 	changeId int64,
@@ -132,9 +132,9 @@ func (p *PlatformCompatNativeProxy) ReportChangeByPackageName(
 	return nil
 }
 
-// ReportChangeByUid calls reportChangeByUid on the remote Binder endpoint.
+// ReportChangeByUid invokes reportChangeByUid on the Binder endpoint and processes its reply.
 //
-// Example: call ReportChangeByUid on the IPlatformCompatNative service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PlatformCompatNativeProxy) ReportChangeByUid(
 	ctx context.Context,
 	changeId int64,
@@ -211,9 +211,9 @@ func (p *PlatformCompatNativeProxy) ReportChangeByUid(
 	return nil
 }
 
-// IsChangeEnabledByPackageName calls isChangeEnabledByPackageName on the remote Binder endpoint.
+// IsChangeEnabledByPackageName invokes isChangeEnabledByPackageName on the Binder endpoint and processes its reply.
 //
-// Example: call IsChangeEnabledByPackageName on the IPlatformCompatNative service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PlatformCompatNativeProxy) IsChangeEnabledByPackageName(
 	ctx context.Context,
 	changeId int64,
@@ -299,9 +299,9 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByPackageName(
 	return _result, nil
 }
 
-// IsChangeEnabledByUid calls isChangeEnabledByUid on the remote Binder endpoint.
+// IsChangeEnabledByUid invokes isChangeEnabledByUid on the Binder endpoint and processes its reply.
 //
-// Example: call IsChangeEnabledByUid on the IPlatformCompatNative service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PlatformCompatNativeProxy) IsChangeEnabledByUid(
 	ctx context.Context,
 	changeId int64,

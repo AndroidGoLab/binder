@@ -58,9 +58,9 @@ func (p *UwbChipProxy) AsBinder() binder.IBinder {
 
 var _ IUwbChip = (*UwbChipProxy)(nil)
 
-// GetName calls getName on the remote Binder endpoint.
+// GetName invokes getName on the Binder endpoint and processes its reply.
 //
-// Example: call GetName on the IUwbChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UwbChipProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -134,9 +134,9 @@ func (p *UwbChipProxy) GetName(
 	return _result, nil
 }
 
-// Open calls open on the remote Binder endpoint.
+// Open invokes open on the Binder endpoint and processes its reply.
 //
-// Example: call Open on the IUwbChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UwbChipProxy) Open(
 	ctx context.Context,
 	clientCallback IUwbClientCallback,
@@ -221,9 +221,9 @@ func (p *UwbChipProxy) Open(
 	return nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the IUwbChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UwbChipProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -292,9 +292,9 @@ func (p *UwbChipProxy) Close(
 	return nil
 }
 
-// CoreInit calls coreInit on the remote Binder endpoint.
+// CoreInit invokes coreInit on the Binder endpoint and processes its reply.
 //
-// Example: call CoreInit on the IUwbChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UwbChipProxy) CoreInit(
 	ctx context.Context,
 ) (_err error) {
@@ -363,9 +363,9 @@ func (p *UwbChipProxy) CoreInit(
 	return nil
 }
 
-// SessionInit calls sessionInit on the remote Binder endpoint.
+// SessionInit invokes sessionInit on the Binder endpoint and processes its reply.
 //
-// Example: call SessionInit on the IUwbChip service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UwbChipProxy) SessionInit(
 	ctx context.Context,
 	sessionId int32,
@@ -438,9 +438,9 @@ func (p *UwbChipProxy) SessionInit(
 	return nil
 }
 
-// GetSupportedAndroidUciVersion calls getSupportedAndroidUciVersion on the remote Binder endpoint.
+// GetSupportedAndroidUciVersion invokes getSupportedAndroidUciVersion on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedAndroidUciVersion on the IUwbChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UwbChipProxy) GetSupportedAndroidUciVersion(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -514,9 +514,9 @@ func (p *UwbChipProxy) GetSupportedAndroidUciVersion(
 	return _result, nil
 }
 
-// SendUciMessage calls sendUciMessage on the remote Binder endpoint.
+// SendUciMessage invokes sendUciMessage on the Binder endpoint and processes its reply.
 //
-// Example: call SendUciMessage on the IUwbChip service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UwbChipProxy) SendUciMessage(
 	ctx context.Context,
 	data []byte,

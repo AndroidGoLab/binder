@@ -40,9 +40,9 @@ func (p *HdmiInputChangeListenerProxy) AsBinder() binder.IBinder {
 
 var _ IHdmiInputChangeListener = (*HdmiInputChangeListenerProxy)(nil)
 
-// OnChanged calls onChanged on the remote Binder endpoint.
+// OnChanged invokes onChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnChanged on the IHdmiInputChangeListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HdmiInputChangeListenerProxy) OnChanged(
 	ctx context.Context,
 	device HdmiDeviceInfo,

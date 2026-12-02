@@ -47,9 +47,9 @@ func (p *TelephonyProxy) AsBinder() binder.IBinder {
 
 var _ ITelephony = (*TelephonyProxy)(nil)
 
-// GetSupportedAudioModes calls getSupportedAudioModes on the remote Binder endpoint.
+// GetSupportedAudioModes invokes getSupportedAudioModes on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedAudioModes on the ITelephony service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelephonyProxy) GetSupportedAudioModes(
 	ctx context.Context,
 ) (_result []common.AudioMode, _err error) {
@@ -137,9 +137,9 @@ func (p *TelephonyProxy) GetSupportedAudioModes(
 	return _result, nil
 }
 
-// SwitchAudioMode calls switchAudioMode on the remote Binder endpoint.
+// SwitchAudioMode invokes switchAudioMode on the Binder endpoint and processes its reply.
 //
-// Example: call SwitchAudioMode on the ITelephony service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelephonyProxy) SwitchAudioMode(
 	ctx context.Context,
 	mode common.AudioMode,
@@ -212,9 +212,9 @@ func (p *TelephonyProxy) SwitchAudioMode(
 	return nil
 }
 
-// SetTelecomConfig calls setTelecomConfig on the remote Binder endpoint.
+// SetTelecomConfig invokes setTelecomConfig on the Binder endpoint and processes its reply.
 //
-// Example: call SetTelecomConfig on the ITelephony service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelephonyProxy) SetTelecomConfig(
 	ctx context.Context,
 	config ITelephonyTelecomConfig,

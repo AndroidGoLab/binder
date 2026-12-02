@@ -65,9 +65,9 @@ func (p *ContextHubCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IContextHubCallback = (*ContextHubCallbackProxy)(nil)
 
-// HandleNanoappInfo calls handleNanoappInfo on the remote Binder endpoint.
+// HandleNanoappInfo invokes handleNanoappInfo on the Binder endpoint and processes its reply.
 //
-// Example: call HandleNanoappInfo on the IContextHubCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContextHubCallbackProxy) HandleNanoappInfo(
 	ctx context.Context,
 	appInfo []NanoappInfo,
@@ -156,9 +156,9 @@ func (p *ContextHubCallbackProxy) HandleNanoappInfo(
 	return nil
 }
 
-// HandleContextHubMessage calls handleContextHubMessage on the remote Binder endpoint.
+// HandleContextHubMessage invokes handleContextHubMessage on the Binder endpoint and processes its reply.
 //
-// Example: call HandleContextHubMessage on the IContextHubCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContextHubCallbackProxy) HandleContextHubMessage(
 	ctx context.Context,
 	msg ContextHubMessage,
@@ -251,9 +251,9 @@ func (p *ContextHubCallbackProxy) HandleContextHubMessage(
 	return nil
 }
 
-// HandleContextHubAsyncEvent calls handleContextHubAsyncEvent on the remote Binder endpoint.
+// HandleContextHubAsyncEvent invokes handleContextHubAsyncEvent on the Binder endpoint and processes its reply.
 //
-// Example: call HandleContextHubAsyncEvent on the IContextHubCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContextHubCallbackProxy) HandleContextHubAsyncEvent(
 	ctx context.Context,
 	evt AsyncEventType,
@@ -326,9 +326,9 @@ func (p *ContextHubCallbackProxy) HandleContextHubAsyncEvent(
 	return nil
 }
 
-// HandleTransactionResult calls handleTransactionResult on the remote Binder endpoint.
+// HandleTransactionResult invokes handleTransactionResult on the Binder endpoint and processes its reply.
 //
-// Example: call HandleTransactionResult on the IContextHubCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContextHubCallbackProxy) HandleTransactionResult(
 	ctx context.Context,
 	transactionId int32,
@@ -405,9 +405,9 @@ func (p *ContextHubCallbackProxy) HandleTransactionResult(
 	return nil
 }
 
-// HandleNanSessionRequest calls handleNanSessionRequest on the remote Binder endpoint.
+// HandleNanSessionRequest invokes handleNanSessionRequest on the Binder endpoint and processes its reply.
 //
-// Example: call HandleNanSessionRequest on the IContextHubCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContextHubCallbackProxy) HandleNanSessionRequest(
 	ctx context.Context,
 	request NanSessionRequest,
@@ -486,9 +486,9 @@ func (p *ContextHubCallbackProxy) HandleNanSessionRequest(
 	return nil
 }
 
-// HandleMessageDeliveryStatus calls handleMessageDeliveryStatus on the remote Binder endpoint.
+// HandleMessageDeliveryStatus invokes handleMessageDeliveryStatus on the Binder endpoint and processes its reply.
 //
-// Example: call HandleMessageDeliveryStatus on the IContextHubCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ContextHubCallbackProxy) HandleMessageDeliveryStatus(
 	ctx context.Context,
 	hostEndpointId uint16,
@@ -571,9 +571,9 @@ func (p *ContextHubCallbackProxy) HandleMessageDeliveryStatus(
 	return nil
 }
 
-// GetUuid calls getUuid on the remote Binder endpoint.
+// GetUuid invokes getUuid on the Binder endpoint and processes its reply.
 //
-// Example: call GetUuid on the IContextHubCallback service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContextHubCallbackProxy) GetUuid(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -647,9 +647,9 @@ func (p *ContextHubCallbackProxy) GetUuid(
 	return _result, nil
 }
 
-// GetName calls getName on the remote Binder endpoint.
+// GetName invokes getName on the Binder endpoint and processes its reply.
 //
-// Example: call GetName on the IContextHubCallback service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ContextHubCallbackProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {

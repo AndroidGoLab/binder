@@ -53,9 +53,9 @@ func (p *GeofenceHardwareCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGeofenceHardwareCallback = (*GeofenceHardwareCallbackProxy)(nil)
 
-// OnGeofenceTransition calls onGeofenceTransition on the remote Binder endpoint.
+// OnGeofenceTransition invokes onGeofenceTransition on the Binder endpoint without a service reply.
 //
-// Example: call OnGeofenceTransition on the IGeofenceHardwareCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GeofenceHardwareCallbackProxy) OnGeofenceTransition(
 	ctx context.Context,
 	geofenceId int32,
@@ -139,9 +139,9 @@ func (p *GeofenceHardwareCallbackProxy) OnGeofenceTransition(
 	return _err
 }
 
-// OnGeofenceAdd calls onGeofenceAdd on the remote Binder endpoint.
+// OnGeofenceAdd invokes onGeofenceAdd on the Binder endpoint without a service reply.
 //
-// Example: call OnGeofenceAdd on the IGeofenceHardwareCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GeofenceHardwareCallbackProxy) OnGeofenceAdd(
 	ctx context.Context,
 	geofenceId int32,
@@ -207,9 +207,9 @@ func (p *GeofenceHardwareCallbackProxy) OnGeofenceAdd(
 	return _err
 }
 
-// OnGeofenceRemove calls onGeofenceRemove on the remote Binder endpoint.
+// OnGeofenceRemove invokes onGeofenceRemove on the Binder endpoint without a service reply.
 //
-// Example: call OnGeofenceRemove on the IGeofenceHardwareCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GeofenceHardwareCallbackProxy) OnGeofenceRemove(
 	ctx context.Context,
 	geofenceId int32,
@@ -275,9 +275,9 @@ func (p *GeofenceHardwareCallbackProxy) OnGeofenceRemove(
 	return _err
 }
 
-// OnGeofencePause calls onGeofencePause on the remote Binder endpoint.
+// OnGeofencePause invokes onGeofencePause on the Binder endpoint without a service reply.
 //
-// Example: call OnGeofencePause on the IGeofenceHardwareCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GeofenceHardwareCallbackProxy) OnGeofencePause(
 	ctx context.Context,
 	geofenceId int32,
@@ -343,9 +343,9 @@ func (p *GeofenceHardwareCallbackProxy) OnGeofencePause(
 	return _err
 }
 
-// OnGeofenceResume calls onGeofenceResume on the remote Binder endpoint.
+// OnGeofenceResume invokes onGeofenceResume on the Binder endpoint without a service reply.
 //
-// Example: call OnGeofenceResume on the IGeofenceHardwareCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GeofenceHardwareCallbackProxy) OnGeofenceResume(
 	ctx context.Context,
 	geofenceId int32,

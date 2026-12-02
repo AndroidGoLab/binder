@@ -55,9 +55,9 @@ func (p *CameraDeviceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ICameraDeviceCallback = (*CameraDeviceCallbackProxy)(nil)
 
-// OnCaptureStarted calls onCaptureStarted on the remote Binder endpoint.
+// OnCaptureStarted invokes onCaptureStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnCaptureStarted on the ICameraDeviceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CameraDeviceCallbackProxy) OnCaptureStarted(
 	ctx context.Context,
 	resultExtras CaptureResultExtras,
@@ -129,9 +129,9 @@ func (p *CameraDeviceCallbackProxy) OnCaptureStarted(
 	return _err
 }
 
-// OnDeviceError calls onDeviceError on the remote Binder endpoint.
+// OnDeviceError invokes onDeviceError on the Binder endpoint without a service reply.
 //
-// Example: call OnDeviceError on the ICameraDeviceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CameraDeviceCallbackProxy) OnDeviceError(
 	ctx context.Context,
 	errorCode ErrorCode,
@@ -203,9 +203,9 @@ func (p *CameraDeviceCallbackProxy) OnDeviceError(
 	return _err
 }
 
-// OnDeviceIdle calls onDeviceIdle on the remote Binder endpoint.
+// OnDeviceIdle invokes onDeviceIdle on the Binder endpoint without a service reply.
 //
-// Example: call OnDeviceIdle on the ICameraDeviceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CameraDeviceCallbackProxy) OnDeviceIdle(
 	ctx context.Context,
 ) (_err error) {
@@ -263,9 +263,9 @@ func (p *CameraDeviceCallbackProxy) OnDeviceIdle(
 	return _err
 }
 
-// OnPrepared calls onPrepared on the remote Binder endpoint.
+// OnPrepared invokes onPrepared on the Binder endpoint without a service reply.
 //
-// Example: call OnPrepared on the ICameraDeviceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CameraDeviceCallbackProxy) OnPrepared(
 	ctx context.Context,
 	streamId int32,
@@ -327,9 +327,9 @@ func (p *CameraDeviceCallbackProxy) OnPrepared(
 	return _err
 }
 
-// OnRepeatingRequestError calls onRepeatingRequestError on the remote Binder endpoint.
+// OnRepeatingRequestError invokes onRepeatingRequestError on the Binder endpoint without a service reply.
 //
-// Example: call OnRepeatingRequestError on the ICameraDeviceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CameraDeviceCallbackProxy) OnRepeatingRequestError(
 	ctx context.Context,
 	lastFrameNumber int64,
@@ -395,9 +395,9 @@ func (p *CameraDeviceCallbackProxy) OnRepeatingRequestError(
 	return _err
 }
 
-// OnResultReceived calls onResultReceived on the remote Binder endpoint.
+// OnResultReceived invokes onResultReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnResultReceived on the ICameraDeviceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CameraDeviceCallbackProxy) OnResultReceived(
 	ctx context.Context,
 	result CaptureMetadataInfo,

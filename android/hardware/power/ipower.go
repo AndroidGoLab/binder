@@ -64,9 +64,9 @@ func (p *PowerProxy) AsBinder() binder.IBinder {
 
 var _ IPower = (*PowerProxy)(nil)
 
-// SetMode calls setMode on the remote Binder endpoint.
+// SetMode invokes setMode on the Binder endpoint without a service reply.
 //
-// Example: call SetMode on the IPower service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PowerProxy) SetMode(
 	ctx context.Context,
 	type_ Mode,
@@ -132,9 +132,9 @@ func (p *PowerProxy) SetMode(
 	return _err
 }
 
-// IsModeSupported calls isModeSupported on the remote Binder endpoint.
+// IsModeSupported invokes isModeSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsModeSupported on the IPower service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerProxy) IsModeSupported(
 	ctx context.Context,
 	type_ Mode,
@@ -212,9 +212,9 @@ func (p *PowerProxy) IsModeSupported(
 	return _result, nil
 }
 
-// SetBoost calls setBoost on the remote Binder endpoint.
+// SetBoost invokes setBoost on the Binder endpoint without a service reply.
 //
-// Example: call SetBoost on the IPower service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PowerProxy) SetBoost(
 	ctx context.Context,
 	type_ Boost,
@@ -280,9 +280,9 @@ func (p *PowerProxy) SetBoost(
 	return _err
 }
 
-// IsBoostSupported calls isBoostSupported on the remote Binder endpoint.
+// IsBoostSupported invokes isBoostSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsBoostSupported on the IPower service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerProxy) IsBoostSupported(
 	ctx context.Context,
 	type_ Boost,
@@ -360,9 +360,9 @@ func (p *PowerProxy) IsBoostSupported(
 	return _result, nil
 }
 
-// CreateHintSession calls createHintSession on the remote Binder endpoint.
+// CreateHintSession invokes createHintSession on the Binder endpoint and processes its reply.
 //
-// Example: call CreateHintSession on the IPower service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerProxy) CreateHintSession(
 	ctx context.Context,
 	tgid int32,
@@ -473,9 +473,9 @@ func (p *PowerProxy) CreateHintSession(
 	return _result, nil
 }
 
-// GetHintSessionPreferredRate calls getHintSessionPreferredRate on the remote Binder endpoint.
+// GetHintSessionPreferredRate invokes getHintSessionPreferredRate on the Binder endpoint and processes its reply.
 //
-// Example: call GetHintSessionPreferredRate on the IPower service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerProxy) GetHintSessionPreferredRate(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -549,9 +549,9 @@ func (p *PowerProxy) GetHintSessionPreferredRate(
 	return _result, nil
 }
 
-// CreateHintSessionWithConfig calls createHintSessionWithConfig on the remote Binder endpoint.
+// CreateHintSessionWithConfig invokes createHintSessionWithConfig on the Binder endpoint and processes its reply.
 //
-// Example: call CreateHintSessionWithConfig on the IPower service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerProxy) CreateHintSessionWithConfig(
 	ctx context.Context,
 	tgid int32,
@@ -697,9 +697,9 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 	return _result, _outConfig, nil
 }
 
-// GetSessionChannel calls getSessionChannel on the remote Binder endpoint.
+// GetSessionChannel invokes getSessionChannel on the Binder endpoint and processes its reply.
 //
-// Example: call GetSessionChannel on the IPower service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PowerProxy) GetSessionChannel(
 	ctx context.Context,
 	tgid int32,
@@ -786,9 +786,9 @@ func (p *PowerProxy) GetSessionChannel(
 	return _result, nil
 }
 
-// CloseSessionChannel calls closeSessionChannel on the remote Binder endpoint.
+// CloseSessionChannel invokes closeSessionChannel on the Binder endpoint without a service reply.
 //
-// Example: call CloseSessionChannel on the IPower service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PowerProxy) CloseSessionChannel(
 	ctx context.Context,
 	tgid int32,

@@ -123,9 +123,9 @@ func (p *VibratorProxy) AsBinder() binder.IBinder {
 
 var _ IVibrator = (*VibratorProxy)(nil)
 
-// GetCapabilities calls getCapabilities on the remote Binder endpoint.
+// GetCapabilities invokes getCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: call GetCapabilities on the IVibrator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorProxy) GetCapabilities(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -199,9 +199,9 @@ func (p *VibratorProxy) GetCapabilities(
 	return _result, nil
 }
 
-// Off calls off on the remote Binder endpoint.
+// Off invokes off on the Binder endpoint and processes its reply.
 //
-// Example: call Off on the IVibrator service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VibratorProxy) Off(
 	ctx context.Context,
 ) (_err error) {
@@ -270,9 +270,9 @@ func (p *VibratorProxy) Off(
 	return nil
 }
 
-// On calls on on the remote Binder endpoint.
+// On invokes on on the Binder endpoint and processes its reply.
 //
-// Example: call On on the IVibrator service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VibratorProxy) On(
 	ctx context.Context,
 	timeoutMs int32,
@@ -361,9 +361,9 @@ func (p *VibratorProxy) On(
 	return nil
 }
 
-// Perform calls perform on the remote Binder endpoint.
+// Perform invokes perform on the Binder endpoint and processes its reply.
 //
-// Example: call Perform on the IVibrator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorProxy) Perform(
 	ctx context.Context,
 	effect Effect,
@@ -461,9 +461,9 @@ func (p *VibratorProxy) Perform(
 	return _result, nil
 }
 
-// GetSupportedEffects calls getSupportedEffects on the remote Binder endpoint.
+// GetSupportedEffects invokes getSupportedEffects on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedEffects on the IVibrator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorProxy) GetSupportedEffects(
 	ctx context.Context,
 ) (_result []Effect, _err error) {
@@ -551,9 +551,9 @@ func (p *VibratorProxy) GetSupportedEffects(
 	return _result, nil
 }
 
-// SetAmplitude calls setAmplitude on the remote Binder endpoint.
+// SetAmplitude invokes setAmplitude on the Binder endpoint and processes its reply.
 //
-// Example: call SetAmplitude on the IVibrator service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VibratorProxy) SetAmplitude(
 	ctx context.Context,
 	amplitude float32,
@@ -626,9 +626,9 @@ func (p *VibratorProxy) SetAmplitude(
 	return nil
 }
 
-// SetExternalControl calls setExternalControl on the remote Binder endpoint.
+// SetExternalControl invokes setExternalControl on the Binder endpoint and processes its reply.
 //
-// Example: call SetExternalControl on the IVibrator service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VibratorProxy) SetExternalControl(
 	ctx context.Context,
 	enabled bool,
@@ -701,9 +701,9 @@ func (p *VibratorProxy) SetExternalControl(
 	return nil
 }
 
-// GetCompositionDelayMax calls getCompositionDelayMax on the remote Binder endpoint.
+// GetCompositionDelayMax invokes getCompositionDelayMax on the Binder endpoint and processes its reply.
 //
-// Example: call GetCompositionDelayMax on the IVibrator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorProxy) GetCompositionDelayMax(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -777,9 +777,9 @@ func (p *VibratorProxy) GetCompositionDelayMax(
 	return _result, nil
 }
 
-// GetCompositionSizeMax calls getCompositionSizeMax on the remote Binder endpoint.
+// GetCompositionSizeMax invokes getCompositionSizeMax on the Binder endpoint and processes its reply.
 //
-// Example: call GetCompositionSizeMax on the IVibrator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorProxy) GetCompositionSizeMax(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -853,9 +853,9 @@ func (p *VibratorProxy) GetCompositionSizeMax(
 	return _result, nil
 }
 
-// GetSupportedPrimitives calls getSupportedPrimitives on the remote Binder endpoint.
+// GetSupportedPrimitives invokes getSupportedPrimitives on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedPrimitives on the IVibrator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorProxy) GetSupportedPrimitives(
 	ctx context.Context,
 ) (_result []CompositePrimitive, _err error) {
@@ -943,9 +943,9 @@ func (p *VibratorProxy) GetSupportedPrimitives(
 	return _result, nil
 }
 
-// GetPrimitiveDuration calls getPrimitiveDuration on the remote Binder endpoint.
+// GetPrimitiveDuration invokes getPrimitiveDuration on the Binder endpoint and processes its reply.
 //
-// Example: call GetPrimitiveDuration on the IVibrator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorProxy) GetPrimitiveDuration(
 	ctx context.Context,
 	primitive CompositePrimitive,
@@ -1023,9 +1023,9 @@ func (p *VibratorProxy) GetPrimitiveDuration(
 	return _result, nil
 }
 
-// Compose calls compose on the remote Binder endpoint.
+// Compose invokes compose on the Binder endpoint and processes its reply.
 //
-// Example: call Compose on the IVibrator service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VibratorProxy) Compose(
 	ctx context.Context,
 	composite []CompositeEffect,
@@ -1130,9 +1130,9 @@ func (p *VibratorProxy) Compose(
 	return nil
 }
 
-// GetSupportedAlwaysOnEffects calls getSupportedAlwaysOnEffects on the remote Binder endpoint.
+// GetSupportedAlwaysOnEffects invokes getSupportedAlwaysOnEffects on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedAlwaysOnEffects on the IVibrator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorProxy) GetSupportedAlwaysOnEffects(
 	ctx context.Context,
 ) (_result []Effect, _err error) {
@@ -1220,9 +1220,9 @@ func (p *VibratorProxy) GetSupportedAlwaysOnEffects(
 	return _result, nil
 }
 
-// AlwaysOnEnable calls alwaysOnEnable on the remote Binder endpoint.
+// AlwaysOnEnable invokes alwaysOnEnable on the Binder endpoint and processes its reply.
 //
-// Example: call AlwaysOnEnable on the IVibrator service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VibratorProxy) AlwaysOnEnable(
 	ctx context.Context,
 	id int32,
@@ -1303,9 +1303,9 @@ func (p *VibratorProxy) AlwaysOnEnable(
 	return nil
 }
 
-// AlwaysOnDisable calls alwaysOnDisable on the remote Binder endpoint.
+// AlwaysOnDisable invokes alwaysOnDisable on the Binder endpoint and processes its reply.
 //
-// Example: call AlwaysOnDisable on the IVibrator service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VibratorProxy) AlwaysOnDisable(
 	ctx context.Context,
 	id int32,
@@ -1378,9 +1378,9 @@ func (p *VibratorProxy) AlwaysOnDisable(
 	return nil
 }
 
-// GetResonantFrequency calls getResonantFrequency on the remote Binder endpoint.
+// GetResonantFrequency invokes getResonantFrequency on the Binder endpoint and processes its reply.
 //
-// Example: call GetResonantFrequency on the IVibrator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorProxy) GetResonantFrequency(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -1454,9 +1454,9 @@ func (p *VibratorProxy) GetResonantFrequency(
 	return _result, nil
 }
 
-// GetQFactor calls getQFactor on the remote Binder endpoint.
+// GetQFactor invokes getQFactor on the Binder endpoint and processes its reply.
 //
-// Example: call GetQFactor on the IVibrator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorProxy) GetQFactor(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -1530,9 +1530,9 @@ func (p *VibratorProxy) GetQFactor(
 	return _result, nil
 }
 
-// GetFrequencyResolution calls getFrequencyResolution on the remote Binder endpoint.
+// GetFrequencyResolution invokes getFrequencyResolution on the Binder endpoint and processes its reply.
 //
-// Example: call GetFrequencyResolution on the IVibrator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorProxy) GetFrequencyResolution(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -1606,9 +1606,9 @@ func (p *VibratorProxy) GetFrequencyResolution(
 	return _result, nil
 }
 
-// GetFrequencyMinimum calls getFrequencyMinimum on the remote Binder endpoint.
+// GetFrequencyMinimum invokes getFrequencyMinimum on the Binder endpoint and processes its reply.
 //
-// Example: call GetFrequencyMinimum on the IVibrator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorProxy) GetFrequencyMinimum(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -1682,9 +1682,9 @@ func (p *VibratorProxy) GetFrequencyMinimum(
 	return _result, nil
 }
 
-// GetBandwidthAmplitudeMap calls getBandwidthAmplitudeMap on the remote Binder endpoint.
+// GetBandwidthAmplitudeMap invokes getBandwidthAmplitudeMap on the Binder endpoint and processes its reply.
 //
-// Example: call GetBandwidthAmplitudeMap on the IVibrator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorProxy) GetBandwidthAmplitudeMap(
 	ctx context.Context,
 ) (_result []float32, _err error) {
@@ -1771,9 +1771,9 @@ func (p *VibratorProxy) GetBandwidthAmplitudeMap(
 	return _result, nil
 }
 
-// GetPwlePrimitiveDurationMax calls getPwlePrimitiveDurationMax on the remote Binder endpoint.
+// GetPwlePrimitiveDurationMax invokes getPwlePrimitiveDurationMax on the Binder endpoint and processes its reply.
 //
-// Example: call GetPwlePrimitiveDurationMax on the IVibrator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorProxy) GetPwlePrimitiveDurationMax(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1847,9 +1847,9 @@ func (p *VibratorProxy) GetPwlePrimitiveDurationMax(
 	return _result, nil
 }
 
-// GetPwleCompositionSizeMax calls getPwleCompositionSizeMax on the remote Binder endpoint.
+// GetPwleCompositionSizeMax invokes getPwleCompositionSizeMax on the Binder endpoint and processes its reply.
 //
-// Example: call GetPwleCompositionSizeMax on the IVibrator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorProxy) GetPwleCompositionSizeMax(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1923,9 +1923,9 @@ func (p *VibratorProxy) GetPwleCompositionSizeMax(
 	return _result, nil
 }
 
-// GetSupportedBraking calls getSupportedBraking on the remote Binder endpoint.
+// GetSupportedBraking invokes getSupportedBraking on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedBraking on the IVibrator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VibratorProxy) GetSupportedBraking(
 	ctx context.Context,
 ) (_result []Braking, _err error) {
@@ -2013,9 +2013,9 @@ func (p *VibratorProxy) GetSupportedBraking(
 	return _result, nil
 }
 
-// ComposePwle calls composePwle on the remote Binder endpoint.
+// ComposePwle invokes composePwle on the Binder endpoint and processes its reply.
 //
-// Example: call ComposePwle on the IVibrator service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VibratorProxy) ComposePwle(
 	ctx context.Context,
 	composite []PrimitivePwle,

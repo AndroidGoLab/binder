@@ -50,9 +50,9 @@ func (p *KeyMintOperationProxy) AsBinder() binder.IBinder {
 
 var _ IKeyMintOperation = (*KeyMintOperationProxy)(nil)
 
-// UpdateAad calls updateAad on the remote Binder endpoint.
+// UpdateAad invokes updateAad on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateAad on the IKeyMintOperation service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *KeyMintOperationProxy) UpdateAad(
 	ctx context.Context,
 	input []byte,
@@ -169,9 +169,9 @@ func (p *KeyMintOperationProxy) UpdateAad(
 	return nil
 }
 
-// Update calls update on the remote Binder endpoint.
+// Update invokes update on the Binder endpoint and processes its reply.
 //
-// Example: call Update on the IKeyMintOperation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyMintOperationProxy) Update(
 	ctx context.Context,
 	input []byte,
@@ -293,9 +293,9 @@ func (p *KeyMintOperationProxy) Update(
 	return _result, nil
 }
 
-// Finish calls finish on the remote Binder endpoint.
+// Finish invokes finish on the Binder endpoint and processes its reply.
 //
-// Example: call Finish on the IKeyMintOperation service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeyMintOperationProxy) Finish(
 	ctx context.Context,
 	input []byte,
@@ -417,9 +417,9 @@ func (p *KeyMintOperationProxy) Finish(
 	return _result, nil
 }
 
-// Abort calls abort on the remote Binder endpoint.
+// Abort invokes abort on the Binder endpoint and processes its reply.
 //
-// Example: call Abort on the IKeyMintOperation service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *KeyMintOperationProxy) Abort(
 	ctx context.Context,
 ) (_err error) {

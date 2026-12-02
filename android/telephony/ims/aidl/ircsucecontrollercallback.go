@@ -47,9 +47,9 @@ func (p *RcsUceControllerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IRcsUceControllerCallback = (*RcsUceControllerCallbackProxy)(nil)
 
-// OnCapabilitiesReceived calls onCapabilitiesReceived on the remote Binder endpoint.
+// OnCapabilitiesReceived invokes onCapabilitiesReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnCapabilitiesReceived on the IRcsUceControllerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RcsUceControllerCallbackProxy) OnCapabilitiesReceived(
 	ctx context.Context,
 	contactCapabilities []ims.RcsContactUceCapability,
@@ -131,9 +131,9 @@ func (p *RcsUceControllerCallbackProxy) OnCapabilitiesReceived(
 	return _err
 }
 
-// OnComplete calls onComplete on the remote Binder endpoint.
+// OnComplete invokes onComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnComplete on the IRcsUceControllerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RcsUceControllerCallbackProxy) OnComplete(
 	ctx context.Context,
 	details ims.SipDetails,
@@ -201,9 +201,9 @@ func (p *RcsUceControllerCallbackProxy) OnComplete(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IRcsUceControllerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RcsUceControllerCallbackProxy) OnError(
 	ctx context.Context,
 	errorCode int32,

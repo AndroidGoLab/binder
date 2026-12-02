@@ -43,9 +43,9 @@ func (p *BrailleDisplayConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IBrailleDisplayConnection = (*BrailleDisplayConnectionProxy)(nil)
 
-// Disconnect calls disconnect on the remote Binder endpoint.
+// Disconnect invokes disconnect on the Binder endpoint without a service reply.
 //
-// Example: call Disconnect on the IBrailleDisplayConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BrailleDisplayConnectionProxy) Disconnect(
 	ctx context.Context,
 ) (_err error) {
@@ -103,9 +103,9 @@ func (p *BrailleDisplayConnectionProxy) Disconnect(
 	return _err
 }
 
-// Write calls write on the remote Binder endpoint.
+// Write invokes write on the Binder endpoint without a service reply.
 //
-// Example: call Write on the IBrailleDisplayConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BrailleDisplayConnectionProxy) Write(
 	ctx context.Context,
 	output []byte,

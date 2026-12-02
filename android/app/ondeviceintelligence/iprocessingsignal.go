@@ -41,9 +41,9 @@ func (p *ProcessingSignalProxy) AsBinder() binder.IBinder {
 
 var _ IProcessingSignal = (*ProcessingSignalProxy)(nil)
 
-// SendSignal calls sendSignal on the remote Binder endpoint.
+// SendSignal invokes sendSignal on the Binder endpoint without a service reply.
 //
-// Example: call SendSignal on the IProcessingSignal service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ProcessingSignalProxy) SendSignal(
 	ctx context.Context,
 	actionParams os.PersistableBundle,

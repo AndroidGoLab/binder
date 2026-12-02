@@ -43,9 +43,9 @@ func (p *SerialManagerProxy) AsBinder() binder.IBinder {
 
 var _ ISerialManager = (*SerialManagerProxy)(nil)
 
-// GetSerialPorts calls getSerialPorts on the remote Binder endpoint.
+// GetSerialPorts invokes getSerialPorts on the Binder endpoint and processes its reply.
 //
-// Example: call GetSerialPorts on the ISerialManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SerialManagerProxy) GetSerialPorts(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -132,9 +132,9 @@ func (p *SerialManagerProxy) GetSerialPorts(
 	return _result, nil
 }
 
-// OpenSerialPort calls openSerialPort on the remote Binder endpoint.
+// OpenSerialPort invokes openSerialPort on the Binder endpoint and processes its reply.
 //
-// Example: call OpenSerialPort on the ISerialManager service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *SerialManagerProxy) OpenSerialPort(
 	ctx context.Context,
 	name string,

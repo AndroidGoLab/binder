@@ -55,9 +55,9 @@ func (p *BiometricServiceReceiverProxy) AsBinder() binder.IBinder {
 
 var _ IBiometricServiceReceiver = (*BiometricServiceReceiverProxy)(nil)
 
-// OnAuthenticationSucceeded calls onAuthenticationSucceeded on the remote Binder endpoint.
+// OnAuthenticationSucceeded invokes onAuthenticationSucceeded on the Binder endpoint without a service reply.
 //
-// Example: call OnAuthenticationSucceeded on the IBiometricServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricServiceReceiverProxy) OnAuthenticationSucceeded(
 	ctx context.Context,
 	authenticationType int32,
@@ -119,9 +119,9 @@ func (p *BiometricServiceReceiverProxy) OnAuthenticationSucceeded(
 	return _err
 }
 
-// OnAuthenticationFailed calls onAuthenticationFailed on the remote Binder endpoint.
+// OnAuthenticationFailed invokes onAuthenticationFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnAuthenticationFailed on the IBiometricServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricServiceReceiverProxy) OnAuthenticationFailed(
 	ctx context.Context,
 ) (_err error) {
@@ -179,9 +179,9 @@ func (p *BiometricServiceReceiverProxy) OnAuthenticationFailed(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IBiometricServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricServiceReceiverProxy) OnError(
 	ctx context.Context,
 	modality int32,
@@ -251,9 +251,9 @@ func (p *BiometricServiceReceiverProxy) OnError(
 	return _err
 }
 
-// OnAcquired calls onAcquired on the remote Binder endpoint.
+// OnAcquired invokes onAcquired on the Binder endpoint without a service reply.
 //
-// Example: call OnAcquired on the IBiometricServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricServiceReceiverProxy) OnAcquired(
 	ctx context.Context,
 	acquiredInfo int32,
@@ -319,9 +319,9 @@ func (p *BiometricServiceReceiverProxy) OnAcquired(
 	return _err
 }
 
-// OnDialogDismissed calls onDialogDismissed on the remote Binder endpoint.
+// OnDialogDismissed invokes onDialogDismissed on the Binder endpoint without a service reply.
 //
-// Example: call OnDialogDismissed on the IBiometricServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricServiceReceiverProxy) OnDialogDismissed(
 	ctx context.Context,
 	reason int32,
@@ -383,9 +383,9 @@ func (p *BiometricServiceReceiverProxy) OnDialogDismissed(
 	return _err
 }
 
-// OnSystemEvent calls onSystemEvent on the remote Binder endpoint.
+// OnSystemEvent invokes onSystemEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnSystemEvent on the IBiometricServiceReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricServiceReceiverProxy) OnSystemEvent(
 	ctx context.Context,
 	event int32,

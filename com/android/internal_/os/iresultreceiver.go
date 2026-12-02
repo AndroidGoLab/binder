@@ -41,9 +41,9 @@ func (p *ResultReceiverProxy) AsBinder() binder.IBinder {
 
 var _ IResultReceiver = (*ResultReceiverProxy)(nil)
 
-// Send calls send on the remote Binder endpoint.
+// Send invokes send on the Binder endpoint without a service reply.
 //
-// Example: call Send on the IResultReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ResultReceiverProxy) Send(
 	ctx context.Context,
 	resultCode int32,

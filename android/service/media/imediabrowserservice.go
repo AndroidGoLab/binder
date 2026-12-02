@@ -59,9 +59,9 @@ func (p *MediaBrowserServiceProxy) AsBinder() binder.IBinder {
 
 var _ IMediaBrowserService = (*MediaBrowserServiceProxy)(nil)
 
-// Connect calls connect on the remote Binder endpoint.
+// Connect invokes connect on the Binder endpoint without a service reply.
 //
-// Example: call Connect on the IMediaBrowserService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaBrowserServiceProxy) Connect(
 	ctx context.Context,
 	pkg string,
@@ -141,9 +141,9 @@ func (p *MediaBrowserServiceProxy) Connect(
 	return _err
 }
 
-// Disconnect calls disconnect on the remote Binder endpoint.
+// Disconnect invokes disconnect on the Binder endpoint without a service reply.
 //
-// Example: call Disconnect on the IMediaBrowserService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaBrowserServiceProxy) Disconnect(
 	ctx context.Context,
 	callbacks IMediaBrowserServiceCallbacks,
@@ -209,9 +209,9 @@ func (p *MediaBrowserServiceProxy) Disconnect(
 	return _err
 }
 
-// AddSubscriptionDeprecated calls addSubscriptionDeprecated on the remote Binder endpoint.
+// AddSubscriptionDeprecated invokes addSubscriptionDeprecated on the Binder endpoint without a service reply.
 //
-// Example: call AddSubscriptionDeprecated on the IMediaBrowserService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaBrowserServiceProxy) AddSubscriptionDeprecated(
 	ctx context.Context,
 	uri string,
@@ -281,9 +281,9 @@ func (p *MediaBrowserServiceProxy) AddSubscriptionDeprecated(
 	return _err
 }
 
-// RemoveSubscriptionDeprecated calls removeSubscriptionDeprecated on the remote Binder endpoint.
+// RemoveSubscriptionDeprecated invokes removeSubscriptionDeprecated on the Binder endpoint without a service reply.
 //
-// Example: call RemoveSubscriptionDeprecated on the IMediaBrowserService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaBrowserServiceProxy) RemoveSubscriptionDeprecated(
 	ctx context.Context,
 	uri string,
@@ -353,9 +353,9 @@ func (p *MediaBrowserServiceProxy) RemoveSubscriptionDeprecated(
 	return _err
 }
 
-// GetMediaItem calls getMediaItem on the remote Binder endpoint.
+// GetMediaItem invokes getMediaItem on the Binder endpoint without a service reply.
 //
-// Example: call GetMediaItem on the IMediaBrowserService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaBrowserServiceProxy) GetMediaItem(
 	ctx context.Context,
 	uri string,
@@ -435,9 +435,9 @@ func (p *MediaBrowserServiceProxy) GetMediaItem(
 	return _err
 }
 
-// AddSubscription calls addSubscription on the remote Binder endpoint.
+// AddSubscription invokes addSubscription on the Binder endpoint without a service reply.
 //
-// Example: call AddSubscription on the IMediaBrowserService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaBrowserServiceProxy) AddSubscription(
 	ctx context.Context,
 	uri string,
@@ -525,9 +525,9 @@ func (p *MediaBrowserServiceProxy) AddSubscription(
 	return _err
 }
 
-// RemoveSubscription calls removeSubscription on the remote Binder endpoint.
+// RemoveSubscription invokes removeSubscription on the Binder endpoint without a service reply.
 //
-// Example: call RemoveSubscription on the IMediaBrowserService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaBrowserServiceProxy) RemoveSubscription(
 	ctx context.Context,
 	uri string,

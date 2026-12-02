@@ -51,9 +51,9 @@ func (p *FillCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IFillCallback = (*FillCallbackProxy)(nil)
 
-// OnCancellable calls onCancellable on the remote Binder endpoint.
+// OnCancellable invokes onCancellable on the Binder endpoint and processes its reply.
 //
-// Example: call OnCancellable on the IFillCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FillCallbackProxy) OnCancellable(
 	ctx context.Context,
 	cancellation os.ICancellationSignal,
@@ -138,9 +138,9 @@ func (p *FillCallbackProxy) OnCancellable(
 	return nil
 }
 
-// OnSuccess calls onSuccess on the remote Binder endpoint.
+// OnSuccess invokes onSuccess on the Binder endpoint and processes its reply.
 //
-// Example: call OnSuccess on the IFillCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FillCallbackProxy) OnSuccess(
 	ctx context.Context,
 	inlineSuggestionsData []autofill.Dataset,
@@ -263,9 +263,9 @@ func (p *FillCallbackProxy) OnSuccess(
 	return nil
 }
 
-// IsCompleted calls isCompleted on the remote Binder endpoint.
+// IsCompleted invokes isCompleted on the Binder endpoint and processes its reply.
 //
-// Example: call IsCompleted on the IFillCallback service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FillCallbackProxy) IsCompleted(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -339,9 +339,9 @@ func (p *FillCallbackProxy) IsCompleted(
 	return _result, nil
 }
 
-// Cancel calls cancel on the remote Binder endpoint.
+// Cancel invokes cancel on the Binder endpoint and processes its reply.
 //
-// Example: call Cancel on the IFillCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FillCallbackProxy) Cancel(
 	ctx context.Context,
 ) (_err error) {

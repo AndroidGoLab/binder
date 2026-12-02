@@ -40,9 +40,9 @@ func (p *ConditionListenerProxy) AsBinder() binder.IBinder {
 
 var _ IConditionListener = (*ConditionListenerProxy)(nil)
 
-// OnConditionsReceived calls onConditionsReceived on the remote Binder endpoint.
+// OnConditionsReceived invokes onConditionsReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnConditionsReceived on the IConditionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConditionListenerProxy) OnConditionsReceived(
 	ctx context.Context,
 	conditions []Condition,

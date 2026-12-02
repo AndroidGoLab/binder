@@ -47,9 +47,9 @@ func (p *PinnedTaskListenerProxy) AsBinder() binder.IBinder {
 
 var _ IPinnedTaskListener = (*PinnedTaskListenerProxy)(nil)
 
-// OnMovementBoundsChanged calls onMovementBoundsChanged on the remote Binder endpoint.
+// OnMovementBoundsChanged invokes onMovementBoundsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnMovementBoundsChanged on the IPinnedTaskListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PinnedTaskListenerProxy) OnMovementBoundsChanged(
 	ctx context.Context,
 	fromImeAdjustment bool,
@@ -111,9 +111,9 @@ func (p *PinnedTaskListenerProxy) OnMovementBoundsChanged(
 	return _err
 }
 
-// OnImeVisibilityChanged calls onImeVisibilityChanged on the remote Binder endpoint.
+// OnImeVisibilityChanged invokes onImeVisibilityChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnImeVisibilityChanged on the IPinnedTaskListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PinnedTaskListenerProxy) OnImeVisibilityChanged(
 	ctx context.Context,
 	imeVisible bool,
@@ -179,9 +179,9 @@ func (p *PinnedTaskListenerProxy) OnImeVisibilityChanged(
 	return _err
 }
 
-// OnActivityHidden calls onActivityHidden on the remote Binder endpoint.
+// OnActivityHidden invokes onActivityHidden on the Binder endpoint without a service reply.
 //
-// Example: call OnActivityHidden on the IPinnedTaskListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PinnedTaskListenerProxy) OnActivityHidden(
 	ctx context.Context,
 	componentName types.ComponentName,

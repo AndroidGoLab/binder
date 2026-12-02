@@ -52,9 +52,9 @@ func (p *RcsConfigCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IRcsConfigCallback = (*RcsConfigCallbackProxy)(nil)
 
-// OnConfigurationChanged calls onConfigurationChanged on the remote Binder endpoint.
+// OnConfigurationChanged invokes onConfigurationChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnConfigurationChanged on the IRcsConfigCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RcsConfigCallbackProxy) OnConfigurationChanged(
 	ctx context.Context,
 	config []byte,
@@ -116,9 +116,9 @@ func (p *RcsConfigCallbackProxy) OnConfigurationChanged(
 	return _err
 }
 
-// OnAutoConfigurationErrorReceived calls onAutoConfigurationErrorReceived on the remote Binder endpoint.
+// OnAutoConfigurationErrorReceived invokes onAutoConfigurationErrorReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnAutoConfigurationErrorReceived on the IRcsConfigCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RcsConfigCallbackProxy) OnAutoConfigurationErrorReceived(
 	ctx context.Context,
 	errorCode int32,
@@ -184,9 +184,9 @@ func (p *RcsConfigCallbackProxy) OnAutoConfigurationErrorReceived(
 	return _err
 }
 
-// OnConfigurationReset calls onConfigurationReset on the remote Binder endpoint.
+// OnConfigurationReset invokes onConfigurationReset on the Binder endpoint without a service reply.
 //
-// Example: call OnConfigurationReset on the IRcsConfigCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RcsConfigCallbackProxy) OnConfigurationReset(
 	ctx context.Context,
 ) (_err error) {
@@ -244,9 +244,9 @@ func (p *RcsConfigCallbackProxy) OnConfigurationReset(
 	return _err
 }
 
-// OnRemoved calls onRemoved on the remote Binder endpoint.
+// OnRemoved invokes onRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnRemoved on the IRcsConfigCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RcsConfigCallbackProxy) OnRemoved(
 	ctx context.Context,
 ) (_err error) {
@@ -304,9 +304,9 @@ func (p *RcsConfigCallbackProxy) OnRemoved(
 	return _err
 }
 
-// OnPreProvisioningReceived calls onPreProvisioningReceived on the remote Binder endpoint.
+// OnPreProvisioningReceived invokes onPreProvisioningReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnPreProvisioningReceived on the IRcsConfigCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RcsConfigCallbackProxy) OnPreProvisioningReceived(
 	ctx context.Context,
 	config []byte,

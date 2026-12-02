@@ -76,9 +76,9 @@ func (p *RemoteAccessProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteAccess = (*RemoteAccessProxy)(nil)
 
-// GetVehicleId calls getVehicleId on the remote Binder endpoint.
+// GetVehicleId invokes getVehicleId on the Binder endpoint and processes its reply.
 //
-// Example: call GetVehicleId on the IRemoteAccess service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RemoteAccessProxy) GetVehicleId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -152,9 +152,9 @@ func (p *RemoteAccessProxy) GetVehicleId(
 	return _result, nil
 }
 
-// GetWakeupServiceName calls getWakeupServiceName on the remote Binder endpoint.
+// GetWakeupServiceName invokes getWakeupServiceName on the Binder endpoint and processes its reply.
 //
-// Example: call GetWakeupServiceName on the IRemoteAccess service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RemoteAccessProxy) GetWakeupServiceName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -228,9 +228,9 @@ func (p *RemoteAccessProxy) GetWakeupServiceName(
 	return _result, nil
 }
 
-// GetProcessorId calls getProcessorId on the remote Binder endpoint.
+// GetProcessorId invokes getProcessorId on the Binder endpoint and processes its reply.
 //
-// Example: call GetProcessorId on the IRemoteAccess service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RemoteAccessProxy) GetProcessorId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -304,9 +304,9 @@ func (p *RemoteAccessProxy) GetProcessorId(
 	return _result, nil
 }
 
-// SetRemoteTaskCallback calls setRemoteTaskCallback on the remote Binder endpoint.
+// SetRemoteTaskCallback invokes setRemoteTaskCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetRemoteTaskCallback on the IRemoteAccess service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RemoteAccessProxy) SetRemoteTaskCallback(
 	ctx context.Context,
 	callback IRemoteTaskCallback,
@@ -391,9 +391,9 @@ func (p *RemoteAccessProxy) SetRemoteTaskCallback(
 	return nil
 }
 
-// ClearRemoteTaskCallback calls clearRemoteTaskCallback on the remote Binder endpoint.
+// ClearRemoteTaskCallback invokes clearRemoteTaskCallback on the Binder endpoint and processes its reply.
 //
-// Example: call ClearRemoteTaskCallback on the IRemoteAccess service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RemoteAccessProxy) ClearRemoteTaskCallback(
 	ctx context.Context,
 ) (_err error) {
@@ -462,9 +462,9 @@ func (p *RemoteAccessProxy) ClearRemoteTaskCallback(
 	return nil
 }
 
-// NotifyApStateChange calls notifyApStateChange on the remote Binder endpoint.
+// NotifyApStateChange invokes notifyApStateChange on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyApStateChange on the IRemoteAccess service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RemoteAccessProxy) NotifyApStateChange(
 	ctx context.Context,
 	state ApState,
@@ -543,9 +543,9 @@ func (p *RemoteAccessProxy) NotifyApStateChange(
 	return nil
 }
 
-// IsTaskScheduleSupported calls isTaskScheduleSupported on the remote Binder endpoint.
+// IsTaskScheduleSupported invokes isTaskScheduleSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsTaskScheduleSupported on the IRemoteAccess service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RemoteAccessProxy) IsTaskScheduleSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -619,9 +619,9 @@ func (p *RemoteAccessProxy) IsTaskScheduleSupported(
 	return _result, nil
 }
 
-// GetSupportedTaskTypesForScheduling calls getSupportedTaskTypesForScheduling on the remote Binder endpoint.
+// GetSupportedTaskTypesForScheduling invokes getSupportedTaskTypesForScheduling on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedTaskTypesForScheduling on the IRemoteAccess service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RemoteAccessProxy) GetSupportedTaskTypesForScheduling(
 	ctx context.Context,
 ) (_result []TaskType, _err error) {
@@ -709,9 +709,9 @@ func (p *RemoteAccessProxy) GetSupportedTaskTypesForScheduling(
 	return _result, nil
 }
 
-// ScheduleTask calls scheduleTask on the remote Binder endpoint.
+// ScheduleTask invokes scheduleTask on the Binder endpoint and processes its reply.
 //
-// Example: call ScheduleTask on the IRemoteAccess service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RemoteAccessProxy) ScheduleTask(
 	ctx context.Context,
 	scheduleInfo ScheduleInfo,
@@ -790,9 +790,9 @@ func (p *RemoteAccessProxy) ScheduleTask(
 	return nil
 }
 
-// UnscheduleTask calls unscheduleTask on the remote Binder endpoint.
+// UnscheduleTask invokes unscheduleTask on the Binder endpoint and processes its reply.
 //
-// Example: call UnscheduleTask on the IRemoteAccess service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RemoteAccessProxy) UnscheduleTask(
 	ctx context.Context,
 	clientId string,
@@ -869,9 +869,9 @@ func (p *RemoteAccessProxy) UnscheduleTask(
 	return nil
 }
 
-// UnscheduleAllTasks calls unscheduleAllTasks on the remote Binder endpoint.
+// UnscheduleAllTasks invokes unscheduleAllTasks on the Binder endpoint and processes its reply.
 //
-// Example: call UnscheduleAllTasks on the IRemoteAccess service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RemoteAccessProxy) UnscheduleAllTasks(
 	ctx context.Context,
 	clientId string,
@@ -944,9 +944,9 @@ func (p *RemoteAccessProxy) UnscheduleAllTasks(
 	return nil
 }
 
-// IsTaskScheduled calls isTaskScheduled on the remote Binder endpoint.
+// IsTaskScheduled invokes isTaskScheduled on the Binder endpoint and processes its reply.
 //
-// Example: call IsTaskScheduled on the IRemoteAccess service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RemoteAccessProxy) IsTaskScheduled(
 	ctx context.Context,
 	clientId string,
@@ -1028,9 +1028,9 @@ func (p *RemoteAccessProxy) IsTaskScheduled(
 	return _result, nil
 }
 
-// GetAllPendingScheduledTasks calls getAllPendingScheduledTasks on the remote Binder endpoint.
+// GetAllPendingScheduledTasks invokes getAllPendingScheduledTasks on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllPendingScheduledTasks on the IRemoteAccess service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RemoteAccessProxy) GetAllPendingScheduledTasks(
 	ctx context.Context,
 	clientId string,

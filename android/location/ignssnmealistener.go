@@ -40,9 +40,9 @@ func (p *GnssNmeaListenerProxy) AsBinder() binder.IBinder {
 
 var _ IGnssNmeaListener = (*GnssNmeaListenerProxy)(nil)
 
-// OnNmeaReceived calls onNmeaReceived on the remote Binder endpoint.
+// OnNmeaReceived invokes onNmeaReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnNmeaReceived on the IGnssNmeaListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GnssNmeaListenerProxy) OnNmeaReceived(
 	ctx context.Context,
 	timestamp int64,

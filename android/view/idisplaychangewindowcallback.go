@@ -41,9 +41,9 @@ func (p *DisplayChangeWindowCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IDisplayChangeWindowCallback = (*DisplayChangeWindowCallbackProxy)(nil)
 
-// ContinueDisplayChange calls continueDisplayChange on the remote Binder endpoint.
+// ContinueDisplayChange invokes continueDisplayChange on the Binder endpoint and processes its reply.
 //
-// Example: call ContinueDisplayChange on the IDisplayChangeWindowCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayChangeWindowCallbackProxy) ContinueDisplayChange(
 	ctx context.Context,
 	t window.WindowContainerTransaction,

@@ -54,9 +54,9 @@ func (p *AmbientContextManagerProxy) AsBinder() binder.IBinder {
 
 var _ IAmbientContextManager = (*AmbientContextManagerProxy)(nil)
 
-// RegisterObserver calls registerObserver on the remote Binder endpoint.
+// RegisterObserver invokes registerObserver on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterObserver on the IAmbientContextManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AmbientContextManagerProxy) RegisterObserver(
 	ctx context.Context,
 	request AmbientContextEventRequest,
@@ -163,9 +163,9 @@ func (p *AmbientContextManagerProxy) RegisterObserver(
 	return nil
 }
 
-// RegisterObserverWithCallback calls registerObserverWithCallback on the remote Binder endpoint.
+// RegisterObserverWithCallback invokes registerObserverWithCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterObserverWithCallback on the IAmbientContextManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AmbientContextManagerProxy) RegisterObserverWithCallback(
 	ctx context.Context,
 	request AmbientContextEventRequest,
@@ -264,9 +264,9 @@ func (p *AmbientContextManagerProxy) RegisterObserverWithCallback(
 	return nil
 }
 
-// UnregisterObserver calls unregisterObserver on the remote Binder endpoint.
+// UnregisterObserver invokes unregisterObserver on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterObserver on the IAmbientContextManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AmbientContextManagerProxy) UnregisterObserver(
 	ctx context.Context,
 ) (_err error) {
@@ -339,9 +339,9 @@ func (p *AmbientContextManagerProxy) UnregisterObserver(
 	return nil
 }
 
-// QueryServiceStatus calls queryServiceStatus on the remote Binder endpoint.
+// QueryServiceStatus invokes queryServiceStatus on the Binder endpoint and processes its reply.
 //
-// Example: call QueryServiceStatus on the IAmbientContextManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AmbientContextManagerProxy) QueryServiceStatus(
 	ctx context.Context,
 	eventTypes []int32,
@@ -450,9 +450,9 @@ func (p *AmbientContextManagerProxy) QueryServiceStatus(
 	return nil
 }
 
-// StartConsentActivity calls startConsentActivity on the remote Binder endpoint.
+// StartConsentActivity invokes startConsentActivity on the Binder endpoint and processes its reply.
 //
-// Example: call StartConsentActivity on the IAmbientContextManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AmbientContextManagerProxy) StartConsentActivity(
 	ctx context.Context,
 	eventTypes []int32,

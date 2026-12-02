@@ -40,9 +40,9 @@ func (p *AnnouncementListenerProxy) AsBinder() binder.IBinder {
 
 var _ IAnnouncementListener = (*AnnouncementListenerProxy)(nil)
 
-// OnListUpdated calls onListUpdated on the remote Binder endpoint.
+// OnListUpdated invokes onListUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnListUpdated on the IAnnouncementListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AnnouncementListenerProxy) OnListUpdated(
 	ctx context.Context,
 	activeAnnouncements []Announcement,

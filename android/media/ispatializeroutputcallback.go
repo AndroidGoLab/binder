@@ -40,9 +40,9 @@ func (p *SpatializerOutputCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISpatializerOutputCallback = (*SpatializerOutputCallbackProxy)(nil)
 
-// DispatchSpatializerOutputChanged calls dispatchSpatializerOutputChanged on the remote Binder endpoint.
+// DispatchSpatializerOutputChanged invokes dispatchSpatializerOutputChanged on the Binder endpoint without a service reply.
 //
-// Example: call DispatchSpatializerOutputChanged on the ISpatializerOutputCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SpatializerOutputCallbackProxy) DispatchSpatializerOutputChanged(
 	ctx context.Context,
 	output int32,

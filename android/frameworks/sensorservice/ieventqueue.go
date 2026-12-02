@@ -43,9 +43,9 @@ func (p *EventQueueProxy) AsBinder() binder.IBinder {
 
 var _ IEventQueue = (*EventQueueProxy)(nil)
 
-// DisableSensor calls disableSensor on the remote Binder endpoint.
+// DisableSensor invokes disableSensor on the Binder endpoint and processes its reply.
 //
-// Example: call DisableSensor on the IEventQueue service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *EventQueueProxy) DisableSensor(
 	ctx context.Context,
 	sensorHandle int32,
@@ -118,9 +118,9 @@ func (p *EventQueueProxy) DisableSensor(
 	return nil
 }
 
-// EnableSensor calls enableSensor on the remote Binder endpoint.
+// EnableSensor invokes enableSensor on the Binder endpoint and processes its reply.
 //
-// Example: call EnableSensor on the IEventQueue service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *EventQueueProxy) EnableSensor(
 	ctx context.Context,
 	sensorHandle int32,

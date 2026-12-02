@@ -40,9 +40,9 @@ func (p *BooleanListenerProxy) AsBinder() binder.IBinder {
 
 var _ IBooleanListener = (*BooleanListenerProxy)(nil)
 
-// OnResult calls onResult on the remote Binder endpoint.
+// OnResult invokes onResult on the Binder endpoint without a service reply.
 //
-// Example: call OnResult on the IBooleanListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BooleanListenerProxy) OnResult(
 	ctx context.Context,
 	value bool,

@@ -46,9 +46,9 @@ func (p *TextToSpeechSessionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITextToSpeechSessionCallback = (*TextToSpeechSessionCallbackProxy)(nil)
 
-// OnConnected calls onConnected on the remote Binder endpoint.
+// OnConnected invokes onConnected on the Binder endpoint without a service reply.
 //
-// Example: call OnConnected on the ITextToSpeechSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextToSpeechSessionCallbackProxy) OnConnected(
 	ctx context.Context,
 	session ITextToSpeechSession,
@@ -122,9 +122,9 @@ func (p *TextToSpeechSessionCallbackProxy) OnConnected(
 	return _err
 }
 
-// OnDisconnected calls onDisconnected on the remote Binder endpoint.
+// OnDisconnected invokes onDisconnected on the Binder endpoint without a service reply.
 //
-// Example: call OnDisconnected on the ITextToSpeechSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextToSpeechSessionCallbackProxy) OnDisconnected(
 	ctx context.Context,
 ) (_err error) {
@@ -182,9 +182,9 @@ func (p *TextToSpeechSessionCallbackProxy) OnDisconnected(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the ITextToSpeechSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextToSpeechSessionCallbackProxy) OnError(
 	ctx context.Context,
 	errorInfo string,

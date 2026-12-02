@@ -40,9 +40,9 @@ func (p *OnCompleteListenerProxy) AsBinder() binder.IBinder {
 
 var _ IOnCompleteListener = (*OnCompleteListenerProxy)(nil)
 
-// OnComplete calls onComplete on the remote Binder endpoint.
+// OnComplete invokes onComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnComplete on the IOnCompleteListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnCompleteListenerProxy) OnComplete(
 	ctx context.Context,
 ) (_err error) {

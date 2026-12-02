@@ -40,9 +40,9 @@ func (p *KeyboardBacklightListenerProxy) AsBinder() binder.IBinder {
 
 var _ IKeyboardBacklightListener = (*KeyboardBacklightListenerProxy)(nil)
 
-// OnBrightnessChanged calls onBrightnessChanged on the remote Binder endpoint.
+// OnBrightnessChanged invokes onBrightnessChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnBrightnessChanged on the IKeyboardBacklightListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyboardBacklightListenerProxy) OnBrightnessChanged(
 	ctx context.Context,
 	deviceId int32,

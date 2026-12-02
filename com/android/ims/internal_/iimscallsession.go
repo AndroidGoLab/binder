@@ -148,9 +148,9 @@ func (p *ImsCallSessionProxy) AsBinder() binder.IBinder {
 
 var _ IImsCallSession = (*ImsCallSessionProxy)(nil)
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -219,9 +219,9 @@ func (p *ImsCallSessionProxy) Close(
 	return nil
 }
 
-// GetCallId calls getCallId on the remote Binder endpoint.
+// GetCallId invokes getCallId on the Binder endpoint and processes its reply.
 //
-// Example: call GetCallId on the IImsCallSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsCallSessionProxy) GetCallId(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -295,9 +295,9 @@ func (p *ImsCallSessionProxy) GetCallId(
 	return _result, nil
 }
 
-// GetCallProfile calls getCallProfile on the remote Binder endpoint.
+// GetCallProfile invokes getCallProfile on the Binder endpoint and processes its reply.
 //
-// Example: call GetCallProfile on the IImsCallSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsCallSessionProxy) GetCallProfile(
 	ctx context.Context,
 ) (_result ims.ImsCallProfile, _err error) {
@@ -376,9 +376,9 @@ func (p *ImsCallSessionProxy) GetCallProfile(
 	return _result, nil
 }
 
-// GetLocalCallProfile calls getLocalCallProfile on the remote Binder endpoint.
+// GetLocalCallProfile invokes getLocalCallProfile on the Binder endpoint and processes its reply.
 //
-// Example: call GetLocalCallProfile on the IImsCallSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsCallSessionProxy) GetLocalCallProfile(
 	ctx context.Context,
 ) (_result ims.ImsCallProfile, _err error) {
@@ -457,9 +457,9 @@ func (p *ImsCallSessionProxy) GetLocalCallProfile(
 	return _result, nil
 }
 
-// GetRemoteCallProfile calls getRemoteCallProfile on the remote Binder endpoint.
+// GetRemoteCallProfile invokes getRemoteCallProfile on the Binder endpoint and processes its reply.
 //
-// Example: call GetRemoteCallProfile on the IImsCallSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsCallSessionProxy) GetRemoteCallProfile(
 	ctx context.Context,
 ) (_result ims.ImsCallProfile, _err error) {
@@ -538,9 +538,9 @@ func (p *ImsCallSessionProxy) GetRemoteCallProfile(
 	return _result, nil
 }
 
-// GetProperty calls getProperty on the remote Binder endpoint.
+// GetProperty invokes getProperty on the Binder endpoint and processes its reply.
 //
-// Example: call GetProperty on the IImsCallSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsCallSessionProxy) GetProperty(
 	ctx context.Context,
 	name string,
@@ -618,9 +618,9 @@ func (p *ImsCallSessionProxy) GetProperty(
 	return _result, nil
 }
 
-// GetState calls getState on the remote Binder endpoint.
+// GetState invokes getState on the Binder endpoint and processes its reply.
 //
-// Example: call GetState on the IImsCallSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsCallSessionProxy) GetState(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -694,9 +694,9 @@ func (p *ImsCallSessionProxy) GetState(
 	return _result, nil
 }
 
-// IsInCall calls isInCall on the remote Binder endpoint.
+// IsInCall invokes isInCall on the Binder endpoint and processes its reply.
 //
-// Example: call IsInCall on the IImsCallSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsCallSessionProxy) IsInCall(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -770,9 +770,9 @@ func (p *ImsCallSessionProxy) IsInCall(
 	return _result, nil
 }
 
-// SetListener calls setListener on the remote Binder endpoint.
+// SetListener invokes setListener on the Binder endpoint and processes its reply.
 //
-// Example: call SetListener on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) SetListener(
 	ctx context.Context,
 	listener types.IImsCallSessionListener,
@@ -857,9 +857,9 @@ func (p *ImsCallSessionProxy) SetListener(
 	return nil
 }
 
-// SetMute calls setMute on the remote Binder endpoint.
+// SetMute invokes setMute on the Binder endpoint and processes its reply.
 //
-// Example: call SetMute on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) SetMute(
 	ctx context.Context,
 	muted bool,
@@ -932,9 +932,9 @@ func (p *ImsCallSessionProxy) SetMute(
 	return nil
 }
 
-// Start calls start on the remote Binder endpoint.
+// Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: call Start on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) Start(
 	ctx context.Context,
 	callee string,
@@ -1017,9 +1017,9 @@ func (p *ImsCallSessionProxy) Start(
 	return nil
 }
 
-// StartConference calls startConference on the remote Binder endpoint.
+// StartConference invokes startConference on the Binder endpoint and processes its reply.
 //
-// Example: call StartConference on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) StartConference(
 	ctx context.Context,
 	participants []string,
@@ -1116,9 +1116,9 @@ func (p *ImsCallSessionProxy) StartConference(
 	return nil
 }
 
-// Accept calls accept on the remote Binder endpoint.
+// Accept invokes accept on the Binder endpoint and processes its reply.
 //
-// Example: call Accept on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) Accept(
 	ctx context.Context,
 	callType int32,
@@ -1201,9 +1201,9 @@ func (p *ImsCallSessionProxy) Accept(
 	return nil
 }
 
-// Deflect calls deflect on the remote Binder endpoint.
+// Deflect invokes deflect on the Binder endpoint and processes its reply.
 //
-// Example: call Deflect on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) Deflect(
 	ctx context.Context,
 	deflectNumber string,
@@ -1276,9 +1276,9 @@ func (p *ImsCallSessionProxy) Deflect(
 	return nil
 }
 
-// Reject calls reject on the remote Binder endpoint.
+// Reject invokes reject on the Binder endpoint and processes its reply.
 //
-// Example: call Reject on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) Reject(
 	ctx context.Context,
 	reason int32,
@@ -1351,9 +1351,9 @@ func (p *ImsCallSessionProxy) Reject(
 	return nil
 }
 
-// Transfer calls transfer on the remote Binder endpoint.
+// Transfer invokes transfer on the Binder endpoint and processes its reply.
 //
-// Example: call Transfer on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) Transfer(
 	ctx context.Context,
 	number string,
@@ -1430,9 +1430,9 @@ func (p *ImsCallSessionProxy) Transfer(
 	return nil
 }
 
-// ConsultativeTransfer calls consultativeTransfer on the remote Binder endpoint.
+// ConsultativeTransfer invokes consultativeTransfer on the Binder endpoint and processes its reply.
 //
-// Example: call ConsultativeTransfer on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) ConsultativeTransfer(
 	ctx context.Context,
 	transferToSession IImsCallSession,
@@ -1517,9 +1517,9 @@ func (p *ImsCallSessionProxy) ConsultativeTransfer(
 	return nil
 }
 
-// Terminate calls terminate on the remote Binder endpoint.
+// Terminate invokes terminate on the Binder endpoint and processes its reply.
 //
-// Example: call Terminate on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) Terminate(
 	ctx context.Context,
 	reason int32,
@@ -1592,9 +1592,9 @@ func (p *ImsCallSessionProxy) Terminate(
 	return nil
 }
 
-// Hold calls hold on the remote Binder endpoint.
+// Hold invokes hold on the Binder endpoint and processes its reply.
 //
-// Example: call Hold on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) Hold(
 	ctx context.Context,
 	profile ims.ImsStreamMediaProfile,
@@ -1673,9 +1673,9 @@ func (p *ImsCallSessionProxy) Hold(
 	return nil
 }
 
-// Resume calls resume on the remote Binder endpoint.
+// Resume invokes resume on the Binder endpoint and processes its reply.
 //
-// Example: call Resume on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) Resume(
 	ctx context.Context,
 	profile ims.ImsStreamMediaProfile,
@@ -1754,9 +1754,9 @@ func (p *ImsCallSessionProxy) Resume(
 	return nil
 }
 
-// Merge calls merge on the remote Binder endpoint.
+// Merge invokes merge on the Binder endpoint and processes its reply.
 //
-// Example: call Merge on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) Merge(
 	ctx context.Context,
 ) (_err error) {
@@ -1825,9 +1825,9 @@ func (p *ImsCallSessionProxy) Merge(
 	return nil
 }
 
-// Update calls update on the remote Binder endpoint.
+// Update invokes update on the Binder endpoint and processes its reply.
 //
-// Example: call Update on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) Update(
 	ctx context.Context,
 	callType int32,
@@ -1910,9 +1910,9 @@ func (p *ImsCallSessionProxy) Update(
 	return nil
 }
 
-// ExtendToConference calls extendToConference on the remote Binder endpoint.
+// ExtendToConference invokes extendToConference on the Binder endpoint and processes its reply.
 //
-// Example: call ExtendToConference on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) ExtendToConference(
 	ctx context.Context,
 	participants []string,
@@ -1999,9 +1999,9 @@ func (p *ImsCallSessionProxy) ExtendToConference(
 	return nil
 }
 
-// InviteParticipants calls inviteParticipants on the remote Binder endpoint.
+// InviteParticipants invokes inviteParticipants on the Binder endpoint and processes its reply.
 //
-// Example: call InviteParticipants on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) InviteParticipants(
 	ctx context.Context,
 	participants []string,
@@ -2088,9 +2088,9 @@ func (p *ImsCallSessionProxy) InviteParticipants(
 	return nil
 }
 
-// RemoveParticipants calls removeParticipants on the remote Binder endpoint.
+// RemoveParticipants invokes removeParticipants on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveParticipants on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) RemoveParticipants(
 	ctx context.Context,
 	participants []string,
@@ -2177,9 +2177,9 @@ func (p *ImsCallSessionProxy) RemoveParticipants(
 	return nil
 }
 
-// SendDtmf calls sendDtmf on the remote Binder endpoint.
+// SendDtmf invokes sendDtmf on the Binder endpoint and processes its reply.
 //
-// Example: call SendDtmf on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) SendDtmf(
 	ctx context.Context,
 	c uint16,
@@ -2262,9 +2262,9 @@ func (p *ImsCallSessionProxy) SendDtmf(
 	return nil
 }
 
-// StartDtmf calls startDtmf on the remote Binder endpoint.
+// StartDtmf invokes startDtmf on the Binder endpoint and processes its reply.
 //
-// Example: call StartDtmf on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) StartDtmf(
 	ctx context.Context,
 	c uint16,
@@ -2337,9 +2337,9 @@ func (p *ImsCallSessionProxy) StartDtmf(
 	return nil
 }
 
-// StopDtmf calls stopDtmf on the remote Binder endpoint.
+// StopDtmf invokes stopDtmf on the Binder endpoint and processes its reply.
 //
-// Example: call StopDtmf on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) StopDtmf(
 	ctx context.Context,
 ) (_err error) {
@@ -2408,9 +2408,9 @@ func (p *ImsCallSessionProxy) StopDtmf(
 	return nil
 }
 
-// SendUssd calls sendUssd on the remote Binder endpoint.
+// SendUssd invokes sendUssd on the Binder endpoint and processes its reply.
 //
-// Example: call SendUssd on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) SendUssd(
 	ctx context.Context,
 	ussdMessage string,
@@ -2483,9 +2483,9 @@ func (p *ImsCallSessionProxy) SendUssd(
 	return nil
 }
 
-// GetVideoCallProvider calls getVideoCallProvider on the remote Binder endpoint.
+// GetVideoCallProvider invokes getVideoCallProvider on the Binder endpoint and processes its reply.
 //
-// Example: call GetVideoCallProvider on the IImsCallSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsCallSessionProxy) GetVideoCallProvider(
 	ctx context.Context,
 ) (_result IImsVideoCallProvider, _err error) {
@@ -2570,9 +2570,9 @@ func (p *ImsCallSessionProxy) GetVideoCallProvider(
 	return _result, nil
 }
 
-// IsMultiparty calls isMultiparty on the remote Binder endpoint.
+// IsMultiparty invokes isMultiparty on the Binder endpoint and processes its reply.
 //
-// Example: call IsMultiparty on the IImsCallSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsCallSessionProxy) IsMultiparty(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2646,9 +2646,9 @@ func (p *ImsCallSessionProxy) IsMultiparty(
 	return _result, nil
 }
 
-// SendRttModifyRequest calls sendRttModifyRequest on the remote Binder endpoint.
+// SendRttModifyRequest invokes sendRttModifyRequest on the Binder endpoint and processes its reply.
 //
-// Example: call SendRttModifyRequest on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) SendRttModifyRequest(
 	ctx context.Context,
 	toProfile ims.ImsCallProfile,
@@ -2727,9 +2727,9 @@ func (p *ImsCallSessionProxy) SendRttModifyRequest(
 	return nil
 }
 
-// SendRttModifyResponse calls sendRttModifyResponse on the remote Binder endpoint.
+// SendRttModifyResponse invokes sendRttModifyResponse on the Binder endpoint and processes its reply.
 //
-// Example: call SendRttModifyResponse on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) SendRttModifyResponse(
 	ctx context.Context,
 	status bool,
@@ -2802,9 +2802,9 @@ func (p *ImsCallSessionProxy) SendRttModifyResponse(
 	return nil
 }
 
-// SendRttMessage calls sendRttMessage on the remote Binder endpoint.
+// SendRttMessage invokes sendRttMessage on the Binder endpoint and processes its reply.
 //
-// Example: call SendRttMessage on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) SendRttMessage(
 	ctx context.Context,
 	rttMessage string,
@@ -2877,9 +2877,9 @@ func (p *ImsCallSessionProxy) SendRttMessage(
 	return nil
 }
 
-// SendRtpHeaderExtensions calls sendRtpHeaderExtensions on the remote Binder endpoint.
+// SendRtpHeaderExtensions invokes sendRtpHeaderExtensions on the Binder endpoint and processes its reply.
 //
-// Example: call SendRtpHeaderExtensions on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) SendRtpHeaderExtensions(
 	ctx context.Context,
 	extensions []ims.RtpHeaderExtension,
@@ -2972,9 +2972,9 @@ func (p *ImsCallSessionProxy) SendRtpHeaderExtensions(
 	return nil
 }
 
-// CallSessionNotifyAnbr calls callSessionNotifyAnbr on the remote Binder endpoint.
+// CallSessionNotifyAnbr invokes callSessionNotifyAnbr on the Binder endpoint and processes its reply.
 //
-// Example: call CallSessionNotifyAnbr on the IImsCallSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsCallSessionProxy) CallSessionNotifyAnbr(
 	ctx context.Context,
 	mediaType int32,

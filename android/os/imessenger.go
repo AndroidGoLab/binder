@@ -40,9 +40,9 @@ func (p *MessengerProxy) AsBinder() binder.IBinder {
 
 var _ IMessenger = (*MessengerProxy)(nil)
 
-// Send calls send on the remote Binder endpoint.
+// Send invokes send on the Binder endpoint without a service reply.
 //
-// Example: call Send on the IMessenger service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MessengerProxy) Send(
 	ctx context.Context,
 	msg Message,

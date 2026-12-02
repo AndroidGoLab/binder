@@ -53,9 +53,9 @@ func (p *LocaleManagerProxy) AsBinder() binder.IBinder {
 
 var _ ILocaleManager = (*LocaleManagerProxy)(nil)
 
-// SetApplicationLocales calls setApplicationLocales on the remote Binder endpoint.
+// SetApplicationLocales invokes setApplicationLocales on the Binder endpoint and processes its reply.
 //
-// Example: call SetApplicationLocales on the ILocaleManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LocaleManagerProxy) SetApplicationLocales(
 	ctx context.Context,
 	packageName string,
@@ -146,9 +146,9 @@ func (p *LocaleManagerProxy) SetApplicationLocales(
 	return nil
 }
 
-// GetApplicationLocales calls getApplicationLocales on the remote Binder endpoint.
+// GetApplicationLocales invokes getApplicationLocales on the Binder endpoint and processes its reply.
 //
-// Example: call GetApplicationLocales on the ILocaleManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LocaleManagerProxy) GetApplicationLocales(
 	ctx context.Context,
 	packageName string,
@@ -235,9 +235,9 @@ func (p *LocaleManagerProxy) GetApplicationLocales(
 	return _result, nil
 }
 
-// GetSystemLocales calls getSystemLocales on the remote Binder endpoint.
+// GetSystemLocales invokes getSystemLocales on the Binder endpoint and processes its reply.
 //
-// Example: call GetSystemLocales on the ILocaleManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LocaleManagerProxy) GetSystemLocales(
 	ctx context.Context,
 ) (_result os.LocaleList, _err error) {
@@ -316,9 +316,9 @@ func (p *LocaleManagerProxy) GetSystemLocales(
 	return _result, nil
 }
 
-// SetOverrideLocaleConfig calls setOverrideLocaleConfig on the remote Binder endpoint.
+// SetOverrideLocaleConfig invokes setOverrideLocaleConfig on the Binder endpoint and processes its reply.
 //
-// Example: call SetOverrideLocaleConfig on the ILocaleManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LocaleManagerProxy) SetOverrideLocaleConfig(
 	ctx context.Context,
 	packageName string,
@@ -405,9 +405,9 @@ func (p *LocaleManagerProxy) SetOverrideLocaleConfig(
 	return nil
 }
 
-// GetOverrideLocaleConfig calls getOverrideLocaleConfig on the remote Binder endpoint.
+// GetOverrideLocaleConfig invokes getOverrideLocaleConfig on the Binder endpoint and processes its reply.
 //
-// Example: call GetOverrideLocaleConfig on the ILocaleManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LocaleManagerProxy) GetOverrideLocaleConfig(
 	ctx context.Context,
 	packageName string,

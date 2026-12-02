@@ -52,9 +52,9 @@ func (p *HdmiConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IHdmiConnection = (*HdmiConnectionProxy)(nil)
 
-// GetPortInfo calls getPortInfo on the remote Binder endpoint.
+// GetPortInfo invokes getPortInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetPortInfo on the IHdmiConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiConnectionProxy) GetPortInfo(
 	ctx context.Context,
 ) (_result []HdmiPortInfo, _err error) {
@@ -146,9 +146,9 @@ func (p *HdmiConnectionProxy) GetPortInfo(
 	return _result, nil
 }
 
-// IsConnected calls isConnected on the remote Binder endpoint.
+// IsConnected invokes isConnected on the Binder endpoint and processes its reply.
 //
-// Example: call IsConnected on the IHdmiConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiConnectionProxy) IsConnected(
 	ctx context.Context,
 	portId int32,
@@ -226,9 +226,9 @@ func (p *HdmiConnectionProxy) IsConnected(
 	return _result, nil
 }
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetCallback on the IHdmiConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiConnectionProxy) SetCallback(
 	ctx context.Context,
 	callback IHdmiConnectionCallback,
@@ -313,9 +313,9 @@ func (p *HdmiConnectionProxy) SetCallback(
 	return nil
 }
 
-// SetHpdSignal calls setHpdSignal on the remote Binder endpoint.
+// SetHpdSignal invokes setHpdSignal on the Binder endpoint and processes its reply.
 //
-// Example: call SetHpdSignal on the IHdmiConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HdmiConnectionProxy) SetHpdSignal(
 	ctx context.Context,
 	signal HpdSignal,
@@ -392,9 +392,9 @@ func (p *HdmiConnectionProxy) SetHpdSignal(
 	return nil
 }
 
-// GetHpdSignal calls getHpdSignal on the remote Binder endpoint.
+// GetHpdSignal invokes getHpdSignal on the Binder endpoint and processes its reply.
 //
-// Example: call GetHpdSignal on the IHdmiConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *HdmiConnectionProxy) GetHpdSignal(
 	ctx context.Context,
 	portId int32,

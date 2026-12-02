@@ -90,9 +90,9 @@ func (p *WindowProxy) AsBinder() binder.IBinder {
 
 var _ IWindow = (*WindowProxy)(nil)
 
-// ExecuteCommand calls executeCommand on the remote Binder endpoint.
+// ExecuteCommand invokes executeCommand on the Binder endpoint without a service reply.
 //
-// Example: call ExecuteCommand on the IWindow service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowProxy) ExecuteCommand(
 	ctx context.Context,
 	command string,
@@ -162,9 +162,9 @@ func (p *WindowProxy) ExecuteCommand(
 	return _err
 }
 
-// Resized calls resized on the remote Binder endpoint.
+// Resized invokes resized on the Binder endpoint without a service reply.
 //
-// Example: call Resized on the IWindow service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowProxy) Resized(
 	ctx context.Context,
 	frames window.ClientWindowFrames,
@@ -276,9 +276,9 @@ func (p *WindowProxy) Resized(
 	return _err
 }
 
-// InsetsControlChanged calls insetsControlChanged on the remote Binder endpoint.
+// InsetsControlChanged invokes insetsControlChanged on the Binder endpoint without a service reply.
 //
-// Example: call InsetsControlChanged on the IWindow service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowProxy) InsetsControlChanged(
 	ctx context.Context,
 	insetsState InsetsState,
@@ -370,9 +370,9 @@ func (p *WindowProxy) InsetsControlChanged(
 	return _err
 }
 
-// ShowInsets calls showInsets on the remote Binder endpoint.
+// ShowInsets invokes showInsets on the Binder endpoint without a service reply.
 //
-// Example: call ShowInsets on the IWindow service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowProxy) ShowInsets(
 	ctx context.Context,
 	types int32,
@@ -456,9 +456,9 @@ func (p *WindowProxy) ShowInsets(
 	return _err
 }
 
-// HideInsets calls hideInsets on the remote Binder endpoint.
+// HideInsets invokes hideInsets on the Binder endpoint without a service reply.
 //
-// Example: call HideInsets on the IWindow service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowProxy) HideInsets(
 	ctx context.Context,
 	types int32,
@@ -542,9 +542,9 @@ func (p *WindowProxy) HideInsets(
 	return _err
 }
 
-// Moved calls moved on the remote Binder endpoint.
+// Moved invokes moved on the Binder endpoint without a service reply.
 //
-// Example: call Moved on the IWindow service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowProxy) Moved(
 	ctx context.Context,
 	newX int32,
@@ -610,9 +610,9 @@ func (p *WindowProxy) Moved(
 	return _err
 }
 
-// DispatchAppVisibility calls dispatchAppVisibility on the remote Binder endpoint.
+// DispatchAppVisibility invokes dispatchAppVisibility on the Binder endpoint without a service reply.
 //
-// Example: call DispatchAppVisibility on the IWindow service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowProxy) DispatchAppVisibility(
 	ctx context.Context,
 	visible bool,
@@ -674,9 +674,9 @@ func (p *WindowProxy) DispatchAppVisibility(
 	return _err
 }
 
-// DispatchGetNewSurface calls dispatchGetNewSurface on the remote Binder endpoint.
+// DispatchGetNewSurface invokes dispatchGetNewSurface on the Binder endpoint without a service reply.
 //
-// Example: call DispatchGetNewSurface on the IWindow service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowProxy) DispatchGetNewSurface(
 	ctx context.Context,
 ) (_err error) {
@@ -734,9 +734,9 @@ func (p *WindowProxy) DispatchGetNewSurface(
 	return _err
 }
 
-// CloseSystemDialogs calls closeSystemDialogs on the remote Binder endpoint.
+// CloseSystemDialogs invokes closeSystemDialogs on the Binder endpoint without a service reply.
 //
-// Example: call CloseSystemDialogs on the IWindow service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowProxy) CloseSystemDialogs(
 	ctx context.Context,
 	reason string,
@@ -798,9 +798,9 @@ func (p *WindowProxy) CloseSystemDialogs(
 	return _err
 }
 
-// DispatchWallpaperOffsets calls dispatchWallpaperOffsets on the remote Binder endpoint.
+// DispatchWallpaperOffsets invokes dispatchWallpaperOffsets on the Binder endpoint without a service reply.
 //
-// Example: call DispatchWallpaperOffsets on the IWindow service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowProxy) DispatchWallpaperOffsets(
 	ctx context.Context,
 	x float32,
@@ -882,9 +882,9 @@ func (p *WindowProxy) DispatchWallpaperOffsets(
 	return _err
 }
 
-// DispatchWallpaperCommand calls dispatchWallpaperCommand on the remote Binder endpoint.
+// DispatchWallpaperCommand invokes dispatchWallpaperCommand on the Binder endpoint without a service reply.
 //
-// Example: call DispatchWallpaperCommand on the IWindow service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowProxy) DispatchWallpaperCommand(
 	ctx context.Context,
 	action string,
@@ -972,9 +972,9 @@ func (p *WindowProxy) DispatchWallpaperCommand(
 	return _err
 }
 
-// DispatchDragEvent calls dispatchDragEvent on the remote Binder endpoint.
+// DispatchDragEvent invokes dispatchDragEvent on the Binder endpoint without a service reply.
 //
-// Example: call DispatchDragEvent on the IWindow service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowProxy) DispatchDragEvent(
 	ctx context.Context,
 	event DragEvent,
@@ -1042,9 +1042,9 @@ func (p *WindowProxy) DispatchDragEvent(
 	return _err
 }
 
-// UpdatePointerIcon calls updatePointerIcon on the remote Binder endpoint.
+// UpdatePointerIcon invokes updatePointerIcon on the Binder endpoint without a service reply.
 //
-// Example: call UpdatePointerIcon on the IWindow service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowProxy) UpdatePointerIcon(
 	ctx context.Context,
 	x float32,
@@ -1110,9 +1110,9 @@ func (p *WindowProxy) UpdatePointerIcon(
 	return _err
 }
 
-// DispatchWindowShown calls dispatchWindowShown on the remote Binder endpoint.
+// DispatchWindowShown invokes dispatchWindowShown on the Binder endpoint without a service reply.
 //
-// Example: call DispatchWindowShown on the IWindow service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowProxy) DispatchWindowShown(
 	ctx context.Context,
 ) (_err error) {
@@ -1170,9 +1170,9 @@ func (p *WindowProxy) DispatchWindowShown(
 	return _err
 }
 
-// RequestAppKeyboardShortcuts calls requestAppKeyboardShortcuts on the remote Binder endpoint.
+// RequestAppKeyboardShortcuts invokes requestAppKeyboardShortcuts on the Binder endpoint without a service reply.
 //
-// Example: call RequestAppKeyboardShortcuts on the IWindow service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowProxy) RequestAppKeyboardShortcuts(
 	ctx context.Context,
 	receiver os.IResultReceiver,
@@ -1242,9 +1242,9 @@ func (p *WindowProxy) RequestAppKeyboardShortcuts(
 	return _err
 }
 
-// RequestScrollCapture calls requestScrollCapture on the remote Binder endpoint.
+// RequestScrollCapture invokes requestScrollCapture on the Binder endpoint without a service reply.
 //
-// Example: call RequestScrollCapture on the IWindow service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowProxy) RequestScrollCapture(
 	ctx context.Context,
 	callbacks IScrollCaptureResponseListener,

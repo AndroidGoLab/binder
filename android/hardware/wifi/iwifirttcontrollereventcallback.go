@@ -40,9 +40,9 @@ func (p *WifiRttControllerEventCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IWifiRttControllerEventCallback = (*WifiRttControllerEventCallbackProxy)(nil)
 
-// OnResults calls onResults on the remote Binder endpoint.
+// OnResults invokes onResults on the Binder endpoint without a service reply.
 //
-// Example: call OnResults on the IWifiRttControllerEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiRttControllerEventCallbackProxy) OnResults(
 	ctx context.Context,
 	cmdId int32,

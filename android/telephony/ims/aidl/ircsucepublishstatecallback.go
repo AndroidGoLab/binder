@@ -41,9 +41,9 @@ func (p *RcsUcePublishStateCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IRcsUcePublishStateCallback = (*RcsUcePublishStateCallbackProxy)(nil)
 
-// OnPublishUpdated calls onPublishUpdated on the remote Binder endpoint.
+// OnPublishUpdated invokes onPublishUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnPublishUpdated on the IRcsUcePublishStateCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RcsUcePublishStateCallbackProxy) OnPublishUpdated(
 	ctx context.Context,
 	attributes ims.PublishAttributes,

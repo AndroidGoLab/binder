@@ -54,9 +54,9 @@ func (p *SoundTriggerDetectionServiceProxy) AsBinder() binder.IBinder {
 
 var _ ISoundTriggerDetectionService = (*SoundTriggerDetectionServiceProxy)(nil)
 
-// SetClient calls setClient on the remote Binder endpoint.
+// SetClient invokes setClient on the Binder endpoint without a service reply.
 //
-// Example: call SetClient on the ISoundTriggerDetectionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundTriggerDetectionServiceProxy) SetClient(
 	ctx context.Context,
 	uuid os.ParcelUuid,
@@ -142,9 +142,9 @@ func (p *SoundTriggerDetectionServiceProxy) SetClient(
 	return _err
 }
 
-// RemoveClient calls removeClient on the remote Binder endpoint.
+// RemoveClient invokes removeClient on the Binder endpoint without a service reply.
 //
-// Example: call RemoveClient on the ISoundTriggerDetectionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundTriggerDetectionServiceProxy) RemoveClient(
 	ctx context.Context,
 	uuid os.ParcelUuid,
@@ -212,9 +212,9 @@ func (p *SoundTriggerDetectionServiceProxy) RemoveClient(
 	return _err
 }
 
-// OnGenericRecognitionEvent calls onGenericRecognitionEvent on the remote Binder endpoint.
+// OnGenericRecognitionEvent invokes onGenericRecognitionEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnGenericRecognitionEvent on the ISoundTriggerDetectionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundTriggerDetectionServiceProxy) OnGenericRecognitionEvent(
 	ctx context.Context,
 	uuid os.ParcelUuid,
@@ -296,9 +296,9 @@ func (p *SoundTriggerDetectionServiceProxy) OnGenericRecognitionEvent(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the ISoundTriggerDetectionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundTriggerDetectionServiceProxy) OnError(
 	ctx context.Context,
 	uuid os.ParcelUuid,
@@ -374,9 +374,9 @@ func (p *SoundTriggerDetectionServiceProxy) OnError(
 	return _err
 }
 
-// OnStopOperation calls onStopOperation on the remote Binder endpoint.
+// OnStopOperation invokes onStopOperation on the Binder endpoint without a service reply.
 //
-// Example: call OnStopOperation on the ISoundTriggerDetectionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundTriggerDetectionServiceProxy) OnStopOperation(
 	ctx context.Context,
 	uuid os.ParcelUuid,

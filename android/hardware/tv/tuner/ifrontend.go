@@ -76,9 +76,9 @@ func (p *FrontendProxy) AsBinder() binder.IBinder {
 
 var _ IFrontend = (*FrontendProxy)(nil)
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetCallback on the IFrontend service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FrontendProxy) SetCallback(
 	ctx context.Context,
 	callback IFrontendCallback,
@@ -163,9 +163,9 @@ func (p *FrontendProxy) SetCallback(
 	return nil
 }
 
-// Tune calls tune on the remote Binder endpoint.
+// Tune invokes tune on the Binder endpoint and processes its reply.
 //
-// Example: call Tune on the IFrontend service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FrontendProxy) Tune(
 	ctx context.Context,
 	settings FrontendSettings,
@@ -244,9 +244,9 @@ func (p *FrontendProxy) Tune(
 	return nil
 }
 
-// StopTune calls stopTune on the remote Binder endpoint.
+// StopTune invokes stopTune on the Binder endpoint and processes its reply.
 //
-// Example: call StopTune on the IFrontend service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FrontendProxy) StopTune(
 	ctx context.Context,
 ) (_err error) {
@@ -315,9 +315,9 @@ func (p *FrontendProxy) StopTune(
 	return nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the IFrontend service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FrontendProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -386,9 +386,9 @@ func (p *FrontendProxy) Close(
 	return nil
 }
 
-// Scan calls scan on the remote Binder endpoint.
+// Scan invokes scan on the Binder endpoint and processes its reply.
 //
-// Example: call Scan on the IFrontend service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FrontendProxy) Scan(
 	ctx context.Context,
 	settings FrontendSettings,
@@ -471,9 +471,9 @@ func (p *FrontendProxy) Scan(
 	return nil
 }
 
-// StopScan calls stopScan on the remote Binder endpoint.
+// StopScan invokes stopScan on the Binder endpoint and processes its reply.
 //
-// Example: call StopScan on the IFrontend service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FrontendProxy) StopScan(
 	ctx context.Context,
 ) (_err error) {
@@ -542,9 +542,9 @@ func (p *FrontendProxy) StopScan(
 	return nil
 }
 
-// GetStatus calls getStatus on the remote Binder endpoint.
+// GetStatus invokes getStatus on the Binder endpoint and processes its reply.
 //
-// Example: call GetStatus on the IFrontend service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FrontendProxy) GetStatus(
 	ctx context.Context,
 	statusTypes []FrontendStatusType,
@@ -650,9 +650,9 @@ func (p *FrontendProxy) GetStatus(
 	return _result, nil
 }
 
-// SetLnb calls setLnb on the remote Binder endpoint.
+// SetLnb invokes setLnb on the Binder endpoint and processes its reply.
 //
-// Example: call SetLnb on the IFrontend service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FrontendProxy) SetLnb(
 	ctx context.Context,
 	lnbId int32,
@@ -725,9 +725,9 @@ func (p *FrontendProxy) SetLnb(
 	return nil
 }
 
-// LinkCiCam calls linkCiCam on the remote Binder endpoint.
+// LinkCiCam invokes linkCiCam on the Binder endpoint and processes its reply.
 //
-// Example: call LinkCiCam on the IFrontend service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FrontendProxy) LinkCiCam(
 	ctx context.Context,
 	ciCamId int32,
@@ -805,9 +805,9 @@ func (p *FrontendProxy) LinkCiCam(
 	return _result, nil
 }
 
-// UnlinkCiCam calls unlinkCiCam on the remote Binder endpoint.
+// UnlinkCiCam invokes unlinkCiCam on the Binder endpoint and processes its reply.
 //
-// Example: call UnlinkCiCam on the IFrontend service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FrontendProxy) UnlinkCiCam(
 	ctx context.Context,
 	ciCamId int32,
@@ -880,9 +880,9 @@ func (p *FrontendProxy) UnlinkCiCam(
 	return nil
 }
 
-// GetHardwareInfo calls getHardwareInfo on the remote Binder endpoint.
+// GetHardwareInfo invokes getHardwareInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetHardwareInfo on the IFrontend service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FrontendProxy) GetHardwareInfo(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -956,9 +956,9 @@ func (p *FrontendProxy) GetHardwareInfo(
 	return _result, nil
 }
 
-// RemoveOutputPid calls removeOutputPid on the remote Binder endpoint.
+// RemoveOutputPid invokes removeOutputPid on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveOutputPid on the IFrontend service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FrontendProxy) RemoveOutputPid(
 	ctx context.Context,
 	pid int32,
@@ -1031,9 +1031,9 @@ func (p *FrontendProxy) RemoveOutputPid(
 	return nil
 }
 
-// GetFrontendStatusReadiness calls getFrontendStatusReadiness on the remote Binder endpoint.
+// GetFrontendStatusReadiness invokes getFrontendStatusReadiness on the Binder endpoint and processes its reply.
 //
-// Example: call GetFrontendStatusReadiness on the IFrontend service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FrontendProxy) GetFrontendStatusReadiness(
 	ctx context.Context,
 	statusTypes []FrontendStatusType,

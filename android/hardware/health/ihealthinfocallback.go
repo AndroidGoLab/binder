@@ -40,9 +40,9 @@ func (p *HealthInfoCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IHealthInfoCallback = (*HealthInfoCallbackProxy)(nil)
 
-// HealthInfoChanged calls healthInfoChanged on the remote Binder endpoint.
+// HealthInfoChanged invokes healthInfoChanged on the Binder endpoint without a service reply.
 //
-// Example: call HealthInfoChanged on the IHealthInfoCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HealthInfoCallbackProxy) HealthInfoChanged(
 	ctx context.Context,
 	info HealthInfo,

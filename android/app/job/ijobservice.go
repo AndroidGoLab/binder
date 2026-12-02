@@ -52,9 +52,9 @@ func (p *JobServiceProxy) AsBinder() binder.IBinder {
 
 var _ IJobService = (*JobServiceProxy)(nil)
 
-// StartJob calls startJob on the remote Binder endpoint.
+// StartJob invokes startJob on the Binder endpoint without a service reply.
 //
-// Example: call StartJob on the IJobService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *JobServiceProxy) StartJob(
 	ctx context.Context,
 	jobParams JobParameters,
@@ -122,9 +122,9 @@ func (p *JobServiceProxy) StartJob(
 	return _err
 }
 
-// StopJob calls stopJob on the remote Binder endpoint.
+// StopJob invokes stopJob on the Binder endpoint without a service reply.
 //
-// Example: call StopJob on the IJobService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *JobServiceProxy) StopJob(
 	ctx context.Context,
 	jobParams JobParameters,
@@ -192,9 +192,9 @@ func (p *JobServiceProxy) StopJob(
 	return _err
 }
 
-// OnNetworkChanged calls onNetworkChanged on the remote Binder endpoint.
+// OnNetworkChanged invokes onNetworkChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnNetworkChanged on the IJobService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *JobServiceProxy) OnNetworkChanged(
 	ctx context.Context,
 	jobParams JobParameters,
@@ -262,9 +262,9 @@ func (p *JobServiceProxy) OnNetworkChanged(
 	return _err
 }
 
-// GetTransferredDownloadBytes calls getTransferredDownloadBytes on the remote Binder endpoint.
+// GetTransferredDownloadBytes invokes getTransferredDownloadBytes on the Binder endpoint without a service reply.
 //
-// Example: call GetTransferredDownloadBytes on the IJobService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *JobServiceProxy) GetTransferredDownloadBytes(
 	ctx context.Context,
 	jobParams JobParameters,
@@ -342,9 +342,9 @@ func (p *JobServiceProxy) GetTransferredDownloadBytes(
 	return _err
 }
 
-// GetTransferredUploadBytes calls getTransferredUploadBytes on the remote Binder endpoint.
+// GetTransferredUploadBytes invokes getTransferredUploadBytes on the Binder endpoint without a service reply.
 //
-// Example: call GetTransferredUploadBytes on the IJobService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *JobServiceProxy) GetTransferredUploadBytes(
 	ctx context.Context,
 	jobParams JobParameters,

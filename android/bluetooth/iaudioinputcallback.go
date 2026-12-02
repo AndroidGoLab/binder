@@ -55,9 +55,9 @@ func (p *AudioInputCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAudioInputCallback = (*AudioInputCallbackProxy)(nil)
 
-// OnDescriptionChanged calls onDescriptionChanged on the remote Binder endpoint.
+// OnDescriptionChanged invokes onDescriptionChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnDescriptionChanged on the IAudioInputCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioInputCallbackProxy) OnDescriptionChanged(
 	ctx context.Context,
 	description string,
@@ -119,9 +119,9 @@ func (p *AudioInputCallbackProxy) OnDescriptionChanged(
 	return _err
 }
 
-// OnStatusChanged calls onStatusChanged on the remote Binder endpoint.
+// OnStatusChanged invokes onStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStatusChanged on the IAudioInputCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioInputCallbackProxy) OnStatusChanged(
 	ctx context.Context,
 	status int32,
@@ -183,9 +183,9 @@ func (p *AudioInputCallbackProxy) OnStatusChanged(
 	return _err
 }
 
-// OnStateChanged calls onStateChanged on the remote Binder endpoint.
+// OnStateChanged invokes onStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStateChanged on the IAudioInputCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioInputCallbackProxy) OnStateChanged(
 	ctx context.Context,
 	gainSetting int32,
@@ -255,9 +255,9 @@ func (p *AudioInputCallbackProxy) OnStateChanged(
 	return _err
 }
 
-// OnSetGainSettingFailed calls onSetGainSettingFailed on the remote Binder endpoint.
+// OnSetGainSettingFailed invokes onSetGainSettingFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnSetGainSettingFailed on the IAudioInputCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioInputCallbackProxy) OnSetGainSettingFailed(
 	ctx context.Context,
 ) (_err error) {
@@ -315,9 +315,9 @@ func (p *AudioInputCallbackProxy) OnSetGainSettingFailed(
 	return _err
 }
 
-// OnSetGainModeFailed calls onSetGainModeFailed on the remote Binder endpoint.
+// OnSetGainModeFailed invokes onSetGainModeFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnSetGainModeFailed on the IAudioInputCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioInputCallbackProxy) OnSetGainModeFailed(
 	ctx context.Context,
 ) (_err error) {
@@ -375,9 +375,9 @@ func (p *AudioInputCallbackProxy) OnSetGainModeFailed(
 	return _err
 }
 
-// OnSetMuteFailed calls onSetMuteFailed on the remote Binder endpoint.
+// OnSetMuteFailed invokes onSetMuteFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnSetMuteFailed on the IAudioInputCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioInputCallbackProxy) OnSetMuteFailed(
 	ctx context.Context,
 ) (_err error) {

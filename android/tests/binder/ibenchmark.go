@@ -40,9 +40,9 @@ func (p *BenchmarkProxy) AsBinder() binder.IBinder {
 
 var _ IBenchmark = (*BenchmarkProxy)(nil)
 
-// SendVec calls sendVec on the remote Binder endpoint.
+// SendVec invokes sendVec on the Binder endpoint and processes its reply.
 //
-// Example: call SendVec on the IBenchmark service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BenchmarkProxy) SendVec(
 	ctx context.Context,
 	data []byte,

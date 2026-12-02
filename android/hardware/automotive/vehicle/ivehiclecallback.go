@@ -49,9 +49,9 @@ func (p *VehicleCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IVehicleCallback = (*VehicleCallbackProxy)(nil)
 
-// OnGetValues calls onGetValues on the remote Binder endpoint.
+// OnGetValues invokes onGetValues on the Binder endpoint without a service reply.
 //
-// Example: call OnGetValues on the IVehicleCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VehicleCallbackProxy) OnGetValues(
 	ctx context.Context,
 	responses GetValueResults,
@@ -119,9 +119,9 @@ func (p *VehicleCallbackProxy) OnGetValues(
 	return _err
 }
 
-// OnSetValues calls onSetValues on the remote Binder endpoint.
+// OnSetValues invokes onSetValues on the Binder endpoint without a service reply.
 //
-// Example: call OnSetValues on the IVehicleCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VehicleCallbackProxy) OnSetValues(
 	ctx context.Context,
 	responses SetValueResults,
@@ -189,9 +189,9 @@ func (p *VehicleCallbackProxy) OnSetValues(
 	return _err
 }
 
-// OnPropertyEvent calls onPropertyEvent on the remote Binder endpoint.
+// OnPropertyEvent invokes onPropertyEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnPropertyEvent on the IVehicleCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VehicleCallbackProxy) OnPropertyEvent(
 	ctx context.Context,
 	propValues VehiclePropValues,
@@ -263,9 +263,9 @@ func (p *VehicleCallbackProxy) OnPropertyEvent(
 	return _err
 }
 
-// OnPropertySetError calls onPropertySetError on the remote Binder endpoint.
+// OnPropertySetError invokes onPropertySetError on the Binder endpoint without a service reply.
 //
-// Example: call OnPropertySetError on the IVehicleCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VehicleCallbackProxy) OnPropertySetError(
 	ctx context.Context,
 	errors VehiclePropErrors,

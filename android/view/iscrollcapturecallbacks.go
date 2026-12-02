@@ -47,9 +47,9 @@ func (p *ScrollCaptureCallbacksProxy) AsBinder() binder.IBinder {
 
 var _ IScrollCaptureCallbacks = (*ScrollCaptureCallbacksProxy)(nil)
 
-// OnCaptureStarted calls onCaptureStarted on the remote Binder endpoint.
+// OnCaptureStarted invokes onCaptureStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnCaptureStarted on the IScrollCaptureCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ScrollCaptureCallbacksProxy) OnCaptureStarted(
 	ctx context.Context,
 ) (_err error) {
@@ -107,9 +107,9 @@ func (p *ScrollCaptureCallbacksProxy) OnCaptureStarted(
 	return _err
 }
 
-// OnImageRequestCompleted calls onImageRequestCompleted on the remote Binder endpoint.
+// OnImageRequestCompleted invokes onImageRequestCompleted on the Binder endpoint without a service reply.
 //
-// Example: call OnImageRequestCompleted on the IScrollCaptureCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ScrollCaptureCallbacksProxy) OnImageRequestCompleted(
 	ctx context.Context,
 	flags int32,
@@ -181,9 +181,9 @@ func (p *ScrollCaptureCallbacksProxy) OnImageRequestCompleted(
 	return _err
 }
 
-// OnCaptureEnded calls onCaptureEnded on the remote Binder endpoint.
+// OnCaptureEnded invokes onCaptureEnded on the Binder endpoint without a service reply.
 //
-// Example: call OnCaptureEnded on the IScrollCaptureCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ScrollCaptureCallbacksProxy) OnCaptureEnded(
 	ctx context.Context,
 ) (_err error) {

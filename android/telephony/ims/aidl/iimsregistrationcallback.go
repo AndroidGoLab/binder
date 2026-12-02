@@ -57,9 +57,9 @@ func (p *ImsRegistrationCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IImsRegistrationCallback = (*ImsRegistrationCallbackProxy)(nil)
 
-// OnRegistered calls onRegistered on the remote Binder endpoint.
+// OnRegistered invokes onRegistered on the Binder endpoint without a service reply.
 //
-// Example: call OnRegistered on the IImsRegistrationCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationCallbackProxy) OnRegistered(
 	ctx context.Context,
 	attr ims.ImsRegistrationAttributes,
@@ -127,9 +127,9 @@ func (p *ImsRegistrationCallbackProxy) OnRegistered(
 	return _err
 }
 
-// OnRegistering calls onRegistering on the remote Binder endpoint.
+// OnRegistering invokes onRegistering on the Binder endpoint without a service reply.
 //
-// Example: call OnRegistering on the IImsRegistrationCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationCallbackProxy) OnRegistering(
 	ctx context.Context,
 	attr ims.ImsRegistrationAttributes,
@@ -197,9 +197,9 @@ func (p *ImsRegistrationCallbackProxy) OnRegistering(
 	return _err
 }
 
-// OnDeregistered calls onDeregistered on the remote Binder endpoint.
+// OnDeregistered invokes onDeregistered on the Binder endpoint without a service reply.
 //
-// Example: call OnDeregistered on the IImsRegistrationCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationCallbackProxy) OnDeregistered(
 	ctx context.Context,
 	info ims.ImsReasonInfo,
@@ -275,9 +275,9 @@ func (p *ImsRegistrationCallbackProxy) OnDeregistered(
 	return _err
 }
 
-// OnDeregisteredWithDetails calls onDeregisteredWithDetails on the remote Binder endpoint.
+// OnDeregisteredWithDetails invokes onDeregisteredWithDetails on the Binder endpoint without a service reply.
 //
-// Example: call OnDeregisteredWithDetails on the IImsRegistrationCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationCallbackProxy) OnDeregisteredWithDetails(
 	ctx context.Context,
 	info ims.ImsReasonInfo,
@@ -363,9 +363,9 @@ func (p *ImsRegistrationCallbackProxy) OnDeregisteredWithDetails(
 	return _err
 }
 
-// OnTechnologyChangeFailed calls onTechnologyChangeFailed on the remote Binder endpoint.
+// OnTechnologyChangeFailed invokes onTechnologyChangeFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnTechnologyChangeFailed on the IImsRegistrationCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationCallbackProxy) OnTechnologyChangeFailed(
 	ctx context.Context,
 	imsRadioTech int32,
@@ -437,9 +437,9 @@ func (p *ImsRegistrationCallbackProxy) OnTechnologyChangeFailed(
 	return _err
 }
 
-// OnSubscriberAssociatedUriChanged calls onSubscriberAssociatedUriChanged on the remote Binder endpoint.
+// OnSubscriberAssociatedUriChanged invokes onSubscriberAssociatedUriChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSubscriberAssociatedUriChanged on the IImsRegistrationCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsRegistrationCallbackProxy) OnSubscriberAssociatedUriChanged(
 	ctx context.Context,
 	uris []types.Uri,

@@ -64,9 +64,9 @@ func (p *RadioConfigProxy) AsBinder() binder.IBinder {
 
 var _ IRadioConfig = (*RadioConfigProxy)(nil)
 
-// GetHalDeviceCapabilities calls getHalDeviceCapabilities on the remote Binder endpoint.
+// GetHalDeviceCapabilities invokes getHalDeviceCapabilities on the Binder endpoint without a service reply.
 //
-// Example: call GetHalDeviceCapabilities on the IRadioConfig service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioConfigProxy) GetHalDeviceCapabilities(
 	ctx context.Context,
 	serial int32,
@@ -128,9 +128,9 @@ func (p *RadioConfigProxy) GetHalDeviceCapabilities(
 	return _err
 }
 
-// GetNumOfLiveModems calls getNumOfLiveModems on the remote Binder endpoint.
+// GetNumOfLiveModems invokes getNumOfLiveModems on the Binder endpoint without a service reply.
 //
-// Example: call GetNumOfLiveModems on the IRadioConfig service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioConfigProxy) GetNumOfLiveModems(
 	ctx context.Context,
 	serial int32,
@@ -192,9 +192,9 @@ func (p *RadioConfigProxy) GetNumOfLiveModems(
 	return _err
 }
 
-// GetPhoneCapability calls getPhoneCapability on the remote Binder endpoint.
+// GetPhoneCapability invokes getPhoneCapability on the Binder endpoint without a service reply.
 //
-// Example: call GetPhoneCapability on the IRadioConfig service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioConfigProxy) GetPhoneCapability(
 	ctx context.Context,
 	serial int32,
@@ -256,9 +256,9 @@ func (p *RadioConfigProxy) GetPhoneCapability(
 	return _err
 }
 
-// GetSimSlotsStatus calls getSimSlotsStatus on the remote Binder endpoint.
+// GetSimSlotsStatus invokes getSimSlotsStatus on the Binder endpoint without a service reply.
 //
-// Example: call GetSimSlotsStatus on the IRadioConfig service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioConfigProxy) GetSimSlotsStatus(
 	ctx context.Context,
 	serial int32,
@@ -320,9 +320,9 @@ func (p *RadioConfigProxy) GetSimSlotsStatus(
 	return _err
 }
 
-// SetNumOfLiveModems calls setNumOfLiveModems on the remote Binder endpoint.
+// SetNumOfLiveModems invokes setNumOfLiveModems on the Binder endpoint without a service reply.
 //
-// Example: call SetNumOfLiveModems on the IRadioConfig service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioConfigProxy) SetNumOfLiveModems(
 	ctx context.Context,
 	serial int32,
@@ -388,9 +388,9 @@ func (p *RadioConfigProxy) SetNumOfLiveModems(
 	return _err
 }
 
-// SetPreferredDataModem calls setPreferredDataModem on the remote Binder endpoint.
+// SetPreferredDataModem invokes setPreferredDataModem on the Binder endpoint without a service reply.
 //
-// Example: call SetPreferredDataModem on the IRadioConfig service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioConfigProxy) SetPreferredDataModem(
 	ctx context.Context,
 	serial int32,
@@ -456,9 +456,9 @@ func (p *RadioConfigProxy) SetPreferredDataModem(
 	return _err
 }
 
-// SetResponseFunctions calls setResponseFunctions on the remote Binder endpoint.
+// SetResponseFunctions invokes setResponseFunctions on the Binder endpoint without a service reply.
 //
-// Example: call SetResponseFunctions on the IRadioConfig service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioConfigProxy) SetResponseFunctions(
 	ctx context.Context,
 	radioConfigResponse IRadioConfigResponse,
@@ -532,9 +532,9 @@ func (p *RadioConfigProxy) SetResponseFunctions(
 	return _err
 }
 
-// SetSimSlotsMapping calls setSimSlotsMapping on the remote Binder endpoint.
+// SetSimSlotsMapping invokes setSimSlotsMapping on the Binder endpoint without a service reply.
 //
-// Example: call SetSimSlotsMapping on the IRadioConfig service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioConfigProxy) SetSimSlotsMapping(
 	ctx context.Context,
 	serial int32,
@@ -616,9 +616,9 @@ func (p *RadioConfigProxy) SetSimSlotsMapping(
 	return _err
 }
 
-// GetSimultaneousCallingSupport calls getSimultaneousCallingSupport on the remote Binder endpoint.
+// GetSimultaneousCallingSupport invokes getSimultaneousCallingSupport on the Binder endpoint without a service reply.
 //
-// Example: call GetSimultaneousCallingSupport on the IRadioConfig service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioConfigProxy) GetSimultaneousCallingSupport(
 	ctx context.Context,
 	serial int32,

@@ -46,9 +46,9 @@ func (p *MediaProjectionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IMediaProjectionCallback = (*MediaProjectionCallbackProxy)(nil)
 
-// OnStop calls onStop on the remote Binder endpoint.
+// OnStop invokes onStop on the Binder endpoint without a service reply.
 //
-// Example: call OnStop on the IMediaProjectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaProjectionCallbackProxy) OnStop(
 	ctx context.Context,
 ) (_err error) {
@@ -106,9 +106,9 @@ func (p *MediaProjectionCallbackProxy) OnStop(
 	return _err
 }
 
-// OnCapturedContentResize calls onCapturedContentResize on the remote Binder endpoint.
+// OnCapturedContentResize invokes onCapturedContentResize on the Binder endpoint without a service reply.
 //
-// Example: call OnCapturedContentResize on the IMediaProjectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaProjectionCallbackProxy) OnCapturedContentResize(
 	ctx context.Context,
 	width int32,
@@ -174,9 +174,9 @@ func (p *MediaProjectionCallbackProxy) OnCapturedContentResize(
 	return _err
 }
 
-// OnCapturedContentVisibilityChanged calls onCapturedContentVisibilityChanged on the remote Binder endpoint.
+// OnCapturedContentVisibilityChanged invokes onCapturedContentVisibilityChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCapturedContentVisibilityChanged on the IMediaProjectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaProjectionCallbackProxy) OnCapturedContentVisibilityChanged(
 	ctx context.Context,
 	isVisible bool,

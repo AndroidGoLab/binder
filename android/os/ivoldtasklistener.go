@@ -43,9 +43,9 @@ func (p *VoldTaskListenerProxy) AsBinder() binder.IBinder {
 
 var _ IVoldTaskListener = (*VoldTaskListenerProxy)(nil)
 
-// OnStatus calls onStatus on the remote Binder endpoint.
+// OnStatus invokes onStatus on the Binder endpoint without a service reply.
 //
-// Example: call OnStatus on the IVoldTaskListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoldTaskListenerProxy) OnStatus(
 	ctx context.Context,
 	status int32,
@@ -117,9 +117,9 @@ func (p *VoldTaskListenerProxy) OnStatus(
 	return _err
 }
 
-// OnFinished calls onFinished on the remote Binder endpoint.
+// OnFinished invokes onFinished on the Binder endpoint without a service reply.
 //
-// Example: call OnFinished on the IVoldTaskListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoldTaskListenerProxy) OnFinished(
 	ctx context.Context,
 	status int32,

@@ -52,9 +52,9 @@ func (p *AGnssProxy) AsBinder() binder.IBinder {
 
 var _ IAGnss = (*AGnssProxy)(nil)
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetCallback on the IAGnss service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AGnssProxy) SetCallback(
 	ctx context.Context,
 	callback IAGnssCallback,
@@ -139,9 +139,9 @@ func (p *AGnssProxy) SetCallback(
 	return nil
 }
 
-// DataConnClosed calls dataConnClosed on the remote Binder endpoint.
+// DataConnClosed invokes dataConnClosed on the Binder endpoint and processes its reply.
 //
-// Example: call DataConnClosed on the IAGnss service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AGnssProxy) DataConnClosed(
 	ctx context.Context,
 ) (_err error) {
@@ -210,9 +210,9 @@ func (p *AGnssProxy) DataConnClosed(
 	return nil
 }
 
-// DataConnFailed calls dataConnFailed on the remote Binder endpoint.
+// DataConnFailed invokes dataConnFailed on the Binder endpoint and processes its reply.
 //
-// Example: call DataConnFailed on the IAGnss service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AGnssProxy) DataConnFailed(
 	ctx context.Context,
 ) (_err error) {
@@ -281,9 +281,9 @@ func (p *AGnssProxy) DataConnFailed(
 	return nil
 }
 
-// SetServer calls setServer on the remote Binder endpoint.
+// SetServer invokes setServer on the Binder endpoint and processes its reply.
 //
-// Example: call SetServer on the IAGnss service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AGnssProxy) SetServer(
 	ctx context.Context,
 	type_ IAGnssCallbackAGnssType,
@@ -364,9 +364,9 @@ func (p *AGnssProxy) SetServer(
 	return nil
 }
 
-// DataConnOpen calls dataConnOpen on the remote Binder endpoint.
+// DataConnOpen invokes dataConnOpen on the Binder endpoint and processes its reply.
 //
-// Example: call DataConnOpen on the IAGnss service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AGnssProxy) DataConnOpen(
 	ctx context.Context,
 	networkHandle int64,

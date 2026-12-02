@@ -55,9 +55,9 @@ func (p *SupplicantStaNetworkCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISupplicantStaNetworkCallback = (*SupplicantStaNetworkCallbackProxy)(nil)
 
-// OnNetworkEapIdentityRequest calls onNetworkEapIdentityRequest on the remote Binder endpoint.
+// OnNetworkEapIdentityRequest invokes onNetworkEapIdentityRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnNetworkEapIdentityRequest on the ISupplicantStaNetworkCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapIdentityRequest(
 	ctx context.Context,
 ) (_err error) {
@@ -115,9 +115,9 @@ func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapIdentityRequest(
 	return _err
 }
 
-// OnNetworkEapSimGsmAuthRequest calls onNetworkEapSimGsmAuthRequest on the remote Binder endpoint.
+// OnNetworkEapSimGsmAuthRequest invokes onNetworkEapSimGsmAuthRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnNetworkEapSimGsmAuthRequest on the ISupplicantStaNetworkCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapSimGsmAuthRequest(
 	ctx context.Context,
 	params NetworkRequestEapSimGsmAuthParams,
@@ -185,9 +185,9 @@ func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapSimGsmAuthRequest(
 	return _err
 }
 
-// OnNetworkEapSimUmtsAuthRequest calls onNetworkEapSimUmtsAuthRequest on the remote Binder endpoint.
+// OnNetworkEapSimUmtsAuthRequest invokes onNetworkEapSimUmtsAuthRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnNetworkEapSimUmtsAuthRequest on the ISupplicantStaNetworkCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapSimUmtsAuthRequest(
 	ctx context.Context,
 	params NetworkRequestEapSimUmtsAuthParams,
@@ -255,9 +255,9 @@ func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapSimUmtsAuthRequest(
 	return _err
 }
 
-// OnTransitionDisable calls onTransitionDisable on the remote Binder endpoint.
+// OnTransitionDisable invokes onTransitionDisable on the Binder endpoint without a service reply.
 //
-// Example: call OnTransitionDisable on the ISupplicantStaNetworkCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaNetworkCallbackProxy) OnTransitionDisable(
 	ctx context.Context,
 	ind TransitionDisableIndication,
@@ -319,9 +319,9 @@ func (p *SupplicantStaNetworkCallbackProxy) OnTransitionDisable(
 	return _err
 }
 
-// OnServerCertificateAvailable calls onServerCertificateAvailable on the remote Binder endpoint.
+// OnServerCertificateAvailable invokes onServerCertificateAvailable on the Binder endpoint without a service reply.
 //
-// Example: call OnServerCertificateAvailable on the ISupplicantStaNetworkCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaNetworkCallbackProxy) OnServerCertificateAvailable(
 	ctx context.Context,
 	depth int32,
@@ -419,9 +419,9 @@ func (p *SupplicantStaNetworkCallbackProxy) OnServerCertificateAvailable(
 	return _err
 }
 
-// OnPermanentIdReqDenied calls onPermanentIdReqDenied on the remote Binder endpoint.
+// OnPermanentIdReqDenied invokes onPermanentIdReqDenied on the Binder endpoint without a service reply.
 //
-// Example: call OnPermanentIdReqDenied on the ISupplicantStaNetworkCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaNetworkCallbackProxy) OnPermanentIdReqDenied(
 	ctx context.Context,
 ) (_err error) {

@@ -60,9 +60,9 @@ func (p *UriGrantsManagerProxy) AsBinder() binder.IBinder {
 
 var _ IUriGrantsManager = (*UriGrantsManagerProxy)(nil)
 
-// TakePersistableUriPermission calls takePersistableUriPermission on the remote Binder endpoint.
+// TakePersistableUriPermission invokes takePersistableUriPermission on the Binder endpoint and processes its reply.
 //
-// Example: call TakePersistableUriPermission on the IUriGrantsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UriGrantsManagerProxy) TakePersistableUriPermission(
 	ctx context.Context,
 	uri net.Uri,
@@ -161,9 +161,9 @@ func (p *UriGrantsManagerProxy) TakePersistableUriPermission(
 	return nil
 }
 
-// ReleasePersistableUriPermission calls releasePersistableUriPermission on the remote Binder endpoint.
+// ReleasePersistableUriPermission invokes releasePersistableUriPermission on the Binder endpoint and processes its reply.
 //
-// Example: call ReleasePersistableUriPermission on the IUriGrantsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UriGrantsManagerProxy) ReleasePersistableUriPermission(
 	ctx context.Context,
 	uri net.Uri,
@@ -262,9 +262,9 @@ func (p *UriGrantsManagerProxy) ReleasePersistableUriPermission(
 	return nil
 }
 
-// GrantUriPermissionFromOwner calls grantUriPermissionFromOwner on the remote Binder endpoint.
+// GrantUriPermissionFromOwner invokes grantUriPermissionFromOwner on the Binder endpoint and processes its reply.
 //
-// Example: call GrantUriPermissionFromOwner on the IUriGrantsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UriGrantsManagerProxy) GrantUriPermissionFromOwner(
 	ctx context.Context,
 	owner binder.IBinder,
@@ -379,9 +379,9 @@ func (p *UriGrantsManagerProxy) GrantUriPermissionFromOwner(
 	return nil
 }
 
-// GetGrantedUriPermissions calls getGrantedUriPermissions on the remote Binder endpoint.
+// GetGrantedUriPermissions invokes getGrantedUriPermissions on the Binder endpoint and processes its reply.
 //
-// Example: call GetGrantedUriPermissions on the IUriGrantsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UriGrantsManagerProxy) GetGrantedUriPermissions(
 	ctx context.Context,
 	packageName string,
@@ -468,9 +468,9 @@ func (p *UriGrantsManagerProxy) GetGrantedUriPermissions(
 	return _result, nil
 }
 
-// ClearGrantedUriPermissions calls clearGrantedUriPermissions on the remote Binder endpoint.
+// ClearGrantedUriPermissions invokes clearGrantedUriPermissions on the Binder endpoint and processes its reply.
 //
-// Example: call ClearGrantedUriPermissions on the IUriGrantsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UriGrantsManagerProxy) ClearGrantedUriPermissions(
 	ctx context.Context,
 	packageName string,
@@ -547,9 +547,9 @@ func (p *UriGrantsManagerProxy) ClearGrantedUriPermissions(
 	return nil
 }
 
-// GetUriPermissions calls getUriPermissions on the remote Binder endpoint.
+// GetUriPermissions invokes getUriPermissions on the Binder endpoint and processes its reply.
 //
-// Example: call GetUriPermissions on the IUriGrantsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UriGrantsManagerProxy) GetUriPermissions(
 	ctx context.Context,
 	packageName string,
@@ -640,9 +640,9 @@ func (p *UriGrantsManagerProxy) GetUriPermissions(
 	return _result, nil
 }
 
-// CheckGrantUriPermission_ignoreNonSystem calls checkGrantUriPermission_ignoreNonSystem on the remote Binder endpoint.
+// CheckGrantUriPermission_ignoreNonSystem invokes checkGrantUriPermission_ignoreNonSystem on the Binder endpoint and processes its reply.
 //
-// Example: call CheckGrantUriPermission_ignoreNonSystem on the IUriGrantsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UriGrantsManagerProxy) CheckGrantUriPermission_ignoreNonSystem(
 	ctx context.Context,
 	sourceUid int32,

@@ -40,9 +40,9 @@ func (p *CarrierConfigChangeListenerProxy) AsBinder() binder.IBinder {
 
 var _ ICarrierConfigChangeListener = (*CarrierConfigChangeListenerProxy)(nil)
 
-// OnCarrierConfigChanged calls onCarrierConfigChanged on the remote Binder endpoint.
+// OnCarrierConfigChanged invokes onCarrierConfigChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCarrierConfigChanged on the ICarrierConfigChangeListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CarrierConfigChangeListenerProxy) OnCarrierConfigChanged(
 	ctx context.Context,
 	slotIndex int32,

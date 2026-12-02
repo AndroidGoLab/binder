@@ -41,9 +41,9 @@ func (p *RuntimePermissionPresenterProxy) AsBinder() binder.IBinder {
 
 var _ IRuntimePermissionPresenter = (*RuntimePermissionPresenterProxy)(nil)
 
-// GetAppPermissions calls getAppPermissions on the remote Binder endpoint.
+// GetAppPermissions invokes getAppPermissions on the Binder endpoint without a service reply.
 //
-// Example: call GetAppPermissions on the IRuntimePermissionPresenter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RuntimePermissionPresenterProxy) GetAppPermissions(
 	ctx context.Context,
 	packageName string,

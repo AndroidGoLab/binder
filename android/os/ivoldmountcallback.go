@@ -40,9 +40,9 @@ func (p *VoldMountCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IVoldMountCallback = (*VoldMountCallbackProxy)(nil)
 
-// OnVolumeChecking calls onVolumeChecking on the remote Binder endpoint.
+// OnVolumeChecking invokes onVolumeChecking on the Binder endpoint and processes its reply.
 //
-// Example: call OnVolumeChecking on the IVoldMountCallback service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoldMountCallbackProxy) OnVolumeChecking(
 	ctx context.Context,
 	fuseFd int32,

@@ -40,9 +40,9 @@ func (p *TimeZoneProviderManagerProxy) AsBinder() binder.IBinder {
 
 var _ ITimeZoneProviderManager = (*TimeZoneProviderManagerProxy)(nil)
 
-// OnTimeZoneProviderEvent calls onTimeZoneProviderEvent on the remote Binder endpoint.
+// OnTimeZoneProviderEvent invokes onTimeZoneProviderEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnTimeZoneProviderEvent on the ITimeZoneProviderManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TimeZoneProviderManagerProxy) OnTimeZoneProviderEvent(
 	ctx context.Context,
 	timeZoneProviderEvent TimeZoneProviderEvent,

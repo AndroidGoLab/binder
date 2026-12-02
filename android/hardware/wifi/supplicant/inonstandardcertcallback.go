@@ -43,9 +43,9 @@ func (p *NonStandardCertCallbackProxy) AsBinder() binder.IBinder {
 
 var _ INonStandardCertCallback = (*NonStandardCertCallbackProxy)(nil)
 
-// GetBlob calls getBlob on the remote Binder endpoint.
+// GetBlob invokes getBlob on the Binder endpoint and processes its reply.
 //
-// Example: call GetBlob on the INonStandardCertCallback service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NonStandardCertCallbackProxy) GetBlob(
 	ctx context.Context,
 	alias string,
@@ -123,9 +123,9 @@ func (p *NonStandardCertCallbackProxy) GetBlob(
 	return _result, nil
 }
 
-// ListAliases calls listAliases on the remote Binder endpoint.
+// ListAliases invokes listAliases on the Binder endpoint and processes its reply.
 //
-// Example: call ListAliases on the INonStandardCertCallback service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NonStandardCertCallbackProxy) ListAliases(
 	ctx context.Context,
 	prefix string,

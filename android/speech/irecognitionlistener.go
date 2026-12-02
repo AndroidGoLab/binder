@@ -74,9 +74,9 @@ func (p *RecognitionListenerProxy) AsBinder() binder.IBinder {
 
 var _ IRecognitionListener = (*RecognitionListenerProxy)(nil)
 
-// OnReadyForSpeech calls onReadyForSpeech on the remote Binder endpoint.
+// OnReadyForSpeech invokes onReadyForSpeech on the Binder endpoint without a service reply.
 //
-// Example: call OnReadyForSpeech on the IRecognitionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionListenerProxy) OnReadyForSpeech(
 	ctx context.Context,
 	params os.Bundle,
@@ -144,9 +144,9 @@ func (p *RecognitionListenerProxy) OnReadyForSpeech(
 	return _err
 }
 
-// OnBeginningOfSpeech calls onBeginningOfSpeech on the remote Binder endpoint.
+// OnBeginningOfSpeech invokes onBeginningOfSpeech on the Binder endpoint without a service reply.
 //
-// Example: call OnBeginningOfSpeech on the IRecognitionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionListenerProxy) OnBeginningOfSpeech(
 	ctx context.Context,
 ) (_err error) {
@@ -204,9 +204,9 @@ func (p *RecognitionListenerProxy) OnBeginningOfSpeech(
 	return _err
 }
 
-// OnRmsChanged calls onRmsChanged on the remote Binder endpoint.
+// OnRmsChanged invokes onRmsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnRmsChanged on the IRecognitionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionListenerProxy) OnRmsChanged(
 	ctx context.Context,
 	rmsdB float32,
@@ -268,9 +268,9 @@ func (p *RecognitionListenerProxy) OnRmsChanged(
 	return _err
 }
 
-// OnBufferReceived calls onBufferReceived on the remote Binder endpoint.
+// OnBufferReceived invokes onBufferReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnBufferReceived on the IRecognitionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionListenerProxy) OnBufferReceived(
 	ctx context.Context,
 	buffer []byte,
@@ -332,9 +332,9 @@ func (p *RecognitionListenerProxy) OnBufferReceived(
 	return _err
 }
 
-// OnEndOfSpeech calls onEndOfSpeech on the remote Binder endpoint.
+// OnEndOfSpeech invokes onEndOfSpeech on the Binder endpoint without a service reply.
 //
-// Example: call OnEndOfSpeech on the IRecognitionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionListenerProxy) OnEndOfSpeech(
 	ctx context.Context,
 ) (_err error) {
@@ -392,9 +392,9 @@ func (p *RecognitionListenerProxy) OnEndOfSpeech(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IRecognitionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionListenerProxy) OnError(
 	ctx context.Context,
 	error_ int32,
@@ -456,9 +456,9 @@ func (p *RecognitionListenerProxy) OnError(
 	return _err
 }
 
-// OnResults calls onResults on the remote Binder endpoint.
+// OnResults invokes onResults on the Binder endpoint without a service reply.
 //
-// Example: call OnResults on the IRecognitionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionListenerProxy) OnResults(
 	ctx context.Context,
 	results os.Bundle,
@@ -526,9 +526,9 @@ func (p *RecognitionListenerProxy) OnResults(
 	return _err
 }
 
-// OnPartialResults calls onPartialResults on the remote Binder endpoint.
+// OnPartialResults invokes onPartialResults on the Binder endpoint without a service reply.
 //
-// Example: call OnPartialResults on the IRecognitionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionListenerProxy) OnPartialResults(
 	ctx context.Context,
 	results os.Bundle,
@@ -596,9 +596,9 @@ func (p *RecognitionListenerProxy) OnPartialResults(
 	return _err
 }
 
-// OnSegmentResults calls onSegmentResults on the remote Binder endpoint.
+// OnSegmentResults invokes onSegmentResults on the Binder endpoint without a service reply.
 //
-// Example: call OnSegmentResults on the IRecognitionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionListenerProxy) OnSegmentResults(
 	ctx context.Context,
 	results os.Bundle,
@@ -666,9 +666,9 @@ func (p *RecognitionListenerProxy) OnSegmentResults(
 	return _err
 }
 
-// OnEndOfSegmentedSession calls onEndOfSegmentedSession on the remote Binder endpoint.
+// OnEndOfSegmentedSession invokes onEndOfSegmentedSession on the Binder endpoint without a service reply.
 //
-// Example: call OnEndOfSegmentedSession on the IRecognitionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionListenerProxy) OnEndOfSegmentedSession(
 	ctx context.Context,
 ) (_err error) {
@@ -726,9 +726,9 @@ func (p *RecognitionListenerProxy) OnEndOfSegmentedSession(
 	return _err
 }
 
-// OnLanguageDetection calls onLanguageDetection on the remote Binder endpoint.
+// OnLanguageDetection invokes onLanguageDetection on the Binder endpoint without a service reply.
 //
-// Example: call OnLanguageDetection on the IRecognitionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionListenerProxy) OnLanguageDetection(
 	ctx context.Context,
 	results os.Bundle,
@@ -796,9 +796,9 @@ func (p *RecognitionListenerProxy) OnLanguageDetection(
 	return _err
 }
 
-// OnEvent calls onEvent on the remote Binder endpoint.
+// OnEvent invokes onEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnEvent on the IRecognitionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionListenerProxy) OnEvent(
 	ctx context.Context,
 	eventType int32,

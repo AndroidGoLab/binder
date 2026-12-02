@@ -100,9 +100,9 @@ func (p *InputMethodProxy) AsBinder() binder.IBinder {
 
 var _ IInputMethod = (*InputMethodProxy)(nil)
 
-// InitializeInternal calls initializeInternal on the remote Binder endpoint.
+// InitializeInternal invokes initializeInternal on the Binder endpoint without a service reply.
 //
-// Example: call InitializeInternal on the IInputMethod service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodProxy) InitializeInternal(
 	ctx context.Context,
 	params IInputMethodInitParams,
@@ -170,9 +170,9 @@ func (p *InputMethodProxy) InitializeInternal(
 	return _err
 }
 
-// OnCreateInlineSuggestionsRequest calls onCreateInlineSuggestionsRequest on the remote Binder endpoint.
+// OnCreateInlineSuggestionsRequest invokes onCreateInlineSuggestionsRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnCreateInlineSuggestionsRequest on the IInputMethod service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodProxy) OnCreateInlineSuggestionsRequest(
 	ctx context.Context,
 	requestInfo InlineSuggestionsRequestInfo,
@@ -248,9 +248,9 @@ func (p *InputMethodProxy) OnCreateInlineSuggestionsRequest(
 	return _err
 }
 
-// BindInput calls bindInput on the remote Binder endpoint.
+// BindInput invokes bindInput on the Binder endpoint without a service reply.
 //
-// Example: call BindInput on the IInputMethod service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodProxy) BindInput(
 	ctx context.Context,
 	binding viewInputmethod.InputBinding,
@@ -318,9 +318,9 @@ func (p *InputMethodProxy) BindInput(
 	return _err
 }
 
-// UnbindInput calls unbindInput on the remote Binder endpoint.
+// UnbindInput invokes unbindInput on the Binder endpoint without a service reply.
 //
-// Example: call UnbindInput on the IInputMethod service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodProxy) UnbindInput(
 	ctx context.Context,
 ) (_err error) {
@@ -378,9 +378,9 @@ func (p *InputMethodProxy) UnbindInput(
 	return _err
 }
 
-// StartInput calls startInput on the remote Binder endpoint.
+// StartInput invokes startInput on the Binder endpoint without a service reply.
 //
-// Example: call StartInput on the IInputMethod service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodProxy) StartInput(
 	ctx context.Context,
 	params IInputMethodStartInputParams,
@@ -448,9 +448,9 @@ func (p *InputMethodProxy) StartInput(
 	return _err
 }
 
-// OnNavButtonFlagsChanged calls onNavButtonFlagsChanged on the remote Binder endpoint.
+// OnNavButtonFlagsChanged invokes onNavButtonFlagsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnNavButtonFlagsChanged on the IInputMethod service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodProxy) OnNavButtonFlagsChanged(
 	ctx context.Context,
 	navButtonFlags int32,
@@ -512,9 +512,9 @@ func (p *InputMethodProxy) OnNavButtonFlagsChanged(
 	return _err
 }
 
-// CreateSession calls createSession on the remote Binder endpoint.
+// CreateSession invokes createSession on the Binder endpoint without a service reply.
 //
-// Example: call CreateSession on the IInputMethod service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodProxy) CreateSession(
 	ctx context.Context,
 	channel view.InputChannel,
@@ -590,9 +590,9 @@ func (p *InputMethodProxy) CreateSession(
 	return _err
 }
 
-// SetSessionEnabled calls setSessionEnabled on the remote Binder endpoint.
+// SetSessionEnabled invokes setSessionEnabled on the Binder endpoint without a service reply.
 //
-// Example: call SetSessionEnabled on the IInputMethod service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodProxy) SetSessionEnabled(
 	ctx context.Context,
 	session IInputMethodSession,
@@ -662,9 +662,9 @@ func (p *InputMethodProxy) SetSessionEnabled(
 	return _err
 }
 
-// ShowSoftInput calls showSoftInput on the remote Binder endpoint.
+// ShowSoftInput invokes showSoftInput on the Binder endpoint without a service reply.
 //
-// Example: call ShowSoftInput on the IInputMethod service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodProxy) ShowSoftInput(
 	ctx context.Context,
 	showInputToken binder.IBinder,
@@ -754,9 +754,9 @@ func (p *InputMethodProxy) ShowSoftInput(
 	return _err
 }
 
-// HideSoftInput calls hideSoftInput on the remote Binder endpoint.
+// HideSoftInput invokes hideSoftInput on the Binder endpoint without a service reply.
 //
-// Example: call HideSoftInput on the IInputMethod service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodProxy) HideSoftInput(
 	ctx context.Context,
 	hideInputToken binder.IBinder,
@@ -846,9 +846,9 @@ func (p *InputMethodProxy) HideSoftInput(
 	return _err
 }
 
-// UpdateEditorToolType calls updateEditorToolType on the remote Binder endpoint.
+// UpdateEditorToolType invokes updateEditorToolType on the Binder endpoint without a service reply.
 //
-// Example: call UpdateEditorToolType on the IInputMethod service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodProxy) UpdateEditorToolType(
 	ctx context.Context,
 	toolType int32,
@@ -910,9 +910,9 @@ func (p *InputMethodProxy) UpdateEditorToolType(
 	return _err
 }
 
-// ChangeInputMethodSubtype calls changeInputMethodSubtype on the remote Binder endpoint.
+// ChangeInputMethodSubtype invokes changeInputMethodSubtype on the Binder endpoint without a service reply.
 //
-// Example: call ChangeInputMethodSubtype on the IInputMethod service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodProxy) ChangeInputMethodSubtype(
 	ctx context.Context,
 	subtype viewInputmethod.InputMethodSubtype,
@@ -980,9 +980,9 @@ func (p *InputMethodProxy) ChangeInputMethodSubtype(
 	return _err
 }
 
-// CanStartStylusHandwriting calls canStartStylusHandwriting on the remote Binder endpoint.
+// CanStartStylusHandwriting invokes canStartStylusHandwriting on the Binder endpoint without a service reply.
 //
-// Example: call CanStartStylusHandwriting on the IInputMethod service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodProxy) CanStartStylusHandwriting(
 	ctx context.Context,
 	requestId int32,
@@ -1066,9 +1066,9 @@ func (p *InputMethodProxy) CanStartStylusHandwriting(
 	return _err
 }
 
-// StartStylusHandwriting calls startStylusHandwriting on the remote Binder endpoint.
+// StartStylusHandwriting invokes startStylusHandwriting on the Binder endpoint without a service reply.
 //
-// Example: call StartStylusHandwriting on the IInputMethod service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodProxy) StartStylusHandwriting(
 	ctx context.Context,
 	requestId int32,
@@ -1164,9 +1164,9 @@ func (p *InputMethodProxy) StartStylusHandwriting(
 	return _err
 }
 
-// CommitHandwritingDelegationTextIfAvailable calls commitHandwritingDelegationTextIfAvailable on the remote Binder endpoint.
+// CommitHandwritingDelegationTextIfAvailable invokes commitHandwritingDelegationTextIfAvailable on the Binder endpoint without a service reply.
 //
-// Example: call CommitHandwritingDelegationTextIfAvailable on the IInputMethod service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodProxy) CommitHandwritingDelegationTextIfAvailable(
 	ctx context.Context,
 ) (_err error) {
@@ -1224,9 +1224,9 @@ func (p *InputMethodProxy) CommitHandwritingDelegationTextIfAvailable(
 	return _err
 }
 
-// DiscardHandwritingDelegationText calls discardHandwritingDelegationText on the remote Binder endpoint.
+// DiscardHandwritingDelegationText invokes discardHandwritingDelegationText on the Binder endpoint without a service reply.
 //
-// Example: call DiscardHandwritingDelegationText on the IInputMethod service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodProxy) DiscardHandwritingDelegationText(
 	ctx context.Context,
 ) (_err error) {
@@ -1284,9 +1284,9 @@ func (p *InputMethodProxy) DiscardHandwritingDelegationText(
 	return _err
 }
 
-// InitInkWindow calls initInkWindow on the remote Binder endpoint.
+// InitInkWindow invokes initInkWindow on the Binder endpoint without a service reply.
 //
-// Example: call InitInkWindow on the IInputMethod service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodProxy) InitInkWindow(
 	ctx context.Context,
 ) (_err error) {
@@ -1344,9 +1344,9 @@ func (p *InputMethodProxy) InitInkWindow(
 	return _err
 }
 
-// FinishStylusHandwriting calls finishStylusHandwriting on the remote Binder endpoint.
+// FinishStylusHandwriting invokes finishStylusHandwriting on the Binder endpoint without a service reply.
 //
-// Example: call FinishStylusHandwriting on the IInputMethod service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodProxy) FinishStylusHandwriting(
 	ctx context.Context,
 ) (_err error) {
@@ -1404,9 +1404,9 @@ func (p *InputMethodProxy) FinishStylusHandwriting(
 	return _err
 }
 
-// RemoveStylusHandwritingWindow calls removeStylusHandwritingWindow on the remote Binder endpoint.
+// RemoveStylusHandwritingWindow invokes removeStylusHandwritingWindow on the Binder endpoint without a service reply.
 //
-// Example: call RemoveStylusHandwritingWindow on the IInputMethod service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodProxy) RemoveStylusHandwritingWindow(
 	ctx context.Context,
 ) (_err error) {
@@ -1464,9 +1464,9 @@ func (p *InputMethodProxy) RemoveStylusHandwritingWindow(
 	return _err
 }
 
-// SetStylusWindowIdleTimeoutForTest calls setStylusWindowIdleTimeoutForTest on the remote Binder endpoint.
+// SetStylusWindowIdleTimeoutForTest invokes setStylusWindowIdleTimeoutForTest on the Binder endpoint without a service reply.
 //
-// Example: call SetStylusWindowIdleTimeoutForTest on the IInputMethod service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodProxy) SetStylusWindowIdleTimeoutForTest(
 	ctx context.Context,
 	timeout int64,

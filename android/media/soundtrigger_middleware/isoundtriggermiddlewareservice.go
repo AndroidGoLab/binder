@@ -53,9 +53,9 @@ func (p *SoundTriggerMiddlewareServiceProxy) AsBinder() binder.IBinder {
 
 var _ ISoundTriggerMiddlewareService = (*SoundTriggerMiddlewareServiceProxy)(nil)
 
-// ListModulesAsOriginator calls listModulesAsOriginator on the remote Binder endpoint.
+// ListModulesAsOriginator invokes listModulesAsOriginator on the Binder endpoint and processes its reply.
 //
-// Example: call ListModulesAsOriginator on the ISoundTriggerMiddlewareService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsOriginator(
 	ctx context.Context,
 	identity permission.Identity,
@@ -157,9 +157,9 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsOriginator(
 	return _result, nil
 }
 
-// ListModulesAsMiddleman calls listModulesAsMiddleman on the remote Binder endpoint.
+// ListModulesAsMiddleman invokes listModulesAsMiddleman on the Binder endpoint and processes its reply.
 //
-// Example: call ListModulesAsMiddleman on the ISoundTriggerMiddlewareService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsMiddleman(
 	ctx context.Context,
 	middlemanIdentity permission.Identity,
@@ -271,9 +271,9 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsMiddleman(
 	return _result, nil
 }
 
-// AttachAsOriginator calls attachAsOriginator on the remote Binder endpoint.
+// AttachAsOriginator invokes attachAsOriginator on the Binder endpoint and processes its reply.
 //
-// Example: call AttachAsOriginator on the ISoundTriggerMiddlewareService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SoundTriggerMiddlewareServiceProxy) AttachAsOriginator(
 	ctx context.Context,
 	handle int32,
@@ -380,9 +380,9 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsOriginator(
 	return _result, nil
 }
 
-// AttachAsMiddleman calls attachAsMiddleman on the remote Binder endpoint.
+// AttachAsMiddleman invokes attachAsMiddleman on the Binder endpoint and processes its reply.
 //
-// Example: call AttachAsMiddleman on the ISoundTriggerMiddlewareService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SoundTriggerMiddlewareServiceProxy) AttachAsMiddleman(
 	ctx context.Context,
 	handle int32,
@@ -503,9 +503,9 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsMiddleman(
 	return _result, nil
 }
 
-// AttachFakeHalInjection calls attachFakeHalInjection on the remote Binder endpoint.
+// AttachFakeHalInjection invokes attachFakeHalInjection on the Binder endpoint and processes its reply.
 //
-// Example: call AttachFakeHalInjection on the ISoundTriggerMiddlewareService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SoundTriggerMiddlewareServiceProxy) AttachFakeHalInjection(
 	ctx context.Context,
 	injection ISoundTriggerInjection,

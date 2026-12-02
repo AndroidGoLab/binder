@@ -44,9 +44,9 @@ func (p *DomainSelectorProxy) AsBinder() binder.IBinder {
 
 var _ IDomainSelector = (*DomainSelectorProxy)(nil)
 
-// ReselectDomain calls reselectDomain on the remote Binder endpoint.
+// ReselectDomain invokes reselectDomain on the Binder endpoint without a service reply.
 //
-// Example: call ReselectDomain on the IDomainSelector service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DomainSelectorProxy) ReselectDomain(
 	ctx context.Context,
 	attr androidTelephony.DomainSelectionServiceSelectionAttributes,
@@ -114,9 +114,9 @@ func (p *DomainSelectorProxy) ReselectDomain(
 	return _err
 }
 
-// FinishSelection calls finishSelection on the remote Binder endpoint.
+// FinishSelection invokes finishSelection on the Binder endpoint without a service reply.
 //
-// Example: call FinishSelection on the IDomainSelector service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DomainSelectorProxy) FinishSelection(
 	ctx context.Context,
 ) (_err error) {

@@ -87,9 +87,9 @@ func (p *SensorsProxy) AsBinder() binder.IBinder {
 
 var _ ISensors = (*SensorsProxy)(nil)
 
-// Activate calls activate on the remote Binder endpoint.
+// Activate invokes activate on the Binder endpoint and processes its reply.
 //
-// Example: call Activate on the ISensors service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SensorsProxy) Activate(
 	ctx context.Context,
 	sensorHandle int32,
@@ -166,9 +166,9 @@ func (p *SensorsProxy) Activate(
 	return nil
 }
 
-// Batch calls batch on the remote Binder endpoint.
+// Batch invokes batch on the Binder endpoint and processes its reply.
 //
-// Example: call Batch on the ISensors service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SensorsProxy) Batch(
 	ctx context.Context,
 	sensorHandle int32,
@@ -249,9 +249,9 @@ func (p *SensorsProxy) Batch(
 	return nil
 }
 
-// ConfigDirectReport calls configDirectReport on the remote Binder endpoint.
+// ConfigDirectReport invokes configDirectReport on the Binder endpoint and processes its reply.
 //
-// Example: call ConfigDirectReport on the ISensors service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SensorsProxy) ConfigDirectReport(
 	ctx context.Context,
 	sensorHandle int32,
@@ -337,9 +337,9 @@ func (p *SensorsProxy) ConfigDirectReport(
 	return _result, nil
 }
 
-// Flush calls flush on the remote Binder endpoint.
+// Flush invokes flush on the Binder endpoint and processes its reply.
 //
-// Example: call Flush on the ISensors service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SensorsProxy) Flush(
 	ctx context.Context,
 	sensorHandle int32,
@@ -412,9 +412,9 @@ func (p *SensorsProxy) Flush(
 	return nil
 }
 
-// GetSensorsList calls getSensorsList on the remote Binder endpoint.
+// GetSensorsList invokes getSensorsList on the Binder endpoint and processes its reply.
 //
-// Example: call GetSensorsList on the ISensors service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SensorsProxy) GetSensorsList(
 	ctx context.Context,
 ) (_result []SensorInfo, _err error) {
@@ -506,9 +506,9 @@ func (p *SensorsProxy) GetSensorsList(
 	return _result, nil
 }
 
-// Initialize calls initialize on the remote Binder endpoint.
+// Initialize invokes initialize on the Binder endpoint and processes its reply.
 //
-// Example: call Initialize on the ISensors service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SensorsProxy) Initialize(
 	ctx context.Context,
 	eventQueueDescriptor fmq.MQDescriptor,
@@ -613,9 +613,9 @@ func (p *SensorsProxy) Initialize(
 	return nil
 }
 
-// InjectSensorData calls injectSensorData on the remote Binder endpoint.
+// InjectSensorData invokes injectSensorData on the Binder endpoint and processes its reply.
 //
-// Example: call InjectSensorData on the ISensors service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SensorsProxy) InjectSensorData(
 	ctx context.Context,
 	event Event,
@@ -694,9 +694,9 @@ func (p *SensorsProxy) InjectSensorData(
 	return nil
 }
 
-// RegisterDirectChannel calls registerDirectChannel on the remote Binder endpoint.
+// RegisterDirectChannel invokes registerDirectChannel on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterDirectChannel on the ISensors service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SensorsProxy) RegisterDirectChannel(
 	ctx context.Context,
 	mem ISensorsSharedMemInfo,
@@ -780,9 +780,9 @@ func (p *SensorsProxy) RegisterDirectChannel(
 	return _result, nil
 }
 
-// SetOperationMode calls setOperationMode on the remote Binder endpoint.
+// SetOperationMode invokes setOperationMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetOperationMode on the ISensors service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SensorsProxy) SetOperationMode(
 	ctx context.Context,
 	mode ISensorsOperationMode,
@@ -855,9 +855,9 @@ func (p *SensorsProxy) SetOperationMode(
 	return nil
 }
 
-// UnregisterDirectChannel calls unregisterDirectChannel on the remote Binder endpoint.
+// UnregisterDirectChannel invokes unregisterDirectChannel on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterDirectChannel on the ISensors service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SensorsProxy) UnregisterDirectChannel(
 	ctx context.Context,
 	channelHandle int32,

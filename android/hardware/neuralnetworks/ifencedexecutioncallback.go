@@ -40,9 +40,9 @@ func (p *FencedExecutionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IFencedExecutionCallback = (*FencedExecutionCallbackProxy)(nil)
 
-// GetExecutionInfo calls getExecutionInfo on the remote Binder endpoint.
+// GetExecutionInfo invokes getExecutionInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetExecutionInfo on the IFencedExecutionCallback service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 	ctx context.Context,
 ) (_result ErrorStatus, _outTimingLaunched Timing, _outTimingFenced Timing, _err error) {

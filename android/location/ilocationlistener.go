@@ -47,9 +47,9 @@ func (p *LocationListenerProxy) AsBinder() binder.IBinder {
 
 var _ ILocationListener = (*LocationListenerProxy)(nil)
 
-// OnLocationChanged calls onLocationChanged on the remote Binder endpoint.
+// OnLocationChanged invokes onLocationChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnLocationChanged on the ILocationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LocationListenerProxy) OnLocationChanged(
 	ctx context.Context,
 	locations []Location,
@@ -139,9 +139,9 @@ func (p *LocationListenerProxy) OnLocationChanged(
 	return _err
 }
 
-// OnProviderEnabledChanged calls onProviderEnabledChanged on the remote Binder endpoint.
+// OnProviderEnabledChanged invokes onProviderEnabledChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnProviderEnabledChanged on the ILocationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LocationListenerProxy) OnProviderEnabledChanged(
 	ctx context.Context,
 	provider string,
@@ -207,9 +207,9 @@ func (p *LocationListenerProxy) OnProviderEnabledChanged(
 	return _err
 }
 
-// OnFlushComplete calls onFlushComplete on the remote Binder endpoint.
+// OnFlushComplete invokes onFlushComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnFlushComplete on the ILocationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LocationListenerProxy) OnFlushComplete(
 	ctx context.Context,
 	requestCode int32,

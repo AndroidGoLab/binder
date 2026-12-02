@@ -43,9 +43,9 @@ func (p *InputSensorEventListenerProxy) AsBinder() binder.IBinder {
 
 var _ IInputSensorEventListener = (*InputSensorEventListenerProxy)(nil)
 
-// OnInputSensorChanged calls onInputSensorChanged on the remote Binder endpoint.
+// OnInputSensorChanged invokes onInputSensorChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnInputSensorChanged on the IInputSensorEventListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputSensorEventListenerProxy) OnInputSensorChanged(
 	ctx context.Context,
 	deviceId int32,
@@ -137,9 +137,9 @@ func (p *InputSensorEventListenerProxy) OnInputSensorChanged(
 	return _err
 }
 
-// OnInputSensorAccuracyChanged calls onInputSensorAccuracyChanged on the remote Binder endpoint.
+// OnInputSensorAccuracyChanged invokes onInputSensorAccuracyChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnInputSensorAccuracyChanged on the IInputSensorEventListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputSensorEventListenerProxy) OnInputSensorAccuracyChanged(
 	ctx context.Context,
 	deviceId int32,

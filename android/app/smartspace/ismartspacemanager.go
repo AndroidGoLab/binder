@@ -55,9 +55,9 @@ func (p *SmartspaceManagerProxy) AsBinder() binder.IBinder {
 
 var _ ISmartspaceManager = (*SmartspaceManagerProxy)(nil)
 
-// CreateSmartspaceSession calls createSmartspaceSession on the remote Binder endpoint.
+// CreateSmartspaceSession invokes createSmartspaceSession on the Binder endpoint without a service reply.
 //
-// Example: call CreateSmartspaceSession on the ISmartspaceManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SmartspaceManagerProxy) CreateSmartspaceSession(
 	ctx context.Context,
 	config SmartspaceConfig,
@@ -143,9 +143,9 @@ func (p *SmartspaceManagerProxy) CreateSmartspaceSession(
 	return _err
 }
 
-// NotifySmartspaceEvent calls notifySmartspaceEvent on the remote Binder endpoint.
+// NotifySmartspaceEvent invokes notifySmartspaceEvent on the Binder endpoint without a service reply.
 //
-// Example: call NotifySmartspaceEvent on the ISmartspaceManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SmartspaceManagerProxy) NotifySmartspaceEvent(
 	ctx context.Context,
 	sessionId SmartspaceSessionId,
@@ -223,9 +223,9 @@ func (p *SmartspaceManagerProxy) NotifySmartspaceEvent(
 	return _err
 }
 
-// RequestSmartspaceUpdate calls requestSmartspaceUpdate on the remote Binder endpoint.
+// RequestSmartspaceUpdate invokes requestSmartspaceUpdate on the Binder endpoint without a service reply.
 //
-// Example: call RequestSmartspaceUpdate on the ISmartspaceManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SmartspaceManagerProxy) RequestSmartspaceUpdate(
 	ctx context.Context,
 	sessionId SmartspaceSessionId,
@@ -293,9 +293,9 @@ func (p *SmartspaceManagerProxy) RequestSmartspaceUpdate(
 	return _err
 }
 
-// RegisterSmartspaceUpdates calls registerSmartspaceUpdates on the remote Binder endpoint.
+// RegisterSmartspaceUpdates invokes registerSmartspaceUpdates on the Binder endpoint without a service reply.
 //
-// Example: call RegisterSmartspaceUpdates on the ISmartspaceManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SmartspaceManagerProxy) RegisterSmartspaceUpdates(
 	ctx context.Context,
 	sessionId SmartspaceSessionId,
@@ -371,9 +371,9 @@ func (p *SmartspaceManagerProxy) RegisterSmartspaceUpdates(
 	return _err
 }
 
-// UnregisterSmartspaceUpdates calls unregisterSmartspaceUpdates on the remote Binder endpoint.
+// UnregisterSmartspaceUpdates invokes unregisterSmartspaceUpdates on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterSmartspaceUpdates on the ISmartspaceManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SmartspaceManagerProxy) UnregisterSmartspaceUpdates(
 	ctx context.Context,
 	sessionId SmartspaceSessionId,
@@ -449,9 +449,9 @@ func (p *SmartspaceManagerProxy) UnregisterSmartspaceUpdates(
 	return _err
 }
 
-// DestroySmartspaceSession calls destroySmartspaceSession on the remote Binder endpoint.
+// DestroySmartspaceSession invokes destroySmartspaceSession on the Binder endpoint without a service reply.
 //
-// Example: call DestroySmartspaceSession on the ISmartspaceManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SmartspaceManagerProxy) DestroySmartspaceSession(
 	ctx context.Context,
 	sessionId SmartspaceSessionId,

@@ -40,9 +40,9 @@ func (p *DownloadStatusListenerProxy) AsBinder() binder.IBinder {
 
 var _ IDownloadStatusListener = (*DownloadStatusListenerProxy)(nil)
 
-// OnStatusUpdated calls onStatusUpdated on the remote Binder endpoint.
+// OnStatusUpdated invokes onStatusUpdated on the Binder endpoint and processes its reply.
 //
-// Example: call OnStatusUpdated on the IDownloadStatusListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DownloadStatusListenerProxy) OnStatusUpdated(
 	ctx context.Context,
 	request DownloadRequest,

@@ -40,9 +40,9 @@ func (p *GameModeListenerProxy) AsBinder() binder.IBinder {
 
 var _ IGameModeListener = (*GameModeListenerProxy)(nil)
 
-// OnGameModeChanged calls onGameModeChanged on the remote Binder endpoint.
+// OnGameModeChanged invokes onGameModeChanged on the Binder endpoint and processes its reply.
 //
-// Example: call OnGameModeChanged on the IGameModeListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GameModeListenerProxy) OnGameModeChanged(
 	ctx context.Context,
 	packageName string,

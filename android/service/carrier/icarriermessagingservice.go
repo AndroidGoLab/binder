@@ -56,9 +56,9 @@ func (p *CarrierMessagingServiceProxy) AsBinder() binder.IBinder {
 
 var _ ICarrierMessagingService = (*CarrierMessagingServiceProxy)(nil)
 
-// FilterSms calls filterSms on the remote Binder endpoint.
+// FilterSms invokes filterSms on the Binder endpoint without a service reply.
 //
-// Example: call FilterSms on the ICarrierMessagingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CarrierMessagingServiceProxy) FilterSms(
 	ctx context.Context,
 	pdu MessagePdu,
@@ -146,9 +146,9 @@ func (p *CarrierMessagingServiceProxy) FilterSms(
 	return _err
 }
 
-// SendTextSms calls sendTextSms on the remote Binder endpoint.
+// SendTextSms invokes sendTextSms on the Binder endpoint without a service reply.
 //
-// Example: call SendTextSms on the ICarrierMessagingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CarrierMessagingServiceProxy) SendTextSms(
 	ctx context.Context,
 	text string,
@@ -230,9 +230,9 @@ func (p *CarrierMessagingServiceProxy) SendTextSms(
 	return _err
 }
 
-// SendDataSms calls sendDataSms on the remote Binder endpoint.
+// SendDataSms invokes sendDataSms on the Binder endpoint without a service reply.
 //
-// Example: call SendDataSms on the ICarrierMessagingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CarrierMessagingServiceProxy) SendDataSms(
 	ctx context.Context,
 	data []byte,
@@ -318,9 +318,9 @@ func (p *CarrierMessagingServiceProxy) SendDataSms(
 	return _err
 }
 
-// SendMultipartTextSms calls sendMultipartTextSms on the remote Binder endpoint.
+// SendMultipartTextSms invokes sendMultipartTextSms on the Binder endpoint without a service reply.
 //
-// Example: call SendMultipartTextSms on the ICarrierMessagingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CarrierMessagingServiceProxy) SendMultipartTextSms(
 	ctx context.Context,
 	parts []string,
@@ -416,9 +416,9 @@ func (p *CarrierMessagingServiceProxy) SendMultipartTextSms(
 	return _err
 }
 
-// SendMms calls sendMms on the remote Binder endpoint.
+// SendMms invokes sendMms on the Binder endpoint without a service reply.
 //
-// Example: call SendMms on the ICarrierMessagingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CarrierMessagingServiceProxy) SendMms(
 	ctx context.Context,
 	pduUri net.Uri,
@@ -508,9 +508,9 @@ func (p *CarrierMessagingServiceProxy) SendMms(
 	return _err
 }
 
-// DownloadMms calls downloadMms on the remote Binder endpoint.
+// DownloadMms invokes downloadMms on the Binder endpoint without a service reply.
 //
-// Example: call DownloadMms on the ICarrierMessagingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CarrierMessagingServiceProxy) DownloadMms(
 	ctx context.Context,
 	pduUri net.Uri,

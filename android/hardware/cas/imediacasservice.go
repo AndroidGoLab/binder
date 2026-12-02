@@ -52,9 +52,9 @@ func (p *MediaCasServiceProxy) AsBinder() binder.IBinder {
 
 var _ IMediaCasService = (*MediaCasServiceProxy)(nil)
 
-// CreateDescrambler calls createDescrambler on the remote Binder endpoint.
+// CreateDescrambler invokes createDescrambler on the Binder endpoint and processes its reply.
 //
-// Example: call CreateDescrambler on the IMediaCasService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaCasServiceProxy) CreateDescrambler(
 	ctx context.Context,
 	CA_system_id int32,
@@ -143,9 +143,9 @@ func (p *MediaCasServiceProxy) CreateDescrambler(
 	return _result, nil
 }
 
-// CreatePlugin calls createPlugin on the remote Binder endpoint.
+// CreatePlugin invokes createPlugin on the Binder endpoint and processes its reply.
 //
-// Example: call CreatePlugin on the IMediaCasService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaCasServiceProxy) CreatePlugin(
 	ctx context.Context,
 	CA_system_id int32,
@@ -242,9 +242,9 @@ func (p *MediaCasServiceProxy) CreatePlugin(
 	return _result, nil
 }
 
-// EnumeratePlugins calls enumeratePlugins on the remote Binder endpoint.
+// EnumeratePlugins invokes enumeratePlugins on the Binder endpoint and processes its reply.
 //
-// Example: call EnumeratePlugins on the IMediaCasService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaCasServiceProxy) EnumeratePlugins(
 	ctx context.Context,
 ) (_result []AidlCasPluginDescriptor, _err error) {
@@ -336,9 +336,9 @@ func (p *MediaCasServiceProxy) EnumeratePlugins(
 	return _result, nil
 }
 
-// IsDescramblerSupported calls isDescramblerSupported on the remote Binder endpoint.
+// IsDescramblerSupported invokes isDescramblerSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsDescramblerSupported on the IMediaCasService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaCasServiceProxy) IsDescramblerSupported(
 	ctx context.Context,
 	CA_system_id int32,
@@ -416,9 +416,9 @@ func (p *MediaCasServiceProxy) IsDescramblerSupported(
 	return _result, nil
 }
 
-// IsSystemIdSupported calls isSystemIdSupported on the remote Binder endpoint.
+// IsSystemIdSupported invokes isSystemIdSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsSystemIdSupported on the IMediaCasService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaCasServiceProxy) IsSystemIdSupported(
 	ctx context.Context,
 	CA_system_id int32,

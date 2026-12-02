@@ -56,9 +56,9 @@ func (p *VirtualTouchpadServiceProxy) AsBinder() binder.IBinder {
 
 var _ IVirtualTouchpadService = (*VirtualTouchpadServiceProxy)(nil)
 
-// Attach calls attach on the remote Binder endpoint.
+// Attach invokes attach on the Binder endpoint and processes its reply.
 //
-// Example: call Attach on the IVirtualTouchpadService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualTouchpadServiceProxy) Attach(
 	ctx context.Context,
 ) (_err error) {
@@ -127,9 +127,9 @@ func (p *VirtualTouchpadServiceProxy) Attach(
 	return nil
 }
 
-// Detach calls detach on the remote Binder endpoint.
+// Detach invokes detach on the Binder endpoint and processes its reply.
 //
-// Example: call Detach on the IVirtualTouchpadService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualTouchpadServiceProxy) Detach(
 	ctx context.Context,
 ) (_err error) {
@@ -198,9 +198,9 @@ func (p *VirtualTouchpadServiceProxy) Detach(
 	return nil
 }
 
-// Touch calls touch on the remote Binder endpoint.
+// Touch invokes touch on the Binder endpoint and processes its reply.
 //
-// Example: call Touch on the IVirtualTouchpadService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualTouchpadServiceProxy) Touch(
 	ctx context.Context,
 	touchpad int32,
@@ -285,9 +285,9 @@ func (p *VirtualTouchpadServiceProxy) Touch(
 	return nil
 }
 
-// ButtonState calls buttonState on the remote Binder endpoint.
+// ButtonState invokes buttonState on the Binder endpoint and processes its reply.
 //
-// Example: call ButtonState on the IVirtualTouchpadService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualTouchpadServiceProxy) ButtonState(
 	ctx context.Context,
 	touchpad int32,
@@ -364,9 +364,9 @@ func (p *VirtualTouchpadServiceProxy) ButtonState(
 	return nil
 }
 
-// Scroll calls scroll on the remote Binder endpoint.
+// Scroll invokes scroll on the Binder endpoint and processes its reply.
 //
-// Example: call Scroll on the IVirtualTouchpadService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VirtualTouchpadServiceProxy) Scroll(
 	ctx context.Context,
 	touchpad int32,

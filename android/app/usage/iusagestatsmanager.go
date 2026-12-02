@@ -157,9 +157,9 @@ func (p *UsageStatsManagerProxy) AsBinder() binder.IBinder {
 
 var _ IUsageStatsManager = (*UsageStatsManagerProxy)(nil)
 
-// QueryUsageStats calls queryUsageStats on the remote Binder endpoint.
+// QueryUsageStats invokes queryUsageStats on the Binder endpoint and processes its reply.
 //
-// Example: call QueryUsageStats on the IUsageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UsageStatsManagerProxy) QueryUsageStats(
 	ctx context.Context,
 	bucketType int32,
@@ -257,9 +257,9 @@ func (p *UsageStatsManagerProxy) QueryUsageStats(
 	return _result, nil
 }
 
-// QueryConfigurationStats calls queryConfigurationStats on the remote Binder endpoint.
+// QueryConfigurationStats invokes queryConfigurationStats on the Binder endpoint and processes its reply.
 //
-// Example: call QueryConfigurationStats on the IUsageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UsageStatsManagerProxy) QueryConfigurationStats(
 	ctx context.Context,
 	bucketType int32,
@@ -354,9 +354,9 @@ func (p *UsageStatsManagerProxy) QueryConfigurationStats(
 	return _result, nil
 }
 
-// QueryEventStats calls queryEventStats on the remote Binder endpoint.
+// QueryEventStats invokes queryEventStats on the Binder endpoint and processes its reply.
 //
-// Example: call QueryEventStats on the IUsageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UsageStatsManagerProxy) QueryEventStats(
 	ctx context.Context,
 	bucketType int32,
@@ -451,9 +451,9 @@ func (p *UsageStatsManagerProxy) QueryEventStats(
 	return _result, nil
 }
 
-// QueryEvents calls queryEvents on the remote Binder endpoint.
+// QueryEvents invokes queryEvents on the Binder endpoint and processes its reply.
 //
-// Example: call QueryEvents on the IUsageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UsageStatsManagerProxy) QueryEvents(
 	ctx context.Context,
 	beginTime int64,
@@ -544,9 +544,9 @@ func (p *UsageStatsManagerProxy) QueryEvents(
 	return _result, nil
 }
 
-// QueryEventsForPackage calls queryEventsForPackage on the remote Binder endpoint.
+// QueryEventsForPackage invokes queryEventsForPackage on the Binder endpoint and processes its reply.
 //
-// Example: call QueryEventsForPackage on the IUsageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UsageStatsManagerProxy) QueryEventsForPackage(
 	ctx context.Context,
 	beginTime int64,
@@ -637,9 +637,9 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackage(
 	return _result, nil
 }
 
-// QueryEventsForUser calls queryEventsForUser on the remote Binder endpoint.
+// QueryEventsForUser invokes queryEventsForUser on the Binder endpoint and processes its reply.
 //
-// Example: call QueryEventsForUser on the IUsageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UsageStatsManagerProxy) QueryEventsForUser(
 	ctx context.Context,
 	beginTime int64,
@@ -733,9 +733,9 @@ func (p *UsageStatsManagerProxy) QueryEventsForUser(
 	return _result, nil
 }
 
-// QueryEventsForPackageForUser calls queryEventsForPackageForUser on the remote Binder endpoint.
+// QueryEventsForPackageForUser invokes queryEventsForPackageForUser on the Binder endpoint and processes its reply.
 //
-// Example: call QueryEventsForPackageForUser on the IUsageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UsageStatsManagerProxy) QueryEventsForPackageForUser(
 	ctx context.Context,
 	beginTime int64,
@@ -833,9 +833,9 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackageForUser(
 	return _result, nil
 }
 
-// QueryEventsWithFilter calls queryEventsWithFilter on the remote Binder endpoint.
+// QueryEventsWithFilter invokes queryEventsWithFilter on the Binder endpoint and processes its reply.
 //
-// Example: call QueryEventsWithFilter on the IUsageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UsageStatsManagerProxy) QueryEventsWithFilter(
 	ctx context.Context,
 	query UsageEventsQuery,
@@ -928,9 +928,9 @@ func (p *UsageStatsManagerProxy) QueryEventsWithFilter(
 	return _result, nil
 }
 
-// SetAppInactive calls setAppInactive on the remote Binder endpoint.
+// SetAppInactive invokes setAppInactive on the Binder endpoint and processes its reply.
 //
-// Example: call SetAppInactive on the IUsageStatsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UsageStatsManagerProxy) SetAppInactive(
 	ctx context.Context,
 	packageName string,
@@ -1011,9 +1011,9 @@ func (p *UsageStatsManagerProxy) SetAppInactive(
 	return nil
 }
 
-// IsAppStandbyEnabled calls isAppStandbyEnabled on the remote Binder endpoint.
+// IsAppStandbyEnabled invokes isAppStandbyEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsAppStandbyEnabled on the IUsageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UsageStatsManagerProxy) IsAppStandbyEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1087,9 +1087,9 @@ func (p *UsageStatsManagerProxy) IsAppStandbyEnabled(
 	return _result, nil
 }
 
-// IsAppInactive calls isAppInactive on the remote Binder endpoint.
+// IsAppInactive invokes isAppInactive on the Binder endpoint and processes its reply.
 //
-// Example: call IsAppInactive on the IUsageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UsageStatsManagerProxy) IsAppInactive(
 	ctx context.Context,
 	packageName string,
@@ -1174,9 +1174,9 @@ func (p *UsageStatsManagerProxy) IsAppInactive(
 	return _result, nil
 }
 
-// OnCarrierPrivilegedAppsChanged calls onCarrierPrivilegedAppsChanged on the remote Binder endpoint.
+// OnCarrierPrivilegedAppsChanged invokes onCarrierPrivilegedAppsChanged on the Binder endpoint and processes its reply.
 //
-// Example: call OnCarrierPrivilegedAppsChanged on the IUsageStatsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UsageStatsManagerProxy) OnCarrierPrivilegedAppsChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -1245,9 +1245,9 @@ func (p *UsageStatsManagerProxy) OnCarrierPrivilegedAppsChanged(
 	return nil
 }
 
-// ReportChooserSelection calls reportChooserSelection on the remote Binder endpoint.
+// ReportChooserSelection invokes reportChooserSelection on the Binder endpoint and processes its reply.
 //
-// Example: call ReportChooserSelection on the IUsageStatsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UsageStatsManagerProxy) ReportChooserSelection(
 	ctx context.Context,
 	packageName string,
@@ -1350,9 +1350,9 @@ func (p *UsageStatsManagerProxy) ReportChooserSelection(
 	return nil
 }
 
-// GetAppStandbyBucket calls getAppStandbyBucket on the remote Binder endpoint.
+// GetAppStandbyBucket invokes getAppStandbyBucket on the Binder endpoint and processes its reply.
 //
-// Example: call GetAppStandbyBucket on the IUsageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UsageStatsManagerProxy) GetAppStandbyBucket(
 	ctx context.Context,
 	packageName string,
@@ -1437,9 +1437,9 @@ func (p *UsageStatsManagerProxy) GetAppStandbyBucket(
 	return _result, nil
 }
 
-// SetAppStandbyBucket calls setAppStandbyBucket on the remote Binder endpoint.
+// SetAppStandbyBucket invokes setAppStandbyBucket on the Binder endpoint and processes its reply.
 //
-// Example: call SetAppStandbyBucket on the IUsageStatsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UsageStatsManagerProxy) SetAppStandbyBucket(
 	ctx context.Context,
 	packageName string,
@@ -1520,9 +1520,9 @@ func (p *UsageStatsManagerProxy) SetAppStandbyBucket(
 	return nil
 }
 
-// GetAppStandbyBuckets calls getAppStandbyBuckets on the remote Binder endpoint.
+// GetAppStandbyBuckets invokes getAppStandbyBuckets on the Binder endpoint and processes its reply.
 //
-// Example: call GetAppStandbyBuckets on the IUsageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UsageStatsManagerProxy) GetAppStandbyBuckets(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -1608,9 +1608,9 @@ func (p *UsageStatsManagerProxy) GetAppStandbyBuckets(
 	return _result, nil
 }
 
-// SetAppStandbyBuckets calls setAppStandbyBuckets on the remote Binder endpoint.
+// SetAppStandbyBuckets invokes setAppStandbyBuckets on the Binder endpoint and processes its reply.
 //
-// Example: call SetAppStandbyBuckets on the IUsageStatsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UsageStatsManagerProxy) SetAppStandbyBuckets(
 	ctx context.Context,
 	appBuckets pm.ParceledListSlice,
@@ -1693,9 +1693,9 @@ func (p *UsageStatsManagerProxy) SetAppStandbyBuckets(
 	return nil
 }
 
-// GetAppMinStandbyBucket calls getAppMinStandbyBucket on the remote Binder endpoint.
+// GetAppMinStandbyBucket invokes getAppMinStandbyBucket on the Binder endpoint and processes its reply.
 //
-// Example: call GetAppMinStandbyBucket on the IUsageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UsageStatsManagerProxy) GetAppMinStandbyBucket(
 	ctx context.Context,
 	packageName string,
@@ -1780,9 +1780,9 @@ func (p *UsageStatsManagerProxy) GetAppMinStandbyBucket(
 	return _result, nil
 }
 
-// SetEstimatedLaunchTime calls setEstimatedLaunchTime on the remote Binder endpoint.
+// SetEstimatedLaunchTime invokes setEstimatedLaunchTime on the Binder endpoint and processes its reply.
 //
-// Example: call SetEstimatedLaunchTime on the IUsageStatsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UsageStatsManagerProxy) SetEstimatedLaunchTime(
 	ctx context.Context,
 	packageName string,
@@ -1863,9 +1863,9 @@ func (p *UsageStatsManagerProxy) SetEstimatedLaunchTime(
 	return nil
 }
 
-// SetEstimatedLaunchTimes calls setEstimatedLaunchTimes on the remote Binder endpoint.
+// SetEstimatedLaunchTimes invokes setEstimatedLaunchTimes on the Binder endpoint and processes its reply.
 //
-// Example: call SetEstimatedLaunchTimes on the IUsageStatsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UsageStatsManagerProxy) SetEstimatedLaunchTimes(
 	ctx context.Context,
 	appLaunchTimes pm.ParceledListSlice,
@@ -1948,9 +1948,9 @@ func (p *UsageStatsManagerProxy) SetEstimatedLaunchTimes(
 	return nil
 }
 
-// RegisterAppUsageObserver calls registerAppUsageObserver on the remote Binder endpoint.
+// RegisterAppUsageObserver invokes registerAppUsageObserver on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterAppUsageObserver on the IUsageStatsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UsageStatsManagerProxy) RegisterAppUsageObserver(
 	ctx context.Context,
 	observerId int32,
@@ -2067,9 +2067,9 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageObserver(
 	return nil
 }
 
-// UnregisterAppUsageObserver calls unregisterAppUsageObserver on the remote Binder endpoint.
+// UnregisterAppUsageObserver invokes unregisterAppUsageObserver on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterAppUsageObserver on the IUsageStatsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UsageStatsManagerProxy) UnregisterAppUsageObserver(
 	ctx context.Context,
 	observerId int32,
@@ -2146,9 +2146,9 @@ func (p *UsageStatsManagerProxy) UnregisterAppUsageObserver(
 	return nil
 }
 
-// RegisterUsageSessionObserver calls registerUsageSessionObserver on the remote Binder endpoint.
+// RegisterUsageSessionObserver invokes registerUsageSessionObserver on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterUsageSessionObserver on the IUsageStatsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UsageStatsManagerProxy) RegisterUsageSessionObserver(
 	ctx context.Context,
 	sessionObserverId int32,
@@ -2279,9 +2279,9 @@ func (p *UsageStatsManagerProxy) RegisterUsageSessionObserver(
 	return nil
 }
 
-// UnregisterUsageSessionObserver calls unregisterUsageSessionObserver on the remote Binder endpoint.
+// UnregisterUsageSessionObserver invokes unregisterUsageSessionObserver on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterUsageSessionObserver on the IUsageStatsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UsageStatsManagerProxy) UnregisterUsageSessionObserver(
 	ctx context.Context,
 	sessionObserverId int32,
@@ -2358,9 +2358,9 @@ func (p *UsageStatsManagerProxy) UnregisterUsageSessionObserver(
 	return nil
 }
 
-// RegisterAppUsageLimitObserver calls registerAppUsageLimitObserver on the remote Binder endpoint.
+// RegisterAppUsageLimitObserver invokes registerAppUsageLimitObserver on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterAppUsageLimitObserver on the IUsageStatsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UsageStatsManagerProxy) RegisterAppUsageLimitObserver(
 	ctx context.Context,
 	observerId int32,
@@ -2481,9 +2481,9 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageLimitObserver(
 	return nil
 }
 
-// UnregisterAppUsageLimitObserver calls unregisterAppUsageLimitObserver on the remote Binder endpoint.
+// UnregisterAppUsageLimitObserver invokes unregisterAppUsageLimitObserver on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterAppUsageLimitObserver on the IUsageStatsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UsageStatsManagerProxy) UnregisterAppUsageLimitObserver(
 	ctx context.Context,
 	observerId int32,
@@ -2560,9 +2560,9 @@ func (p *UsageStatsManagerProxy) UnregisterAppUsageLimitObserver(
 	return nil
 }
 
-// ReportUsageStart calls reportUsageStart on the remote Binder endpoint.
+// ReportUsageStart invokes reportUsageStart on the Binder endpoint and processes its reply.
 //
-// Example: call ReportUsageStart on the IUsageStatsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UsageStatsManagerProxy) ReportUsageStart(
 	ctx context.Context,
 	activity binder.IBinder,
@@ -2655,9 +2655,9 @@ func (p *UsageStatsManagerProxy) ReportUsageStart(
 	return nil
 }
 
-// ReportPastUsageStart calls reportPastUsageStart on the remote Binder endpoint.
+// ReportPastUsageStart invokes reportPastUsageStart on the Binder endpoint and processes its reply.
 //
-// Example: call ReportPastUsageStart on the IUsageStatsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UsageStatsManagerProxy) ReportPastUsageStart(
 	ctx context.Context,
 	activity binder.IBinder,
@@ -2754,9 +2754,9 @@ func (p *UsageStatsManagerProxy) ReportPastUsageStart(
 	return nil
 }
 
-// ReportUsageStop calls reportUsageStop on the remote Binder endpoint.
+// ReportUsageStop invokes reportUsageStop on the Binder endpoint and processes its reply.
 //
-// Example: call ReportUsageStop on the IUsageStatsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UsageStatsManagerProxy) ReportUsageStop(
 	ctx context.Context,
 	activity binder.IBinder,
@@ -2849,9 +2849,9 @@ func (p *UsageStatsManagerProxy) ReportUsageStop(
 	return nil
 }
 
-// ReportUserInteraction calls reportUserInteraction on the remote Binder endpoint.
+// ReportUserInteraction invokes reportUserInteraction on the Binder endpoint and processes its reply.
 //
-// Example: call ReportUserInteraction on the IUsageStatsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UsageStatsManagerProxy) ReportUserInteraction(
 	ctx context.Context,
 	packageName string,
@@ -2928,9 +2928,9 @@ func (p *UsageStatsManagerProxy) ReportUserInteraction(
 	return nil
 }
 
-// ReportUserInteractionWithBundle calls reportUserInteractionWithBundle on the remote Binder endpoint.
+// ReportUserInteractionWithBundle invokes reportUserInteractionWithBundle on the Binder endpoint and processes its reply.
 //
-// Example: call ReportUserInteractionWithBundle on the IUsageStatsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UsageStatsManagerProxy) ReportUserInteractionWithBundle(
 	ctx context.Context,
 	packageName string,
@@ -3017,9 +3017,9 @@ func (p *UsageStatsManagerProxy) ReportUserInteractionWithBundle(
 	return nil
 }
 
-// GetUsageSource calls getUsageSource on the remote Binder endpoint.
+// GetUsageSource invokes getUsageSource on the Binder endpoint and processes its reply.
 //
-// Example: call GetUsageSource on the IUsageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UsageStatsManagerProxy) GetUsageSource(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3093,9 +3093,9 @@ func (p *UsageStatsManagerProxy) GetUsageSource(
 	return _result, nil
 }
 
-// ForceUsageSourceSettingRead calls forceUsageSourceSettingRead on the remote Binder endpoint.
+// ForceUsageSourceSettingRead invokes forceUsageSourceSettingRead on the Binder endpoint and processes its reply.
 //
-// Example: call ForceUsageSourceSettingRead on the IUsageStatsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UsageStatsManagerProxy) ForceUsageSourceSettingRead(
 	ctx context.Context,
 ) (_err error) {
@@ -3164,9 +3164,9 @@ func (p *UsageStatsManagerProxy) ForceUsageSourceSettingRead(
 	return nil
 }
 
-// GetLastTimeAnyComponentUsed calls getLastTimeAnyComponentUsed on the remote Binder endpoint.
+// GetLastTimeAnyComponentUsed invokes getLastTimeAnyComponentUsed on the Binder endpoint and processes its reply.
 //
-// Example: call GetLastTimeAnyComponentUsed on the IUsageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UsageStatsManagerProxy) GetLastTimeAnyComponentUsed(
 	ctx context.Context,
 	packageName string,
@@ -3248,9 +3248,9 @@ func (p *UsageStatsManagerProxy) GetLastTimeAnyComponentUsed(
 	return _result, nil
 }
 
-// QueryBroadcastResponseStats calls queryBroadcastResponseStats on the remote Binder endpoint.
+// QueryBroadcastResponseStats invokes queryBroadcastResponseStats on the Binder endpoint and processes its reply.
 //
-// Example: call QueryBroadcastResponseStats on the IUsageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UsageStatsManagerProxy) QueryBroadcastResponseStats(
 	ctx context.Context,
 	packageName string,
@@ -3344,9 +3344,9 @@ func (p *UsageStatsManagerProxy) QueryBroadcastResponseStats(
 	return _result, nil
 }
 
-// ClearBroadcastResponseStats calls clearBroadcastResponseStats on the remote Binder endpoint.
+// ClearBroadcastResponseStats invokes clearBroadcastResponseStats on the Binder endpoint and processes its reply.
 //
-// Example: call ClearBroadcastResponseStats on the IUsageStatsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UsageStatsManagerProxy) ClearBroadcastResponseStats(
 	ctx context.Context,
 	packageName string,
@@ -3430,9 +3430,9 @@ func (p *UsageStatsManagerProxy) ClearBroadcastResponseStats(
 	return nil
 }
 
-// ClearBroadcastEvents calls clearBroadcastEvents on the remote Binder endpoint.
+// ClearBroadcastEvents invokes clearBroadcastEvents on the Binder endpoint and processes its reply.
 //
-// Example: call ClearBroadcastEvents on the IUsageStatsManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UsageStatsManagerProxy) ClearBroadcastEvents(
 	ctx context.Context,
 ) (_err error) {
@@ -3508,9 +3508,9 @@ func (p *UsageStatsManagerProxy) ClearBroadcastEvents(
 	return nil
 }
 
-// IsPackageExemptedFromBroadcastResponseStats calls isPackageExemptedFromBroadcastResponseStats on the remote Binder endpoint.
+// IsPackageExemptedFromBroadcastResponseStats invokes isPackageExemptedFromBroadcastResponseStats on the Binder endpoint and processes its reply.
 //
-// Example: call IsPackageExemptedFromBroadcastResponseStats on the IUsageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UsageStatsManagerProxy) IsPackageExemptedFromBroadcastResponseStats(
 	ctx context.Context,
 	packageName string,
@@ -3592,9 +3592,9 @@ func (p *UsageStatsManagerProxy) IsPackageExemptedFromBroadcastResponseStats(
 	return _result, nil
 }
 
-// GetAppStandbyConstant calls getAppStandbyConstant on the remote Binder endpoint.
+// GetAppStandbyConstant invokes getAppStandbyConstant on the Binder endpoint and processes its reply.
 //
-// Example: call GetAppStandbyConstant on the IUsageStatsManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UsageStatsManagerProxy) GetAppStandbyConstant(
 	ctx context.Context,
 	key string,

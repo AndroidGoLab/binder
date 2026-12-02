@@ -68,9 +68,9 @@ func (p *TranslationManagerProxy) AsBinder() binder.IBinder {
 
 var _ ITranslationManager = (*TranslationManagerProxy)(nil)
 
-// OnTranslationCapabilitiesRequest calls onTranslationCapabilitiesRequest on the remote Binder endpoint.
+// OnTranslationCapabilitiesRequest invokes onTranslationCapabilitiesRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnTranslationCapabilitiesRequest on the ITranslationManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranslationManagerProxy) OnTranslationCapabilitiesRequest(
 	ctx context.Context,
 	sourceFormat int32,
@@ -150,9 +150,9 @@ func (p *TranslationManagerProxy) OnTranslationCapabilitiesRequest(
 	return _err
 }
 
-// RegisterTranslationCapabilityCallback calls registerTranslationCapabilityCallback on the remote Binder endpoint.
+// RegisterTranslationCapabilityCallback invokes registerTranslationCapabilityCallback on the Binder endpoint without a service reply.
 //
-// Example: call RegisterTranslationCapabilityCallback on the ITranslationManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranslationManagerProxy) RegisterTranslationCapabilityCallback(
 	ctx context.Context,
 	callback os.IRemoteCallback,
@@ -222,9 +222,9 @@ func (p *TranslationManagerProxy) RegisterTranslationCapabilityCallback(
 	return _err
 }
 
-// UnregisterTranslationCapabilityCallback calls unregisterTranslationCapabilityCallback on the remote Binder endpoint.
+// UnregisterTranslationCapabilityCallback invokes unregisterTranslationCapabilityCallback on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterTranslationCapabilityCallback on the ITranslationManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranslationManagerProxy) UnregisterTranslationCapabilityCallback(
 	ctx context.Context,
 	callback os.IRemoteCallback,
@@ -294,9 +294,9 @@ func (p *TranslationManagerProxy) UnregisterTranslationCapabilityCallback(
 	return _err
 }
 
-// OnSessionCreated calls onSessionCreated on the remote Binder endpoint.
+// OnSessionCreated invokes onSessionCreated on the Binder endpoint without a service reply.
 //
-// Example: call OnSessionCreated on the ITranslationManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranslationManagerProxy) OnSessionCreated(
 	ctx context.Context,
 	translationContext TranslationContext,
@@ -380,9 +380,9 @@ func (p *TranslationManagerProxy) OnSessionCreated(
 	return _err
 }
 
-// UpdateUiTranslationState calls updateUiTranslationState on the remote Binder endpoint.
+// UpdateUiTranslationState invokes updateUiTranslationState on the Binder endpoint without a service reply.
 //
-// Example: call UpdateUiTranslationState on the ITranslationManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranslationManagerProxy) UpdateUiTranslationState(
 	ctx context.Context,
 	state int32,
@@ -514,9 +514,9 @@ func (p *TranslationManagerProxy) UpdateUiTranslationState(
 	return _err
 }
 
-// RegisterUiTranslationStateCallback calls registerUiTranslationStateCallback on the remote Binder endpoint.
+// RegisterUiTranslationStateCallback invokes registerUiTranslationStateCallback on the Binder endpoint without a service reply.
 //
-// Example: call RegisterUiTranslationStateCallback on the ITranslationManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranslationManagerProxy) RegisterUiTranslationStateCallback(
 	ctx context.Context,
 	callback os.IRemoteCallback,
@@ -586,9 +586,9 @@ func (p *TranslationManagerProxy) RegisterUiTranslationStateCallback(
 	return _err
 }
 
-// UnregisterUiTranslationStateCallback calls unregisterUiTranslationStateCallback on the remote Binder endpoint.
+// UnregisterUiTranslationStateCallback invokes unregisterUiTranslationStateCallback on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterUiTranslationStateCallback on the ITranslationManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranslationManagerProxy) UnregisterUiTranslationStateCallback(
 	ctx context.Context,
 	callback os.IRemoteCallback,
@@ -658,9 +658,9 @@ func (p *TranslationManagerProxy) UnregisterUiTranslationStateCallback(
 	return _err
 }
 
-// GetServiceSettingsActivity calls getServiceSettingsActivity on the remote Binder endpoint.
+// GetServiceSettingsActivity invokes getServiceSettingsActivity on the Binder endpoint without a service reply.
 //
-// Example: call GetServiceSettingsActivity on the ITranslationManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranslationManagerProxy) GetServiceSettingsActivity(
 	ctx context.Context,
 	result internalOs.IResultReceiver,
@@ -730,9 +730,9 @@ func (p *TranslationManagerProxy) GetServiceSettingsActivity(
 	return _err
 }
 
-// OnTranslationFinished calls onTranslationFinished on the remote Binder endpoint.
+// OnTranslationFinished invokes onTranslationFinished on the Binder endpoint without a service reply.
 //
-// Example: call OnTranslationFinished on the ITranslationManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TranslationManagerProxy) OnTranslationFinished(
 	ctx context.Context,
 	activityDestroyed bool,

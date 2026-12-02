@@ -55,9 +55,9 @@ func (p *ImsServiceControllerProxy) AsBinder() binder.IBinder {
 
 var _ IImsServiceController = (*ImsServiceControllerProxy)(nil)
 
-// CreateEmergencyMMTelFeature calls createEmergencyMMTelFeature on the remote Binder endpoint.
+// CreateEmergencyMMTelFeature invokes createEmergencyMMTelFeature on the Binder endpoint and processes its reply.
 //
-// Example: call CreateEmergencyMMTelFeature on the IImsServiceController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsServiceControllerProxy) CreateEmergencyMMTelFeature(
 	ctx context.Context,
 	slotId int32,
@@ -146,9 +146,9 @@ func (p *ImsServiceControllerProxy) CreateEmergencyMMTelFeature(
 	return _result, nil
 }
 
-// CreateMMTelFeature calls createMMTelFeature on the remote Binder endpoint.
+// CreateMMTelFeature invokes createMMTelFeature on the Binder endpoint and processes its reply.
 //
-// Example: call CreateMMTelFeature on the IImsServiceController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsServiceControllerProxy) CreateMMTelFeature(
 	ctx context.Context,
 	slotId int32,
@@ -237,9 +237,9 @@ func (p *ImsServiceControllerProxy) CreateMMTelFeature(
 	return _result, nil
 }
 
-// CreateRcsFeature calls createRcsFeature on the remote Binder endpoint.
+// CreateRcsFeature invokes createRcsFeature on the Binder endpoint and processes its reply.
 //
-// Example: call CreateRcsFeature on the IImsServiceController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsServiceControllerProxy) CreateRcsFeature(
 	ctx context.Context,
 	slotId int32,
@@ -328,9 +328,9 @@ func (p *ImsServiceControllerProxy) CreateRcsFeature(
 	return _result, nil
 }
 
-// RemoveImsFeature calls removeImsFeature on the remote Binder endpoint.
+// RemoveImsFeature invokes removeImsFeature on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveImsFeature on the IImsServiceController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsServiceControllerProxy) RemoveImsFeature(
 	ctx context.Context,
 	slotId int32,
@@ -407,9 +407,9 @@ func (p *ImsServiceControllerProxy) RemoveImsFeature(
 	return nil
 }
 
-// AddFeatureStatusCallback calls addFeatureStatusCallback on the remote Binder endpoint.
+// AddFeatureStatusCallback invokes addFeatureStatusCallback on the Binder endpoint and processes its reply.
 //
-// Example: call AddFeatureStatusCallback on the IImsServiceController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsServiceControllerProxy) AddFeatureStatusCallback(
 	ctx context.Context,
 	slotId int32,
@@ -502,9 +502,9 @@ func (p *ImsServiceControllerProxy) AddFeatureStatusCallback(
 	return nil
 }
 
-// RemoveFeatureStatusCallback calls removeFeatureStatusCallback on the remote Binder endpoint.
+// RemoveFeatureStatusCallback invokes removeFeatureStatusCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveFeatureStatusCallback on the IImsServiceController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsServiceControllerProxy) RemoveFeatureStatusCallback(
 	ctx context.Context,
 	slotId int32,

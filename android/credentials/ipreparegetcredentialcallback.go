@@ -43,9 +43,9 @@ func (p *PrepareGetCredentialCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IPrepareGetCredentialCallback = (*PrepareGetCredentialCallbackProxy)(nil)
 
-// OnResponse calls onResponse on the remote Binder endpoint.
+// OnResponse invokes onResponse on the Binder endpoint without a service reply.
 //
-// Example: call OnResponse on the IPrepareGetCredentialCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrepareGetCredentialCallbackProxy) OnResponse(
 	ctx context.Context,
 	response PrepareGetCredentialResponseInternal,
@@ -113,9 +113,9 @@ func (p *PrepareGetCredentialCallbackProxy) OnResponse(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IPrepareGetCredentialCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrepareGetCredentialCallbackProxy) OnError(
 	ctx context.Context,
 	errorType string,

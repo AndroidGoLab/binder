@@ -40,9 +40,9 @@ func (p *AudioGainCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAudioGainCallback = (*AudioGainCallbackProxy)(nil)
 
-// OnAudioDeviceGainsChanged calls onAudioDeviceGainsChanged on the remote Binder endpoint.
+// OnAudioDeviceGainsChanged invokes onAudioDeviceGainsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnAudioDeviceGainsChanged on the IAudioGainCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioGainCallbackProxy) OnAudioDeviceGainsChanged(
 	ctx context.Context,
 	reasons []Reasons,

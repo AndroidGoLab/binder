@@ -43,9 +43,9 @@ func (p *TransientNotificationCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITransientNotificationCallback = (*TransientNotificationCallbackProxy)(nil)
 
-// OnToastShown calls onToastShown on the remote Binder endpoint.
+// OnToastShown invokes onToastShown on the Binder endpoint without a service reply.
 //
-// Example: call OnToastShown on the ITransientNotificationCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TransientNotificationCallbackProxy) OnToastShown(
 	ctx context.Context,
 ) (_err error) {
@@ -103,9 +103,9 @@ func (p *TransientNotificationCallbackProxy) OnToastShown(
 	return _err
 }
 
-// OnToastHidden calls onToastHidden on the remote Binder endpoint.
+// OnToastHidden invokes onToastHidden on the Binder endpoint without a service reply.
 //
-// Example: call OnToastHidden on the ITransientNotificationCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TransientNotificationCallbackProxy) OnToastHidden(
 	ctx context.Context,
 ) (_err error) {

@@ -43,9 +43,9 @@ func (p *MediaScannerServiceProxy) AsBinder() binder.IBinder {
 
 var _ IMediaScannerService = (*MediaScannerServiceProxy)(nil)
 
-// RequestScanFile calls requestScanFile on the remote Binder endpoint.
+// RequestScanFile invokes requestScanFile on the Binder endpoint and processes its reply.
 //
-// Example: call RequestScanFile on the IMediaScannerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaScannerServiceProxy) RequestScanFile(
 	ctx context.Context,
 	path string,
@@ -138,9 +138,9 @@ func (p *MediaScannerServiceProxy) RequestScanFile(
 	return nil
 }
 
-// ScanFile calls scanFile on the remote Binder endpoint.
+// ScanFile invokes scanFile on the Binder endpoint and processes its reply.
 //
-// Example: call ScanFile on the IMediaScannerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaScannerServiceProxy) ScanFile(
 	ctx context.Context,
 	path string,

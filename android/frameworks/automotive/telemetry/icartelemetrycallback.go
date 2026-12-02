@@ -40,9 +40,9 @@ func (p *CarTelemetryCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ICarTelemetryCallback = (*CarTelemetryCallbackProxy)(nil)
 
-// OnChange calls onChange on the remote Binder endpoint.
+// OnChange invokes onChange on the Binder endpoint and processes its reply.
 //
-// Example: call OnChange on the ICarTelemetryCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CarTelemetryCallbackProxy) OnChange(
 	ctx context.Context,
 	ids []int32,

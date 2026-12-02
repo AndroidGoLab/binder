@@ -62,9 +62,9 @@ func (p *PrintSpoolerCallbacksProxy) AsBinder() binder.IBinder {
 
 var _ IPrintSpoolerCallbacks = (*PrintSpoolerCallbacksProxy)(nil)
 
-// OnGetPrintJobInfosResult calls onGetPrintJobInfosResult on the remote Binder endpoint.
+// OnGetPrintJobInfosResult invokes onGetPrintJobInfosResult on the Binder endpoint without a service reply.
 //
-// Example: call OnGetPrintJobInfosResult on the IPrintSpoolerCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerCallbacksProxy) OnGetPrintJobInfosResult(
 	ctx context.Context,
 	printJob []PrintJobInfo,
@@ -150,9 +150,9 @@ func (p *PrintSpoolerCallbacksProxy) OnGetPrintJobInfosResult(
 	return _err
 }
 
-// OnCancelPrintJobResult calls onCancelPrintJobResult on the remote Binder endpoint.
+// OnCancelPrintJobResult invokes onCancelPrintJobResult on the Binder endpoint without a service reply.
 //
-// Example: call OnCancelPrintJobResult on the IPrintSpoolerCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerCallbacksProxy) OnCancelPrintJobResult(
 	ctx context.Context,
 	canceled bool,
@@ -218,9 +218,9 @@ func (p *PrintSpoolerCallbacksProxy) OnCancelPrintJobResult(
 	return _err
 }
 
-// OnSetPrintJobStateResult calls onSetPrintJobStateResult on the remote Binder endpoint.
+// OnSetPrintJobStateResult invokes onSetPrintJobStateResult on the Binder endpoint without a service reply.
 //
-// Example: call OnSetPrintJobStateResult on the IPrintSpoolerCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerCallbacksProxy) OnSetPrintJobStateResult(
 	ctx context.Context,
 	success bool,
@@ -286,9 +286,9 @@ func (p *PrintSpoolerCallbacksProxy) OnSetPrintJobStateResult(
 	return _err
 }
 
-// OnSetPrintJobTagResult calls onSetPrintJobTagResult on the remote Binder endpoint.
+// OnSetPrintJobTagResult invokes onSetPrintJobTagResult on the Binder endpoint without a service reply.
 //
-// Example: call OnSetPrintJobTagResult on the IPrintSpoolerCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerCallbacksProxy) OnSetPrintJobTagResult(
 	ctx context.Context,
 	success bool,
@@ -354,9 +354,9 @@ func (p *PrintSpoolerCallbacksProxy) OnSetPrintJobTagResult(
 	return _err
 }
 
-// OnGetPrintJobInfoResult calls onGetPrintJobInfoResult on the remote Binder endpoint.
+// OnGetPrintJobInfoResult invokes onGetPrintJobInfoResult on the Binder endpoint without a service reply.
 //
-// Example: call OnGetPrintJobInfoResult on the IPrintSpoolerCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerCallbacksProxy) OnGetPrintJobInfoResult(
 	ctx context.Context,
 	printJob PrintJobInfo,
@@ -428,9 +428,9 @@ func (p *PrintSpoolerCallbacksProxy) OnGetPrintJobInfoResult(
 	return _err
 }
 
-// OnGetCustomPrinterIconResult calls onGetCustomPrinterIconResult on the remote Binder endpoint.
+// OnGetCustomPrinterIconResult invokes onGetCustomPrinterIconResult on the Binder endpoint without a service reply.
 //
-// Example: call OnGetCustomPrinterIconResult on the IPrintSpoolerCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerCallbacksProxy) OnGetCustomPrinterIconResult(
 	ctx context.Context,
 	icon drawable.Icon,
@@ -502,9 +502,9 @@ func (p *PrintSpoolerCallbacksProxy) OnGetCustomPrinterIconResult(
 	return _err
 }
 
-// OnCustomPrinterIconCached calls onCustomPrinterIconCached on the remote Binder endpoint.
+// OnCustomPrinterIconCached invokes onCustomPrinterIconCached on the Binder endpoint without a service reply.
 //
-// Example: call OnCustomPrinterIconCached on the IPrintSpoolerCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerCallbacksProxy) OnCustomPrinterIconCached(
 	ctx context.Context,
 	sequence int32,
@@ -566,9 +566,9 @@ func (p *PrintSpoolerCallbacksProxy) OnCustomPrinterIconCached(
 	return _err
 }
 
-// CustomPrinterIconCacheCleared calls customPrinterIconCacheCleared on the remote Binder endpoint.
+// CustomPrinterIconCacheCleared invokes customPrinterIconCacheCleared on the Binder endpoint without a service reply.
 //
-// Example: call CustomPrinterIconCacheCleared on the IPrintSpoolerCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintSpoolerCallbacksProxy) CustomPrinterIconCacheCleared(
 	ctx context.Context,
 	sequence int32,

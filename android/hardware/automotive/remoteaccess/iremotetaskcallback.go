@@ -40,9 +40,9 @@ func (p *RemoteTaskCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteTaskCallback = (*RemoteTaskCallbackProxy)(nil)
 
-// OnRemoteTaskRequested calls onRemoteTaskRequested on the remote Binder endpoint.
+// OnRemoteTaskRequested invokes onRemoteTaskRequested on the Binder endpoint without a service reply.
 //
-// Example: call OnRemoteTaskRequested on the IRemoteTaskCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteTaskCallbackProxy) OnRemoteTaskRequested(
 	ctx context.Context,
 	clientId string,

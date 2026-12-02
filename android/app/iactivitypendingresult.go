@@ -41,9 +41,9 @@ func (p *ActivityPendingResultProxy) AsBinder() binder.IBinder {
 
 var _ IActivityPendingResult = (*ActivityPendingResultProxy)(nil)
 
-// SendResult calls sendResult on the remote Binder endpoint.
+// SendResult invokes sendResult on the Binder endpoint and processes its reply.
 //
-// Example: call SendResult on the IActivityPendingResult service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityPendingResultProxy) SendResult(
 	ctx context.Context,
 	code int32,

@@ -72,9 +72,9 @@ func (p *RecentsAnimationControllerProxy) AsBinder() binder.IBinder {
 
 var _ IRecentsAnimationController = (*RecentsAnimationControllerProxy)(nil)
 
-// ScreenshotTask calls screenshotTask on the remote Binder endpoint.
+// ScreenshotTask invokes screenshotTask on the Binder endpoint and processes its reply.
 //
-// Example: call ScreenshotTask on the IRecentsAnimationController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RecentsAnimationControllerProxy) ScreenshotTask(
 	ctx context.Context,
 	taskId int32,
@@ -157,9 +157,9 @@ func (p *RecentsAnimationControllerProxy) ScreenshotTask(
 	return _result, nil
 }
 
-// SetFinishTaskTransaction calls setFinishTaskTransaction on the remote Binder endpoint.
+// SetFinishTaskTransaction invokes setFinishTaskTransaction on the Binder endpoint and processes its reply.
 //
-// Example: call SetFinishTaskTransaction on the IRecentsAnimationController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RecentsAnimationControllerProxy) SetFinishTaskTransaction(
 	ctx context.Context,
 	taskId int32,
@@ -252,9 +252,9 @@ func (p *RecentsAnimationControllerProxy) SetFinishTaskTransaction(
 	return nil
 }
 
-// Finish calls finish on the remote Binder endpoint.
+// Finish invokes finish on the Binder endpoint and processes its reply.
 //
-// Example: call Finish on the IRecentsAnimationController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RecentsAnimationControllerProxy) Finish(
 	ctx context.Context,
 	moveHomeToTop bool,
@@ -347,9 +347,9 @@ func (p *RecentsAnimationControllerProxy) Finish(
 	return nil
 }
 
-// SetInputConsumerEnabled calls setInputConsumerEnabled on the remote Binder endpoint.
+// SetInputConsumerEnabled invokes setInputConsumerEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetInputConsumerEnabled on the IRecentsAnimationController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RecentsAnimationControllerProxy) SetInputConsumerEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -422,9 +422,9 @@ func (p *RecentsAnimationControllerProxy) SetInputConsumerEnabled(
 	return nil
 }
 
-// SetAnimationTargetsBehindSystemBars calls setAnimationTargetsBehindSystemBars on the remote Binder endpoint.
+// SetAnimationTargetsBehindSystemBars invokes setAnimationTargetsBehindSystemBars on the Binder endpoint and processes its reply.
 //
-// Example: call SetAnimationTargetsBehindSystemBars on the IRecentsAnimationController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RecentsAnimationControllerProxy) SetAnimationTargetsBehindSystemBars(
 	ctx context.Context,
 	behindSystemBars bool,
@@ -497,9 +497,9 @@ func (p *RecentsAnimationControllerProxy) SetAnimationTargetsBehindSystemBars(
 	return nil
 }
 
-// CleanupScreenshot calls cleanupScreenshot on the remote Binder endpoint.
+// CleanupScreenshot invokes cleanupScreenshot on the Binder endpoint and processes its reply.
 //
-// Example: call CleanupScreenshot on the IRecentsAnimationController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RecentsAnimationControllerProxy) CleanupScreenshot(
 	ctx context.Context,
 ) (_err error) {
@@ -568,9 +568,9 @@ func (p *RecentsAnimationControllerProxy) CleanupScreenshot(
 	return nil
 }
 
-// SetDeferCancelUntilNextTransition calls setDeferCancelUntilNextTransition on the remote Binder endpoint.
+// SetDeferCancelUntilNextTransition invokes setDeferCancelUntilNextTransition on the Binder endpoint and processes its reply.
 //
-// Example: call SetDeferCancelUntilNextTransition on the IRecentsAnimationController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RecentsAnimationControllerProxy) SetDeferCancelUntilNextTransition(
 	ctx context.Context,
 	defer_ bool,
@@ -647,9 +647,9 @@ func (p *RecentsAnimationControllerProxy) SetDeferCancelUntilNextTransition(
 	return nil
 }
 
-// SetWillFinishToHome calls setWillFinishToHome on the remote Binder endpoint.
+// SetWillFinishToHome invokes setWillFinishToHome on the Binder endpoint and processes its reply.
 //
-// Example: call SetWillFinishToHome on the IRecentsAnimationController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RecentsAnimationControllerProxy) SetWillFinishToHome(
 	ctx context.Context,
 	willFinishToHome bool,
@@ -722,9 +722,9 @@ func (p *RecentsAnimationControllerProxy) SetWillFinishToHome(
 	return nil
 }
 
-// RemoveTask calls removeTask on the remote Binder endpoint.
+// RemoveTask invokes removeTask on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveTask on the IRecentsAnimationController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RecentsAnimationControllerProxy) RemoveTask(
 	ctx context.Context,
 	taskId int32,
@@ -802,9 +802,9 @@ func (p *RecentsAnimationControllerProxy) RemoveTask(
 	return _result, nil
 }
 
-// DetachNavigationBarFromApp calls detachNavigationBarFromApp on the remote Binder endpoint.
+// DetachNavigationBarFromApp invokes detachNavigationBarFromApp on the Binder endpoint and processes its reply.
 //
-// Example: call DetachNavigationBarFromApp on the IRecentsAnimationController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RecentsAnimationControllerProxy) DetachNavigationBarFromApp(
 	ctx context.Context,
 	moveHomeToTop bool,
@@ -877,9 +877,9 @@ func (p *RecentsAnimationControllerProxy) DetachNavigationBarFromApp(
 	return nil
 }
 
-// AnimateNavigationBarToApp calls animateNavigationBarToApp on the remote Binder endpoint.
+// AnimateNavigationBarToApp invokes animateNavigationBarToApp on the Binder endpoint and processes its reply.
 //
-// Example: call AnimateNavigationBarToApp on the IRecentsAnimationController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RecentsAnimationControllerProxy) AnimateNavigationBarToApp(
 	ctx context.Context,
 	duration int64,

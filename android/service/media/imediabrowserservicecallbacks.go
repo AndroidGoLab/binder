@@ -52,9 +52,9 @@ func (p *MediaBrowserServiceCallbacksProxy) AsBinder() binder.IBinder {
 
 var _ IMediaBrowserServiceCallbacks = (*MediaBrowserServiceCallbacksProxy)(nil)
 
-// OnConnect calls onConnect on the remote Binder endpoint.
+// OnConnect invokes onConnect on the Binder endpoint without a service reply.
 //
-// Example: call OnConnect on the IMediaBrowserServiceCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaBrowserServiceCallbacksProxy) OnConnect(
 	ctx context.Context,
 	root string,
@@ -136,9 +136,9 @@ func (p *MediaBrowserServiceCallbacksProxy) OnConnect(
 	return _err
 }
 
-// OnConnectFailed calls onConnectFailed on the remote Binder endpoint.
+// OnConnectFailed invokes onConnectFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnConnectFailed on the IMediaBrowserServiceCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaBrowserServiceCallbacksProxy) OnConnectFailed(
 	ctx context.Context,
 ) (_err error) {
@@ -196,9 +196,9 @@ func (p *MediaBrowserServiceCallbacksProxy) OnConnectFailed(
 	return _err
 }
 
-// OnLoadChildren calls onLoadChildren on the remote Binder endpoint.
+// OnLoadChildren invokes onLoadChildren on the Binder endpoint without a service reply.
 //
-// Example: call OnLoadChildren on the IMediaBrowserServiceCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaBrowserServiceCallbacksProxy) OnLoadChildren(
 	ctx context.Context,
 	mediaId string,
@@ -280,9 +280,9 @@ func (p *MediaBrowserServiceCallbacksProxy) OnLoadChildren(
 	return _err
 }
 
-// OnDisconnect calls onDisconnect on the remote Binder endpoint.
+// OnDisconnect invokes onDisconnect on the Binder endpoint without a service reply.
 //
-// Example: call OnDisconnect on the IMediaBrowserServiceCallbacks service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaBrowserServiceCallbacksProxy) OnDisconnect(
 	ctx context.Context,
 ) (_err error) {

@@ -43,9 +43,9 @@ func (p *WindowFocusObserverProxy) AsBinder() binder.IBinder {
 
 var _ IWindowFocusObserver = (*WindowFocusObserverProxy)(nil)
 
-// FocusGained calls focusGained on the remote Binder endpoint.
+// FocusGained invokes focusGained on the Binder endpoint without a service reply.
 //
-// Example: call FocusGained on the IWindowFocusObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowFocusObserverProxy) FocusGained(
 	ctx context.Context,
 	inputToken binder.IBinder,
@@ -111,9 +111,9 @@ func (p *WindowFocusObserverProxy) FocusGained(
 	return _err
 }
 
-// FocusLost calls focusLost on the remote Binder endpoint.
+// FocusLost invokes focusLost on the Binder endpoint without a service reply.
 //
-// Example: call FocusLost on the IWindowFocusObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowFocusObserverProxy) FocusLost(
 	ctx context.Context,
 	inputToken binder.IBinder,

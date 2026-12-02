@@ -43,9 +43,9 @@ func (p *TvInputCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITvInputCallback = (*TvInputCallbackProxy)(nil)
 
-// Notify calls notify on the remote Binder endpoint.
+// Notify invokes notify on the Binder endpoint and processes its reply.
 //
-// Example: call Notify on the ITvInputCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputCallbackProxy) Notify(
 	ctx context.Context,
 	event TvInputEvent,
@@ -124,9 +124,9 @@ func (p *TvInputCallbackProxy) Notify(
 	return nil
 }
 
-// NotifyTvMessageEvent calls notifyTvMessageEvent on the remote Binder endpoint.
+// NotifyTvMessageEvent invokes notifyTvMessageEvent on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyTvMessageEvent on the ITvInputCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputCallbackProxy) NotifyTvMessageEvent(
 	ctx context.Context,
 	event TvMessageEvent,

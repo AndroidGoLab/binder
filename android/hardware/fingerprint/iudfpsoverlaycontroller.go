@@ -55,9 +55,9 @@ func (p *UdfpsOverlayControllerProxy) AsBinder() binder.IBinder {
 
 var _ IUdfpsOverlayController = (*UdfpsOverlayControllerProxy)(nil)
 
-// ShowUdfpsOverlay calls showUdfpsOverlay on the remote Binder endpoint.
+// ShowUdfpsOverlay invokes showUdfpsOverlay on the Binder endpoint without a service reply.
 //
-// Example: call ShowUdfpsOverlay on the IUdfpsOverlayController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UdfpsOverlayControllerProxy) ShowUdfpsOverlay(
 	ctx context.Context,
 	requestId int64,
@@ -135,9 +135,9 @@ func (p *UdfpsOverlayControllerProxy) ShowUdfpsOverlay(
 	return _err
 }
 
-// HideUdfpsOverlay calls hideUdfpsOverlay on the remote Binder endpoint.
+// HideUdfpsOverlay invokes hideUdfpsOverlay on the Binder endpoint without a service reply.
 //
-// Example: call HideUdfpsOverlay on the IUdfpsOverlayController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UdfpsOverlayControllerProxy) HideUdfpsOverlay(
 	ctx context.Context,
 	sensorId int32,
@@ -199,9 +199,9 @@ func (p *UdfpsOverlayControllerProxy) HideUdfpsOverlay(
 	return _err
 }
 
-// OnAcquired calls onAcquired on the remote Binder endpoint.
+// OnAcquired invokes onAcquired on the Binder endpoint without a service reply.
 //
-// Example: call OnAcquired on the IUdfpsOverlayController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UdfpsOverlayControllerProxy) OnAcquired(
 	ctx context.Context,
 	sensorId int32,
@@ -267,9 +267,9 @@ func (p *UdfpsOverlayControllerProxy) OnAcquired(
 	return _err
 }
 
-// OnEnrollmentProgress calls onEnrollmentProgress on the remote Binder endpoint.
+// OnEnrollmentProgress invokes onEnrollmentProgress on the Binder endpoint without a service reply.
 //
-// Example: call OnEnrollmentProgress on the IUdfpsOverlayController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UdfpsOverlayControllerProxy) OnEnrollmentProgress(
 	ctx context.Context,
 	sensorId int32,
@@ -335,9 +335,9 @@ func (p *UdfpsOverlayControllerProxy) OnEnrollmentProgress(
 	return _err
 }
 
-// OnEnrollmentHelp calls onEnrollmentHelp on the remote Binder endpoint.
+// OnEnrollmentHelp invokes onEnrollmentHelp on the Binder endpoint without a service reply.
 //
-// Example: call OnEnrollmentHelp on the IUdfpsOverlayController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UdfpsOverlayControllerProxy) OnEnrollmentHelp(
 	ctx context.Context,
 	sensorId int32,
@@ -399,9 +399,9 @@ func (p *UdfpsOverlayControllerProxy) OnEnrollmentHelp(
 	return _err
 }
 
-// SetDebugMessage calls setDebugMessage on the remote Binder endpoint.
+// SetDebugMessage invokes setDebugMessage on the Binder endpoint without a service reply.
 //
-// Example: call SetDebugMessage on the IUdfpsOverlayController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UdfpsOverlayControllerProxy) SetDebugMessage(
 	ctx context.Context,
 	sensorId int32,

@@ -46,9 +46,9 @@ func (p *CredentialProviderServiceProxy) AsBinder() binder.IBinder {
 
 var _ ICredentialProviderService = (*CredentialProviderServiceProxy)(nil)
 
-// OnBeginGetCredential calls onBeginGetCredential on the remote Binder endpoint.
+// OnBeginGetCredential invokes onBeginGetCredential on the Binder endpoint without a service reply.
 //
-// Example: call OnBeginGetCredential on the ICredentialProviderService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CredentialProviderServiceProxy) OnBeginGetCredential(
 	ctx context.Context,
 	request BeginGetCredentialRequest,
@@ -124,9 +124,9 @@ func (p *CredentialProviderServiceProxy) OnBeginGetCredential(
 	return _err
 }
 
-// OnBeginCreateCredential calls onBeginCreateCredential on the remote Binder endpoint.
+// OnBeginCreateCredential invokes onBeginCreateCredential on the Binder endpoint without a service reply.
 //
-// Example: call OnBeginCreateCredential on the ICredentialProviderService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CredentialProviderServiceProxy) OnBeginCreateCredential(
 	ctx context.Context,
 	request BeginCreateCredentialRequest,
@@ -202,9 +202,9 @@ func (p *CredentialProviderServiceProxy) OnBeginCreateCredential(
 	return _err
 }
 
-// OnClearCredentialState calls onClearCredentialState on the remote Binder endpoint.
+// OnClearCredentialState invokes onClearCredentialState on the Binder endpoint without a service reply.
 //
-// Example: call OnClearCredentialState on the ICredentialProviderService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CredentialProviderServiceProxy) OnClearCredentialState(
 	ctx context.Context,
 	request ClearCredentialStateRequest,

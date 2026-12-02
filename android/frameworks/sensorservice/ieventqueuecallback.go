@@ -41,9 +41,9 @@ func (p *EventQueueCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IEventQueueCallback = (*EventQueueCallbackProxy)(nil)
 
-// OnEvent calls onEvent on the remote Binder endpoint.
+// OnEvent invokes onEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnEvent on the IEventQueueCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EventQueueCallbackProxy) OnEvent(
 	ctx context.Context,
 	event sensors.Event,

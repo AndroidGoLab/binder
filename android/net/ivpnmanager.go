@@ -113,9 +113,9 @@ func (p *VpnManagerProxy) AsBinder() binder.IBinder {
 
 var _ IVpnManager = (*VpnManagerProxy)(nil)
 
-// PrepareVpn calls prepareVpn on the remote Binder endpoint.
+// PrepareVpn invokes prepareVpn on the Binder endpoint and processes its reply.
 //
-// Example: call PrepareVpn on the IVpnManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VpnManagerProxy) PrepareVpn(
 	ctx context.Context,
 	oldPackage string,
@@ -201,9 +201,9 @@ func (p *VpnManagerProxy) PrepareVpn(
 	return _result, nil
 }
 
-// SetVpnPackageAuthorization calls setVpnPackageAuthorization on the remote Binder endpoint.
+// SetVpnPackageAuthorization invokes setVpnPackageAuthorization on the Binder endpoint and processes its reply.
 //
-// Example: call SetVpnPackageAuthorization on the IVpnManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VpnManagerProxy) SetVpnPackageAuthorization(
 	ctx context.Context,
 	packageName string,
@@ -284,9 +284,9 @@ func (p *VpnManagerProxy) SetVpnPackageAuthorization(
 	return nil
 }
 
-// EstablishVpn calls establishVpn on the remote Binder endpoint.
+// EstablishVpn invokes establishVpn on the Binder endpoint and processes its reply.
 //
-// Example: call EstablishVpn on the IVpnManager service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *VpnManagerProxy) EstablishVpn(
 	ctx context.Context,
 	config internalNet.VpnConfig,
@@ -378,9 +378,9 @@ func (p *VpnManagerProxy) EstablishVpn(
 	return _result, nil
 }
 
-// AddVpnAddress calls addVpnAddress on the remote Binder endpoint.
+// AddVpnAddress invokes addVpnAddress on the Binder endpoint and processes its reply.
 //
-// Example: call AddVpnAddress on the IVpnManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VpnManagerProxy) AddVpnAddress(
 	ctx context.Context,
 	address string,
@@ -462,9 +462,9 @@ func (p *VpnManagerProxy) AddVpnAddress(
 	return _result, nil
 }
 
-// RemoveVpnAddress calls removeVpnAddress on the remote Binder endpoint.
+// RemoveVpnAddress invokes removeVpnAddress on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveVpnAddress on the IVpnManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VpnManagerProxy) RemoveVpnAddress(
 	ctx context.Context,
 	address string,
@@ -546,9 +546,9 @@ func (p *VpnManagerProxy) RemoveVpnAddress(
 	return _result, nil
 }
 
-// SetUnderlyingNetworksForVpn calls setUnderlyingNetworksForVpn on the remote Binder endpoint.
+// SetUnderlyingNetworksForVpn invokes setUnderlyingNetworksForVpn on the Binder endpoint and processes its reply.
 //
-// Example: call SetUnderlyingNetworksForVpn on the IVpnManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VpnManagerProxy) SetUnderlyingNetworksForVpn(
 	ctx context.Context,
 	networks []Network,
@@ -646,9 +646,9 @@ func (p *VpnManagerProxy) SetUnderlyingNetworksForVpn(
 	return _result, nil
 }
 
-// ProvisionVpnProfile calls provisionVpnProfile on the remote Binder endpoint.
+// ProvisionVpnProfile invokes provisionVpnProfile on the Binder endpoint and processes its reply.
 //
-// Example: call ProvisionVpnProfile on the IVpnManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VpnManagerProxy) ProvisionVpnProfile(
 	ctx context.Context,
 	profile internalNet.VpnProfile,
@@ -736,9 +736,9 @@ func (p *VpnManagerProxy) ProvisionVpnProfile(
 	return _result, nil
 }
 
-// DeleteVpnProfile calls deleteVpnProfile on the remote Binder endpoint.
+// DeleteVpnProfile invokes deleteVpnProfile on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteVpnProfile on the IVpnManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VpnManagerProxy) DeleteVpnProfile(
 	ctx context.Context,
 	packageName string,
@@ -811,9 +811,9 @@ func (p *VpnManagerProxy) DeleteVpnProfile(
 	return nil
 }
 
-// StartVpnProfile calls startVpnProfile on the remote Binder endpoint.
+// StartVpnProfile invokes startVpnProfile on the Binder endpoint and processes its reply.
 //
-// Example: call StartVpnProfile on the IVpnManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VpnManagerProxy) StartVpnProfile(
 	ctx context.Context,
 	packageName string,
@@ -891,9 +891,9 @@ func (p *VpnManagerProxy) StartVpnProfile(
 	return _result, nil
 }
 
-// StopVpnProfile calls stopVpnProfile on the remote Binder endpoint.
+// StopVpnProfile invokes stopVpnProfile on the Binder endpoint and processes its reply.
 //
-// Example: call StopVpnProfile on the IVpnManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VpnManagerProxy) StopVpnProfile(
 	ctx context.Context,
 	packageName string,
@@ -966,9 +966,9 @@ func (p *VpnManagerProxy) StopVpnProfile(
 	return nil
 }
 
-// GetProvisionedVpnProfileState calls getProvisionedVpnProfileState on the remote Binder endpoint.
+// GetProvisionedVpnProfileState invokes getProvisionedVpnProfileState on the Binder endpoint and processes its reply.
 //
-// Example: call GetProvisionedVpnProfileState on the IVpnManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VpnManagerProxy) GetProvisionedVpnProfileState(
 	ctx context.Context,
 	packageName string,
@@ -1051,9 +1051,9 @@ func (p *VpnManagerProxy) GetProvisionedVpnProfileState(
 	return _result, nil
 }
 
-// SetAppExclusionList calls setAppExclusionList on the remote Binder endpoint.
+// SetAppExclusionList invokes setAppExclusionList on the Binder endpoint and processes its reply.
 //
-// Example: call SetAppExclusionList on the IVpnManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VpnManagerProxy) SetAppExclusionList(
 	ctx context.Context,
 	vpnPackage string,
@@ -1153,9 +1153,9 @@ func (p *VpnManagerProxy) SetAppExclusionList(
 	return _result, nil
 }
 
-// GetAppExclusionList calls getAppExclusionList on the remote Binder endpoint.
+// GetAppExclusionList invokes getAppExclusionList on the Binder endpoint and processes its reply.
 //
-// Example: call GetAppExclusionList on the IVpnManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VpnManagerProxy) GetAppExclusionList(
 	ctx context.Context,
 	vpnPackage string,
@@ -1250,9 +1250,9 @@ func (p *VpnManagerProxy) GetAppExclusionList(
 	return _result, nil
 }
 
-// IsAlwaysOnVpnPackageSupported calls isAlwaysOnVpnPackageSupported on the remote Binder endpoint.
+// IsAlwaysOnVpnPackageSupported invokes isAlwaysOnVpnPackageSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsAlwaysOnVpnPackageSupported on the IVpnManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VpnManagerProxy) IsAlwaysOnVpnPackageSupported(
 	ctx context.Context,
 	packageName string,
@@ -1334,9 +1334,9 @@ func (p *VpnManagerProxy) IsAlwaysOnVpnPackageSupported(
 	return _result, nil
 }
 
-// SetAlwaysOnVpnPackage calls setAlwaysOnVpnPackage on the remote Binder endpoint.
+// SetAlwaysOnVpnPackage invokes setAlwaysOnVpnPackage on the Binder endpoint and processes its reply.
 //
-// Example: call SetAlwaysOnVpnPackage on the IVpnManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 	ctx context.Context,
 	packageName string,
@@ -1440,9 +1440,9 @@ func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 	return _result, nil
 }
 
-// GetAlwaysOnVpnPackage calls getAlwaysOnVpnPackage on the remote Binder endpoint.
+// GetAlwaysOnVpnPackage invokes getAlwaysOnVpnPackage on the Binder endpoint and processes its reply.
 //
-// Example: call GetAlwaysOnVpnPackage on the IVpnManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VpnManagerProxy) GetAlwaysOnVpnPackage(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1520,9 +1520,9 @@ func (p *VpnManagerProxy) GetAlwaysOnVpnPackage(
 	return _result, nil
 }
 
-// IsVpnLockdownEnabled calls isVpnLockdownEnabled on the remote Binder endpoint.
+// IsVpnLockdownEnabled invokes isVpnLockdownEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsVpnLockdownEnabled on the IVpnManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VpnManagerProxy) IsVpnLockdownEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1600,9 +1600,9 @@ func (p *VpnManagerProxy) IsVpnLockdownEnabled(
 	return _result, nil
 }
 
-// GetVpnLockdownAllowlist calls getVpnLockdownAllowlist on the remote Binder endpoint.
+// GetVpnLockdownAllowlist invokes getVpnLockdownAllowlist on the Binder endpoint and processes its reply.
 //
-// Example: call GetVpnLockdownAllowlist on the IVpnManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VpnManagerProxy) GetVpnLockdownAllowlist(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -1693,9 +1693,9 @@ func (p *VpnManagerProxy) GetVpnLockdownAllowlist(
 	return _result, nil
 }
 
-// IsCallerCurrentAlwaysOnVpnApp calls isCallerCurrentAlwaysOnVpnApp on the remote Binder endpoint.
+// IsCallerCurrentAlwaysOnVpnApp invokes isCallerCurrentAlwaysOnVpnApp on the Binder endpoint and processes its reply.
 //
-// Example: call IsCallerCurrentAlwaysOnVpnApp on the IVpnManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnApp(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1769,9 +1769,9 @@ func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnApp(
 	return _result, nil
 }
 
-// IsCallerCurrentAlwaysOnVpnLockdownApp calls isCallerCurrentAlwaysOnVpnLockdownApp on the remote Binder endpoint.
+// IsCallerCurrentAlwaysOnVpnLockdownApp invokes isCallerCurrentAlwaysOnVpnLockdownApp on the Binder endpoint and processes its reply.
 //
-// Example: call IsCallerCurrentAlwaysOnVpnLockdownApp on the IVpnManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnLockdownApp(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1845,9 +1845,9 @@ func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnLockdownApp(
 	return _result, nil
 }
 
-// StartLegacyVpn calls startLegacyVpn on the remote Binder endpoint.
+// StartLegacyVpn invokes startLegacyVpn on the Binder endpoint and processes its reply.
 //
-// Example: call StartLegacyVpn on the IVpnManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VpnManagerProxy) StartLegacyVpn(
 	ctx context.Context,
 	profile internalNet.VpnProfile,
@@ -1926,9 +1926,9 @@ func (p *VpnManagerProxy) StartLegacyVpn(
 	return nil
 }
 
-// GetLegacyVpnInfo calls getLegacyVpnInfo on the remote Binder endpoint.
+// GetLegacyVpnInfo invokes getLegacyVpnInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetLegacyVpnInfo on the IVpnManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VpnManagerProxy) GetLegacyVpnInfo(
 	ctx context.Context,
 ) (_result internalNet.LegacyVpnInfo, _err error) {
@@ -2019,9 +2019,9 @@ func (p *VpnManagerProxy) GetLegacyVpnInfo(
 	return _result, nil
 }
 
-// UpdateLockdownVpn calls updateLockdownVpn on the remote Binder endpoint.
+// UpdateLockdownVpn invokes updateLockdownVpn on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateLockdownVpn on the IVpnManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VpnManagerProxy) UpdateLockdownVpn(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2095,9 +2095,9 @@ func (p *VpnManagerProxy) UpdateLockdownVpn(
 	return _result, nil
 }
 
-// GetVpnConfig calls getVpnConfig on the remote Binder endpoint.
+// GetVpnConfig invokes getVpnConfig on the Binder endpoint and processes its reply.
 //
-// Example: call GetVpnConfig on the IVpnManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VpnManagerProxy) GetVpnConfig(
 	ctx context.Context,
 ) (_result internalNet.VpnConfig, _err error) {
@@ -2188,9 +2188,9 @@ func (p *VpnManagerProxy) GetVpnConfig(
 	return _result, nil
 }
 
-// FactoryReset calls factoryReset on the remote Binder endpoint.
+// FactoryReset invokes factoryReset on the Binder endpoint and processes its reply.
 //
-// Example: call FactoryReset on the IVpnManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VpnManagerProxy) FactoryReset(
 	ctx context.Context,
 ) (_err error) {

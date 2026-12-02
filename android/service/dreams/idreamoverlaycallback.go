@@ -40,9 +40,9 @@ func (p *DreamOverlayCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IDreamOverlayCallback = (*DreamOverlayCallbackProxy)(nil)
 
-// OnExitRequested calls onExitRequested on the remote Binder endpoint.
+// OnExitRequested invokes onExitRequested on the Binder endpoint and processes its reply.
 //
-// Example: call OnExitRequested on the IDreamOverlayCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DreamOverlayCallbackProxy) OnExitRequested(
 	ctx context.Context,
 ) (_err error) {

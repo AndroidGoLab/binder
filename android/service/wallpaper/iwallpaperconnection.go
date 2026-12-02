@@ -54,9 +54,9 @@ func (p *WallpaperConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IWallpaperConnection = (*WallpaperConnectionProxy)(nil)
 
-// AttachEngine calls attachEngine on the remote Binder endpoint.
+// AttachEngine invokes attachEngine on the Binder endpoint and processes its reply.
 //
-// Example: call AttachEngine on the IWallpaperConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WallpaperConnectionProxy) AttachEngine(
 	ctx context.Context,
 	engine IWallpaperEngine,
@@ -145,9 +145,9 @@ func (p *WallpaperConnectionProxy) AttachEngine(
 	return nil
 }
 
-// EngineShown calls engineShown on the remote Binder endpoint.
+// EngineShown invokes engineShown on the Binder endpoint and processes its reply.
 //
-// Example: call EngineShown on the IWallpaperConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WallpaperConnectionProxy) EngineShown(
 	ctx context.Context,
 	engine IWallpaperEngine,
@@ -232,9 +232,9 @@ func (p *WallpaperConnectionProxy) EngineShown(
 	return nil
 }
 
-// SetWallpaper calls setWallpaper on the remote Binder endpoint.
+// SetWallpaper invokes setWallpaper on the Binder endpoint and processes its reply.
 //
-// Example: call SetWallpaper on the IWallpaperConnection service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *WallpaperConnectionProxy) SetWallpaper(
 	ctx context.Context,
 	name string,
@@ -312,9 +312,9 @@ func (p *WallpaperConnectionProxy) SetWallpaper(
 	return _result, nil
 }
 
-// OnWallpaperColorsChanged calls onWallpaperColorsChanged on the remote Binder endpoint.
+// OnWallpaperColorsChanged invokes onWallpaperColorsChanged on the Binder endpoint and processes its reply.
 //
-// Example: call OnWallpaperColorsChanged on the IWallpaperConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WallpaperConnectionProxy) OnWallpaperColorsChanged(
 	ctx context.Context,
 	colors app.WallpaperColors,
@@ -397,9 +397,9 @@ func (p *WallpaperConnectionProxy) OnWallpaperColorsChanged(
 	return nil
 }
 
-// OnLocalWallpaperColorsChanged calls onLocalWallpaperColorsChanged on the remote Binder endpoint.
+// OnLocalWallpaperColorsChanged invokes onLocalWallpaperColorsChanged on the Binder endpoint and processes its reply.
 //
-// Example: call OnLocalWallpaperColorsChanged on the IWallpaperConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WallpaperConnectionProxy) OnLocalWallpaperColorsChanged(
 	ctx context.Context,
 	area graphics.RectF,

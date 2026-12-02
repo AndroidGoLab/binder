@@ -43,9 +43,9 @@ func (p *ExternalVibrationControllerProxy) AsBinder() binder.IBinder {
 
 var _ IExternalVibrationController = (*ExternalVibrationControllerProxy)(nil)
 
-// Mute calls mute on the remote Binder endpoint.
+// Mute invokes mute on the Binder endpoint and processes its reply.
 //
-// Example: call Mute on the IExternalVibrationController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ExternalVibrationControllerProxy) Mute(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -119,9 +119,9 @@ func (p *ExternalVibrationControllerProxy) Mute(
 	return _result, nil
 }
 
-// Unmute calls unmute on the remote Binder endpoint.
+// Unmute invokes unmute on the Binder endpoint and processes its reply.
 //
-// Example: call Unmute on the IExternalVibrationController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ExternalVibrationControllerProxy) Unmute(
 	ctx context.Context,
 ) (_result bool, _err error) {

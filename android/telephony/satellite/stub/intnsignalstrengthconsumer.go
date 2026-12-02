@@ -40,9 +40,9 @@ func (p *NtnSignalStrengthConsumerProxy) AsBinder() binder.IBinder {
 
 var _ INtnSignalStrengthConsumer = (*NtnSignalStrengthConsumerProxy)(nil)
 
-// Accept calls accept on the remote Binder endpoint.
+// Accept invokes accept on the Binder endpoint without a service reply.
 //
-// Example: call Accept on the INtnSignalStrengthConsumer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NtnSignalStrengthConsumerProxy) Accept(
 	ctx context.Context,
 	result NtnSignalStrength,

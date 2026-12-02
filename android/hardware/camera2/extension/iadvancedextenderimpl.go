@@ -74,9 +74,9 @@ func (p *AdvancedExtenderImplProxy) AsBinder() binder.IBinder {
 
 var _ IAdvancedExtenderImpl = (*AdvancedExtenderImplProxy)(nil)
 
-// IsExtensionAvailable calls isExtensionAvailable on the remote Binder endpoint.
+// IsExtensionAvailable invokes isExtensionAvailable on the Binder endpoint and processes its reply.
 //
-// Example: call IsExtensionAvailable on the IAdvancedExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AdvancedExtenderImplProxy) IsExtensionAvailable(
 	ctx context.Context,
 	cameraId string,
@@ -180,9 +180,9 @@ func (p *AdvancedExtenderImplProxy) IsExtensionAvailable(
 	return _result, nil
 }
 
-// Init calls init on the remote Binder endpoint.
+// Init invokes init on the Binder endpoint and processes its reply.
 //
-// Example: call Init on the IAdvancedExtenderImpl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AdvancedExtenderImplProxy) Init(
 	ctx context.Context,
 	cameraId string,
@@ -281,9 +281,9 @@ func (p *AdvancedExtenderImplProxy) Init(
 	return nil
 }
 
-// GetEstimatedCaptureLatencyRange calls getEstimatedCaptureLatencyRange on the remote Binder endpoint.
+// GetEstimatedCaptureLatencyRange invokes getEstimatedCaptureLatencyRange on the Binder endpoint and processes its reply.
 //
-// Example: call GetEstimatedCaptureLatencyRange on the IAdvancedExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AdvancedExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 	ctx context.Context,
 	cameraId string,
@@ -380,9 +380,9 @@ func (p *AdvancedExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 	return _result, nil
 }
 
-// GetSupportedPreviewOutputResolutions calls getSupportedPreviewOutputResolutions on the remote Binder endpoint.
+// GetSupportedPreviewOutputResolutions invokes getSupportedPreviewOutputResolutions on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedPreviewOutputResolutions on the IAdvancedExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AdvancedExtenderImplProxy) GetSupportedPreviewOutputResolutions(
 	ctx context.Context,
 	cameraId string,
@@ -478,9 +478,9 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPreviewOutputResolutions(
 	return _result, nil
 }
 
-// GetSupportedCaptureOutputResolutions calls getSupportedCaptureOutputResolutions on the remote Binder endpoint.
+// GetSupportedCaptureOutputResolutions invokes getSupportedCaptureOutputResolutions on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedCaptureOutputResolutions on the IAdvancedExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AdvancedExtenderImplProxy) GetSupportedCaptureOutputResolutions(
 	ctx context.Context,
 	cameraId string,
@@ -576,9 +576,9 @@ func (p *AdvancedExtenderImplProxy) GetSupportedCaptureOutputResolutions(
 	return _result, nil
 }
 
-// GetSupportedPostviewResolutions calls getSupportedPostviewResolutions on the remote Binder endpoint.
+// GetSupportedPostviewResolutions invokes getSupportedPostviewResolutions on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedPostviewResolutions on the IAdvancedExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AdvancedExtenderImplProxy) GetSupportedPostviewResolutions(
 	ctx context.Context,
 	captureSize Size,
@@ -680,9 +680,9 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPostviewResolutions(
 	return _result, nil
 }
 
-// GetSessionProcessor calls getSessionProcessor on the remote Binder endpoint.
+// GetSessionProcessor invokes getSessionProcessor on the Binder endpoint and processes its reply.
 //
-// Example: call GetSessionProcessor on the IAdvancedExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AdvancedExtenderImplProxy) GetSessionProcessor(
 	ctx context.Context,
 ) (_result ISessionProcessorImpl, _err error) {
@@ -767,9 +767,9 @@ func (p *AdvancedExtenderImplProxy) GetSessionProcessor(
 	return _result, nil
 }
 
-// GetAvailableCaptureRequestKeys calls getAvailableCaptureRequestKeys on the remote Binder endpoint.
+// GetAvailableCaptureRequestKeys invokes getAvailableCaptureRequestKeys on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvailableCaptureRequestKeys on the IAdvancedExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AdvancedExtenderImplProxy) GetAvailableCaptureRequestKeys(
 	ctx context.Context,
 	cameraId string,
@@ -852,9 +852,9 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureRequestKeys(
 	return _result, nil
 }
 
-// GetAvailableCaptureResultKeys calls getAvailableCaptureResultKeys on the remote Binder endpoint.
+// GetAvailableCaptureResultKeys invokes getAvailableCaptureResultKeys on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvailableCaptureResultKeys on the IAdvancedExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AdvancedExtenderImplProxy) GetAvailableCaptureResultKeys(
 	ctx context.Context,
 	cameraId string,
@@ -937,9 +937,9 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureResultKeys(
 	return _result, nil
 }
 
-// IsCaptureProcessProgressAvailable calls isCaptureProcessProgressAvailable on the remote Binder endpoint.
+// IsCaptureProcessProgressAvailable invokes isCaptureProcessProgressAvailable on the Binder endpoint and processes its reply.
 //
-// Example: call IsCaptureProcessProgressAvailable on the IAdvancedExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AdvancedExtenderImplProxy) IsCaptureProcessProgressAvailable(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1013,9 +1013,9 @@ func (p *AdvancedExtenderImplProxy) IsCaptureProcessProgressAvailable(
 	return _result, nil
 }
 
-// IsPostviewAvailable calls isPostviewAvailable on the remote Binder endpoint.
+// IsPostviewAvailable invokes isPostviewAvailable on the Binder endpoint and processes its reply.
 //
-// Example: call IsPostviewAvailable on the IAdvancedExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AdvancedExtenderImplProxy) IsPostviewAvailable(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1089,9 +1089,9 @@ func (p *AdvancedExtenderImplProxy) IsPostviewAvailable(
 	return _result, nil
 }
 
-// GetAvailableCharacteristicsKeyValues calls getAvailableCharacteristicsKeyValues on the remote Binder endpoint.
+// GetAvailableCharacteristicsKeyValues invokes getAvailableCharacteristicsKeyValues on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvailableCharacteristicsKeyValues on the IAdvancedExtenderImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AdvancedExtenderImplProxy) GetAvailableCharacteristicsKeyValues(
 	ctx context.Context,
 	cameraId string,

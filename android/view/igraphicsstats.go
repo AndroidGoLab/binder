@@ -40,9 +40,9 @@ func (p *GraphicsStatsProxy) AsBinder() binder.IBinder {
 
 var _ IGraphicsStats = (*GraphicsStatsProxy)(nil)
 
-// RequestBufferForProcess calls requestBufferForProcess on the remote Binder endpoint.
+// RequestBufferForProcess invokes requestBufferForProcess on the Binder endpoint and processes its reply.
 //
-// Example: call RequestBufferForProcess on the IGraphicsStats service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *GraphicsStatsProxy) RequestBufferForProcess(
 	ctx context.Context,
 	packageName string,

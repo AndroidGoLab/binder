@@ -56,9 +56,9 @@ func (p *MediaRouter2Proxy) AsBinder() binder.IBinder {
 
 var _ IMediaRouter2 = (*MediaRouter2Proxy)(nil)
 
-// NotifyRouterRegistered calls notifyRouterRegistered on the remote Binder endpoint.
+// NotifyRouterRegistered invokes notifyRouterRegistered on the Binder endpoint without a service reply.
 //
-// Example: call NotifyRouterRegistered on the IMediaRouter2 service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaRouter2Proxy) NotifyRouterRegistered(
 	ctx context.Context,
 	currentRoutes []MediaRoute2Info,
@@ -150,9 +150,9 @@ func (p *MediaRouter2Proxy) NotifyRouterRegistered(
 	return _err
 }
 
-// NotifyRoutesUpdated calls notifyRoutesUpdated on the remote Binder endpoint.
+// NotifyRoutesUpdated invokes notifyRoutesUpdated on the Binder endpoint without a service reply.
 //
-// Example: call NotifyRoutesUpdated on the IMediaRouter2 service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaRouter2Proxy) NotifyRoutesUpdated(
 	ctx context.Context,
 	routes []MediaRoute2Info,
@@ -234,9 +234,9 @@ func (p *MediaRouter2Proxy) NotifyRoutesUpdated(
 	return _err
 }
 
-// NotifySessionCreated calls notifySessionCreated on the remote Binder endpoint.
+// NotifySessionCreated invokes notifySessionCreated on the Binder endpoint without a service reply.
 //
-// Example: call NotifySessionCreated on the IMediaRouter2 service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaRouter2Proxy) NotifySessionCreated(
 	ctx context.Context,
 	requestId int32,
@@ -316,9 +316,9 @@ func (p *MediaRouter2Proxy) NotifySessionCreated(
 	return _err
 }
 
-// NotifySessionInfoChanged calls notifySessionInfoChanged on the remote Binder endpoint.
+// NotifySessionInfoChanged invokes notifySessionInfoChanged on the Binder endpoint without a service reply.
 //
-// Example: call NotifySessionInfoChanged on the IMediaRouter2 service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaRouter2Proxy) NotifySessionInfoChanged(
 	ctx context.Context,
 	sessionInfo RoutingSessionInfo,
@@ -386,9 +386,9 @@ func (p *MediaRouter2Proxy) NotifySessionInfoChanged(
 	return _err
 }
 
-// NotifySessionReleased calls notifySessionReleased on the remote Binder endpoint.
+// NotifySessionReleased invokes notifySessionReleased on the Binder endpoint without a service reply.
 //
-// Example: call NotifySessionReleased on the IMediaRouter2 service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaRouter2Proxy) NotifySessionReleased(
 	ctx context.Context,
 	sessionInfo RoutingSessionInfo,
@@ -456,9 +456,9 @@ func (p *MediaRouter2Proxy) NotifySessionReleased(
 	return _err
 }
 
-// RequestCreateSessionByManager calls requestCreateSessionByManager on the remote Binder endpoint.
+// RequestCreateSessionByManager invokes requestCreateSessionByManager on the Binder endpoint without a service reply.
 //
-// Example: call RequestCreateSessionByManager on the IMediaRouter2 service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaRouter2Proxy) RequestCreateSessionByManager(
 	ctx context.Context,
 	uniqueRequestId int64,

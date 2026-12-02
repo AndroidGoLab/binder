@@ -40,9 +40,9 @@ func (p *OnProjectionStateChangedListenerProxy) AsBinder() binder.IBinder {
 
 var _ IOnProjectionStateChangedListener = (*OnProjectionStateChangedListenerProxy)(nil)
 
-// OnProjectionStateChanged calls onProjectionStateChanged on the remote Binder endpoint.
+// OnProjectionStateChanged invokes onProjectionStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnProjectionStateChanged on the IOnProjectionStateChangedListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnProjectionStateChangedListenerProxy) OnProjectionStateChanged(
 	ctx context.Context,
 	activeProjectionTypes int32,

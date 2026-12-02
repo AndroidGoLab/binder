@@ -49,9 +49,9 @@ func (p *BluetoothVolumeControlCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothVolumeControlCallback = (*BluetoothVolumeControlCallbackProxy)(nil)
 
-// OnVolumeOffsetChanged calls onVolumeOffsetChanged on the remote Binder endpoint.
+// OnVolumeOffsetChanged invokes onVolumeOffsetChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnVolumeOffsetChanged on the IBluetoothVolumeControlCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothVolumeControlCallbackProxy) OnVolumeOffsetChanged(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -127,9 +127,9 @@ func (p *BluetoothVolumeControlCallbackProxy) OnVolumeOffsetChanged(
 	return _err
 }
 
-// OnVolumeOffsetAudioLocationChanged calls onVolumeOffsetAudioLocationChanged on the remote Binder endpoint.
+// OnVolumeOffsetAudioLocationChanged invokes onVolumeOffsetAudioLocationChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnVolumeOffsetAudioLocationChanged on the IBluetoothVolumeControlCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothVolumeControlCallbackProxy) OnVolumeOffsetAudioLocationChanged(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -205,9 +205,9 @@ func (p *BluetoothVolumeControlCallbackProxy) OnVolumeOffsetAudioLocationChanged
 	return _err
 }
 
-// OnVolumeOffsetAudioDescriptionChanged calls onVolumeOffsetAudioDescriptionChanged on the remote Binder endpoint.
+// OnVolumeOffsetAudioDescriptionChanged invokes onVolumeOffsetAudioDescriptionChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnVolumeOffsetAudioDescriptionChanged on the IBluetoothVolumeControlCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothVolumeControlCallbackProxy) OnVolumeOffsetAudioDescriptionChanged(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -283,9 +283,9 @@ func (p *BluetoothVolumeControlCallbackProxy) OnVolumeOffsetAudioDescriptionChan
 	return _err
 }
 
-// OnDeviceVolumeChanged calls onDeviceVolumeChanged on the remote Binder endpoint.
+// OnDeviceVolumeChanged invokes onDeviceVolumeChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnDeviceVolumeChanged on the IBluetoothVolumeControlCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothVolumeControlCallbackProxy) OnDeviceVolumeChanged(
 	ctx context.Context,
 	device BluetoothDevice,

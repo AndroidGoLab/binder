@@ -46,9 +46,9 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISatelliteTransmissionUpdateCallback = (*SatelliteTransmissionUpdateCallbackProxy)(nil)
 
-// OnSendDatagramStateChanged calls onSendDatagramStateChanged on the remote Binder endpoint.
+// OnSendDatagramStateChanged invokes onSendDatagramStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSendDatagramStateChanged on the ISatelliteTransmissionUpdateCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SatelliteTransmissionUpdateCallbackProxy) OnSendDatagramStateChanged(
 	ctx context.Context,
 	datagramType int32,
@@ -122,9 +122,9 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) OnSendDatagramStateChanged(
 	return _err
 }
 
-// OnReceiveDatagramStateChanged calls onReceiveDatagramStateChanged on the remote Binder endpoint.
+// OnReceiveDatagramStateChanged invokes onReceiveDatagramStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnReceiveDatagramStateChanged on the ISatelliteTransmissionUpdateCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SatelliteTransmissionUpdateCallbackProxy) OnReceiveDatagramStateChanged(
 	ctx context.Context,
 	state int32,
@@ -194,9 +194,9 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) OnReceiveDatagramStateChanged
 	return _err
 }
 
-// OnSatellitePositionChanged calls onSatellitePositionChanged on the remote Binder endpoint.
+// OnSatellitePositionChanged invokes onSatellitePositionChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSatellitePositionChanged on the ISatelliteTransmissionUpdateCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SatelliteTransmissionUpdateCallbackProxy) OnSatellitePositionChanged(
 	ctx context.Context,
 	pointingInfo PointingInfo,

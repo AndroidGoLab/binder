@@ -40,9 +40,9 @@ func (p *ProgressCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IProgressCallback = (*ProgressCallbackProxy)(nil)
 
-// OnProgress calls onProgress on the remote Binder endpoint.
+// OnProgress invokes onProgress on the Binder endpoint and processes its reply.
 //
-// Example: call OnProgress on the IProgressCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ProgressCallbackProxy) OnProgress(
 	ctx context.Context,
 	current int64,

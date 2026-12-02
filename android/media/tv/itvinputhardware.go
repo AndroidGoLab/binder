@@ -47,9 +47,9 @@ func (p *TvInputHardwareProxy) AsBinder() binder.IBinder {
 
 var _ ITvInputHardware = (*TvInputHardwareProxy)(nil)
 
-// SetSurface calls setSurface on the remote Binder endpoint.
+// SetSurface invokes setSurface on the Binder endpoint and processes its reply.
 //
-// Example: call SetSurface on the ITvInputHardware service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TvInputHardwareProxy) SetSurface(
 	ctx context.Context,
 	surface view.Surface,
@@ -143,9 +143,9 @@ func (p *TvInputHardwareProxy) SetSurface(
 	return _result, nil
 }
 
-// SetStreamVolume calls setStreamVolume on the remote Binder endpoint.
+// SetStreamVolume invokes setStreamVolume on the Binder endpoint and processes its reply.
 //
-// Example: call SetStreamVolume on the ITvInputHardware service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputHardwareProxy) SetStreamVolume(
 	ctx context.Context,
 	volume float32,
@@ -218,9 +218,9 @@ func (p *TvInputHardwareProxy) SetStreamVolume(
 	return nil
 }
 
-// OverrideAudioSink calls overrideAudioSink on the remote Binder endpoint.
+// OverrideAudioSink invokes overrideAudioSink on the Binder endpoint and processes its reply.
 //
-// Example: call OverrideAudioSink on the ITvInputHardware service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TvInputHardwareProxy) OverrideAudioSink(
 	ctx context.Context,
 	audioType int32,

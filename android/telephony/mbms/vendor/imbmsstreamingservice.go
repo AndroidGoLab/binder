@@ -57,9 +57,9 @@ func (p *MbmsStreamingServiceProxy) AsBinder() binder.IBinder {
 
 var _ IMbmsStreamingService = (*MbmsStreamingServiceProxy)(nil)
 
-// Initialize calls initialize on the remote Binder endpoint.
+// Initialize invokes initialize on the Binder endpoint and processes its reply.
 //
-// Example: call Initialize on the IMbmsStreamingService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MbmsStreamingServiceProxy) Initialize(
 	ctx context.Context,
 	callback mbms.IMbmsStreamingSessionCallback,
@@ -153,9 +153,9 @@ func (p *MbmsStreamingServiceProxy) Initialize(
 	return _result, nil
 }
 
-// RequestUpdateStreamingServices calls requestUpdateStreamingServices on the remote Binder endpoint.
+// RequestUpdateStreamingServices invokes requestUpdateStreamingServices on the Binder endpoint and processes its reply.
 //
-// Example: call RequestUpdateStreamingServices on the IMbmsStreamingService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MbmsStreamingServiceProxy) RequestUpdateStreamingServices(
 	ctx context.Context,
 	subId int32,
@@ -251,9 +251,9 @@ func (p *MbmsStreamingServiceProxy) RequestUpdateStreamingServices(
 	return _result, nil
 }
 
-// StartStreaming calls startStreaming on the remote Binder endpoint.
+// StartStreaming invokes startStreaming on the Binder endpoint and processes its reply.
 //
-// Example: call StartStreaming on the IMbmsStreamingService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MbmsStreamingServiceProxy) StartStreaming(
 	ctx context.Context,
 	subId int32,
@@ -351,9 +351,9 @@ func (p *MbmsStreamingServiceProxy) StartStreaming(
 	return _result, nil
 }
 
-// GetPlaybackUri calls getPlaybackUri on the remote Binder endpoint.
+// GetPlaybackUri invokes getPlaybackUri on the Binder endpoint and processes its reply.
 //
-// Example: call GetPlaybackUri on the IMbmsStreamingService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MbmsStreamingServiceProxy) GetPlaybackUri(
 	ctx context.Context,
 	subId int32,
@@ -448,9 +448,9 @@ func (p *MbmsStreamingServiceProxy) GetPlaybackUri(
 	return _result, nil
 }
 
-// StopStreaming calls stopStreaming on the remote Binder endpoint.
+// StopStreaming invokes stopStreaming on the Binder endpoint and processes its reply.
 //
-// Example: call StopStreaming on the IMbmsStreamingService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MbmsStreamingServiceProxy) StopStreaming(
 	ctx context.Context,
 	subId int32,
@@ -527,9 +527,9 @@ func (p *MbmsStreamingServiceProxy) StopStreaming(
 	return nil
 }
 
-// Dispose calls dispose on the remote Binder endpoint.
+// Dispose invokes dispose on the Binder endpoint and processes its reply.
 //
-// Example: call Dispose on the IMbmsStreamingService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MbmsStreamingServiceProxy) Dispose(
 	ctx context.Context,
 	subId int32,

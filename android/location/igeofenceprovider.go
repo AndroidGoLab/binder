@@ -41,9 +41,9 @@ func (p *GeofenceProviderProxy) AsBinder() binder.IBinder {
 
 var _ IGeofenceProvider = (*GeofenceProviderProxy)(nil)
 
-// SetGeofenceHardware calls setGeofenceHardware on the remote Binder endpoint.
+// SetGeofenceHardware invokes setGeofenceHardware on the Binder endpoint without a service reply.
 //
-// Example: call SetGeofenceHardware on the IGeofenceProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GeofenceProviderProxy) SetGeofenceHardware(
 	ctx context.Context,
 	proxy types.IGeofenceHardware,

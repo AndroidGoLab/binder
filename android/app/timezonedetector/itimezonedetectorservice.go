@@ -65,9 +65,9 @@ func (p *TimeZoneDetectorServiceProxy) AsBinder() binder.IBinder {
 
 var _ ITimeZoneDetectorService = (*TimeZoneDetectorServiceProxy)(nil)
 
-// GetCapabilitiesAndConfig calls getCapabilitiesAndConfig on the remote Binder endpoint.
+// GetCapabilitiesAndConfig invokes getCapabilitiesAndConfig on the Binder endpoint and processes its reply.
 //
-// Example: call GetCapabilitiesAndConfig on the ITimeZoneDetectorService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TimeZoneDetectorServiceProxy) GetCapabilitiesAndConfig(
 	ctx context.Context,
 ) (_result time.TimeZoneCapabilitiesAndConfig, _err error) {
@@ -146,9 +146,9 @@ func (p *TimeZoneDetectorServiceProxy) GetCapabilitiesAndConfig(
 	return _result, nil
 }
 
-// AddListener calls addListener on the remote Binder endpoint.
+// AddListener invokes addListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddListener on the ITimeZoneDetectorService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TimeZoneDetectorServiceProxy) AddListener(
 	ctx context.Context,
 	listener time.ITimeZoneDetectorListener,
@@ -233,9 +233,9 @@ func (p *TimeZoneDetectorServiceProxy) AddListener(
 	return nil
 }
 
-// RemoveListener calls removeListener on the remote Binder endpoint.
+// RemoveListener invokes removeListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveListener on the ITimeZoneDetectorService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TimeZoneDetectorServiceProxy) RemoveListener(
 	ctx context.Context,
 	listener time.ITimeZoneDetectorListener,
@@ -320,9 +320,9 @@ func (p *TimeZoneDetectorServiceProxy) RemoveListener(
 	return nil
 }
 
-// UpdateConfiguration calls updateConfiguration on the remote Binder endpoint.
+// UpdateConfiguration invokes updateConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateConfiguration on the ITimeZoneDetectorService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 	ctx context.Context,
 	configuration time.TimeZoneConfiguration,
@@ -406,9 +406,9 @@ func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 	return _result, nil
 }
 
-// GetTimeZoneState calls getTimeZoneState on the remote Binder endpoint.
+// GetTimeZoneState invokes getTimeZoneState on the Binder endpoint and processes its reply.
 //
-// Example: call GetTimeZoneState on the ITimeZoneDetectorService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TimeZoneDetectorServiceProxy) GetTimeZoneState(
 	ctx context.Context,
 ) (_result time.TimeZoneState, _err error) {
@@ -487,9 +487,9 @@ func (p *TimeZoneDetectorServiceProxy) GetTimeZoneState(
 	return _result, nil
 }
 
-// ConfirmTimeZone calls confirmTimeZone on the remote Binder endpoint.
+// ConfirmTimeZone invokes confirmTimeZone on the Binder endpoint and processes its reply.
 //
-// Example: call ConfirmTimeZone on the ITimeZoneDetectorService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TimeZoneDetectorServiceProxy) ConfirmTimeZone(
 	ctx context.Context,
 	timeZoneId string,
@@ -567,9 +567,9 @@ func (p *TimeZoneDetectorServiceProxy) ConfirmTimeZone(
 	return _result, nil
 }
 
-// SetManualTimeZone calls setManualTimeZone on the remote Binder endpoint.
+// SetManualTimeZone invokes setManualTimeZone on the Binder endpoint and processes its reply.
 //
-// Example: call SetManualTimeZone on the ITimeZoneDetectorService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TimeZoneDetectorServiceProxy) SetManualTimeZone(
 	ctx context.Context,
 	timeZoneSuggestion ManualTimeZoneSuggestion,
@@ -653,9 +653,9 @@ func (p *TimeZoneDetectorServiceProxy) SetManualTimeZone(
 	return _result, nil
 }
 
-// SuggestManualTimeZone calls suggestManualTimeZone on the remote Binder endpoint.
+// SuggestManualTimeZone invokes suggestManualTimeZone on the Binder endpoint and processes its reply.
 //
-// Example: call SuggestManualTimeZone on the ITimeZoneDetectorService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TimeZoneDetectorServiceProxy) SuggestManualTimeZone(
 	ctx context.Context,
 	timeZoneSuggestion ManualTimeZoneSuggestion,
@@ -739,9 +739,9 @@ func (p *TimeZoneDetectorServiceProxy) SuggestManualTimeZone(
 	return _result, nil
 }
 
-// SuggestTelephonyTimeZone calls suggestTelephonyTimeZone on the remote Binder endpoint.
+// SuggestTelephonyTimeZone invokes suggestTelephonyTimeZone on the Binder endpoint and processes its reply.
 //
-// Example: call SuggestTelephonyTimeZone on the ITimeZoneDetectorService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TimeZoneDetectorServiceProxy) SuggestTelephonyTimeZone(
 	ctx context.Context,
 	timeZoneSuggestion TelephonyTimeZoneSuggestion,

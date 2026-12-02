@@ -55,9 +55,9 @@ func (p *SurfaceControlViewHostProxy) AsBinder() binder.IBinder {
 
 var _ ISurfaceControlViewHost = (*SurfaceControlViewHostProxy)(nil)
 
-// OnConfigurationChanged calls onConfigurationChanged on the remote Binder endpoint.
+// OnConfigurationChanged invokes onConfigurationChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnConfigurationChanged on the ISurfaceControlViewHost service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SurfaceControlViewHostProxy) OnConfigurationChanged(
 	ctx context.Context,
 	newConfig res.Configuration,
@@ -125,9 +125,9 @@ func (p *SurfaceControlViewHostProxy) OnConfigurationChanged(
 	return _err
 }
 
-// OnDispatchDetachedFromWindow calls onDispatchDetachedFromWindow on the remote Binder endpoint.
+// OnDispatchDetachedFromWindow invokes onDispatchDetachedFromWindow on the Binder endpoint without a service reply.
 //
-// Example: call OnDispatchDetachedFromWindow on the ISurfaceControlViewHost service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SurfaceControlViewHostProxy) OnDispatchDetachedFromWindow(
 	ctx context.Context,
 ) (_err error) {
@@ -185,9 +185,9 @@ func (p *SurfaceControlViewHostProxy) OnDispatchDetachedFromWindow(
 	return _err
 }
 
-// OnInsetsChanged calls onInsetsChanged on the remote Binder endpoint.
+// OnInsetsChanged invokes onInsetsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnInsetsChanged on the ISurfaceControlViewHost service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SurfaceControlViewHostProxy) OnInsetsChanged(
 	ctx context.Context,
 	state InsetsState,
@@ -265,9 +265,9 @@ func (p *SurfaceControlViewHostProxy) OnInsetsChanged(
 	return _err
 }
 
-// GetSurfaceSyncGroup calls getSurfaceSyncGroup on the remote Binder endpoint.
+// GetSurfaceSyncGroup invokes getSurfaceSyncGroup on the Binder endpoint and processes its reply.
 //
-// Example: call GetSurfaceSyncGroup on the ISurfaceControlViewHost service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SurfaceControlViewHostProxy) GetSurfaceSyncGroup(
 	ctx context.Context,
 ) (_result window.ISurfaceSyncGroup, _err error) {
@@ -352,9 +352,9 @@ func (p *SurfaceControlViewHostProxy) GetSurfaceSyncGroup(
 	return _result, nil
 }
 
-// AttachParentInterface calls attachParentInterface on the remote Binder endpoint.
+// AttachParentInterface invokes attachParentInterface on the Binder endpoint without a service reply.
 //
-// Example: call AttachParentInterface on the ISurfaceControlViewHost service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SurfaceControlViewHostProxy) AttachParentInterface(
 	ctx context.Context,
 	parentInterface ISurfaceControlViewHostParent,

@@ -41,9 +41,9 @@ func (p *ChooserTargetServiceProxy) AsBinder() binder.IBinder {
 
 var _ IChooserTargetService = (*ChooserTargetServiceProxy)(nil)
 
-// GetChooserTargets calls getChooserTargets on the remote Binder endpoint.
+// GetChooserTargets invokes getChooserTargets on the Binder endpoint without a service reply.
 //
-// Example: call GetChooserTargets on the IChooserTargetService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ChooserTargetServiceProxy) GetChooserTargets(
 	ctx context.Context,
 	targetComponentName content.ComponentName,

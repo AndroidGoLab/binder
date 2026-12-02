@@ -43,9 +43,9 @@ func (p *NetworkScoreCacheProxy) AsBinder() binder.IBinder {
 
 var _ INetworkScoreCache = (*NetworkScoreCacheProxy)(nil)
 
-// UpdateScores calls updateScores on the remote Binder endpoint.
+// UpdateScores invokes updateScores on the Binder endpoint without a service reply.
 //
-// Example: call UpdateScores on the INetworkScoreCache service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkScoreCacheProxy) UpdateScores(
 	ctx context.Context,
 	networks []ScoredNetwork,
@@ -127,9 +127,9 @@ func (p *NetworkScoreCacheProxy) UpdateScores(
 	return _err
 }
 
-// ClearScores calls clearScores on the remote Binder endpoint.
+// ClearScores invokes clearScores on the Binder endpoint without a service reply.
 //
-// Example: call ClearScores on the INetworkScoreCache service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkScoreCacheProxy) ClearScores(
 	ctx context.Context,
 ) (_err error) {

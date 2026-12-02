@@ -40,9 +40,9 @@ func (p *NtnSignalStrengthCallbackProxy) AsBinder() binder.IBinder {
 
 var _ INtnSignalStrengthCallback = (*NtnSignalStrengthCallbackProxy)(nil)
 
-// OnNtnSignalStrengthChanged calls onNtnSignalStrengthChanged on the remote Binder endpoint.
+// OnNtnSignalStrengthChanged invokes onNtnSignalStrengthChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnNtnSignalStrengthChanged on the INtnSignalStrengthCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NtnSignalStrengthCallbackProxy) OnNtnSignalStrengthChanged(
 	ctx context.Context,
 	ntnSignalStrength NtnSignalStrength,

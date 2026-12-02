@@ -163,9 +163,9 @@ func (p *LauncherAppsProxy) AsBinder() binder.IBinder {
 
 var _ ILauncherApps = (*LauncherAppsProxy)(nil)
 
-// AddOnAppsChangedListener calls addOnAppsChangedListener on the remote Binder endpoint.
+// AddOnAppsChangedListener invokes addOnAppsChangedListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddOnAppsChangedListener on the ILauncherApps service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LauncherAppsProxy) AddOnAppsChangedListener(
 	ctx context.Context,
 	listener IOnAppsChangedListener,
@@ -254,9 +254,9 @@ func (p *LauncherAppsProxy) AddOnAppsChangedListener(
 	return nil
 }
 
-// RemoveOnAppsChangedListener calls removeOnAppsChangedListener on the remote Binder endpoint.
+// RemoveOnAppsChangedListener invokes removeOnAppsChangedListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveOnAppsChangedListener on the ILauncherApps service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LauncherAppsProxy) RemoveOnAppsChangedListener(
 	ctx context.Context,
 	listener IOnAppsChangedListener,
@@ -341,9 +341,9 @@ func (p *LauncherAppsProxy) RemoveOnAppsChangedListener(
 	return nil
 }
 
-// GetLauncherActivities calls getLauncherActivities on the remote Binder endpoint.
+// GetLauncherActivities invokes getLauncherActivities on the Binder endpoint and processes its reply.
 //
-// Example: call GetLauncherActivities on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) GetLauncherActivities(
 	ctx context.Context,
 	packageName string,
@@ -440,9 +440,9 @@ func (p *LauncherAppsProxy) GetLauncherActivities(
 	return _result, nil
 }
 
-// ResolveLauncherActivityInternal calls resolveLauncherActivityInternal on the remote Binder endpoint.
+// ResolveLauncherActivityInternal invokes resolveLauncherActivityInternal on the Binder endpoint and processes its reply.
 //
-// Example: call ResolveLauncherActivityInternal on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) ResolveLauncherActivityInternal(
 	ctx context.Context,
 	component content.ComponentName,
@@ -545,9 +545,9 @@ func (p *LauncherAppsProxy) ResolveLauncherActivityInternal(
 	return _result, nil
 }
 
-// StartSessionDetailsActivityAsUser calls startSessionDetailsActivityAsUser on the remote Binder endpoint.
+// StartSessionDetailsActivityAsUser invokes startSessionDetailsActivityAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call StartSessionDetailsActivityAsUser on the ILauncherApps service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LauncherAppsProxy) StartSessionDetailsActivityAsUser(
 	ctx context.Context,
 	caller app.IApplicationThread,
@@ -679,9 +679,9 @@ func (p *LauncherAppsProxy) StartSessionDetailsActivityAsUser(
 	return nil
 }
 
-// StartActivityAsUser calls startActivityAsUser on the remote Binder endpoint.
+// StartActivityAsUser invokes startActivityAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call StartActivityAsUser on the ILauncherApps service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LauncherAppsProxy) StartActivityAsUser(
 	ctx context.Context,
 	caller app.IApplicationThread,
@@ -813,9 +813,9 @@ func (p *LauncherAppsProxy) StartActivityAsUser(
 	return nil
 }
 
-// GetActivityLaunchIntent calls getActivityLaunchIntent on the remote Binder endpoint.
+// GetActivityLaunchIntent invokes getActivityLaunchIntent on the Binder endpoint and processes its reply.
 //
-// Example: call GetActivityLaunchIntent on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 	ctx context.Context,
 	component content.ComponentName,
@@ -926,9 +926,9 @@ func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 	return _result, nil
 }
 
-// GetLauncherUserInfo calls getLauncherUserInfo on the remote Binder endpoint.
+// GetLauncherUserInfo invokes getLauncherUserInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetLauncherUserInfo on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) GetLauncherUserInfo(
 	ctx context.Context,
 	user os.UserHandle,
@@ -1017,9 +1017,9 @@ func (p *LauncherAppsProxy) GetLauncherUserInfo(
 	return _result, nil
 }
 
-// GetPreInstalledSystemPackages calls getPreInstalledSystemPackages on the remote Binder endpoint.
+// GetPreInstalledSystemPackages invokes getPreInstalledSystemPackages on the Binder endpoint and processes its reply.
 //
-// Example: call GetPreInstalledSystemPackages on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) GetPreInstalledSystemPackages(
 	ctx context.Context,
 	user os.UserHandle,
@@ -1116,9 +1116,9 @@ func (p *LauncherAppsProxy) GetPreInstalledSystemPackages(
 	return _result, nil
 }
 
-// GetAppMarketActivityIntent calls getAppMarketActivityIntent on the remote Binder endpoint.
+// GetAppMarketActivityIntent invokes getAppMarketActivityIntent on the Binder endpoint and processes its reply.
 //
-// Example: call GetAppMarketActivityIntent on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 	ctx context.Context,
 	packageName string,
@@ -1223,9 +1223,9 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 	return _result, nil
 }
 
-// GetPrivateSpaceSettingsIntent calls getPrivateSpaceSettingsIntent on the remote Binder endpoint.
+// GetPrivateSpaceSettingsIntent invokes getPrivateSpaceSettingsIntent on the Binder endpoint and processes its reply.
 //
-// Example: call GetPrivateSpaceSettingsIntent on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) GetPrivateSpaceSettingsIntent(
 	ctx context.Context,
 ) (_result content.IntentSender, _err error) {
@@ -1312,9 +1312,9 @@ func (p *LauncherAppsProxy) GetPrivateSpaceSettingsIntent(
 	return _result, nil
 }
 
-// ShowAppDetailsAsUser calls showAppDetailsAsUser on the remote Binder endpoint.
+// ShowAppDetailsAsUser invokes showAppDetailsAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call ShowAppDetailsAsUser on the ILauncherApps service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LauncherAppsProxy) ShowAppDetailsAsUser(
 	ctx context.Context,
 	caller app.IApplicationThread,
@@ -1446,9 +1446,9 @@ func (p *LauncherAppsProxy) ShowAppDetailsAsUser(
 	return nil
 }
 
-// IsPackageEnabled calls isPackageEnabled on the remote Binder endpoint.
+// IsPackageEnabled invokes isPackageEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsPackageEnabled on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) IsPackageEnabled(
 	ctx context.Context,
 	packageName string,
@@ -1540,9 +1540,9 @@ func (p *LauncherAppsProxy) IsPackageEnabled(
 	return _result, nil
 }
 
-// GetSuspendedPackageLauncherExtras calls getSuspendedPackageLauncherExtras on the remote Binder endpoint.
+// GetSuspendedPackageLauncherExtras invokes getSuspendedPackageLauncherExtras on the Binder endpoint and processes its reply.
 //
-// Example: call GetSuspendedPackageLauncherExtras on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) GetSuspendedPackageLauncherExtras(
 	ctx context.Context,
 	packageName string,
@@ -1643,9 +1643,9 @@ func (p *LauncherAppsProxy) GetSuspendedPackageLauncherExtras(
 	return _result, nil
 }
 
-// IsActivityEnabled calls isActivityEnabled on the remote Binder endpoint.
+// IsActivityEnabled invokes isActivityEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsActivityEnabled on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) IsActivityEnabled(
 	ctx context.Context,
 	component content.ComponentName,
@@ -1743,9 +1743,9 @@ func (p *LauncherAppsProxy) IsActivityEnabled(
 	return _result, nil
 }
 
-// GetApplicationInfo calls getApplicationInfo on the remote Binder endpoint.
+// GetApplicationInfo invokes getApplicationInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetApplicationInfo on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) GetApplicationInfo(
 	ctx context.Context,
 	packageName string,
@@ -1846,9 +1846,9 @@ func (p *LauncherAppsProxy) GetApplicationInfo(
 	return _result, nil
 }
 
-// GetAppUsageLimit calls getAppUsageLimit on the remote Binder endpoint.
+// GetAppUsageLimit invokes getAppUsageLimit on the Binder endpoint and processes its reply.
 //
-// Example: call GetAppUsageLimit on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) GetAppUsageLimit(
 	ctx context.Context,
 	packageName string,
@@ -1945,9 +1945,9 @@ func (p *LauncherAppsProxy) GetAppUsageLimit(
 	return _result, nil
 }
 
-// GetShortcuts calls getShortcuts on the remote Binder endpoint.
+// GetShortcuts invokes getShortcuts on the Binder endpoint and processes its reply.
 //
-// Example: call GetShortcuts on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) GetShortcuts(
 	ctx context.Context,
 	query ShortcutQueryWrapper,
@@ -2050,9 +2050,9 @@ func (p *LauncherAppsProxy) GetShortcuts(
 	return _result, nil
 }
 
-// GetShortcutsAsync calls getShortcutsAsync on the remote Binder endpoint.
+// GetShortcutsAsync invokes getShortcutsAsync on the Binder endpoint and processes its reply.
 //
-// Example: call GetShortcutsAsync on the ILauncherApps service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LauncherAppsProxy) GetShortcutsAsync(
 	ctx context.Context,
 	query ShortcutQueryWrapper,
@@ -2155,9 +2155,9 @@ func (p *LauncherAppsProxy) GetShortcutsAsync(
 	return nil
 }
 
-// PinShortcuts calls pinShortcuts on the remote Binder endpoint.
+// PinShortcuts invokes pinShortcuts on the Binder endpoint and processes its reply.
 //
-// Example: call PinShortcuts on the ILauncherApps service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LauncherAppsProxy) PinShortcuts(
 	ctx context.Context,
 	packageName string,
@@ -2262,9 +2262,9 @@ func (p *LauncherAppsProxy) PinShortcuts(
 	return nil
 }
 
-// StartShortcut calls startShortcut on the remote Binder endpoint.
+// StartShortcut invokes startShortcut on the Binder endpoint and processes its reply.
 //
-// Example: call StartShortcut on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) StartShortcut(
 	ctx context.Context,
 	packageName string,
@@ -2385,9 +2385,9 @@ func (p *LauncherAppsProxy) StartShortcut(
 	return _result, nil
 }
 
-// GetShortcutIconResId calls getShortcutIconResId on the remote Binder endpoint.
+// GetShortcutIconResId invokes getShortcutIconResId on the Binder endpoint and processes its reply.
 //
-// Example: call GetShortcutIconResId on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) GetShortcutIconResId(
 	ctx context.Context,
 	packageName string,
@@ -2476,9 +2476,9 @@ func (p *LauncherAppsProxy) GetShortcutIconResId(
 	return _result, nil
 }
 
-// GetShortcutIconFd calls getShortcutIconFd on the remote Binder endpoint.
+// GetShortcutIconFd invokes getShortcutIconFd on the Binder endpoint and processes its reply.
 //
-// Example: call GetShortcutIconFd on the ILauncherApps service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *LauncherAppsProxy) GetShortcutIconFd(
 	ctx context.Context,
 	packageName string,
@@ -2567,9 +2567,9 @@ func (p *LauncherAppsProxy) GetShortcutIconFd(
 	return _result, nil
 }
 
-// HasShortcutHostPermission calls hasShortcutHostPermission on the remote Binder endpoint.
+// HasShortcutHostPermission invokes hasShortcutHostPermission on the Binder endpoint and processes its reply.
 //
-// Example: call HasShortcutHostPermission on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) HasShortcutHostPermission(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2647,9 +2647,9 @@ func (p *LauncherAppsProxy) HasShortcutHostPermission(
 	return _result, nil
 }
 
-// ShouldHideFromSuggestions calls shouldHideFromSuggestions on the remote Binder endpoint.
+// ShouldHideFromSuggestions invokes shouldHideFromSuggestions on the Binder endpoint and processes its reply.
 //
-// Example: call ShouldHideFromSuggestions on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) ShouldHideFromSuggestions(
 	ctx context.Context,
 	packageName string,
@@ -2737,9 +2737,9 @@ func (p *LauncherAppsProxy) ShouldHideFromSuggestions(
 	return _result, nil
 }
 
-// GetShortcutConfigActivities calls getShortcutConfigActivities on the remote Binder endpoint.
+// GetShortcutConfigActivities invokes getShortcutConfigActivities on the Binder endpoint and processes its reply.
 //
-// Example: call GetShortcutConfigActivities on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) GetShortcutConfigActivities(
 	ctx context.Context,
 	packageName string,
@@ -2836,9 +2836,9 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivities(
 	return _result, nil
 }
 
-// GetShortcutConfigActivityIntent calls getShortcutConfigActivityIntent on the remote Binder endpoint.
+// GetShortcutConfigActivityIntent invokes getShortcutConfigActivityIntent on the Binder endpoint and processes its reply.
 //
-// Example: call GetShortcutConfigActivityIntent on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 	ctx context.Context,
 	component content.ComponentName,
@@ -2949,9 +2949,9 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 	return _result, nil
 }
 
-// GetShortcutIntent calls getShortcutIntent on the remote Binder endpoint.
+// GetShortcutIntent invokes getShortcutIntent on the Binder endpoint and processes its reply.
 //
-// Example: call GetShortcutIntent on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) GetShortcutIntent(
 	ctx context.Context,
 	packageName string,
@@ -3070,9 +3070,9 @@ func (p *LauncherAppsProxy) GetShortcutIntent(
 	return _result, nil
 }
 
-// RegisterPackageInstallerCallback calls registerPackageInstallerCallback on the remote Binder endpoint.
+// RegisterPackageInstallerCallback invokes registerPackageInstallerCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterPackageInstallerCallback on the ILauncherApps service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LauncherAppsProxy) RegisterPackageInstallerCallback(
 	ctx context.Context,
 	callback IPackageInstallerCallback,
@@ -3161,9 +3161,9 @@ func (p *LauncherAppsProxy) RegisterPackageInstallerCallback(
 	return nil
 }
 
-// GetAllSessions calls getAllSessions on the remote Binder endpoint.
+// GetAllSessions invokes getAllSessions on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllSessions on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) GetAllSessions(
 	ctx context.Context,
 ) (_result ParceledListSlice, _err error) {
@@ -3246,9 +3246,9 @@ func (p *LauncherAppsProxy) GetAllSessions(
 	return _result, nil
 }
 
-// RegisterShortcutChangeCallback calls registerShortcutChangeCallback on the remote Binder endpoint.
+// RegisterShortcutChangeCallback invokes registerShortcutChangeCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterShortcutChangeCallback on the ILauncherApps service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LauncherAppsProxy) RegisterShortcutChangeCallback(
 	ctx context.Context,
 	query ShortcutQueryWrapper,
@@ -3347,9 +3347,9 @@ func (p *LauncherAppsProxy) RegisterShortcutChangeCallback(
 	return nil
 }
 
-// UnregisterShortcutChangeCallback calls unregisterShortcutChangeCallback on the remote Binder endpoint.
+// UnregisterShortcutChangeCallback invokes unregisterShortcutChangeCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterShortcutChangeCallback on the ILauncherApps service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LauncherAppsProxy) UnregisterShortcutChangeCallback(
 	ctx context.Context,
 	callback IShortcutChangeCallback,
@@ -3438,9 +3438,9 @@ func (p *LauncherAppsProxy) UnregisterShortcutChangeCallback(
 	return nil
 }
 
-// CacheShortcuts calls cacheShortcuts on the remote Binder endpoint.
+// CacheShortcuts invokes cacheShortcuts on the Binder endpoint and processes its reply.
 //
-// Example: call CacheShortcuts on the ILauncherApps service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LauncherAppsProxy) CacheShortcuts(
 	ctx context.Context,
 	packageName string,
@@ -3549,9 +3549,9 @@ func (p *LauncherAppsProxy) CacheShortcuts(
 	return nil
 }
 
-// UncacheShortcuts calls uncacheShortcuts on the remote Binder endpoint.
+// UncacheShortcuts invokes uncacheShortcuts on the Binder endpoint and processes its reply.
 //
-// Example: call UncacheShortcuts on the ILauncherApps service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LauncherAppsProxy) UncacheShortcuts(
 	ctx context.Context,
 	packageName string,
@@ -3660,9 +3660,9 @@ func (p *LauncherAppsProxy) UncacheShortcuts(
 	return nil
 }
 
-// GetShortcutIconUri calls getShortcutIconUri on the remote Binder endpoint.
+// GetShortcutIconUri invokes getShortcutIconUri on the Binder endpoint and processes its reply.
 //
-// Example: call GetShortcutIconUri on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) GetShortcutIconUri(
 	ctx context.Context,
 	packageName string,
@@ -3751,9 +3751,9 @@ func (p *LauncherAppsProxy) GetShortcutIconUri(
 	return _result, nil
 }
 
-// GetActivityOverrides calls getActivityOverrides on the remote Binder endpoint.
+// GetActivityOverrides invokes getActivityOverrides on the Binder endpoint and processes its reply.
 //
-// Example: call GetActivityOverrides on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) GetActivityOverrides(
 	ctx context.Context,
 ) (_result map[string]LauncherActivityInfoInternal, _err error) {
@@ -3853,9 +3853,9 @@ func (p *LauncherAppsProxy) GetActivityOverrides(
 	return _result, nil
 }
 
-// RegisterDumpCallback calls registerDumpCallback on the remote Binder endpoint.
+// RegisterDumpCallback invokes registerDumpCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterDumpCallback on the ILauncherApps service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LauncherAppsProxy) RegisterDumpCallback(
 	ctx context.Context,
 	cb window.IDumpCallback,
@@ -3940,9 +3940,9 @@ func (p *LauncherAppsProxy) RegisterDumpCallback(
 	return nil
 }
 
-// UnRegisterDumpCallback calls unRegisterDumpCallback on the remote Binder endpoint.
+// UnRegisterDumpCallback invokes unRegisterDumpCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnRegisterDumpCallback on the ILauncherApps service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LauncherAppsProxy) UnRegisterDumpCallback(
 	ctx context.Context,
 	cb window.IDumpCallback,
@@ -4027,9 +4027,9 @@ func (p *LauncherAppsProxy) UnRegisterDumpCallback(
 	return nil
 }
 
-// SetArchiveCompatibilityOptions calls setArchiveCompatibilityOptions on the remote Binder endpoint.
+// SetArchiveCompatibilityOptions invokes setArchiveCompatibilityOptions on the Binder endpoint and processes its reply.
 //
-// Example: call SetArchiveCompatibilityOptions on the ILauncherApps service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LauncherAppsProxy) SetArchiveCompatibilityOptions(
 	ctx context.Context,
 	enableIconOverlay bool,
@@ -4106,9 +4106,9 @@ func (p *LauncherAppsProxy) SetArchiveCompatibilityOptions(
 	return nil
 }
 
-// GetUserProfiles calls getUserProfiles on the remote Binder endpoint.
+// GetUserProfiles invokes getUserProfiles on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserProfiles on the ILauncherApps service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *LauncherAppsProxy) GetUserProfiles(
 	ctx context.Context,
 ) (_result []os.UserHandle, _err error) {

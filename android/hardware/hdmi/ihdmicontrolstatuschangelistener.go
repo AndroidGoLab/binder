@@ -40,9 +40,9 @@ func (p *HdmiControlStatusChangeListenerProxy) AsBinder() binder.IBinder {
 
 var _ IHdmiControlStatusChangeListener = (*HdmiControlStatusChangeListenerProxy)(nil)
 
-// OnStatusChange calls onStatusChange on the remote Binder endpoint.
+// OnStatusChange invokes onStatusChange on the Binder endpoint without a service reply.
 //
-// Example: call OnStatusChange on the IHdmiControlStatusChangeListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HdmiControlStatusChangeListenerProxy) OnStatusChange(
 	ctx context.Context,
 	isCecEnabled int32,

@@ -40,9 +40,9 @@ func (p *InputMethodSessionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IInputMethodSessionCallback = (*InputMethodSessionCallbackProxy)(nil)
 
-// SessionCreated calls sessionCreated on the remote Binder endpoint.
+// SessionCreated invokes sessionCreated on the Binder endpoint without a service reply.
 //
-// Example: call SessionCreated on the IInputMethodSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputMethodSessionCallbackProxy) SessionCreated(
 	ctx context.Context,
 	session IInputMethodSession,

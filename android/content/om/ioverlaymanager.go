@@ -82,9 +82,9 @@ func (p *OverlayManagerProxy) AsBinder() binder.IBinder {
 
 var _ IOverlayManager = (*OverlayManagerProxy)(nil)
 
-// GetAllOverlays calls getAllOverlays on the remote Binder endpoint.
+// GetAllOverlays invokes getAllOverlays on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllOverlays on the IOverlayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OverlayManagerProxy) GetAllOverlays(
 	ctx context.Context,
 ) (_result map[string][]OverlayInfo, _err error) {
@@ -192,9 +192,9 @@ func (p *OverlayManagerProxy) GetAllOverlays(
 	return _result, nil
 }
 
-// GetOverlayInfosForTarget calls getOverlayInfosForTarget on the remote Binder endpoint.
+// GetOverlayInfosForTarget invokes getOverlayInfosForTarget on the Binder endpoint and processes its reply.
 //
-// Example: call GetOverlayInfosForTarget on the IOverlayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 	ctx context.Context,
 	targetPackageName string,
@@ -294,9 +294,9 @@ func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 	return _result, nil
 }
 
-// GetOverlayInfo calls getOverlayInfo on the remote Binder endpoint.
+// GetOverlayInfo invokes getOverlayInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetOverlayInfo on the IOverlayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OverlayManagerProxy) GetOverlayInfo(
 	ctx context.Context,
 	packageName string,
@@ -383,9 +383,9 @@ func (p *OverlayManagerProxy) GetOverlayInfo(
 	return _result, nil
 }
 
-// GetOverlayInfoByIdentifier calls getOverlayInfoByIdentifier on the remote Binder endpoint.
+// GetOverlayInfoByIdentifier invokes getOverlayInfoByIdentifier on the Binder endpoint and processes its reply.
 //
-// Example: call GetOverlayInfoByIdentifier on the IOverlayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 	ctx context.Context,
 	packageName OverlayIdentifier,
@@ -478,9 +478,9 @@ func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 	return _result, nil
 }
 
-// SetEnabled calls setEnabled on the remote Binder endpoint.
+// SetEnabled invokes setEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetEnabled on the IOverlayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OverlayManagerProxy) SetEnabled(
 	ctx context.Context,
 	packageName string,
@@ -566,9 +566,9 @@ func (p *OverlayManagerProxy) SetEnabled(
 	return _result, nil
 }
 
-// SetEnabledExclusive calls setEnabledExclusive on the remote Binder endpoint.
+// SetEnabledExclusive invokes setEnabledExclusive on the Binder endpoint and processes its reply.
 //
-// Example: call SetEnabledExclusive on the IOverlayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OverlayManagerProxy) SetEnabledExclusive(
 	ctx context.Context,
 	packageName string,
@@ -654,9 +654,9 @@ func (p *OverlayManagerProxy) SetEnabledExclusive(
 	return _result, nil
 }
 
-// SetEnabledExclusiveInCategory calls setEnabledExclusiveInCategory on the remote Binder endpoint.
+// SetEnabledExclusiveInCategory invokes setEnabledExclusiveInCategory on the Binder endpoint and processes its reply.
 //
-// Example: call SetEnabledExclusiveInCategory on the IOverlayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OverlayManagerProxy) SetEnabledExclusiveInCategory(
 	ctx context.Context,
 	packageName string,
@@ -738,9 +738,9 @@ func (p *OverlayManagerProxy) SetEnabledExclusiveInCategory(
 	return _result, nil
 }
 
-// SetPriority calls setPriority on the remote Binder endpoint.
+// SetPriority invokes setPriority on the Binder endpoint and processes its reply.
 //
-// Example: call SetPriority on the IOverlayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OverlayManagerProxy) SetPriority(
 	ctx context.Context,
 	packageName string,
@@ -826,9 +826,9 @@ func (p *OverlayManagerProxy) SetPriority(
 	return _result, nil
 }
 
-// SetHighestPriority calls setHighestPriority on the remote Binder endpoint.
+// SetHighestPriority invokes setHighestPriority on the Binder endpoint and processes its reply.
 //
-// Example: call SetHighestPriority on the IOverlayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OverlayManagerProxy) SetHighestPriority(
 	ctx context.Context,
 	packageName string,
@@ -910,9 +910,9 @@ func (p *OverlayManagerProxy) SetHighestPriority(
 	return _result, nil
 }
 
-// SetLowestPriority calls setLowestPriority on the remote Binder endpoint.
+// SetLowestPriority invokes setLowestPriority on the Binder endpoint and processes its reply.
 //
-// Example: call SetLowestPriority on the IOverlayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OverlayManagerProxy) SetLowestPriority(
 	ctx context.Context,
 	packageName string,
@@ -994,9 +994,9 @@ func (p *OverlayManagerProxy) SetLowestPriority(
 	return _result, nil
 }
 
-// GetDefaultOverlayPackages calls getDefaultOverlayPackages on the remote Binder endpoint.
+// GetDefaultOverlayPackages invokes getDefaultOverlayPackages on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultOverlayPackages on the IOverlayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OverlayManagerProxy) GetDefaultOverlayPackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -1083,9 +1083,9 @@ func (p *OverlayManagerProxy) GetDefaultOverlayPackages(
 	return _result, nil
 }
 
-// InvalidateCachesForOverlay calls invalidateCachesForOverlay on the remote Binder endpoint.
+// InvalidateCachesForOverlay invokes invalidateCachesForOverlay on the Binder endpoint and processes its reply.
 //
-// Example: call InvalidateCachesForOverlay on the IOverlayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OverlayManagerProxy) InvalidateCachesForOverlay(
 	ctx context.Context,
 	packageName string,
@@ -1162,9 +1162,9 @@ func (p *OverlayManagerProxy) InvalidateCachesForOverlay(
 	return nil
 }
 
-// Commit calls commit on the remote Binder endpoint.
+// Commit invokes commit on the Binder endpoint and processes its reply.
 //
-// Example: call Commit on the IOverlayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OverlayManagerProxy) Commit(
 	ctx context.Context,
 	transaction OverlayManagerTransaction,
@@ -1243,9 +1243,9 @@ func (p *OverlayManagerProxy) Commit(
 	return nil
 }
 
-// GetPartitionOrder calls getPartitionOrder on the remote Binder endpoint.
+// GetPartitionOrder invokes getPartitionOrder on the Binder endpoint and processes its reply.
 //
-// Example: call GetPartitionOrder on the IOverlayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OverlayManagerProxy) GetPartitionOrder(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -1319,9 +1319,9 @@ func (p *OverlayManagerProxy) GetPartitionOrder(
 	return _result, nil
 }
 
-// IsDefaultPartitionOrder calls isDefaultPartitionOrder on the remote Binder endpoint.
+// IsDefaultPartitionOrder invokes isDefaultPartitionOrder on the Binder endpoint and processes its reply.
 //
-// Example: call IsDefaultPartitionOrder on the IOverlayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OverlayManagerProxy) IsDefaultPartitionOrder(
 	ctx context.Context,
 ) (_result bool, _err error) {

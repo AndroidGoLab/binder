@@ -49,9 +49,9 @@ func (p *ApInterfaceProxy) AsBinder() binder.IBinder {
 
 var _ IApInterface = (*ApInterfaceProxy)(nil)
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterCallback on the IApInterface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ApInterfaceProxy) RegisterCallback(
 	ctx context.Context,
 	callback IApInterfaceEventCallback,
@@ -141,9 +141,9 @@ func (p *ApInterfaceProxy) RegisterCallback(
 	return _result, nil
 }
 
-// GetInterfaceName calls getInterfaceName on the remote Binder endpoint.
+// GetInterfaceName invokes getInterfaceName on the Binder endpoint and processes its reply.
 //
-// Example: call GetInterfaceName on the IApInterface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ApInterfaceProxy) GetInterfaceName(
 	ctx context.Context,
 ) (_result string, _err error) {

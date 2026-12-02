@@ -40,9 +40,9 @@ func (p *MusicRecognitionAttributionTagCallbackProxy) AsBinder() binder.IBinder 
 
 var _ IMusicRecognitionAttributionTagCallback = (*MusicRecognitionAttributionTagCallbackProxy)(nil)
 
-// OnAttributionTag calls onAttributionTag on the remote Binder endpoint.
+// OnAttributionTag invokes onAttributionTag on the Binder endpoint without a service reply.
 //
-// Example: call OnAttributionTag on the IMusicRecognitionAttributionTagCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MusicRecognitionAttributionTagCallbackProxy) OnAttributionTag(
 	ctx context.Context,
 ) (_err error) {

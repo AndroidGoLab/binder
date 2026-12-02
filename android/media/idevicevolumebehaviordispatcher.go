@@ -40,9 +40,9 @@ func (p *DeviceVolumeBehaviorDispatcherProxy) AsBinder() binder.IBinder {
 
 var _ IDeviceVolumeBehaviorDispatcher = (*DeviceVolumeBehaviorDispatcherProxy)(nil)
 
-// DispatchDeviceVolumeBehaviorChanged calls dispatchDeviceVolumeBehaviorChanged on the remote Binder endpoint.
+// DispatchDeviceVolumeBehaviorChanged invokes dispatchDeviceVolumeBehaviorChanged on the Binder endpoint without a service reply.
 //
-// Example: call DispatchDeviceVolumeBehaviorChanged on the IDeviceVolumeBehaviorDispatcher service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DeviceVolumeBehaviorDispatcherProxy) DispatchDeviceVolumeBehaviorChanged(
 	ctx context.Context,
 	device AudioDeviceAttributes,

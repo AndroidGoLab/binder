@@ -46,9 +46,9 @@ func (p *InputFilterProxy) AsBinder() binder.IBinder {
 
 var _ IInputFilter = (*InputFilterProxy)(nil)
 
-// Install calls install on the remote Binder endpoint.
+// Install invokes install on the Binder endpoint without a service reply.
 //
-// Example: call Install on the IInputFilter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputFilterProxy) Install(
 	ctx context.Context,
 	host IInputFilterHost,
@@ -114,9 +114,9 @@ func (p *InputFilterProxy) Install(
 	return _err
 }
 
-// Uninstall calls uninstall on the remote Binder endpoint.
+// Uninstall invokes uninstall on the Binder endpoint without a service reply.
 //
-// Example: call Uninstall on the IInputFilter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputFilterProxy) Uninstall(
 	ctx context.Context,
 ) (_err error) {
@@ -174,9 +174,9 @@ func (p *InputFilterProxy) Uninstall(
 	return _err
 }
 
-// FilterInputEvent calls filterInputEvent on the remote Binder endpoint.
+// FilterInputEvent invokes filterInputEvent on the Binder endpoint without a service reply.
 //
-// Example: call FilterInputEvent on the IInputFilter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputFilterProxy) FilterInputEvent(
 	ctx context.Context,
 	event InputEvent,

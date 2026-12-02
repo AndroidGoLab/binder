@@ -43,9 +43,9 @@ func (p *BluetoothProxy) AsBinder() binder.IBinder {
 
 var _ IBluetooth = (*BluetoothProxy)(nil)
 
-// SetScoConfig calls setScoConfig on the remote Binder endpoint.
+// SetScoConfig invokes setScoConfig on the Binder endpoint and processes its reply.
 //
-// Example: call SetScoConfig on the IBluetooth service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothProxy) SetScoConfig(
 	ctx context.Context,
 	config IBluetoothScoConfig,
@@ -134,9 +134,9 @@ func (p *BluetoothProxy) SetScoConfig(
 	return _result, nil
 }
 
-// SetHfpConfig calls setHfpConfig on the remote Binder endpoint.
+// SetHfpConfig invokes setHfpConfig on the Binder endpoint and processes its reply.
 //
-// Example: call SetHfpConfig on the IBluetooth service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothProxy) SetHfpConfig(
 	ctx context.Context,
 	config IBluetoothHfpConfig,

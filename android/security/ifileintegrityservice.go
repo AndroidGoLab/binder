@@ -50,9 +50,9 @@ func (p *FileIntegrityServiceProxy) AsBinder() binder.IBinder {
 
 var _ IFileIntegrityService = (*FileIntegrityServiceProxy)(nil)
 
-// IsApkVeritySupported calls isApkVeritySupported on the remote Binder endpoint.
+// IsApkVeritySupported invokes isApkVeritySupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsApkVeritySupported on the IFileIntegrityService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FileIntegrityServiceProxy) IsApkVeritySupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -126,9 +126,9 @@ func (p *FileIntegrityServiceProxy) IsApkVeritySupported(
 	return _result, nil
 }
 
-// IsAppSourceCertificateTrusted calls isAppSourceCertificateTrusted on the remote Binder endpoint.
+// IsAppSourceCertificateTrusted invokes isAppSourceCertificateTrusted on the Binder endpoint and processes its reply.
 //
-// Example: call IsAppSourceCertificateTrusted on the IFileIntegrityService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FileIntegrityServiceProxy) IsAppSourceCertificateTrusted(
 	ctx context.Context,
 	certificateBytes []byte,
@@ -210,9 +210,9 @@ func (p *FileIntegrityServiceProxy) IsAppSourceCertificateTrusted(
 	return _result, nil
 }
 
-// CreateAuthToken calls createAuthToken on the remote Binder endpoint.
+// CreateAuthToken invokes createAuthToken on the Binder endpoint and processes its reply.
 //
-// Example: call CreateAuthToken on the IFileIntegrityService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FileIntegrityServiceProxy) CreateAuthToken(
 	ctx context.Context,
 	authFd int32,
@@ -301,9 +301,9 @@ func (p *FileIntegrityServiceProxy) CreateAuthToken(
 	return _result, nil
 }
 
-// SetupFsverity calls setupFsverity on the remote Binder endpoint.
+// SetupFsverity invokes setupFsverity on the Binder endpoint and processes its reply.
 //
-// Example: call SetupFsverity on the IFileIntegrityService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FileIntegrityServiceProxy) SetupFsverity(
 	ctx context.Context,
 	authToken os.IInstalldIFsveritySetupAuthToken,

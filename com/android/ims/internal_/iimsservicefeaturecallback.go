@@ -50,9 +50,9 @@ func (p *ImsServiceFeatureCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IImsServiceFeatureCallback = (*ImsServiceFeatureCallbackProxy)(nil)
 
-// ImsFeatureCreated calls imsFeatureCreated on the remote Binder endpoint.
+// ImsFeatureCreated invokes imsFeatureCreated on the Binder endpoint without a service reply.
 //
-// Example: call ImsFeatureCreated on the IImsServiceFeatureCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsServiceFeatureCallbackProxy) ImsFeatureCreated(
 	ctx context.Context,
 	feature ims.ImsFeatureContainer,
@@ -124,9 +124,9 @@ func (p *ImsServiceFeatureCallbackProxy) ImsFeatureCreated(
 	return _err
 }
 
-// ImsFeatureRemoved calls imsFeatureRemoved on the remote Binder endpoint.
+// ImsFeatureRemoved invokes imsFeatureRemoved on the Binder endpoint without a service reply.
 //
-// Example: call ImsFeatureRemoved on the IImsServiceFeatureCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsServiceFeatureCallbackProxy) ImsFeatureRemoved(
 	ctx context.Context,
 	reason int32,
@@ -188,9 +188,9 @@ func (p *ImsServiceFeatureCallbackProxy) ImsFeatureRemoved(
 	return _err
 }
 
-// ImsStatusChanged calls imsStatusChanged on the remote Binder endpoint.
+// ImsStatusChanged invokes imsStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call ImsStatusChanged on the IImsServiceFeatureCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsServiceFeatureCallbackProxy) ImsStatusChanged(
 	ctx context.Context,
 	status int32,
@@ -256,9 +256,9 @@ func (p *ImsServiceFeatureCallbackProxy) ImsStatusChanged(
 	return _err
 }
 
-// UpdateCapabilities calls updateCapabilities on the remote Binder endpoint.
+// UpdateCapabilities invokes updateCapabilities on the Binder endpoint without a service reply.
 //
-// Example: call UpdateCapabilities on the IImsServiceFeatureCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsServiceFeatureCallbackProxy) UpdateCapabilities(
 	ctx context.Context,
 	capabilities int64,

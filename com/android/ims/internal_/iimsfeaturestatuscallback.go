@@ -40,9 +40,9 @@ func (p *ImsFeatureStatusCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IImsFeatureStatusCallback = (*ImsFeatureStatusCallbackProxy)(nil)
 
-// NotifyImsFeatureStatus calls notifyImsFeatureStatus on the remote Binder endpoint.
+// NotifyImsFeatureStatus invokes notifyImsFeatureStatus on the Binder endpoint without a service reply.
 //
-// Example: call NotifyImsFeatureStatus on the IImsFeatureStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsFeatureStatusCallbackProxy) NotifyImsFeatureStatus(
 	ctx context.Context,
 	featureStatus int32,

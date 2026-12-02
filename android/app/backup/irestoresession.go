@@ -52,9 +52,9 @@ func (p *RestoreSessionProxy) AsBinder() binder.IBinder {
 
 var _ IRestoreSession = (*RestoreSessionProxy)(nil)
 
-// GetAvailableRestoreSets calls getAvailableRestoreSets on the remote Binder endpoint.
+// GetAvailableRestoreSets invokes getAvailableRestoreSets on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvailableRestoreSets on the IRestoreSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RestoreSessionProxy) GetAvailableRestoreSets(
 	ctx context.Context,
 	observer IRestoreObserver,
@@ -152,9 +152,9 @@ func (p *RestoreSessionProxy) GetAvailableRestoreSets(
 	return _result, nil
 }
 
-// RestoreAll calls restoreAll on the remote Binder endpoint.
+// RestoreAll invokes restoreAll on the Binder endpoint and processes its reply.
 //
-// Example: call RestoreAll on the IRestoreSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RestoreSessionProxy) RestoreAll(
 	ctx context.Context,
 	token int64,
@@ -256,9 +256,9 @@ func (p *RestoreSessionProxy) RestoreAll(
 	return _result, nil
 }
 
-// RestorePackages calls restorePackages on the remote Binder endpoint.
+// RestorePackages invokes restorePackages on the Binder endpoint and processes its reply.
 //
-// Example: call RestorePackages on the IRestoreSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RestoreSessionProxy) RestorePackages(
 	ctx context.Context,
 	token int64,
@@ -378,9 +378,9 @@ func (p *RestoreSessionProxy) RestorePackages(
 	return _result, nil
 }
 
-// RestorePackage calls restorePackage on the remote Binder endpoint.
+// RestorePackage invokes restorePackage on the Binder endpoint and processes its reply.
 //
-// Example: call RestorePackage on the IRestoreSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *RestoreSessionProxy) RestorePackage(
 	ctx context.Context,
 	packageName string,
@@ -482,9 +482,9 @@ func (p *RestoreSessionProxy) RestorePackage(
 	return _result, nil
 }
 
-// EndRestoreSession calls endRestoreSession on the remote Binder endpoint.
+// EndRestoreSession invokes endRestoreSession on the Binder endpoint and processes its reply.
 //
-// Example: call EndRestoreSession on the IRestoreSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *RestoreSessionProxy) EndRestoreSession(
 	ctx context.Context,
 ) (_err error) {

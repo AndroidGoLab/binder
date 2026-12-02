@@ -107,9 +107,9 @@ func (p *SplitScreenProxy) AsBinder() binder.IBinder {
 
 var _ ISplitScreen = (*SplitScreenProxy)(nil)
 
-// RegisterSplitScreenListener calls registerSplitScreenListener on the remote Binder endpoint.
+// RegisterSplitScreenListener invokes registerSplitScreenListener on the Binder endpoint without a service reply.
 //
-// Example: call RegisterSplitScreenListener on the ISplitScreen service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SplitScreenProxy) RegisterSplitScreenListener(
 	ctx context.Context,
 	listener ISplitScreenListener,
@@ -175,9 +175,9 @@ func (p *SplitScreenProxy) RegisterSplitScreenListener(
 	return _err
 }
 
-// UnregisterSplitScreenListener calls unregisterSplitScreenListener on the remote Binder endpoint.
+// UnregisterSplitScreenListener invokes unregisterSplitScreenListener on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterSplitScreenListener on the ISplitScreen service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SplitScreenProxy) UnregisterSplitScreenListener(
 	ctx context.Context,
 	listener ISplitScreenListener,
@@ -243,9 +243,9 @@ func (p *SplitScreenProxy) UnregisterSplitScreenListener(
 	return _err
 }
 
-// RegisterSplitSelectListener calls registerSplitSelectListener on the remote Binder endpoint.
+// RegisterSplitSelectListener invokes registerSplitSelectListener on the Binder endpoint without a service reply.
 //
-// Example: call RegisterSplitSelectListener on the ISplitScreen service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SplitScreenProxy) RegisterSplitSelectListener(
 	ctx context.Context,
 	listener ISplitSelectListener,
@@ -311,9 +311,9 @@ func (p *SplitScreenProxy) RegisterSplitSelectListener(
 	return _err
 }
 
-// UnregisterSplitSelectListener calls unregisterSplitSelectListener on the remote Binder endpoint.
+// UnregisterSplitSelectListener invokes unregisterSplitSelectListener on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterSplitSelectListener on the ISplitScreen service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SplitScreenProxy) UnregisterSplitSelectListener(
 	ctx context.Context,
 	listener ISplitSelectListener,
@@ -379,9 +379,9 @@ func (p *SplitScreenProxy) UnregisterSplitSelectListener(
 	return _err
 }
 
-// RemoveFromSideStage calls removeFromSideStage on the remote Binder endpoint.
+// RemoveFromSideStage invokes removeFromSideStage on the Binder endpoint without a service reply.
 //
-// Example: call RemoveFromSideStage on the ISplitScreen service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SplitScreenProxy) RemoveFromSideStage(
 	ctx context.Context,
 	taskId int32,
@@ -443,9 +443,9 @@ func (p *SplitScreenProxy) RemoveFromSideStage(
 	return _err
 }
 
-// ExitSplitScreen calls exitSplitScreen on the remote Binder endpoint.
+// ExitSplitScreen invokes exitSplitScreen on the Binder endpoint without a service reply.
 //
-// Example: call ExitSplitScreen on the ISplitScreen service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SplitScreenProxy) ExitSplitScreen(
 	ctx context.Context,
 	toTopTaskId int32,
@@ -507,9 +507,9 @@ func (p *SplitScreenProxy) ExitSplitScreen(
 	return _err
 }
 
-// ExitSplitScreenOnHide calls exitSplitScreenOnHide on the remote Binder endpoint.
+// ExitSplitScreenOnHide invokes exitSplitScreenOnHide on the Binder endpoint without a service reply.
 //
-// Example: call ExitSplitScreenOnHide on the ISplitScreen service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SplitScreenProxy) ExitSplitScreenOnHide(
 	ctx context.Context,
 	exitSplitScreenOnHide bool,
@@ -571,9 +571,9 @@ func (p *SplitScreenProxy) ExitSplitScreenOnHide(
 	return _err
 }
 
-// StartTask calls startTask on the remote Binder endpoint.
+// StartTask invokes startTask on the Binder endpoint without a service reply.
 //
-// Example: call StartTask on the ISplitScreen service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SplitScreenProxy) StartTask(
 	ctx context.Context,
 	taskId int32,
@@ -649,9 +649,9 @@ func (p *SplitScreenProxy) StartTask(
 	return _err
 }
 
-// StartShortcut calls startShortcut on the remote Binder endpoint.
+// StartShortcut invokes startShortcut on the Binder endpoint without a service reply.
 //
-// Example: call StartShortcut on the ISplitScreen service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SplitScreenProxy) StartShortcut(
 	ctx context.Context,
 	packageName string,
@@ -751,9 +751,9 @@ func (p *SplitScreenProxy) StartShortcut(
 	return _err
 }
 
-// StartIntent calls startIntent on the remote Binder endpoint.
+// StartIntent invokes startIntent on the Binder endpoint without a service reply.
 //
-// Example: call StartIntent on the ISplitScreen service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SplitScreenProxy) StartIntent(
 	ctx context.Context,
 	intent app.PendingIntent,
@@ -859,9 +859,9 @@ func (p *SplitScreenProxy) StartIntent(
 	return _err
 }
 
-// StartTasks calls startTasks on the remote Binder endpoint.
+// StartTasks invokes startTasks on the Binder endpoint without a service reply.
 //
-// Example: call StartTasks on the ISplitScreen service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SplitScreenProxy) StartTasks(
 	ctx context.Context,
 	taskId1 int32,
@@ -975,9 +975,9 @@ func (p *SplitScreenProxy) StartTasks(
 	return _err
 }
 
-// StartIntentAndTask calls startIntentAndTask on the remote Binder endpoint.
+// StartIntentAndTask invokes startIntentAndTask on the Binder endpoint without a service reply.
 //
-// Example: call StartIntentAndTask on the ISplitScreen service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SplitScreenProxy) StartIntentAndTask(
 	ctx context.Context,
 	pendingIntent app.PendingIntent,
@@ -1101,9 +1101,9 @@ func (p *SplitScreenProxy) StartIntentAndTask(
 	return _err
 }
 
-// StartShortcutAndTask calls startShortcutAndTask on the remote Binder endpoint.
+// StartShortcutAndTask invokes startShortcutAndTask on the Binder endpoint without a service reply.
 //
-// Example: call StartShortcutAndTask on the ISplitScreen service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SplitScreenProxy) StartShortcutAndTask(
 	ctx context.Context,
 	shortcutInfo pm.ShortcutInfo,
@@ -1223,9 +1223,9 @@ func (p *SplitScreenProxy) StartShortcutAndTask(
 	return _err
 }
 
-// StartTasksWithLegacyTransition calls startTasksWithLegacyTransition on the remote Binder endpoint.
+// StartTasksWithLegacyTransition invokes startTasksWithLegacyTransition on the Binder endpoint without a service reply.
 //
-// Example: call StartTasksWithLegacyTransition on the ISplitScreen service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SplitScreenProxy) StartTasksWithLegacyTransition(
 	ctx context.Context,
 	taskId1 int32,
@@ -1339,9 +1339,9 @@ func (p *SplitScreenProxy) StartTasksWithLegacyTransition(
 	return _err
 }
 
-// StartIntentAndTaskWithLegacyTransition calls startIntentAndTaskWithLegacyTransition on the remote Binder endpoint.
+// StartIntentAndTaskWithLegacyTransition invokes startIntentAndTaskWithLegacyTransition on the Binder endpoint without a service reply.
 //
-// Example: call StartIntentAndTaskWithLegacyTransition on the ISplitScreen service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SplitScreenProxy) StartIntentAndTaskWithLegacyTransition(
 	ctx context.Context,
 	pendingIntent app.PendingIntent,
@@ -1465,9 +1465,9 @@ func (p *SplitScreenProxy) StartIntentAndTaskWithLegacyTransition(
 	return _err
 }
 
-// StartShortcutAndTaskWithLegacyTransition calls startShortcutAndTaskWithLegacyTransition on the remote Binder endpoint.
+// StartShortcutAndTaskWithLegacyTransition invokes startShortcutAndTaskWithLegacyTransition on the Binder endpoint without a service reply.
 //
-// Example: call StartShortcutAndTaskWithLegacyTransition on the ISplitScreen service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SplitScreenProxy) StartShortcutAndTaskWithLegacyTransition(
 	ctx context.Context,
 	shortcutInfo pm.ShortcutInfo,
@@ -1587,9 +1587,9 @@ func (p *SplitScreenProxy) StartShortcutAndTaskWithLegacyTransition(
 	return _err
 }
 
-// StartIntentsWithLegacyTransition calls startIntentsWithLegacyTransition on the remote Binder endpoint.
+// StartIntentsWithLegacyTransition invokes startIntentsWithLegacyTransition on the Binder endpoint without a service reply.
 //
-// Example: call StartIntentsWithLegacyTransition on the ISplitScreen service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SplitScreenProxy) StartIntentsWithLegacyTransition(
 	ctx context.Context,
 	pendingIntent1 app.PendingIntent,
@@ -1743,9 +1743,9 @@ func (p *SplitScreenProxy) StartIntentsWithLegacyTransition(
 	return _err
 }
 
-// StartIntents calls startIntents on the remote Binder endpoint.
+// StartIntents invokes startIntents on the Binder endpoint without a service reply.
 //
-// Example: call StartIntents on the ISplitScreen service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SplitScreenProxy) StartIntents(
 	ctx context.Context,
 	pendingIntent1 app.PendingIntent,
@@ -1899,9 +1899,9 @@ func (p *SplitScreenProxy) StartIntents(
 	return _err
 }
 
-// OnGoingToRecentsLegacy calls onGoingToRecentsLegacy on the remote Binder endpoint.
+// OnGoingToRecentsLegacy invokes onGoingToRecentsLegacy on the Binder endpoint and processes its reply.
 //
-// Example: call OnGoingToRecentsLegacy on the ISplitScreen service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 	ctx context.Context,
 	appTargets []view.RemoteAnimationTarget,
@@ -2017,9 +2017,9 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 	return _result, nil
 }
 
-// OnStartingSplitLegacy calls onStartingSplitLegacy on the remote Binder endpoint.
+// OnStartingSplitLegacy invokes onStartingSplitLegacy on the Binder endpoint and processes its reply.
 //
-// Example: call OnStartingSplitLegacy on the ISplitScreen service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SplitScreenProxy) OnStartingSplitLegacy(
 	ctx context.Context,
 	appTargets []view.RemoteAnimationTarget,
@@ -2135,9 +2135,9 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 	return _result, nil
 }
 
-// SwitchSplitPosition calls switchSplitPosition on the remote Binder endpoint.
+// SwitchSplitPosition invokes switchSplitPosition on the Binder endpoint without a service reply.
 //
-// Example: call SwitchSplitPosition on the ISplitScreen service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SplitScreenProxy) SwitchSplitPosition(
 	ctx context.Context,
 ) (_err error) {

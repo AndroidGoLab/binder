@@ -106,9 +106,9 @@ func (p *RadioMessagingProxy) AsBinder() binder.IBinder {
 
 var _ IRadioMessaging = (*RadioMessagingProxy)(nil)
 
-// AcknowledgeIncomingGsmSmsWithPdu calls acknowledgeIncomingGsmSmsWithPdu on the remote Binder endpoint.
+// AcknowledgeIncomingGsmSmsWithPdu invokes acknowledgeIncomingGsmSmsWithPdu on the Binder endpoint without a service reply.
 //
-// Example: call AcknowledgeIncomingGsmSmsWithPdu on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) AcknowledgeIncomingGsmSmsWithPdu(
 	ctx context.Context,
 	serial int32,
@@ -178,9 +178,9 @@ func (p *RadioMessagingProxy) AcknowledgeIncomingGsmSmsWithPdu(
 	return _err
 }
 
-// AcknowledgeLastIncomingCdmaSms calls acknowledgeLastIncomingCdmaSms on the remote Binder endpoint.
+// AcknowledgeLastIncomingCdmaSms invokes acknowledgeLastIncomingCdmaSms on the Binder endpoint without a service reply.
 //
-// Example: call AcknowledgeLastIncomingCdmaSms on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) AcknowledgeLastIncomingCdmaSms(
 	ctx context.Context,
 	serial int32,
@@ -252,9 +252,9 @@ func (p *RadioMessagingProxy) AcknowledgeLastIncomingCdmaSms(
 	return _err
 }
 
-// AcknowledgeLastIncomingGsmSms calls acknowledgeLastIncomingGsmSms on the remote Binder endpoint.
+// AcknowledgeLastIncomingGsmSms invokes acknowledgeLastIncomingGsmSms on the Binder endpoint without a service reply.
 //
-// Example: call AcknowledgeLastIncomingGsmSms on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) AcknowledgeLastIncomingGsmSms(
 	ctx context.Context,
 	serial int32,
@@ -324,9 +324,9 @@ func (p *RadioMessagingProxy) AcknowledgeLastIncomingGsmSms(
 	return _err
 }
 
-// DeleteSmsOnRuim calls deleteSmsOnRuim on the remote Binder endpoint.
+// DeleteSmsOnRuim invokes deleteSmsOnRuim on the Binder endpoint without a service reply.
 //
-// Example: call DeleteSmsOnRuim on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) DeleteSmsOnRuim(
 	ctx context.Context,
 	serial int32,
@@ -392,9 +392,9 @@ func (p *RadioMessagingProxy) DeleteSmsOnRuim(
 	return _err
 }
 
-// DeleteSmsOnSim calls deleteSmsOnSim on the remote Binder endpoint.
+// DeleteSmsOnSim invokes deleteSmsOnSim on the Binder endpoint without a service reply.
 //
-// Example: call DeleteSmsOnSim on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) DeleteSmsOnSim(
 	ctx context.Context,
 	serial int32,
@@ -460,9 +460,9 @@ func (p *RadioMessagingProxy) DeleteSmsOnSim(
 	return _err
 }
 
-// GetCdmaBroadcastConfig calls getCdmaBroadcastConfig on the remote Binder endpoint.
+// GetCdmaBroadcastConfig invokes getCdmaBroadcastConfig on the Binder endpoint without a service reply.
 //
-// Example: call GetCdmaBroadcastConfig on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) GetCdmaBroadcastConfig(
 	ctx context.Context,
 	serial int32,
@@ -524,9 +524,9 @@ func (p *RadioMessagingProxy) GetCdmaBroadcastConfig(
 	return _err
 }
 
-// GetGsmBroadcastConfig calls getGsmBroadcastConfig on the remote Binder endpoint.
+// GetGsmBroadcastConfig invokes getGsmBroadcastConfig on the Binder endpoint without a service reply.
 //
-// Example: call GetGsmBroadcastConfig on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) GetGsmBroadcastConfig(
 	ctx context.Context,
 	serial int32,
@@ -588,9 +588,9 @@ func (p *RadioMessagingProxy) GetGsmBroadcastConfig(
 	return _err
 }
 
-// GetSmscAddress calls getSmscAddress on the remote Binder endpoint.
+// GetSmscAddress invokes getSmscAddress on the Binder endpoint without a service reply.
 //
-// Example: call GetSmscAddress on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) GetSmscAddress(
 	ctx context.Context,
 	serial int32,
@@ -652,9 +652,9 @@ func (p *RadioMessagingProxy) GetSmscAddress(
 	return _err
 }
 
-// ReportSmsMemoryStatus calls reportSmsMemoryStatus on the remote Binder endpoint.
+// ReportSmsMemoryStatus invokes reportSmsMemoryStatus on the Binder endpoint without a service reply.
 //
-// Example: call ReportSmsMemoryStatus on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) ReportSmsMemoryStatus(
 	ctx context.Context,
 	serial int32,
@@ -720,9 +720,9 @@ func (p *RadioMessagingProxy) ReportSmsMemoryStatus(
 	return _err
 }
 
-// ResponseAcknowledgement calls responseAcknowledgement on the remote Binder endpoint.
+// ResponseAcknowledgement invokes responseAcknowledgement on the Binder endpoint without a service reply.
 //
-// Example: call ResponseAcknowledgement on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) ResponseAcknowledgement(
 	ctx context.Context,
 ) (_err error) {
@@ -780,9 +780,9 @@ func (p *RadioMessagingProxy) ResponseAcknowledgement(
 	return _err
 }
 
-// SendCdmaSms calls sendCdmaSms on the remote Binder endpoint.
+// SendCdmaSms invokes sendCdmaSms on the Binder endpoint without a service reply.
 //
-// Example: call SendCdmaSms on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) SendCdmaSms(
 	ctx context.Context,
 	serial int32,
@@ -854,9 +854,9 @@ func (p *RadioMessagingProxy) SendCdmaSms(
 	return _err
 }
 
-// SendCdmaSmsExpectMore calls sendCdmaSmsExpectMore on the remote Binder endpoint.
+// SendCdmaSmsExpectMore invokes sendCdmaSmsExpectMore on the Binder endpoint without a service reply.
 //
-// Example: call SendCdmaSmsExpectMore on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) SendCdmaSmsExpectMore(
 	ctx context.Context,
 	serial int32,
@@ -928,9 +928,9 @@ func (p *RadioMessagingProxy) SendCdmaSmsExpectMore(
 	return _err
 }
 
-// SendImsSms calls sendImsSms on the remote Binder endpoint.
+// SendImsSms invokes sendImsSms on the Binder endpoint without a service reply.
 //
-// Example: call SendImsSms on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) SendImsSms(
 	ctx context.Context,
 	serial int32,
@@ -1002,9 +1002,9 @@ func (p *RadioMessagingProxy) SendImsSms(
 	return _err
 }
 
-// SendSms calls sendSms on the remote Binder endpoint.
+// SendSms invokes sendSms on the Binder endpoint without a service reply.
 //
-// Example: call SendSms on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) SendSms(
 	ctx context.Context,
 	serial int32,
@@ -1076,9 +1076,9 @@ func (p *RadioMessagingProxy) SendSms(
 	return _err
 }
 
-// SendSmsExpectMore calls sendSmsExpectMore on the remote Binder endpoint.
+// SendSmsExpectMore invokes sendSmsExpectMore on the Binder endpoint without a service reply.
 //
-// Example: call SendSmsExpectMore on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) SendSmsExpectMore(
 	ctx context.Context,
 	serial int32,
@@ -1150,9 +1150,9 @@ func (p *RadioMessagingProxy) SendSmsExpectMore(
 	return _err
 }
 
-// SetCdmaBroadcastActivation calls setCdmaBroadcastActivation on the remote Binder endpoint.
+// SetCdmaBroadcastActivation invokes setCdmaBroadcastActivation on the Binder endpoint without a service reply.
 //
-// Example: call SetCdmaBroadcastActivation on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) SetCdmaBroadcastActivation(
 	ctx context.Context,
 	serial int32,
@@ -1218,9 +1218,9 @@ func (p *RadioMessagingProxy) SetCdmaBroadcastActivation(
 	return _err
 }
 
-// SetCdmaBroadcastConfig calls setCdmaBroadcastConfig on the remote Binder endpoint.
+// SetCdmaBroadcastConfig invokes setCdmaBroadcastConfig on the Binder endpoint without a service reply.
 //
-// Example: call SetCdmaBroadcastConfig on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) SetCdmaBroadcastConfig(
 	ctx context.Context,
 	serial int32,
@@ -1302,9 +1302,9 @@ func (p *RadioMessagingProxy) SetCdmaBroadcastConfig(
 	return _err
 }
 
-// SetGsmBroadcastActivation calls setGsmBroadcastActivation on the remote Binder endpoint.
+// SetGsmBroadcastActivation invokes setGsmBroadcastActivation on the Binder endpoint without a service reply.
 //
-// Example: call SetGsmBroadcastActivation on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) SetGsmBroadcastActivation(
 	ctx context.Context,
 	serial int32,
@@ -1370,9 +1370,9 @@ func (p *RadioMessagingProxy) SetGsmBroadcastActivation(
 	return _err
 }
 
-// SetGsmBroadcastConfig calls setGsmBroadcastConfig on the remote Binder endpoint.
+// SetGsmBroadcastConfig invokes setGsmBroadcastConfig on the Binder endpoint without a service reply.
 //
-// Example: call SetGsmBroadcastConfig on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) SetGsmBroadcastConfig(
 	ctx context.Context,
 	serial int32,
@@ -1454,9 +1454,9 @@ func (p *RadioMessagingProxy) SetGsmBroadcastConfig(
 	return _err
 }
 
-// SetResponseFunctions calls setResponseFunctions on the remote Binder endpoint.
+// SetResponseFunctions invokes setResponseFunctions on the Binder endpoint without a service reply.
 //
-// Example: call SetResponseFunctions on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) SetResponseFunctions(
 	ctx context.Context,
 	radioMessagingResponse IRadioMessagingResponse,
@@ -1530,9 +1530,9 @@ func (p *RadioMessagingProxy) SetResponseFunctions(
 	return _err
 }
 
-// SetSmscAddress calls setSmscAddress on the remote Binder endpoint.
+// SetSmscAddress invokes setSmscAddress on the Binder endpoint without a service reply.
 //
-// Example: call SetSmscAddress on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) SetSmscAddress(
 	ctx context.Context,
 	serial int32,
@@ -1598,9 +1598,9 @@ func (p *RadioMessagingProxy) SetSmscAddress(
 	return _err
 }
 
-// WriteSmsToRuim calls writeSmsToRuim on the remote Binder endpoint.
+// WriteSmsToRuim invokes writeSmsToRuim on the Binder endpoint without a service reply.
 //
-// Example: call WriteSmsToRuim on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) WriteSmsToRuim(
 	ctx context.Context,
 	serial int32,
@@ -1672,9 +1672,9 @@ func (p *RadioMessagingProxy) WriteSmsToRuim(
 	return _err
 }
 
-// WriteSmsToSim calls writeSmsToSim on the remote Binder endpoint.
+// WriteSmsToSim invokes writeSmsToSim on the Binder endpoint without a service reply.
 //
-// Example: call WriteSmsToSim on the IRadioMessaging service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioMessagingProxy) WriteSmsToSim(
 	ctx context.Context,
 	serial int32,

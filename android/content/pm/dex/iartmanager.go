@@ -43,9 +43,9 @@ func (p *ArtManagerProxy) AsBinder() binder.IBinder {
 
 var _ IArtManager = (*ArtManagerProxy)(nil)
 
-// SnapshotRuntimeProfile calls snapshotRuntimeProfile on the remote Binder endpoint.
+// SnapshotRuntimeProfile invokes snapshotRuntimeProfile on the Binder endpoint and processes its reply.
 //
-// Example: call SnapshotRuntimeProfile on the IArtManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ArtManagerProxy) SnapshotRuntimeProfile(
 	ctx context.Context,
 	profileType int32,
@@ -146,9 +146,9 @@ func (p *ArtManagerProxy) SnapshotRuntimeProfile(
 	return nil
 }
 
-// IsRuntimeProfilingEnabled calls isRuntimeProfilingEnabled on the remote Binder endpoint.
+// IsRuntimeProfilingEnabled invokes isRuntimeProfilingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsRuntimeProfilingEnabled on the IArtManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ArtManagerProxy) IsRuntimeProfilingEnabled(
 	ctx context.Context,
 	profileType int32,

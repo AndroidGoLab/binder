@@ -43,9 +43,9 @@ func (p *GnssVisibilityControlProxy) AsBinder() binder.IBinder {
 
 var _ IGnssVisibilityControl = (*GnssVisibilityControlProxy)(nil)
 
-// EnableNfwLocationAccess calls enableNfwLocationAccess on the remote Binder endpoint.
+// EnableNfwLocationAccess invokes enableNfwLocationAccess on the Binder endpoint and processes its reply.
 //
-// Example: call EnableNfwLocationAccess on the IGnssVisibilityControl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssVisibilityControlProxy) EnableNfwLocationAccess(
 	ctx context.Context,
 	proxyApps []string,
@@ -128,9 +128,9 @@ func (p *GnssVisibilityControlProxy) EnableNfwLocationAccess(
 	return nil
 }
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetCallback on the IGnssVisibilityControl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssVisibilityControlProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssVisibilityControlCallback,

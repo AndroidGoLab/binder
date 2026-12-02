@@ -91,9 +91,9 @@ func (p *WificondProxy) AsBinder() binder.IBinder {
 
 var _ IWificond = (*WificondProxy)(nil)
 
-// CreateApInterface calls createApInterface on the remote Binder endpoint.
+// CreateApInterface invokes createApInterface on the Binder endpoint and processes its reply.
 //
-// Example: call CreateApInterface on the IWificond service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WificondProxy) CreateApInterface(
 	ctx context.Context,
 	iface_name string,
@@ -182,9 +182,9 @@ func (p *WificondProxy) CreateApInterface(
 	return _result, nil
 }
 
-// CreateClientInterface calls createClientInterface on the remote Binder endpoint.
+// CreateClientInterface invokes createClientInterface on the Binder endpoint and processes its reply.
 //
-// Example: call CreateClientInterface on the IWificond service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WificondProxy) CreateClientInterface(
 	ctx context.Context,
 	iface_name string,
@@ -273,9 +273,9 @@ func (p *WificondProxy) CreateClientInterface(
 	return _result, nil
 }
 
-// TearDownApInterface calls tearDownApInterface on the remote Binder endpoint.
+// TearDownApInterface invokes tearDownApInterface on the Binder endpoint and processes its reply.
 //
-// Example: call TearDownApInterface on the IWificond service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WificondProxy) TearDownApInterface(
 	ctx context.Context,
 	iface_name string,
@@ -353,9 +353,9 @@ func (p *WificondProxy) TearDownApInterface(
 	return _result, nil
 }
 
-// TearDownClientInterface calls tearDownClientInterface on the remote Binder endpoint.
+// TearDownClientInterface invokes tearDownClientInterface on the Binder endpoint and processes its reply.
 //
-// Example: call TearDownClientInterface on the IWificond service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WificondProxy) TearDownClientInterface(
 	ctx context.Context,
 	iface_name string,
@@ -433,9 +433,9 @@ func (p *WificondProxy) TearDownClientInterface(
 	return _result, nil
 }
 
-// TearDownInterfaces calls tearDownInterfaces on the remote Binder endpoint.
+// TearDownInterfaces invokes tearDownInterfaces on the Binder endpoint and processes its reply.
 //
-// Example: call TearDownInterfaces on the IWificond service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WificondProxy) TearDownInterfaces(
 	ctx context.Context,
 ) (_err error) {
@@ -504,9 +504,9 @@ func (p *WificondProxy) TearDownInterfaces(
 	return nil
 }
 
-// GetClientInterfaces calls GetClientInterfaces on the remote Binder endpoint.
+// GetClientInterfaces invokes GetClientInterfaces on the Binder endpoint and processes its reply.
 //
-// Example: call GetClientInterfaces on the IWificond service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WificondProxy) GetClientInterfaces(
 	ctx context.Context,
 ) (_result []binder.IBinder, _err error) {
@@ -602,9 +602,9 @@ func (p *WificondProxy) GetClientInterfaces(
 	return _result, nil
 }
 
-// GetApInterfaces calls GetApInterfaces on the remote Binder endpoint.
+// GetApInterfaces invokes GetApInterfaces on the Binder endpoint and processes its reply.
 //
-// Example: call GetApInterfaces on the IWificond service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WificondProxy) GetApInterfaces(
 	ctx context.Context,
 ) (_result []binder.IBinder, _err error) {
@@ -700,9 +700,9 @@ func (p *WificondProxy) GetApInterfaces(
 	return _result, nil
 }
 
-// GetAvailable2gChannels calls getAvailable2gChannels on the remote Binder endpoint.
+// GetAvailable2gChannels invokes getAvailable2gChannels on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvailable2gChannels on the IWificond service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WificondProxy) GetAvailable2gChannels(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -789,9 +789,9 @@ func (p *WificondProxy) GetAvailable2gChannels(
 	return _result, nil
 }
 
-// GetAvailable5gNonDFSChannels calls getAvailable5gNonDFSChannels on the remote Binder endpoint.
+// GetAvailable5gNonDFSChannels invokes getAvailable5gNonDFSChannels on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvailable5gNonDFSChannels on the IWificond service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WificondProxy) GetAvailable5gNonDFSChannels(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -878,9 +878,9 @@ func (p *WificondProxy) GetAvailable5gNonDFSChannels(
 	return _result, nil
 }
 
-// GetAvailableDFSChannels calls getAvailableDFSChannels on the remote Binder endpoint.
+// GetAvailableDFSChannels invokes getAvailableDFSChannels on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvailableDFSChannels on the IWificond service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WificondProxy) GetAvailableDFSChannels(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -967,9 +967,9 @@ func (p *WificondProxy) GetAvailableDFSChannels(
 	return _result, nil
 }
 
-// GetAvailable6gChannels calls getAvailable6gChannels on the remote Binder endpoint.
+// GetAvailable6gChannels invokes getAvailable6gChannels on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvailable6gChannels on the IWificond service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WificondProxy) GetAvailable6gChannels(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -1056,9 +1056,9 @@ func (p *WificondProxy) GetAvailable6gChannels(
 	return _result, nil
 }
 
-// GetAvailable60gChannels calls getAvailable60gChannels on the remote Binder endpoint.
+// GetAvailable60gChannels invokes getAvailable60gChannels on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvailable60gChannels on the IWificond service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WificondProxy) GetAvailable60gChannels(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -1145,9 +1145,9 @@ func (p *WificondProxy) GetAvailable60gChannels(
 	return _result, nil
 }
 
-// RegisterCallback calls RegisterCallback on the remote Binder endpoint.
+// RegisterCallback invokes RegisterCallback on the Binder endpoint without a service reply.
 //
-// Example: call RegisterCallback on the IWificond service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WificondProxy) RegisterCallback(
 	ctx context.Context,
 	callback IInterfaceEventCallback,
@@ -1213,9 +1213,9 @@ func (p *WificondProxy) RegisterCallback(
 	return _err
 }
 
-// UnregisterCallback calls UnregisterCallback on the remote Binder endpoint.
+// UnregisterCallback invokes UnregisterCallback on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterCallback on the IWificond service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WificondProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IInterfaceEventCallback,
@@ -1281,9 +1281,9 @@ func (p *WificondProxy) UnregisterCallback(
 	return _err
 }
 
-// RegisterWificondEventCallback calls registerWificondEventCallback on the remote Binder endpoint.
+// RegisterWificondEventCallback invokes registerWificondEventCallback on the Binder endpoint without a service reply.
 //
-// Example: call RegisterWificondEventCallback on the IWificond service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WificondProxy) RegisterWificondEventCallback(
 	ctx context.Context,
 	callback IWificondEventCallback,
@@ -1349,9 +1349,9 @@ func (p *WificondProxy) RegisterWificondEventCallback(
 	return _err
 }
 
-// UnregisterWificondEventCallback calls unregisterWificondEventCallback on the remote Binder endpoint.
+// UnregisterWificondEventCallback invokes unregisterWificondEventCallback on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterWificondEventCallback on the IWificond service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WificondProxy) UnregisterWificondEventCallback(
 	ctx context.Context,
 	callback IWificondEventCallback,
@@ -1417,9 +1417,9 @@ func (p *WificondProxy) UnregisterWificondEventCallback(
 	return _err
 }
 
-// GetDeviceWiphyCapabilities calls getDeviceWiphyCapabilities on the remote Binder endpoint.
+// GetDeviceWiphyCapabilities invokes getDeviceWiphyCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: call GetDeviceWiphyCapabilities on the IWificond service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WificondProxy) GetDeviceWiphyCapabilities(
 	ctx context.Context,
 	iface_name string,
@@ -1502,9 +1502,9 @@ func (p *WificondProxy) GetDeviceWiphyCapabilities(
 	return _result, nil
 }
 
-// NotifyCountryCodeChanged calls notifyCountryCodeChanged on the remote Binder endpoint.
+// NotifyCountryCodeChanged invokes notifyCountryCodeChanged on the Binder endpoint without a service reply.
 //
-// Example: call NotifyCountryCodeChanged on the IWificond service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WificondProxy) NotifyCountryCodeChanged(
 	ctx context.Context,
 ) (_err error) {

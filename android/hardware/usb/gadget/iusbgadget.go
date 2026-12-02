@@ -49,9 +49,9 @@ func (p *UsbGadgetProxy) AsBinder() binder.IBinder {
 
 var _ IUsbGadget = (*UsbGadgetProxy)(nil)
 
-// SetCurrentUsbFunctions calls setCurrentUsbFunctions on the remote Binder endpoint.
+// SetCurrentUsbFunctions invokes setCurrentUsbFunctions on the Binder endpoint without a service reply.
 //
-// Example: call SetCurrentUsbFunctions on the IUsbGadget service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbGadgetProxy) SetCurrentUsbFunctions(
 	ctx context.Context,
 	functions int64,
@@ -129,9 +129,9 @@ func (p *UsbGadgetProxy) SetCurrentUsbFunctions(
 	return _err
 }
 
-// GetCurrentUsbFunctions calls getCurrentUsbFunctions on the remote Binder endpoint.
+// GetCurrentUsbFunctions invokes getCurrentUsbFunctions on the Binder endpoint without a service reply.
 //
-// Example: call GetCurrentUsbFunctions on the IUsbGadget service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbGadgetProxy) GetCurrentUsbFunctions(
 	ctx context.Context,
 	callback IUsbGadgetCallback,
@@ -201,9 +201,9 @@ func (p *UsbGadgetProxy) GetCurrentUsbFunctions(
 	return _err
 }
 
-// GetUsbSpeed calls getUsbSpeed on the remote Binder endpoint.
+// GetUsbSpeed invokes getUsbSpeed on the Binder endpoint without a service reply.
 //
-// Example: call GetUsbSpeed on the IUsbGadget service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbGadgetProxy) GetUsbSpeed(
 	ctx context.Context,
 	callback IUsbGadgetCallback,
@@ -273,9 +273,9 @@ func (p *UsbGadgetProxy) GetUsbSpeed(
 	return _err
 }
 
-// Reset calls reset on the remote Binder endpoint.
+// Reset invokes reset on the Binder endpoint without a service reply.
 //
-// Example: call Reset on the IUsbGadget service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbGadgetProxy) Reset(
 	ctx context.Context,
 	callback IUsbGadgetCallback,

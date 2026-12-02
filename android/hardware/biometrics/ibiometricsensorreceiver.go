@@ -49,9 +49,9 @@ func (p *BiometricSensorReceiverProxy) AsBinder() binder.IBinder {
 
 var _ IBiometricSensorReceiver = (*BiometricSensorReceiverProxy)(nil)
 
-// OnAuthenticationSucceeded calls onAuthenticationSucceeded on the remote Binder endpoint.
+// OnAuthenticationSucceeded invokes onAuthenticationSucceeded on the Binder endpoint without a service reply.
 //
-// Example: call OnAuthenticationSucceeded on the IBiometricSensorReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricSensorReceiverProxy) OnAuthenticationSucceeded(
 	ctx context.Context,
 	sensorId int32,
@@ -117,9 +117,9 @@ func (p *BiometricSensorReceiverProxy) OnAuthenticationSucceeded(
 	return _err
 }
 
-// OnAuthenticationFailed calls onAuthenticationFailed on the remote Binder endpoint.
+// OnAuthenticationFailed invokes onAuthenticationFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnAuthenticationFailed on the IBiometricSensorReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricSensorReceiverProxy) OnAuthenticationFailed(
 	ctx context.Context,
 	sensorId int32,
@@ -181,9 +181,9 @@ func (p *BiometricSensorReceiverProxy) OnAuthenticationFailed(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IBiometricSensorReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricSensorReceiverProxy) OnError(
 	ctx context.Context,
 	sensorId int32,
@@ -257,9 +257,9 @@ func (p *BiometricSensorReceiverProxy) OnError(
 	return _err
 }
 
-// OnAcquired calls onAcquired on the remote Binder endpoint.
+// OnAcquired invokes onAcquired on the Binder endpoint without a service reply.
 //
-// Example: call OnAcquired on the IBiometricSensorReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricSensorReceiverProxy) OnAcquired(
 	ctx context.Context,
 	sensorId int32,

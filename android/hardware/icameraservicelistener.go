@@ -70,9 +70,9 @@ func (p *CameraServiceListenerProxy) AsBinder() binder.IBinder {
 
 var _ ICameraServiceListener = (*CameraServiceListenerProxy)(nil)
 
-// OnStatusChanged calls onStatusChanged on the remote Binder endpoint.
+// OnStatusChanged invokes onStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStatusChanged on the ICameraServiceListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CameraServiceListenerProxy) OnStatusChanged(
 	ctx context.Context,
 	status int32,
@@ -138,9 +138,9 @@ func (p *CameraServiceListenerProxy) OnStatusChanged(
 	return _err
 }
 
-// OnPhysicalCameraStatusChanged calls onPhysicalCameraStatusChanged on the remote Binder endpoint.
+// OnPhysicalCameraStatusChanged invokes onPhysicalCameraStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnPhysicalCameraStatusChanged on the ICameraServiceListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CameraServiceListenerProxy) OnPhysicalCameraStatusChanged(
 	ctx context.Context,
 	status int32,
@@ -210,9 +210,9 @@ func (p *CameraServiceListenerProxy) OnPhysicalCameraStatusChanged(
 	return _err
 }
 
-// OnTorchStatusChanged calls onTorchStatusChanged on the remote Binder endpoint.
+// OnTorchStatusChanged invokes onTorchStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTorchStatusChanged on the ICameraServiceListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CameraServiceListenerProxy) OnTorchStatusChanged(
 	ctx context.Context,
 	status int32,
@@ -278,9 +278,9 @@ func (p *CameraServiceListenerProxy) OnTorchStatusChanged(
 	return _err
 }
 
-// OnTorchStrengthLevelChanged calls onTorchStrengthLevelChanged on the remote Binder endpoint.
+// OnTorchStrengthLevelChanged invokes onTorchStrengthLevelChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTorchStrengthLevelChanged on the ICameraServiceListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CameraServiceListenerProxy) OnTorchStrengthLevelChanged(
 	ctx context.Context,
 	cameraId string,
@@ -346,9 +346,9 @@ func (p *CameraServiceListenerProxy) OnTorchStrengthLevelChanged(
 	return _err
 }
 
-// OnCameraAccessPrioritiesChanged calls onCameraAccessPrioritiesChanged on the remote Binder endpoint.
+// OnCameraAccessPrioritiesChanged invokes onCameraAccessPrioritiesChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCameraAccessPrioritiesChanged on the ICameraServiceListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CameraServiceListenerProxy) OnCameraAccessPrioritiesChanged(
 	ctx context.Context,
 ) (_err error) {
@@ -406,9 +406,9 @@ func (p *CameraServiceListenerProxy) OnCameraAccessPrioritiesChanged(
 	return _err
 }
 
-// OnCameraOpened calls onCameraOpened on the remote Binder endpoint.
+// OnCameraOpened invokes onCameraOpened on the Binder endpoint without a service reply.
 //
-// Example: call OnCameraOpened on the ICameraServiceListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CameraServiceListenerProxy) OnCameraOpened(
 	ctx context.Context,
 	cameraId string,
@@ -474,9 +474,9 @@ func (p *CameraServiceListenerProxy) OnCameraOpened(
 	return _err
 }
 
-// OnCameraClosed calls onCameraClosed on the remote Binder endpoint.
+// OnCameraClosed invokes onCameraClosed on the Binder endpoint without a service reply.
 //
-// Example: call OnCameraClosed on the ICameraServiceListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CameraServiceListenerProxy) OnCameraClosed(
 	ctx context.Context,
 	cameraId string,

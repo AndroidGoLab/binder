@@ -43,9 +43,9 @@ func (p *HdmiVendorCommandListenerProxy) AsBinder() binder.IBinder {
 
 var _ IHdmiVendorCommandListener = (*HdmiVendorCommandListenerProxy)(nil)
 
-// OnReceived calls onReceived on the remote Binder endpoint.
+// OnReceived invokes onReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnReceived on the IHdmiVendorCommandListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HdmiVendorCommandListenerProxy) OnReceived(
 	ctx context.Context,
 	logicalAddress int32,
@@ -119,9 +119,9 @@ func (p *HdmiVendorCommandListenerProxy) OnReceived(
 	return _err
 }
 
-// OnControlStateChanged calls onControlStateChanged on the remote Binder endpoint.
+// OnControlStateChanged invokes onControlStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnControlStateChanged on the IHdmiVendorCommandListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HdmiVendorCommandListenerProxy) OnControlStateChanged(
 	ctx context.Context,
 	enabled bool,

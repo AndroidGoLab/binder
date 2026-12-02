@@ -58,9 +58,9 @@ func (p *StorageEventListenerProxy) AsBinder() binder.IBinder {
 
 var _ IStorageEventListener = (*StorageEventListenerProxy)(nil)
 
-// OnUsbMassStorageConnectionChanged calls onUsbMassStorageConnectionChanged on the remote Binder endpoint.
+// OnUsbMassStorageConnectionChanged invokes onUsbMassStorageConnectionChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnUsbMassStorageConnectionChanged on the IStorageEventListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StorageEventListenerProxy) OnUsbMassStorageConnectionChanged(
 	ctx context.Context,
 	connected bool,
@@ -122,9 +122,9 @@ func (p *StorageEventListenerProxy) OnUsbMassStorageConnectionChanged(
 	return _err
 }
 
-// OnStorageStateChanged calls onStorageStateChanged on the remote Binder endpoint.
+// OnStorageStateChanged invokes onStorageStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStorageStateChanged on the IStorageEventListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StorageEventListenerProxy) OnStorageStateChanged(
 	ctx context.Context,
 	path string,
@@ -194,9 +194,9 @@ func (p *StorageEventListenerProxy) OnStorageStateChanged(
 	return _err
 }
 
-// OnVolumeStateChanged calls onVolumeStateChanged on the remote Binder endpoint.
+// OnVolumeStateChanged invokes onVolumeStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnVolumeStateChanged on the IStorageEventListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StorageEventListenerProxy) OnVolumeStateChanged(
 	ctx context.Context,
 	vol VolumeInfo,
@@ -272,9 +272,9 @@ func (p *StorageEventListenerProxy) OnVolumeStateChanged(
 	return _err
 }
 
-// OnVolumeRecordChanged calls onVolumeRecordChanged on the remote Binder endpoint.
+// OnVolumeRecordChanged invokes onVolumeRecordChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnVolumeRecordChanged on the IStorageEventListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StorageEventListenerProxy) OnVolumeRecordChanged(
 	ctx context.Context,
 	rec VolumeRecord,
@@ -342,9 +342,9 @@ func (p *StorageEventListenerProxy) OnVolumeRecordChanged(
 	return _err
 }
 
-// OnVolumeForgotten calls onVolumeForgotten on the remote Binder endpoint.
+// OnVolumeForgotten invokes onVolumeForgotten on the Binder endpoint without a service reply.
 //
-// Example: call OnVolumeForgotten on the IStorageEventListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StorageEventListenerProxy) OnVolumeForgotten(
 	ctx context.Context,
 	fsUuid string,
@@ -406,9 +406,9 @@ func (p *StorageEventListenerProxy) OnVolumeForgotten(
 	return _err
 }
 
-// OnDiskScanned calls onDiskScanned on the remote Binder endpoint.
+// OnDiskScanned invokes onDiskScanned on the Binder endpoint without a service reply.
 //
-// Example: call OnDiskScanned on the IStorageEventListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StorageEventListenerProxy) OnDiskScanned(
 	ctx context.Context,
 	disk DiskInfo,
@@ -480,9 +480,9 @@ func (p *StorageEventListenerProxy) OnDiskScanned(
 	return _err
 }
 
-// OnDiskDestroyed calls onDiskDestroyed on the remote Binder endpoint.
+// OnDiskDestroyed invokes onDiskDestroyed on the Binder endpoint without a service reply.
 //
-// Example: call OnDiskDestroyed on the IStorageEventListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StorageEventListenerProxy) OnDiskDestroyed(
 	ctx context.Context,
 	disk DiskInfo,

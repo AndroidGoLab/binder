@@ -41,9 +41,9 @@ func (p *IntentReceiverProxy) AsBinder() binder.IBinder {
 
 var _ IIntentReceiver = (*IntentReceiverProxy)(nil)
 
-// PerformReceive calls performReceive on the remote Binder endpoint.
+// PerformReceive invokes performReceive on the Binder endpoint without a service reply.
 //
-// Example: call PerformReceive on the IIntentReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *IntentReceiverProxy) PerformReceive(
 	ctx context.Context,
 	intent Intent,

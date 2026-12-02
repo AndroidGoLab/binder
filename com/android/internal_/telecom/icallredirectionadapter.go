@@ -48,9 +48,9 @@ func (p *CallRedirectionAdapterProxy) AsBinder() binder.IBinder {
 
 var _ ICallRedirectionAdapter = (*CallRedirectionAdapterProxy)(nil)
 
-// CancelCall calls cancelCall on the remote Binder endpoint.
+// CancelCall invokes cancelCall on the Binder endpoint without a service reply.
 //
-// Example: call CancelCall on the ICallRedirectionAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallRedirectionAdapterProxy) CancelCall(
 	ctx context.Context,
 ) (_err error) {
@@ -108,9 +108,9 @@ func (p *CallRedirectionAdapterProxy) CancelCall(
 	return _err
 }
 
-// PlaceCallUnmodified calls placeCallUnmodified on the remote Binder endpoint.
+// PlaceCallUnmodified invokes placeCallUnmodified on the Binder endpoint without a service reply.
 //
-// Example: call PlaceCallUnmodified on the ICallRedirectionAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallRedirectionAdapterProxy) PlaceCallUnmodified(
 	ctx context.Context,
 ) (_err error) {
@@ -168,9 +168,9 @@ func (p *CallRedirectionAdapterProxy) PlaceCallUnmodified(
 	return _err
 }
 
-// RedirectCall calls redirectCall on the remote Binder endpoint.
+// RedirectCall invokes redirectCall on the Binder endpoint without a service reply.
 //
-// Example: call RedirectCall on the ICallRedirectionAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallRedirectionAdapterProxy) RedirectCall(
 	ctx context.Context,
 	handle net.Uri,

@@ -44,9 +44,9 @@ func (p *CallForwardingInfoCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ICallForwardingInfoCallback = (*CallForwardingInfoCallbackProxy)(nil)
 
-// OnCallForwardingInfoAvailable calls onCallForwardingInfoAvailable on the remote Binder endpoint.
+// OnCallForwardingInfoAvailable invokes onCallForwardingInfoAvailable on the Binder endpoint without a service reply.
 //
-// Example: call OnCallForwardingInfoAvailable on the ICallForwardingInfoCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallForwardingInfoCallbackProxy) OnCallForwardingInfoAvailable(
 	ctx context.Context,
 	info androidTelephony.CallForwardingInfo,
@@ -114,9 +114,9 @@ func (p *CallForwardingInfoCallbackProxy) OnCallForwardingInfoAvailable(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the ICallForwardingInfoCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallForwardingInfoCallbackProxy) OnError(
 	ctx context.Context,
 	error_ int32,

@@ -152,9 +152,9 @@ func (p *MediaRouterServiceProxy) AsBinder() binder.IBinder {
 
 var _ IMediaRouterService = (*MediaRouterServiceProxy)(nil)
 
-// RegisterClientAsUser calls registerClientAsUser on the remote Binder endpoint.
+// RegisterClientAsUser invokes registerClientAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterClientAsUser on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) RegisterClientAsUser(
 	ctx context.Context,
 	client IMediaRouterClient,
@@ -247,9 +247,9 @@ func (p *MediaRouterServiceProxy) RegisterClientAsUser(
 	return nil
 }
 
-// UnregisterClient calls unregisterClient on the remote Binder endpoint.
+// UnregisterClient invokes unregisterClient on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterClient on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) UnregisterClient(
 	ctx context.Context,
 	client IMediaRouterClient,
@@ -334,9 +334,9 @@ func (p *MediaRouterServiceProxy) UnregisterClient(
 	return nil
 }
 
-// RegisterClientGroupId calls registerClientGroupId on the remote Binder endpoint.
+// RegisterClientGroupId invokes registerClientGroupId on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterClientGroupId on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) RegisterClientGroupId(
 	ctx context.Context,
 	client IMediaRouterClient,
@@ -425,9 +425,9 @@ func (p *MediaRouterServiceProxy) RegisterClientGroupId(
 	return nil
 }
 
-// GetState calls getState on the remote Binder endpoint.
+// GetState invokes getState on the Binder endpoint and processes its reply.
 //
-// Example: call GetState on the IMediaRouterService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaRouterServiceProxy) GetState(
 	ctx context.Context,
 	client IMediaRouterClient,
@@ -522,9 +522,9 @@ func (p *MediaRouterServiceProxy) GetState(
 	return _result, nil
 }
 
-// IsPlaybackActive calls isPlaybackActive on the remote Binder endpoint.
+// IsPlaybackActive invokes isPlaybackActive on the Binder endpoint and processes its reply.
 //
-// Example: call IsPlaybackActive on the IMediaRouterService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaRouterServiceProxy) IsPlaybackActive(
 	ctx context.Context,
 	client IMediaRouterClient,
@@ -614,9 +614,9 @@ func (p *MediaRouterServiceProxy) IsPlaybackActive(
 	return _result, nil
 }
 
-// SetBluetoothA2dpOn calls setBluetoothA2dpOn on the remote Binder endpoint.
+// SetBluetoothA2dpOn invokes setBluetoothA2dpOn on the Binder endpoint and processes its reply.
 //
-// Example: call SetBluetoothA2dpOn on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) SetBluetoothA2dpOn(
 	ctx context.Context,
 	client IMediaRouterClient,
@@ -705,9 +705,9 @@ func (p *MediaRouterServiceProxy) SetBluetoothA2dpOn(
 	return nil
 }
 
-// SetDiscoveryRequest calls setDiscoveryRequest on the remote Binder endpoint.
+// SetDiscoveryRequest invokes setDiscoveryRequest on the Binder endpoint and processes its reply.
 //
-// Example: call SetDiscoveryRequest on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) SetDiscoveryRequest(
 	ctx context.Context,
 	client IMediaRouterClient,
@@ -800,9 +800,9 @@ func (p *MediaRouterServiceProxy) SetDiscoveryRequest(
 	return nil
 }
 
-// SetSelectedRoute calls setSelectedRoute on the remote Binder endpoint.
+// SetSelectedRoute invokes setSelectedRoute on the Binder endpoint and processes its reply.
 //
-// Example: call SetSelectedRoute on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) SetSelectedRoute(
 	ctx context.Context,
 	client IMediaRouterClient,
@@ -895,9 +895,9 @@ func (p *MediaRouterServiceProxy) SetSelectedRoute(
 	return nil
 }
 
-// RequestSetVolume calls requestSetVolume on the remote Binder endpoint.
+// RequestSetVolume invokes requestSetVolume on the Binder endpoint and processes its reply.
 //
-// Example: call RequestSetVolume on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) RequestSetVolume(
 	ctx context.Context,
 	client IMediaRouterClient,
@@ -990,9 +990,9 @@ func (p *MediaRouterServiceProxy) RequestSetVolume(
 	return nil
 }
 
-// RequestUpdateVolume calls requestUpdateVolume on the remote Binder endpoint.
+// RequestUpdateVolume invokes requestUpdateVolume on the Binder endpoint and processes its reply.
 //
-// Example: call RequestUpdateVolume on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) RequestUpdateVolume(
 	ctx context.Context,
 	client IMediaRouterClient,
@@ -1085,9 +1085,9 @@ func (p *MediaRouterServiceProxy) RequestUpdateVolume(
 	return nil
 }
 
-// GetSystemRoutes calls getSystemRoutes on the remote Binder endpoint.
+// GetSystemRoutes invokes getSystemRoutes on the Binder endpoint and processes its reply.
 //
-// Example: call GetSystemRoutes on the IMediaRouterService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaRouterServiceProxy) GetSystemRoutes(
 	ctx context.Context,
 ) (_result []MediaRoute2Info, _err error) {
@@ -1187,9 +1187,9 @@ func (p *MediaRouterServiceProxy) GetSystemRoutes(
 	return _result, nil
 }
 
-// GetSystemSessionInfo calls getSystemSessionInfo on the remote Binder endpoint.
+// GetSystemSessionInfo invokes getSystemSessionInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetSystemSessionInfo on the IMediaRouterService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaRouterServiceProxy) GetSystemSessionInfo(
 	ctx context.Context,
 ) (_result RoutingSessionInfo, _err error) {
@@ -1268,9 +1268,9 @@ func (p *MediaRouterServiceProxy) GetSystemSessionInfo(
 	return _result, nil
 }
 
-// RegisterRouter2 calls registerRouter2 on the remote Binder endpoint.
+// RegisterRouter2 invokes registerRouter2 on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterRouter2 on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) RegisterRouter2(
 	ctx context.Context,
 	router IMediaRouter2,
@@ -1359,9 +1359,9 @@ func (p *MediaRouterServiceProxy) RegisterRouter2(
 	return nil
 }
 
-// UnregisterRouter2 calls unregisterRouter2 on the remote Binder endpoint.
+// UnregisterRouter2 invokes unregisterRouter2 on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterRouter2 on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) UnregisterRouter2(
 	ctx context.Context,
 	router IMediaRouter2,
@@ -1446,9 +1446,9 @@ func (p *MediaRouterServiceProxy) UnregisterRouter2(
 	return nil
 }
 
-// UpdateScanningStateWithRouter2 calls updateScanningStateWithRouter2 on the remote Binder endpoint.
+// UpdateScanningStateWithRouter2 invokes updateScanningStateWithRouter2 on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateScanningStateWithRouter2 on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) UpdateScanningStateWithRouter2(
 	ctx context.Context,
 	router IMediaRouter2,
@@ -1537,9 +1537,9 @@ func (p *MediaRouterServiceProxy) UpdateScanningStateWithRouter2(
 	return nil
 }
 
-// SetDiscoveryRequestWithRouter2 calls setDiscoveryRequestWithRouter2 on the remote Binder endpoint.
+// SetDiscoveryRequestWithRouter2 invokes setDiscoveryRequestWithRouter2 on the Binder endpoint and processes its reply.
 //
-// Example: call SetDiscoveryRequestWithRouter2 on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) SetDiscoveryRequestWithRouter2(
 	ctx context.Context,
 	router IMediaRouter2,
@@ -1634,9 +1634,9 @@ func (p *MediaRouterServiceProxy) SetDiscoveryRequestWithRouter2(
 	return nil
 }
 
-// SetRouteListingPreference calls setRouteListingPreference on the remote Binder endpoint.
+// SetRouteListingPreference invokes setRouteListingPreference on the Binder endpoint and processes its reply.
 //
-// Example: call SetRouteListingPreference on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) SetRouteListingPreference(
 	ctx context.Context,
 	router IMediaRouter2,
@@ -1739,9 +1739,9 @@ func (p *MediaRouterServiceProxy) SetRouteListingPreference(
 	return nil
 }
 
-// SetRouteVolumeWithRouter2 calls setRouteVolumeWithRouter2 on the remote Binder endpoint.
+// SetRouteVolumeWithRouter2 invokes setRouteVolumeWithRouter2 on the Binder endpoint and processes its reply.
 //
-// Example: call SetRouteVolumeWithRouter2 on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) SetRouteVolumeWithRouter2(
 	ctx context.Context,
 	router IMediaRouter2,
@@ -1840,9 +1840,9 @@ func (p *MediaRouterServiceProxy) SetRouteVolumeWithRouter2(
 	return nil
 }
 
-// RequestCreateSessionWithRouter2 calls requestCreateSessionWithRouter2 on the remote Binder endpoint.
+// RequestCreateSessionWithRouter2 invokes requestCreateSessionWithRouter2 on the Binder endpoint and processes its reply.
 //
-// Example: call RequestCreateSessionWithRouter2 on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) RequestCreateSessionWithRouter2(
 	ctx context.Context,
 	router IMediaRouter2,
@@ -1987,9 +1987,9 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithRouter2(
 	return nil
 }
 
-// SelectRouteWithRouter2 calls selectRouteWithRouter2 on the remote Binder endpoint.
+// SelectRouteWithRouter2 invokes selectRouteWithRouter2 on the Binder endpoint and processes its reply.
 //
-// Example: call SelectRouteWithRouter2 on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) SelectRouteWithRouter2(
 	ctx context.Context,
 	router IMediaRouter2,
@@ -2088,9 +2088,9 @@ func (p *MediaRouterServiceProxy) SelectRouteWithRouter2(
 	return nil
 }
 
-// DeselectRouteWithRouter2 calls deselectRouteWithRouter2 on the remote Binder endpoint.
+// DeselectRouteWithRouter2 invokes deselectRouteWithRouter2 on the Binder endpoint and processes its reply.
 //
-// Example: call DeselectRouteWithRouter2 on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) DeselectRouteWithRouter2(
 	ctx context.Context,
 	router IMediaRouter2,
@@ -2189,9 +2189,9 @@ func (p *MediaRouterServiceProxy) DeselectRouteWithRouter2(
 	return nil
 }
 
-// TransferToRouteWithRouter2 calls transferToRouteWithRouter2 on the remote Binder endpoint.
+// TransferToRouteWithRouter2 invokes transferToRouteWithRouter2 on the Binder endpoint and processes its reply.
 //
-// Example: call TransferToRouteWithRouter2 on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) TransferToRouteWithRouter2(
 	ctx context.Context,
 	router IMediaRouter2,
@@ -2290,9 +2290,9 @@ func (p *MediaRouterServiceProxy) TransferToRouteWithRouter2(
 	return nil
 }
 
-// SetSessionVolumeWithRouter2 calls setSessionVolumeWithRouter2 on the remote Binder endpoint.
+// SetSessionVolumeWithRouter2 invokes setSessionVolumeWithRouter2 on the Binder endpoint and processes its reply.
 //
-// Example: call SetSessionVolumeWithRouter2 on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) SetSessionVolumeWithRouter2(
 	ctx context.Context,
 	router IMediaRouter2,
@@ -2385,9 +2385,9 @@ func (p *MediaRouterServiceProxy) SetSessionVolumeWithRouter2(
 	return nil
 }
 
-// ReleaseSessionWithRouter2 calls releaseSessionWithRouter2 on the remote Binder endpoint.
+// ReleaseSessionWithRouter2 invokes releaseSessionWithRouter2 on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseSessionWithRouter2 on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) ReleaseSessionWithRouter2(
 	ctx context.Context,
 	router IMediaRouter2,
@@ -2476,9 +2476,9 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithRouter2(
 	return nil
 }
 
-// GetRemoteSessions calls getRemoteSessions on the remote Binder endpoint.
+// GetRemoteSessions invokes getRemoteSessions on the Binder endpoint and processes its reply.
 //
-// Example: call GetRemoteSessions on the IMediaRouterService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaRouterServiceProxy) GetRemoteSessions(
 	ctx context.Context,
 	manager IMediaRouter2Manager,
@@ -2586,9 +2586,9 @@ func (p *MediaRouterServiceProxy) GetRemoteSessions(
 	return _result, nil
 }
 
-// GetSystemSessionInfoForPackage calls getSystemSessionInfoForPackage on the remote Binder endpoint.
+// GetSystemSessionInfoForPackage invokes getSystemSessionInfoForPackage on the Binder endpoint and processes its reply.
 //
-// Example: call GetSystemSessionInfoForPackage on the IMediaRouterService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaRouterServiceProxy) GetSystemSessionInfoForPackage(
 	ctx context.Context,
 	packageName string,
@@ -2671,9 +2671,9 @@ func (p *MediaRouterServiceProxy) GetSystemSessionInfoForPackage(
 	return _result, nil
 }
 
-// RegisterManager calls registerManager on the remote Binder endpoint.
+// RegisterManager invokes registerManager on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterManager on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) RegisterManager(
 	ctx context.Context,
 	manager IMediaRouter2Manager,
@@ -2762,9 +2762,9 @@ func (p *MediaRouterServiceProxy) RegisterManager(
 	return nil
 }
 
-// RegisterProxyRouter calls registerProxyRouter on the remote Binder endpoint.
+// RegisterProxyRouter invokes registerProxyRouter on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterProxyRouter on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) RegisterProxyRouter(
 	ctx context.Context,
 	manager IMediaRouter2Manager,
@@ -2867,9 +2867,9 @@ func (p *MediaRouterServiceProxy) RegisterProxyRouter(
 	return nil
 }
 
-// UnregisterManager calls unregisterManager on the remote Binder endpoint.
+// UnregisterManager invokes unregisterManager on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterManager on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) UnregisterManager(
 	ctx context.Context,
 	manager IMediaRouter2Manager,
@@ -2954,9 +2954,9 @@ func (p *MediaRouterServiceProxy) UnregisterManager(
 	return nil
 }
 
-// SetRouteVolumeWithManager calls setRouteVolumeWithManager on the remote Binder endpoint.
+// SetRouteVolumeWithManager invokes setRouteVolumeWithManager on the Binder endpoint and processes its reply.
 //
-// Example: call SetRouteVolumeWithManager on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) SetRouteVolumeWithManager(
 	ctx context.Context,
 	manager IMediaRouter2Manager,
@@ -3059,9 +3059,9 @@ func (p *MediaRouterServiceProxy) SetRouteVolumeWithManager(
 	return nil
 }
 
-// UpdateScanningState calls updateScanningState on the remote Binder endpoint.
+// UpdateScanningState invokes updateScanningState on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateScanningState on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) UpdateScanningState(
 	ctx context.Context,
 	manager IMediaRouter2Manager,
@@ -3150,9 +3150,9 @@ func (p *MediaRouterServiceProxy) UpdateScanningState(
 	return nil
 }
 
-// RequestCreateSessionWithManager calls requestCreateSessionWithManager on the remote Binder endpoint.
+// RequestCreateSessionWithManager invokes requestCreateSessionWithManager on the Binder endpoint and processes its reply.
 //
-// Example: call RequestCreateSessionWithManager on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) RequestCreateSessionWithManager(
 	ctx context.Context,
 	manager IMediaRouter2Manager,
@@ -3283,9 +3283,9 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithManager(
 	return nil
 }
 
-// SelectRouteWithManager calls selectRouteWithManager on the remote Binder endpoint.
+// SelectRouteWithManager invokes selectRouteWithManager on the Binder endpoint and processes its reply.
 //
-// Example: call SelectRouteWithManager on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) SelectRouteWithManager(
 	ctx context.Context,
 	manager IMediaRouter2Manager,
@@ -3388,9 +3388,9 @@ func (p *MediaRouterServiceProxy) SelectRouteWithManager(
 	return nil
 }
 
-// DeselectRouteWithManager calls deselectRouteWithManager on the remote Binder endpoint.
+// DeselectRouteWithManager invokes deselectRouteWithManager on the Binder endpoint and processes its reply.
 //
-// Example: call DeselectRouteWithManager on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) DeselectRouteWithManager(
 	ctx context.Context,
 	manager IMediaRouter2Manager,
@@ -3493,9 +3493,9 @@ func (p *MediaRouterServiceProxy) DeselectRouteWithManager(
 	return nil
 }
 
-// TransferToRouteWithManager calls transferToRouteWithManager on the remote Binder endpoint.
+// TransferToRouteWithManager invokes transferToRouteWithManager on the Binder endpoint and processes its reply.
 //
-// Example: call TransferToRouteWithManager on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) TransferToRouteWithManager(
 	ctx context.Context,
 	manager IMediaRouter2Manager,
@@ -3612,9 +3612,9 @@ func (p *MediaRouterServiceProxy) TransferToRouteWithManager(
 	return nil
 }
 
-// SetSessionVolumeWithManager calls setSessionVolumeWithManager on the remote Binder endpoint.
+// SetSessionVolumeWithManager invokes setSessionVolumeWithManager on the Binder endpoint and processes its reply.
 //
-// Example: call SetSessionVolumeWithManager on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) SetSessionVolumeWithManager(
 	ctx context.Context,
 	manager IMediaRouter2Manager,
@@ -3711,9 +3711,9 @@ func (p *MediaRouterServiceProxy) SetSessionVolumeWithManager(
 	return nil
 }
 
-// ReleaseSessionWithManager calls releaseSessionWithManager on the remote Binder endpoint.
+// ReleaseSessionWithManager invokes releaseSessionWithManager on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseSessionWithManager on the IMediaRouterService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *MediaRouterServiceProxy) ReleaseSessionWithManager(
 	ctx context.Context,
 	manager IMediaRouter2Manager,
@@ -3806,9 +3806,9 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithManager(
 	return nil
 }
 
-// ShowMediaOutputSwitcher calls showMediaOutputSwitcher on the remote Binder endpoint.
+// ShowMediaOutputSwitcher invokes showMediaOutputSwitcher on the Binder endpoint and processes its reply.
 //
-// Example: call ShowMediaOutputSwitcher on the IMediaRouterService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *MediaRouterServiceProxy) ShowMediaOutputSwitcher(
 	ctx context.Context,
 	packageName string,

@@ -43,9 +43,9 @@ func (p *SplitScreenListenerProxy) AsBinder() binder.IBinder {
 
 var _ ISplitScreenListener = (*SplitScreenListenerProxy)(nil)
 
-// OnStagePositionChanged calls onStagePositionChanged on the remote Binder endpoint.
+// OnStagePositionChanged invokes onStagePositionChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStagePositionChanged on the ISplitScreenListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SplitScreenListenerProxy) OnStagePositionChanged(
 	ctx context.Context,
 	stage int32,
@@ -111,9 +111,9 @@ func (p *SplitScreenListenerProxy) OnStagePositionChanged(
 	return _err
 }
 
-// OnTaskStageChanged calls onTaskStageChanged on the remote Binder endpoint.
+// OnTaskStageChanged invokes onTaskStageChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTaskStageChanged on the ISplitScreenListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SplitScreenListenerProxy) OnTaskStageChanged(
 	ctx context.Context,
 	taskId int32,

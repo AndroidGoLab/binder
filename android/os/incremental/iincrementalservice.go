@@ -135,9 +135,9 @@ func (p *IncrementalServiceProxy) AsBinder() binder.IBinder {
 
 var _ IIncrementalService = (*IncrementalServiceProxy)(nil)
 
-// OpenStorage calls openStorage on the remote Binder endpoint.
+// OpenStorage invokes openStorage on the Binder endpoint and processes its reply.
 //
-// Example: call OpenStorage on the IIncrementalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceProxy) OpenStorage(
 	ctx context.Context,
 	path string,
@@ -215,9 +215,9 @@ func (p *IncrementalServiceProxy) OpenStorage(
 	return _result, nil
 }
 
-// CreateStorage calls createStorage on the remote Binder endpoint.
+// CreateStorage invokes createStorage on the Binder endpoint and processes its reply.
 //
-// Example: call CreateStorage on the IIncrementalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceProxy) CreateStorage(
 	ctx context.Context,
 	path string,
@@ -309,9 +309,9 @@ func (p *IncrementalServiceProxy) CreateStorage(
 	return _result, nil
 }
 
-// CreateLinkedStorage calls createLinkedStorage on the remote Binder endpoint.
+// CreateLinkedStorage invokes createLinkedStorage on the Binder endpoint and processes its reply.
 //
-// Example: call CreateLinkedStorage on the IIncrementalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceProxy) CreateLinkedStorage(
 	ctx context.Context,
 	path string,
@@ -397,9 +397,9 @@ func (p *IncrementalServiceProxy) CreateLinkedStorage(
 	return _result, nil
 }
 
-// StartLoading calls startLoading on the remote Binder endpoint.
+// StartLoading invokes startLoading on the Binder endpoint and processes its reply.
 //
-// Example: call StartLoading on the IIncrementalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceProxy) StartLoading(
 	ctx context.Context,
 	storageId int32,
@@ -545,9 +545,9 @@ func (p *IncrementalServiceProxy) StartLoading(
 	return _result, nil
 }
 
-// OnInstallationComplete calls onInstallationComplete on the remote Binder endpoint.
+// OnInstallationComplete invokes onInstallationComplete on the Binder endpoint and processes its reply.
 //
-// Example: call OnInstallationComplete on the IIncrementalService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IncrementalServiceProxy) OnInstallationComplete(
 	ctx context.Context,
 	storageId int32,
@@ -620,9 +620,9 @@ func (p *IncrementalServiceProxy) OnInstallationComplete(
 	return nil
 }
 
-// MakeBindMount calls makeBindMount on the remote Binder endpoint.
+// MakeBindMount invokes makeBindMount on the Binder endpoint and processes its reply.
 //
-// Example: call MakeBindMount on the IIncrementalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceProxy) MakeBindMount(
 	ctx context.Context,
 	storageId int32,
@@ -712,9 +712,9 @@ func (p *IncrementalServiceProxy) MakeBindMount(
 	return _result, nil
 }
 
-// DeleteBindMount calls deleteBindMount on the remote Binder endpoint.
+// DeleteBindMount invokes deleteBindMount on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteBindMount on the IIncrementalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceProxy) DeleteBindMount(
 	ctx context.Context,
 	storageId int32,
@@ -796,9 +796,9 @@ func (p *IncrementalServiceProxy) DeleteBindMount(
 	return _result, nil
 }
 
-// MakeDirectory calls makeDirectory on the remote Binder endpoint.
+// MakeDirectory invokes makeDirectory on the Binder endpoint and processes its reply.
 //
-// Example: call MakeDirectory on the IIncrementalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceProxy) MakeDirectory(
 	ctx context.Context,
 	storageId int32,
@@ -880,9 +880,9 @@ func (p *IncrementalServiceProxy) MakeDirectory(
 	return _result, nil
 }
 
-// MakeDirectories calls makeDirectories on the remote Binder endpoint.
+// MakeDirectories invokes makeDirectories on the Binder endpoint and processes its reply.
 //
-// Example: call MakeDirectories on the IIncrementalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceProxy) MakeDirectories(
 	ctx context.Context,
 	storageId int32,
@@ -964,9 +964,9 @@ func (p *IncrementalServiceProxy) MakeDirectories(
 	return _result, nil
 }
 
-// MakeFile calls makeFile on the remote Binder endpoint.
+// MakeFile invokes makeFile on the Binder endpoint and processes its reply.
 //
-// Example: call MakeFile on the IIncrementalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceProxy) MakeFile(
 	ctx context.Context,
 	storageId int32,
@@ -1066,9 +1066,9 @@ func (p *IncrementalServiceProxy) MakeFile(
 	return _result, nil
 }
 
-// MakeFileFromRange calls makeFileFromRange on the remote Binder endpoint.
+// MakeFileFromRange invokes makeFileFromRange on the Binder endpoint and processes its reply.
 //
-// Example: call MakeFileFromRange on the IIncrementalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceProxy) MakeFileFromRange(
 	ctx context.Context,
 	storageId int32,
@@ -1162,9 +1162,9 @@ func (p *IncrementalServiceProxy) MakeFileFromRange(
 	return _result, nil
 }
 
-// MakeLink calls makeLink on the remote Binder endpoint.
+// MakeLink invokes makeLink on the Binder endpoint and processes its reply.
 //
-// Example: call MakeLink on the IIncrementalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceProxy) MakeLink(
 	ctx context.Context,
 	sourceStorageId int32,
@@ -1254,9 +1254,9 @@ func (p *IncrementalServiceProxy) MakeLink(
 	return _result, nil
 }
 
-// Unlink calls unlink on the remote Binder endpoint.
+// Unlink invokes unlink on the Binder endpoint and processes its reply.
 //
-// Example: call Unlink on the IIncrementalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceProxy) Unlink(
 	ctx context.Context,
 	storageId int32,
@@ -1338,9 +1338,9 @@ func (p *IncrementalServiceProxy) Unlink(
 	return _result, nil
 }
 
-// IsFileFullyLoaded calls isFileFullyLoaded on the remote Binder endpoint.
+// IsFileFullyLoaded invokes isFileFullyLoaded on the Binder endpoint and processes its reply.
 //
-// Example: call IsFileFullyLoaded on the IIncrementalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceProxy) IsFileFullyLoaded(
 	ctx context.Context,
 	storageId int32,
@@ -1422,9 +1422,9 @@ func (p *IncrementalServiceProxy) IsFileFullyLoaded(
 	return _result, nil
 }
 
-// IsFullyLoaded calls isFullyLoaded on the remote Binder endpoint.
+// IsFullyLoaded invokes isFullyLoaded on the Binder endpoint and processes its reply.
 //
-// Example: call IsFullyLoaded on the IIncrementalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceProxy) IsFullyLoaded(
 	ctx context.Context,
 	storageId int32,
@@ -1502,9 +1502,9 @@ func (p *IncrementalServiceProxy) IsFullyLoaded(
 	return _result, nil
 }
 
-// GetLoadingProgress calls getLoadingProgress on the remote Binder endpoint.
+// GetLoadingProgress invokes getLoadingProgress on the Binder endpoint and processes its reply.
 //
-// Example: call GetLoadingProgress on the IIncrementalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceProxy) GetLoadingProgress(
 	ctx context.Context,
 	storageId int32,
@@ -1582,9 +1582,9 @@ func (p *IncrementalServiceProxy) GetLoadingProgress(
 	return _result, nil
 }
 
-// GetMetadataByPath calls getMetadataByPath on the remote Binder endpoint.
+// GetMetadataByPath invokes getMetadataByPath on the Binder endpoint and processes its reply.
 //
-// Example: call GetMetadataByPath on the IIncrementalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceProxy) GetMetadataByPath(
 	ctx context.Context,
 	storageId int32,
@@ -1666,9 +1666,9 @@ func (p *IncrementalServiceProxy) GetMetadataByPath(
 	return _result, nil
 }
 
-// GetMetadataById calls getMetadataById on the remote Binder endpoint.
+// GetMetadataById invokes getMetadataById on the Binder endpoint and processes its reply.
 //
-// Example: call GetMetadataById on the IIncrementalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceProxy) GetMetadataById(
 	ctx context.Context,
 	storageId int32,
@@ -1750,9 +1750,9 @@ func (p *IncrementalServiceProxy) GetMetadataById(
 	return _result, nil
 }
 
-// DeleteStorage calls deleteStorage on the remote Binder endpoint.
+// DeleteStorage invokes deleteStorage on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteStorage on the IIncrementalService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IncrementalServiceProxy) DeleteStorage(
 	ctx context.Context,
 	storageId int32,
@@ -1825,9 +1825,9 @@ func (p *IncrementalServiceProxy) DeleteStorage(
 	return nil
 }
 
-// DisallowReadLogs calls disallowReadLogs on the remote Binder endpoint.
+// DisallowReadLogs invokes disallowReadLogs on the Binder endpoint and processes its reply.
 //
-// Example: call DisallowReadLogs on the IIncrementalService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IncrementalServiceProxy) DisallowReadLogs(
 	ctx context.Context,
 	storageId int32,
@@ -1900,9 +1900,9 @@ func (p *IncrementalServiceProxy) DisallowReadLogs(
 	return nil
 }
 
-// ConfigureNativeBinaries calls configureNativeBinaries on the remote Binder endpoint.
+// ConfigureNativeBinaries invokes configureNativeBinaries on the Binder endpoint and processes its reply.
 //
-// Example: call ConfigureNativeBinaries on the IIncrementalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceProxy) ConfigureNativeBinaries(
 	ctx context.Context,
 	storageId int32,
@@ -1996,9 +1996,9 @@ func (p *IncrementalServiceProxy) ConfigureNativeBinaries(
 	return _result, nil
 }
 
-// WaitForNativeBinariesExtraction calls waitForNativeBinariesExtraction on the remote Binder endpoint.
+// WaitForNativeBinariesExtraction invokes waitForNativeBinariesExtraction on the Binder endpoint and processes its reply.
 //
-// Example: call WaitForNativeBinariesExtraction on the IIncrementalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceProxy) WaitForNativeBinariesExtraction(
 	ctx context.Context,
 	storageId int32,
@@ -2076,9 +2076,9 @@ func (p *IncrementalServiceProxy) WaitForNativeBinariesExtraction(
 	return _result, nil
 }
 
-// RegisterLoadingProgressListener calls registerLoadingProgressListener on the remote Binder endpoint.
+// RegisterLoadingProgressListener invokes registerLoadingProgressListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterLoadingProgressListener on the IIncrementalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceProxy) RegisterLoadingProgressListener(
 	ctx context.Context,
 	storageId int32,
@@ -2172,9 +2172,9 @@ func (p *IncrementalServiceProxy) RegisterLoadingProgressListener(
 	return _result, nil
 }
 
-// UnregisterLoadingProgressListener calls unregisterLoadingProgressListener on the remote Binder endpoint.
+// UnregisterLoadingProgressListener invokes unregisterLoadingProgressListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterLoadingProgressListener on the IIncrementalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceProxy) UnregisterLoadingProgressListener(
 	ctx context.Context,
 	storageId int32,
@@ -2252,9 +2252,9 @@ func (p *IncrementalServiceProxy) UnregisterLoadingProgressListener(
 	return _result, nil
 }
 
-// GetMetrics calls getMetrics on the remote Binder endpoint.
+// GetMetrics invokes getMetrics on the Binder endpoint and processes its reply.
 //
-// Example: call GetMetrics on the IIncrementalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IncrementalServiceProxy) GetMetrics(
 	ctx context.Context,
 	storageId int32,

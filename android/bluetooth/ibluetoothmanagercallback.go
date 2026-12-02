@@ -49,9 +49,9 @@ func (p *BluetoothManagerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothManagerCallback = (*BluetoothManagerCallbackProxy)(nil)
 
-// OnBluetoothServiceUp calls onBluetoothServiceUp on the remote Binder endpoint.
+// OnBluetoothServiceUp invokes onBluetoothServiceUp on the Binder endpoint without a service reply.
 //
-// Example: call OnBluetoothServiceUp on the IBluetoothManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothManagerCallbackProxy) OnBluetoothServiceUp(
 	ctx context.Context,
 	bluetoothService binder.IBinder,
@@ -117,9 +117,9 @@ func (p *BluetoothManagerCallbackProxy) OnBluetoothServiceUp(
 	return _err
 }
 
-// OnBluetoothServiceDown calls onBluetoothServiceDown on the remote Binder endpoint.
+// OnBluetoothServiceDown invokes onBluetoothServiceDown on the Binder endpoint without a service reply.
 //
-// Example: call OnBluetoothServiceDown on the IBluetoothManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothManagerCallbackProxy) OnBluetoothServiceDown(
 	ctx context.Context,
 ) (_err error) {
@@ -177,9 +177,9 @@ func (p *BluetoothManagerCallbackProxy) OnBluetoothServiceDown(
 	return _err
 }
 
-// OnBluetoothOn calls onBluetoothOn on the remote Binder endpoint.
+// OnBluetoothOn invokes onBluetoothOn on the Binder endpoint without a service reply.
 //
-// Example: call OnBluetoothOn on the IBluetoothManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothManagerCallbackProxy) OnBluetoothOn(
 	ctx context.Context,
 ) (_err error) {
@@ -237,9 +237,9 @@ func (p *BluetoothManagerCallbackProxy) OnBluetoothOn(
 	return _err
 }
 
-// OnBluetoothOff calls onBluetoothOff on the remote Binder endpoint.
+// OnBluetoothOff invokes onBluetoothOff on the Binder endpoint without a service reply.
 //
-// Example: call OnBluetoothOff on the IBluetoothManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothManagerCallbackProxy) OnBluetoothOff(
 	ctx context.Context,
 ) (_err error) {

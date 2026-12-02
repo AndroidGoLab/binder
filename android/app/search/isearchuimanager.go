@@ -55,9 +55,9 @@ func (p *SearchUiManagerProxy) AsBinder() binder.IBinder {
 
 var _ ISearchUiManager = (*SearchUiManagerProxy)(nil)
 
-// CreateSearchSession calls createSearchSession on the remote Binder endpoint.
+// CreateSearchSession invokes createSearchSession on the Binder endpoint and processes its reply.
 //
-// Example: call CreateSearchSession on the ISearchUiManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SearchUiManagerProxy) CreateSearchSession(
 	ctx context.Context,
 	context_ SearchContext,
@@ -162,9 +162,9 @@ func (p *SearchUiManagerProxy) CreateSearchSession(
 	return nil
 }
 
-// Query calls query on the remote Binder endpoint.
+// Query invokes query on the Binder endpoint and processes its reply.
 //
-// Example: call Query on the ISearchUiManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SearchUiManagerProxy) Query(
 	ctx context.Context,
 	sessionId SearchSessionId,
@@ -269,9 +269,9 @@ func (p *SearchUiManagerProxy) Query(
 	return nil
 }
 
-// NotifyEvent calls notifyEvent on the remote Binder endpoint.
+// NotifyEvent invokes notifyEvent on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyEvent on the ISearchUiManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SearchUiManagerProxy) NotifyEvent(
 	ctx context.Context,
 	sessionId SearchSessionId,
@@ -370,9 +370,9 @@ func (p *SearchUiManagerProxy) NotifyEvent(
 	return nil
 }
 
-// RegisterEmptyQueryResultUpdateCallback calls registerEmptyQueryResultUpdateCallback on the remote Binder endpoint.
+// RegisterEmptyQueryResultUpdateCallback invokes registerEmptyQueryResultUpdateCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterEmptyQueryResultUpdateCallback on the ISearchUiManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SearchUiManagerProxy) RegisterEmptyQueryResultUpdateCallback(
 	ctx context.Context,
 	sessionId SearchSessionId,
@@ -467,9 +467,9 @@ func (p *SearchUiManagerProxy) RegisterEmptyQueryResultUpdateCallback(
 	return nil
 }
 
-// UnregisterEmptyQueryResultUpdateCallback calls unregisterEmptyQueryResultUpdateCallback on the remote Binder endpoint.
+// UnregisterEmptyQueryResultUpdateCallback invokes unregisterEmptyQueryResultUpdateCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterEmptyQueryResultUpdateCallback on the ISearchUiManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SearchUiManagerProxy) UnregisterEmptyQueryResultUpdateCallback(
 	ctx context.Context,
 	sessionId SearchSessionId,
@@ -564,9 +564,9 @@ func (p *SearchUiManagerProxy) UnregisterEmptyQueryResultUpdateCallback(
 	return nil
 }
 
-// DestroySearchSession calls destroySearchSession on the remote Binder endpoint.
+// DestroySearchSession invokes destroySearchSession on the Binder endpoint and processes its reply.
 //
-// Example: call DestroySearchSession on the ISearchUiManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SearchUiManagerProxy) DestroySearchSession(
 	ctx context.Context,
 	sessionId SearchSessionId,

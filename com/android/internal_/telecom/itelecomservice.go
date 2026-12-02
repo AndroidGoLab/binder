@@ -264,9 +264,9 @@ func (p *TelecomServiceProxy) AsBinder() binder.IBinder {
 
 var _ ITelecomService = (*TelecomServiceProxy)(nil)
 
-// ShowInCallScreen calls showInCallScreen on the remote Binder endpoint.
+// ShowInCallScreen invokes showInCallScreen on the Binder endpoint and processes its reply.
 //
-// Example: call ShowInCallScreen on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) ShowInCallScreen(
 	ctx context.Context,
 	showDialpad bool,
@@ -346,9 +346,9 @@ func (p *TelecomServiceProxy) ShowInCallScreen(
 	return nil
 }
 
-// GetDefaultOutgoingPhoneAccount calls getDefaultOutgoingPhoneAccount on the remote Binder endpoint.
+// GetDefaultOutgoingPhoneAccount invokes getDefaultOutgoingPhoneAccount on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultOutgoingPhoneAccount on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetDefaultOutgoingPhoneAccount(
 	ctx context.Context,
 	uriScheme string,
@@ -438,9 +438,9 @@ func (p *TelecomServiceProxy) GetDefaultOutgoingPhoneAccount(
 	return _result, nil
 }
 
-// GetUserSelectedOutgoingPhoneAccount calls getUserSelectedOutgoingPhoneAccount on the remote Binder endpoint.
+// GetUserSelectedOutgoingPhoneAccount invokes getUserSelectedOutgoingPhoneAccount on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserSelectedOutgoingPhoneAccount on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetUserSelectedOutgoingPhoneAccount(
 	ctx context.Context,
 ) (_result androidTelecom.PhoneAccountHandle, _err error) {
@@ -523,9 +523,9 @@ func (p *TelecomServiceProxy) GetUserSelectedOutgoingPhoneAccount(
 	return _result, nil
 }
 
-// SetUserSelectedOutgoingPhoneAccount calls setUserSelectedOutgoingPhoneAccount on the remote Binder endpoint.
+// SetUserSelectedOutgoingPhoneAccount invokes setUserSelectedOutgoingPhoneAccount on the Binder endpoint and processes its reply.
 //
-// Example: call SetUserSelectedOutgoingPhoneAccount on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) SetUserSelectedOutgoingPhoneAccount(
 	ctx context.Context,
 	account androidTelecom.PhoneAccountHandle,
@@ -604,9 +604,9 @@ func (p *TelecomServiceProxy) SetUserSelectedOutgoingPhoneAccount(
 	return nil
 }
 
-// GetCallCapablePhoneAccounts calls getCallCapablePhoneAccounts on the remote Binder endpoint.
+// GetCallCapablePhoneAccounts invokes getCallCapablePhoneAccounts on the Binder endpoint and processes its reply.
 //
-// Example: call GetCallCapablePhoneAccounts on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetCallCapablePhoneAccounts(
 	ctx context.Context,
 	includeDisabledAccounts bool,
@@ -700,9 +700,9 @@ func (p *TelecomServiceProxy) GetCallCapablePhoneAccounts(
 	return _result, nil
 }
 
-// GetSelfManagedPhoneAccounts calls getSelfManagedPhoneAccounts on the remote Binder endpoint.
+// GetSelfManagedPhoneAccounts invokes getSelfManagedPhoneAccounts on the Binder endpoint and processes its reply.
 //
-// Example: call GetSelfManagedPhoneAccounts on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetSelfManagedPhoneAccounts(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -788,9 +788,9 @@ func (p *TelecomServiceProxy) GetSelfManagedPhoneAccounts(
 	return _result, nil
 }
 
-// GetOwnSelfManagedPhoneAccounts calls getOwnSelfManagedPhoneAccounts on the remote Binder endpoint.
+// GetOwnSelfManagedPhoneAccounts invokes getOwnSelfManagedPhoneAccounts on the Binder endpoint and processes its reply.
 //
-// Example: call GetOwnSelfManagedPhoneAccounts on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetOwnSelfManagedPhoneAccounts(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -876,9 +876,9 @@ func (p *TelecomServiceProxy) GetOwnSelfManagedPhoneAccounts(
 	return _result, nil
 }
 
-// GetPhoneAccountsSupportingScheme calls getPhoneAccountsSupportingScheme on the remote Binder endpoint.
+// GetPhoneAccountsSupportingScheme invokes getPhoneAccountsSupportingScheme on the Binder endpoint and processes its reply.
 //
-// Example: call GetPhoneAccountsSupportingScheme on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetPhoneAccountsSupportingScheme(
 	ctx context.Context,
 	uriScheme string,
@@ -965,9 +965,9 @@ func (p *TelecomServiceProxy) GetPhoneAccountsSupportingScheme(
 	return _result, nil
 }
 
-// GetPhoneAccountsForPackage calls getPhoneAccountsForPackage on the remote Binder endpoint.
+// GetPhoneAccountsForPackage invokes getPhoneAccountsForPackage on the Binder endpoint and processes its reply.
 //
-// Example: call GetPhoneAccountsForPackage on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetPhoneAccountsForPackage(
 	ctx context.Context,
 	packageName string,
@@ -1050,9 +1050,9 @@ func (p *TelecomServiceProxy) GetPhoneAccountsForPackage(
 	return _result, nil
 }
 
-// GetPhoneAccount calls getPhoneAccount on the remote Binder endpoint.
+// GetPhoneAccount invokes getPhoneAccount on the Binder endpoint and processes its reply.
 //
-// Example: call GetPhoneAccount on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetPhoneAccount(
 	ctx context.Context,
 	account androidTelecom.PhoneAccountHandle,
@@ -1145,9 +1145,9 @@ func (p *TelecomServiceProxy) GetPhoneAccount(
 	return _result, nil
 }
 
-// GetRegisteredPhoneAccounts calls getRegisteredPhoneAccounts on the remote Binder endpoint.
+// GetRegisteredPhoneAccounts invokes getRegisteredPhoneAccounts on the Binder endpoint and processes its reply.
 //
-// Example: call GetRegisteredPhoneAccounts on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetRegisteredPhoneAccounts(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -1233,9 +1233,9 @@ func (p *TelecomServiceProxy) GetRegisteredPhoneAccounts(
 	return _result, nil
 }
 
-// GetAllPhoneAccountsCount calls getAllPhoneAccountsCount on the remote Binder endpoint.
+// GetAllPhoneAccountsCount invokes getAllPhoneAccountsCount on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllPhoneAccountsCount on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetAllPhoneAccountsCount(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1309,9 +1309,9 @@ func (p *TelecomServiceProxy) GetAllPhoneAccountsCount(
 	return _result, nil
 }
 
-// GetAllPhoneAccounts calls getAllPhoneAccounts on the remote Binder endpoint.
+// GetAllPhoneAccounts invokes getAllPhoneAccounts on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllPhoneAccounts on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetAllPhoneAccounts(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -1390,9 +1390,9 @@ func (p *TelecomServiceProxy) GetAllPhoneAccounts(
 	return _result, nil
 }
 
-// GetAllPhoneAccountHandles calls getAllPhoneAccountHandles on the remote Binder endpoint.
+// GetAllPhoneAccountHandles invokes getAllPhoneAccountHandles on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllPhoneAccountHandles on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetAllPhoneAccountHandles(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -1471,9 +1471,9 @@ func (p *TelecomServiceProxy) GetAllPhoneAccountHandles(
 	return _result, nil
 }
 
-// GetSimCallManager calls getSimCallManager on the remote Binder endpoint.
+// GetSimCallManager invokes getSimCallManager on the Binder endpoint and processes its reply.
 //
-// Example: call GetSimCallManager on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetSimCallManager(
 	ctx context.Context,
 	subId int32,
@@ -1560,9 +1560,9 @@ func (p *TelecomServiceProxy) GetSimCallManager(
 	return _result, nil
 }
 
-// GetSimCallManagerForUser calls getSimCallManagerForUser on the remote Binder endpoint.
+// GetSimCallManagerForUser invokes getSimCallManagerForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetSimCallManagerForUser on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetSimCallManagerForUser(
 	ctx context.Context,
 ) (_result androidTelecom.PhoneAccountHandle, _err error) {
@@ -1648,9 +1648,9 @@ func (p *TelecomServiceProxy) GetSimCallManagerForUser(
 	return _result, nil
 }
 
-// RegisterPhoneAccount calls registerPhoneAccount on the remote Binder endpoint.
+// RegisterPhoneAccount invokes registerPhoneAccount on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterPhoneAccount on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) RegisterPhoneAccount(
 	ctx context.Context,
 	metadata androidTelecom.PhoneAccount,
@@ -1733,9 +1733,9 @@ func (p *TelecomServiceProxy) RegisterPhoneAccount(
 	return nil
 }
 
-// UnregisterPhoneAccount calls unregisterPhoneAccount on the remote Binder endpoint.
+// UnregisterPhoneAccount invokes unregisterPhoneAccount on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterPhoneAccount on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) UnregisterPhoneAccount(
 	ctx context.Context,
 	account androidTelecom.PhoneAccountHandle,
@@ -1818,9 +1818,9 @@ func (p *TelecomServiceProxy) UnregisterPhoneAccount(
 	return nil
 }
 
-// ClearAccounts calls clearAccounts on the remote Binder endpoint.
+// ClearAccounts invokes clearAccounts on the Binder endpoint and processes its reply.
 //
-// Example: call ClearAccounts on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) ClearAccounts(
 	ctx context.Context,
 	packageName string,
@@ -1893,9 +1893,9 @@ func (p *TelecomServiceProxy) ClearAccounts(
 	return nil
 }
 
-// IsVoiceMailNumber calls isVoiceMailNumber on the remote Binder endpoint.
+// IsVoiceMailNumber invokes isVoiceMailNumber on the Binder endpoint and processes its reply.
 //
-// Example: call IsVoiceMailNumber on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) IsVoiceMailNumber(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
@@ -1990,9 +1990,9 @@ func (p *TelecomServiceProxy) IsVoiceMailNumber(
 	return _result, nil
 }
 
-// GetVoiceMailNumber calls getVoiceMailNumber on the remote Binder endpoint.
+// GetVoiceMailNumber invokes getVoiceMailNumber on the Binder endpoint and processes its reply.
 //
-// Example: call GetVoiceMailNumber on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetVoiceMailNumber(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
@@ -2083,9 +2083,9 @@ func (p *TelecomServiceProxy) GetVoiceMailNumber(
 	return _result, nil
 }
 
-// GetLine1Number calls getLine1Number on the remote Binder endpoint.
+// GetLine1Number invokes getLine1Number on the Binder endpoint and processes its reply.
 //
-// Example: call GetLine1Number on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetLine1Number(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
@@ -2176,9 +2176,9 @@ func (p *TelecomServiceProxy) GetLine1Number(
 	return _result, nil
 }
 
-// GetDefaultPhoneApp calls getDefaultPhoneApp on the remote Binder endpoint.
+// GetDefaultPhoneApp invokes getDefaultPhoneApp on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultPhoneApp on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetDefaultPhoneApp(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -2257,9 +2257,9 @@ func (p *TelecomServiceProxy) GetDefaultPhoneApp(
 	return _result, nil
 }
 
-// GetDefaultDialerPackage calls getDefaultDialerPackage on the remote Binder endpoint.
+// GetDefaultDialerPackage invokes getDefaultDialerPackage on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultDialerPackage on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetDefaultDialerPackage(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2337,9 +2337,9 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackage(
 	return _result, nil
 }
 
-// GetDefaultDialerPackageForUser calls getDefaultDialerPackageForUser on the remote Binder endpoint.
+// GetDefaultDialerPackageForUser invokes getDefaultDialerPackageForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultDialerPackageForUser on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetDefaultDialerPackageForUser(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2417,9 +2417,9 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackageForUser(
 	return _result, nil
 }
 
-// GetSystemDialerPackage calls getSystemDialerPackage on the remote Binder endpoint.
+// GetSystemDialerPackage invokes getSystemDialerPackage on the Binder endpoint and processes its reply.
 //
-// Example: call GetSystemDialerPackage on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetSystemDialerPackage(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -2497,9 +2497,9 @@ func (p *TelecomServiceProxy) GetSystemDialerPackage(
 	return _result, nil
 }
 
-// DumpCallAnalytics calls dumpCallAnalytics on the remote Binder endpoint.
+// DumpCallAnalytics invokes dumpCallAnalytics on the Binder endpoint and processes its reply.
 //
-// Example: call DumpCallAnalytics on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) DumpCallAnalytics(
 	ctx context.Context,
 ) (_result androidTelecom.TelecomAnalytics, _err error) {
@@ -2578,9 +2578,9 @@ func (p *TelecomServiceProxy) DumpCallAnalytics(
 	return _result, nil
 }
 
-// SilenceRinger calls silenceRinger on the remote Binder endpoint.
+// SilenceRinger invokes silenceRinger on the Binder endpoint and processes its reply.
 //
-// Example: call SilenceRinger on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) SilenceRinger(
 	ctx context.Context,
 ) (_err error) {
@@ -2653,9 +2653,9 @@ func (p *TelecomServiceProxy) SilenceRinger(
 	return nil
 }
 
-// IsInCall calls isInCall on the remote Binder endpoint.
+// IsInCall invokes isInCall on the Binder endpoint and processes its reply.
 //
-// Example: call IsInCall on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) IsInCall(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2736,9 +2736,9 @@ func (p *TelecomServiceProxy) IsInCall(
 	return _result, nil
 }
 
-// HasManageOngoingCallsPermission calls hasManageOngoingCallsPermission on the remote Binder endpoint.
+// HasManageOngoingCallsPermission invokes hasManageOngoingCallsPermission on the Binder endpoint and processes its reply.
 //
-// Example: call HasManageOngoingCallsPermission on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) HasManageOngoingCallsPermission(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2816,9 +2816,9 @@ func (p *TelecomServiceProxy) HasManageOngoingCallsPermission(
 	return _result, nil
 }
 
-// IsInManagedCall calls isInManagedCall on the remote Binder endpoint.
+// IsInManagedCall invokes isInManagedCall on the Binder endpoint and processes its reply.
 //
-// Example: call IsInManagedCall on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) IsInManagedCall(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2899,9 +2899,9 @@ func (p *TelecomServiceProxy) IsInManagedCall(
 	return _result, nil
 }
 
-// IsRinging calls isRinging on the remote Binder endpoint.
+// IsRinging invokes isRinging on the Binder endpoint and processes its reply.
 //
-// Example: call IsRinging on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) IsRinging(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2979,9 +2979,9 @@ func (p *TelecomServiceProxy) IsRinging(
 	return _result, nil
 }
 
-// GetCallState calls getCallState on the remote Binder endpoint.
+// GetCallState invokes getCallState on the Binder endpoint and processes its reply.
 //
-// Example: call GetCallState on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetCallState(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3055,9 +3055,9 @@ func (p *TelecomServiceProxy) GetCallState(
 	return _result, nil
 }
 
-// GetCallStateUsingPackage calls getCallStateUsingPackage on the remote Binder endpoint.
+// GetCallStateUsingPackage invokes getCallStateUsingPackage on the Binder endpoint and processes its reply.
 //
-// Example: call GetCallStateUsingPackage on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetCallStateUsingPackage(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3138,9 +3138,9 @@ func (p *TelecomServiceProxy) GetCallStateUsingPackage(
 	return _result, nil
 }
 
-// EndCall calls endCall on the remote Binder endpoint.
+// EndCall invokes endCall on the Binder endpoint and processes its reply.
 //
-// Example: call EndCall on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) EndCall(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3218,9 +3218,9 @@ func (p *TelecomServiceProxy) EndCall(
 	return _result, nil
 }
 
-// AcceptRingingCall calls acceptRingingCall on the remote Binder endpoint.
+// AcceptRingingCall invokes acceptRingingCall on the Binder endpoint and processes its reply.
 //
-// Example: call AcceptRingingCall on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) AcceptRingingCall(
 	ctx context.Context,
 ) (_err error) {
@@ -3293,9 +3293,9 @@ func (p *TelecomServiceProxy) AcceptRingingCall(
 	return nil
 }
 
-// AcceptRingingCallWithVideoState calls acceptRingingCallWithVideoState on the remote Binder endpoint.
+// AcceptRingingCallWithVideoState invokes acceptRingingCallWithVideoState on the Binder endpoint and processes its reply.
 //
-// Example: call AcceptRingingCallWithVideoState on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) AcceptRingingCallWithVideoState(
 	ctx context.Context,
 	videoState int32,
@@ -3372,9 +3372,9 @@ func (p *TelecomServiceProxy) AcceptRingingCallWithVideoState(
 	return nil
 }
 
-// CancelMissedCallsNotification calls cancelMissedCallsNotification on the remote Binder endpoint.
+// CancelMissedCallsNotification invokes cancelMissedCallsNotification on the Binder endpoint and processes its reply.
 //
-// Example: call CancelMissedCallsNotification on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) CancelMissedCallsNotification(
 	ctx context.Context,
 ) (_err error) {
@@ -3447,9 +3447,9 @@ func (p *TelecomServiceProxy) CancelMissedCallsNotification(
 	return nil
 }
 
-// HandlePinMmi calls handlePinMmi on the remote Binder endpoint.
+// HandlePinMmi invokes handlePinMmi on the Binder endpoint and processes its reply.
 //
-// Example: call HandlePinMmi on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) HandlePinMmi(
 	ctx context.Context,
 	dialString string,
@@ -3531,9 +3531,9 @@ func (p *TelecomServiceProxy) HandlePinMmi(
 	return _result, nil
 }
 
-// HandlePinMmiForPhoneAccount calls handlePinMmiForPhoneAccount on the remote Binder endpoint.
+// HandlePinMmiForPhoneAccount invokes handlePinMmiForPhoneAccount on the Binder endpoint and processes its reply.
 //
-// Example: call HandlePinMmiForPhoneAccount on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) HandlePinMmiForPhoneAccount(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
@@ -3625,9 +3625,9 @@ func (p *TelecomServiceProxy) HandlePinMmiForPhoneAccount(
 	return _result, nil
 }
 
-// GetAdnUriForPhoneAccount calls getAdnUriForPhoneAccount on the remote Binder endpoint.
+// GetAdnUriForPhoneAccount invokes getAdnUriForPhoneAccount on the Binder endpoint and processes its reply.
 //
-// Example: call GetAdnUriForPhoneAccount on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetAdnUriForPhoneAccount(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
@@ -3728,9 +3728,9 @@ func (p *TelecomServiceProxy) GetAdnUriForPhoneAccount(
 	return _result, nil
 }
 
-// IsTtySupported calls isTtySupported on the remote Binder endpoint.
+// IsTtySupported invokes isTtySupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsTtySupported on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) IsTtySupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3811,9 +3811,9 @@ func (p *TelecomServiceProxy) IsTtySupported(
 	return _result, nil
 }
 
-// GetCurrentTtyMode calls getCurrentTtyMode on the remote Binder endpoint.
+// GetCurrentTtyMode invokes getCurrentTtyMode on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentTtyMode on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) GetCurrentTtyMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3894,9 +3894,9 @@ func (p *TelecomServiceProxy) GetCurrentTtyMode(
 	return _result, nil
 }
 
-// AddNewIncomingCall calls addNewIncomingCall on the remote Binder endpoint.
+// AddNewIncomingCall invokes addNewIncomingCall on the Binder endpoint and processes its reply.
 //
-// Example: call AddNewIncomingCall on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) AddNewIncomingCall(
 	ctx context.Context,
 	phoneAccount androidTelecom.PhoneAccountHandle,
@@ -3997,9 +3997,9 @@ func (p *TelecomServiceProxy) AddNewIncomingCall(
 	return nil
 }
 
-// AddNewIncomingConference calls addNewIncomingConference on the remote Binder endpoint.
+// AddNewIncomingConference invokes addNewIncomingConference on the Binder endpoint and processes its reply.
 //
-// Example: call AddNewIncomingConference on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) AddNewIncomingConference(
 	ctx context.Context,
 	phoneAccount androidTelecom.PhoneAccountHandle,
@@ -4100,9 +4100,9 @@ func (p *TelecomServiceProxy) AddNewIncomingConference(
 	return nil
 }
 
-// AddNewUnknownCall calls addNewUnknownCall on the remote Binder endpoint.
+// AddNewUnknownCall invokes addNewUnknownCall on the Binder endpoint and processes its reply.
 //
-// Example: call AddNewUnknownCall on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) AddNewUnknownCall(
 	ctx context.Context,
 	phoneAccount androidTelecom.PhoneAccountHandle,
@@ -4199,9 +4199,9 @@ func (p *TelecomServiceProxy) AddNewUnknownCall(
 	return nil
 }
 
-// StartConference calls startConference on the remote Binder endpoint.
+// StartConference invokes startConference on the Binder endpoint and processes its reply.
 //
-// Example: call StartConference on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) StartConference(
 	ctx context.Context,
 	participants []net.Uri,
@@ -4316,9 +4316,9 @@ func (p *TelecomServiceProxy) StartConference(
 	return nil
 }
 
-// PlaceCall calls placeCall on the remote Binder endpoint.
+// PlaceCall invokes placeCall on the Binder endpoint and processes its reply.
 //
-// Example: call PlaceCall on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) PlaceCall(
 	ctx context.Context,
 	handle net.Uri,
@@ -4422,9 +4422,9 @@ func (p *TelecomServiceProxy) PlaceCall(
 	return nil
 }
 
-// EnablePhoneAccount calls enablePhoneAccount on the remote Binder endpoint.
+// EnablePhoneAccount invokes enablePhoneAccount on the Binder endpoint and processes its reply.
 //
-// Example: call EnablePhoneAccount on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) EnablePhoneAccount(
 	ctx context.Context,
 	accountHandle androidTelecom.PhoneAccountHandle,
@@ -4512,9 +4512,9 @@ func (p *TelecomServiceProxy) EnablePhoneAccount(
 	return _result, nil
 }
 
-// SetDefaultDialer calls setDefaultDialer on the remote Binder endpoint.
+// SetDefaultDialer invokes setDefaultDialer on the Binder endpoint and processes its reply.
 //
-// Example: call SetDefaultDialer on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) SetDefaultDialer(
 	ctx context.Context,
 	packageName string,
@@ -4592,9 +4592,9 @@ func (p *TelecomServiceProxy) SetDefaultDialer(
 	return _result, nil
 }
 
-// StopBlockSuppression calls stopBlockSuppression on the remote Binder endpoint.
+// StopBlockSuppression invokes stopBlockSuppression on the Binder endpoint and processes its reply.
 //
-// Example: call StopBlockSuppression on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) StopBlockSuppression(
 	ctx context.Context,
 ) (_err error) {
@@ -4663,9 +4663,9 @@ func (p *TelecomServiceProxy) StopBlockSuppression(
 	return nil
 }
 
-// CreateManageBlockedNumbersIntent calls createManageBlockedNumbersIntent on the remote Binder endpoint.
+// CreateManageBlockedNumbersIntent invokes createManageBlockedNumbersIntent on the Binder endpoint and processes its reply.
 //
-// Example: call CreateManageBlockedNumbersIntent on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) CreateManageBlockedNumbersIntent(
 	ctx context.Context,
 ) (_result content.Intent, _err error) {
@@ -4756,9 +4756,9 @@ func (p *TelecomServiceProxy) CreateManageBlockedNumbersIntent(
 	return _result, nil
 }
 
-// CreateLaunchEmergencyDialerIntent calls createLaunchEmergencyDialerIntent on the remote Binder endpoint.
+// CreateLaunchEmergencyDialerIntent invokes createLaunchEmergencyDialerIntent on the Binder endpoint and processes its reply.
 //
-// Example: call CreateLaunchEmergencyDialerIntent on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) CreateLaunchEmergencyDialerIntent(
 	ctx context.Context,
 	number string,
@@ -4849,9 +4849,9 @@ func (p *TelecomServiceProxy) CreateLaunchEmergencyDialerIntent(
 	return _result, nil
 }
 
-// IsIncomingCallPermitted calls isIncomingCallPermitted on the remote Binder endpoint.
+// IsIncomingCallPermitted invokes isIncomingCallPermitted on the Binder endpoint and processes its reply.
 //
-// Example: call IsIncomingCallPermitted on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) IsIncomingCallPermitted(
 	ctx context.Context,
 	phoneAccountHandle androidTelecom.PhoneAccountHandle,
@@ -4939,9 +4939,9 @@ func (p *TelecomServiceProxy) IsIncomingCallPermitted(
 	return _result, nil
 }
 
-// IsOutgoingCallPermitted calls isOutgoingCallPermitted on the remote Binder endpoint.
+// IsOutgoingCallPermitted invokes isOutgoingCallPermitted on the Binder endpoint and processes its reply.
 //
-// Example: call IsOutgoingCallPermitted on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) IsOutgoingCallPermitted(
 	ctx context.Context,
 	phoneAccountHandle androidTelecom.PhoneAccountHandle,
@@ -5029,9 +5029,9 @@ func (p *TelecomServiceProxy) IsOutgoingCallPermitted(
 	return _result, nil
 }
 
-// WaitOnHandlers calls waitOnHandlers on the remote Binder endpoint.
+// WaitOnHandlers invokes waitOnHandlers on the Binder endpoint and processes its reply.
 //
-// Example: call WaitOnHandlers on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) WaitOnHandlers(
 	ctx context.Context,
 ) (_err error) {
@@ -5100,9 +5100,9 @@ func (p *TelecomServiceProxy) WaitOnHandlers(
 	return nil
 }
 
-// AcceptHandover calls acceptHandover on the remote Binder endpoint.
+// AcceptHandover invokes acceptHandover on the Binder endpoint and processes its reply.
 //
-// Example: call AcceptHandover on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) AcceptHandover(
 	ctx context.Context,
 	srcAddr net.Uri,
@@ -5207,9 +5207,9 @@ func (p *TelecomServiceProxy) AcceptHandover(
 	return nil
 }
 
-// SetTestEmergencyPhoneAccountPackageNameFilter calls setTestEmergencyPhoneAccountPackageNameFilter on the remote Binder endpoint.
+// SetTestEmergencyPhoneAccountPackageNameFilter invokes setTestEmergencyPhoneAccountPackageNameFilter on the Binder endpoint and processes its reply.
 //
-// Example: call SetTestEmergencyPhoneAccountPackageNameFilter on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) SetTestEmergencyPhoneAccountPackageNameFilter(
 	ctx context.Context,
 	packageName string,
@@ -5282,9 +5282,9 @@ func (p *TelecomServiceProxy) SetTestEmergencyPhoneAccountPackageNameFilter(
 	return nil
 }
 
-// IsInEmergencyCall calls isInEmergencyCall on the remote Binder endpoint.
+// IsInEmergencyCall invokes isInEmergencyCall on the Binder endpoint and processes its reply.
 //
-// Example: call IsInEmergencyCall on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) IsInEmergencyCall(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5358,9 +5358,9 @@ func (p *TelecomServiceProxy) IsInEmergencyCall(
 	return _result, nil
 }
 
-// HandleCallIntent calls handleCallIntent on the remote Binder endpoint.
+// HandleCallIntent invokes handleCallIntent on the Binder endpoint and processes its reply.
 //
-// Example: call HandleCallIntent on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) HandleCallIntent(
 	ctx context.Context,
 	intent content.Intent,
@@ -5451,9 +5451,9 @@ func (p *TelecomServiceProxy) HandleCallIntent(
 	return nil
 }
 
-// CleanupStuckCalls calls cleanupStuckCalls on the remote Binder endpoint.
+// CleanupStuckCalls invokes cleanupStuckCalls on the Binder endpoint and processes its reply.
 //
-// Example: call CleanupStuckCalls on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) CleanupStuckCalls(
 	ctx context.Context,
 ) (_err error) {
@@ -5522,9 +5522,9 @@ func (p *TelecomServiceProxy) CleanupStuckCalls(
 	return nil
 }
 
-// CleanupOrphanPhoneAccounts calls cleanupOrphanPhoneAccounts on the remote Binder endpoint.
+// CleanupOrphanPhoneAccounts invokes cleanupOrphanPhoneAccounts on the Binder endpoint and processes its reply.
 //
-// Example: call CleanupOrphanPhoneAccounts on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) CleanupOrphanPhoneAccounts(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -5598,9 +5598,9 @@ func (p *TelecomServiceProxy) CleanupOrphanPhoneAccounts(
 	return _result, nil
 }
 
-// IsNonUiInCallServiceBound calls isNonUiInCallServiceBound on the remote Binder endpoint.
+// IsNonUiInCallServiceBound invokes isNonUiInCallServiceBound on the Binder endpoint and processes its reply.
 //
-// Example: call IsNonUiInCallServiceBound on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) IsNonUiInCallServiceBound(
 	ctx context.Context,
 	packageName string,
@@ -5678,9 +5678,9 @@ func (p *TelecomServiceProxy) IsNonUiInCallServiceBound(
 	return _result, nil
 }
 
-// ResetCarMode calls resetCarMode on the remote Binder endpoint.
+// ResetCarMode invokes resetCarMode on the Binder endpoint and processes its reply.
 //
-// Example: call ResetCarMode on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) ResetCarMode(
 	ctx context.Context,
 ) (_err error) {
@@ -5749,9 +5749,9 @@ func (p *TelecomServiceProxy) ResetCarMode(
 	return nil
 }
 
-// SetTestDefaultCallRedirectionApp calls setTestDefaultCallRedirectionApp on the remote Binder endpoint.
+// SetTestDefaultCallRedirectionApp invokes setTestDefaultCallRedirectionApp on the Binder endpoint and processes its reply.
 //
-// Example: call SetTestDefaultCallRedirectionApp on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) SetTestDefaultCallRedirectionApp(
 	ctx context.Context,
 	packageName string,
@@ -5824,9 +5824,9 @@ func (p *TelecomServiceProxy) SetTestDefaultCallRedirectionApp(
 	return nil
 }
 
-// RequestLogMark calls requestLogMark on the remote Binder endpoint.
+// RequestLogMark invokes requestLogMark on the Binder endpoint and processes its reply.
 //
-// Example: call RequestLogMark on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) RequestLogMark(
 	ctx context.Context,
 	message string,
@@ -5899,9 +5899,9 @@ func (p *TelecomServiceProxy) RequestLogMark(
 	return nil
 }
 
-// SetTestPhoneAcctSuggestionComponent calls setTestPhoneAcctSuggestionComponent on the remote Binder endpoint.
+// SetTestPhoneAcctSuggestionComponent invokes setTestPhoneAcctSuggestionComponent on the Binder endpoint and processes its reply.
 //
-// Example: call SetTestPhoneAcctSuggestionComponent on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) SetTestPhoneAcctSuggestionComponent(
 	ctx context.Context,
 	flattenedComponentName string,
@@ -5974,9 +5974,9 @@ func (p *TelecomServiceProxy) SetTestPhoneAcctSuggestionComponent(
 	return nil
 }
 
-// SetTestDefaultCallScreeningApp calls setTestDefaultCallScreeningApp on the remote Binder endpoint.
+// SetTestDefaultCallScreeningApp invokes setTestDefaultCallScreeningApp on the Binder endpoint and processes its reply.
 //
-// Example: call SetTestDefaultCallScreeningApp on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) SetTestDefaultCallScreeningApp(
 	ctx context.Context,
 	packageName string,
@@ -6049,9 +6049,9 @@ func (p *TelecomServiceProxy) SetTestDefaultCallScreeningApp(
 	return nil
 }
 
-// AddOrRemoveTestCallCompanionApp calls addOrRemoveTestCallCompanionApp on the remote Binder endpoint.
+// AddOrRemoveTestCallCompanionApp invokes addOrRemoveTestCallCompanionApp on the Binder endpoint and processes its reply.
 //
-// Example: call AddOrRemoveTestCallCompanionApp on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) AddOrRemoveTestCallCompanionApp(
 	ctx context.Context,
 	packageName string,
@@ -6128,9 +6128,9 @@ func (p *TelecomServiceProxy) AddOrRemoveTestCallCompanionApp(
 	return nil
 }
 
-// SetSystemDialer calls setSystemDialer on the remote Binder endpoint.
+// SetSystemDialer invokes setSystemDialer on the Binder endpoint and processes its reply.
 //
-// Example: call SetSystemDialer on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) SetSystemDialer(
 	ctx context.Context,
 	testComponentName content.ComponentName,
@@ -6209,9 +6209,9 @@ func (p *TelecomServiceProxy) SetSystemDialer(
 	return nil
 }
 
-// SetTestDefaultDialer calls setTestDefaultDialer on the remote Binder endpoint.
+// SetTestDefaultDialer invokes setTestDefaultDialer on the Binder endpoint and processes its reply.
 //
-// Example: call SetTestDefaultDialer on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) SetTestDefaultDialer(
 	ctx context.Context,
 	packageName string,
@@ -6284,9 +6284,9 @@ func (p *TelecomServiceProxy) SetTestDefaultDialer(
 	return nil
 }
 
-// SetTestCallDiagnosticService calls setTestCallDiagnosticService on the remote Binder endpoint.
+// SetTestCallDiagnosticService invokes setTestCallDiagnosticService on the Binder endpoint and processes its reply.
 //
-// Example: call SetTestCallDiagnosticService on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) SetTestCallDiagnosticService(
 	ctx context.Context,
 	packageName string,
@@ -6359,9 +6359,9 @@ func (p *TelecomServiceProxy) SetTestCallDiagnosticService(
 	return nil
 }
 
-// IsInSelfManagedCall calls isInSelfManagedCall on the remote Binder endpoint.
+// IsInSelfManagedCall invokes isInSelfManagedCall on the Binder endpoint and processes its reply.
 //
-// Example: call IsInSelfManagedCall on the ITelecomService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TelecomServiceProxy) IsInSelfManagedCall(
 	ctx context.Context,
 	packageName string,
@@ -6457,9 +6457,9 @@ func (p *TelecomServiceProxy) IsInSelfManagedCall(
 	return _result, nil
 }
 
-// AddCall calls addCall on the remote Binder endpoint.
+// AddCall invokes addCall on the Binder endpoint and processes its reply.
 //
-// Example: call AddCall on the ITelecomService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TelecomServiceProxy) AddCall(
 	ctx context.Context,
 	callAttributes androidTelecom.CallAttributes,

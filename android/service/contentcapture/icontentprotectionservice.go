@@ -44,9 +44,9 @@ func (p *ContentProtectionServiceProxy) AsBinder() binder.IBinder {
 
 var _ IContentProtectionService = (*ContentProtectionServiceProxy)(nil)
 
-// OnLoginDetected calls onLoginDetected on the remote Binder endpoint.
+// OnLoginDetected invokes onLoginDetected on the Binder endpoint without a service reply.
 //
-// Example: call OnLoginDetected on the IContentProtectionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentProtectionServiceProxy) OnLoginDetected(
 	ctx context.Context,
 	events pm.ParceledListSlice,
@@ -114,9 +114,9 @@ func (p *ContentProtectionServiceProxy) OnLoginDetected(
 	return _err
 }
 
-// OnUpdateAllowlistRequest calls onUpdateAllowlistRequest on the remote Binder endpoint.
+// OnUpdateAllowlistRequest invokes onUpdateAllowlistRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnUpdateAllowlistRequest on the IContentProtectionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentProtectionServiceProxy) OnUpdateAllowlistRequest(
 	ctx context.Context,
 	callback binder.IBinder,

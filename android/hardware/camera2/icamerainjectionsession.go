@@ -40,9 +40,9 @@ func (p *CameraInjectionSessionProxy) AsBinder() binder.IBinder {
 
 var _ ICameraInjectionSession = (*CameraInjectionSessionProxy)(nil)
 
-// StopInjection calls stopInjection on the remote Binder endpoint.
+// StopInjection invokes stopInjection on the Binder endpoint without a service reply.
 //
-// Example: call StopInjection on the ICameraInjectionSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CameraInjectionSessionProxy) StopInjection(
 	ctx context.Context,
 ) (_err error) {

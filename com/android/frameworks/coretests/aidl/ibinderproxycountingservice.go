@@ -43,9 +43,9 @@ func (p *BinderProxyCountingServiceProxy) AsBinder() binder.IBinder {
 
 var _ IBinderProxyCountingService = (*BinderProxyCountingServiceProxy)(nil)
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterCallback on the IBinderProxyCountingService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BinderProxyCountingServiceProxy) RegisterCallback(
 	ctx context.Context,
 	callback ITestRemoteCallback,
@@ -130,9 +130,9 @@ func (p *BinderProxyCountingServiceProxy) RegisterCallback(
 	return nil
 }
 
-// UnregisterCallback calls unregisterCallback on the remote Binder endpoint.
+// UnregisterCallback invokes unregisterCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterCallback on the IBinderProxyCountingService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BinderProxyCountingServiceProxy) UnregisterCallback(
 	ctx context.Context,
 	callback ITestRemoteCallback,

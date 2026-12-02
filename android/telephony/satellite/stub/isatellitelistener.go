@@ -61,9 +61,9 @@ func (p *SatelliteListenerProxy) AsBinder() binder.IBinder {
 
 var _ ISatelliteListener = (*SatelliteListenerProxy)(nil)
 
-// OnSatelliteProvisionStateChanged calls onSatelliteProvisionStateChanged on the remote Binder endpoint.
+// OnSatelliteProvisionStateChanged invokes onSatelliteProvisionStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSatelliteProvisionStateChanged on the ISatelliteListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SatelliteListenerProxy) OnSatelliteProvisionStateChanged(
 	ctx context.Context,
 	provisioned bool,
@@ -125,9 +125,9 @@ func (p *SatelliteListenerProxy) OnSatelliteProvisionStateChanged(
 	return _err
 }
 
-// OnSatelliteDatagramReceived calls onSatelliteDatagramReceived on the remote Binder endpoint.
+// OnSatelliteDatagramReceived invokes onSatelliteDatagramReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnSatelliteDatagramReceived on the ISatelliteListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SatelliteListenerProxy) OnSatelliteDatagramReceived(
 	ctx context.Context,
 	datagram SatelliteDatagram,
@@ -199,9 +199,9 @@ func (p *SatelliteListenerProxy) OnSatelliteDatagramReceived(
 	return _err
 }
 
-// OnPendingDatagrams calls onPendingDatagrams on the remote Binder endpoint.
+// OnPendingDatagrams invokes onPendingDatagrams on the Binder endpoint without a service reply.
 //
-// Example: call OnPendingDatagrams on the ISatelliteListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SatelliteListenerProxy) OnPendingDatagrams(
 	ctx context.Context,
 ) (_err error) {
@@ -259,9 +259,9 @@ func (p *SatelliteListenerProxy) OnPendingDatagrams(
 	return _err
 }
 
-// OnSatellitePositionChanged calls onSatellitePositionChanged on the remote Binder endpoint.
+// OnSatellitePositionChanged invokes onSatellitePositionChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSatellitePositionChanged on the ISatelliteListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SatelliteListenerProxy) OnSatellitePositionChanged(
 	ctx context.Context,
 	pointingInfo PointingInfo,
@@ -329,9 +329,9 @@ func (p *SatelliteListenerProxy) OnSatellitePositionChanged(
 	return _err
 }
 
-// OnSatelliteModemStateChanged calls onSatelliteModemStateChanged on the remote Binder endpoint.
+// OnSatelliteModemStateChanged invokes onSatelliteModemStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSatelliteModemStateChanged on the ISatelliteListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SatelliteListenerProxy) OnSatelliteModemStateChanged(
 	ctx context.Context,
 	state SatelliteModemState,
@@ -393,9 +393,9 @@ func (p *SatelliteListenerProxy) OnSatelliteModemStateChanged(
 	return _err
 }
 
-// OnNtnSignalStrengthChanged calls onNtnSignalStrengthChanged on the remote Binder endpoint.
+// OnNtnSignalStrengthChanged invokes onNtnSignalStrengthChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnNtnSignalStrengthChanged on the ISatelliteListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SatelliteListenerProxy) OnNtnSignalStrengthChanged(
 	ctx context.Context,
 	ntnSignalStrength NtnSignalStrength,
@@ -463,9 +463,9 @@ func (p *SatelliteListenerProxy) OnNtnSignalStrengthChanged(
 	return _err
 }
 
-// OnSatelliteCapabilitiesChanged calls onSatelliteCapabilitiesChanged on the remote Binder endpoint.
+// OnSatelliteCapabilitiesChanged invokes onSatelliteCapabilitiesChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSatelliteCapabilitiesChanged on the ISatelliteListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SatelliteListenerProxy) OnSatelliteCapabilitiesChanged(
 	ctx context.Context,
 	capabilities SatelliteCapabilities,
@@ -533,9 +533,9 @@ func (p *SatelliteListenerProxy) OnSatelliteCapabilitiesChanged(
 	return _err
 }
 
-// OnSatelliteSupportedStateChanged calls onSatelliteSupportedStateChanged on the remote Binder endpoint.
+// OnSatelliteSupportedStateChanged invokes onSatelliteSupportedStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSatelliteSupportedStateChanged on the ISatelliteListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SatelliteListenerProxy) OnSatelliteSupportedStateChanged(
 	ctx context.Context,
 	supported bool,

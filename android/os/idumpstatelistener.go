@@ -61,9 +61,9 @@ func (p *DumpstateListenerProxy) AsBinder() binder.IBinder {
 
 var _ IDumpstateListener = (*DumpstateListenerProxy)(nil)
 
-// OnProgress calls onProgress on the remote Binder endpoint.
+// OnProgress invokes onProgress on the Binder endpoint without a service reply.
 //
-// Example: call OnProgress on the IDumpstateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DumpstateListenerProxy) OnProgress(
 	ctx context.Context,
 	progress int32,
@@ -125,9 +125,9 @@ func (p *DumpstateListenerProxy) OnProgress(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IDumpstateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DumpstateListenerProxy) OnError(
 	ctx context.Context,
 	errorCode int32,
@@ -189,9 +189,9 @@ func (p *DumpstateListenerProxy) OnError(
 	return _err
 }
 
-// OnFinished calls onFinished on the remote Binder endpoint.
+// OnFinished invokes onFinished on the Binder endpoint without a service reply.
 //
-// Example: call OnFinished on the IDumpstateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DumpstateListenerProxy) OnFinished(
 	ctx context.Context,
 	bugreportFile string,
@@ -253,9 +253,9 @@ func (p *DumpstateListenerProxy) OnFinished(
 	return _err
 }
 
-// OnScreenshotTaken calls onScreenshotTaken on the remote Binder endpoint.
+// OnScreenshotTaken invokes onScreenshotTaken on the Binder endpoint without a service reply.
 //
-// Example: call OnScreenshotTaken on the IDumpstateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DumpstateListenerProxy) OnScreenshotTaken(
 	ctx context.Context,
 	success bool,
@@ -317,9 +317,9 @@ func (p *DumpstateListenerProxy) OnScreenshotTaken(
 	return _err
 }
 
-// OnUiIntensiveBugreportDumpsFinished calls onUiIntensiveBugreportDumpsFinished on the remote Binder endpoint.
+// OnUiIntensiveBugreportDumpsFinished invokes onUiIntensiveBugreportDumpsFinished on the Binder endpoint without a service reply.
 //
-// Example: call OnUiIntensiveBugreportDumpsFinished on the IDumpstateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DumpstateListenerProxy) OnUiIntensiveBugreportDumpsFinished(
 	ctx context.Context,
 ) (_err error) {

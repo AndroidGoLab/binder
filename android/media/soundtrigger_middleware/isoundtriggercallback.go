@@ -52,9 +52,9 @@ func (p *SoundTriggerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISoundTriggerCallback = (*SoundTriggerCallbackProxy)(nil)
 
-// OnRecognition calls onRecognition on the remote Binder endpoint.
+// OnRecognition invokes onRecognition on the Binder endpoint without a service reply.
 //
-// Example: call OnRecognition on the ISoundTriggerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundTriggerCallbackProxy) OnRecognition(
 	ctx context.Context,
 	modelHandle int32,
@@ -130,9 +130,9 @@ func (p *SoundTriggerCallbackProxy) OnRecognition(
 	return _err
 }
 
-// OnPhraseRecognition calls onPhraseRecognition on the remote Binder endpoint.
+// OnPhraseRecognition invokes onPhraseRecognition on the Binder endpoint without a service reply.
 //
-// Example: call OnPhraseRecognition on the ISoundTriggerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundTriggerCallbackProxy) OnPhraseRecognition(
 	ctx context.Context,
 	modelHandle int32,
@@ -208,9 +208,9 @@ func (p *SoundTriggerCallbackProxy) OnPhraseRecognition(
 	return _err
 }
 
-// OnResourcesAvailable calls onResourcesAvailable on the remote Binder endpoint.
+// OnResourcesAvailable invokes onResourcesAvailable on the Binder endpoint without a service reply.
 //
-// Example: call OnResourcesAvailable on the ISoundTriggerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundTriggerCallbackProxy) OnResourcesAvailable(
 	ctx context.Context,
 ) (_err error) {
@@ -268,9 +268,9 @@ func (p *SoundTriggerCallbackProxy) OnResourcesAvailable(
 	return _err
 }
 
-// OnModelUnloaded calls onModelUnloaded on the remote Binder endpoint.
+// OnModelUnloaded invokes onModelUnloaded on the Binder endpoint without a service reply.
 //
-// Example: call OnModelUnloaded on the ISoundTriggerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundTriggerCallbackProxy) OnModelUnloaded(
 	ctx context.Context,
 	modelHandle int32,
@@ -332,9 +332,9 @@ func (p *SoundTriggerCallbackProxy) OnModelUnloaded(
 	return _err
 }
 
-// OnModuleDied calls onModuleDied on the remote Binder endpoint.
+// OnModuleDied invokes onModuleDied on the Binder endpoint without a service reply.
 //
-// Example: call OnModuleDied on the ISoundTriggerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SoundTriggerCallbackProxy) OnModuleDied(
 	ctx context.Context,
 ) (_err error) {

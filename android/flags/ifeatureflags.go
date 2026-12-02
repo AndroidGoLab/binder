@@ -55,9 +55,9 @@ func (p *FeatureFlagsProxy) AsBinder() binder.IBinder {
 
 var _ IFeatureFlags = (*FeatureFlagsProxy)(nil)
 
-// SyncFlags calls syncFlags on the remote Binder endpoint.
+// SyncFlags invokes syncFlags on the Binder endpoint and processes its reply.
 //
-// Example: call SyncFlags on the IFeatureFlags service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FeatureFlagsProxy) SyncFlags(
 	ctx context.Context,
 	flagList []SyncableFlag,
@@ -173,9 +173,9 @@ func (p *FeatureFlagsProxy) SyncFlags(
 	return _result, nil
 }
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterCallback on the IFeatureFlags service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FeatureFlagsProxy) RegisterCallback(
 	ctx context.Context,
 	callback IFeatureFlagsCallback,
@@ -260,9 +260,9 @@ func (p *FeatureFlagsProxy) RegisterCallback(
 	return nil
 }
 
-// UnregisterCallback calls unregisterCallback on the remote Binder endpoint.
+// UnregisterCallback invokes unregisterCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterCallback on the IFeatureFlags service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FeatureFlagsProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IFeatureFlagsCallback,
@@ -347,9 +347,9 @@ func (p *FeatureFlagsProxy) UnregisterCallback(
 	return nil
 }
 
-// QueryFlags calls queryFlags on the remote Binder endpoint.
+// QueryFlags invokes queryFlags on the Binder endpoint and processes its reply.
 //
-// Example: call QueryFlags on the IFeatureFlags service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FeatureFlagsProxy) QueryFlags(
 	ctx context.Context,
 	flagList []SyncableFlag,
@@ -465,9 +465,9 @@ func (p *FeatureFlagsProxy) QueryFlags(
 	return _result, nil
 }
 
-// OverrideFlag calls overrideFlag on the remote Binder endpoint.
+// OverrideFlag invokes overrideFlag on the Binder endpoint and processes its reply.
 //
-// Example: call OverrideFlag on the IFeatureFlags service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FeatureFlagsProxy) OverrideFlag(
 	ctx context.Context,
 	flag SyncableFlag,
@@ -546,9 +546,9 @@ func (p *FeatureFlagsProxy) OverrideFlag(
 	return nil
 }
 
-// ResetFlag calls resetFlag on the remote Binder endpoint.
+// ResetFlag invokes resetFlag on the Binder endpoint and processes its reply.
 //
-// Example: call ResetFlag on the IFeatureFlags service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *FeatureFlagsProxy) ResetFlag(
 	ctx context.Context,
 	flag SyncableFlag,

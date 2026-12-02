@@ -40,9 +40,9 @@ func (p *UnhandledDragCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IUnhandledDragCallback = (*UnhandledDragCallbackProxy)(nil)
 
-// NotifyUnhandledDropComplete calls notifyUnhandledDropComplete on the remote Binder endpoint.
+// NotifyUnhandledDropComplete invokes notifyUnhandledDropComplete on the Binder endpoint without a service reply.
 //
-// Example: call NotifyUnhandledDropComplete on the IUnhandledDragCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UnhandledDragCallbackProxy) NotifyUnhandledDropComplete(
 	ctx context.Context,
 	handled bool,

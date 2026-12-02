@@ -40,9 +40,9 @@ func (p *PinnerServiceProxy) AsBinder() binder.IBinder {
 
 var _ IPinnerService = (*PinnerServiceProxy)(nil)
 
-// GetPinnerStats calls getPinnerStats on the remote Binder endpoint.
+// GetPinnerStats invokes getPinnerStats on the Binder endpoint and processes its reply.
 //
-// Example: call GetPinnerStats on the IPinnerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PinnerServiceProxy) GetPinnerStats(
 	ctx context.Context,
 ) (_result []PinnedFileStat, _err error) {

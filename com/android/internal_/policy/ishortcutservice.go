@@ -40,9 +40,9 @@ func (p *ShortcutServiceProxy) AsBinder() binder.IBinder {
 
 var _ IShortcutService = (*ShortcutServiceProxy)(nil)
 
-// NotifyShortcutKeyPressed calls notifyShortcutKeyPressed on the remote Binder endpoint.
+// NotifyShortcutKeyPressed invokes notifyShortcutKeyPressed on the Binder endpoint without a service reply.
 //
-// Example: call NotifyShortcutKeyPressed on the IShortcutService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ShortcutServiceProxy) NotifyShortcutKeyPressed(
 	ctx context.Context,
 	shortcutCode int64,

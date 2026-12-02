@@ -43,9 +43,9 @@ func (p *SnapshotRuntimeProfileCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISnapshotRuntimeProfileCallback = (*SnapshotRuntimeProfileCallbackProxy)(nil)
 
-// OnSuccess calls onSuccess on the remote Binder endpoint.
+// OnSuccess invokes onSuccess on the Binder endpoint without a service reply.
 //
-// Example: call OnSuccess on the ISnapshotRuntimeProfileCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SnapshotRuntimeProfileCallbackProxy) OnSuccess(
 	ctx context.Context,
 	profileReadFd int32,
@@ -107,9 +107,9 @@ func (p *SnapshotRuntimeProfileCallbackProxy) OnSuccess(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the ISnapshotRuntimeProfileCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SnapshotRuntimeProfileCallbackProxy) OnError(
 	ctx context.Context,
 	errCode int32,

@@ -58,9 +58,9 @@ func (p *VolumeControllerProxy) AsBinder() binder.IBinder {
 
 var _ IVolumeController = (*VolumeControllerProxy)(nil)
 
-// DisplaySafeVolumeWarning calls displaySafeVolumeWarning on the remote Binder endpoint.
+// DisplaySafeVolumeWarning invokes displaySafeVolumeWarning on the Binder endpoint without a service reply.
 //
-// Example: call DisplaySafeVolumeWarning on the IVolumeController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VolumeControllerProxy) DisplaySafeVolumeWarning(
 	ctx context.Context,
 	flags int32,
@@ -122,9 +122,9 @@ func (p *VolumeControllerProxy) DisplaySafeVolumeWarning(
 	return _err
 }
 
-// VolumeChanged calls volumeChanged on the remote Binder endpoint.
+// VolumeChanged invokes volumeChanged on the Binder endpoint without a service reply.
 //
-// Example: call VolumeChanged on the IVolumeController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VolumeControllerProxy) VolumeChanged(
 	ctx context.Context,
 	streamType int32,
@@ -190,9 +190,9 @@ func (p *VolumeControllerProxy) VolumeChanged(
 	return _err
 }
 
-// MasterMuteChanged calls masterMuteChanged on the remote Binder endpoint.
+// MasterMuteChanged invokes masterMuteChanged on the Binder endpoint without a service reply.
 //
-// Example: call MasterMuteChanged on the IVolumeController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VolumeControllerProxy) MasterMuteChanged(
 	ctx context.Context,
 	flags int32,
@@ -254,9 +254,9 @@ func (p *VolumeControllerProxy) MasterMuteChanged(
 	return _err
 }
 
-// SetLayoutDirection calls setLayoutDirection on the remote Binder endpoint.
+// SetLayoutDirection invokes setLayoutDirection on the Binder endpoint without a service reply.
 //
-// Example: call SetLayoutDirection on the IVolumeController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VolumeControllerProxy) SetLayoutDirection(
 	ctx context.Context,
 	layoutDirection int32,
@@ -318,9 +318,9 @@ func (p *VolumeControllerProxy) SetLayoutDirection(
 	return _err
 }
 
-// Dismiss calls dismiss on the remote Binder endpoint.
+// Dismiss invokes dismiss on the Binder endpoint without a service reply.
 //
-// Example: call Dismiss on the IVolumeController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VolumeControllerProxy) Dismiss(
 	ctx context.Context,
 ) (_err error) {
@@ -378,9 +378,9 @@ func (p *VolumeControllerProxy) Dismiss(
 	return _err
 }
 
-// SetA11yMode calls setA11yMode on the remote Binder endpoint.
+// SetA11yMode invokes setA11yMode on the Binder endpoint without a service reply.
 //
-// Example: call SetA11yMode on the IVolumeController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VolumeControllerProxy) SetA11yMode(
 	ctx context.Context,
 	mode int32,
@@ -442,9 +442,9 @@ func (p *VolumeControllerProxy) SetA11yMode(
 	return _err
 }
 
-// DisplayCsdWarning calls displayCsdWarning on the remote Binder endpoint.
+// DisplayCsdWarning invokes displayCsdWarning on the Binder endpoint without a service reply.
 //
-// Example: call DisplayCsdWarning on the IVolumeController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VolumeControllerProxy) DisplayCsdWarning(
 	ctx context.Context,
 	warning int32,

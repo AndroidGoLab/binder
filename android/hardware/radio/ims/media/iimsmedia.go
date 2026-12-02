@@ -46,9 +46,9 @@ func (p *ImsMediaProxy) AsBinder() binder.IBinder {
 
 var _ IImsMedia = (*ImsMediaProxy)(nil)
 
-// SetListener calls setListener on the remote Binder endpoint.
+// SetListener invokes setListener on the Binder endpoint without a service reply.
 //
-// Example: call SetListener on the IImsMedia service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaProxy) SetListener(
 	ctx context.Context,
 	mediaListener IImsMediaListener,
@@ -114,9 +114,9 @@ func (p *ImsMediaProxy) SetListener(
 	return _err
 }
 
-// OpenSession calls openSession on the remote Binder endpoint.
+// OpenSession invokes openSession on the Binder endpoint without a service reply.
 //
-// Example: call OpenSession on the IImsMedia service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaProxy) OpenSession(
 	ctx context.Context,
 	sessionId int32,
@@ -198,9 +198,9 @@ func (p *ImsMediaProxy) OpenSession(
 	return _err
 }
 
-// CloseSession calls closeSession on the remote Binder endpoint.
+// CloseSession invokes closeSession on the Binder endpoint without a service reply.
 //
-// Example: call CloseSession on the IImsMedia service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaProxy) CloseSession(
 	ctx context.Context,
 	sessionId int32,

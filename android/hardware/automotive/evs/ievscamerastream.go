@@ -43,9 +43,9 @@ func (p *EvsCameraStreamProxy) AsBinder() binder.IBinder {
 
 var _ IEvsCameraStream = (*EvsCameraStreamProxy)(nil)
 
-// DeliverFrame calls deliverFrame on the remote Binder endpoint.
+// DeliverFrame invokes deliverFrame on the Binder endpoint without a service reply.
 //
-// Example: call DeliverFrame on the IEvsCameraStream service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EvsCameraStreamProxy) DeliverFrame(
 	ctx context.Context,
 	buffer []BufferDesc,
@@ -123,9 +123,9 @@ func (p *EvsCameraStreamProxy) DeliverFrame(
 	return _err
 }
 
-// Notify calls notify on the remote Binder endpoint.
+// Notify invokes notify on the Binder endpoint without a service reply.
 //
-// Example: call Notify on the IEvsCameraStream service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EvsCameraStreamProxy) Notify(
 	ctx context.Context,
 	event EvsEventDesc,

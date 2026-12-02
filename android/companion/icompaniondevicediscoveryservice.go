@@ -44,9 +44,9 @@ func (p *CompanionDeviceDiscoveryServiceProxy) AsBinder() binder.IBinder {
 
 var _ ICompanionDeviceDiscoveryService = (*CompanionDeviceDiscoveryServiceProxy)(nil)
 
-// StartDiscovery calls startDiscovery on the remote Binder endpoint.
+// StartDiscovery invokes startDiscovery on the Binder endpoint without a service reply.
 //
-// Example: call StartDiscovery on the ICompanionDeviceDiscoveryService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CompanionDeviceDiscoveryServiceProxy) StartDiscovery(
 	ctx context.Context,
 	request AssociationRequest,
@@ -136,9 +136,9 @@ func (p *CompanionDeviceDiscoveryServiceProxy) StartDiscovery(
 	return _err
 }
 
-// OnAssociationCreated calls onAssociationCreated on the remote Binder endpoint.
+// OnAssociationCreated invokes onAssociationCreated on the Binder endpoint without a service reply.
 //
-// Example: call OnAssociationCreated on the ICompanionDeviceDiscoveryService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CompanionDeviceDiscoveryServiceProxy) OnAssociationCreated(
 	ctx context.Context,
 ) (_err error) {

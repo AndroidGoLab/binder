@@ -40,9 +40,9 @@ func (p *GnssMeasurementCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGnssMeasurementCallback = (*GnssMeasurementCallbackProxy)(nil)
 
-// GnssMeasurementCb calls gnssMeasurementCb on the remote Binder endpoint.
+// GnssMeasurementCb invokes gnssMeasurementCb on the Binder endpoint and processes its reply.
 //
-// Example: call GnssMeasurementCb on the IGnssMeasurementCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssMeasurementCallbackProxy) GnssMeasurementCb(
 	ctx context.Context,
 	data GnssData,

@@ -104,9 +104,9 @@ func (p *PlatformCompatProxy) AsBinder() binder.IBinder {
 
 var _ IPlatformCompat = (*PlatformCompatProxy)(nil)
 
-// ReportChange calls reportChange on the remote Binder endpoint.
+// ReportChange invokes reportChange on the Binder endpoint and processes its reply.
 //
-// Example: call ReportChange on the IPlatformCompat service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PlatformCompatProxy) ReportChange(
 	ctx context.Context,
 	changeId int64,
@@ -189,9 +189,9 @@ func (p *PlatformCompatProxy) ReportChange(
 	return nil
 }
 
-// ReportChangeByPackageName calls reportChangeByPackageName on the remote Binder endpoint.
+// ReportChangeByPackageName invokes reportChangeByPackageName on the Binder endpoint and processes its reply.
 //
-// Example: call ReportChangeByPackageName on the IPlatformCompat service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PlatformCompatProxy) ReportChangeByPackageName(
 	ctx context.Context,
 	changeId int64,
@@ -272,9 +272,9 @@ func (p *PlatformCompatProxy) ReportChangeByPackageName(
 	return nil
 }
 
-// ReportChangeByUid calls reportChangeByUid on the remote Binder endpoint.
+// ReportChangeByUid invokes reportChangeByUid on the Binder endpoint and processes its reply.
 //
-// Example: call ReportChangeByUid on the IPlatformCompat service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PlatformCompatProxy) ReportChangeByUid(
 	ctx context.Context,
 	changeId int64,
@@ -351,9 +351,9 @@ func (p *PlatformCompatProxy) ReportChangeByUid(
 	return nil
 }
 
-// IsChangeEnabled calls isChangeEnabled on the remote Binder endpoint.
+// IsChangeEnabled invokes isChangeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsChangeEnabled on the IPlatformCompat service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PlatformCompatProxy) IsChangeEnabled(
 	ctx context.Context,
 	changeId int64,
@@ -441,9 +441,9 @@ func (p *PlatformCompatProxy) IsChangeEnabled(
 	return _result, nil
 }
 
-// IsChangeEnabledByPackageName calls isChangeEnabledByPackageName on the remote Binder endpoint.
+// IsChangeEnabledByPackageName invokes isChangeEnabledByPackageName on the Binder endpoint and processes its reply.
 //
-// Example: call IsChangeEnabledByPackageName on the IPlatformCompat service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PlatformCompatProxy) IsChangeEnabledByPackageName(
 	ctx context.Context,
 	changeId int64,
@@ -529,9 +529,9 @@ func (p *PlatformCompatProxy) IsChangeEnabledByPackageName(
 	return _result, nil
 }
 
-// IsChangeEnabledByUid calls isChangeEnabledByUid on the remote Binder endpoint.
+// IsChangeEnabledByUid invokes isChangeEnabledByUid on the Binder endpoint and processes its reply.
 //
-// Example: call IsChangeEnabledByUid on the IPlatformCompat service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PlatformCompatProxy) IsChangeEnabledByUid(
 	ctx context.Context,
 	changeId int64,
@@ -613,9 +613,9 @@ func (p *PlatformCompatProxy) IsChangeEnabledByUid(
 	return _result, nil
 }
 
-// SetOverrides calls setOverrides on the remote Binder endpoint.
+// SetOverrides invokes setOverrides on the Binder endpoint and processes its reply.
 //
-// Example: call SetOverrides on the IPlatformCompat service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PlatformCompatProxy) SetOverrides(
 	ctx context.Context,
 	overrides CompatibilityChangeConfig,
@@ -698,9 +698,9 @@ func (p *PlatformCompatProxy) SetOverrides(
 	return nil
 }
 
-// PutAllOverridesOnReleaseBuilds calls putAllOverridesOnReleaseBuilds on the remote Binder endpoint.
+// PutAllOverridesOnReleaseBuilds invokes putAllOverridesOnReleaseBuilds on the Binder endpoint and processes its reply.
 //
-// Example: call PutAllOverridesOnReleaseBuilds on the IPlatformCompat service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PlatformCompatProxy) PutAllOverridesOnReleaseBuilds(
 	ctx context.Context,
 	overridesByPackage CompatibilityOverridesByPackageConfig,
@@ -779,9 +779,9 @@ func (p *PlatformCompatProxy) PutAllOverridesOnReleaseBuilds(
 	return nil
 }
 
-// PutOverridesOnReleaseBuilds calls putOverridesOnReleaseBuilds on the remote Binder endpoint.
+// PutOverridesOnReleaseBuilds invokes putOverridesOnReleaseBuilds on the Binder endpoint and processes its reply.
 //
-// Example: call PutOverridesOnReleaseBuilds on the IPlatformCompat service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PlatformCompatProxy) PutOverridesOnReleaseBuilds(
 	ctx context.Context,
 	overrides CompatibilityOverrideConfig,
@@ -864,9 +864,9 @@ func (p *PlatformCompatProxy) PutOverridesOnReleaseBuilds(
 	return nil
 }
 
-// SetOverridesForTest calls setOverridesForTest on the remote Binder endpoint.
+// SetOverridesForTest invokes setOverridesForTest on the Binder endpoint and processes its reply.
 //
-// Example: call SetOverridesForTest on the IPlatformCompat service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PlatformCompatProxy) SetOverridesForTest(
 	ctx context.Context,
 	overrides CompatibilityChangeConfig,
@@ -949,9 +949,9 @@ func (p *PlatformCompatProxy) SetOverridesForTest(
 	return nil
 }
 
-// ClearOverride calls clearOverride on the remote Binder endpoint.
+// ClearOverride invokes clearOverride on the Binder endpoint and processes its reply.
 //
-// Example: call ClearOverride on the IPlatformCompat service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PlatformCompatProxy) ClearOverride(
 	ctx context.Context,
 	changeId int64,
@@ -1033,9 +1033,9 @@ func (p *PlatformCompatProxy) ClearOverride(
 	return _result, nil
 }
 
-// ClearOverrideForTest calls clearOverrideForTest on the remote Binder endpoint.
+// ClearOverrideForTest invokes clearOverrideForTest on the Binder endpoint and processes its reply.
 //
-// Example: call ClearOverrideForTest on the IPlatformCompat service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PlatformCompatProxy) ClearOverrideForTest(
 	ctx context.Context,
 	changeId int64,
@@ -1117,9 +1117,9 @@ func (p *PlatformCompatProxy) ClearOverrideForTest(
 	return _result, nil
 }
 
-// RemoveAllOverridesOnReleaseBuilds calls removeAllOverridesOnReleaseBuilds on the remote Binder endpoint.
+// RemoveAllOverridesOnReleaseBuilds invokes removeAllOverridesOnReleaseBuilds on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveAllOverridesOnReleaseBuilds on the IPlatformCompat service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PlatformCompatProxy) RemoveAllOverridesOnReleaseBuilds(
 	ctx context.Context,
 	overridesToRemoveByPackage CompatibilityOverridesToRemoveByPackageConfig,
@@ -1198,9 +1198,9 @@ func (p *PlatformCompatProxy) RemoveAllOverridesOnReleaseBuilds(
 	return nil
 }
 
-// RemoveOverridesOnReleaseBuilds calls removeOverridesOnReleaseBuilds on the remote Binder endpoint.
+// RemoveOverridesOnReleaseBuilds invokes removeOverridesOnReleaseBuilds on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveOverridesOnReleaseBuilds on the IPlatformCompat service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PlatformCompatProxy) RemoveOverridesOnReleaseBuilds(
 	ctx context.Context,
 	overridesToRemove CompatibilityOverridesToRemoveConfig,
@@ -1283,9 +1283,9 @@ func (p *PlatformCompatProxy) RemoveOverridesOnReleaseBuilds(
 	return nil
 }
 
-// EnableTargetSdkChanges calls enableTargetSdkChanges on the remote Binder endpoint.
+// EnableTargetSdkChanges invokes enableTargetSdkChanges on the Binder endpoint and processes its reply.
 //
-// Example: call EnableTargetSdkChanges on the IPlatformCompat service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PlatformCompatProxy) EnableTargetSdkChanges(
 	ctx context.Context,
 	packageName string,
@@ -1367,9 +1367,9 @@ func (p *PlatformCompatProxy) EnableTargetSdkChanges(
 	return _result, nil
 }
 
-// DisableTargetSdkChanges calls disableTargetSdkChanges on the remote Binder endpoint.
+// DisableTargetSdkChanges invokes disableTargetSdkChanges on the Binder endpoint and processes its reply.
 //
-// Example: call DisableTargetSdkChanges on the IPlatformCompat service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PlatformCompatProxy) DisableTargetSdkChanges(
 	ctx context.Context,
 	packageName string,
@@ -1451,9 +1451,9 @@ func (p *PlatformCompatProxy) DisableTargetSdkChanges(
 	return _result, nil
 }
 
-// ClearOverrides calls clearOverrides on the remote Binder endpoint.
+// ClearOverrides invokes clearOverrides on the Binder endpoint and processes its reply.
 //
-// Example: call ClearOverrides on the IPlatformCompat service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PlatformCompatProxy) ClearOverrides(
 	ctx context.Context,
 	packageName string,
@@ -1526,9 +1526,9 @@ func (p *PlatformCompatProxy) ClearOverrides(
 	return nil
 }
 
-// ClearOverridesForTest calls clearOverridesForTest on the remote Binder endpoint.
+// ClearOverridesForTest invokes clearOverridesForTest on the Binder endpoint and processes its reply.
 //
-// Example: call ClearOverridesForTest on the IPlatformCompat service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PlatformCompatProxy) ClearOverridesForTest(
 	ctx context.Context,
 	packageName string,
@@ -1601,9 +1601,9 @@ func (p *PlatformCompatProxy) ClearOverridesForTest(
 	return nil
 }
 
-// GetAppConfig calls getAppConfig on the remote Binder endpoint.
+// GetAppConfig invokes getAppConfig on the Binder endpoint and processes its reply.
 //
-// Example: call GetAppConfig on the IPlatformCompat service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PlatformCompatProxy) GetAppConfig(
 	ctx context.Context,
 	appInfo pm.ApplicationInfo,
@@ -1692,9 +1692,9 @@ func (p *PlatformCompatProxy) GetAppConfig(
 	return _result, nil
 }
 
-// ListAllChanges calls listAllChanges on the remote Binder endpoint.
+// ListAllChanges invokes listAllChanges on the Binder endpoint and processes its reply.
 //
-// Example: call ListAllChanges on the IPlatformCompat service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PlatformCompatProxy) ListAllChanges(
 	ctx context.Context,
 ) (_result []CompatibilityChangeInfo, _err error) {
@@ -1786,9 +1786,9 @@ func (p *PlatformCompatProxy) ListAllChanges(
 	return _result, nil
 }
 
-// ListUIChanges calls listUIChanges on the remote Binder endpoint.
+// ListUIChanges invokes listUIChanges on the Binder endpoint and processes its reply.
 //
-// Example: call ListUIChanges on the IPlatformCompat service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PlatformCompatProxy) ListUIChanges(
 	ctx context.Context,
 ) (_result []CompatibilityChangeInfo, _err error) {
@@ -1880,9 +1880,9 @@ func (p *PlatformCompatProxy) ListUIChanges(
 	return _result, nil
 }
 
-// GetOverrideValidator calls getOverrideValidator on the remote Binder endpoint.
+// GetOverrideValidator invokes getOverrideValidator on the Binder endpoint and processes its reply.
 //
-// Example: call GetOverrideValidator on the IPlatformCompat service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PlatformCompatProxy) GetOverrideValidator(
 	ctx context.Context,
 ) (_result IOverrideValidator, _err error) {

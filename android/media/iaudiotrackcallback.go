@@ -40,9 +40,9 @@ func (p *AudioTrackCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAudioTrackCallback = (*AudioTrackCallbackProxy)(nil)
 
-// OnCodecFormatChanged calls onCodecFormatChanged on the remote Binder endpoint.
+// OnCodecFormatChanged invokes onCodecFormatChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCodecFormatChanged on the IAudioTrackCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioTrackCallbackProxy) OnCodecFormatChanged(
 	ctx context.Context,
 	audioMetadata []byte,

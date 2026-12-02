@@ -61,9 +61,9 @@ func (p *AdapterProxy) AsBinder() binder.IBinder {
 
 var _ IAdapter = (*AdapterProxy)(nil)
 
-// OffToBleOn calls offToBleOn on the remote Binder endpoint.
+// OffToBleOn invokes offToBleOn on the Binder endpoint without a service reply.
 //
-// Example: call OffToBleOn on the IAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AdapterProxy) OffToBleOn(
 	ctx context.Context,
 	quietMode bool,
@@ -129,9 +129,9 @@ func (p *AdapterProxy) OffToBleOn(
 	return _err
 }
 
-// OnToBleOn calls onToBleOn on the remote Binder endpoint.
+// OnToBleOn invokes onToBleOn on the Binder endpoint without a service reply.
 //
-// Example: call OnToBleOn on the IAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AdapterProxy) OnToBleOn(
 	ctx context.Context,
 ) (_err error) {
@@ -189,9 +189,9 @@ func (p *AdapterProxy) OnToBleOn(
 	return _err
 }
 
-// BleOnToOn calls bleOnToOn on the remote Binder endpoint.
+// BleOnToOn invokes bleOnToOn on the Binder endpoint without a service reply.
 //
-// Example: call BleOnToOn on the IAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AdapterProxy) BleOnToOn(
 	ctx context.Context,
 ) (_err error) {
@@ -249,9 +249,9 @@ func (p *AdapterProxy) BleOnToOn(
 	return _err
 }
 
-// BleOnToOff calls bleOnToOff on the remote Binder endpoint.
+// BleOnToOff invokes bleOnToOff on the Binder endpoint without a service reply.
 //
-// Example: call BleOnToOff on the IAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AdapterProxy) BleOnToOff(
 	ctx context.Context,
 ) (_err error) {
@@ -309,9 +309,9 @@ func (p *AdapterProxy) BleOnToOff(
 	return _err
 }
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint without a service reply.
 //
-// Example: call RegisterCallback on the IAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AdapterProxy) RegisterCallback(
 	ctx context.Context,
 	callback IBluetoothCallback,
@@ -377,9 +377,9 @@ func (p *AdapterProxy) RegisterCallback(
 	return _err
 }
 
-// UnregisterCallback calls unregisterCallback on the remote Binder endpoint.
+// UnregisterCallback invokes unregisterCallback on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterCallback on the IAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AdapterProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IBluetoothCallback,
@@ -445,9 +445,9 @@ func (p *AdapterProxy) UnregisterCallback(
 	return _err
 }
 
-// UnregAllGattClient calls unregAllGattClient on the remote Binder endpoint.
+// UnregAllGattClient invokes unregAllGattClient on the Binder endpoint without a service reply.
 //
-// Example: call UnregAllGattClient on the IAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AdapterProxy) UnregAllGattClient(
 	ctx context.Context,
 ) (_err error) {
@@ -505,9 +505,9 @@ func (p *AdapterProxy) UnregAllGattClient(
 	return _err
 }
 
-// KillBluetoothProcess calls killBluetoothProcess on the remote Binder endpoint.
+// KillBluetoothProcess invokes killBluetoothProcess on the Binder endpoint without a service reply.
 //
-// Example: call KillBluetoothProcess on the IAdapter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AdapterProxy) KillBluetoothProcess(
 	ctx context.Context,
 ) (_err error) {

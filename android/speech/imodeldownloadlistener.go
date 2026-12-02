@@ -49,9 +49,9 @@ func (p *ModelDownloadListenerProxy) AsBinder() binder.IBinder {
 
 var _ IModelDownloadListener = (*ModelDownloadListenerProxy)(nil)
 
-// OnProgress calls onProgress on the remote Binder endpoint.
+// OnProgress invokes onProgress on the Binder endpoint without a service reply.
 //
-// Example: call OnProgress on the IModelDownloadListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ModelDownloadListenerProxy) OnProgress(
 	ctx context.Context,
 	completedPercent int32,
@@ -113,9 +113,9 @@ func (p *ModelDownloadListenerProxy) OnProgress(
 	return _err
 }
 
-// OnSuccess calls onSuccess on the remote Binder endpoint.
+// OnSuccess invokes onSuccess on the Binder endpoint without a service reply.
 //
-// Example: call OnSuccess on the IModelDownloadListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ModelDownloadListenerProxy) OnSuccess(
 	ctx context.Context,
 ) (_err error) {
@@ -173,9 +173,9 @@ func (p *ModelDownloadListenerProxy) OnSuccess(
 	return _err
 }
 
-// OnScheduled calls onScheduled on the remote Binder endpoint.
+// OnScheduled invokes onScheduled on the Binder endpoint without a service reply.
 //
-// Example: call OnScheduled on the IModelDownloadListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ModelDownloadListenerProxy) OnScheduled(
 	ctx context.Context,
 ) (_err error) {
@@ -233,9 +233,9 @@ func (p *ModelDownloadListenerProxy) OnScheduled(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IModelDownloadListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ModelDownloadListenerProxy) OnError(
 	ctx context.Context,
 	error_ int32,

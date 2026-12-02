@@ -51,9 +51,9 @@ func (p *PowerStatsServiceProxy) AsBinder() binder.IBinder {
 
 var _ IPowerStatsService = (*PowerStatsServiceProxy)(nil)
 
-// GetSupportedPowerMonitors calls getSupportedPowerMonitors on the remote Binder endpoint.
+// GetSupportedPowerMonitors invokes getSupportedPowerMonitors on the Binder endpoint without a service reply.
 //
-// Example: call GetSupportedPowerMonitors on the IPowerStatsService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PowerStatsServiceProxy) GetSupportedPowerMonitors(
 	ctx context.Context,
 	resultReceiver ResultReceiver,
@@ -121,9 +121,9 @@ func (p *PowerStatsServiceProxy) GetSupportedPowerMonitors(
 	return _err
 }
 
-// GetPowerMonitorReadings calls getPowerMonitorReadings on the remote Binder endpoint.
+// GetPowerMonitorReadings invokes getPowerMonitorReadings on the Binder endpoint without a service reply.
 //
-// Example: call GetPowerMonitorReadings on the IPowerStatsService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PowerStatsServiceProxy) GetPowerMonitorReadings(
 	ctx context.Context,
 	powerMonitorIndices []int32,

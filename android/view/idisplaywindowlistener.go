@@ -57,9 +57,9 @@ func (p *DisplayWindowListenerProxy) AsBinder() binder.IBinder {
 
 var _ IDisplayWindowListener = (*DisplayWindowListenerProxy)(nil)
 
-// OnDisplayAdded calls onDisplayAdded on the remote Binder endpoint.
+// OnDisplayAdded invokes onDisplayAdded on the Binder endpoint without a service reply.
 //
-// Example: call OnDisplayAdded on the IDisplayWindowListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayWindowListenerProxy) OnDisplayAdded(
 	ctx context.Context,
 	displayId int32,
@@ -121,9 +121,9 @@ func (p *DisplayWindowListenerProxy) OnDisplayAdded(
 	return _err
 }
 
-// OnDisplayConfigurationChanged calls onDisplayConfigurationChanged on the remote Binder endpoint.
+// OnDisplayConfigurationChanged invokes onDisplayConfigurationChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnDisplayConfigurationChanged on the IDisplayWindowListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayWindowListenerProxy) OnDisplayConfigurationChanged(
 	ctx context.Context,
 	displayId int32,
@@ -195,9 +195,9 @@ func (p *DisplayWindowListenerProxy) OnDisplayConfigurationChanged(
 	return _err
 }
 
-// OnDisplayRemoved calls onDisplayRemoved on the remote Binder endpoint.
+// OnDisplayRemoved invokes onDisplayRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnDisplayRemoved on the IDisplayWindowListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayWindowListenerProxy) OnDisplayRemoved(
 	ctx context.Context,
 	displayId int32,
@@ -259,9 +259,9 @@ func (p *DisplayWindowListenerProxy) OnDisplayRemoved(
 	return _err
 }
 
-// OnFixedRotationStarted calls onFixedRotationStarted on the remote Binder endpoint.
+// OnFixedRotationStarted invokes onFixedRotationStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnFixedRotationStarted on the IDisplayWindowListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayWindowListenerProxy) OnFixedRotationStarted(
 	ctx context.Context,
 	displayId int32,
@@ -327,9 +327,9 @@ func (p *DisplayWindowListenerProxy) OnFixedRotationStarted(
 	return _err
 }
 
-// OnFixedRotationFinished calls onFixedRotationFinished on the remote Binder endpoint.
+// OnFixedRotationFinished invokes onFixedRotationFinished on the Binder endpoint without a service reply.
 //
-// Example: call OnFixedRotationFinished on the IDisplayWindowListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayWindowListenerProxy) OnFixedRotationFinished(
 	ctx context.Context,
 	displayId int32,
@@ -391,9 +391,9 @@ func (p *DisplayWindowListenerProxy) OnFixedRotationFinished(
 	return _err
 }
 
-// OnKeepClearAreasChanged calls onKeepClearAreasChanged on the remote Binder endpoint.
+// OnKeepClearAreasChanged invokes onKeepClearAreasChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnKeepClearAreasChanged on the IDisplayWindowListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayWindowListenerProxy) OnKeepClearAreasChanged(
 	ctx context.Context,
 	displayId int32,

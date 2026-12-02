@@ -44,9 +44,9 @@ func (p *PrinterDiscoveryObserverProxy) AsBinder() binder.IBinder {
 
 var _ IPrinterDiscoveryObserver = (*PrinterDiscoveryObserverProxy)(nil)
 
-// OnPrintersAdded calls onPrintersAdded on the remote Binder endpoint.
+// OnPrintersAdded invokes onPrintersAdded on the Binder endpoint without a service reply.
 //
-// Example: call OnPrintersAdded on the IPrinterDiscoveryObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrinterDiscoveryObserverProxy) OnPrintersAdded(
 	ctx context.Context,
 	printers pm.ParceledListSlice,
@@ -114,9 +114,9 @@ func (p *PrinterDiscoveryObserverProxy) OnPrintersAdded(
 	return _err
 }
 
-// OnPrintersRemoved calls onPrintersRemoved on the remote Binder endpoint.
+// OnPrintersRemoved invokes onPrintersRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnPrintersRemoved on the IPrinterDiscoveryObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrinterDiscoveryObserverProxy) OnPrintersRemoved(
 	ctx context.Context,
 	printerIds pm.ParceledListSlice,

@@ -41,9 +41,9 @@ func (p *GameSessionServiceProxy) AsBinder() binder.IBinder {
 
 var _ IGameSessionService = (*GameSessionServiceProxy)(nil)
 
-// Create calls create on the remote Binder endpoint.
+// Create invokes create on the Binder endpoint without a service reply.
 //
-// Example: call Create on the IGameSessionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GameSessionServiceProxy) Create(
 	ctx context.Context,
 	gameSessionController IGameSessionController,

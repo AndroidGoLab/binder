@@ -71,9 +71,9 @@ func (p *SharedConnectivityServiceProxy) AsBinder() binder.IBinder {
 
 var _ ISharedConnectivityService = (*SharedConnectivityServiceProxy)(nil)
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterCallback on the ISharedConnectivityService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SharedConnectivityServiceProxy) RegisterCallback(
 	ctx context.Context,
 	callback ISharedConnectivityCallback,
@@ -158,9 +158,9 @@ func (p *SharedConnectivityServiceProxy) RegisterCallback(
 	return nil
 }
 
-// UnregisterCallback calls unregisterCallback on the remote Binder endpoint.
+// UnregisterCallback invokes unregisterCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterCallback on the ISharedConnectivityService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SharedConnectivityServiceProxy) UnregisterCallback(
 	ctx context.Context,
 	callback ISharedConnectivityCallback,
@@ -245,9 +245,9 @@ func (p *SharedConnectivityServiceProxy) UnregisterCallback(
 	return nil
 }
 
-// ConnectHotspotNetwork calls connectHotspotNetwork on the remote Binder endpoint.
+// ConnectHotspotNetwork invokes connectHotspotNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call ConnectHotspotNetwork on the ISharedConnectivityService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SharedConnectivityServiceProxy) ConnectHotspotNetwork(
 	ctx context.Context,
 	network *app.HotspotNetwork,
@@ -323,9 +323,9 @@ func (p *SharedConnectivityServiceProxy) ConnectHotspotNetwork(
 	return nil
 }
 
-// DisconnectHotspotNetwork calls disconnectHotspotNetwork on the remote Binder endpoint.
+// DisconnectHotspotNetwork invokes disconnectHotspotNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call DisconnectHotspotNetwork on the ISharedConnectivityService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SharedConnectivityServiceProxy) DisconnectHotspotNetwork(
 	ctx context.Context,
 	network *app.HotspotNetwork,
@@ -401,9 +401,9 @@ func (p *SharedConnectivityServiceProxy) DisconnectHotspotNetwork(
 	return nil
 }
 
-// ConnectKnownNetwork calls connectKnownNetwork on the remote Binder endpoint.
+// ConnectKnownNetwork invokes connectKnownNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call ConnectKnownNetwork on the ISharedConnectivityService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SharedConnectivityServiceProxy) ConnectKnownNetwork(
 	ctx context.Context,
 	network *app.KnownNetwork,
@@ -479,9 +479,9 @@ func (p *SharedConnectivityServiceProxy) ConnectKnownNetwork(
 	return nil
 }
 
-// ForgetKnownNetwork calls forgetKnownNetwork on the remote Binder endpoint.
+// ForgetKnownNetwork invokes forgetKnownNetwork on the Binder endpoint and processes its reply.
 //
-// Example: call ForgetKnownNetwork on the ISharedConnectivityService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SharedConnectivityServiceProxy) ForgetKnownNetwork(
 	ctx context.Context,
 	network *app.KnownNetwork,
@@ -557,9 +557,9 @@ func (p *SharedConnectivityServiceProxy) ForgetKnownNetwork(
 	return nil
 }
 
-// GetHotspotNetworks calls getHotspotNetworks on the remote Binder endpoint.
+// GetHotspotNetworks invokes getHotspotNetworks on the Binder endpoint and processes its reply.
 //
-// Example: call GetHotspotNetworks on the ISharedConnectivityService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SharedConnectivityServiceProxy) GetHotspotNetworks(
 	ctx context.Context,
 ) (_result []app.HotspotNetwork, _err error) {
@@ -641,9 +641,9 @@ func (p *SharedConnectivityServiceProxy) GetHotspotNetworks(
 	return _result, nil
 }
 
-// GetKnownNetworks calls getKnownNetworks on the remote Binder endpoint.
+// GetKnownNetworks invokes getKnownNetworks on the Binder endpoint and processes its reply.
 //
-// Example: call GetKnownNetworks on the ISharedConnectivityService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SharedConnectivityServiceProxy) GetKnownNetworks(
 	ctx context.Context,
 ) (_result []app.KnownNetwork, _err error) {
@@ -725,9 +725,9 @@ func (p *SharedConnectivityServiceProxy) GetKnownNetworks(
 	return _result, nil
 }
 
-// GetSettingsState calls getSettingsState on the remote Binder endpoint.
+// GetSettingsState invokes getSettingsState on the Binder endpoint and processes its reply.
 //
-// Example: call GetSettingsState on the ISharedConnectivityService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SharedConnectivityServiceProxy) GetSettingsState(
 	ctx context.Context,
 ) (_result *app.SharedConnectivitySettingsState, _err error) {
@@ -806,9 +806,9 @@ func (p *SharedConnectivityServiceProxy) GetSettingsState(
 	return _result, nil
 }
 
-// GetHotspotNetworkConnectionStatus calls getHotspotNetworkConnectionStatus on the remote Binder endpoint.
+// GetHotspotNetworkConnectionStatus invokes getHotspotNetworkConnectionStatus on the Binder endpoint and processes its reply.
 //
-// Example: call GetHotspotNetworkConnectionStatus on the ISharedConnectivityService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SharedConnectivityServiceProxy) GetHotspotNetworkConnectionStatus(
 	ctx context.Context,
 ) (_result *app.HotspotNetworkConnectionStatus, _err error) {
@@ -887,9 +887,9 @@ func (p *SharedConnectivityServiceProxy) GetHotspotNetworkConnectionStatus(
 	return _result, nil
 }
 
-// GetKnownNetworkConnectionStatus calls getKnownNetworkConnectionStatus on the remote Binder endpoint.
+// GetKnownNetworkConnectionStatus invokes getKnownNetworkConnectionStatus on the Binder endpoint and processes its reply.
 //
-// Example: call GetKnownNetworkConnectionStatus on the ISharedConnectivityService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SharedConnectivityServiceProxy) GetKnownNetworkConnectionStatus(
 	ctx context.Context,
 ) (_result *app.KnownNetworkConnectionStatus, _err error) {

@@ -75,9 +75,9 @@ func (p *BackupAgentProxy) AsBinder() binder.IBinder {
 
 var _ IBackupAgent = (*BackupAgentProxy)(nil)
 
-// DoBackup calls doBackup on the remote Binder endpoint.
+// DoBackup invokes doBackup on the Binder endpoint without a service reply.
 //
-// Example: call DoBackup on the IBackupAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupAgentProxy) DoBackup(
 	ctx context.Context,
 	oldState int32,
@@ -163,9 +163,9 @@ func (p *BackupAgentProxy) DoBackup(
 	return _err
 }
 
-// DoRestore calls doRestore on the remote Binder endpoint.
+// DoRestore invokes doRestore on the Binder endpoint without a service reply.
 //
-// Example: call DoRestore on the IBackupAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupAgentProxy) DoRestore(
 	ctx context.Context,
 	data int32,
@@ -247,9 +247,9 @@ func (p *BackupAgentProxy) DoRestore(
 	return _err
 }
 
-// DoRestoreWithExcludedKeys calls doRestoreWithExcludedKeys on the remote Binder endpoint.
+// DoRestoreWithExcludedKeys invokes doRestoreWithExcludedKeys on the Binder endpoint without a service reply.
 //
-// Example: call DoRestoreWithExcludedKeys on the IBackupAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupAgentProxy) DoRestoreWithExcludedKeys(
 	ctx context.Context,
 	data int32,
@@ -349,9 +349,9 @@ func (p *BackupAgentProxy) DoRestoreWithExcludedKeys(
 	return _err
 }
 
-// DoFullBackup calls doFullBackup on the remote Binder endpoint.
+// DoFullBackup invokes doFullBackup on the Binder endpoint without a service reply.
 //
-// Example: call DoFullBackup on the IBackupAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupAgentProxy) DoFullBackup(
 	ctx context.Context,
 	data int32,
@@ -433,9 +433,9 @@ func (p *BackupAgentProxy) DoFullBackup(
 	return _err
 }
 
-// DoMeasureFullBackup calls doMeasureFullBackup on the remote Binder endpoint.
+// DoMeasureFullBackup invokes doMeasureFullBackup on the Binder endpoint without a service reply.
 //
-// Example: call DoMeasureFullBackup on the IBackupAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupAgentProxy) DoMeasureFullBackup(
 	ctx context.Context,
 	quotaBytes int64,
@@ -513,9 +513,9 @@ func (p *BackupAgentProxy) DoMeasureFullBackup(
 	return _err
 }
 
-// DoQuotaExceeded calls doQuotaExceeded on the remote Binder endpoint.
+// DoQuotaExceeded invokes doQuotaExceeded on the Binder endpoint without a service reply.
 //
-// Example: call DoQuotaExceeded on the IBackupAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupAgentProxy) DoQuotaExceeded(
 	ctx context.Context,
 	backupDataBytes int64,
@@ -589,9 +589,9 @@ func (p *BackupAgentProxy) DoQuotaExceeded(
 	return _err
 }
 
-// DoRestoreFile calls doRestoreFile on the remote Binder endpoint.
+// DoRestoreFile invokes doRestoreFile on the Binder endpoint without a service reply.
 //
-// Example: call DoRestoreFile on the IBackupAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupAgentProxy) DoRestoreFile(
 	ctx context.Context,
 	data int32,
@@ -689,9 +689,9 @@ func (p *BackupAgentProxy) DoRestoreFile(
 	return _err
 }
 
-// DoRestoreFinished calls doRestoreFinished on the remote Binder endpoint.
+// DoRestoreFinished invokes doRestoreFinished on the Binder endpoint without a service reply.
 //
-// Example: call DoRestoreFinished on the IBackupAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupAgentProxy) DoRestoreFinished(
 	ctx context.Context,
 	token int32,
@@ -761,9 +761,9 @@ func (p *BackupAgentProxy) DoRestoreFinished(
 	return _err
 }
 
-// Fail calls fail on the remote Binder endpoint.
+// Fail invokes fail on the Binder endpoint without a service reply.
 //
-// Example: call Fail on the IBackupAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupAgentProxy) Fail(
 	ctx context.Context,
 	message string,
@@ -825,9 +825,9 @@ func (p *BackupAgentProxy) Fail(
 	return _err
 }
 
-// GetLoggerResults calls getLoggerResults on the remote Binder endpoint.
+// GetLoggerResults invokes getLoggerResults on the Binder endpoint without a service reply.
 //
-// Example: call GetLoggerResults on the IBackupAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupAgentProxy) GetLoggerResults(
 	ctx context.Context,
 	resultsFuture infra.AndroidFuture,
@@ -895,9 +895,9 @@ func (p *BackupAgentProxy) GetLoggerResults(
 	return _err
 }
 
-// GetOperationType calls getOperationType on the remote Binder endpoint.
+// GetOperationType invokes getOperationType on the Binder endpoint without a service reply.
 //
-// Example: call GetOperationType on the IBackupAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupAgentProxy) GetOperationType(
 	ctx context.Context,
 	operationTypeFuture infra.AndroidFuture,
@@ -965,9 +965,9 @@ func (p *BackupAgentProxy) GetOperationType(
 	return _err
 }
 
-// ClearBackupRestoreEventLogger calls clearBackupRestoreEventLogger on the remote Binder endpoint.
+// ClearBackupRestoreEventLogger invokes clearBackupRestoreEventLogger on the Binder endpoint without a service reply.
 //
-// Example: call ClearBackupRestoreEventLogger on the IBackupAgent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BackupAgentProxy) ClearBackupRestoreEventLogger(
 	ctx context.Context,
 ) (_err error) {

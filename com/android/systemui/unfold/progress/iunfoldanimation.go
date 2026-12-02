@@ -40,9 +40,9 @@ func (p *UnfoldAnimationProxy) AsBinder() binder.IBinder {
 
 var _ IUnfoldAnimation = (*UnfoldAnimationProxy)(nil)
 
-// SetListener calls setListener on the remote Binder endpoint.
+// SetListener invokes setListener on the Binder endpoint without a service reply.
 //
-// Example: call SetListener on the IUnfoldAnimation service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UnfoldAnimationProxy) SetListener(
 	ctx context.Context,
 	listener IUnfoldTransitionListener,

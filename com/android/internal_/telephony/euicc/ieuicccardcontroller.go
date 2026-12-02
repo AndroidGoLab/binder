@@ -106,9 +106,9 @@ func (p *EuiccCardControllerProxy) AsBinder() binder.IBinder {
 
 var _ IEuiccCardController = (*EuiccCardControllerProxy)(nil)
 
-// GetAllProfiles calls getAllProfiles on the remote Binder endpoint.
+// GetAllProfiles invokes getAllProfiles on the Binder endpoint without a service reply.
 //
-// Example: call GetAllProfiles on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) GetAllProfiles(
 	ctx context.Context,
 	cardId string,
@@ -182,9 +182,9 @@ func (p *EuiccCardControllerProxy) GetAllProfiles(
 	return _err
 }
 
-// GetProfile calls getProfile on the remote Binder endpoint.
+// GetProfile invokes getProfile on the Binder endpoint without a service reply.
 //
-// Example: call GetProfile on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) GetProfile(
 	ctx context.Context,
 	cardId string,
@@ -262,9 +262,9 @@ func (p *EuiccCardControllerProxy) GetProfile(
 	return _err
 }
 
-// GetEnabledProfile calls getEnabledProfile on the remote Binder endpoint.
+// GetEnabledProfile invokes getEnabledProfile on the Binder endpoint without a service reply.
 //
-// Example: call GetEnabledProfile on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) GetEnabledProfile(
 	ctx context.Context,
 	cardId string,
@@ -342,9 +342,9 @@ func (p *EuiccCardControllerProxy) GetEnabledProfile(
 	return _err
 }
 
-// DisableProfile calls disableProfile on the remote Binder endpoint.
+// DisableProfile invokes disableProfile on the Binder endpoint without a service reply.
 //
-// Example: call DisableProfile on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) DisableProfile(
 	ctx context.Context,
 	cardId string,
@@ -426,9 +426,9 @@ func (p *EuiccCardControllerProxy) DisableProfile(
 	return _err
 }
 
-// SwitchToProfile calls switchToProfile on the remote Binder endpoint.
+// SwitchToProfile invokes switchToProfile on the Binder endpoint without a service reply.
 //
-// Example: call SwitchToProfile on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) SwitchToProfile(
 	ctx context.Context,
 	cardId string,
@@ -514,9 +514,9 @@ func (p *EuiccCardControllerProxy) SwitchToProfile(
 	return _err
 }
 
-// SetNickname calls setNickname on the remote Binder endpoint.
+// SetNickname invokes setNickname on the Binder endpoint without a service reply.
 //
-// Example: call SetNickname on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) SetNickname(
 	ctx context.Context,
 	cardId string,
@@ -598,9 +598,9 @@ func (p *EuiccCardControllerProxy) SetNickname(
 	return _err
 }
 
-// DeleteProfile calls deleteProfile on the remote Binder endpoint.
+// DeleteProfile invokes deleteProfile on the Binder endpoint without a service reply.
 //
-// Example: call DeleteProfile on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) DeleteProfile(
 	ctx context.Context,
 	cardId string,
@@ -678,9 +678,9 @@ func (p *EuiccCardControllerProxy) DeleteProfile(
 	return _err
 }
 
-// ResetMemory calls resetMemory on the remote Binder endpoint.
+// ResetMemory invokes resetMemory on the Binder endpoint without a service reply.
 //
-// Example: call ResetMemory on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) ResetMemory(
 	ctx context.Context,
 	cardId string,
@@ -758,9 +758,9 @@ func (p *EuiccCardControllerProxy) ResetMemory(
 	return _err
 }
 
-// GetDefaultSmdpAddress calls getDefaultSmdpAddress on the remote Binder endpoint.
+// GetDefaultSmdpAddress invokes getDefaultSmdpAddress on the Binder endpoint without a service reply.
 //
-// Example: call GetDefaultSmdpAddress on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) GetDefaultSmdpAddress(
 	ctx context.Context,
 	cardId string,
@@ -834,9 +834,9 @@ func (p *EuiccCardControllerProxy) GetDefaultSmdpAddress(
 	return _err
 }
 
-// GetSmdsAddress calls getSmdsAddress on the remote Binder endpoint.
+// GetSmdsAddress invokes getSmdsAddress on the Binder endpoint without a service reply.
 //
-// Example: call GetSmdsAddress on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) GetSmdsAddress(
 	ctx context.Context,
 	cardId string,
@@ -910,9 +910,9 @@ func (p *EuiccCardControllerProxy) GetSmdsAddress(
 	return _err
 }
 
-// SetDefaultSmdpAddress calls setDefaultSmdpAddress on the remote Binder endpoint.
+// SetDefaultSmdpAddress invokes setDefaultSmdpAddress on the Binder endpoint without a service reply.
 //
-// Example: call SetDefaultSmdpAddress on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) SetDefaultSmdpAddress(
 	ctx context.Context,
 	cardId string,
@@ -990,9 +990,9 @@ func (p *EuiccCardControllerProxy) SetDefaultSmdpAddress(
 	return _err
 }
 
-// GetRulesAuthTable calls getRulesAuthTable on the remote Binder endpoint.
+// GetRulesAuthTable invokes getRulesAuthTable on the Binder endpoint without a service reply.
 //
-// Example: call GetRulesAuthTable on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) GetRulesAuthTable(
 	ctx context.Context,
 	cardId string,
@@ -1066,9 +1066,9 @@ func (p *EuiccCardControllerProxy) GetRulesAuthTable(
 	return _err
 }
 
-// GetEuiccChallenge calls getEuiccChallenge on the remote Binder endpoint.
+// GetEuiccChallenge invokes getEuiccChallenge on the Binder endpoint without a service reply.
 //
-// Example: call GetEuiccChallenge on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) GetEuiccChallenge(
 	ctx context.Context,
 	cardId string,
@@ -1142,9 +1142,9 @@ func (p *EuiccCardControllerProxy) GetEuiccChallenge(
 	return _err
 }
 
-// GetEuiccInfo1 calls getEuiccInfo1 on the remote Binder endpoint.
+// GetEuiccInfo1 invokes getEuiccInfo1 on the Binder endpoint without a service reply.
 //
-// Example: call GetEuiccInfo1 on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) GetEuiccInfo1(
 	ctx context.Context,
 	cardId string,
@@ -1218,9 +1218,9 @@ func (p *EuiccCardControllerProxy) GetEuiccInfo1(
 	return _err
 }
 
-// GetEuiccInfo2 calls getEuiccInfo2 on the remote Binder endpoint.
+// GetEuiccInfo2 invokes getEuiccInfo2 on the Binder endpoint without a service reply.
 //
-// Example: call GetEuiccInfo2 on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) GetEuiccInfo2(
 	ctx context.Context,
 	cardId string,
@@ -1294,9 +1294,9 @@ func (p *EuiccCardControllerProxy) GetEuiccInfo2(
 	return _err
 }
 
-// AuthenticateServer calls authenticateServer on the remote Binder endpoint.
+// AuthenticateServer invokes authenticateServer on the Binder endpoint without a service reply.
 //
-// Example: call AuthenticateServer on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) AuthenticateServer(
 	ctx context.Context,
 	cardId string,
@@ -1390,9 +1390,9 @@ func (p *EuiccCardControllerProxy) AuthenticateServer(
 	return _err
 }
 
-// PrepareDownload calls prepareDownload on the remote Binder endpoint.
+// PrepareDownload invokes prepareDownload on the Binder endpoint without a service reply.
 //
-// Example: call PrepareDownload on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) PrepareDownload(
 	ctx context.Context,
 	cardId string,
@@ -1482,9 +1482,9 @@ func (p *EuiccCardControllerProxy) PrepareDownload(
 	return _err
 }
 
-// LoadBoundProfilePackage calls loadBoundProfilePackage on the remote Binder endpoint.
+// LoadBoundProfilePackage invokes loadBoundProfilePackage on the Binder endpoint without a service reply.
 //
-// Example: call LoadBoundProfilePackage on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) LoadBoundProfilePackage(
 	ctx context.Context,
 	cardId string,
@@ -1562,9 +1562,9 @@ func (p *EuiccCardControllerProxy) LoadBoundProfilePackage(
 	return _err
 }
 
-// CancelSession calls cancelSession on the remote Binder endpoint.
+// CancelSession invokes cancelSession on the Binder endpoint without a service reply.
 //
-// Example: call CancelSession on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) CancelSession(
 	ctx context.Context,
 	cardId string,
@@ -1646,9 +1646,9 @@ func (p *EuiccCardControllerProxy) CancelSession(
 	return _err
 }
 
-// ListNotifications calls listNotifications on the remote Binder endpoint.
+// ListNotifications invokes listNotifications on the Binder endpoint without a service reply.
 //
-// Example: call ListNotifications on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) ListNotifications(
 	ctx context.Context,
 	cardId string,
@@ -1726,9 +1726,9 @@ func (p *EuiccCardControllerProxy) ListNotifications(
 	return _err
 }
 
-// RetrieveNotificationList calls retrieveNotificationList on the remote Binder endpoint.
+// RetrieveNotificationList invokes retrieveNotificationList on the Binder endpoint without a service reply.
 //
-// Example: call RetrieveNotificationList on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) RetrieveNotificationList(
 	ctx context.Context,
 	cardId string,
@@ -1806,9 +1806,9 @@ func (p *EuiccCardControllerProxy) RetrieveNotificationList(
 	return _err
 }
 
-// RetrieveNotification calls retrieveNotification on the remote Binder endpoint.
+// RetrieveNotification invokes retrieveNotification on the Binder endpoint without a service reply.
 //
-// Example: call RetrieveNotification on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) RetrieveNotification(
 	ctx context.Context,
 	cardId string,
@@ -1886,9 +1886,9 @@ func (p *EuiccCardControllerProxy) RetrieveNotification(
 	return _err
 }
 
-// RemoveNotificationFromList calls removeNotificationFromList on the remote Binder endpoint.
+// RemoveNotificationFromList invokes removeNotificationFromList on the Binder endpoint without a service reply.
 //
-// Example: call RemoveNotificationFromList on the IEuiccCardController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EuiccCardControllerProxy) RemoveNotificationFromList(
 	ctx context.Context,
 	cardId string,

@@ -92,9 +92,9 @@ func (p *NetworkAgentRegistryProxy) AsBinder() binder.IBinder {
 
 var _ INetworkAgentRegistry = (*NetworkAgentRegistryProxy)(nil)
 
-// SendNetworkCapabilities calls sendNetworkCapabilities on the remote Binder endpoint.
+// SendNetworkCapabilities invokes sendNetworkCapabilities on the Binder endpoint without a service reply.
 //
-// Example: call SendNetworkCapabilities on the INetworkAgentRegistry service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentRegistryProxy) SendNetworkCapabilities(
 	ctx context.Context,
 	nc *NetworkCapabilities,
@@ -159,9 +159,9 @@ func (p *NetworkAgentRegistryProxy) SendNetworkCapabilities(
 	return _err
 }
 
-// SendLinkProperties calls sendLinkProperties on the remote Binder endpoint.
+// SendLinkProperties invokes sendLinkProperties on the Binder endpoint without a service reply.
 //
-// Example: call SendLinkProperties on the INetworkAgentRegistry service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentRegistryProxy) SendLinkProperties(
 	ctx context.Context,
 	lp *LinkProperties,
@@ -226,9 +226,9 @@ func (p *NetworkAgentRegistryProxy) SendLinkProperties(
 	return _err
 }
 
-// SendNetworkInfo calls sendNetworkInfo on the remote Binder endpoint.
+// SendNetworkInfo invokes sendNetworkInfo on the Binder endpoint without a service reply.
 //
-// Example: call SendNetworkInfo on the INetworkAgentRegistry service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentRegistryProxy) SendNetworkInfo(
 	ctx context.Context,
 	info *NetworkInfo,
@@ -293,9 +293,9 @@ func (p *NetworkAgentRegistryProxy) SendNetworkInfo(
 	return _err
 }
 
-// SendLocalNetworkConfig calls sendLocalNetworkConfig on the remote Binder endpoint.
+// SendLocalNetworkConfig invokes sendLocalNetworkConfig on the Binder endpoint without a service reply.
 //
-// Example: call SendLocalNetworkConfig on the INetworkAgentRegistry service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentRegistryProxy) SendLocalNetworkConfig(
 	ctx context.Context,
 	config *LocalNetworkConfig,
@@ -360,9 +360,9 @@ func (p *NetworkAgentRegistryProxy) SendLocalNetworkConfig(
 	return _err
 }
 
-// SendScore calls sendScore on the remote Binder endpoint.
+// SendScore invokes sendScore on the Binder endpoint without a service reply.
 //
-// Example: call SendScore on the INetworkAgentRegistry service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentRegistryProxy) SendScore(
 	ctx context.Context,
 	score NetworkScore,
@@ -430,9 +430,9 @@ func (p *NetworkAgentRegistryProxy) SendScore(
 	return _err
 }
 
-// SendExplicitlySelected calls sendExplicitlySelected on the remote Binder endpoint.
+// SendExplicitlySelected invokes sendExplicitlySelected on the Binder endpoint without a service reply.
 //
-// Example: call SendExplicitlySelected on the INetworkAgentRegistry service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentRegistryProxy) SendExplicitlySelected(
 	ctx context.Context,
 	explicitlySelected bool,
@@ -498,9 +498,9 @@ func (p *NetworkAgentRegistryProxy) SendExplicitlySelected(
 	return _err
 }
 
-// SendSocketKeepaliveEvent calls sendSocketKeepaliveEvent on the remote Binder endpoint.
+// SendSocketKeepaliveEvent invokes sendSocketKeepaliveEvent on the Binder endpoint without a service reply.
 //
-// Example: call SendSocketKeepaliveEvent on the INetworkAgentRegistry service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentRegistryProxy) SendSocketKeepaliveEvent(
 	ctx context.Context,
 	slot int32,
@@ -566,9 +566,9 @@ func (p *NetworkAgentRegistryProxy) SendSocketKeepaliveEvent(
 	return _err
 }
 
-// SendUnderlyingNetworks calls sendUnderlyingNetworks on the remote Binder endpoint.
+// SendUnderlyingNetworks invokes sendUnderlyingNetworks on the Binder endpoint without a service reply.
 //
-// Example: call SendUnderlyingNetworks on the INetworkAgentRegistry service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentRegistryProxy) SendUnderlyingNetworks(
 	ctx context.Context,
 	networks []Network,
@@ -650,9 +650,9 @@ func (p *NetworkAgentRegistryProxy) SendUnderlyingNetworks(
 	return _err
 }
 
-// SendEpsQosSessionAvailable calls sendEpsQosSessionAvailable on the remote Binder endpoint.
+// SendEpsQosSessionAvailable invokes sendEpsQosSessionAvailable on the Binder endpoint without a service reply.
 //
-// Example: call SendEpsQosSessionAvailable on the INetworkAgentRegistry service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentRegistryProxy) SendEpsQosSessionAvailable(
 	ctx context.Context,
 	callbackId int32,
@@ -734,9 +734,9 @@ func (p *NetworkAgentRegistryProxy) SendEpsQosSessionAvailable(
 	return _err
 }
 
-// SendNrQosSessionAvailable calls sendNrQosSessionAvailable on the remote Binder endpoint.
+// SendNrQosSessionAvailable invokes sendNrQosSessionAvailable on the Binder endpoint without a service reply.
 //
-// Example: call SendNrQosSessionAvailable on the INetworkAgentRegistry service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentRegistryProxy) SendNrQosSessionAvailable(
 	ctx context.Context,
 	callbackId int32,
@@ -818,9 +818,9 @@ func (p *NetworkAgentRegistryProxy) SendNrQosSessionAvailable(
 	return _err
 }
 
-// SendQosSessionLost calls sendQosSessionLost on the remote Binder endpoint.
+// SendQosSessionLost invokes sendQosSessionLost on the Binder endpoint without a service reply.
 //
-// Example: call SendQosSessionLost on the INetworkAgentRegistry service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentRegistryProxy) SendQosSessionLost(
 	ctx context.Context,
 	qosCallbackId int32,
@@ -892,9 +892,9 @@ func (p *NetworkAgentRegistryProxy) SendQosSessionLost(
 	return _err
 }
 
-// SendQosCallbackError calls sendQosCallbackError on the remote Binder endpoint.
+// SendQosCallbackError invokes sendQosCallbackError on the Binder endpoint without a service reply.
 //
-// Example: call SendQosCallbackError on the INetworkAgentRegistry service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentRegistryProxy) SendQosCallbackError(
 	ctx context.Context,
 	qosCallbackId int32,
@@ -960,9 +960,9 @@ func (p *NetworkAgentRegistryProxy) SendQosCallbackError(
 	return _err
 }
 
-// SendTeardownDelayMs calls sendTeardownDelayMs on the remote Binder endpoint.
+// SendTeardownDelayMs invokes sendTeardownDelayMs on the Binder endpoint without a service reply.
 //
-// Example: call SendTeardownDelayMs on the INetworkAgentRegistry service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentRegistryProxy) SendTeardownDelayMs(
 	ctx context.Context,
 	teardownDelayMs int32,
@@ -1024,9 +1024,9 @@ func (p *NetworkAgentRegistryProxy) SendTeardownDelayMs(
 	return _err
 }
 
-// SendLingerDuration calls sendLingerDuration on the remote Binder endpoint.
+// SendLingerDuration invokes sendLingerDuration on the Binder endpoint without a service reply.
 //
-// Example: call SendLingerDuration on the INetworkAgentRegistry service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentRegistryProxy) SendLingerDuration(
 	ctx context.Context,
 	durationMs int32,
@@ -1088,9 +1088,9 @@ func (p *NetworkAgentRegistryProxy) SendLingerDuration(
 	return _err
 }
 
-// SendAddDscpPolicy calls sendAddDscpPolicy on the remote Binder endpoint.
+// SendAddDscpPolicy invokes sendAddDscpPolicy on the Binder endpoint without a service reply.
 //
-// Example: call SendAddDscpPolicy on the INetworkAgentRegistry service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentRegistryProxy) SendAddDscpPolicy(
 	ctx context.Context,
 	policy *DscpPolicy,
@@ -1155,9 +1155,9 @@ func (p *NetworkAgentRegistryProxy) SendAddDscpPolicy(
 	return _err
 }
 
-// SendRemoveDscpPolicy calls sendRemoveDscpPolicy on the remote Binder endpoint.
+// SendRemoveDscpPolicy invokes sendRemoveDscpPolicy on the Binder endpoint without a service reply.
 //
-// Example: call SendRemoveDscpPolicy on the INetworkAgentRegistry service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentRegistryProxy) SendRemoveDscpPolicy(
 	ctx context.Context,
 	policyId int32,
@@ -1219,9 +1219,9 @@ func (p *NetworkAgentRegistryProxy) SendRemoveDscpPolicy(
 	return _err
 }
 
-// SendRemoveAllDscpPolicies calls sendRemoveAllDscpPolicies on the remote Binder endpoint.
+// SendRemoveAllDscpPolicies invokes sendRemoveAllDscpPolicies on the Binder endpoint without a service reply.
 //
-// Example: call SendRemoveAllDscpPolicies on the INetworkAgentRegistry service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentRegistryProxy) SendRemoveAllDscpPolicies(
 	ctx context.Context,
 ) (_err error) {
@@ -1279,9 +1279,9 @@ func (p *NetworkAgentRegistryProxy) SendRemoveAllDscpPolicies(
 	return _err
 }
 
-// SendUnregisterAfterReplacement calls sendUnregisterAfterReplacement on the remote Binder endpoint.
+// SendUnregisterAfterReplacement invokes sendUnregisterAfterReplacement on the Binder endpoint without a service reply.
 //
-// Example: call SendUnregisterAfterReplacement on the INetworkAgentRegistry service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkAgentRegistryProxy) SendUnregisterAfterReplacement(
 	ctx context.Context,
 	timeoutMillis int32,

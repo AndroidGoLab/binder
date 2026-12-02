@@ -40,9 +40,9 @@ func (p *HdmiCecCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IHdmiCecCallback = (*HdmiCecCallbackProxy)(nil)
 
-// OnCecMessage calls onCecMessage on the remote Binder endpoint.
+// OnCecMessage invokes onCecMessage on the Binder endpoint without a service reply.
 //
-// Example: call OnCecMessage on the IHdmiCecCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HdmiCecCallbackProxy) OnCecMessage(
 	ctx context.Context,
 	message CecMessage,

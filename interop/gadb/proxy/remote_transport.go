@@ -67,10 +67,11 @@ func NewRemoteTransport(
 	return rt, nil
 }
 
-// Transact sends a binder transaction request to the remote daemon
-// and returns the reply parcel.
+// Transact exchanges parcel bytes with the daemon. A request carrying transferable
+// Binder objects or descriptors is rejected before I/O, and the connection remains
+// usable. The daemon likewise refuses to publish a transfer-bearing reply as success.
 //
-// Example: send a marked API29 request without transferring Binder leases.
+// Example: after a refused descriptor-bearing request, send a byte-only request on the same connection.
 func (rt *RemoteTransport) Transact(
 	ctx context.Context,
 	descriptor string,

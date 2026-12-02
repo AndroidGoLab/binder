@@ -40,9 +40,9 @@ func (p *AssistHandleServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAssistHandleService = (*AssistHandleServiceProxy)(nil)
 
-// RequestAssistHandles calls requestAssistHandles on the remote Binder endpoint.
+// RequestAssistHandles invokes requestAssistHandles on the Binder endpoint without a service reply.
 //
-// Example: call RequestAssistHandles on the IAssistHandleService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AssistHandleServiceProxy) RequestAssistHandles(
 	ctx context.Context,
 ) (_err error) {

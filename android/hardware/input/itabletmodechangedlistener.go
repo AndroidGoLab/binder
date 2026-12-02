@@ -40,9 +40,9 @@ func (p *TabletModeChangedListenerProxy) AsBinder() binder.IBinder {
 
 var _ ITabletModeChangedListener = (*TabletModeChangedListenerProxy)(nil)
 
-// OnTabletModeChanged calls onTabletModeChanged on the remote Binder endpoint.
+// OnTabletModeChanged invokes onTabletModeChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTabletModeChanged on the ITabletModeChangedListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TabletModeChangedListenerProxy) OnTabletModeChanged(
 	ctx context.Context,
 	whenNanos int64,

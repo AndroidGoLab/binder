@@ -55,9 +55,9 @@ func (p *BluetoothCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothCallback = (*BluetoothCallbackProxy)(nil)
 
-// OnBluetoothStateChange calls onBluetoothStateChange on the remote Binder endpoint.
+// OnBluetoothStateChange invokes onBluetoothStateChange on the Binder endpoint without a service reply.
 //
-// Example: call OnBluetoothStateChange on the IBluetoothCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothCallbackProxy) OnBluetoothStateChange(
 	ctx context.Context,
 	prevState int32,
@@ -123,9 +123,9 @@ func (p *BluetoothCallbackProxy) OnBluetoothStateChange(
 	return _err
 }
 
-// OnAdapterNameChange calls onAdapterNameChange on the remote Binder endpoint.
+// OnAdapterNameChange invokes onAdapterNameChange on the Binder endpoint without a service reply.
 //
-// Example: call OnAdapterNameChange on the IBluetoothCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothCallbackProxy) OnAdapterNameChange(
 	ctx context.Context,
 	name string,
@@ -187,9 +187,9 @@ func (p *BluetoothCallbackProxy) OnAdapterNameChange(
 	return _err
 }
 
-// OnAdapterAddressChange calls onAdapterAddressChange on the remote Binder endpoint.
+// OnAdapterAddressChange invokes onAdapterAddressChange on the Binder endpoint without a service reply.
 //
-// Example: call OnAdapterAddressChange on the IBluetoothCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothCallbackProxy) OnAdapterAddressChange(
 	ctx context.Context,
 	address string,
@@ -251,9 +251,9 @@ func (p *BluetoothCallbackProxy) OnAdapterAddressChange(
 	return _err
 }
 
-// SetAdapterServiceBinder calls setAdapterServiceBinder on the remote Binder endpoint.
+// SetAdapterServiceBinder invokes setAdapterServiceBinder on the Binder endpoint without a service reply.
 //
-// Example: call SetAdapterServiceBinder on the IBluetoothCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothCallbackProxy) SetAdapterServiceBinder(
 	ctx context.Context,
 	adapterServiceBinder binder.IBinder,
@@ -319,9 +319,9 @@ func (p *BluetoothCallbackProxy) SetAdapterServiceBinder(
 	return _err
 }
 
-// OnMediaProfileConnectionChange calls onMediaProfileConnectionChange on the remote Binder endpoint.
+// OnMediaProfileConnectionChange invokes onMediaProfileConnectionChange on the Binder endpoint without a service reply.
 //
-// Example: call OnMediaProfileConnectionChange on the IBluetoothCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothCallbackProxy) OnMediaProfileConnectionChange(
 	ctx context.Context,
 	connected bool,
@@ -383,9 +383,9 @@ func (p *BluetoothCallbackProxy) OnMediaProfileConnectionChange(
 	return _err
 }
 
-// OnWatchConnectionChange calls onWatchConnectionChange on the remote Binder endpoint.
+// OnWatchConnectionChange invokes onWatchConnectionChange on the Binder endpoint without a service reply.
 //
-// Example: call OnWatchConnectionChange on the IBluetoothCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothCallbackProxy) OnWatchConnectionChange(
 	ctx context.Context,
 	connected bool,

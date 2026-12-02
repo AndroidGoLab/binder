@@ -145,9 +145,9 @@ func (p *SupplicantStaIfaceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISupplicantStaIfaceCallback = (*SupplicantStaIfaceCallbackProxy)(nil)
 
-// OnAnqpQueryDone calls onAnqpQueryDone on the remote Binder endpoint.
+// OnAnqpQueryDone invokes onAnqpQueryDone on the Binder endpoint without a service reply.
 //
-// Example: call OnAnqpQueryDone on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnAnqpQueryDone(
 	ctx context.Context,
 	bssid []byte,
@@ -237,9 +237,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnAnqpQueryDone(
 	return _err
 }
 
-// OnAssociationRejected calls onAssociationRejected on the remote Binder endpoint.
+// OnAssociationRejected invokes onAssociationRejected on the Binder endpoint without a service reply.
 //
-// Example: call OnAssociationRejected on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnAssociationRejected(
 	ctx context.Context,
 	assocRejectData AssociationRejectionData,
@@ -307,9 +307,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnAssociationRejected(
 	return _err
 }
 
-// OnAuthenticationTimeout calls onAuthenticationTimeout on the remote Binder endpoint.
+// OnAuthenticationTimeout invokes onAuthenticationTimeout on the Binder endpoint without a service reply.
 //
-// Example: call OnAuthenticationTimeout on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnAuthenticationTimeout(
 	ctx context.Context,
 	bssid []byte,
@@ -379,9 +379,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnAuthenticationTimeout(
 	return _err
 }
 
-// OnAuxiliarySupplicantEvent calls onAuxiliarySupplicantEvent on the remote Binder endpoint.
+// OnAuxiliarySupplicantEvent invokes onAuxiliarySupplicantEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnAuxiliarySupplicantEvent on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnAuxiliarySupplicantEvent(
 	ctx context.Context,
 	eventCode AuxiliarySupplicantEventCode,
@@ -459,9 +459,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnAuxiliarySupplicantEvent(
 	return _err
 }
 
-// OnBssTmHandlingDone calls onBssTmHandlingDone on the remote Binder endpoint.
+// OnBssTmHandlingDone invokes onBssTmHandlingDone on the Binder endpoint without a service reply.
 //
-// Example: call OnBssTmHandlingDone on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnBssTmHandlingDone(
 	ctx context.Context,
 	tmData BssTmData,
@@ -529,9 +529,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnBssTmHandlingDone(
 	return _err
 }
 
-// OnBssidChanged calls onBssidChanged on the remote Binder endpoint.
+// OnBssidChanged invokes onBssidChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnBssidChanged on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnBssidChanged(
 	ctx context.Context,
 	reason BssidChangeReason,
@@ -605,9 +605,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnBssidChanged(
 	return _err
 }
 
-// OnDisconnected calls onDisconnected on the remote Binder endpoint.
+// OnDisconnected invokes onDisconnected on the Binder endpoint without a service reply.
 //
-// Example: call OnDisconnected on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnDisconnected(
 	ctx context.Context,
 	bssid []byte,
@@ -685,9 +685,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDisconnected(
 	return _err
 }
 
-// OnDppFailure calls onDppFailure on the remote Binder endpoint.
+// OnDppFailure invokes onDppFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnDppFailure on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnDppFailure(
 	ctx context.Context,
 	code DppFailureCode,
@@ -771,9 +771,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppFailure(
 	return _err
 }
 
-// OnDppProgress calls onDppProgress on the remote Binder endpoint.
+// OnDppProgress invokes onDppProgress on the Binder endpoint without a service reply.
 //
-// Example: call OnDppProgress on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnDppProgress(
 	ctx context.Context,
 	code DppProgressCode,
@@ -835,9 +835,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppProgress(
 	return _err
 }
 
-// OnDppSuccess calls onDppSuccess on the remote Binder endpoint.
+// OnDppSuccess invokes onDppSuccess on the Binder endpoint without a service reply.
 //
-// Example: call OnDppSuccess on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnDppSuccess(
 	ctx context.Context,
 	event DppEventType,
@@ -899,9 +899,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppSuccess(
 	return _err
 }
 
-// OnDppSuccessConfigReceived calls onDppSuccessConfigReceived on the remote Binder endpoint.
+// OnDppSuccessConfigReceived invokes onDppSuccessConfigReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnDppSuccessConfigReceived on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnDppSuccessConfigReceived(
 	ctx context.Context,
 	ssid []byte,
@@ -1001,9 +1001,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppSuccessConfigReceived(
 	return _err
 }
 
-// OnDppSuccessConfigSent calls onDppSuccessConfigSent on the remote Binder endpoint.
+// OnDppSuccessConfigSent invokes onDppSuccessConfigSent on the Binder endpoint without a service reply.
 //
-// Example: call OnDppSuccessConfigSent on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnDppSuccessConfigSent(
 	ctx context.Context,
 ) (_err error) {
@@ -1061,9 +1061,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppSuccessConfigSent(
 	return _err
 }
 
-// OnEapFailure calls onEapFailure on the remote Binder endpoint.
+// OnEapFailure invokes onEapFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnEapFailure on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnEapFailure(
 	ctx context.Context,
 	bssid []byte,
@@ -1137,9 +1137,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnEapFailure(
 	return _err
 }
 
-// OnExtRadioWorkStart calls onExtRadioWorkStart on the remote Binder endpoint.
+// OnExtRadioWorkStart invokes onExtRadioWorkStart on the Binder endpoint without a service reply.
 //
-// Example: call OnExtRadioWorkStart on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnExtRadioWorkStart(
 	ctx context.Context,
 	id int32,
@@ -1201,9 +1201,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnExtRadioWorkStart(
 	return _err
 }
 
-// OnExtRadioWorkTimeout calls onExtRadioWorkTimeout on the remote Binder endpoint.
+// OnExtRadioWorkTimeout invokes onExtRadioWorkTimeout on the Binder endpoint without a service reply.
 //
-// Example: call OnExtRadioWorkTimeout on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnExtRadioWorkTimeout(
 	ctx context.Context,
 	id int32,
@@ -1265,9 +1265,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnExtRadioWorkTimeout(
 	return _err
 }
 
-// OnHs20DeauthImminentNotice calls onHs20DeauthImminentNotice on the remote Binder endpoint.
+// OnHs20DeauthImminentNotice invokes onHs20DeauthImminentNotice on the Binder endpoint without a service reply.
 //
-// Example: call OnHs20DeauthImminentNotice on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnHs20DeauthImminentNotice(
 	ctx context.Context,
 	bssid []byte,
@@ -1349,9 +1349,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnHs20DeauthImminentNotice(
 	return _err
 }
 
-// OnHs20IconQueryDone calls onHs20IconQueryDone on the remote Binder endpoint.
+// OnHs20IconQueryDone invokes onHs20IconQueryDone on the Binder endpoint without a service reply.
 //
-// Example: call OnHs20IconQueryDone on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnHs20IconQueryDone(
 	ctx context.Context,
 	bssid []byte,
@@ -1437,9 +1437,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnHs20IconQueryDone(
 	return _err
 }
 
-// OnHs20SubscriptionRemediation calls onHs20SubscriptionRemediation on the remote Binder endpoint.
+// OnHs20SubscriptionRemediation invokes onHs20SubscriptionRemediation on the Binder endpoint without a service reply.
 //
-// Example: call OnHs20SubscriptionRemediation on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnHs20SubscriptionRemediation(
 	ctx context.Context,
 	bssid []byte,
@@ -1517,9 +1517,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnHs20SubscriptionRemediation(
 	return _err
 }
 
-// OnHs20TermsAndConditionsAcceptanceRequestedNotification calls onHs20TermsAndConditionsAcceptanceRequestedNotification on the remote Binder endpoint.
+// OnHs20TermsAndConditionsAcceptanceRequestedNotification invokes onHs20TermsAndConditionsAcceptanceRequestedNotification on the Binder endpoint without a service reply.
 //
-// Example: call OnHs20TermsAndConditionsAcceptanceRequestedNotification on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnHs20TermsAndConditionsAcceptanceRequestedNotification(
 	ctx context.Context,
 	bssid []byte,
@@ -1593,9 +1593,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnHs20TermsAndConditionsAcceptanceRequ
 	return _err
 }
 
-// OnNetworkAdded calls onNetworkAdded on the remote Binder endpoint.
+// OnNetworkAdded invokes onNetworkAdded on the Binder endpoint without a service reply.
 //
-// Example: call OnNetworkAdded on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnNetworkAdded(
 	ctx context.Context,
 	id int32,
@@ -1657,9 +1657,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnNetworkAdded(
 	return _err
 }
 
-// OnNetworkNotFound calls onNetworkNotFound on the remote Binder endpoint.
+// OnNetworkNotFound invokes onNetworkNotFound on the Binder endpoint without a service reply.
 //
-// Example: call OnNetworkNotFound on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnNetworkNotFound(
 	ctx context.Context,
 	ssid []byte,
@@ -1729,9 +1729,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnNetworkNotFound(
 	return _err
 }
 
-// OnNetworkRemoved calls onNetworkRemoved on the remote Binder endpoint.
+// OnNetworkRemoved invokes onNetworkRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnNetworkRemoved on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnNetworkRemoved(
 	ctx context.Context,
 	id int32,
@@ -1793,9 +1793,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnNetworkRemoved(
 	return _err
 }
 
-// OnPmkCacheAdded calls onPmkCacheAdded on the remote Binder endpoint.
+// OnPmkCacheAdded invokes onPmkCacheAdded on the Binder endpoint without a service reply.
 //
-// Example: call OnPmkCacheAdded on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnPmkCacheAdded(
 	ctx context.Context,
 	expirationTimeInSec int64,
@@ -1869,9 +1869,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnPmkCacheAdded(
 	return _err
 }
 
-// OnStateChanged calls onStateChanged on the remote Binder endpoint.
+// OnStateChanged invokes onStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStateChanged on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnStateChanged(
 	ctx context.Context,
 	newState StaIfaceCallbackState,
@@ -1965,9 +1965,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnStateChanged(
 	return _err
 }
 
-// OnWpsEventFail calls onWpsEventFail on the remote Binder endpoint.
+// OnWpsEventFail invokes onWpsEventFail on the Binder endpoint without a service reply.
 //
-// Example: call OnWpsEventFail on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnWpsEventFail(
 	ctx context.Context,
 	bssid []byte,
@@ -2045,9 +2045,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnWpsEventFail(
 	return _err
 }
 
-// OnWpsEventPbcOverlap calls onWpsEventPbcOverlap on the remote Binder endpoint.
+// OnWpsEventPbcOverlap invokes onWpsEventPbcOverlap on the Binder endpoint without a service reply.
 //
-// Example: call OnWpsEventPbcOverlap on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnWpsEventPbcOverlap(
 	ctx context.Context,
 ) (_err error) {
@@ -2105,9 +2105,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnWpsEventPbcOverlap(
 	return _err
 }
 
-// OnWpsEventSuccess calls onWpsEventSuccess on the remote Binder endpoint.
+// OnWpsEventSuccess invokes onWpsEventSuccess on the Binder endpoint without a service reply.
 //
-// Example: call OnWpsEventSuccess on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnWpsEventSuccess(
 	ctx context.Context,
 ) (_err error) {
@@ -2165,9 +2165,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnWpsEventSuccess(
 	return _err
 }
 
-// OnQosPolicyReset calls onQosPolicyReset on the remote Binder endpoint.
+// OnQosPolicyReset invokes onQosPolicyReset on the Binder endpoint without a service reply.
 //
-// Example: call OnQosPolicyReset on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnQosPolicyReset(
 	ctx context.Context,
 ) (_err error) {
@@ -2225,9 +2225,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnQosPolicyReset(
 	return _err
 }
 
-// OnQosPolicyRequest calls onQosPolicyRequest on the remote Binder endpoint.
+// OnQosPolicyRequest invokes onQosPolicyRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnQosPolicyRequest on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnQosPolicyRequest(
 	ctx context.Context,
 	qosPolicyRequestId int32,
@@ -2309,9 +2309,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnQosPolicyRequest(
 	return _err
 }
 
-// OnMloLinksInfoChanged calls onMloLinksInfoChanged on the remote Binder endpoint.
+// OnMloLinksInfoChanged invokes onMloLinksInfoChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnMloLinksInfoChanged on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnMloLinksInfoChanged(
 	ctx context.Context,
 	reason ISupplicantStaIfaceCallbackMloLinkInfoChangeReason,
@@ -2373,9 +2373,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnMloLinksInfoChanged(
 	return _err
 }
 
-// OnDppConfigReceived calls onDppConfigReceived on the remote Binder endpoint.
+// OnDppConfigReceived invokes onDppConfigReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnDppConfigReceived on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnDppConfigReceived(
 	ctx context.Context,
 	configData DppConfigurationData,
@@ -2443,9 +2443,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppConfigReceived(
 	return _err
 }
 
-// OnDppConnectionStatusResultSent calls onDppConnectionStatusResultSent on the remote Binder endpoint.
+// OnDppConnectionStatusResultSent invokes onDppConnectionStatusResultSent on the Binder endpoint without a service reply.
 //
-// Example: call OnDppConnectionStatusResultSent on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnDppConnectionStatusResultSent(
 	ctx context.Context,
 	code DppStatusErrorCode,
@@ -2507,9 +2507,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppConnectionStatusResultSent(
 	return _err
 }
 
-// OnBssFrequencyChanged calls onBssFrequencyChanged on the remote Binder endpoint.
+// OnBssFrequencyChanged invokes onBssFrequencyChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnBssFrequencyChanged on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnBssFrequencyChanged(
 	ctx context.Context,
 	frequencyMhz int32,
@@ -2571,9 +2571,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnBssFrequencyChanged(
 	return _err
 }
 
-// OnSupplicantStateChanged calls onSupplicantStateChanged on the remote Binder endpoint.
+// OnSupplicantStateChanged invokes onSupplicantStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSupplicantStateChanged on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnSupplicantStateChanged(
 	ctx context.Context,
 	stateChangeData SupplicantStateChangeData,
@@ -2641,9 +2641,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnSupplicantStateChanged(
 	return _err
 }
 
-// OnQosPolicyResponseForScs calls onQosPolicyResponseForScs on the remote Binder endpoint.
+// OnQosPolicyResponseForScs invokes onQosPolicyResponseForScs on the Binder endpoint without a service reply.
 //
-// Example: call OnQosPolicyResponseForScs on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnQosPolicyResponseForScs(
 	ctx context.Context,
 	qosPolicyScsResponseStatus []QosPolicyScsResponseStatus,
@@ -2721,9 +2721,9 @@ func (p *SupplicantStaIfaceCallbackProxy) OnQosPolicyResponseForScs(
 	return _err
 }
 
-// OnPmkSaCacheAdded calls onPmkSaCacheAdded on the remote Binder endpoint.
+// OnPmkSaCacheAdded invokes onPmkSaCacheAdded on the Binder endpoint without a service reply.
 //
-// Example: call OnPmkSaCacheAdded on the ISupplicantStaIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantStaIfaceCallbackProxy) OnPmkSaCacheAdded(
 	ctx context.Context,
 	pmkSaData PmkSaCacheData,

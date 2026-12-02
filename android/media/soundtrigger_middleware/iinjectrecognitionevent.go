@@ -44,9 +44,9 @@ func (p *InjectRecognitionEventProxy) AsBinder() binder.IBinder {
 
 var _ IInjectRecognitionEvent = (*InjectRecognitionEventProxy)(nil)
 
-// TriggerRecognitionEvent calls triggerRecognitionEvent on the remote Binder endpoint.
+// TriggerRecognitionEvent invokes triggerRecognitionEvent on the Binder endpoint without a service reply.
 //
-// Example: call TriggerRecognitionEvent on the IInjectRecognitionEvent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InjectRecognitionEventProxy) TriggerRecognitionEvent(
 	ctx context.Context,
 	data []byte,
@@ -132,9 +132,9 @@ func (p *InjectRecognitionEventProxy) TriggerRecognitionEvent(
 	return _err
 }
 
-// TriggerAbortRecognition calls triggerAbortRecognition on the remote Binder endpoint.
+// TriggerAbortRecognition invokes triggerAbortRecognition on the Binder endpoint without a service reply.
 //
-// Example: call TriggerAbortRecognition on the IInjectRecognitionEvent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InjectRecognitionEventProxy) TriggerAbortRecognition(
 	ctx context.Context,
 ) (_err error) {

@@ -74,9 +74,9 @@ func (p *StreamInProxy) AsBinder() binder.IBinder {
 
 var _ IStreamIn = (*StreamInProxy)(nil)
 
-// GetStreamCommon calls getStreamCommon on the remote Binder endpoint.
+// GetStreamCommon invokes getStreamCommon on the Binder endpoint and processes its reply.
 //
-// Example: call GetStreamCommon on the IStreamIn service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StreamInProxy) GetStreamCommon(
 	ctx context.Context,
 ) (_result IStreamCommon, _err error) {
@@ -161,9 +161,9 @@ func (p *StreamInProxy) GetStreamCommon(
 	return _result, nil
 }
 
-// GetActiveMicrophones calls getActiveMicrophones on the remote Binder endpoint.
+// GetActiveMicrophones invokes getActiveMicrophones on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveMicrophones on the IStreamIn service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StreamInProxy) GetActiveMicrophones(
 	ctx context.Context,
 ) (_result []common.MicrophoneDynamicInfo, _err error) {
@@ -255,9 +255,9 @@ func (p *StreamInProxy) GetActiveMicrophones(
 	return _result, nil
 }
 
-// GetMicrophoneDirection calls getMicrophoneDirection on the remote Binder endpoint.
+// GetMicrophoneDirection invokes getMicrophoneDirection on the Binder endpoint and processes its reply.
 //
-// Example: call GetMicrophoneDirection on the IStreamIn service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StreamInProxy) GetMicrophoneDirection(
 	ctx context.Context,
 ) (_result IStreamInMicrophoneDirection, _err error) {
@@ -332,9 +332,9 @@ func (p *StreamInProxy) GetMicrophoneDirection(
 	return _result, nil
 }
 
-// SetMicrophoneDirection calls setMicrophoneDirection on the remote Binder endpoint.
+// SetMicrophoneDirection invokes setMicrophoneDirection on the Binder endpoint and processes its reply.
 //
-// Example: call SetMicrophoneDirection on the IStreamIn service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *StreamInProxy) SetMicrophoneDirection(
 	ctx context.Context,
 	direction IStreamInMicrophoneDirection,
@@ -407,9 +407,9 @@ func (p *StreamInProxy) SetMicrophoneDirection(
 	return nil
 }
 
-// GetMicrophoneFieldDimension calls getMicrophoneFieldDimension on the remote Binder endpoint.
+// GetMicrophoneFieldDimension invokes getMicrophoneFieldDimension on the Binder endpoint and processes its reply.
 //
-// Example: call GetMicrophoneFieldDimension on the IStreamIn service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StreamInProxy) GetMicrophoneFieldDimension(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -483,9 +483,9 @@ func (p *StreamInProxy) GetMicrophoneFieldDimension(
 	return _result, nil
 }
 
-// SetMicrophoneFieldDimension calls setMicrophoneFieldDimension on the remote Binder endpoint.
+// SetMicrophoneFieldDimension invokes setMicrophoneFieldDimension on the Binder endpoint and processes its reply.
 //
-// Example: call SetMicrophoneFieldDimension on the IStreamIn service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *StreamInProxy) SetMicrophoneFieldDimension(
 	ctx context.Context,
 	zoom float32,
@@ -558,9 +558,9 @@ func (p *StreamInProxy) SetMicrophoneFieldDimension(
 	return nil
 }
 
-// UpdateMetadata calls updateMetadata on the remote Binder endpoint.
+// UpdateMetadata invokes updateMetadata on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateMetadata on the IStreamIn service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *StreamInProxy) UpdateMetadata(
 	ctx context.Context,
 	sinkMetadata audioCommon.SinkMetadata,
@@ -639,9 +639,9 @@ func (p *StreamInProxy) UpdateMetadata(
 	return nil
 }
 
-// GetHwGain calls getHwGain on the remote Binder endpoint.
+// GetHwGain invokes getHwGain on the Binder endpoint and processes its reply.
 //
-// Example: call GetHwGain on the IStreamIn service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *StreamInProxy) GetHwGain(
 	ctx context.Context,
 ) (_result []float32, _err error) {
@@ -728,9 +728,9 @@ func (p *StreamInProxy) GetHwGain(
 	return _result, nil
 }
 
-// SetHwGain calls setHwGain on the remote Binder endpoint.
+// SetHwGain invokes setHwGain on the Binder endpoint and processes its reply.
 //
-// Example: call SetHwGain on the IStreamIn service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *StreamInProxy) SetHwGain(
 	ctx context.Context,
 	channelGains []float32,

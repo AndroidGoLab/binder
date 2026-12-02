@@ -40,9 +40,9 @@ func (p *InputDeviceBatteryListenerProxy) AsBinder() binder.IBinder {
 
 var _ IInputDeviceBatteryListener = (*InputDeviceBatteryListenerProxy)(nil)
 
-// OnBatteryStateChanged calls onBatteryStateChanged on the remote Binder endpoint.
+// OnBatteryStateChanged invokes onBatteryStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnBatteryStateChanged on the IInputDeviceBatteryListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InputDeviceBatteryListenerProxy) OnBatteryStateChanged(
 	ctx context.Context,
 	batteryState IInputDeviceBatteryState,

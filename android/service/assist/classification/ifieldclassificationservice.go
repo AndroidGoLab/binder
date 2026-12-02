@@ -46,9 +46,9 @@ func (p *FieldClassificationServiceProxy) AsBinder() binder.IBinder {
 
 var _ IFieldClassificationService = (*FieldClassificationServiceProxy)(nil)
 
-// OnConnected calls onConnected on the remote Binder endpoint.
+// OnConnected invokes onConnected on the Binder endpoint without a service reply.
 //
-// Example: call OnConnected on the IFieldClassificationService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FieldClassificationServiceProxy) OnConnected(
 	ctx context.Context,
 	debug bool,
@@ -114,9 +114,9 @@ func (p *FieldClassificationServiceProxy) OnConnected(
 	return _err
 }
 
-// OnDisconnected calls onDisconnected on the remote Binder endpoint.
+// OnDisconnected invokes onDisconnected on the Binder endpoint without a service reply.
 //
-// Example: call OnDisconnected on the IFieldClassificationService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FieldClassificationServiceProxy) OnDisconnected(
 	ctx context.Context,
 ) (_err error) {
@@ -174,9 +174,9 @@ func (p *FieldClassificationServiceProxy) OnDisconnected(
 	return _err
 }
 
-// OnFieldClassificationRequest calls onFieldClassificationRequest on the remote Binder endpoint.
+// OnFieldClassificationRequest invokes onFieldClassificationRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnFieldClassificationRequest on the IFieldClassificationService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FieldClassificationServiceProxy) OnFieldClassificationRequest(
 	ctx context.Context,
 	request FieldClassificationRequest,

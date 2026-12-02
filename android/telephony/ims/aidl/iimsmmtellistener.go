@@ -67,9 +67,9 @@ func (p *ImsMmTelListenerProxy) AsBinder() binder.IBinder {
 
 var _ IImsMmTelListener = (*ImsMmTelListenerProxy)(nil)
 
-// OnIncomingCall calls onIncomingCall on the remote Binder endpoint.
+// OnIncomingCall invokes onIncomingCall on the Binder endpoint and processes its reply.
 //
-// Example: call OnIncomingCall on the IImsMmTelListener service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsMmTelListenerProxy) OnIncomingCall(
 	ctx context.Context,
 	c internal.IImsCallSession,
@@ -176,9 +176,9 @@ func (p *ImsMmTelListenerProxy) OnIncomingCall(
 	return _result, nil
 }
 
-// OnRejectedCall calls onRejectedCall on the remote Binder endpoint.
+// OnRejectedCall invokes onRejectedCall on the Binder endpoint and processes its reply.
 //
-// Example: call OnRejectedCall on the IImsMmTelListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImsMmTelListenerProxy) OnRejectedCall(
 	ctx context.Context,
 	callProfile ims.ImsCallProfile,
@@ -267,9 +267,9 @@ func (p *ImsMmTelListenerProxy) OnRejectedCall(
 	return nil
 }
 
-// OnVoiceMessageCountUpdate calls onVoiceMessageCountUpdate on the remote Binder endpoint.
+// OnVoiceMessageCountUpdate invokes onVoiceMessageCountUpdate on the Binder endpoint without a service reply.
 //
-// Example: call OnVoiceMessageCountUpdate on the IImsMmTelListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMmTelListenerProxy) OnVoiceMessageCountUpdate(
 	ctx context.Context,
 	count int32,
@@ -331,9 +331,9 @@ func (p *ImsMmTelListenerProxy) OnVoiceMessageCountUpdate(
 	return _err
 }
 
-// OnAudioModeIsVoipChanged calls onAudioModeIsVoipChanged on the remote Binder endpoint.
+// OnAudioModeIsVoipChanged invokes onAudioModeIsVoipChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnAudioModeIsVoipChanged on the IImsMmTelListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMmTelListenerProxy) OnAudioModeIsVoipChanged(
 	ctx context.Context,
 	imsAudioHandler int32,
@@ -395,9 +395,9 @@ func (p *ImsMmTelListenerProxy) OnAudioModeIsVoipChanged(
 	return _err
 }
 
-// OnTriggerEpsFallback calls onTriggerEpsFallback on the remote Binder endpoint.
+// OnTriggerEpsFallback invokes onTriggerEpsFallback on the Binder endpoint without a service reply.
 //
-// Example: call OnTriggerEpsFallback on the IImsMmTelListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMmTelListenerProxy) OnTriggerEpsFallback(
 	ctx context.Context,
 	reason int32,
@@ -459,9 +459,9 @@ func (p *ImsMmTelListenerProxy) OnTriggerEpsFallback(
 	return _err
 }
 
-// OnStartImsTrafficSession calls onStartImsTrafficSession on the remote Binder endpoint.
+// OnStartImsTrafficSession invokes onStartImsTrafficSession on the Binder endpoint without a service reply.
 //
-// Example: call OnStartImsTrafficSession on the IImsMmTelListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMmTelListenerProxy) OnStartImsTrafficSession(
 	ctx context.Context,
 	token int32,
@@ -543,9 +543,9 @@ func (p *ImsMmTelListenerProxy) OnStartImsTrafficSession(
 	return _err
 }
 
-// OnModifyImsTrafficSession calls onModifyImsTrafficSession on the remote Binder endpoint.
+// OnModifyImsTrafficSession invokes onModifyImsTrafficSession on the Binder endpoint without a service reply.
 //
-// Example: call OnModifyImsTrafficSession on the IImsMmTelListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMmTelListenerProxy) OnModifyImsTrafficSession(
 	ctx context.Context,
 	token int32,
@@ -611,9 +611,9 @@ func (p *ImsMmTelListenerProxy) OnModifyImsTrafficSession(
 	return _err
 }
 
-// OnStopImsTrafficSession calls onStopImsTrafficSession on the remote Binder endpoint.
+// OnStopImsTrafficSession invokes onStopImsTrafficSession on the Binder endpoint without a service reply.
 //
-// Example: call OnStopImsTrafficSession on the IImsMmTelListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMmTelListenerProxy) OnStopImsTrafficSession(
 	ctx context.Context,
 	token int32,
@@ -675,9 +675,9 @@ func (p *ImsMmTelListenerProxy) OnStopImsTrafficSession(
 	return _err
 }
 
-// OnMediaQualityStatusChanged calls onMediaQualityStatusChanged on the remote Binder endpoint.
+// OnMediaQualityStatusChanged invokes onMediaQualityStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnMediaQualityStatusChanged on the IImsMmTelListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMmTelListenerProxy) OnMediaQualityStatusChanged(
 	ctx context.Context,
 	status ims.MediaQualityStatus,

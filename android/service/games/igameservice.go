@@ -46,9 +46,9 @@ func (p *GameServiceProxy) AsBinder() binder.IBinder {
 
 var _ IGameService = (*GameServiceProxy)(nil)
 
-// Connected calls connected on the remote Binder endpoint.
+// Connected invokes connected on the Binder endpoint without a service reply.
 //
-// Example: call Connected on the IGameService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GameServiceProxy) Connected(
 	ctx context.Context,
 	gameServiceController IGameServiceController,
@@ -114,9 +114,9 @@ func (p *GameServiceProxy) Connected(
 	return _err
 }
 
-// Disconnected calls disconnected on the remote Binder endpoint.
+// Disconnected invokes disconnected on the Binder endpoint without a service reply.
 //
-// Example: call Disconnected on the IGameService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GameServiceProxy) Disconnected(
 	ctx context.Context,
 ) (_err error) {
@@ -174,9 +174,9 @@ func (p *GameServiceProxy) Disconnected(
 	return _err
 }
 
-// GameStarted calls gameStarted on the remote Binder endpoint.
+// GameStarted invokes gameStarted on the Binder endpoint without a service reply.
 //
-// Example: call GameStarted on the IGameService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GameServiceProxy) GameStarted(
 	ctx context.Context,
 	gameStartedEvent GameStartedEvent,

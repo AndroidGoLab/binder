@@ -41,9 +41,9 @@ func (p *ResourcesManagerProxy) AsBinder() binder.IBinder {
 
 var _ IResourcesManager = (*ResourcesManagerProxy)(nil)
 
-// DumpResources calls dumpResources on the remote Binder endpoint.
+// DumpResources invokes dumpResources on the Binder endpoint and processes its reply.
 //
-// Example: call DumpResources on the IResourcesManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ResourcesManagerProxy) DumpResources(
 	ctx context.Context,
 	process string,

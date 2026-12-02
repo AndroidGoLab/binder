@@ -43,9 +43,9 @@ func (p *AGnssRilCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAGnssRilCallback = (*AGnssRilCallbackProxy)(nil)
 
-// RequestSetIdCb calls requestSetIdCb on the remote Binder endpoint.
+// RequestSetIdCb invokes requestSetIdCb on the Binder endpoint and processes its reply.
 //
-// Example: call RequestSetIdCb on the IAGnssRilCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AGnssRilCallbackProxy) RequestSetIdCb(
 	ctx context.Context,
 	setIdflag int32,
@@ -118,9 +118,9 @@ func (p *AGnssRilCallbackProxy) RequestSetIdCb(
 	return nil
 }
 
-// RequestRefLocCb calls requestRefLocCb on the remote Binder endpoint.
+// RequestRefLocCb invokes requestRefLocCb on the Binder endpoint and processes its reply.
 //
-// Example: call RequestRefLocCb on the IAGnssRilCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AGnssRilCallbackProxy) RequestRefLocCb(
 	ctx context.Context,
 ) (_err error) {

@@ -44,9 +44,9 @@ func (p *NativeSpatializerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ INativeSpatializerCallback = (*NativeSpatializerCallbackProxy)(nil)
 
-// OnLevelChanged calls onLevelChanged on the remote Binder endpoint.
+// OnLevelChanged invokes onLevelChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnLevelChanged on the INativeSpatializerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NativeSpatializerCallbackProxy) OnLevelChanged(
 	ctx context.Context,
 	level common.SpatializationLevel,
@@ -108,9 +108,9 @@ func (p *NativeSpatializerCallbackProxy) OnLevelChanged(
 	return _err
 }
 
-// OnOutputChanged calls onOutputChanged on the remote Binder endpoint.
+// OnOutputChanged invokes onOutputChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnOutputChanged on the INativeSpatializerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NativeSpatializerCallbackProxy) OnOutputChanged(
 	ctx context.Context,
 	output int32,

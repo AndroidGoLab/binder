@@ -40,9 +40,9 @@ func (p *PhoneAccountSuggestionServiceProxy) AsBinder() binder.IBinder {
 
 var _ IPhoneAccountSuggestionService = (*PhoneAccountSuggestionServiceProxy)(nil)
 
-// OnAccountSuggestionRequest calls onAccountSuggestionRequest on the remote Binder endpoint.
+// OnAccountSuggestionRequest invokes onAccountSuggestionRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnAccountSuggestionRequest on the IPhoneAccountSuggestionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PhoneAccountSuggestionServiceProxy) OnAccountSuggestionRequest(
 	ctx context.Context,
 	callback IPhoneAccountSuggestionCallback,

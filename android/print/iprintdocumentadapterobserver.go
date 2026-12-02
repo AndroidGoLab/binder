@@ -40,9 +40,9 @@ func (p *PrintDocumentAdapterObserverProxy) AsBinder() binder.IBinder {
 
 var _ IPrintDocumentAdapterObserver = (*PrintDocumentAdapterObserverProxy)(nil)
 
-// OnDestroy calls onDestroy on the remote Binder endpoint.
+// OnDestroy invokes onDestroy on the Binder endpoint without a service reply.
 //
-// Example: call OnDestroy on the IPrintDocumentAdapterObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintDocumentAdapterObserverProxy) OnDestroy(
 	ctx context.Context,
 ) (_err error) {

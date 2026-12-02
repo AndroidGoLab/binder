@@ -40,9 +40,9 @@ func (p *AndroidFutureProxy) AsBinder() binder.IBinder {
 
 var _ IAndroidFuture = (*AndroidFutureProxy)(nil)
 
-// Complete calls complete on the remote Binder endpoint.
+// Complete invokes complete on the Binder endpoint without a service reply.
 //
-// Example: call Complete on the IAndroidFuture service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AndroidFutureProxy) Complete(
 	ctx context.Context,
 	resultContainer AndroidFuture,

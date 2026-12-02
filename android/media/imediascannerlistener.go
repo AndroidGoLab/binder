@@ -41,9 +41,9 @@ func (p *MediaScannerListenerProxy) AsBinder() binder.IBinder {
 
 var _ IMediaScannerListener = (*MediaScannerListenerProxy)(nil)
 
-// ScanCompleted calls scanCompleted on the remote Binder endpoint.
+// ScanCompleted invokes scanCompleted on the Binder endpoint without a service reply.
 //
-// Example: call ScanCompleted on the IMediaScannerListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaScannerListenerProxy) ScanCompleted(
 	ctx context.Context,
 	path string,

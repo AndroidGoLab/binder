@@ -40,9 +40,9 @@ func (p *OnPermissionsChangeListenerProxy) AsBinder() binder.IBinder {
 
 var _ IOnPermissionsChangeListener = (*OnPermissionsChangeListenerProxy)(nil)
 
-// OnPermissionsChanged calls onPermissionsChanged on the remote Binder endpoint.
+// OnPermissionsChanged invokes onPermissionsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnPermissionsChanged on the IOnPermissionsChangeListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnPermissionsChangeListenerProxy) OnPermissionsChanged(
 	ctx context.Context,
 	uid int32,

@@ -43,9 +43,9 @@ func (p *SuspendControlServiceProxy) AsBinder() binder.IBinder {
 
 var _ ISuspendControlService = (*SuspendControlServiceProxy)(nil)
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterCallback on the ISuspendControlService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SuspendControlServiceProxy) RegisterCallback(
 	ctx context.Context,
 	callback ISuspendCallback,
@@ -135,9 +135,9 @@ func (p *SuspendControlServiceProxy) RegisterCallback(
 	return _result, nil
 }
 
-// RegisterWakelockCallback calls registerWakelockCallback on the remote Binder endpoint.
+// RegisterWakelockCallback invokes registerWakelockCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterWakelockCallback on the ISuspendControlService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SuspendControlServiceProxy) RegisterWakelockCallback(
 	ctx context.Context,
 	callback IWakelockCallback,

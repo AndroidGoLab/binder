@@ -49,9 +49,9 @@ func (p *UsbGadgetCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IUsbGadgetCallback = (*UsbGadgetCallbackProxy)(nil)
 
-// SetCurrentUsbFunctionsCb calls setCurrentUsbFunctionsCb on the remote Binder endpoint.
+// SetCurrentUsbFunctionsCb invokes setCurrentUsbFunctionsCb on the Binder endpoint without a service reply.
 //
-// Example: call SetCurrentUsbFunctionsCb on the IUsbGadgetCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbGadgetCallbackProxy) SetCurrentUsbFunctionsCb(
 	ctx context.Context,
 	functions int64,
@@ -121,9 +121,9 @@ func (p *UsbGadgetCallbackProxy) SetCurrentUsbFunctionsCb(
 	return _err
 }
 
-// GetCurrentUsbFunctionsCb calls getCurrentUsbFunctionsCb on the remote Binder endpoint.
+// GetCurrentUsbFunctionsCb invokes getCurrentUsbFunctionsCb on the Binder endpoint without a service reply.
 //
-// Example: call GetCurrentUsbFunctionsCb on the IUsbGadgetCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbGadgetCallbackProxy) GetCurrentUsbFunctionsCb(
 	ctx context.Context,
 	functions int64,
@@ -193,9 +193,9 @@ func (p *UsbGadgetCallbackProxy) GetCurrentUsbFunctionsCb(
 	return _err
 }
 
-// GetUsbSpeedCb calls getUsbSpeedCb on the remote Binder endpoint.
+// GetUsbSpeedCb invokes getUsbSpeedCb on the Binder endpoint without a service reply.
 //
-// Example: call GetUsbSpeedCb on the IUsbGadgetCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbGadgetCallbackProxy) GetUsbSpeedCb(
 	ctx context.Context,
 	speed UsbSpeed,
@@ -261,9 +261,9 @@ func (p *UsbGadgetCallbackProxy) GetUsbSpeedCb(
 	return _err
 }
 
-// ResetCb calls resetCb on the remote Binder endpoint.
+// ResetCb invokes resetCb on the Binder endpoint without a service reply.
 //
-// Example: call ResetCb on the IUsbGadgetCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbGadgetCallbackProxy) ResetCb(
 	ctx context.Context,
 	status Status,

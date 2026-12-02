@@ -45,9 +45,9 @@ func (p *AttestationVerificationManagerServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAttestationVerificationManagerService = (*AttestationVerificationManagerServiceProxy)(nil)
 
-// VerifyAttestation calls verifyAttestation on the remote Binder endpoint.
+// VerifyAttestation invokes verifyAttestation on the Binder endpoint without a service reply.
 //
-// Example: call VerifyAttestation on the IAttestationVerificationManagerService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AttestationVerificationManagerServiceProxy) VerifyAttestation(
 	ctx context.Context,
 	profile AttestationProfile,
@@ -143,9 +143,9 @@ func (p *AttestationVerificationManagerServiceProxy) VerifyAttestation(
 	return _err
 }
 
-// VerifyToken calls verifyToken on the remote Binder endpoint.
+// VerifyToken invokes verifyToken on the Binder endpoint without a service reply.
 //
-// Example: call VerifyToken on the IAttestationVerificationManagerService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AttestationVerificationManagerServiceProxy) VerifyToken(
 	ctx context.Context,
 	token VerificationToken,

@@ -67,9 +67,9 @@ func (p *SupplicantP2pNetworkProxy) AsBinder() binder.IBinder {
 
 var _ ISupplicantP2pNetwork = (*SupplicantP2pNetworkProxy)(nil)
 
-// GetBssid calls getBssid on the remote Binder endpoint.
+// GetBssid invokes getBssid on the Binder endpoint and processes its reply.
 //
-// Example: call GetBssid on the ISupplicantP2pNetwork service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pNetworkProxy) GetBssid(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -143,9 +143,9 @@ func (p *SupplicantP2pNetworkProxy) GetBssid(
 	return _result, nil
 }
 
-// GetClientList calls getClientList on the remote Binder endpoint.
+// GetClientList invokes getClientList on the Binder endpoint and processes its reply.
 //
-// Example: call GetClientList on the ISupplicantP2pNetwork service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pNetworkProxy) GetClientList(
 	ctx context.Context,
 ) (_result []MacAddress, _err error) {
@@ -237,9 +237,9 @@ func (p *SupplicantP2pNetworkProxy) GetClientList(
 	return _result, nil
 }
 
-// GetId calls getId on the remote Binder endpoint.
+// GetId invokes getId on the Binder endpoint and processes its reply.
 //
-// Example: call GetId on the ISupplicantP2pNetwork service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pNetworkProxy) GetId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -313,9 +313,9 @@ func (p *SupplicantP2pNetworkProxy) GetId(
 	return _result, nil
 }
 
-// GetInterfaceName calls getInterfaceName on the remote Binder endpoint.
+// GetInterfaceName invokes getInterfaceName on the Binder endpoint and processes its reply.
 //
-// Example: call GetInterfaceName on the ISupplicantP2pNetwork service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pNetworkProxy) GetInterfaceName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -389,9 +389,9 @@ func (p *SupplicantP2pNetworkProxy) GetInterfaceName(
 	return _result, nil
 }
 
-// GetSsid calls getSsid on the remote Binder endpoint.
+// GetSsid invokes getSsid on the Binder endpoint and processes its reply.
 //
-// Example: call GetSsid on the ISupplicantP2pNetwork service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pNetworkProxy) GetSsid(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -465,9 +465,9 @@ func (p *SupplicantP2pNetworkProxy) GetSsid(
 	return _result, nil
 }
 
-// GetType calls getType on the remote Binder endpoint.
+// GetType invokes getType on the Binder endpoint and processes its reply.
 //
-// Example: call GetType on the ISupplicantP2pNetwork service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pNetworkProxy) GetType(
 	ctx context.Context,
 ) (_result IfaceType, _err error) {
@@ -542,9 +542,9 @@ func (p *SupplicantP2pNetworkProxy) GetType(
 	return _result, nil
 }
 
-// IsCurrent calls isCurrent on the remote Binder endpoint.
+// IsCurrent invokes isCurrent on the Binder endpoint and processes its reply.
 //
-// Example: call IsCurrent on the ISupplicantP2pNetwork service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pNetworkProxy) IsCurrent(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -618,9 +618,9 @@ func (p *SupplicantP2pNetworkProxy) IsCurrent(
 	return _result, nil
 }
 
-// IsGroupOwner calls isGroupOwner on the remote Binder endpoint.
+// IsGroupOwner invokes isGroupOwner on the Binder endpoint and processes its reply.
 //
-// Example: call IsGroupOwner on the ISupplicantP2pNetwork service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pNetworkProxy) IsGroupOwner(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -694,9 +694,9 @@ func (p *SupplicantP2pNetworkProxy) IsGroupOwner(
 	return _result, nil
 }
 
-// IsPersistent calls isPersistent on the remote Binder endpoint.
+// IsPersistent invokes isPersistent on the Binder endpoint and processes its reply.
 //
-// Example: call IsPersistent on the ISupplicantP2pNetwork service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SupplicantP2pNetworkProxy) IsPersistent(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -770,9 +770,9 @@ func (p *SupplicantP2pNetworkProxy) IsPersistent(
 	return _result, nil
 }
 
-// SetClientList calls setClientList on the remote Binder endpoint.
+// SetClientList invokes setClientList on the Binder endpoint and processes its reply.
 //
-// Example: call SetClientList on the ISupplicantP2pNetwork service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SupplicantP2pNetworkProxy) SetClientList(
 	ctx context.Context,
 	clients []MacAddress,

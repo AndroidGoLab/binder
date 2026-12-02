@@ -77,9 +77,9 @@ func (p *BluetoothScanProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothScan = (*BluetoothScanProxy)(nil)
 
-// RegisterScanner calls registerScanner on the remote Binder endpoint.
+// RegisterScanner invokes registerScanner on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterScanner on the IBluetoothScan service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothScanProxy) RegisterScanner(
 	ctx context.Context,
 	callback le.IScannerCallback,
@@ -184,9 +184,9 @@ func (p *BluetoothScanProxy) RegisterScanner(
 	return nil
 }
 
-// UnregisterScanner calls unregisterScanner on the remote Binder endpoint.
+// UnregisterScanner invokes unregisterScanner on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterScanner on the IBluetoothScan service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothScanProxy) UnregisterScanner(
 	ctx context.Context,
 	scannerId int32,
@@ -277,9 +277,9 @@ func (p *BluetoothScanProxy) UnregisterScanner(
 	return nil
 }
 
-// StartScan calls startScan on the remote Binder endpoint.
+// StartScan invokes startScan on the Binder endpoint and processes its reply.
 //
-// Example: call StartScan on the IBluetoothScan service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothScanProxy) StartScan(
 	ctx context.Context,
 	scannerId int32,
@@ -400,9 +400,9 @@ func (p *BluetoothScanProxy) StartScan(
 	return nil
 }
 
-// RegisterPiAndStartScan calls registerPiAndStartScan on the remote Binder endpoint.
+// RegisterPiAndStartScan invokes registerPiAndStartScan on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterPiAndStartScan on the IBluetoothScan service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothScanProxy) RegisterPiAndStartScan(
 	ctx context.Context,
 	intent types.PendingIntent,
@@ -529,9 +529,9 @@ func (p *BluetoothScanProxy) RegisterPiAndStartScan(
 	return nil
 }
 
-// StopScan calls stopScan on the remote Binder endpoint.
+// StopScan invokes stopScan on the Binder endpoint and processes its reply.
 //
-// Example: call StopScan on the IBluetoothScan service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothScanProxy) StopScan(
 	ctx context.Context,
 	scannerId int32,
@@ -622,9 +622,9 @@ func (p *BluetoothScanProxy) StopScan(
 	return nil
 }
 
-// StopScanForIntent calls stopScanForIntent on the remote Binder endpoint.
+// StopScanForIntent invokes stopScanForIntent on the Binder endpoint and processes its reply.
 //
-// Example: call StopScanForIntent on the IBluetoothScan service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothScanProxy) StopScanForIntent(
 	ctx context.Context,
 	intent types.PendingIntent,
@@ -721,9 +721,9 @@ func (p *BluetoothScanProxy) StopScanForIntent(
 	return nil
 }
 
-// FlushPendingBatchResults calls flushPendingBatchResults on the remote Binder endpoint.
+// FlushPendingBatchResults invokes flushPendingBatchResults on the Binder endpoint and processes its reply.
 //
-// Example: call FlushPendingBatchResults on the IBluetoothScan service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothScanProxy) FlushPendingBatchResults(
 	ctx context.Context,
 	scannerId int32,
@@ -814,9 +814,9 @@ func (p *BluetoothScanProxy) FlushPendingBatchResults(
 	return nil
 }
 
-// RegisterSync calls registerSync on the remote Binder endpoint.
+// RegisterSync invokes registerSync on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterSync on the IBluetoothScan service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothScanProxy) RegisterSync(
 	ctx context.Context,
 	scanResult le.ScanResult,
@@ -929,9 +929,9 @@ func (p *BluetoothScanProxy) RegisterSync(
 	return nil
 }
 
-// UnregisterSync calls unregisterSync on the remote Binder endpoint.
+// UnregisterSync invokes unregisterSync on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterSync on the IBluetoothScan service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothScanProxy) UnregisterSync(
 	ctx context.Context,
 	callback le.IPeriodicAdvertisingCallback,
@@ -1026,9 +1026,9 @@ func (p *BluetoothScanProxy) UnregisterSync(
 	return nil
 }
 
-// TransferSync calls transferSync on the remote Binder endpoint.
+// TransferSync invokes transferSync on the Binder endpoint and processes its reply.
 //
-// Example: call TransferSync on the IBluetoothScan service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothScanProxy) TransferSync(
 	ctx context.Context,
 	bda BluetoothDevice,
@@ -1133,9 +1133,9 @@ func (p *BluetoothScanProxy) TransferSync(
 	return nil
 }
 
-// TransferSetInfo calls transferSetInfo on the remote Binder endpoint.
+// TransferSetInfo invokes transferSetInfo on the Binder endpoint and processes its reply.
 //
-// Example: call TransferSetInfo on the IBluetoothScan service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothScanProxy) TransferSetInfo(
 	ctx context.Context,
 	bda BluetoothDevice,
@@ -1248,9 +1248,9 @@ func (p *BluetoothScanProxy) TransferSetInfo(
 	return nil
 }
 
-// NumHwTrackFiltersAvailable calls numHwTrackFiltersAvailable on the remote Binder endpoint.
+// NumHwTrackFiltersAvailable invokes numHwTrackFiltersAvailable on the Binder endpoint and processes its reply.
 //
-// Example: call NumHwTrackFiltersAvailable on the IBluetoothScan service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothScanProxy) NumHwTrackFiltersAvailable(
 	ctx context.Context,
 	attributionSource content.AttributionSource,

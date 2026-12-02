@@ -70,9 +70,9 @@ func (p *GraphicBufferSourceProxy) AsBinder() binder.IBinder {
 
 var _ IGraphicBufferSource = (*GraphicBufferSourceProxy)(nil)
 
-// Configure calls configure on the remote Binder endpoint.
+// Configure invokes configure on the Binder endpoint and processes its reply.
 //
-// Example: call Configure on the IGraphicBufferSource service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GraphicBufferSourceProxy) Configure(
 	ctx context.Context,
 	omxNode IOMXNode,
@@ -161,9 +161,9 @@ func (p *GraphicBufferSourceProxy) Configure(
 	return nil
 }
 
-// SetSuspend calls setSuspend on the remote Binder endpoint.
+// SetSuspend invokes setSuspend on the Binder endpoint and processes its reply.
 //
-// Example: call SetSuspend on the IGraphicBufferSource service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GraphicBufferSourceProxy) SetSuspend(
 	ctx context.Context,
 	suspend bool,
@@ -240,9 +240,9 @@ func (p *GraphicBufferSourceProxy) SetSuspend(
 	return nil
 }
 
-// SetRepeatPreviousFrameDelayUs calls setRepeatPreviousFrameDelayUs on the remote Binder endpoint.
+// SetRepeatPreviousFrameDelayUs invokes setRepeatPreviousFrameDelayUs on the Binder endpoint and processes its reply.
 //
-// Example: call SetRepeatPreviousFrameDelayUs on the IGraphicBufferSource service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GraphicBufferSourceProxy) SetRepeatPreviousFrameDelayUs(
 	ctx context.Context,
 	repeatAfterUs int64,
@@ -315,9 +315,9 @@ func (p *GraphicBufferSourceProxy) SetRepeatPreviousFrameDelayUs(
 	return nil
 }
 
-// SetMaxFps calls setMaxFps on the remote Binder endpoint.
+// SetMaxFps invokes setMaxFps on the Binder endpoint and processes its reply.
 //
-// Example: call SetMaxFps on the IGraphicBufferSource service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GraphicBufferSourceProxy) SetMaxFps(
 	ctx context.Context,
 	maxFps float32,
@@ -390,9 +390,9 @@ func (p *GraphicBufferSourceProxy) SetMaxFps(
 	return nil
 }
 
-// SetTimeLapseConfig calls setTimeLapseConfig on the remote Binder endpoint.
+// SetTimeLapseConfig invokes setTimeLapseConfig on the Binder endpoint and processes its reply.
 //
-// Example: call SetTimeLapseConfig on the IGraphicBufferSource service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GraphicBufferSourceProxy) SetTimeLapseConfig(
 	ctx context.Context,
 	fps float64,
@@ -469,9 +469,9 @@ func (p *GraphicBufferSourceProxy) SetTimeLapseConfig(
 	return nil
 }
 
-// SetStartTimeUs calls setStartTimeUs on the remote Binder endpoint.
+// SetStartTimeUs invokes setStartTimeUs on the Binder endpoint and processes its reply.
 //
-// Example: call SetStartTimeUs on the IGraphicBufferSource service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GraphicBufferSourceProxy) SetStartTimeUs(
 	ctx context.Context,
 	startTimeUs int64,
@@ -544,9 +544,9 @@ func (p *GraphicBufferSourceProxy) SetStartTimeUs(
 	return nil
 }
 
-// SetStopTimeUs calls setStopTimeUs on the remote Binder endpoint.
+// SetStopTimeUs invokes setStopTimeUs on the Binder endpoint and processes its reply.
 //
-// Example: call SetStopTimeUs on the IGraphicBufferSource service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GraphicBufferSourceProxy) SetStopTimeUs(
 	ctx context.Context,
 	stopTimeUs int64,
@@ -619,9 +619,9 @@ func (p *GraphicBufferSourceProxy) SetStopTimeUs(
 	return nil
 }
 
-// GetStopTimeOffsetUs calls getStopTimeOffsetUs on the remote Binder endpoint.
+// GetStopTimeOffsetUs invokes getStopTimeOffsetUs on the Binder endpoint and processes its reply.
 //
-// Example: call GetStopTimeOffsetUs on the IGraphicBufferSource service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GraphicBufferSourceProxy) GetStopTimeOffsetUs(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -695,9 +695,9 @@ func (p *GraphicBufferSourceProxy) GetStopTimeOffsetUs(
 	return _result, nil
 }
 
-// SetColorAspects calls setColorAspects on the remote Binder endpoint.
+// SetColorAspects invokes setColorAspects on the Binder endpoint and processes its reply.
 //
-// Example: call SetColorAspects on the IGraphicBufferSource service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GraphicBufferSourceProxy) SetColorAspects(
 	ctx context.Context,
 	aspects int32,
@@ -770,9 +770,9 @@ func (p *GraphicBufferSourceProxy) SetColorAspects(
 	return nil
 }
 
-// SetTimeOffsetUs calls setTimeOffsetUs on the remote Binder endpoint.
+// SetTimeOffsetUs invokes setTimeOffsetUs on the Binder endpoint and processes its reply.
 //
-// Example: call SetTimeOffsetUs on the IGraphicBufferSource service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GraphicBufferSourceProxy) SetTimeOffsetUs(
 	ctx context.Context,
 	timeOffsetsUs int64,
@@ -845,9 +845,9 @@ func (p *GraphicBufferSourceProxy) SetTimeOffsetUs(
 	return nil
 }
 
-// SignalEndOfInputStream calls signalEndOfInputStream on the remote Binder endpoint.
+// SignalEndOfInputStream invokes signalEndOfInputStream on the Binder endpoint and processes its reply.
 //
-// Example: call SignalEndOfInputStream on the IGraphicBufferSource service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GraphicBufferSourceProxy) SignalEndOfInputStream(
 	ctx context.Context,
 ) (_err error) {

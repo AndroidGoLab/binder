@@ -511,9 +511,9 @@ func (p *WindowManagerProxy) AsBinder() binder.IBinder {
 
 var _ IWindowManager = (*WindowManagerProxy)(nil)
 
-// StartViewServer calls startViewServer on the remote Binder endpoint.
+// StartViewServer invokes startViewServer on the Binder endpoint and processes its reply.
 //
-// Example: call StartViewServer on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) StartViewServer(
 	ctx context.Context,
 	port int32,
@@ -591,9 +591,9 @@ func (p *WindowManagerProxy) StartViewServer(
 	return _result, nil
 }
 
-// StopViewServer calls stopViewServer on the remote Binder endpoint.
+// StopViewServer invokes stopViewServer on the Binder endpoint and processes its reply.
 //
-// Example: call StopViewServer on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) StopViewServer(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -667,9 +667,9 @@ func (p *WindowManagerProxy) StopViewServer(
 	return _result, nil
 }
 
-// IsViewServerRunning calls isViewServerRunning on the remote Binder endpoint.
+// IsViewServerRunning invokes isViewServerRunning on the Binder endpoint and processes its reply.
 //
-// Example: call IsViewServerRunning on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) IsViewServerRunning(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -743,9 +743,9 @@ func (p *WindowManagerProxy) IsViewServerRunning(
 	return _result, nil
 }
 
-// OpenSession calls openSession on the remote Binder endpoint.
+// OpenSession invokes openSession on the Binder endpoint and processes its reply.
 //
-// Example: call OpenSession on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) OpenSession(
 	ctx context.Context,
 	callback IWindowSessionCallback,
@@ -838,9 +838,9 @@ func (p *WindowManagerProxy) OpenSession(
 	return _result, nil
 }
 
-// GetInitialDisplaySize calls getInitialDisplaySize on the remote Binder endpoint.
+// GetInitialDisplaySize invokes getInitialDisplaySize on the Binder endpoint and processes its reply.
 //
-// Example: call GetInitialDisplaySize on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) GetInitialDisplaySize(
 	ctx context.Context,
 	displayId int32,
@@ -944,9 +944,9 @@ func (p *WindowManagerProxy) GetInitialDisplaySize(
 	return _outSize, nil
 }
 
-// GetBaseDisplaySize calls getBaseDisplaySize on the remote Binder endpoint.
+// GetBaseDisplaySize invokes getBaseDisplaySize on the Binder endpoint and processes its reply.
 //
-// Example: call GetBaseDisplaySize on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) GetBaseDisplaySize(
 	ctx context.Context,
 	displayId int32,
@@ -1050,9 +1050,9 @@ func (p *WindowManagerProxy) GetBaseDisplaySize(
 	return _outSize, nil
 }
 
-// SetForcedDisplaySize calls setForcedDisplaySize on the remote Binder endpoint.
+// SetForcedDisplaySize invokes setForcedDisplaySize on the Binder endpoint and processes its reply.
 //
-// Example: call SetForcedDisplaySize on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetForcedDisplaySize(
 	ctx context.Context,
 	displayId int32,
@@ -1133,9 +1133,9 @@ func (p *WindowManagerProxy) SetForcedDisplaySize(
 	return nil
 }
 
-// ClearForcedDisplaySize calls clearForcedDisplaySize on the remote Binder endpoint.
+// ClearForcedDisplaySize invokes clearForcedDisplaySize on the Binder endpoint and processes its reply.
 //
-// Example: call ClearForcedDisplaySize on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) ClearForcedDisplaySize(
 	ctx context.Context,
 	displayId int32,
@@ -1208,9 +1208,9 @@ func (p *WindowManagerProxy) ClearForcedDisplaySize(
 	return nil
 }
 
-// GetInitialDisplayDensity calls getInitialDisplayDensity on the remote Binder endpoint.
+// GetInitialDisplayDensity invokes getInitialDisplayDensity on the Binder endpoint and processes its reply.
 //
-// Example: call GetInitialDisplayDensity on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) GetInitialDisplayDensity(
 	ctx context.Context,
 	displayId int32,
@@ -1288,9 +1288,9 @@ func (p *WindowManagerProxy) GetInitialDisplayDensity(
 	return _result, nil
 }
 
-// GetBaseDisplayDensity calls getBaseDisplayDensity on the remote Binder endpoint.
+// GetBaseDisplayDensity invokes getBaseDisplayDensity on the Binder endpoint and processes its reply.
 //
-// Example: call GetBaseDisplayDensity on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) GetBaseDisplayDensity(
 	ctx context.Context,
 	displayId int32,
@@ -1368,9 +1368,9 @@ func (p *WindowManagerProxy) GetBaseDisplayDensity(
 	return _result, nil
 }
 
-// GetDisplayIdByUniqueId calls getDisplayIdByUniqueId on the remote Binder endpoint.
+// GetDisplayIdByUniqueId invokes getDisplayIdByUniqueId on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayIdByUniqueId on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) GetDisplayIdByUniqueId(
 	ctx context.Context,
 	uniqueId string,
@@ -1448,9 +1448,9 @@ func (p *WindowManagerProxy) GetDisplayIdByUniqueId(
 	return _result, nil
 }
 
-// SetForcedDisplayDensityForUser calls setForcedDisplayDensityForUser on the remote Binder endpoint.
+// SetForcedDisplayDensityForUser invokes setForcedDisplayDensityForUser on the Binder endpoint and processes its reply.
 //
-// Example: call SetForcedDisplayDensityForUser on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetForcedDisplayDensityForUser(
 	ctx context.Context,
 	displayId int32,
@@ -1531,9 +1531,9 @@ func (p *WindowManagerProxy) SetForcedDisplayDensityForUser(
 	return nil
 }
 
-// ClearForcedDisplayDensityForUser calls clearForcedDisplayDensityForUser on the remote Binder endpoint.
+// ClearForcedDisplayDensityForUser invokes clearForcedDisplayDensityForUser on the Binder endpoint and processes its reply.
 //
-// Example: call ClearForcedDisplayDensityForUser on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) ClearForcedDisplayDensityForUser(
 	ctx context.Context,
 	displayId int32,
@@ -1610,9 +1610,9 @@ func (p *WindowManagerProxy) ClearForcedDisplayDensityForUser(
 	return nil
 }
 
-// SetForcedDisplayScalingMode calls setForcedDisplayScalingMode on the remote Binder endpoint.
+// SetForcedDisplayScalingMode invokes setForcedDisplayScalingMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetForcedDisplayScalingMode on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetForcedDisplayScalingMode(
 	ctx context.Context,
 	displayId int32,
@@ -1689,9 +1689,9 @@ func (p *WindowManagerProxy) SetForcedDisplayScalingMode(
 	return nil
 }
 
-// SetEventDispatching calls setEventDispatching on the remote Binder endpoint.
+// SetEventDispatching invokes setEventDispatching on the Binder endpoint and processes its reply.
 //
-// Example: call SetEventDispatching on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetEventDispatching(
 	ctx context.Context,
 	enabled bool,
@@ -1764,9 +1764,9 @@ func (p *WindowManagerProxy) SetEventDispatching(
 	return nil
 }
 
-// IsWindowToken calls isWindowToken on the remote Binder endpoint.
+// IsWindowToken invokes isWindowToken on the Binder endpoint and processes its reply.
 //
-// Example: call IsWindowToken on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) IsWindowToken(
 	ctx context.Context,
 	binder_ binder.IBinder,
@@ -1856,9 +1856,9 @@ func (p *WindowManagerProxy) IsWindowToken(
 	return _result, nil
 }
 
-// AddWindowToken calls addWindowToken on the remote Binder endpoint.
+// AddWindowToken invokes addWindowToken on the Binder endpoint and processes its reply.
 //
-// Example: call AddWindowToken on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) AddWindowToken(
 	ctx context.Context,
 	token binder.IBinder,
@@ -1961,9 +1961,9 @@ func (p *WindowManagerProxy) AddWindowToken(
 	return nil
 }
 
-// RemoveWindowToken calls removeWindowToken on the remote Binder endpoint.
+// RemoveWindowToken invokes removeWindowToken on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveWindowToken on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) RemoveWindowToken(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2052,9 +2052,9 @@ func (p *WindowManagerProxy) RemoveWindowToken(
 	return nil
 }
 
-// SetDisplayChangeWindowController calls setDisplayChangeWindowController on the remote Binder endpoint.
+// SetDisplayChangeWindowController invokes setDisplayChangeWindowController on the Binder endpoint and processes its reply.
 //
-// Example: call SetDisplayChangeWindowController on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetDisplayChangeWindowController(
 	ctx context.Context,
 	controller IDisplayChangeWindowController,
@@ -2139,9 +2139,9 @@ func (p *WindowManagerProxy) SetDisplayChangeWindowController(
 	return nil
 }
 
-// AddShellRoot calls addShellRoot on the remote Binder endpoint.
+// AddShellRoot invokes addShellRoot on the Binder endpoint and processes its reply.
 //
-// Example: call AddShellRoot on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) AddShellRoot(
 	ctx context.Context,
 	displayId int32,
@@ -2244,9 +2244,9 @@ func (p *WindowManagerProxy) AddShellRoot(
 	return _result, nil
 }
 
-// SetShellRootAccessibilityWindow calls setShellRootAccessibilityWindow on the remote Binder endpoint.
+// SetShellRootAccessibilityWindow invokes setShellRootAccessibilityWindow on the Binder endpoint and processes its reply.
 //
-// Example: call SetShellRootAccessibilityWindow on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetShellRootAccessibilityWindow(
 	ctx context.Context,
 	displayId int32,
@@ -2339,9 +2339,9 @@ func (p *WindowManagerProxy) SetShellRootAccessibilityWindow(
 	return nil
 }
 
-// OverridePendingAppTransitionMultiThumbFuture calls overridePendingAppTransitionMultiThumbFuture on the remote Binder endpoint.
+// OverridePendingAppTransitionMultiThumbFuture invokes overridePendingAppTransitionMultiThumbFuture on the Binder endpoint and processes its reply.
 //
-// Example: call OverridePendingAppTransitionMultiThumbFuture on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) OverridePendingAppTransitionMultiThumbFuture(
 	ctx context.Context,
 	specsFuture IAppTransitionAnimationSpecsFuture,
@@ -2442,9 +2442,9 @@ func (p *WindowManagerProxy) OverridePendingAppTransitionMultiThumbFuture(
 	return nil
 }
 
-// OverridePendingAppTransitionRemote calls overridePendingAppTransitionRemote on the remote Binder endpoint.
+// OverridePendingAppTransitionRemote invokes overridePendingAppTransitionRemote on the Binder endpoint and processes its reply.
 //
-// Example: call OverridePendingAppTransitionRemote on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) OverridePendingAppTransitionRemote(
 	ctx context.Context,
 	remoteAnimationAdapter RemoteAnimationAdapter,
@@ -2527,9 +2527,9 @@ func (p *WindowManagerProxy) OverridePendingAppTransitionRemote(
 	return nil
 }
 
-// EndProlongedAnimations calls endProlongedAnimations on the remote Binder endpoint.
+// EndProlongedAnimations invokes endProlongedAnimations on the Binder endpoint and processes its reply.
 //
-// Example: call EndProlongedAnimations on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) EndProlongedAnimations(
 	ctx context.Context,
 ) (_err error) {
@@ -2598,9 +2598,9 @@ func (p *WindowManagerProxy) EndProlongedAnimations(
 	return nil
 }
 
-// StartFreezingScreen calls startFreezingScreen on the remote Binder endpoint.
+// StartFreezingScreen invokes startFreezingScreen on the Binder endpoint and processes its reply.
 //
-// Example: call StartFreezingScreen on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) StartFreezingScreen(
 	ctx context.Context,
 	exitAnim int32,
@@ -2677,9 +2677,9 @@ func (p *WindowManagerProxy) StartFreezingScreen(
 	return nil
 }
 
-// StopFreezingScreen calls stopFreezingScreen on the remote Binder endpoint.
+// StopFreezingScreen invokes stopFreezingScreen on the Binder endpoint and processes its reply.
 //
-// Example: call StopFreezingScreen on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) StopFreezingScreen(
 	ctx context.Context,
 ) (_err error) {
@@ -2748,9 +2748,9 @@ func (p *WindowManagerProxy) StopFreezingScreen(
 	return nil
 }
 
-// DisableKeyguard calls disableKeyguard on the remote Binder endpoint.
+// DisableKeyguard invokes disableKeyguard on the Binder endpoint and processes its reply.
 //
-// Example: call DisableKeyguard on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) DisableKeyguard(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2843,9 +2843,9 @@ func (p *WindowManagerProxy) DisableKeyguard(
 	return nil
 }
 
-// ReenableKeyguard calls reenableKeyguard on the remote Binder endpoint.
+// ReenableKeyguard invokes reenableKeyguard on the Binder endpoint and processes its reply.
 //
-// Example: call ReenableKeyguard on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) ReenableKeyguard(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2934,9 +2934,9 @@ func (p *WindowManagerProxy) ReenableKeyguard(
 	return nil
 }
 
-// ExitKeyguardSecurely calls exitKeyguardSecurely on the remote Binder endpoint.
+// ExitKeyguardSecurely invokes exitKeyguardSecurely on the Binder endpoint and processes its reply.
 //
-// Example: call ExitKeyguardSecurely on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) ExitKeyguardSecurely(
 	ctx context.Context,
 	callback IOnKeyguardExitResult,
@@ -3021,9 +3021,9 @@ func (p *WindowManagerProxy) ExitKeyguardSecurely(
 	return nil
 }
 
-// IsKeyguardLocked calls isKeyguardLocked on the remote Binder endpoint.
+// IsKeyguardLocked invokes isKeyguardLocked on the Binder endpoint and processes its reply.
 //
-// Example: call IsKeyguardLocked on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) IsKeyguardLocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3097,9 +3097,9 @@ func (p *WindowManagerProxy) IsKeyguardLocked(
 	return _result, nil
 }
 
-// IsKeyguardSecure calls isKeyguardSecure on the remote Binder endpoint.
+// IsKeyguardSecure invokes isKeyguardSecure on the Binder endpoint and processes its reply.
 //
-// Example: call IsKeyguardSecure on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) IsKeyguardSecure(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3177,9 +3177,9 @@ func (p *WindowManagerProxy) IsKeyguardSecure(
 	return _result, nil
 }
 
-// DismissKeyguard calls dismissKeyguard on the remote Binder endpoint.
+// DismissKeyguard invokes dismissKeyguard on the Binder endpoint and processes its reply.
 //
-// Example: call DismissKeyguard on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) DismissKeyguard(
 	ctx context.Context,
 	callback policy.IKeyguardDismissCallback,
@@ -3268,9 +3268,9 @@ func (p *WindowManagerProxy) DismissKeyguard(
 	return nil
 }
 
-// AddKeyguardLockedStateListener calls addKeyguardLockedStateListener on the remote Binder endpoint.
+// AddKeyguardLockedStateListener invokes addKeyguardLockedStateListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddKeyguardLockedStateListener on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) AddKeyguardLockedStateListener(
 	ctx context.Context,
 	listener policy.IKeyguardLockedStateListener,
@@ -3355,9 +3355,9 @@ func (p *WindowManagerProxy) AddKeyguardLockedStateListener(
 	return nil
 }
 
-// RemoveKeyguardLockedStateListener calls removeKeyguardLockedStateListener on the remote Binder endpoint.
+// RemoveKeyguardLockedStateListener invokes removeKeyguardLockedStateListener on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveKeyguardLockedStateListener on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) RemoveKeyguardLockedStateListener(
 	ctx context.Context,
 	listener policy.IKeyguardLockedStateListener,
@@ -3442,9 +3442,9 @@ func (p *WindowManagerProxy) RemoveKeyguardLockedStateListener(
 	return nil
 }
 
-// SetSwitchingUser calls setSwitchingUser on the remote Binder endpoint.
+// SetSwitchingUser invokes setSwitchingUser on the Binder endpoint and processes its reply.
 //
-// Example: call SetSwitchingUser on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetSwitchingUser(
 	ctx context.Context,
 	switching bool,
@@ -3517,9 +3517,9 @@ func (p *WindowManagerProxy) SetSwitchingUser(
 	return nil
 }
 
-// CloseSystemDialogs calls closeSystemDialogs on the remote Binder endpoint.
+// CloseSystemDialogs invokes closeSystemDialogs on the Binder endpoint and processes its reply.
 //
-// Example: call CloseSystemDialogs on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) CloseSystemDialogs(
 	ctx context.Context,
 	reason string,
@@ -3592,9 +3592,9 @@ func (p *WindowManagerProxy) CloseSystemDialogs(
 	return nil
 }
 
-// GetAnimationScale calls getAnimationScale on the remote Binder endpoint.
+// GetAnimationScale invokes getAnimationScale on the Binder endpoint and processes its reply.
 //
-// Example: call GetAnimationScale on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) GetAnimationScale(
 	ctx context.Context,
 	which int32,
@@ -3672,9 +3672,9 @@ func (p *WindowManagerProxy) GetAnimationScale(
 	return _result, nil
 }
 
-// GetAnimationScales calls getAnimationScales on the remote Binder endpoint.
+// GetAnimationScales invokes getAnimationScales on the Binder endpoint and processes its reply.
 //
-// Example: call GetAnimationScales on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) GetAnimationScales(
 	ctx context.Context,
 ) (_result []float32, _err error) {
@@ -3761,9 +3761,9 @@ func (p *WindowManagerProxy) GetAnimationScales(
 	return _result, nil
 }
 
-// SetAnimationScale calls setAnimationScale on the remote Binder endpoint.
+// SetAnimationScale invokes setAnimationScale on the Binder endpoint and processes its reply.
 //
-// Example: call SetAnimationScale on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetAnimationScale(
 	ctx context.Context,
 	which int32,
@@ -3840,9 +3840,9 @@ func (p *WindowManagerProxy) SetAnimationScale(
 	return nil
 }
 
-// SetAnimationScales calls setAnimationScales on the remote Binder endpoint.
+// SetAnimationScales invokes setAnimationScales on the Binder endpoint and processes its reply.
 //
-// Example: call SetAnimationScales on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetAnimationScales(
 	ctx context.Context,
 	scales []float32,
@@ -3929,9 +3929,9 @@ func (p *WindowManagerProxy) SetAnimationScales(
 	return nil
 }
 
-// GetCurrentAnimatorScale calls getCurrentAnimatorScale on the remote Binder endpoint.
+// GetCurrentAnimatorScale invokes getCurrentAnimatorScale on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentAnimatorScale on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) GetCurrentAnimatorScale(
 	ctx context.Context,
 ) (_result float32, _err error) {
@@ -4005,9 +4005,9 @@ func (p *WindowManagerProxy) GetCurrentAnimatorScale(
 	return _result, nil
 }
 
-// SetInTouchMode calls setInTouchMode on the remote Binder endpoint.
+// SetInTouchMode invokes setInTouchMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetInTouchMode on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetInTouchMode(
 	ctx context.Context,
 	inTouch bool,
@@ -4084,9 +4084,9 @@ func (p *WindowManagerProxy) SetInTouchMode(
 	return nil
 }
 
-// SetInTouchModeOnAllDisplays calls setInTouchModeOnAllDisplays on the remote Binder endpoint.
+// SetInTouchModeOnAllDisplays invokes setInTouchModeOnAllDisplays on the Binder endpoint and processes its reply.
 //
-// Example: call SetInTouchModeOnAllDisplays on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetInTouchModeOnAllDisplays(
 	ctx context.Context,
 	inTouch bool,
@@ -4159,9 +4159,9 @@ func (p *WindowManagerProxy) SetInTouchModeOnAllDisplays(
 	return nil
 }
 
-// IsInTouchMode calls isInTouchMode on the remote Binder endpoint.
+// IsInTouchMode invokes isInTouchMode on the Binder endpoint and processes its reply.
 //
-// Example: call IsInTouchMode on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) IsInTouchMode(
 	ctx context.Context,
 	displayId int32,
@@ -4239,9 +4239,9 @@ func (p *WindowManagerProxy) IsInTouchMode(
 	return _result, nil
 }
 
-// ShowStrictModeViolation calls showStrictModeViolation on the remote Binder endpoint.
+// ShowStrictModeViolation invokes showStrictModeViolation on the Binder endpoint and processes its reply.
 //
-// Example: call ShowStrictModeViolation on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) ShowStrictModeViolation(
 	ctx context.Context,
 	on bool,
@@ -4314,9 +4314,9 @@ func (p *WindowManagerProxy) ShowStrictModeViolation(
 	return nil
 }
 
-// SetStrictModeVisualIndicatorPreference calls setStrictModeVisualIndicatorPreference on the remote Binder endpoint.
+// SetStrictModeVisualIndicatorPreference invokes setStrictModeVisualIndicatorPreference on the Binder endpoint and processes its reply.
 //
-// Example: call SetStrictModeVisualIndicatorPreference on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetStrictModeVisualIndicatorPreference(
 	ctx context.Context,
 	enabled string,
@@ -4389,9 +4389,9 @@ func (p *WindowManagerProxy) SetStrictModeVisualIndicatorPreference(
 	return nil
 }
 
-// RefreshScreenCaptureDisabled calls refreshScreenCaptureDisabled on the remote Binder endpoint.
+// RefreshScreenCaptureDisabled invokes refreshScreenCaptureDisabled on the Binder endpoint and processes its reply.
 //
-// Example: call RefreshScreenCaptureDisabled on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) RefreshScreenCaptureDisabled(
 	ctx context.Context,
 ) (_err error) {
@@ -4460,9 +4460,9 @@ func (p *WindowManagerProxy) RefreshScreenCaptureDisabled(
 	return nil
 }
 
-// GetDefaultDisplayRotation calls getDefaultDisplayRotation on the remote Binder endpoint.
+// GetDefaultDisplayRotation invokes getDefaultDisplayRotation on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultDisplayRotation on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) GetDefaultDisplayRotation(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -4536,9 +4536,9 @@ func (p *WindowManagerProxy) GetDefaultDisplayRotation(
 	return _result, nil
 }
 
-// WatchRotation calls watchRotation on the remote Binder endpoint.
+// WatchRotation invokes watchRotation on the Binder endpoint and processes its reply.
 //
-// Example: call WatchRotation on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) WatchRotation(
 	ctx context.Context,
 	watcher IRotationWatcher,
@@ -4632,9 +4632,9 @@ func (p *WindowManagerProxy) WatchRotation(
 	return _result, nil
 }
 
-// RemoveRotationWatcher calls removeRotationWatcher on the remote Binder endpoint.
+// RemoveRotationWatcher invokes removeRotationWatcher on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveRotationWatcher on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) RemoveRotationWatcher(
 	ctx context.Context,
 	watcher IRotationWatcher,
@@ -4719,9 +4719,9 @@ func (p *WindowManagerProxy) RemoveRotationWatcher(
 	return nil
 }
 
-// RegisterProposedRotationListener calls registerProposedRotationListener on the remote Binder endpoint.
+// RegisterProposedRotationListener invokes registerProposedRotationListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterProposedRotationListener on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) RegisterProposedRotationListener(
 	ctx context.Context,
 	contextToken binder.IBinder,
@@ -4819,9 +4819,9 @@ func (p *WindowManagerProxy) RegisterProposedRotationListener(
 	return _result, nil
 }
 
-// GetPreferredOptionsPanelGravity calls getPreferredOptionsPanelGravity on the remote Binder endpoint.
+// GetPreferredOptionsPanelGravity invokes getPreferredOptionsPanelGravity on the Binder endpoint and processes its reply.
 //
-// Example: call GetPreferredOptionsPanelGravity on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) GetPreferredOptionsPanelGravity(
 	ctx context.Context,
 	displayId int32,
@@ -4899,9 +4899,9 @@ func (p *WindowManagerProxy) GetPreferredOptionsPanelGravity(
 	return _result, nil
 }
 
-// FreezeRotation calls freezeRotation on the remote Binder endpoint.
+// FreezeRotation invokes freezeRotation on the Binder endpoint and processes its reply.
 //
-// Example: call FreezeRotation on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) FreezeRotation(
 	ctx context.Context,
 	rotation int32,
@@ -4978,9 +4978,9 @@ func (p *WindowManagerProxy) FreezeRotation(
 	return nil
 }
 
-// ThawRotation calls thawRotation on the remote Binder endpoint.
+// ThawRotation invokes thawRotation on the Binder endpoint and processes its reply.
 //
-// Example: call ThawRotation on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) ThawRotation(
 	ctx context.Context,
 	caller string,
@@ -5053,9 +5053,9 @@ func (p *WindowManagerProxy) ThawRotation(
 	return nil
 }
 
-// IsRotationFrozen calls isRotationFrozen on the remote Binder endpoint.
+// IsRotationFrozen invokes isRotationFrozen on the Binder endpoint and processes its reply.
 //
-// Example: call IsRotationFrozen on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) IsRotationFrozen(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -5129,9 +5129,9 @@ func (p *WindowManagerProxy) IsRotationFrozen(
 	return _result, nil
 }
 
-// FreezeDisplayRotation calls freezeDisplayRotation on the remote Binder endpoint.
+// FreezeDisplayRotation invokes freezeDisplayRotation on the Binder endpoint and processes its reply.
 //
-// Example: call FreezeDisplayRotation on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) FreezeDisplayRotation(
 	ctx context.Context,
 	displayId int32,
@@ -5212,9 +5212,9 @@ func (p *WindowManagerProxy) FreezeDisplayRotation(
 	return nil
 }
 
-// ThawDisplayRotation calls thawDisplayRotation on the remote Binder endpoint.
+// ThawDisplayRotation invokes thawDisplayRotation on the Binder endpoint and processes its reply.
 //
-// Example: call ThawDisplayRotation on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) ThawDisplayRotation(
 	ctx context.Context,
 	displayId int32,
@@ -5291,9 +5291,9 @@ func (p *WindowManagerProxy) ThawDisplayRotation(
 	return nil
 }
 
-// IsDisplayRotationFrozen calls isDisplayRotationFrozen on the remote Binder endpoint.
+// IsDisplayRotationFrozen invokes isDisplayRotationFrozen on the Binder endpoint and processes its reply.
 //
-// Example: call IsDisplayRotationFrozen on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) IsDisplayRotationFrozen(
 	ctx context.Context,
 	displayId int32,
@@ -5371,9 +5371,9 @@ func (p *WindowManagerProxy) IsDisplayRotationFrozen(
 	return _result, nil
 }
 
-// SetFixedToUserRotation calls setFixedToUserRotation on the remote Binder endpoint.
+// SetFixedToUserRotation invokes setFixedToUserRotation on the Binder endpoint and processes its reply.
 //
-// Example: call SetFixedToUserRotation on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetFixedToUserRotation(
 	ctx context.Context,
 	displayId int32,
@@ -5450,9 +5450,9 @@ func (p *WindowManagerProxy) SetFixedToUserRotation(
 	return nil
 }
 
-// SetIgnoreOrientationRequest calls setIgnoreOrientationRequest on the remote Binder endpoint.
+// SetIgnoreOrientationRequest invokes setIgnoreOrientationRequest on the Binder endpoint and processes its reply.
 //
-// Example: call SetIgnoreOrientationRequest on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetIgnoreOrientationRequest(
 	ctx context.Context,
 	displayId int32,
@@ -5529,9 +5529,9 @@ func (p *WindowManagerProxy) SetIgnoreOrientationRequest(
 	return nil
 }
 
-// ScreenshotWallpaper calls screenshotWallpaper on the remote Binder endpoint.
+// ScreenshotWallpaper invokes screenshotWallpaper on the Binder endpoint and processes its reply.
 //
-// Example: call ScreenshotWallpaper on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) ScreenshotWallpaper(
 	ctx context.Context,
 ) (_result graphics.Bitmap, _err error) {
@@ -5604,9 +5604,9 @@ func (p *WindowManagerProxy) ScreenshotWallpaper(
 	return _result, nil
 }
 
-// MirrorWallpaperSurface calls mirrorWallpaperSurface on the remote Binder endpoint.
+// MirrorWallpaperSurface invokes mirrorWallpaperSurface on the Binder endpoint and processes its reply.
 //
-// Example: call MirrorWallpaperSurface on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) MirrorWallpaperSurface(
 	ctx context.Context,
 	displayId int32,
@@ -5689,9 +5689,9 @@ func (p *WindowManagerProxy) MirrorWallpaperSurface(
 	return _result, nil
 }
 
-// RegisterWallpaperVisibilityListener calls registerWallpaperVisibilityListener on the remote Binder endpoint.
+// RegisterWallpaperVisibilityListener invokes registerWallpaperVisibilityListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterWallpaperVisibilityListener on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) RegisterWallpaperVisibilityListener(
 	ctx context.Context,
 	listener IWallpaperVisibilityListener,
@@ -5785,9 +5785,9 @@ func (p *WindowManagerProxy) RegisterWallpaperVisibilityListener(
 	return _result, nil
 }
 
-// UnregisterWallpaperVisibilityListener calls unregisterWallpaperVisibilityListener on the remote Binder endpoint.
+// UnregisterWallpaperVisibilityListener invokes unregisterWallpaperVisibilityListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterWallpaperVisibilityListener on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) UnregisterWallpaperVisibilityListener(
 	ctx context.Context,
 	listener IWallpaperVisibilityListener,
@@ -5876,9 +5876,9 @@ func (p *WindowManagerProxy) UnregisterWallpaperVisibilityListener(
 	return nil
 }
 
-// RegisterSystemGestureExclusionListener calls registerSystemGestureExclusionListener on the remote Binder endpoint.
+// RegisterSystemGestureExclusionListener invokes registerSystemGestureExclusionListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterSystemGestureExclusionListener on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) RegisterSystemGestureExclusionListener(
 	ctx context.Context,
 	listener ISystemGestureExclusionListener,
@@ -5967,9 +5967,9 @@ func (p *WindowManagerProxy) RegisterSystemGestureExclusionListener(
 	return nil
 }
 
-// UnregisterSystemGestureExclusionListener calls unregisterSystemGestureExclusionListener on the remote Binder endpoint.
+// UnregisterSystemGestureExclusionListener invokes unregisterSystemGestureExclusionListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterSystemGestureExclusionListener on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) UnregisterSystemGestureExclusionListener(
 	ctx context.Context,
 	listener ISystemGestureExclusionListener,
@@ -6058,9 +6058,9 @@ func (p *WindowManagerProxy) UnregisterSystemGestureExclusionListener(
 	return nil
 }
 
-// RequestAssistScreenshot calls requestAssistScreenshot on the remote Binder endpoint.
+// RequestAssistScreenshot invokes requestAssistScreenshot on the Binder endpoint and processes its reply.
 //
-// Example: call RequestAssistScreenshot on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) RequestAssistScreenshot(
 	ctx context.Context,
 	receiver appTypes.IAssistDataReceiver,
@@ -6150,9 +6150,9 @@ func (p *WindowManagerProxy) RequestAssistScreenshot(
 	return _result, nil
 }
 
-// HideTransientBars calls hideTransientBars on the remote Binder endpoint.
+// HideTransientBars invokes hideTransientBars on the Binder endpoint without a service reply.
 //
-// Example: call HideTransientBars on the IWindowManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowManagerProxy) HideTransientBars(
 	ctx context.Context,
 	displayId int32,
@@ -6214,9 +6214,9 @@ func (p *WindowManagerProxy) HideTransientBars(
 	return _err
 }
 
-// SetRecentsVisibility calls setRecentsVisibility on the remote Binder endpoint.
+// SetRecentsVisibility invokes setRecentsVisibility on the Binder endpoint without a service reply.
 //
-// Example: call SetRecentsVisibility on the IWindowManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowManagerProxy) SetRecentsVisibility(
 	ctx context.Context,
 	visible bool,
@@ -6278,9 +6278,9 @@ func (p *WindowManagerProxy) SetRecentsVisibility(
 	return _err
 }
 
-// UpdateStaticPrivacyIndicatorBounds calls updateStaticPrivacyIndicatorBounds on the remote Binder endpoint.
+// UpdateStaticPrivacyIndicatorBounds invokes updateStaticPrivacyIndicatorBounds on the Binder endpoint without a service reply.
 //
-// Example: call UpdateStaticPrivacyIndicatorBounds on the IWindowManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowManagerProxy) UpdateStaticPrivacyIndicatorBounds(
 	ctx context.Context,
 	displayId int32,
@@ -6366,9 +6366,9 @@ func (p *WindowManagerProxy) UpdateStaticPrivacyIndicatorBounds(
 	return _err
 }
 
-// SetNavBarVirtualKeyHapticFeedbackEnabled calls setNavBarVirtualKeyHapticFeedbackEnabled on the remote Binder endpoint.
+// SetNavBarVirtualKeyHapticFeedbackEnabled invokes setNavBarVirtualKeyHapticFeedbackEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetNavBarVirtualKeyHapticFeedbackEnabled on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetNavBarVirtualKeyHapticFeedbackEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -6441,9 +6441,9 @@ func (p *WindowManagerProxy) SetNavBarVirtualKeyHapticFeedbackEnabled(
 	return nil
 }
 
-// HasNavigationBar calls hasNavigationBar on the remote Binder endpoint.
+// HasNavigationBar invokes hasNavigationBar on the Binder endpoint and processes its reply.
 //
-// Example: call HasNavigationBar on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) HasNavigationBar(
 	ctx context.Context,
 	displayId int32,
@@ -6521,9 +6521,9 @@ func (p *WindowManagerProxy) HasNavigationBar(
 	return _result, nil
 }
 
-// LockNow calls lockNow on the remote Binder endpoint.
+// LockNow invokes lockNow on the Binder endpoint and processes its reply.
 //
-// Example: call LockNow on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) LockNow(
 	ctx context.Context,
 	options types.Bundle,
@@ -6610,9 +6610,9 @@ func (p *WindowManagerProxy) LockNow(
 	return nil
 }
 
-// IsSafeModeEnabled calls isSafeModeEnabled on the remote Binder endpoint.
+// IsSafeModeEnabled invokes isSafeModeEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsSafeModeEnabled on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) IsSafeModeEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -6686,9 +6686,9 @@ func (p *WindowManagerProxy) IsSafeModeEnabled(
 	return _result, nil
 }
 
-// ClearWindowContentFrameStats calls clearWindowContentFrameStats on the remote Binder endpoint.
+// ClearWindowContentFrameStats invokes clearWindowContentFrameStats on the Binder endpoint and processes its reply.
 //
-// Example: call ClearWindowContentFrameStats on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) ClearWindowContentFrameStats(
 	ctx context.Context,
 	token binder.IBinder,
@@ -6778,9 +6778,9 @@ func (p *WindowManagerProxy) ClearWindowContentFrameStats(
 	return _result, nil
 }
 
-// GetWindowContentFrameStats calls getWindowContentFrameStats on the remote Binder endpoint.
+// GetWindowContentFrameStats invokes getWindowContentFrameStats on the Binder endpoint and processes its reply.
 //
-// Example: call GetWindowContentFrameStats on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) GetWindowContentFrameStats(
 	ctx context.Context,
 	token binder.IBinder,
@@ -6875,9 +6875,9 @@ func (p *WindowManagerProxy) GetWindowContentFrameStats(
 	return _result, nil
 }
 
-// GetDockedStackSide calls getDockedStackSide on the remote Binder endpoint.
+// GetDockedStackSide invokes getDockedStackSide on the Binder endpoint and processes its reply.
 //
-// Example: call GetDockedStackSide on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) GetDockedStackSide(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -6951,9 +6951,9 @@ func (p *WindowManagerProxy) GetDockedStackSide(
 	return _result, nil
 }
 
-// RegisterPinnedTaskListener calls registerPinnedTaskListener on the remote Binder endpoint.
+// RegisterPinnedTaskListener invokes registerPinnedTaskListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterPinnedTaskListener on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) RegisterPinnedTaskListener(
 	ctx context.Context,
 	displayId int32,
@@ -7042,9 +7042,9 @@ func (p *WindowManagerProxy) RegisterPinnedTaskListener(
 	return nil
 }
 
-// RequestAppKeyboardShortcuts calls requestAppKeyboardShortcuts on the remote Binder endpoint.
+// RequestAppKeyboardShortcuts invokes requestAppKeyboardShortcuts on the Binder endpoint and processes its reply.
 //
-// Example: call RequestAppKeyboardShortcuts on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) RequestAppKeyboardShortcuts(
 	ctx context.Context,
 	receiver os.IResultReceiver,
@@ -7133,9 +7133,9 @@ func (p *WindowManagerProxy) RequestAppKeyboardShortcuts(
 	return nil
 }
 
-// RequestImeKeyboardShortcuts calls requestImeKeyboardShortcuts on the remote Binder endpoint.
+// RequestImeKeyboardShortcuts invokes requestImeKeyboardShortcuts on the Binder endpoint and processes its reply.
 //
-// Example: call RequestImeKeyboardShortcuts on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) RequestImeKeyboardShortcuts(
 	ctx context.Context,
 	receiver os.IResultReceiver,
@@ -7224,9 +7224,9 @@ func (p *WindowManagerProxy) RequestImeKeyboardShortcuts(
 	return nil
 }
 
-// GetStableInsets calls getStableInsets on the remote Binder endpoint.
+// GetStableInsets invokes getStableInsets on the Binder endpoint and processes its reply.
 //
-// Example: call GetStableInsets on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) GetStableInsets(
 	ctx context.Context,
 	displayId int32,
@@ -7330,9 +7330,9 @@ func (p *WindowManagerProxy) GetStableInsets(
 	return _outOutInsets, nil
 }
 
-// RegisterShortcutKey calls registerShortcutKey on the remote Binder endpoint.
+// RegisterShortcutKey invokes registerShortcutKey on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterShortcutKey on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) RegisterShortcutKey(
 	ctx context.Context,
 	shortcutCode int64,
@@ -7421,9 +7421,9 @@ func (p *WindowManagerProxy) RegisterShortcutKey(
 	return nil
 }
 
-// CreateInputConsumer calls createInputConsumer on the remote Binder endpoint.
+// CreateInputConsumer invokes createInputConsumer on the Binder endpoint and processes its reply.
 //
-// Example: call CreateInputConsumer on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) CreateInputConsumer(
 	ctx context.Context,
 	token binder.IBinder,
@@ -7547,9 +7547,9 @@ func (p *WindowManagerProxy) CreateInputConsumer(
 	return _outInputChannel, nil
 }
 
-// DestroyInputConsumer calls destroyInputConsumer on the remote Binder endpoint.
+// DestroyInputConsumer invokes destroyInputConsumer on the Binder endpoint and processes its reply.
 //
-// Example: call DestroyInputConsumer on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) DestroyInputConsumer(
 	ctx context.Context,
 	token binder.IBinder,
@@ -7643,9 +7643,9 @@ func (p *WindowManagerProxy) DestroyInputConsumer(
 	return _result, nil
 }
 
-// GetCurrentImeTouchRegion calls getCurrentImeTouchRegion on the remote Binder endpoint.
+// GetCurrentImeTouchRegion invokes getCurrentImeTouchRegion on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentImeTouchRegion on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) GetCurrentImeTouchRegion(
 	ctx context.Context,
 ) (_result graphics.Region, _err error) {
@@ -7724,9 +7724,9 @@ func (p *WindowManagerProxy) GetCurrentImeTouchRegion(
 	return _result, nil
 }
 
-// RegisterDisplayFoldListener calls registerDisplayFoldListener on the remote Binder endpoint.
+// RegisterDisplayFoldListener invokes registerDisplayFoldListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterDisplayFoldListener on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) RegisterDisplayFoldListener(
 	ctx context.Context,
 	listener IDisplayFoldListener,
@@ -7811,9 +7811,9 @@ func (p *WindowManagerProxy) RegisterDisplayFoldListener(
 	return nil
 }
 
-// UnregisterDisplayFoldListener calls unregisterDisplayFoldListener on the remote Binder endpoint.
+// UnregisterDisplayFoldListener invokes unregisterDisplayFoldListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterDisplayFoldListener on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) UnregisterDisplayFoldListener(
 	ctx context.Context,
 	listener IDisplayFoldListener,
@@ -7898,9 +7898,9 @@ func (p *WindowManagerProxy) UnregisterDisplayFoldListener(
 	return nil
 }
 
-// RegisterDisplayWindowListener calls registerDisplayWindowListener on the remote Binder endpoint.
+// RegisterDisplayWindowListener invokes registerDisplayWindowListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterDisplayWindowListener on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) RegisterDisplayWindowListener(
 	ctx context.Context,
 	listener IDisplayWindowListener,
@@ -8003,9 +8003,9 @@ func (p *WindowManagerProxy) RegisterDisplayWindowListener(
 	return _result, nil
 }
 
-// UnregisterDisplayWindowListener calls unregisterDisplayWindowListener on the remote Binder endpoint.
+// UnregisterDisplayWindowListener invokes unregisterDisplayWindowListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterDisplayWindowListener on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) UnregisterDisplayWindowListener(
 	ctx context.Context,
 	listener IDisplayWindowListener,
@@ -8090,9 +8090,9 @@ func (p *WindowManagerProxy) UnregisterDisplayWindowListener(
 	return nil
 }
 
-// StartWindowTrace calls startWindowTrace on the remote Binder endpoint.
+// StartWindowTrace invokes startWindowTrace on the Binder endpoint and processes its reply.
 //
-// Example: call StartWindowTrace on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) StartWindowTrace(
 	ctx context.Context,
 ) (_err error) {
@@ -8161,9 +8161,9 @@ func (p *WindowManagerProxy) StartWindowTrace(
 	return nil
 }
 
-// StopWindowTrace calls stopWindowTrace on the remote Binder endpoint.
+// StopWindowTrace invokes stopWindowTrace on the Binder endpoint and processes its reply.
 //
-// Example: call StopWindowTrace on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) StopWindowTrace(
 	ctx context.Context,
 ) (_err error) {
@@ -8232,9 +8232,9 @@ func (p *WindowManagerProxy) StopWindowTrace(
 	return nil
 }
 
-// SaveWindowTraceToFile calls saveWindowTraceToFile on the remote Binder endpoint.
+// SaveWindowTraceToFile invokes saveWindowTraceToFile on the Binder endpoint and processes its reply.
 //
-// Example: call SaveWindowTraceToFile on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SaveWindowTraceToFile(
 	ctx context.Context,
 ) (_err error) {
@@ -8303,9 +8303,9 @@ func (p *WindowManagerProxy) SaveWindowTraceToFile(
 	return nil
 }
 
-// IsWindowTraceEnabled calls isWindowTraceEnabled on the remote Binder endpoint.
+// IsWindowTraceEnabled invokes isWindowTraceEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsWindowTraceEnabled on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) IsWindowTraceEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -8379,9 +8379,9 @@ func (p *WindowManagerProxy) IsWindowTraceEnabled(
 	return _result, nil
 }
 
-// StartTransitionTrace calls startTransitionTrace on the remote Binder endpoint.
+// StartTransitionTrace invokes startTransitionTrace on the Binder endpoint and processes its reply.
 //
-// Example: call StartTransitionTrace on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) StartTransitionTrace(
 	ctx context.Context,
 ) (_err error) {
@@ -8450,9 +8450,9 @@ func (p *WindowManagerProxy) StartTransitionTrace(
 	return nil
 }
 
-// StopTransitionTrace calls stopTransitionTrace on the remote Binder endpoint.
+// StopTransitionTrace invokes stopTransitionTrace on the Binder endpoint and processes its reply.
 //
-// Example: call StopTransitionTrace on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) StopTransitionTrace(
 	ctx context.Context,
 ) (_err error) {
@@ -8521,9 +8521,9 @@ func (p *WindowManagerProxy) StopTransitionTrace(
 	return nil
 }
 
-// IsTransitionTraceEnabled calls isTransitionTraceEnabled on the remote Binder endpoint.
+// IsTransitionTraceEnabled invokes isTransitionTraceEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsTransitionTraceEnabled on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) IsTransitionTraceEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -8597,9 +8597,9 @@ func (p *WindowManagerProxy) IsTransitionTraceEnabled(
 	return _result, nil
 }
 
-// GetWindowingMode calls getWindowingMode on the remote Binder endpoint.
+// GetWindowingMode invokes getWindowingMode on the Binder endpoint and processes its reply.
 //
-// Example: call GetWindowingMode on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) GetWindowingMode(
 	ctx context.Context,
 	displayId int32,
@@ -8677,9 +8677,9 @@ func (p *WindowManagerProxy) GetWindowingMode(
 	return _result, nil
 }
 
-// SetWindowingMode calls setWindowingMode on the remote Binder endpoint.
+// SetWindowingMode invokes setWindowingMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetWindowingMode on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetWindowingMode(
 	ctx context.Context,
 	displayId int32,
@@ -8756,9 +8756,9 @@ func (p *WindowManagerProxy) SetWindowingMode(
 	return nil
 }
 
-// GetRemoveContentMode calls getRemoveContentMode on the remote Binder endpoint.
+// GetRemoveContentMode invokes getRemoveContentMode on the Binder endpoint and processes its reply.
 //
-// Example: call GetRemoveContentMode on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) GetRemoveContentMode(
 	ctx context.Context,
 	displayId int32,
@@ -8836,9 +8836,9 @@ func (p *WindowManagerProxy) GetRemoveContentMode(
 	return _result, nil
 }
 
-// SetRemoveContentMode calls setRemoveContentMode on the remote Binder endpoint.
+// SetRemoveContentMode invokes setRemoveContentMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetRemoveContentMode on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetRemoveContentMode(
 	ctx context.Context,
 	displayId int32,
@@ -8915,9 +8915,9 @@ func (p *WindowManagerProxy) SetRemoveContentMode(
 	return nil
 }
 
-// ShouldShowWithInsecureKeyguard calls shouldShowWithInsecureKeyguard on the remote Binder endpoint.
+// ShouldShowWithInsecureKeyguard invokes shouldShowWithInsecureKeyguard on the Binder endpoint and processes its reply.
 //
-// Example: call ShouldShowWithInsecureKeyguard on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) ShouldShowWithInsecureKeyguard(
 	ctx context.Context,
 	displayId int32,
@@ -8995,9 +8995,9 @@ func (p *WindowManagerProxy) ShouldShowWithInsecureKeyguard(
 	return _result, nil
 }
 
-// SetShouldShowWithInsecureKeyguard calls setShouldShowWithInsecureKeyguard on the remote Binder endpoint.
+// SetShouldShowWithInsecureKeyguard invokes setShouldShowWithInsecureKeyguard on the Binder endpoint and processes its reply.
 //
-// Example: call SetShouldShowWithInsecureKeyguard on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetShouldShowWithInsecureKeyguard(
 	ctx context.Context,
 	displayId int32,
@@ -9074,9 +9074,9 @@ func (p *WindowManagerProxy) SetShouldShowWithInsecureKeyguard(
 	return nil
 }
 
-// ShouldShowSystemDecors calls shouldShowSystemDecors on the remote Binder endpoint.
+// ShouldShowSystemDecors invokes shouldShowSystemDecors on the Binder endpoint and processes its reply.
 //
-// Example: call ShouldShowSystemDecors on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) ShouldShowSystemDecors(
 	ctx context.Context,
 	displayId int32,
@@ -9154,9 +9154,9 @@ func (p *WindowManagerProxy) ShouldShowSystemDecors(
 	return _result, nil
 }
 
-// SetShouldShowSystemDecors calls setShouldShowSystemDecors on the remote Binder endpoint.
+// SetShouldShowSystemDecors invokes setShouldShowSystemDecors on the Binder endpoint and processes its reply.
 //
-// Example: call SetShouldShowSystemDecors on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetShouldShowSystemDecors(
 	ctx context.Context,
 	displayId int32,
@@ -9233,9 +9233,9 @@ func (p *WindowManagerProxy) SetShouldShowSystemDecors(
 	return nil
 }
 
-// GetDisplayImePolicy calls getDisplayImePolicy on the remote Binder endpoint.
+// GetDisplayImePolicy invokes getDisplayImePolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayImePolicy on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) GetDisplayImePolicy(
 	ctx context.Context,
 	displayId int32,
@@ -9313,9 +9313,9 @@ func (p *WindowManagerProxy) GetDisplayImePolicy(
 	return _result, nil
 }
 
-// SetDisplayImePolicy calls setDisplayImePolicy on the remote Binder endpoint.
+// SetDisplayImePolicy invokes setDisplayImePolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetDisplayImePolicy on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetDisplayImePolicy(
 	ctx context.Context,
 	displayId int32,
@@ -9392,9 +9392,9 @@ func (p *WindowManagerProxy) SetDisplayImePolicy(
 	return nil
 }
 
-// SyncInputTransactions calls syncInputTransactions on the remote Binder endpoint.
+// SyncInputTransactions invokes syncInputTransactions on the Binder endpoint and processes its reply.
 //
-// Example: call SyncInputTransactions on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SyncInputTransactions(
 	ctx context.Context,
 	waitForAnimations bool,
@@ -9467,9 +9467,9 @@ func (p *WindowManagerProxy) SyncInputTransactions(
 	return nil
 }
 
-// IsLayerTracing calls isLayerTracing on the remote Binder endpoint.
+// IsLayerTracing invokes isLayerTracing on the Binder endpoint and processes its reply.
 //
-// Example: call IsLayerTracing on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) IsLayerTracing(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -9543,9 +9543,9 @@ func (p *WindowManagerProxy) IsLayerTracing(
 	return _result, nil
 }
 
-// SetLayerTracing calls setLayerTracing on the remote Binder endpoint.
+// SetLayerTracing invokes setLayerTracing on the Binder endpoint and processes its reply.
 //
-// Example: call SetLayerTracing on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetLayerTracing(
 	ctx context.Context,
 	enabled bool,
@@ -9618,9 +9618,9 @@ func (p *WindowManagerProxy) SetLayerTracing(
 	return nil
 }
 
-// MirrorDisplay calls mirrorDisplay on the remote Binder endpoint.
+// MirrorDisplay invokes mirrorDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call MirrorDisplay on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) MirrorDisplay(
 	ctx context.Context,
 	displayId int32,
@@ -9729,9 +9729,9 @@ func (p *WindowManagerProxy) MirrorDisplay(
 	return _result, _outOutSurfaceControl, nil
 }
 
-// SetDisplayWindowInsetsController calls setDisplayWindowInsetsController on the remote Binder endpoint.
+// SetDisplayWindowInsetsController invokes setDisplayWindowInsetsController on the Binder endpoint and processes its reply.
 //
-// Example: call SetDisplayWindowInsetsController on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetDisplayWindowInsetsController(
 	ctx context.Context,
 	displayId int32,
@@ -9820,9 +9820,9 @@ func (p *WindowManagerProxy) SetDisplayWindowInsetsController(
 	return nil
 }
 
-// UpdateDisplayWindowRequestedVisibleTypes calls updateDisplayWindowRequestedVisibleTypes on the remote Binder endpoint.
+// UpdateDisplayWindowRequestedVisibleTypes invokes updateDisplayWindowRequestedVisibleTypes on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateDisplayWindowRequestedVisibleTypes on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) UpdateDisplayWindowRequestedVisibleTypes(
 	ctx context.Context,
 	displayId int32,
@@ -9899,9 +9899,9 @@ func (p *WindowManagerProxy) UpdateDisplayWindowRequestedVisibleTypes(
 	return nil
 }
 
-// GetWindowInsets calls getWindowInsets on the remote Binder endpoint.
+// GetWindowInsets invokes getWindowInsets on the Binder endpoint and processes its reply.
 //
-// Example: call GetWindowInsets on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) GetWindowInsets(
 	ctx context.Context,
 	displayId int32,
@@ -10026,9 +10026,9 @@ func (p *WindowManagerProxy) GetWindowInsets(
 	return _result, _outOutInsetsState, nil
 }
 
-// GetPossibleDisplayInfo calls getPossibleDisplayInfo on the remote Binder endpoint.
+// GetPossibleDisplayInfo invokes getPossibleDisplayInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetPossibleDisplayInfo on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) GetPossibleDisplayInfo(
 	ctx context.Context,
 	displayId int32,
@@ -10124,9 +10124,9 @@ func (p *WindowManagerProxy) GetPossibleDisplayInfo(
 	return _result, nil
 }
 
-// ShowGlobalActions calls showGlobalActions on the remote Binder endpoint.
+// ShowGlobalActions invokes showGlobalActions on the Binder endpoint and processes its reply.
 //
-// Example: call ShowGlobalActions on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) ShowGlobalActions(
 	ctx context.Context,
 ) (_err error) {
@@ -10195,9 +10195,9 @@ func (p *WindowManagerProxy) ShowGlobalActions(
 	return nil
 }
 
-// SetLayerTracingFlags calls setLayerTracingFlags on the remote Binder endpoint.
+// SetLayerTracingFlags invokes setLayerTracingFlags on the Binder endpoint and processes its reply.
 //
-// Example: call SetLayerTracingFlags on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetLayerTracingFlags(
 	ctx context.Context,
 	flags int32,
@@ -10270,9 +10270,9 @@ func (p *WindowManagerProxy) SetLayerTracingFlags(
 	return nil
 }
 
-// SetActiveTransactionTracing calls setActiveTransactionTracing on the remote Binder endpoint.
+// SetActiveTransactionTracing invokes setActiveTransactionTracing on the Binder endpoint and processes its reply.
 //
-// Example: call SetActiveTransactionTracing on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetActiveTransactionTracing(
 	ctx context.Context,
 	active bool,
@@ -10345,9 +10345,9 @@ func (p *WindowManagerProxy) SetActiveTransactionTracing(
 	return nil
 }
 
-// RequestScrollCapture calls requestScrollCapture on the remote Binder endpoint.
+// RequestScrollCapture invokes requestScrollCapture on the Binder endpoint and processes its reply.
 //
-// Example: call RequestScrollCapture on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) RequestScrollCapture(
 	ctx context.Context,
 	displayId int32,
@@ -10448,9 +10448,9 @@ func (p *WindowManagerProxy) RequestScrollCapture(
 	return nil
 }
 
-// HoldLock calls holdLock on the remote Binder endpoint.
+// HoldLock invokes holdLock on the Binder endpoint and processes its reply.
 //
-// Example: call HoldLock on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) HoldLock(
 	ctx context.Context,
 	token binder.IBinder,
@@ -10539,9 +10539,9 @@ func (p *WindowManagerProxy) HoldLock(
 	return nil
 }
 
-// GetSupportedDisplayHashAlgorithms calls getSupportedDisplayHashAlgorithms on the remote Binder endpoint.
+// GetSupportedDisplayHashAlgorithms invokes getSupportedDisplayHashAlgorithms on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedDisplayHashAlgorithms on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) GetSupportedDisplayHashAlgorithms(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -10628,9 +10628,9 @@ func (p *WindowManagerProxy) GetSupportedDisplayHashAlgorithms(
 	return _result, nil
 }
 
-// VerifyDisplayHash calls verifyDisplayHash on the remote Binder endpoint.
+// VerifyDisplayHash invokes verifyDisplayHash on the Binder endpoint and processes its reply.
 //
-// Example: call VerifyDisplayHash on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) VerifyDisplayHash(
 	ctx context.Context,
 	displayHash displayhash.DisplayHash,
@@ -10719,9 +10719,9 @@ func (p *WindowManagerProxy) VerifyDisplayHash(
 	return _result, nil
 }
 
-// SetDisplayHashThrottlingEnabled calls setDisplayHashThrottlingEnabled on the remote Binder endpoint.
+// SetDisplayHashThrottlingEnabled invokes setDisplayHashThrottlingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetDisplayHashThrottlingEnabled on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetDisplayHashThrottlingEnabled(
 	ctx context.Context,
 	enable bool,
@@ -10794,9 +10794,9 @@ func (p *WindowManagerProxy) SetDisplayHashThrottlingEnabled(
 	return nil
 }
 
-// AttachWindowContextToDisplayArea calls attachWindowContextToDisplayArea on the remote Binder endpoint.
+// AttachWindowContextToDisplayArea invokes attachWindowContextToDisplayArea on the Binder endpoint and processes its reply.
 //
-// Example: call AttachWindowContextToDisplayArea on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) AttachWindowContextToDisplayArea(
 	ctx context.Context,
 	appThread appTypes.IApplicationThread,
@@ -10925,9 +10925,9 @@ func (p *WindowManagerProxy) AttachWindowContextToDisplayArea(
 	return _result, nil
 }
 
-// AttachWindowContextToWindowToken calls attachWindowContextToWindowToken on the remote Binder endpoint.
+// AttachWindowContextToWindowToken invokes attachWindowContextToWindowToken on the Binder endpoint and processes its reply.
 //
-// Example: call AttachWindowContextToWindowToken on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) AttachWindowContextToWindowToken(
 	ctx context.Context,
 	appThread appTypes.IApplicationThread,
@@ -11038,9 +11038,9 @@ func (p *WindowManagerProxy) AttachWindowContextToWindowToken(
 	return _result, nil
 }
 
-// AttachWindowContextToDisplayContent calls attachWindowContextToDisplayContent on the remote Binder endpoint.
+// AttachWindowContextToDisplayContent invokes attachWindowContextToDisplayContent on the Binder endpoint and processes its reply.
 //
-// Example: call AttachWindowContextToDisplayContent on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) AttachWindowContextToDisplayContent(
 	ctx context.Context,
 	appThread appTypes.IApplicationThread,
@@ -11147,9 +11147,9 @@ func (p *WindowManagerProxy) AttachWindowContextToDisplayContent(
 	return _result, nil
 }
 
-// DetachWindowContext calls detachWindowContext on the remote Binder endpoint.
+// DetachWindowContext invokes detachWindowContext on the Binder endpoint and processes its reply.
 //
-// Example: call DetachWindowContext on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) DetachWindowContext(
 	ctx context.Context,
 	clientToken binder.IBinder,
@@ -11234,9 +11234,9 @@ func (p *WindowManagerProxy) DetachWindowContext(
 	return nil
 }
 
-// RegisterCrossWindowBlurEnabledListener calls registerCrossWindowBlurEnabledListener on the remote Binder endpoint.
+// RegisterCrossWindowBlurEnabledListener invokes registerCrossWindowBlurEnabledListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterCrossWindowBlurEnabledListener on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) RegisterCrossWindowBlurEnabledListener(
 	ctx context.Context,
 	listener ICrossWindowBlurEnabledListener,
@@ -11326,9 +11326,9 @@ func (p *WindowManagerProxy) RegisterCrossWindowBlurEnabledListener(
 	return _result, nil
 }
 
-// UnregisterCrossWindowBlurEnabledListener calls unregisterCrossWindowBlurEnabledListener on the remote Binder endpoint.
+// UnregisterCrossWindowBlurEnabledListener invokes unregisterCrossWindowBlurEnabledListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterCrossWindowBlurEnabledListener on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) UnregisterCrossWindowBlurEnabledListener(
 	ctx context.Context,
 	listener ICrossWindowBlurEnabledListener,
@@ -11413,9 +11413,9 @@ func (p *WindowManagerProxy) UnregisterCrossWindowBlurEnabledListener(
 	return nil
 }
 
-// IsTaskSnapshotSupported calls isTaskSnapshotSupported on the remote Binder endpoint.
+// IsTaskSnapshotSupported invokes isTaskSnapshotSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsTaskSnapshotSupported on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) IsTaskSnapshotSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -11489,9 +11489,9 @@ func (p *WindowManagerProxy) IsTaskSnapshotSupported(
 	return _result, nil
 }
 
-// GetImeDisplayId calls getImeDisplayId on the remote Binder endpoint.
+// GetImeDisplayId invokes getImeDisplayId on the Binder endpoint and processes its reply.
 //
-// Example: call GetImeDisplayId on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) GetImeDisplayId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -11565,9 +11565,9 @@ func (p *WindowManagerProxy) GetImeDisplayId(
 	return _result, nil
 }
 
-// SetTaskSnapshotEnabled calls setTaskSnapshotEnabled on the remote Binder endpoint.
+// SetTaskSnapshotEnabled invokes setTaskSnapshotEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetTaskSnapshotEnabled on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetTaskSnapshotEnabled(
 	ctx context.Context,
 	enabled bool,
@@ -11640,9 +11640,9 @@ func (p *WindowManagerProxy) SetTaskSnapshotEnabled(
 	return nil
 }
 
-// SetTaskTransitionSpec calls setTaskTransitionSpec on the remote Binder endpoint.
+// SetTaskTransitionSpec invokes setTaskTransitionSpec on the Binder endpoint and processes its reply.
 //
-// Example: call SetTaskTransitionSpec on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetTaskTransitionSpec(
 	ctx context.Context,
 	spec TaskTransitionSpec,
@@ -11721,9 +11721,9 @@ func (p *WindowManagerProxy) SetTaskTransitionSpec(
 	return nil
 }
 
-// ClearTaskTransitionSpec calls clearTaskTransitionSpec on the remote Binder endpoint.
+// ClearTaskTransitionSpec invokes clearTaskTransitionSpec on the Binder endpoint and processes its reply.
 //
-// Example: call ClearTaskTransitionSpec on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) ClearTaskTransitionSpec(
 	ctx context.Context,
 ) (_err error) {
@@ -11792,9 +11792,9 @@ func (p *WindowManagerProxy) ClearTaskTransitionSpec(
 	return nil
 }
 
-// RegisterTaskFpsCallback calls registerTaskFpsCallback on the remote Binder endpoint.
+// RegisterTaskFpsCallback invokes registerTaskFpsCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterTaskFpsCallback on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) RegisterTaskFpsCallback(
 	ctx context.Context,
 	taskId int32,
@@ -11883,9 +11883,9 @@ func (p *WindowManagerProxy) RegisterTaskFpsCallback(
 	return nil
 }
 
-// UnregisterTaskFpsCallback calls unregisterTaskFpsCallback on the remote Binder endpoint.
+// UnregisterTaskFpsCallback invokes unregisterTaskFpsCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterTaskFpsCallback on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) UnregisterTaskFpsCallback(
 	ctx context.Context,
 	listener androidWindow.ITaskFpsCallback,
@@ -11970,9 +11970,9 @@ func (p *WindowManagerProxy) UnregisterTaskFpsCallback(
 	return nil
 }
 
-// SnapshotTaskForRecents calls snapshotTaskForRecents on the remote Binder endpoint.
+// SnapshotTaskForRecents invokes snapshotTaskForRecents on the Binder endpoint and processes its reply.
 //
-// Example: call SnapshotTaskForRecents on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) SnapshotTaskForRecents(
 	ctx context.Context,
 	taskId int32,
@@ -12049,9 +12049,9 @@ func (p *WindowManagerProxy) SnapshotTaskForRecents(
 	return _result, nil
 }
 
-// SetRecentsAppBehindSystemBars calls setRecentsAppBehindSystemBars on the remote Binder endpoint.
+// SetRecentsAppBehindSystemBars invokes setRecentsAppBehindSystemBars on the Binder endpoint and processes its reply.
 //
-// Example: call SetRecentsAppBehindSystemBars on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetRecentsAppBehindSystemBars(
 	ctx context.Context,
 	behindSystemBars bool,
@@ -12124,9 +12124,9 @@ func (p *WindowManagerProxy) SetRecentsAppBehindSystemBars(
 	return nil
 }
 
-// GetLetterboxBackgroundColorInArgb calls getLetterboxBackgroundColorInArgb on the remote Binder endpoint.
+// GetLetterboxBackgroundColorInArgb invokes getLetterboxBackgroundColorInArgb on the Binder endpoint and processes its reply.
 //
-// Example: call GetLetterboxBackgroundColorInArgb on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) GetLetterboxBackgroundColorInArgb(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -12200,9 +12200,9 @@ func (p *WindowManagerProxy) GetLetterboxBackgroundColorInArgb(
 	return _result, nil
 }
 
-// IsLetterboxBackgroundMultiColored calls isLetterboxBackgroundMultiColored on the remote Binder endpoint.
+// IsLetterboxBackgroundMultiColored invokes isLetterboxBackgroundMultiColored on the Binder endpoint and processes its reply.
 //
-// Example: call IsLetterboxBackgroundMultiColored on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) IsLetterboxBackgroundMultiColored(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -12276,9 +12276,9 @@ func (p *WindowManagerProxy) IsLetterboxBackgroundMultiColored(
 	return _result, nil
 }
 
-// CaptureDisplay calls captureDisplay on the remote Binder endpoint.
+// CaptureDisplay invokes captureDisplay on the Binder endpoint without a service reply.
 //
-// Example: call CaptureDisplay on the IWindowManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowManagerProxy) CaptureDisplay(
 	ctx context.Context,
 	displayId int32,
@@ -12368,9 +12368,9 @@ func (p *WindowManagerProxy) CaptureDisplay(
 	return _err
 }
 
-// IsGlobalKey calls isGlobalKey on the remote Binder endpoint.
+// IsGlobalKey invokes isGlobalKey on the Binder endpoint and processes its reply.
 //
-// Example: call IsGlobalKey on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) IsGlobalKey(
 	ctx context.Context,
 	keyCode int32,
@@ -12448,9 +12448,9 @@ func (p *WindowManagerProxy) IsGlobalKey(
 	return _result, nil
 }
 
-// AddToSurfaceSyncGroup calls addToSurfaceSyncGroup on the remote Binder endpoint.
+// AddToSurfaceSyncGroup invokes addToSurfaceSyncGroup on the Binder endpoint and processes its reply.
 //
-// Example: call AddToSurfaceSyncGroup on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) AddToSurfaceSyncGroup(
 	ctx context.Context,
 	syncGroupToken binder.IBinder,
@@ -12583,9 +12583,9 @@ func (p *WindowManagerProxy) AddToSurfaceSyncGroup(
 	return _result, _outAddToSurfaceSyncGroupResult, nil
 }
 
-// MarkSurfaceSyncGroupReady calls markSurfaceSyncGroupReady on the remote Binder endpoint.
+// MarkSurfaceSyncGroupReady invokes markSurfaceSyncGroupReady on the Binder endpoint without a service reply.
 //
-// Example: call MarkSurfaceSyncGroupReady on the IWindowManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowManagerProxy) MarkSurfaceSyncGroupReady(
 	ctx context.Context,
 	syncGroupToken binder.IBinder,
@@ -12651,9 +12651,9 @@ func (p *WindowManagerProxy) MarkSurfaceSyncGroupReady(
 	return _err
 }
 
-// NotifyScreenshotListeners calls notifyScreenshotListeners on the remote Binder endpoint.
+// NotifyScreenshotListeners invokes notifyScreenshotListeners on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyScreenshotListeners on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) NotifyScreenshotListeners(
 	ctx context.Context,
 	displayId int32,
@@ -12749,9 +12749,9 @@ func (p *WindowManagerProxy) NotifyScreenshotListeners(
 	return _result, nil
 }
 
-// ReplaceContentOnDisplay calls replaceContentOnDisplay on the remote Binder endpoint.
+// ReplaceContentOnDisplay invokes replaceContentOnDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call ReplaceContentOnDisplay on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) ReplaceContentOnDisplay(
 	ctx context.Context,
 	displayId int32,
@@ -12839,9 +12839,9 @@ func (p *WindowManagerProxy) ReplaceContentOnDisplay(
 	return _result, nil
 }
 
-// RegisterDecorViewGestureListener calls registerDecorViewGestureListener on the remote Binder endpoint.
+// RegisterDecorViewGestureListener invokes registerDecorViewGestureListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterDecorViewGestureListener on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) RegisterDecorViewGestureListener(
 	ctx context.Context,
 	listener IDecorViewGestureListener,
@@ -12930,9 +12930,9 @@ func (p *WindowManagerProxy) RegisterDecorViewGestureListener(
 	return nil
 }
 
-// UnregisterDecorViewGestureListener calls unregisterDecorViewGestureListener on the remote Binder endpoint.
+// UnregisterDecorViewGestureListener invokes unregisterDecorViewGestureListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterDecorViewGestureListener on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) UnregisterDecorViewGestureListener(
 	ctx context.Context,
 	listener IDecorViewGestureListener,
@@ -13021,9 +13021,9 @@ func (p *WindowManagerProxy) UnregisterDecorViewGestureListener(
 	return nil
 }
 
-// RegisterTrustedPresentationListener calls registerTrustedPresentationListener on the remote Binder endpoint.
+// RegisterTrustedPresentationListener invokes registerTrustedPresentationListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterTrustedPresentationListener on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) RegisterTrustedPresentationListener(
 	ctx context.Context,
 	window binder.IBinder,
@@ -13130,9 +13130,9 @@ func (p *WindowManagerProxy) RegisterTrustedPresentationListener(
 	return nil
 }
 
-// UnregisterTrustedPresentationListener calls unregisterTrustedPresentationListener on the remote Binder endpoint.
+// UnregisterTrustedPresentationListener invokes unregisterTrustedPresentationListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterTrustedPresentationListener on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) UnregisterTrustedPresentationListener(
 	ctx context.Context,
 	listener androidWindow.ITrustedPresentationListener,
@@ -13221,9 +13221,9 @@ func (p *WindowManagerProxy) UnregisterTrustedPresentationListener(
 	return nil
 }
 
-// RegisterScreenRecordingCallback calls registerScreenRecordingCallback on the remote Binder endpoint.
+// RegisterScreenRecordingCallback invokes registerScreenRecordingCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterScreenRecordingCallback on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) RegisterScreenRecordingCallback(
 	ctx context.Context,
 	callback androidWindow.IScreenRecordingCallback,
@@ -13313,9 +13313,9 @@ func (p *WindowManagerProxy) RegisterScreenRecordingCallback(
 	return _result, nil
 }
 
-// UnregisterScreenRecordingCallback calls unregisterScreenRecordingCallback on the remote Binder endpoint.
+// UnregisterScreenRecordingCallback invokes unregisterScreenRecordingCallback on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterScreenRecordingCallback on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) UnregisterScreenRecordingCallback(
 	ctx context.Context,
 	callback androidWindow.IScreenRecordingCallback,
@@ -13400,9 +13400,9 @@ func (p *WindowManagerProxy) UnregisterScreenRecordingCallback(
 	return nil
 }
 
-// SetGlobalDragListener calls setGlobalDragListener on the remote Binder endpoint.
+// SetGlobalDragListener invokes setGlobalDragListener on the Binder endpoint and processes its reply.
 //
-// Example: call SetGlobalDragListener on the IWindowManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowManagerProxy) SetGlobalDragListener(
 	ctx context.Context,
 	listener androidWindow.IGlobalDragListener,
@@ -13487,9 +13487,9 @@ func (p *WindowManagerProxy) SetGlobalDragListener(
 	return nil
 }
 
-// TransferTouchGesture calls transferTouchGesture on the remote Binder endpoint.
+// TransferTouchGesture invokes transferTouchGesture on the Binder endpoint and processes its reply.
 //
-// Example: call TransferTouchGesture on the IWindowManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowManagerProxy) TransferTouchGesture(
 	ctx context.Context,
 	transferFromToken androidWindow.InputTransferToken,

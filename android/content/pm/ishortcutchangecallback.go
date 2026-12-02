@@ -44,9 +44,9 @@ func (p *ShortcutChangeCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IShortcutChangeCallback = (*ShortcutChangeCallbackProxy)(nil)
 
-// OnShortcutsAddedOrUpdated calls onShortcutsAddedOrUpdated on the remote Binder endpoint.
+// OnShortcutsAddedOrUpdated invokes onShortcutsAddedOrUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnShortcutsAddedOrUpdated on the IShortcutChangeCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ShortcutChangeCallbackProxy) OnShortcutsAddedOrUpdated(
 	ctx context.Context,
 	packageName string,
@@ -142,9 +142,9 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsAddedOrUpdated(
 	return _err
 }
 
-// OnShortcutsRemoved calls onShortcutsRemoved on the remote Binder endpoint.
+// OnShortcutsRemoved invokes onShortcutsRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnShortcutsRemoved on the IShortcutChangeCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ShortcutChangeCallbackProxy) OnShortcutsRemoved(
 	ctx context.Context,
 	packageName string,

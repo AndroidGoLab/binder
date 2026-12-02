@@ -49,9 +49,9 @@ func (p *MbmsGroupCallSessionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IMbmsGroupCallSessionCallback = (*MbmsGroupCallSessionCallbackProxy)(nil)
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IMbmsGroupCallSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MbmsGroupCallSessionCallbackProxy) OnError(
 	ctx context.Context,
 	errorCode int32,
@@ -117,9 +117,9 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnError(
 	return _err
 }
 
-// OnAvailableSaisUpdated calls onAvailableSaisUpdated on the remote Binder endpoint.
+// OnAvailableSaisUpdated invokes onAvailableSaisUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnAvailableSaisUpdated on the IMbmsGroupCallSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MbmsGroupCallSessionCallbackProxy) OnAvailableSaisUpdated(
 	ctx context.Context,
 	currentSai []any,
@@ -201,9 +201,9 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnAvailableSaisUpdated(
 	return _err
 }
 
-// OnServiceInterfaceAvailable calls onServiceInterfaceAvailable on the remote Binder endpoint.
+// OnServiceInterfaceAvailable invokes onServiceInterfaceAvailable on the Binder endpoint without a service reply.
 //
-// Example: call OnServiceInterfaceAvailable on the IMbmsGroupCallSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MbmsGroupCallSessionCallbackProxy) OnServiceInterfaceAvailable(
 	ctx context.Context,
 	interfaceName string,
@@ -269,9 +269,9 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnServiceInterfaceAvailable(
 	return _err
 }
 
-// OnMiddlewareReady calls onMiddlewareReady on the remote Binder endpoint.
+// OnMiddlewareReady invokes onMiddlewareReady on the Binder endpoint without a service reply.
 //
-// Example: call OnMiddlewareReady on the IMbmsGroupCallSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MbmsGroupCallSessionCallbackProxy) OnMiddlewareReady(
 	ctx context.Context,
 ) (_err error) {

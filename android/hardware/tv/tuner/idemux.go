@@ -64,9 +64,9 @@ func (p *DemuxProxy) AsBinder() binder.IBinder {
 
 var _ IDemux = (*DemuxProxy)(nil)
 
-// SetFrontendDataSource calls setFrontendDataSource on the remote Binder endpoint.
+// SetFrontendDataSource invokes setFrontendDataSource on the Binder endpoint and processes its reply.
 //
-// Example: call SetFrontendDataSource on the IDemux service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DemuxProxy) SetFrontendDataSource(
 	ctx context.Context,
 	frontendId int32,
@@ -139,9 +139,9 @@ func (p *DemuxProxy) SetFrontendDataSource(
 	return nil
 }
 
-// OpenFilter calls openFilter on the remote Binder endpoint.
+// OpenFilter invokes openFilter on the Binder endpoint and processes its reply.
 //
-// Example: call OpenFilter on the IDemux service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DemuxProxy) OpenFilter(
 	ctx context.Context,
 	type_ DemuxFilterType,
@@ -248,9 +248,9 @@ func (p *DemuxProxy) OpenFilter(
 	return _result, nil
 }
 
-// OpenTimeFilter calls openTimeFilter on the remote Binder endpoint.
+// OpenTimeFilter invokes openTimeFilter on the Binder endpoint and processes its reply.
 //
-// Example: call OpenTimeFilter on the IDemux service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DemuxProxy) OpenTimeFilter(
 	ctx context.Context,
 ) (_result ITimeFilter, _err error) {
@@ -335,9 +335,9 @@ func (p *DemuxProxy) OpenTimeFilter(
 	return _result, nil
 }
 
-// GetAvSyncHwId calls getAvSyncHwId on the remote Binder endpoint.
+// GetAvSyncHwId invokes getAvSyncHwId on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvSyncHwId on the IDemux service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DemuxProxy) GetAvSyncHwId(
 	ctx context.Context,
 	filter IFilter,
@@ -427,9 +427,9 @@ func (p *DemuxProxy) GetAvSyncHwId(
 	return _result, nil
 }
 
-// GetAvSyncTime calls getAvSyncTime on the remote Binder endpoint.
+// GetAvSyncTime invokes getAvSyncTime on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvSyncTime on the IDemux service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DemuxProxy) GetAvSyncTime(
 	ctx context.Context,
 	avSyncHwId int32,
@@ -507,9 +507,9 @@ func (p *DemuxProxy) GetAvSyncTime(
 	return _result, nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the IDemux service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DemuxProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -578,9 +578,9 @@ func (p *DemuxProxy) Close(
 	return nil
 }
 
-// OpenDvr calls openDvr on the remote Binder endpoint.
+// OpenDvr invokes openDvr on the Binder endpoint and processes its reply.
 //
-// Example: call OpenDvr on the IDemux service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DemuxProxy) OpenDvr(
 	ctx context.Context,
 	type_ DvrType,
@@ -681,9 +681,9 @@ func (p *DemuxProxy) OpenDvr(
 	return _result, nil
 }
 
-// ConnectCiCam calls connectCiCam on the remote Binder endpoint.
+// ConnectCiCam invokes connectCiCam on the Binder endpoint and processes its reply.
 //
-// Example: call ConnectCiCam on the IDemux service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DemuxProxy) ConnectCiCam(
 	ctx context.Context,
 	ciCamId int32,
@@ -756,9 +756,9 @@ func (p *DemuxProxy) ConnectCiCam(
 	return nil
 }
 
-// DisconnectCiCam calls disconnectCiCam on the remote Binder endpoint.
+// DisconnectCiCam invokes disconnectCiCam on the Binder endpoint and processes its reply.
 //
-// Example: call DisconnectCiCam on the IDemux service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DemuxProxy) DisconnectCiCam(
 	ctx context.Context,
 ) (_err error) {

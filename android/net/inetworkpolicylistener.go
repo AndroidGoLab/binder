@@ -59,9 +59,9 @@ func (p *NetworkPolicyListenerProxy) AsBinder() binder.IBinder {
 
 var _ INetworkPolicyListener = (*NetworkPolicyListenerProxy)(nil)
 
-// OnUidRulesChanged calls onUidRulesChanged on the remote Binder endpoint.
+// OnUidRulesChanged invokes onUidRulesChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnUidRulesChanged on the INetworkPolicyListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkPolicyListenerProxy) OnUidRulesChanged(
 	ctx context.Context,
 	uid int32,
@@ -127,9 +127,9 @@ func (p *NetworkPolicyListenerProxy) OnUidRulesChanged(
 	return _err
 }
 
-// OnMeteredIfacesChanged calls onMeteredIfacesChanged on the remote Binder endpoint.
+// OnMeteredIfacesChanged invokes onMeteredIfacesChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnMeteredIfacesChanged on the INetworkPolicyListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkPolicyListenerProxy) OnMeteredIfacesChanged(
 	ctx context.Context,
 	meteredIfaces []string,
@@ -205,9 +205,9 @@ func (p *NetworkPolicyListenerProxy) OnMeteredIfacesChanged(
 	return _err
 }
 
-// OnRestrictBackgroundChanged calls onRestrictBackgroundChanged on the remote Binder endpoint.
+// OnRestrictBackgroundChanged invokes onRestrictBackgroundChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnRestrictBackgroundChanged on the INetworkPolicyListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkPolicyListenerProxy) OnRestrictBackgroundChanged(
 	ctx context.Context,
 	restrictBackground bool,
@@ -269,9 +269,9 @@ func (p *NetworkPolicyListenerProxy) OnRestrictBackgroundChanged(
 	return _err
 }
 
-// OnUidPoliciesChanged calls onUidPoliciesChanged on the remote Binder endpoint.
+// OnUidPoliciesChanged invokes onUidPoliciesChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnUidPoliciesChanged on the INetworkPolicyListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkPolicyListenerProxy) OnUidPoliciesChanged(
 	ctx context.Context,
 	uid int32,
@@ -337,9 +337,9 @@ func (p *NetworkPolicyListenerProxy) OnUidPoliciesChanged(
 	return _err
 }
 
-// OnSubscriptionOverride calls onSubscriptionOverride on the remote Binder endpoint.
+// OnSubscriptionOverride invokes onSubscriptionOverride on the Binder endpoint without a service reply.
 //
-// Example: call OnSubscriptionOverride on the INetworkPolicyListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkPolicyListenerProxy) OnSubscriptionOverride(
 	ctx context.Context,
 	subId int32,
@@ -427,9 +427,9 @@ func (p *NetworkPolicyListenerProxy) OnSubscriptionOverride(
 	return _err
 }
 
-// OnSubscriptionPlansChanged calls onSubscriptionPlansChanged on the remote Binder endpoint.
+// OnSubscriptionPlansChanged invokes onSubscriptionPlansChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSubscriptionPlansChanged on the INetworkPolicyListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkPolicyListenerProxy) OnSubscriptionPlansChanged(
 	ctx context.Context,
 	subId int32,
@@ -515,9 +515,9 @@ func (p *NetworkPolicyListenerProxy) OnSubscriptionPlansChanged(
 	return _err
 }
 
-// OnBlockedReasonChanged calls onBlockedReasonChanged on the remote Binder endpoint.
+// OnBlockedReasonChanged invokes onBlockedReasonChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnBlockedReasonChanged on the INetworkPolicyListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkPolicyListenerProxy) OnBlockedReasonChanged(
 	ctx context.Context,
 	uid int32,

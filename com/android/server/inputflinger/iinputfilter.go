@@ -49,9 +49,9 @@ func (p *InputFilterProxy) AsBinder() binder.IBinder {
 
 var _ IInputFilter = (*InputFilterProxy)(nil)
 
-// IsEnabled calls isEnabled on the remote Binder endpoint.
+// IsEnabled invokes isEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsEnabled on the IInputFilter service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InputFilterProxy) IsEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -125,9 +125,9 @@ func (p *InputFilterProxy) IsEnabled(
 	return _result, nil
 }
 
-// NotifyKey calls notifyKey on the remote Binder endpoint.
+// NotifyKey invokes notifyKey on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyKey on the IInputFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputFilterProxy) NotifyKey(
 	ctx context.Context,
 	event KeyEvent,
@@ -206,9 +206,9 @@ func (p *InputFilterProxy) NotifyKey(
 	return nil
 }
 
-// NotifyInputDevicesChanged calls notifyInputDevicesChanged on the remote Binder endpoint.
+// NotifyInputDevicesChanged invokes notifyInputDevicesChanged on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyInputDevicesChanged on the IInputFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputFilterProxy) NotifyInputDevicesChanged(
 	ctx context.Context,
 	deviceInfos []DeviceInfo,
@@ -297,9 +297,9 @@ func (p *InputFilterProxy) NotifyInputDevicesChanged(
 	return nil
 }
 
-// NotifyConfigurationChanged calls notifyConfigurationChanged on the remote Binder endpoint.
+// NotifyConfigurationChanged invokes notifyConfigurationChanged on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyConfigurationChanged on the IInputFilter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputFilterProxy) NotifyConfigurationChanged(
 	ctx context.Context,
 	config InputFilterConfiguration,

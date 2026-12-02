@@ -55,9 +55,9 @@ func (p *SoundTriggerServiceProxy) AsBinder() binder.IBinder {
 
 var _ ISoundTriggerService = (*SoundTriggerServiceProxy)(nil)
 
-// AttachAsOriginator calls attachAsOriginator on the remote Binder endpoint.
+// AttachAsOriginator invokes attachAsOriginator on the Binder endpoint and processes its reply.
 //
-// Example: call AttachAsOriginator on the ISoundTriggerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SoundTriggerServiceProxy) AttachAsOriginator(
 	ctx context.Context,
 	originatorIdentity permission.Identity,
@@ -170,9 +170,9 @@ func (p *SoundTriggerServiceProxy) AttachAsOriginator(
 	return _result, nil
 }
 
-// AttachAsMiddleman calls attachAsMiddleman on the remote Binder endpoint.
+// AttachAsMiddleman invokes attachAsMiddleman on the Binder endpoint and processes its reply.
 //
-// Example: call AttachAsMiddleman on the ISoundTriggerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SoundTriggerServiceProxy) AttachAsMiddleman(
 	ctx context.Context,
 	middlemanIdentity permission.Identity,
@@ -295,9 +295,9 @@ func (p *SoundTriggerServiceProxy) AttachAsMiddleman(
 	return _result, nil
 }
 
-// ListModuleProperties calls listModuleProperties on the remote Binder endpoint.
+// ListModuleProperties invokes listModuleProperties on the Binder endpoint and processes its reply.
 //
-// Example: call ListModuleProperties on the ISoundTriggerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SoundTriggerServiceProxy) ListModuleProperties(
 	ctx context.Context,
 	originatorIdentity permission.Identity,
@@ -399,9 +399,9 @@ func (p *SoundTriggerServiceProxy) ListModuleProperties(
 	return _result, nil
 }
 
-// AttachInjection calls attachInjection on the remote Binder endpoint.
+// AttachInjection invokes attachInjection on the Binder endpoint and processes its reply.
 //
-// Example: call AttachInjection on the ISoundTriggerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SoundTriggerServiceProxy) AttachInjection(
 	ctx context.Context,
 	injection soundtrigger_middleware.ISoundTriggerInjection,
@@ -486,9 +486,9 @@ func (p *SoundTriggerServiceProxy) AttachInjection(
 	return nil
 }
 
-// SetInPhoneCallState calls setInPhoneCallState on the remote Binder endpoint.
+// SetInPhoneCallState invokes setInPhoneCallState on the Binder endpoint and processes its reply.
 //
-// Example: call SetInPhoneCallState on the ISoundTriggerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SoundTriggerServiceProxy) SetInPhoneCallState(
 	ctx context.Context,
 	isInPhoneCall bool,

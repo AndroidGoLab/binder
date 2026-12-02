@@ -44,9 +44,9 @@ func (p *TunerDvrCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITunerDvrCallback = (*TunerDvrCallbackProxy)(nil)
 
-// OnRecordStatus calls onRecordStatus on the remote Binder endpoint.
+// OnRecordStatus invokes onRecordStatus on the Binder endpoint and processes its reply.
 //
-// Example: call OnRecordStatus on the ITunerDvrCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerDvrCallbackProxy) OnRecordStatus(
 	ctx context.Context,
 	status tvTuner.RecordStatus,
@@ -119,9 +119,9 @@ func (p *TunerDvrCallbackProxy) OnRecordStatus(
 	return nil
 }
 
-// OnPlaybackStatus calls onPlaybackStatus on the remote Binder endpoint.
+// OnPlaybackStatus invokes onPlaybackStatus on the Binder endpoint and processes its reply.
 //
-// Example: call OnPlaybackStatus on the ITunerDvrCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerDvrCallbackProxy) OnPlaybackStatus(
 	ctx context.Context,
 	status tvTuner.PlaybackStatus,

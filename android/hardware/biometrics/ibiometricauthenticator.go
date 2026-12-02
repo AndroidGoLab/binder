@@ -73,9 +73,9 @@ func (p *BiometricAuthenticatorProxy) AsBinder() binder.IBinder {
 
 var _ IBiometricAuthenticator = (*BiometricAuthenticatorProxy)(nil)
 
-// CreateTestSession calls createTestSession on the remote Binder endpoint.
+// CreateTestSession invokes createTestSession on the Binder endpoint and processes its reply.
 //
-// Example: call CreateTestSession on the IBiometricAuthenticator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BiometricAuthenticatorProxy) CreateTestSession(
 	ctx context.Context,
 	callback ITestSessionCallback,
@@ -172,9 +172,9 @@ func (p *BiometricAuthenticatorProxy) CreateTestSession(
 	return _result, nil
 }
 
-// GetSensorProperties calls getSensorProperties on the remote Binder endpoint.
+// GetSensorProperties invokes getSensorProperties on the Binder endpoint and processes its reply.
 //
-// Example: call GetSensorProperties on the IBiometricAuthenticator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BiometricAuthenticatorProxy) GetSensorProperties(
 	ctx context.Context,
 ) (_result SensorPropertiesInternal, _err error) {
@@ -257,9 +257,9 @@ func (p *BiometricAuthenticatorProxy) GetSensorProperties(
 	return _result, nil
 }
 
-// DumpSensorServiceStateProto calls dumpSensorServiceStateProto on the remote Binder endpoint.
+// DumpSensorServiceStateProto invokes dumpSensorServiceStateProto on the Binder endpoint and processes its reply.
 //
-// Example: call DumpSensorServiceStateProto on the IBiometricAuthenticator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BiometricAuthenticatorProxy) DumpSensorServiceStateProto(
 	ctx context.Context,
 	clearSchedulerBuffer bool,
@@ -337,9 +337,9 @@ func (p *BiometricAuthenticatorProxy) DumpSensorServiceStateProto(
 	return _result, nil
 }
 
-// PrepareForAuthentication calls prepareForAuthentication on the remote Binder endpoint.
+// PrepareForAuthentication invokes prepareForAuthentication on the Binder endpoint and processes its reply.
 //
-// Example: call PrepareForAuthentication on the IBiometricAuthenticator service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BiometricAuthenticatorProxy) PrepareForAuthentication(
 	ctx context.Context,
 	requireConfirmation bool,
@@ -463,9 +463,9 @@ func (p *BiometricAuthenticatorProxy) PrepareForAuthentication(
 	return nil
 }
 
-// StartPreparedClient calls startPreparedClient on the remote Binder endpoint.
+// StartPreparedClient invokes startPreparedClient on the Binder endpoint and processes its reply.
 //
-// Example: call StartPreparedClient on the IBiometricAuthenticator service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BiometricAuthenticatorProxy) StartPreparedClient(
 	ctx context.Context,
 	cookie int32,
@@ -538,9 +538,9 @@ func (p *BiometricAuthenticatorProxy) StartPreparedClient(
 	return nil
 }
 
-// CancelAuthenticationFromService calls cancelAuthenticationFromService on the remote Binder endpoint.
+// CancelAuthenticationFromService invokes cancelAuthenticationFromService on the Binder endpoint and processes its reply.
 //
-// Example: call CancelAuthenticationFromService on the IBiometricAuthenticator service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BiometricAuthenticatorProxy) CancelAuthenticationFromService(
 	ctx context.Context,
 	token binder.IBinder,
@@ -633,9 +633,9 @@ func (p *BiometricAuthenticatorProxy) CancelAuthenticationFromService(
 	return nil
 }
 
-// IsHardwareDetected calls isHardwareDetected on the remote Binder endpoint.
+// IsHardwareDetected invokes isHardwareDetected on the Binder endpoint and processes its reply.
 //
-// Example: call IsHardwareDetected on the IBiometricAuthenticator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BiometricAuthenticatorProxy) IsHardwareDetected(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -713,9 +713,9 @@ func (p *BiometricAuthenticatorProxy) IsHardwareDetected(
 	return _result, nil
 }
 
-// HasEnrolledTemplates calls hasEnrolledTemplates on the remote Binder endpoint.
+// HasEnrolledTemplates invokes hasEnrolledTemplates on the Binder endpoint and processes its reply.
 //
-// Example: call HasEnrolledTemplates on the IBiometricAuthenticator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BiometricAuthenticatorProxy) HasEnrolledTemplates(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -796,9 +796,9 @@ func (p *BiometricAuthenticatorProxy) HasEnrolledTemplates(
 	return _result, nil
 }
 
-// GetLockoutModeForUser calls getLockoutModeForUser on the remote Binder endpoint.
+// GetLockoutModeForUser invokes getLockoutModeForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetLockoutModeForUser on the IBiometricAuthenticator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BiometricAuthenticatorProxy) GetLockoutModeForUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -876,9 +876,9 @@ func (p *BiometricAuthenticatorProxy) GetLockoutModeForUser(
 	return _result, nil
 }
 
-// InvalidateAuthenticatorId calls invalidateAuthenticatorId on the remote Binder endpoint.
+// InvalidateAuthenticatorId invokes invalidateAuthenticatorId on the Binder endpoint and processes its reply.
 //
-// Example: call InvalidateAuthenticatorId on the IBiometricAuthenticator service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BiometricAuthenticatorProxy) InvalidateAuthenticatorId(
 	ctx context.Context,
 	callback IInvalidationCallback,
@@ -967,9 +967,9 @@ func (p *BiometricAuthenticatorProxy) InvalidateAuthenticatorId(
 	return nil
 }
 
-// GetAuthenticatorId calls getAuthenticatorId on the remote Binder endpoint.
+// GetAuthenticatorId invokes getAuthenticatorId on the Binder endpoint and processes its reply.
 //
-// Example: call GetAuthenticatorId on the IBiometricAuthenticator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BiometricAuthenticatorProxy) GetAuthenticatorId(
 	ctx context.Context,
 ) (_result int64, _err error) {
@@ -1047,9 +1047,9 @@ func (p *BiometricAuthenticatorProxy) GetAuthenticatorId(
 	return _result, nil
 }
 
-// ResetLockout calls resetLockout on the remote Binder endpoint.
+// ResetLockout invokes resetLockout on the Binder endpoint and processes its reply.
 //
-// Example: call ResetLockout on the IBiometricAuthenticator service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BiometricAuthenticatorProxy) ResetLockout(
 	ctx context.Context,
 	token binder.IBinder,

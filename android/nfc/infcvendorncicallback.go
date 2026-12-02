@@ -43,9 +43,9 @@ func (p *NfcVendorNciCallbackProxy) AsBinder() binder.IBinder {
 
 var _ INfcVendorNciCallback = (*NfcVendorNciCallbackProxy)(nil)
 
-// OnVendorResponseReceived calls onVendorResponseReceived on the remote Binder endpoint.
+// OnVendorResponseReceived invokes onVendorResponseReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnVendorResponseReceived on the INfcVendorNciCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NfcVendorNciCallbackProxy) OnVendorResponseReceived(
 	ctx context.Context,
 	gid int32,
@@ -115,9 +115,9 @@ func (p *NfcVendorNciCallbackProxy) OnVendorResponseReceived(
 	return _err
 }
 
-// OnVendorNotificationReceived calls onVendorNotificationReceived on the remote Binder endpoint.
+// OnVendorNotificationReceived invokes onVendorNotificationReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnVendorNotificationReceived on the INfcVendorNciCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NfcVendorNciCallbackProxy) OnVendorNotificationReceived(
 	ctx context.Context,
 	gid int32,

@@ -81,9 +81,9 @@ func (p *DataServiceProxy) AsBinder() binder.IBinder {
 
 var _ IDataService = (*DataServiceProxy)(nil)
 
-// CreateDataServiceProvider calls createDataServiceProvider on the remote Binder endpoint.
+// CreateDataServiceProvider invokes createDataServiceProvider on the Binder endpoint without a service reply.
 //
-// Example: call CreateDataServiceProvider on the IDataService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataServiceProxy) CreateDataServiceProvider(
 	ctx context.Context,
 	slotId int32,
@@ -145,9 +145,9 @@ func (p *DataServiceProxy) CreateDataServiceProvider(
 	return _err
 }
 
-// RemoveDataServiceProvider calls removeDataServiceProvider on the remote Binder endpoint.
+// RemoveDataServiceProvider invokes removeDataServiceProvider on the Binder endpoint without a service reply.
 //
-// Example: call RemoveDataServiceProvider on the IDataService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataServiceProxy) RemoveDataServiceProvider(
 	ctx context.Context,
 	slotId int32,
@@ -209,9 +209,9 @@ func (p *DataServiceProxy) RemoveDataServiceProvider(
 	return _err
 }
 
-// SetupDataCall calls setupDataCall on the remote Binder endpoint.
+// SetupDataCall invokes setupDataCall on the Binder endpoint without a service reply.
 //
-// Example: call SetupDataCall on the IDataService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataServiceProxy) SetupDataCall(
 	ctx context.Context,
 	slotId int32,
@@ -342,9 +342,9 @@ func (p *DataServiceProxy) SetupDataCall(
 	return _err
 }
 
-// DeactivateDataCall calls deactivateDataCall on the remote Binder endpoint.
+// DeactivateDataCall invokes deactivateDataCall on the Binder endpoint without a service reply.
 //
-// Example: call DeactivateDataCall on the IDataService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataServiceProxy) DeactivateDataCall(
 	ctx context.Context,
 	slotId int32,
@@ -422,9 +422,9 @@ func (p *DataServiceProxy) DeactivateDataCall(
 	return _err
 }
 
-// SetInitialAttachApn calls setInitialAttachApn on the remote Binder endpoint.
+// SetInitialAttachApn invokes setInitialAttachApn on the Binder endpoint without a service reply.
 //
-// Example: call SetInitialAttachApn on the IDataService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataServiceProxy) SetInitialAttachApn(
 	ctx context.Context,
 	slotId int32,
@@ -508,9 +508,9 @@ func (p *DataServiceProxy) SetInitialAttachApn(
 	return _err
 }
 
-// SetDataProfile calls setDataProfile on the remote Binder endpoint.
+// SetDataProfile invokes setDataProfile on the Binder endpoint without a service reply.
 //
-// Example: call SetDataProfile on the IDataService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataServiceProxy) SetDataProfile(
 	ctx context.Context,
 	slotId int32,
@@ -608,9 +608,9 @@ func (p *DataServiceProxy) SetDataProfile(
 	return _err
 }
 
-// RequestDataCallList calls requestDataCallList on the remote Binder endpoint.
+// RequestDataCallList invokes requestDataCallList on the Binder endpoint without a service reply.
 //
-// Example: call RequestDataCallList on the IDataService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataServiceProxy) RequestDataCallList(
 	ctx context.Context,
 	slotId int32,
@@ -680,9 +680,9 @@ func (p *DataServiceProxy) RequestDataCallList(
 	return _err
 }
 
-// RegisterForDataCallListChanged calls registerForDataCallListChanged on the remote Binder endpoint.
+// RegisterForDataCallListChanged invokes registerForDataCallListChanged on the Binder endpoint without a service reply.
 //
-// Example: call RegisterForDataCallListChanged on the IDataService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataServiceProxy) RegisterForDataCallListChanged(
 	ctx context.Context,
 	slotId int32,
@@ -752,9 +752,9 @@ func (p *DataServiceProxy) RegisterForDataCallListChanged(
 	return _err
 }
 
-// UnregisterForDataCallListChanged calls unregisterForDataCallListChanged on the remote Binder endpoint.
+// UnregisterForDataCallListChanged invokes unregisterForDataCallListChanged on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterForDataCallListChanged on the IDataService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataServiceProxy) UnregisterForDataCallListChanged(
 	ctx context.Context,
 	slotId int32,
@@ -824,9 +824,9 @@ func (p *DataServiceProxy) UnregisterForDataCallListChanged(
 	return _err
 }
 
-// StartHandover calls startHandover on the remote Binder endpoint.
+// StartHandover invokes startHandover on the Binder endpoint without a service reply.
 //
-// Example: call StartHandover on the IDataService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataServiceProxy) StartHandover(
 	ctx context.Context,
 	slotId int32,
@@ -900,9 +900,9 @@ func (p *DataServiceProxy) StartHandover(
 	return _err
 }
 
-// CancelHandover calls cancelHandover on the remote Binder endpoint.
+// CancelHandover invokes cancelHandover on the Binder endpoint without a service reply.
 //
-// Example: call CancelHandover on the IDataService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataServiceProxy) CancelHandover(
 	ctx context.Context,
 	slotId int32,
@@ -976,9 +976,9 @@ func (p *DataServiceProxy) CancelHandover(
 	return _err
 }
 
-// RegisterForUnthrottleApn calls registerForUnthrottleApn on the remote Binder endpoint.
+// RegisterForUnthrottleApn invokes registerForUnthrottleApn on the Binder endpoint without a service reply.
 //
-// Example: call RegisterForUnthrottleApn on the IDataService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataServiceProxy) RegisterForUnthrottleApn(
 	ctx context.Context,
 	slotIndex int32,
@@ -1048,9 +1048,9 @@ func (p *DataServiceProxy) RegisterForUnthrottleApn(
 	return _err
 }
 
-// UnregisterForUnthrottleApn calls unregisterForUnthrottleApn on the remote Binder endpoint.
+// UnregisterForUnthrottleApn invokes unregisterForUnthrottleApn on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterForUnthrottleApn on the IDataService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataServiceProxy) UnregisterForUnthrottleApn(
 	ctx context.Context,
 	slotIndex int32,
@@ -1120,9 +1120,9 @@ func (p *DataServiceProxy) UnregisterForUnthrottleApn(
 	return _err
 }
 
-// RequestNetworkValidation calls requestNetworkValidation on the remote Binder endpoint.
+// RequestNetworkValidation invokes requestNetworkValidation on the Binder endpoint without a service reply.
 //
-// Example: call RequestNetworkValidation on the IDataService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DataServiceProxy) RequestNetworkValidation(
 	ctx context.Context,
 	slotId int32,

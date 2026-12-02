@@ -89,9 +89,9 @@ func (p *GnssCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGnssCallback = (*GnssCallbackProxy)(nil)
 
-// GnssSetCapabilitiesCb calls gnssSetCapabilitiesCb on the remote Binder endpoint.
+// GnssSetCapabilitiesCb invokes gnssSetCapabilitiesCb on the Binder endpoint and processes its reply.
 //
-// Example: call GnssSetCapabilitiesCb on the IGnssCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssCallbackProxy) GnssSetCapabilitiesCb(
 	ctx context.Context,
 	capabilities int32,
@@ -164,9 +164,9 @@ func (p *GnssCallbackProxy) GnssSetCapabilitiesCb(
 	return nil
 }
 
-// GnssStatusCb calls gnssStatusCb on the remote Binder endpoint.
+// GnssStatusCb invokes gnssStatusCb on the Binder endpoint and processes its reply.
 //
-// Example: call GnssStatusCb on the IGnssCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssCallbackProxy) GnssStatusCb(
 	ctx context.Context,
 	status IGnssCallbackGnssStatusValue,
@@ -239,9 +239,9 @@ func (p *GnssCallbackProxy) GnssStatusCb(
 	return nil
 }
 
-// GnssSvStatusCb calls gnssSvStatusCb on the remote Binder endpoint.
+// GnssSvStatusCb invokes gnssSvStatusCb on the Binder endpoint and processes its reply.
 //
-// Example: call GnssSvStatusCb on the IGnssCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssCallbackProxy) GnssSvStatusCb(
 	ctx context.Context,
 	svInfoList []IGnssCallbackGnssSvInfo,
@@ -330,9 +330,9 @@ func (p *GnssCallbackProxy) GnssSvStatusCb(
 	return nil
 }
 
-// GnssLocationCb calls gnssLocationCb on the remote Binder endpoint.
+// GnssLocationCb invokes gnssLocationCb on the Binder endpoint and processes its reply.
 //
-// Example: call GnssLocationCb on the IGnssCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssCallbackProxy) GnssLocationCb(
 	ctx context.Context,
 	location GnssLocation,
@@ -411,9 +411,9 @@ func (p *GnssCallbackProxy) GnssLocationCb(
 	return nil
 }
 
-// GnssNmeaCb calls gnssNmeaCb on the remote Binder endpoint.
+// GnssNmeaCb invokes gnssNmeaCb on the Binder endpoint and processes its reply.
 //
-// Example: call GnssNmeaCb on the IGnssCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssCallbackProxy) GnssNmeaCb(
 	ctx context.Context,
 	timestamp int64,
@@ -490,9 +490,9 @@ func (p *GnssCallbackProxy) GnssNmeaCb(
 	return nil
 }
 
-// GnssAcquireWakelockCb calls gnssAcquireWakelockCb on the remote Binder endpoint.
+// GnssAcquireWakelockCb invokes gnssAcquireWakelockCb on the Binder endpoint and processes its reply.
 //
-// Example: call GnssAcquireWakelockCb on the IGnssCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssCallbackProxy) GnssAcquireWakelockCb(
 	ctx context.Context,
 ) (_err error) {
@@ -561,9 +561,9 @@ func (p *GnssCallbackProxy) GnssAcquireWakelockCb(
 	return nil
 }
 
-// GnssReleaseWakelockCb calls gnssReleaseWakelockCb on the remote Binder endpoint.
+// GnssReleaseWakelockCb invokes gnssReleaseWakelockCb on the Binder endpoint and processes its reply.
 //
-// Example: call GnssReleaseWakelockCb on the IGnssCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssCallbackProxy) GnssReleaseWakelockCb(
 	ctx context.Context,
 ) (_err error) {
@@ -632,9 +632,9 @@ func (p *GnssCallbackProxy) GnssReleaseWakelockCb(
 	return nil
 }
 
-// GnssSetSystemInfoCb calls gnssSetSystemInfoCb on the remote Binder endpoint.
+// GnssSetSystemInfoCb invokes gnssSetSystemInfoCb on the Binder endpoint and processes its reply.
 //
-// Example: call GnssSetSystemInfoCb on the IGnssCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssCallbackProxy) GnssSetSystemInfoCb(
 	ctx context.Context,
 	info IGnssCallbackGnssSystemInfo,
@@ -713,9 +713,9 @@ func (p *GnssCallbackProxy) GnssSetSystemInfoCb(
 	return nil
 }
 
-// GnssRequestTimeCb calls gnssRequestTimeCb on the remote Binder endpoint.
+// GnssRequestTimeCb invokes gnssRequestTimeCb on the Binder endpoint and processes its reply.
 //
-// Example: call GnssRequestTimeCb on the IGnssCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssCallbackProxy) GnssRequestTimeCb(
 	ctx context.Context,
 ) (_err error) {
@@ -784,9 +784,9 @@ func (p *GnssCallbackProxy) GnssRequestTimeCb(
 	return nil
 }
 
-// GnssRequestLocationCb calls gnssRequestLocationCb on the remote Binder endpoint.
+// GnssRequestLocationCb invokes gnssRequestLocationCb on the Binder endpoint and processes its reply.
 //
-// Example: call GnssRequestLocationCb on the IGnssCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssCallbackProxy) GnssRequestLocationCb(
 	ctx context.Context,
 	independentFromGnss bool,
@@ -863,9 +863,9 @@ func (p *GnssCallbackProxy) GnssRequestLocationCb(
 	return nil
 }
 
-// GnssSetSignalTypeCapabilitiesCb calls gnssSetSignalTypeCapabilitiesCb on the remote Binder endpoint.
+// GnssSetSignalTypeCapabilitiesCb invokes gnssSetSignalTypeCapabilitiesCb on the Binder endpoint and processes its reply.
 //
-// Example: call GnssSetSignalTypeCapabilitiesCb on the IGnssCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssCallbackProxy) GnssSetSignalTypeCapabilitiesCb(
 	ctx context.Context,
 	gnssSignalTypes []GnssSignalType,

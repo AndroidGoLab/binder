@@ -40,9 +40,9 @@ func (p *ResourceObserverProxy) AsBinder() binder.IBinder {
 
 var _ IResourceObserver = (*ResourceObserverProxy)(nil)
 
-// OnStatusChanged calls onStatusChanged on the remote Binder endpoint.
+// OnStatusChanged invokes onStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStatusChanged on the IResourceObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ResourceObserverProxy) OnStatusChanged(
 	ctx context.Context,
 	event MediaObservableEvent,

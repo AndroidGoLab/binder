@@ -330,9 +330,9 @@ func (p *ActivityTaskManagerProxy) AsBinder() binder.IBinder {
 
 var _ IActivityTaskManager = (*ActivityTaskManagerProxy)(nil)
 
-// StartActivity calls startActivity on the remote Binder endpoint.
+// StartActivity invokes startActivity on the Binder endpoint and processes its reply.
 //
-// Example: call StartActivity on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) StartActivity(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -483,9 +483,9 @@ func (p *ActivityTaskManagerProxy) StartActivity(
 	return _result, nil
 }
 
-// StartActivities calls startActivities on the remote Binder endpoint.
+// StartActivities invokes startActivities on the Binder endpoint and processes its reply.
 //
-// Example: call StartActivities on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) StartActivities(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -645,9 +645,9 @@ func (p *ActivityTaskManagerProxy) StartActivities(
 	return _result, nil
 }
 
-// StartActivityAsUser calls startActivityAsUser on the remote Binder endpoint.
+// StartActivityAsUser invokes startActivityAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call StartActivityAsUser on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) StartActivityAsUser(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -801,9 +801,9 @@ func (p *ActivityTaskManagerProxy) StartActivityAsUser(
 	return _result, nil
 }
 
-// StartNextMatchingActivity calls startNextMatchingActivity on the remote Binder endpoint.
+// StartNextMatchingActivity invokes startNextMatchingActivity on the Binder endpoint and processes its reply.
 //
-// Example: call StartNextMatchingActivity on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) StartNextMatchingActivity(
 	ctx context.Context,
 	callingActivity binder.IBinder,
@@ -913,9 +913,9 @@ func (p *ActivityTaskManagerProxy) StartNextMatchingActivity(
 	return _result, nil
 }
 
-// StartActivityIntentSender calls startActivityIntentSender on the remote Binder endpoint.
+// StartActivityIntentSender invokes startActivityIntentSender on the Binder endpoint and processes its reply.
 //
-// Example: call StartActivityIntentSender on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) StartActivityIntentSender(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -1069,9 +1069,9 @@ func (p *ActivityTaskManagerProxy) StartActivityIntentSender(
 	return _result, nil
 }
 
-// StartActivityAndWait calls startActivityAndWait on the remote Binder endpoint.
+// StartActivityAndWait invokes startActivityAndWait on the Binder endpoint and processes its reply.
 //
-// Example: call StartActivityAndWait on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) StartActivityAndWait(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -1230,9 +1230,9 @@ func (p *ActivityTaskManagerProxy) StartActivityAndWait(
 	return _result, nil
 }
 
-// StartActivityWithConfig calls startActivityWithConfig on the remote Binder endpoint.
+// StartActivityWithConfig invokes startActivityWithConfig on the Binder endpoint and processes its reply.
 //
-// Example: call StartActivityWithConfig on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) StartActivityWithConfig(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -1386,9 +1386,9 @@ func (p *ActivityTaskManagerProxy) StartActivityWithConfig(
 	return _result, nil
 }
 
-// StartVoiceActivity calls startVoiceActivity on the remote Binder endpoint.
+// StartVoiceActivity invokes startVoiceActivity on the Binder endpoint and processes its reply.
 //
-// Example: call StartVoiceActivity on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) StartVoiceActivity(
 	ctx context.Context,
 	intent androidContent.Intent,
@@ -1540,9 +1540,9 @@ func (p *ActivityTaskManagerProxy) StartVoiceActivity(
 	return _result, nil
 }
 
-// GetVoiceInteractorPackageName calls getVoiceInteractorPackageName on the remote Binder endpoint.
+// GetVoiceInteractorPackageName invokes getVoiceInteractorPackageName on the Binder endpoint and processes its reply.
 //
-// Example: call GetVoiceInteractorPackageName on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetVoiceInteractorPackageName(
 	ctx context.Context,
 	callingVoiceInteractor binder.IBinder,
@@ -1632,9 +1632,9 @@ func (p *ActivityTaskManagerProxy) GetVoiceInteractorPackageName(
 	return _result, nil
 }
 
-// StartAssistantActivity calls startAssistantActivity on the remote Binder endpoint.
+// StartAssistantActivity invokes startAssistantActivity on the Binder endpoint and processes its reply.
 //
-// Example: call StartAssistantActivity on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) StartAssistantActivity(
 	ctx context.Context,
 	intent androidContent.Intent,
@@ -1756,9 +1756,9 @@ func (p *ActivityTaskManagerProxy) StartAssistantActivity(
 	return _result, nil
 }
 
-// StartActivityFromGameSession calls startActivityFromGameSession on the remote Binder endpoint.
+// StartActivityFromGameSession invokes startActivityFromGameSession on the Binder endpoint and processes its reply.
 //
-// Example: call StartActivityFromGameSession on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) StartActivityFromGameSession(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -1878,9 +1878,9 @@ func (p *ActivityTaskManagerProxy) StartActivityFromGameSession(
 	return _result, nil
 }
 
-// StartRecentsActivity calls startRecentsActivity on the remote Binder endpoint.
+// StartRecentsActivity invokes startRecentsActivity on the Binder endpoint and processes its reply.
 //
-// Example: call StartRecentsActivity on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) StartRecentsActivity(
 	ctx context.Context,
 	intent androidContent.Intent,
@@ -1979,9 +1979,9 @@ func (p *ActivityTaskManagerProxy) StartRecentsActivity(
 	return nil
 }
 
-// StartActivityFromRecents calls startActivityFromRecents on the remote Binder endpoint.
+// StartActivityFromRecents invokes startActivityFromRecents on the Binder endpoint and processes its reply.
 //
-// Example: call StartActivityFromRecents on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) StartActivityFromRecents(
 	ctx context.Context,
 	taskId int32,
@@ -2077,9 +2077,9 @@ func (p *ActivityTaskManagerProxy) StartActivityFromRecents(
 	return _result, nil
 }
 
-// StartActivityAsCaller calls startActivityAsCaller on the remote Binder endpoint.
+// StartActivityAsCaller invokes startActivityAsCaller on the Binder endpoint and processes its reply.
 //
-// Example: call StartActivityAsCaller on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) StartActivityAsCaller(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -2234,9 +2234,9 @@ func (p *ActivityTaskManagerProxy) StartActivityAsCaller(
 	return _result, nil
 }
 
-// IsActivityStartAllowedOnDisplay calls isActivityStartAllowedOnDisplay on the remote Binder endpoint.
+// IsActivityStartAllowedOnDisplay invokes isActivityStartAllowedOnDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call IsActivityStartAllowedOnDisplay on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) IsActivityStartAllowedOnDisplay(
 	ctx context.Context,
 	displayId int32,
@@ -2340,9 +2340,9 @@ func (p *ActivityTaskManagerProxy) IsActivityStartAllowedOnDisplay(
 	return _result, nil
 }
 
-// UnhandledBack calls unhandledBack on the remote Binder endpoint.
+// UnhandledBack invokes unhandledBack on the Binder endpoint and processes its reply.
 //
-// Example: call UnhandledBack on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) UnhandledBack(
 	ctx context.Context,
 ) (_err error) {
@@ -2411,9 +2411,9 @@ func (p *ActivityTaskManagerProxy) UnhandledBack(
 	return nil
 }
 
-// GetActivityClientController calls getActivityClientController on the remote Binder endpoint.
+// GetActivityClientController invokes getActivityClientController on the Binder endpoint and processes its reply.
 //
-// Example: call GetActivityClientController on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetActivityClientController(
 	ctx context.Context,
 ) (_result IActivityClientController, _err error) {
@@ -2498,9 +2498,9 @@ func (p *ActivityTaskManagerProxy) GetActivityClientController(
 	return _result, nil
 }
 
-// GetFrontActivityScreenCompatMode calls getFrontActivityScreenCompatMode on the remote Binder endpoint.
+// GetFrontActivityScreenCompatMode invokes getFrontActivityScreenCompatMode on the Binder endpoint and processes its reply.
 //
-// Example: call GetFrontActivityScreenCompatMode on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetFrontActivityScreenCompatMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -2574,9 +2574,9 @@ func (p *ActivityTaskManagerProxy) GetFrontActivityScreenCompatMode(
 	return _result, nil
 }
 
-// SetFrontActivityScreenCompatMode calls setFrontActivityScreenCompatMode on the remote Binder endpoint.
+// SetFrontActivityScreenCompatMode invokes setFrontActivityScreenCompatMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetFrontActivityScreenCompatMode on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) SetFrontActivityScreenCompatMode(
 	ctx context.Context,
 	mode int32,
@@ -2649,9 +2649,9 @@ func (p *ActivityTaskManagerProxy) SetFrontActivityScreenCompatMode(
 	return nil
 }
 
-// SetFocusedTask calls setFocusedTask on the remote Binder endpoint.
+// SetFocusedTask invokes setFocusedTask on the Binder endpoint and processes its reply.
 //
-// Example: call SetFocusedTask on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) SetFocusedTask(
 	ctx context.Context,
 	taskId int32,
@@ -2724,9 +2724,9 @@ func (p *ActivityTaskManagerProxy) SetFocusedTask(
 	return nil
 }
 
-// RemoveTask calls removeTask on the remote Binder endpoint.
+// RemoveTask invokes removeTask on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveTask on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) RemoveTask(
 	ctx context.Context,
 	taskId int32,
@@ -2804,9 +2804,9 @@ func (p *ActivityTaskManagerProxy) RemoveTask(
 	return _result, nil
 }
 
-// RemoveAllVisibleRecentTasks calls removeAllVisibleRecentTasks on the remote Binder endpoint.
+// RemoveAllVisibleRecentTasks invokes removeAllVisibleRecentTasks on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveAllVisibleRecentTasks on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) RemoveAllVisibleRecentTasks(
 	ctx context.Context,
 ) (_err error) {
@@ -2875,9 +2875,9 @@ func (p *ActivityTaskManagerProxy) RemoveAllVisibleRecentTasks(
 	return nil
 }
 
-// GetTasks calls getTasks on the remote Binder endpoint.
+// GetTasks invokes getTasks on the Binder endpoint and processes its reply.
 //
-// Example: call GetTasks on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetTasks(
 	ctx context.Context,
 	maxNum int32,
@@ -2985,9 +2985,9 @@ func (p *ActivityTaskManagerProxy) GetTasks(
 	return _result, nil
 }
 
-// MoveTaskToFront calls moveTaskToFront on the remote Binder endpoint.
+// MoveTaskToFront invokes moveTaskToFront on the Binder endpoint and processes its reply.
 //
-// Example: call MoveTaskToFront on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) MoveTaskToFront(
 	ctx context.Context,
 	app IApplicationThread,
@@ -3094,9 +3094,9 @@ func (p *ActivityTaskManagerProxy) MoveTaskToFront(
 	return nil
 }
 
-// GetRecentTasks calls getRecentTasks on the remote Binder endpoint.
+// GetRecentTasks invokes getRecentTasks on the Binder endpoint and processes its reply.
 //
-// Example: call GetRecentTasks on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetRecentTasks(
 	ctx context.Context,
 	maxNum int32,
@@ -3187,9 +3187,9 @@ func (p *ActivityTaskManagerProxy) GetRecentTasks(
 	return _result, nil
 }
 
-// IsTopActivityImmersive calls isTopActivityImmersive on the remote Binder endpoint.
+// IsTopActivityImmersive invokes isTopActivityImmersive on the Binder endpoint and processes its reply.
 //
-// Example: call IsTopActivityImmersive on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) IsTopActivityImmersive(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -3263,9 +3263,9 @@ func (p *ActivityTaskManagerProxy) IsTopActivityImmersive(
 	return _result, nil
 }
 
-// GetTaskDescription calls getTaskDescription on the remote Binder endpoint.
+// GetTaskDescription invokes getTaskDescription on the Binder endpoint and processes its reply.
 //
-// Example: call GetTaskDescription on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetTaskDescription(
 	ctx context.Context,
 	taskId int32,
@@ -3348,9 +3348,9 @@ func (p *ActivityTaskManagerProxy) GetTaskDescription(
 	return _result, nil
 }
 
-// ReportAssistContextExtras calls reportAssistContextExtras on the remote Binder endpoint.
+// ReportAssistContextExtras invokes reportAssistContextExtras on the Binder endpoint and processes its reply.
 //
-// Example: call ReportAssistContextExtras on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) ReportAssistContextExtras(
 	ctx context.Context,
 	assistToken binder.IBinder,
@@ -3475,9 +3475,9 @@ func (p *ActivityTaskManagerProxy) ReportAssistContextExtras(
 	return nil
 }
 
-// SetFocusedRootTask calls setFocusedRootTask on the remote Binder endpoint.
+// SetFocusedRootTask invokes setFocusedRootTask on the Binder endpoint and processes its reply.
 //
-// Example: call SetFocusedRootTask on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) SetFocusedRootTask(
 	ctx context.Context,
 	taskId int32,
@@ -3550,9 +3550,9 @@ func (p *ActivityTaskManagerProxy) SetFocusedRootTask(
 	return nil
 }
 
-// GetFocusedRootTaskInfo calls getFocusedRootTaskInfo on the remote Binder endpoint.
+// GetFocusedRootTaskInfo invokes getFocusedRootTaskInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetFocusedRootTaskInfo on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetFocusedRootTaskInfo(
 	ctx context.Context,
 ) (_result ActivityTaskManagerRootTaskInfo, _err error) {
@@ -3631,9 +3631,9 @@ func (p *ActivityTaskManagerProxy) GetFocusedRootTaskInfo(
 	return _result, nil
 }
 
-// GetTaskBounds calls getTaskBounds on the remote Binder endpoint.
+// GetTaskBounds invokes getTaskBounds on the Binder endpoint and processes its reply.
 //
-// Example: call GetTaskBounds on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetTaskBounds(
 	ctx context.Context,
 	taskId int32,
@@ -3716,9 +3716,9 @@ func (p *ActivityTaskManagerProxy) GetTaskBounds(
 	return _result, nil
 }
 
-// FocusTopTask calls focusTopTask on the remote Binder endpoint.
+// FocusTopTask invokes focusTopTask on the Binder endpoint and processes its reply.
 //
-// Example: call FocusTopTask on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) FocusTopTask(
 	ctx context.Context,
 	displayId int32,
@@ -3791,9 +3791,9 @@ func (p *ActivityTaskManagerProxy) FocusTopTask(
 	return nil
 }
 
-// CancelRecentsAnimation calls cancelRecentsAnimation on the remote Binder endpoint.
+// CancelRecentsAnimation invokes cancelRecentsAnimation on the Binder endpoint and processes its reply.
 //
-// Example: call CancelRecentsAnimation on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) CancelRecentsAnimation(
 	ctx context.Context,
 	restoreHomeRootTaskPosition bool,
@@ -3866,9 +3866,9 @@ func (p *ActivityTaskManagerProxy) CancelRecentsAnimation(
 	return nil
 }
 
-// UpdateLockTaskPackages calls updateLockTaskPackages on the remote Binder endpoint.
+// UpdateLockTaskPackages invokes updateLockTaskPackages on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateLockTaskPackages on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) UpdateLockTaskPackages(
 	ctx context.Context,
 	packages []string,
@@ -3959,9 +3959,9 @@ func (p *ActivityTaskManagerProxy) UpdateLockTaskPackages(
 	return nil
 }
 
-// IsInLockTaskMode calls isInLockTaskMode on the remote Binder endpoint.
+// IsInLockTaskMode invokes isInLockTaskMode on the Binder endpoint and processes its reply.
 //
-// Example: call IsInLockTaskMode on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) IsInLockTaskMode(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4035,9 +4035,9 @@ func (p *ActivityTaskManagerProxy) IsInLockTaskMode(
 	return _result, nil
 }
 
-// GetLockTaskModeState calls getLockTaskModeState on the remote Binder endpoint.
+// GetLockTaskModeState invokes getLockTaskModeState on the Binder endpoint and processes its reply.
 //
-// Example: call GetLockTaskModeState on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetLockTaskModeState(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -4111,9 +4111,9 @@ func (p *ActivityTaskManagerProxy) GetLockTaskModeState(
 	return _result, nil
 }
 
-// GetAppTasks calls getAppTasks on the remote Binder endpoint.
+// GetAppTasks invokes getAppTasks on the Binder endpoint and processes its reply.
 //
-// Example: call GetAppTasks on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetAppTasks(
 	ctx context.Context,
 ) (_result []binder.IBinder, _err error) {
@@ -4213,9 +4213,9 @@ func (p *ActivityTaskManagerProxy) GetAppTasks(
 	return _result, nil
 }
 
-// StartSystemLockTaskMode calls startSystemLockTaskMode on the remote Binder endpoint.
+// StartSystemLockTaskMode invokes startSystemLockTaskMode on the Binder endpoint and processes its reply.
 //
-// Example: call StartSystemLockTaskMode on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) StartSystemLockTaskMode(
 	ctx context.Context,
 	taskId int32,
@@ -4288,9 +4288,9 @@ func (p *ActivityTaskManagerProxy) StartSystemLockTaskMode(
 	return nil
 }
 
-// StopSystemLockTaskMode calls stopSystemLockTaskMode on the remote Binder endpoint.
+// StopSystemLockTaskMode invokes stopSystemLockTaskMode on the Binder endpoint and processes its reply.
 //
-// Example: call StopSystemLockTaskMode on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) StopSystemLockTaskMode(
 	ctx context.Context,
 ) (_err error) {
@@ -4359,9 +4359,9 @@ func (p *ActivityTaskManagerProxy) StopSystemLockTaskMode(
 	return nil
 }
 
-// FinishVoiceTask calls finishVoiceTask on the remote Binder endpoint.
+// FinishVoiceTask invokes finishVoiceTask on the Binder endpoint and processes its reply.
 //
-// Example: call FinishVoiceTask on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) FinishVoiceTask(
 	ctx context.Context,
 	session voice.IVoiceInteractionSession,
@@ -4446,9 +4446,9 @@ func (p *ActivityTaskManagerProxy) FinishVoiceTask(
 	return nil
 }
 
-// AddAppTask calls addAppTask on the remote Binder endpoint.
+// AddAppTask invokes addAppTask on the Binder endpoint and processes its reply.
 //
-// Example: call AddAppTask on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) AddAppTask(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -4565,9 +4565,9 @@ func (p *ActivityTaskManagerProxy) AddAppTask(
 	return _result, nil
 }
 
-// GetAppTaskThumbnailSize calls getAppTaskThumbnailSize on the remote Binder endpoint.
+// GetAppTaskThumbnailSize invokes getAppTaskThumbnailSize on the Binder endpoint and processes its reply.
 //
-// Example: call GetAppTaskThumbnailSize on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetAppTaskThumbnailSize(
 	ctx context.Context,
 ) (_result graphics.Point, _err error) {
@@ -4646,9 +4646,9 @@ func (p *ActivityTaskManagerProxy) GetAppTaskThumbnailSize(
 	return _result, nil
 }
 
-// ReleaseSomeActivities calls releaseSomeActivities on the remote Binder endpoint.
+// ReleaseSomeActivities invokes releaseSomeActivities on the Binder endpoint without a service reply.
 //
-// Example: call ReleaseSomeActivities on the IActivityTaskManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ActivityTaskManagerProxy) ReleaseSomeActivities(
 	ctx context.Context,
 	app IApplicationThread,
@@ -4714,9 +4714,9 @@ func (p *ActivityTaskManagerProxy) ReleaseSomeActivities(
 	return _err
 }
 
-// GetTaskDescriptionIcon calls getTaskDescriptionIcon on the remote Binder endpoint.
+// GetTaskDescriptionIcon invokes getTaskDescriptionIcon on the Binder endpoint and processes its reply.
 //
-// Example: call GetTaskDescriptionIcon on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetTaskDescriptionIcon(
 	ctx context.Context,
 	filename string,
@@ -4804,9 +4804,9 @@ func (p *ActivityTaskManagerProxy) GetTaskDescriptionIcon(
 	return _result, nil
 }
 
-// RegisterTaskStackListener calls registerTaskStackListener on the remote Binder endpoint.
+// RegisterTaskStackListener invokes registerTaskStackListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterTaskStackListener on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) RegisterTaskStackListener(
 	ctx context.Context,
 	listener ITaskStackListener,
@@ -4891,9 +4891,9 @@ func (p *ActivityTaskManagerProxy) RegisterTaskStackListener(
 	return nil
 }
 
-// UnregisterTaskStackListener calls unregisterTaskStackListener on the remote Binder endpoint.
+// UnregisterTaskStackListener invokes unregisterTaskStackListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterTaskStackListener on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) UnregisterTaskStackListener(
 	ctx context.Context,
 	listener ITaskStackListener,
@@ -4978,9 +4978,9 @@ func (p *ActivityTaskManagerProxy) UnregisterTaskStackListener(
 	return nil
 }
 
-// SetTaskResizeable calls setTaskResizeable on the remote Binder endpoint.
+// SetTaskResizeable invokes setTaskResizeable on the Binder endpoint and processes its reply.
 //
-// Example: call SetTaskResizeable on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) SetTaskResizeable(
 	ctx context.Context,
 	taskId int32,
@@ -5057,9 +5057,9 @@ func (p *ActivityTaskManagerProxy) SetTaskResizeable(
 	return nil
 }
 
-// ResizeTask calls resizeTask on the remote Binder endpoint.
+// ResizeTask invokes resizeTask on the Binder endpoint and processes its reply.
 //
-// Example: call ResizeTask on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) ResizeTask(
 	ctx context.Context,
 	taskId int32,
@@ -5146,9 +5146,9 @@ func (p *ActivityTaskManagerProxy) ResizeTask(
 	return nil
 }
 
-// MoveRootTaskToDisplay calls moveRootTaskToDisplay on the remote Binder endpoint.
+// MoveRootTaskToDisplay invokes moveRootTaskToDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call MoveRootTaskToDisplay on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) MoveRootTaskToDisplay(
 	ctx context.Context,
 	taskId int32,
@@ -5225,9 +5225,9 @@ func (p *ActivityTaskManagerProxy) MoveRootTaskToDisplay(
 	return nil
 }
 
-// MoveTaskToRootTask calls moveTaskToRootTask on the remote Binder endpoint.
+// MoveTaskToRootTask invokes moveTaskToRootTask on the Binder endpoint and processes its reply.
 //
-// Example: call MoveTaskToRootTask on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) MoveTaskToRootTask(
 	ctx context.Context,
 	taskId int32,
@@ -5308,9 +5308,9 @@ func (p *ActivityTaskManagerProxy) MoveTaskToRootTask(
 	return nil
 }
 
-// RemoveRootTasksInWindowingModes calls removeRootTasksInWindowingModes on the remote Binder endpoint.
+// RemoveRootTasksInWindowingModes invokes removeRootTasksInWindowingModes on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveRootTasksInWindowingModes on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) RemoveRootTasksInWindowingModes(
 	ctx context.Context,
 	windowingModes []int32,
@@ -5397,9 +5397,9 @@ func (p *ActivityTaskManagerProxy) RemoveRootTasksInWindowingModes(
 	return nil
 }
 
-// RemoveRootTasksWithActivityTypes calls removeRootTasksWithActivityTypes on the remote Binder endpoint.
+// RemoveRootTasksWithActivityTypes invokes removeRootTasksWithActivityTypes on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveRootTasksWithActivityTypes on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) RemoveRootTasksWithActivityTypes(
 	ctx context.Context,
 	activityTypes []int32,
@@ -5486,9 +5486,9 @@ func (p *ActivityTaskManagerProxy) RemoveRootTasksWithActivityTypes(
 	return nil
 }
 
-// GetAllRootTaskInfos calls getAllRootTaskInfos on the remote Binder endpoint.
+// GetAllRootTaskInfos invokes getAllRootTaskInfos on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllRootTaskInfos on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetAllRootTaskInfos(
 	ctx context.Context,
 ) (_result []ActivityTaskManagerRootTaskInfo, _err error) {
@@ -5580,9 +5580,9 @@ func (p *ActivityTaskManagerProxy) GetAllRootTaskInfos(
 	return _result, nil
 }
 
-// GetRootTaskInfo calls getRootTaskInfo on the remote Binder endpoint.
+// GetRootTaskInfo invokes getRootTaskInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetRootTaskInfo on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetRootTaskInfo(
 	ctx context.Context,
 	windowingMode int32,
@@ -5669,9 +5669,9 @@ func (p *ActivityTaskManagerProxy) GetRootTaskInfo(
 	return _result, nil
 }
 
-// GetAllRootTaskInfosOnDisplay calls getAllRootTaskInfosOnDisplay on the remote Binder endpoint.
+// GetAllRootTaskInfosOnDisplay invokes getAllRootTaskInfosOnDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllRootTaskInfosOnDisplay on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetAllRootTaskInfosOnDisplay(
 	ctx context.Context,
 	displayId int32,
@@ -5767,9 +5767,9 @@ func (p *ActivityTaskManagerProxy) GetAllRootTaskInfosOnDisplay(
 	return _result, nil
 }
 
-// GetRootTaskInfoOnDisplay calls getRootTaskInfoOnDisplay on the remote Binder endpoint.
+// GetRootTaskInfoOnDisplay invokes getRootTaskInfoOnDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call GetRootTaskInfoOnDisplay on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetRootTaskInfoOnDisplay(
 	ctx context.Context,
 	windowingMode int32,
@@ -5860,9 +5860,9 @@ func (p *ActivityTaskManagerProxy) GetRootTaskInfoOnDisplay(
 	return _result, nil
 }
 
-// SetLockScreenShown calls setLockScreenShown on the remote Binder endpoint.
+// SetLockScreenShown invokes setLockScreenShown on the Binder endpoint and processes its reply.
 //
-// Example: call SetLockScreenShown on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) SetLockScreenShown(
 	ctx context.Context,
 	showingKeyguard bool,
@@ -5939,9 +5939,9 @@ func (p *ActivityTaskManagerProxy) SetLockScreenShown(
 	return nil
 }
 
-// GetAssistContextExtras calls getAssistContextExtras on the remote Binder endpoint.
+// GetAssistContextExtras invokes getAssistContextExtras on the Binder endpoint and processes its reply.
 //
-// Example: call GetAssistContextExtras on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetAssistContextExtras(
 	ctx context.Context,
 	requestType int32,
@@ -6032,9 +6032,9 @@ func (p *ActivityTaskManagerProxy) GetAssistContextExtras(
 	return _result, nil
 }
 
-// RequestAssistContextExtras calls requestAssistContextExtras on the remote Binder endpoint.
+// RequestAssistContextExtras invokes requestAssistContextExtras on the Binder endpoint and processes its reply.
 //
-// Example: call RequestAssistContextExtras on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) RequestAssistContextExtras(
 	ctx context.Context,
 	requestType int32,
@@ -6154,9 +6154,9 @@ func (p *ActivityTaskManagerProxy) RequestAssistContextExtras(
 	return _result, nil
 }
 
-// RequestAutofillData calls requestAutofillData on the remote Binder endpoint.
+// RequestAutofillData invokes requestAutofillData on the Binder endpoint and processes its reply.
 //
-// Example: call RequestAutofillData on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) RequestAutofillData(
 	ctx context.Context,
 	receiver IAssistDataReceiver,
@@ -6268,9 +6268,9 @@ func (p *ActivityTaskManagerProxy) RequestAutofillData(
 	return _result, nil
 }
 
-// IsAssistDataAllowed calls isAssistDataAllowed on the remote Binder endpoint.
+// IsAssistDataAllowed invokes isAssistDataAllowed on the Binder endpoint and processes its reply.
 //
-// Example: call IsAssistDataAllowed on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) IsAssistDataAllowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -6344,9 +6344,9 @@ func (p *ActivityTaskManagerProxy) IsAssistDataAllowed(
 	return _result, nil
 }
 
-// RequestAssistDataForTask calls requestAssistDataForTask on the remote Binder endpoint.
+// RequestAssistDataForTask invokes requestAssistDataForTask on the Binder endpoint and processes its reply.
 //
-// Example: call RequestAssistDataForTask on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) RequestAssistDataForTask(
 	ctx context.Context,
 	receiver IAssistDataReceiver,
@@ -6448,9 +6448,9 @@ func (p *ActivityTaskManagerProxy) RequestAssistDataForTask(
 	return _result, nil
 }
 
-// KeyguardGoingAway calls keyguardGoingAway on the remote Binder endpoint.
+// KeyguardGoingAway invokes keyguardGoingAway on the Binder endpoint and processes its reply.
 //
-// Example: call KeyguardGoingAway on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) KeyguardGoingAway(
 	ctx context.Context,
 	flags int32,
@@ -6523,9 +6523,9 @@ func (p *ActivityTaskManagerProxy) KeyguardGoingAway(
 	return nil
 }
 
-// SuppressResizeConfigChanges calls suppressResizeConfigChanges on the remote Binder endpoint.
+// SuppressResizeConfigChanges invokes suppressResizeConfigChanges on the Binder endpoint and processes its reply.
 //
-// Example: call SuppressResizeConfigChanges on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) SuppressResizeConfigChanges(
 	ctx context.Context,
 	suppress bool,
@@ -6598,9 +6598,9 @@ func (p *ActivityTaskManagerProxy) SuppressResizeConfigChanges(
 	return nil
 }
 
-// GetWindowOrganizerController calls getWindowOrganizerController on the remote Binder endpoint.
+// GetWindowOrganizerController invokes getWindowOrganizerController on the Binder endpoint and processes its reply.
 //
-// Example: call GetWindowOrganizerController on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetWindowOrganizerController(
 	ctx context.Context,
 ) (_result window.IWindowOrganizerController, _err error) {
@@ -6685,9 +6685,9 @@ func (p *ActivityTaskManagerProxy) GetWindowOrganizerController(
 	return _result, nil
 }
 
-// SupportsLocalVoiceInteraction calls supportsLocalVoiceInteraction on the remote Binder endpoint.
+// SupportsLocalVoiceInteraction invokes supportsLocalVoiceInteraction on the Binder endpoint and processes its reply.
 //
-// Example: call SupportsLocalVoiceInteraction on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) SupportsLocalVoiceInteraction(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -6761,9 +6761,9 @@ func (p *ActivityTaskManagerProxy) SupportsLocalVoiceInteraction(
 	return _result, nil
 }
 
-// GetDeviceConfigurationInfo calls getDeviceConfigurationInfo on the remote Binder endpoint.
+// GetDeviceConfigurationInfo invokes getDeviceConfigurationInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetDeviceConfigurationInfo on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetDeviceConfigurationInfo(
 	ctx context.Context,
 ) (_result types.ConfigurationInfo, _err error) {
@@ -6842,9 +6842,9 @@ func (p *ActivityTaskManagerProxy) GetDeviceConfigurationInfo(
 	return _result, nil
 }
 
-// CancelTaskWindowTransition calls cancelTaskWindowTransition on the remote Binder endpoint.
+// CancelTaskWindowTransition invokes cancelTaskWindowTransition on the Binder endpoint and processes its reply.
 //
-// Example: call CancelTaskWindowTransition on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) CancelTaskWindowTransition(
 	ctx context.Context,
 	taskId int32,
@@ -6917,9 +6917,9 @@ func (p *ActivityTaskManagerProxy) CancelTaskWindowTransition(
 	return nil
 }
 
-// GetTaskSnapshot calls getTaskSnapshot on the remote Binder endpoint.
+// GetTaskSnapshot invokes getTaskSnapshot on the Binder endpoint and processes its reply.
 //
-// Example: call GetTaskSnapshot on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetTaskSnapshot(
 	ctx context.Context,
 	taskId int32,
@@ -7006,9 +7006,9 @@ func (p *ActivityTaskManagerProxy) GetTaskSnapshot(
 	return _result, nil
 }
 
-// TakeTaskSnapshot calls takeTaskSnapshot on the remote Binder endpoint.
+// TakeTaskSnapshot invokes takeTaskSnapshot on the Binder endpoint and processes its reply.
 //
-// Example: call TakeTaskSnapshot on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) TakeTaskSnapshot(
 	ctx context.Context,
 	taskId int32,
@@ -7095,9 +7095,9 @@ func (p *ActivityTaskManagerProxy) TakeTaskSnapshot(
 	return _result, nil
 }
 
-// GetLastResumedActivityUserId calls getLastResumedActivityUserId on the remote Binder endpoint.
+// GetLastResumedActivityUserId invokes getLastResumedActivityUserId on the Binder endpoint and processes its reply.
 //
-// Example: call GetLastResumedActivityUserId on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetLastResumedActivityUserId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -7171,9 +7171,9 @@ func (p *ActivityTaskManagerProxy) GetLastResumedActivityUserId(
 	return _result, nil
 }
 
-// UpdateConfiguration calls updateConfiguration on the remote Binder endpoint.
+// UpdateConfiguration invokes updateConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateConfiguration on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) UpdateConfiguration(
 	ctx context.Context,
 	values res.Configuration,
@@ -7257,9 +7257,9 @@ func (p *ActivityTaskManagerProxy) UpdateConfiguration(
 	return _result, nil
 }
 
-// UpdateLockTaskFeatures calls updateLockTaskFeatures on the remote Binder endpoint.
+// UpdateLockTaskFeatures invokes updateLockTaskFeatures on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateLockTaskFeatures on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) UpdateLockTaskFeatures(
 	ctx context.Context,
 	flags int32,
@@ -7336,9 +7336,9 @@ func (p *ActivityTaskManagerProxy) UpdateLockTaskFeatures(
 	return nil
 }
 
-// RegisterRemoteAnimationForNextActivityStart calls registerRemoteAnimationForNextActivityStart on the remote Binder endpoint.
+// RegisterRemoteAnimationForNextActivityStart invokes registerRemoteAnimationForNextActivityStart on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterRemoteAnimationForNextActivityStart on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) RegisterRemoteAnimationForNextActivityStart(
 	ctx context.Context,
 	packageName string,
@@ -7437,9 +7437,9 @@ func (p *ActivityTaskManagerProxy) RegisterRemoteAnimationForNextActivityStart(
 	return nil
 }
 
-// RegisterRemoteAnimationsForDisplay calls registerRemoteAnimationsForDisplay on the remote Binder endpoint.
+// RegisterRemoteAnimationsForDisplay invokes registerRemoteAnimationsForDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterRemoteAnimationsForDisplay on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) RegisterRemoteAnimationsForDisplay(
 	ctx context.Context,
 	displayId int32,
@@ -7522,9 +7522,9 @@ func (p *ActivityTaskManagerProxy) RegisterRemoteAnimationsForDisplay(
 	return nil
 }
 
-// AlwaysShowUnsupportedCompileSdkWarning calls alwaysShowUnsupportedCompileSdkWarning on the remote Binder endpoint.
+// AlwaysShowUnsupportedCompileSdkWarning invokes alwaysShowUnsupportedCompileSdkWarning on the Binder endpoint and processes its reply.
 //
-// Example: call AlwaysShowUnsupportedCompileSdkWarning on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) AlwaysShowUnsupportedCompileSdkWarning(
 	ctx context.Context,
 	activity androidContent.ComponentName,
@@ -7603,9 +7603,9 @@ func (p *ActivityTaskManagerProxy) AlwaysShowUnsupportedCompileSdkWarning(
 	return nil
 }
 
-// SetVrThread calls setVrThread on the remote Binder endpoint.
+// SetVrThread invokes setVrThread on the Binder endpoint and processes its reply.
 //
-// Example: call SetVrThread on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) SetVrThread(
 	ctx context.Context,
 	tid int32,
@@ -7678,9 +7678,9 @@ func (p *ActivityTaskManagerProxy) SetVrThread(
 	return nil
 }
 
-// SetPersistentVrThread calls setPersistentVrThread on the remote Binder endpoint.
+// SetPersistentVrThread invokes setPersistentVrThread on the Binder endpoint and processes its reply.
 //
-// Example: call SetPersistentVrThread on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) SetPersistentVrThread(
 	ctx context.Context,
 	tid int32,
@@ -7753,9 +7753,9 @@ func (p *ActivityTaskManagerProxy) SetPersistentVrThread(
 	return nil
 }
 
-// StopAppSwitches calls stopAppSwitches on the remote Binder endpoint.
+// StopAppSwitches invokes stopAppSwitches on the Binder endpoint and processes its reply.
 //
-// Example: call StopAppSwitches on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) StopAppSwitches(
 	ctx context.Context,
 ) (_err error) {
@@ -7824,9 +7824,9 @@ func (p *ActivityTaskManagerProxy) StopAppSwitches(
 	return nil
 }
 
-// ResumeAppSwitches calls resumeAppSwitches on the remote Binder endpoint.
+// ResumeAppSwitches invokes resumeAppSwitches on the Binder endpoint and processes its reply.
 //
-// Example: call ResumeAppSwitches on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) ResumeAppSwitches(
 	ctx context.Context,
 ) (_err error) {
@@ -7895,9 +7895,9 @@ func (p *ActivityTaskManagerProxy) ResumeAppSwitches(
 	return nil
 }
 
-// SetActivityController calls setActivityController on the remote Binder endpoint.
+// SetActivityController invokes setActivityController on the Binder endpoint and processes its reply.
 //
-// Example: call SetActivityController on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) SetActivityController(
 	ctx context.Context,
 	watcher IActivityController,
@@ -7986,9 +7986,9 @@ func (p *ActivityTaskManagerProxy) SetActivityController(
 	return nil
 }
 
-// SetVoiceKeepAwake calls setVoiceKeepAwake on the remote Binder endpoint.
+// SetVoiceKeepAwake invokes setVoiceKeepAwake on the Binder endpoint and processes its reply.
 //
-// Example: call SetVoiceKeepAwake on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) SetVoiceKeepAwake(
 	ctx context.Context,
 	session voice.IVoiceInteractionSession,
@@ -8077,9 +8077,9 @@ func (p *ActivityTaskManagerProxy) SetVoiceKeepAwake(
 	return nil
 }
 
-// GetPackageScreenCompatMode calls getPackageScreenCompatMode on the remote Binder endpoint.
+// GetPackageScreenCompatMode invokes getPackageScreenCompatMode on the Binder endpoint and processes its reply.
 //
-// Example: call GetPackageScreenCompatMode on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetPackageScreenCompatMode(
 	ctx context.Context,
 	packageName string,
@@ -8157,9 +8157,9 @@ func (p *ActivityTaskManagerProxy) GetPackageScreenCompatMode(
 	return _result, nil
 }
 
-// SetPackageScreenCompatMode calls setPackageScreenCompatMode on the remote Binder endpoint.
+// SetPackageScreenCompatMode invokes setPackageScreenCompatMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetPackageScreenCompatMode on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) SetPackageScreenCompatMode(
 	ctx context.Context,
 	packageName string,
@@ -8236,9 +8236,9 @@ func (p *ActivityTaskManagerProxy) SetPackageScreenCompatMode(
 	return nil
 }
 
-// GetPackageAskScreenCompat calls getPackageAskScreenCompat on the remote Binder endpoint.
+// GetPackageAskScreenCompat invokes getPackageAskScreenCompat on the Binder endpoint and processes its reply.
 //
-// Example: call GetPackageAskScreenCompat on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) GetPackageAskScreenCompat(
 	ctx context.Context,
 	packageName string,
@@ -8316,9 +8316,9 @@ func (p *ActivityTaskManagerProxy) GetPackageAskScreenCompat(
 	return _result, nil
 }
 
-// SetPackageAskScreenCompat calls setPackageAskScreenCompat on the remote Binder endpoint.
+// SetPackageAskScreenCompat invokes setPackageAskScreenCompat on the Binder endpoint and processes its reply.
 //
-// Example: call SetPackageAskScreenCompat on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) SetPackageAskScreenCompat(
 	ctx context.Context,
 	packageName string,
@@ -8395,9 +8395,9 @@ func (p *ActivityTaskManagerProxy) SetPackageAskScreenCompat(
 	return nil
 }
 
-// ClearLaunchParamsForPackages calls clearLaunchParamsForPackages on the remote Binder endpoint.
+// ClearLaunchParamsForPackages invokes clearLaunchParamsForPackages on the Binder endpoint and processes its reply.
 //
-// Example: call ClearLaunchParamsForPackages on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) ClearLaunchParamsForPackages(
 	ctx context.Context,
 	packageNames []string,
@@ -8484,9 +8484,9 @@ func (p *ActivityTaskManagerProxy) ClearLaunchParamsForPackages(
 	return nil
 }
 
-// OnSplashScreenViewCopyFinished calls onSplashScreenViewCopyFinished on the remote Binder endpoint.
+// OnSplashScreenViewCopyFinished invokes onSplashScreenViewCopyFinished on the Binder endpoint and processes its reply.
 //
-// Example: call OnSplashScreenViewCopyFinished on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) OnSplashScreenViewCopyFinished(
 	ctx context.Context,
 	taskId int32,
@@ -8577,9 +8577,9 @@ func (p *ActivityTaskManagerProxy) OnSplashScreenViewCopyFinished(
 	return nil
 }
 
-// OnPictureInPictureUiStateChanged calls onPictureInPictureUiStateChanged on the remote Binder endpoint.
+// OnPictureInPictureUiStateChanged invokes onPictureInPictureUiStateChanged on the Binder endpoint and processes its reply.
 //
-// Example: call OnPictureInPictureUiStateChanged on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) OnPictureInPictureUiStateChanged(
 	ctx context.Context,
 	pipState PictureInPictureUiState,
@@ -8658,9 +8658,9 @@ func (p *ActivityTaskManagerProxy) OnPictureInPictureUiStateChanged(
 	return nil
 }
 
-// DetachNavigationBarFromApp calls detachNavigationBarFromApp on the remote Binder endpoint.
+// DetachNavigationBarFromApp invokes detachNavigationBarFromApp on the Binder endpoint and processes its reply.
 //
-// Example: call DetachNavigationBarFromApp on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) DetachNavigationBarFromApp(
 	ctx context.Context,
 	transition binder.IBinder,
@@ -8745,9 +8745,9 @@ func (p *ActivityTaskManagerProxy) DetachNavigationBarFromApp(
 	return nil
 }
 
-// SetRunningRemoteTransitionDelegate calls setRunningRemoteTransitionDelegate on the remote Binder endpoint.
+// SetRunningRemoteTransitionDelegate invokes setRunningRemoteTransitionDelegate on the Binder endpoint and processes its reply.
 //
-// Example: call SetRunningRemoteTransitionDelegate on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) SetRunningRemoteTransitionDelegate(
 	ctx context.Context,
 	caller IApplicationThread,
@@ -8832,9 +8832,9 @@ func (p *ActivityTaskManagerProxy) SetRunningRemoteTransitionDelegate(
 	return nil
 }
 
-// StartBackNavigation calls startBackNavigation on the remote Binder endpoint.
+// StartBackNavigation invokes startBackNavigation on the Binder endpoint and processes its reply.
 //
-// Example: call StartBackNavigation on the IActivityTaskManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ActivityTaskManagerProxy) StartBackNavigation(
 	ctx context.Context,
 	navigationObserver os.RemoteCallback,
@@ -8941,9 +8941,9 @@ func (p *ActivityTaskManagerProxy) StartBackNavigation(
 	return _result, nil
 }
 
-// RegisterScreenCaptureObserver calls registerScreenCaptureObserver on the remote Binder endpoint.
+// RegisterScreenCaptureObserver invokes registerScreenCaptureObserver on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterScreenCaptureObserver on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) RegisterScreenCaptureObserver(
 	ctx context.Context,
 	activityToken binder.IBinder,
@@ -9036,9 +9036,9 @@ func (p *ActivityTaskManagerProxy) RegisterScreenCaptureObserver(
 	return nil
 }
 
-// UnregisterScreenCaptureObserver calls unregisterScreenCaptureObserver on the remote Binder endpoint.
+// UnregisterScreenCaptureObserver invokes unregisterScreenCaptureObserver on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterScreenCaptureObserver on the IActivityTaskManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ActivityTaskManagerProxy) UnregisterScreenCaptureObserver(
 	ctx context.Context,
 	activityToken binder.IBinder,

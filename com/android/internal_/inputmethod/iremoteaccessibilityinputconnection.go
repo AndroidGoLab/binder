@@ -67,9 +67,9 @@ func (p *RemoteAccessibilityInputConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteAccessibilityInputConnection = (*RemoteAccessibilityInputConnectionProxy)(nil)
 
-// CommitText calls commitText on the remote Binder endpoint.
+// CommitText invokes commitText on the Binder endpoint without a service reply.
 //
-// Example: call CommitText on the IRemoteAccessibilityInputConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteAccessibilityInputConnectionProxy) CommitText(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -155,9 +155,9 @@ func (p *RemoteAccessibilityInputConnectionProxy) CommitText(
 	return _err
 }
 
-// SetSelection calls setSelection on the remote Binder endpoint.
+// SetSelection invokes setSelection on the Binder endpoint without a service reply.
 //
-// Example: call SetSelection on the IRemoteAccessibilityInputConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteAccessibilityInputConnectionProxy) SetSelection(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -233,9 +233,9 @@ func (p *RemoteAccessibilityInputConnectionProxy) SetSelection(
 	return _err
 }
 
-// GetSurroundingText calls getSurroundingText on the remote Binder endpoint.
+// GetSurroundingText invokes getSurroundingText on the Binder endpoint without a service reply.
 //
-// Example: call GetSurroundingText on the IRemoteAccessibilityInputConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteAccessibilityInputConnectionProxy) GetSurroundingText(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -325,9 +325,9 @@ func (p *RemoteAccessibilityInputConnectionProxy) GetSurroundingText(
 	return _err
 }
 
-// DeleteSurroundingText calls deleteSurroundingText on the remote Binder endpoint.
+// DeleteSurroundingText invokes deleteSurroundingText on the Binder endpoint without a service reply.
 //
-// Example: call DeleteSurroundingText on the IRemoteAccessibilityInputConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteAccessibilityInputConnectionProxy) DeleteSurroundingText(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -403,9 +403,9 @@ func (p *RemoteAccessibilityInputConnectionProxy) DeleteSurroundingText(
 	return _err
 }
 
-// SendKeyEvent calls sendKeyEvent on the remote Binder endpoint.
+// SendKeyEvent invokes sendKeyEvent on the Binder endpoint without a service reply.
 //
-// Example: call SendKeyEvent on the IRemoteAccessibilityInputConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteAccessibilityInputConnectionProxy) SendKeyEvent(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -483,9 +483,9 @@ func (p *RemoteAccessibilityInputConnectionProxy) SendKeyEvent(
 	return _err
 }
 
-// PerformEditorAction calls performEditorAction on the remote Binder endpoint.
+// PerformEditorAction invokes performEditorAction on the Binder endpoint without a service reply.
 //
-// Example: call PerformEditorAction on the IRemoteAccessibilityInputConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteAccessibilityInputConnectionProxy) PerformEditorAction(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -557,9 +557,9 @@ func (p *RemoteAccessibilityInputConnectionProxy) PerformEditorAction(
 	return _err
 }
 
-// PerformContextMenuAction calls performContextMenuAction on the remote Binder endpoint.
+// PerformContextMenuAction invokes performContextMenuAction on the Binder endpoint without a service reply.
 //
-// Example: call PerformContextMenuAction on the IRemoteAccessibilityInputConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteAccessibilityInputConnectionProxy) PerformContextMenuAction(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -631,9 +631,9 @@ func (p *RemoteAccessibilityInputConnectionProxy) PerformContextMenuAction(
 	return _err
 }
 
-// GetCursorCapsMode calls getCursorCapsMode on the remote Binder endpoint.
+// GetCursorCapsMode invokes getCursorCapsMode on the Binder endpoint without a service reply.
 //
-// Example: call GetCursorCapsMode on the IRemoteAccessibilityInputConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteAccessibilityInputConnectionProxy) GetCursorCapsMode(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
@@ -715,9 +715,9 @@ func (p *RemoteAccessibilityInputConnectionProxy) GetCursorCapsMode(
 	return _err
 }
 
-// ClearMetaKeyStates calls clearMetaKeyStates on the remote Binder endpoint.
+// ClearMetaKeyStates invokes clearMetaKeyStates on the Binder endpoint without a service reply.
 //
-// Example: call ClearMetaKeyStates on the IRemoteAccessibilityInputConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteAccessibilityInputConnectionProxy) ClearMetaKeyStates(
 	ctx context.Context,
 	header InputConnectionCommandHeader,

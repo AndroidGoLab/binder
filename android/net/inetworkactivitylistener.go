@@ -40,9 +40,9 @@ func (p *NetworkActivityListenerProxy) AsBinder() binder.IBinder {
 
 var _ INetworkActivityListener = (*NetworkActivityListenerProxy)(nil)
 
-// OnNetworkActive calls onNetworkActive on the remote Binder endpoint.
+// OnNetworkActive invokes onNetworkActive on the Binder endpoint without a service reply.
 //
-// Example: call OnNetworkActive on the INetworkActivityListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkActivityListenerProxy) OnNetworkActive(
 	ctx context.Context,
 ) (_err error) {

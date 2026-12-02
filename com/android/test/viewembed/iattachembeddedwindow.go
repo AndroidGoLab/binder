@@ -51,9 +51,9 @@ func (p *AttachEmbeddedWindowProxy) AsBinder() binder.IBinder {
 
 var _ IAttachEmbeddedWindow = (*AttachEmbeddedWindowProxy)(nil)
 
-// AttachEmbedded calls attachEmbedded on the remote Binder endpoint.
+// AttachEmbedded invokes attachEmbedded on the Binder endpoint and processes its reply.
 //
-// Example: call AttachEmbedded on the IAttachEmbeddedWindow service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AttachEmbeddedWindowProxy) AttachEmbedded(
 	ctx context.Context,
 	hostToken binder.IBinder,
@@ -154,9 +154,9 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbedded(
 	return nil
 }
 
-// Relayout calls relayout on the remote Binder endpoint.
+// Relayout invokes relayout on the Binder endpoint and processes its reply.
 //
-// Example: call Relayout on the IAttachEmbeddedWindow service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AttachEmbeddedWindowProxy) Relayout(
 	ctx context.Context,
 	lp view.WindowManagerLayoutParams,
@@ -235,9 +235,9 @@ func (p *AttachEmbeddedWindowProxy) Relayout(
 	return nil
 }
 
-// AttachEmbeddedSurfaceControl calls attachEmbeddedSurfaceControl on the remote Binder endpoint.
+// AttachEmbeddedSurfaceControl invokes attachEmbeddedSurfaceControl on the Binder endpoint without a service reply.
 //
-// Example: call AttachEmbeddedSurfaceControl on the IAttachEmbeddedWindow service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AttachEmbeddedWindowProxy) AttachEmbeddedSurfaceControl(
 	ctx context.Context,
 	parentSurfaceControl view.SurfaceControl,
@@ -319,9 +319,9 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbeddedSurfaceControl(
 	return _err
 }
 
-// TearDownEmbeddedSurfaceControl calls tearDownEmbeddedSurfaceControl on the remote Binder endpoint.
+// TearDownEmbeddedSurfaceControl invokes tearDownEmbeddedSurfaceControl on the Binder endpoint without a service reply.
 //
-// Example: call TearDownEmbeddedSurfaceControl on the IAttachEmbeddedWindow service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AttachEmbeddedWindowProxy) TearDownEmbeddedSurfaceControl(
 	ctx context.Context,
 ) (_err error) {

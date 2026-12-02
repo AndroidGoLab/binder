@@ -49,9 +49,9 @@ func (p *ProcessObserverProxy) AsBinder() binder.IBinder {
 
 var _ IProcessObserver = (*ProcessObserverProxy)(nil)
 
-// OnProcessStarted calls onProcessStarted on the remote Binder endpoint.
+// OnProcessStarted invokes onProcessStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnProcessStarted on the IProcessObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ProcessObserverProxy) OnProcessStarted(
 	ctx context.Context,
 	pid int32,
@@ -129,9 +129,9 @@ func (p *ProcessObserverProxy) OnProcessStarted(
 	return _err
 }
 
-// OnForegroundActivitiesChanged calls onForegroundActivitiesChanged on the remote Binder endpoint.
+// OnForegroundActivitiesChanged invokes onForegroundActivitiesChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnForegroundActivitiesChanged on the IProcessObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ProcessObserverProxy) OnForegroundActivitiesChanged(
 	ctx context.Context,
 	pid int32,
@@ -201,9 +201,9 @@ func (p *ProcessObserverProxy) OnForegroundActivitiesChanged(
 	return _err
 }
 
-// OnForegroundServicesChanged calls onForegroundServicesChanged on the remote Binder endpoint.
+// OnForegroundServicesChanged invokes onForegroundServicesChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnForegroundServicesChanged on the IProcessObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ProcessObserverProxy) OnForegroundServicesChanged(
 	ctx context.Context,
 	pid int32,
@@ -273,9 +273,9 @@ func (p *ProcessObserverProxy) OnForegroundServicesChanged(
 	return _err
 }
 
-// OnProcessDied calls onProcessDied on the remote Binder endpoint.
+// OnProcessDied invokes onProcessDied on the Binder endpoint without a service reply.
 //
-// Example: call OnProcessDied on the IProcessObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ProcessObserverProxy) OnProcessDied(
 	ctx context.Context,
 	pid int32,

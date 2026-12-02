@@ -51,9 +51,9 @@ func (p *ScrollCaptureConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IScrollCaptureConnection = (*ScrollCaptureConnectionProxy)(nil)
 
-// StartCapture calls startCapture on the remote Binder endpoint.
+// StartCapture invokes startCapture on the Binder endpoint and processes its reply.
 //
-// Example: call StartCapture on the IScrollCaptureConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ScrollCaptureConnectionProxy) StartCapture(
 	ctx context.Context,
 	surface Surface,
@@ -156,9 +156,9 @@ func (p *ScrollCaptureConnectionProxy) StartCapture(
 	return _result, nil
 }
 
-// RequestImage calls requestImage on the remote Binder endpoint.
+// RequestImage invokes requestImage on the Binder endpoint and processes its reply.
 //
-// Example: call RequestImage on the IScrollCaptureConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ScrollCaptureConnectionProxy) RequestImage(
 	ctx context.Context,
 	captureArea graphics.Rect,
@@ -253,9 +253,9 @@ func (p *ScrollCaptureConnectionProxy) RequestImage(
 	return _result, nil
 }
 
-// EndCapture calls endCapture on the remote Binder endpoint.
+// EndCapture invokes endCapture on the Binder endpoint and processes its reply.
 //
-// Example: call EndCapture on the IScrollCaptureConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ScrollCaptureConnectionProxy) EndCapture(
 	ctx context.Context,
 ) (_result types.ICancellationSignal, _err error) {
@@ -340,9 +340,9 @@ func (p *ScrollCaptureConnectionProxy) EndCapture(
 	return _result, nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint without a service reply.
 //
-// Example: call Close on the IScrollCaptureConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ScrollCaptureConnectionProxy) Close(
 	ctx context.Context,
 ) (_err error) {

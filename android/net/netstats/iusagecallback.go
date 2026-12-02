@@ -44,9 +44,9 @@ func (p *UsageCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IUsageCallback = (*UsageCallbackProxy)(nil)
 
-// OnThresholdReached calls onThresholdReached on the remote Binder endpoint.
+// OnThresholdReached invokes onThresholdReached on the Binder endpoint without a service reply.
 //
-// Example: call OnThresholdReached on the IUsageCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsageCallbackProxy) OnThresholdReached(
 	ctx context.Context,
 	request *types.DataUsageRequest,
@@ -111,9 +111,9 @@ func (p *UsageCallbackProxy) OnThresholdReached(
 	return _err
 }
 
-// OnCallbackReleased calls onCallbackReleased on the remote Binder endpoint.
+// OnCallbackReleased invokes onCallbackReleased on the Binder endpoint without a service reply.
 //
-// Example: call OnCallbackReleased on the IUsageCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsageCallbackProxy) OnCallbackReleased(
 	ctx context.Context,
 	request *types.DataUsageRequest,

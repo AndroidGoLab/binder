@@ -41,9 +41,9 @@ func (p *AppOpsAsyncNotedCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAppOpsAsyncNotedCallback = (*AppOpsAsyncNotedCallbackProxy)(nil)
 
-// OpNoted calls opNoted on the remote Binder endpoint.
+// OpNoted invokes opNoted on the Binder endpoint without a service reply.
 //
-// Example: call OpNoted on the IAppOpsAsyncNotedCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AppOpsAsyncNotedCallbackProxy) OpNoted(
 	ctx context.Context,
 	op types.AsyncNotedAppOp,

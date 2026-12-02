@@ -46,9 +46,9 @@ func (p *DeviceStateManagerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IDeviceStateManagerCallback = (*DeviceStateManagerCallbackProxy)(nil)
 
-// OnDeviceStateInfoChanged calls onDeviceStateInfoChanged on the remote Binder endpoint.
+// OnDeviceStateInfoChanged invokes onDeviceStateInfoChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnDeviceStateInfoChanged on the IDeviceStateManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DeviceStateManagerCallbackProxy) OnDeviceStateInfoChanged(
 	ctx context.Context,
 	info DeviceStateInfo,
@@ -116,9 +116,9 @@ func (p *DeviceStateManagerCallbackProxy) OnDeviceStateInfoChanged(
 	return _err
 }
 
-// OnRequestActive calls onRequestActive on the remote Binder endpoint.
+// OnRequestActive invokes onRequestActive on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestActive on the IDeviceStateManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DeviceStateManagerCallbackProxy) OnRequestActive(
 	ctx context.Context,
 	token binder.IBinder,
@@ -184,9 +184,9 @@ func (p *DeviceStateManagerCallbackProxy) OnRequestActive(
 	return _err
 }
 
-// OnRequestCanceled calls onRequestCanceled on the remote Binder endpoint.
+// OnRequestCanceled invokes onRequestCanceled on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestCanceled on the IDeviceStateManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DeviceStateManagerCallbackProxy) OnRequestCanceled(
 	ctx context.Context,
 	token binder.IBinder,

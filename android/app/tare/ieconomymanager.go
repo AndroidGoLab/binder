@@ -40,9 +40,9 @@ func (p *EconomyManagerProxy) AsBinder() binder.IBinder {
 
 var _ IEconomyManager = (*EconomyManagerProxy)(nil)
 
-// GetEnabledMode calls getEnabledMode on the remote Binder endpoint.
+// GetEnabledMode invokes getEnabledMode on the Binder endpoint and processes its reply.
 //
-// Example: call GetEnabledMode on the IEconomyManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EconomyManagerProxy) GetEnabledMode(
 	ctx context.Context,
 ) (_result int32, _err error) {

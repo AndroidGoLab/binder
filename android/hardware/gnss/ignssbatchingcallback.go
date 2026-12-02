@@ -40,9 +40,9 @@ func (p *GnssBatchingCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGnssBatchingCallback = (*GnssBatchingCallbackProxy)(nil)
 
-// GnssLocationBatchCb calls gnssLocationBatchCb on the remote Binder endpoint.
+// GnssLocationBatchCb invokes gnssLocationBatchCb on the Binder endpoint and processes its reply.
 //
-// Example: call GnssLocationBatchCb on the IGnssBatchingCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssBatchingCallbackProxy) GnssLocationBatchCb(
 	ctx context.Context,
 	locations []GnssLocation,

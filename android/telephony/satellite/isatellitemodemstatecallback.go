@@ -40,9 +40,9 @@ func (p *SatelliteModemStateCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISatelliteModemStateCallback = (*SatelliteModemStateCallbackProxy)(nil)
 
-// OnSatelliteModemStateChanged calls onSatelliteModemStateChanged on the remote Binder endpoint.
+// OnSatelliteModemStateChanged invokes onSatelliteModemStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSatelliteModemStateChanged on the ISatelliteModemStateCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SatelliteModemStateCallbackProxy) OnSatelliteModemStateChanged(
 	ctx context.Context,
 	state int32,

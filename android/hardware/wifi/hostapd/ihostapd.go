@@ -55,9 +55,9 @@ func (p *HostapdProxy) AsBinder() binder.IBinder {
 
 var _ IHostapd = (*HostapdProxy)(nil)
 
-// AddAccessPoint calls addAccessPoint on the remote Binder endpoint.
+// AddAccessPoint invokes addAccessPoint on the Binder endpoint and processes its reply.
 //
-// Example: call AddAccessPoint on the IHostapd service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HostapdProxy) AddAccessPoint(
 	ctx context.Context,
 	ifaceParams IfaceParams,
@@ -146,9 +146,9 @@ func (p *HostapdProxy) AddAccessPoint(
 	return nil
 }
 
-// ForceClientDisconnect calls forceClientDisconnect on the remote Binder endpoint.
+// ForceClientDisconnect invokes forceClientDisconnect on the Binder endpoint and processes its reply.
 //
-// Example: call ForceClientDisconnect on the IHostapd service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HostapdProxy) ForceClientDisconnect(
 	ctx context.Context,
 	ifaceName string,
@@ -237,9 +237,9 @@ func (p *HostapdProxy) ForceClientDisconnect(
 	return nil
 }
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterCallback on the IHostapd service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HostapdProxy) RegisterCallback(
 	ctx context.Context,
 	callback IHostapdCallback,
@@ -324,9 +324,9 @@ func (p *HostapdProxy) RegisterCallback(
 	return nil
 }
 
-// RemoveAccessPoint calls removeAccessPoint on the remote Binder endpoint.
+// RemoveAccessPoint invokes removeAccessPoint on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveAccessPoint on the IHostapd service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HostapdProxy) RemoveAccessPoint(
 	ctx context.Context,
 	ifaceName string,
@@ -399,9 +399,9 @@ func (p *HostapdProxy) RemoveAccessPoint(
 	return nil
 }
 
-// SetDebugParams calls setDebugParams on the remote Binder endpoint.
+// SetDebugParams invokes setDebugParams on the Binder endpoint and processes its reply.
 //
-// Example: call SetDebugParams on the IHostapd service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *HostapdProxy) SetDebugParams(
 	ctx context.Context,
 	level DebugLevel,
@@ -474,9 +474,9 @@ func (p *HostapdProxy) SetDebugParams(
 	return nil
 }
 
-// Terminate calls terminate on the remote Binder endpoint.
+// Terminate invokes terminate on the Binder endpoint without a service reply.
 //
-// Example: call Terminate on the IHostapd service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HostapdProxy) Terminate(
 	ctx context.Context,
 ) (_err error) {

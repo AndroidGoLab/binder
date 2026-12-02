@@ -40,9 +40,9 @@ func (p *ConfirmationResultCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IConfirmationResultCallback = (*ConfirmationResultCallbackProxy)(nil)
 
-// Result calls result on the remote Binder endpoint.
+// Result invokes result on the Binder endpoint and processes its reply.
 //
-// Example: call Result on the IConfirmationResultCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConfirmationResultCallbackProxy) Result(
 	ctx context.Context,
 	error_ int32,

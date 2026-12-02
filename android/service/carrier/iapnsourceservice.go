@@ -41,9 +41,9 @@ func (p *ApnSourceServiceProxy) AsBinder() binder.IBinder {
 
 var _ IApnSourceService = (*ApnSourceServiceProxy)(nil)
 
-// GetApns calls getApns on the remote Binder endpoint.
+// GetApns invokes getApns on the Binder endpoint and processes its reply.
 //
-// Example: call GetApns on the IApnSourceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ApnSourceServiceProxy) GetApns(
 	ctx context.Context,
 	subId int32,

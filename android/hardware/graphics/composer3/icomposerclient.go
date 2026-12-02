@@ -194,9 +194,9 @@ func (p *ComposerClientProxy) AsBinder() binder.IBinder {
 
 var _ IComposerClient = (*ComposerClientProxy)(nil)
 
-// CreateLayer calls createLayer on the remote Binder endpoint.
+// CreateLayer invokes createLayer on the Binder endpoint and processes its reply.
 //
-// Example: call CreateLayer on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) CreateLayer(
 	ctx context.Context,
 	display int64,
@@ -278,9 +278,9 @@ func (p *ComposerClientProxy) CreateLayer(
 	return _result, nil
 }
 
-// CreateVirtualDisplay calls createVirtualDisplay on the remote Binder endpoint.
+// CreateVirtualDisplay invokes createVirtualDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call CreateVirtualDisplay on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) CreateVirtualDisplay(
 	ctx context.Context,
 	width int32,
@@ -375,9 +375,9 @@ func (p *ComposerClientProxy) CreateVirtualDisplay(
 	return _result, nil
 }
 
-// DestroyLayer calls destroyLayer on the remote Binder endpoint.
+// DestroyLayer invokes destroyLayer on the Binder endpoint and processes its reply.
 //
-// Example: call DestroyLayer on the IComposerClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComposerClientProxy) DestroyLayer(
 	ctx context.Context,
 	display int64,
@@ -454,9 +454,9 @@ func (p *ComposerClientProxy) DestroyLayer(
 	return nil
 }
 
-// DestroyVirtualDisplay calls destroyVirtualDisplay on the remote Binder endpoint.
+// DestroyVirtualDisplay invokes destroyVirtualDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call DestroyVirtualDisplay on the IComposerClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComposerClientProxy) DestroyVirtualDisplay(
 	ctx context.Context,
 	display int64,
@@ -529,9 +529,9 @@ func (p *ComposerClientProxy) DestroyVirtualDisplay(
 	return nil
 }
 
-// ExecuteCommands calls executeCommands on the remote Binder endpoint.
+// ExecuteCommands invokes executeCommands on the Binder endpoint and processes its reply.
 //
-// Example: call ExecuteCommands on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) ExecuteCommands(
 	ctx context.Context,
 	commands []DisplayCommand,
@@ -643,9 +643,9 @@ func (p *ComposerClientProxy) ExecuteCommands(
 	return _result, nil
 }
 
-// GetActiveConfig calls getActiveConfig on the remote Binder endpoint.
+// GetActiveConfig invokes getActiveConfig on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveConfig on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetActiveConfig(
 	ctx context.Context,
 	display int64,
@@ -723,9 +723,9 @@ func (p *ComposerClientProxy) GetActiveConfig(
 	return _result, nil
 }
 
-// GetColorModes calls getColorModes on the remote Binder endpoint.
+// GetColorModes invokes getColorModes on the Binder endpoint and processes its reply.
 //
-// Example: call GetColorModes on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetColorModes(
 	ctx context.Context,
 	display int64,
@@ -817,9 +817,9 @@ func (p *ComposerClientProxy) GetColorModes(
 	return _result, nil
 }
 
-// GetDataspaceSaturationMatrix calls getDataspaceSaturationMatrix on the remote Binder endpoint.
+// GetDataspaceSaturationMatrix invokes getDataspaceSaturationMatrix on the Binder endpoint and processes its reply.
 //
-// Example: call GetDataspaceSaturationMatrix on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetDataspaceSaturationMatrix(
 	ctx context.Context,
 	dataspace common.Dataspace,
@@ -910,9 +910,9 @@ func (p *ComposerClientProxy) GetDataspaceSaturationMatrix(
 	return _result, nil
 }
 
-// GetDisplayAttribute calls getDisplayAttribute on the remote Binder endpoint.
+// GetDisplayAttribute invokes getDisplayAttribute on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayAttribute on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetDisplayAttribute(
 	ctx context.Context,
 	display int64,
@@ -998,9 +998,9 @@ func (p *ComposerClientProxy) GetDisplayAttribute(
 	return _result, nil
 }
 
-// GetDisplayCapabilities calls getDisplayCapabilities on the remote Binder endpoint.
+// GetDisplayCapabilities invokes getDisplayCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayCapabilities on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetDisplayCapabilities(
 	ctx context.Context,
 	display int64,
@@ -1092,9 +1092,9 @@ func (p *ComposerClientProxy) GetDisplayCapabilities(
 	return _result, nil
 }
 
-// GetDisplayConfigs calls getDisplayConfigs on the remote Binder endpoint.
+// GetDisplayConfigs invokes getDisplayConfigs on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayConfigs on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetDisplayConfigs(
 	ctx context.Context,
 	display int64,
@@ -1185,9 +1185,9 @@ func (p *ComposerClientProxy) GetDisplayConfigs(
 	return _result, nil
 }
 
-// GetDisplayConnectionType calls getDisplayConnectionType on the remote Binder endpoint.
+// GetDisplayConnectionType invokes getDisplayConnectionType on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayConnectionType on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetDisplayConnectionType(
 	ctx context.Context,
 	display int64,
@@ -1266,9 +1266,9 @@ func (p *ComposerClientProxy) GetDisplayConnectionType(
 	return _result, nil
 }
 
-// GetDisplayIdentificationData calls getDisplayIdentificationData on the remote Binder endpoint.
+// GetDisplayIdentificationData invokes getDisplayIdentificationData on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayIdentificationData on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetDisplayIdentificationData(
 	ctx context.Context,
 	display int64,
@@ -1351,9 +1351,9 @@ func (p *ComposerClientProxy) GetDisplayIdentificationData(
 	return _result, nil
 }
 
-// GetDisplayName calls getDisplayName on the remote Binder endpoint.
+// GetDisplayName invokes getDisplayName on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayName on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetDisplayName(
 	ctx context.Context,
 	display int64,
@@ -1431,9 +1431,9 @@ func (p *ComposerClientProxy) GetDisplayName(
 	return _result, nil
 }
 
-// GetDisplayVsyncPeriod calls getDisplayVsyncPeriod on the remote Binder endpoint.
+// GetDisplayVsyncPeriod invokes getDisplayVsyncPeriod on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayVsyncPeriod on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetDisplayVsyncPeriod(
 	ctx context.Context,
 	display int64,
@@ -1511,9 +1511,9 @@ func (p *ComposerClientProxy) GetDisplayVsyncPeriod(
 	return _result, nil
 }
 
-// GetDisplayedContentSample calls getDisplayedContentSample on the remote Binder endpoint.
+// GetDisplayedContentSample invokes getDisplayedContentSample on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayedContentSample on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetDisplayedContentSample(
 	ctx context.Context,
 	display int64,
@@ -1604,9 +1604,9 @@ func (p *ComposerClientProxy) GetDisplayedContentSample(
 	return _result, nil
 }
 
-// GetDisplayedContentSamplingAttributes calls getDisplayedContentSamplingAttributes on the remote Binder endpoint.
+// GetDisplayedContentSamplingAttributes invokes getDisplayedContentSamplingAttributes on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayedContentSamplingAttributes on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetDisplayedContentSamplingAttributes(
 	ctx context.Context,
 	display int64,
@@ -1689,9 +1689,9 @@ func (p *ComposerClientProxy) GetDisplayedContentSamplingAttributes(
 	return _result, nil
 }
 
-// GetDisplayPhysicalOrientation calls getDisplayPhysicalOrientation on the remote Binder endpoint.
+// GetDisplayPhysicalOrientation invokes getDisplayPhysicalOrientation on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayPhysicalOrientation on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetDisplayPhysicalOrientation(
 	ctx context.Context,
 	display int64,
@@ -1770,9 +1770,9 @@ func (p *ComposerClientProxy) GetDisplayPhysicalOrientation(
 	return _result, nil
 }
 
-// GetHdrCapabilities calls getHdrCapabilities on the remote Binder endpoint.
+// GetHdrCapabilities invokes getHdrCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: call GetHdrCapabilities on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetHdrCapabilities(
 	ctx context.Context,
 	display int64,
@@ -1855,9 +1855,9 @@ func (p *ComposerClientProxy) GetHdrCapabilities(
 	return _result, nil
 }
 
-// GetMaxVirtualDisplayCount calls getMaxVirtualDisplayCount on the remote Binder endpoint.
+// GetMaxVirtualDisplayCount invokes getMaxVirtualDisplayCount on the Binder endpoint and processes its reply.
 //
-// Example: call GetMaxVirtualDisplayCount on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetMaxVirtualDisplayCount(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -1931,9 +1931,9 @@ func (p *ComposerClientProxy) GetMaxVirtualDisplayCount(
 	return _result, nil
 }
 
-// GetPerFrameMetadataKeys calls getPerFrameMetadataKeys on the remote Binder endpoint.
+// GetPerFrameMetadataKeys invokes getPerFrameMetadataKeys on the Binder endpoint and processes its reply.
 //
-// Example: call GetPerFrameMetadataKeys on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetPerFrameMetadataKeys(
 	ctx context.Context,
 	display int64,
@@ -2025,9 +2025,9 @@ func (p *ComposerClientProxy) GetPerFrameMetadataKeys(
 	return _result, nil
 }
 
-// GetReadbackBufferAttributes calls getReadbackBufferAttributes on the remote Binder endpoint.
+// GetReadbackBufferAttributes invokes getReadbackBufferAttributes on the Binder endpoint and processes its reply.
 //
-// Example: call GetReadbackBufferAttributes on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetReadbackBufferAttributes(
 	ctx context.Context,
 	display int64,
@@ -2110,9 +2110,9 @@ func (p *ComposerClientProxy) GetReadbackBufferAttributes(
 	return _result, nil
 }
 
-// GetReadbackBufferFence calls getReadbackBufferFence on the remote Binder endpoint.
+// GetReadbackBufferFence invokes getReadbackBufferFence on the Binder endpoint and processes its reply.
 //
-// Example: call GetReadbackBufferFence on the IComposerClient service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *ComposerClientProxy) GetReadbackBufferFence(
 	ctx context.Context,
 	display int64,
@@ -2190,9 +2190,9 @@ func (p *ComposerClientProxy) GetReadbackBufferFence(
 	return _result, nil
 }
 
-// GetRenderIntents calls getRenderIntents on the remote Binder endpoint.
+// GetRenderIntents invokes getRenderIntents on the Binder endpoint and processes its reply.
 //
-// Example: call GetRenderIntents on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetRenderIntents(
 	ctx context.Context,
 	display int64,
@@ -2288,9 +2288,9 @@ func (p *ComposerClientProxy) GetRenderIntents(
 	return _result, nil
 }
 
-// GetSupportedContentTypes calls getSupportedContentTypes on the remote Binder endpoint.
+// GetSupportedContentTypes invokes getSupportedContentTypes on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedContentTypes on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetSupportedContentTypes(
 	ctx context.Context,
 	display int64,
@@ -2382,9 +2382,9 @@ func (p *ComposerClientProxy) GetSupportedContentTypes(
 	return _result, nil
 }
 
-// GetDisplayDecorationSupport calls getDisplayDecorationSupport on the remote Binder endpoint.
+// GetDisplayDecorationSupport invokes getDisplayDecorationSupport on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayDecorationSupport on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetDisplayDecorationSupport(
 	ctx context.Context,
 	display int64,
@@ -2467,9 +2467,9 @@ func (p *ComposerClientProxy) GetDisplayDecorationSupport(
 	return _result, nil
 }
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterCallback on the IComposerClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComposerClientProxy) RegisterCallback(
 	ctx context.Context,
 	callback IComposerCallback,
@@ -2554,9 +2554,9 @@ func (p *ComposerClientProxy) RegisterCallback(
 	return nil
 }
 
-// SetActiveConfig calls setActiveConfig on the remote Binder endpoint.
+// SetActiveConfig invokes setActiveConfig on the Binder endpoint and processes its reply.
 //
-// Example: call SetActiveConfig on the IComposerClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComposerClientProxy) SetActiveConfig(
 	ctx context.Context,
 	display int64,
@@ -2633,9 +2633,9 @@ func (p *ComposerClientProxy) SetActiveConfig(
 	return nil
 }
 
-// SetActiveConfigWithConstraints calls setActiveConfigWithConstraints on the remote Binder endpoint.
+// SetActiveConfigWithConstraints invokes setActiveConfigWithConstraints on the Binder endpoint and processes its reply.
 //
-// Example: call SetActiveConfigWithConstraints on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) SetActiveConfigWithConstraints(
 	ctx context.Context,
 	display int64,
@@ -2732,9 +2732,9 @@ func (p *ComposerClientProxy) SetActiveConfigWithConstraints(
 	return _result, nil
 }
 
-// SetBootDisplayConfig calls setBootDisplayConfig on the remote Binder endpoint.
+// SetBootDisplayConfig invokes setBootDisplayConfig on the Binder endpoint and processes its reply.
 //
-// Example: call SetBootDisplayConfig on the IComposerClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComposerClientProxy) SetBootDisplayConfig(
 	ctx context.Context,
 	display int64,
@@ -2811,9 +2811,9 @@ func (p *ComposerClientProxy) SetBootDisplayConfig(
 	return nil
 }
 
-// ClearBootDisplayConfig calls clearBootDisplayConfig on the remote Binder endpoint.
+// ClearBootDisplayConfig invokes clearBootDisplayConfig on the Binder endpoint and processes its reply.
 //
-// Example: call ClearBootDisplayConfig on the IComposerClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComposerClientProxy) ClearBootDisplayConfig(
 	ctx context.Context,
 	display int64,
@@ -2886,9 +2886,9 @@ func (p *ComposerClientProxy) ClearBootDisplayConfig(
 	return nil
 }
 
-// GetPreferredBootDisplayConfig calls getPreferredBootDisplayConfig on the remote Binder endpoint.
+// GetPreferredBootDisplayConfig invokes getPreferredBootDisplayConfig on the Binder endpoint and processes its reply.
 //
-// Example: call GetPreferredBootDisplayConfig on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetPreferredBootDisplayConfig(
 	ctx context.Context,
 	display int64,
@@ -2966,9 +2966,9 @@ func (p *ComposerClientProxy) GetPreferredBootDisplayConfig(
 	return _result, nil
 }
 
-// SetAutoLowLatencyMode calls setAutoLowLatencyMode on the remote Binder endpoint.
+// SetAutoLowLatencyMode invokes setAutoLowLatencyMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetAutoLowLatencyMode on the IComposerClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComposerClientProxy) SetAutoLowLatencyMode(
 	ctx context.Context,
 	display int64,
@@ -3045,9 +3045,9 @@ func (p *ComposerClientProxy) SetAutoLowLatencyMode(
 	return nil
 }
 
-// SetClientTargetSlotCount calls setClientTargetSlotCount on the remote Binder endpoint.
+// SetClientTargetSlotCount invokes setClientTargetSlotCount on the Binder endpoint and processes its reply.
 //
-// Example: call SetClientTargetSlotCount on the IComposerClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComposerClientProxy) SetClientTargetSlotCount(
 	ctx context.Context,
 	display int64,
@@ -3124,9 +3124,9 @@ func (p *ComposerClientProxy) SetClientTargetSlotCount(
 	return nil
 }
 
-// SetColorMode calls setColorMode on the remote Binder endpoint.
+// SetColorMode invokes setColorMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetColorMode on the IComposerClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComposerClientProxy) SetColorMode(
 	ctx context.Context,
 	display int64,
@@ -3207,9 +3207,9 @@ func (p *ComposerClientProxy) SetColorMode(
 	return nil
 }
 
-// SetContentType calls setContentType on the remote Binder endpoint.
+// SetContentType invokes setContentType on the Binder endpoint and processes its reply.
 //
-// Example: call SetContentType on the IComposerClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComposerClientProxy) SetContentType(
 	ctx context.Context,
 	display int64,
@@ -3286,9 +3286,9 @@ func (p *ComposerClientProxy) SetContentType(
 	return nil
 }
 
-// SetDisplayedContentSamplingEnabled calls setDisplayedContentSamplingEnabled on the remote Binder endpoint.
+// SetDisplayedContentSamplingEnabled invokes setDisplayedContentSamplingEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetDisplayedContentSamplingEnabled on the IComposerClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComposerClientProxy) SetDisplayedContentSamplingEnabled(
 	ctx context.Context,
 	display int64,
@@ -3373,9 +3373,9 @@ func (p *ComposerClientProxy) SetDisplayedContentSamplingEnabled(
 	return nil
 }
 
-// SetPowerMode calls setPowerMode on the remote Binder endpoint.
+// SetPowerMode invokes setPowerMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetPowerMode on the IComposerClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComposerClientProxy) SetPowerMode(
 	ctx context.Context,
 	display int64,
@@ -3452,9 +3452,9 @@ func (p *ComposerClientProxy) SetPowerMode(
 	return nil
 }
 
-// SetReadbackBuffer calls setReadbackBuffer on the remote Binder endpoint.
+// SetReadbackBuffer invokes setReadbackBuffer on the Binder endpoint and processes its reply.
 //
-// Example: call SetReadbackBuffer on the IComposerClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComposerClientProxy) SetReadbackBuffer(
 	ctx context.Context,
 	display int64,
@@ -3549,9 +3549,9 @@ func (p *ComposerClientProxy) SetReadbackBuffer(
 	return nil
 }
 
-// SetVsyncEnabled calls setVsyncEnabled on the remote Binder endpoint.
+// SetVsyncEnabled invokes setVsyncEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetVsyncEnabled on the IComposerClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComposerClientProxy) SetVsyncEnabled(
 	ctx context.Context,
 	display int64,
@@ -3628,9 +3628,9 @@ func (p *ComposerClientProxy) SetVsyncEnabled(
 	return nil
 }
 
-// SetIdleTimerEnabled calls setIdleTimerEnabled on the remote Binder endpoint.
+// SetIdleTimerEnabled invokes setIdleTimerEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetIdleTimerEnabled on the IComposerClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComposerClientProxy) SetIdleTimerEnabled(
 	ctx context.Context,
 	display int64,
@@ -3707,9 +3707,9 @@ func (p *ComposerClientProxy) SetIdleTimerEnabled(
 	return nil
 }
 
-// GetOverlaySupport calls getOverlaySupport on the remote Binder endpoint.
+// GetOverlaySupport invokes getOverlaySupport on the Binder endpoint and processes its reply.
 //
-// Example: call GetOverlaySupport on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetOverlaySupport(
 	ctx context.Context,
 ) (_result OverlayProperties, _err error) {
@@ -3788,9 +3788,9 @@ func (p *ComposerClientProxy) GetOverlaySupport(
 	return _result, nil
 }
 
-// GetHdrConversionCapabilities calls getHdrConversionCapabilities on the remote Binder endpoint.
+// GetHdrConversionCapabilities invokes getHdrConversionCapabilities on the Binder endpoint and processes its reply.
 //
-// Example: call GetHdrConversionCapabilities on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetHdrConversionCapabilities(
 	ctx context.Context,
 ) (_result []common.HdrConversionCapability, _err error) {
@@ -3882,9 +3882,9 @@ func (p *ComposerClientProxy) GetHdrConversionCapabilities(
 	return _result, nil
 }
 
-// SetHdrConversionStrategy calls setHdrConversionStrategy on the remote Binder endpoint.
+// SetHdrConversionStrategy invokes setHdrConversionStrategy on the Binder endpoint and processes its reply.
 //
-// Example: call SetHdrConversionStrategy on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) SetHdrConversionStrategy(
 	ctx context.Context,
 	conversionStrategy common.HdrConversionStrategy,
@@ -3969,9 +3969,9 @@ func (p *ComposerClientProxy) SetHdrConversionStrategy(
 	return _result, nil
 }
 
-// SetRefreshRateChangedCallbackDebugEnabled calls setRefreshRateChangedCallbackDebugEnabled on the remote Binder endpoint.
+// SetRefreshRateChangedCallbackDebugEnabled invokes setRefreshRateChangedCallbackDebugEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call SetRefreshRateChangedCallbackDebugEnabled on the IComposerClient service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ComposerClientProxy) SetRefreshRateChangedCallbackDebugEnabled(
 	ctx context.Context,
 	display int64,
@@ -4048,9 +4048,9 @@ func (p *ComposerClientProxy) SetRefreshRateChangedCallbackDebugEnabled(
 	return nil
 }
 
-// GetDisplayConfigurations calls getDisplayConfigurations on the remote Binder endpoint.
+// GetDisplayConfigurations invokes getDisplayConfigurations on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayConfigurations on the IComposerClient service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComposerClientProxy) GetDisplayConfigurations(
 	ctx context.Context,
 	display int64,
@@ -4150,9 +4150,9 @@ func (p *ComposerClientProxy) GetDisplayConfigurations(
 	return _result, nil
 }
 
-// NotifyExpectedPresent calls notifyExpectedPresent on the remote Binder endpoint.
+// NotifyExpectedPresent invokes notifyExpectedPresent on the Binder endpoint without a service reply.
 //
-// Example: call NotifyExpectedPresent on the IComposerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ComposerClientProxy) NotifyExpectedPresent(
 	ctx context.Context,
 	display int64,

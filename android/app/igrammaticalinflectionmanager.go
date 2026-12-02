@@ -47,9 +47,9 @@ func (p *GrammaticalInflectionManagerProxy) AsBinder() binder.IBinder {
 
 var _ IGrammaticalInflectionManager = (*GrammaticalInflectionManagerProxy)(nil)
 
-// SetRequestedApplicationGrammaticalGender calls setRequestedApplicationGrammaticalGender on the remote Binder endpoint.
+// SetRequestedApplicationGrammaticalGender invokes setRequestedApplicationGrammaticalGender on the Binder endpoint and processes its reply.
 //
-// Example: call SetRequestedApplicationGrammaticalGender on the IGrammaticalInflectionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GrammaticalInflectionManagerProxy) SetRequestedApplicationGrammaticalGender(
 	ctx context.Context,
 	appPackageName string,
@@ -130,9 +130,9 @@ func (p *GrammaticalInflectionManagerProxy) SetRequestedApplicationGrammaticalGe
 	return nil
 }
 
-// SetSystemWideGrammaticalGender calls setSystemWideGrammaticalGender on the remote Binder endpoint.
+// SetSystemWideGrammaticalGender invokes setSystemWideGrammaticalGender on the Binder endpoint and processes its reply.
 //
-// Example: call SetSystemWideGrammaticalGender on the IGrammaticalInflectionManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GrammaticalInflectionManagerProxy) SetSystemWideGrammaticalGender(
 	ctx context.Context,
 	gender int32,
@@ -209,9 +209,9 @@ func (p *GrammaticalInflectionManagerProxy) SetSystemWideGrammaticalGender(
 	return nil
 }
 
-// GetSystemGrammaticalGender calls getSystemGrammaticalGender on the remote Binder endpoint.
+// GetSystemGrammaticalGender invokes getSystemGrammaticalGender on the Binder endpoint and processes its reply.
 //
-// Example: call GetSystemGrammaticalGender on the IGrammaticalInflectionManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GrammaticalInflectionManagerProxy) GetSystemGrammaticalGender(
 	ctx context.Context,
 	attributionSource content.AttributionSource,

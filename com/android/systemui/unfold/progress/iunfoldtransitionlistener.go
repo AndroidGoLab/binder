@@ -46,9 +46,9 @@ func (p *UnfoldTransitionListenerProxy) AsBinder() binder.IBinder {
 
 var _ IUnfoldTransitionListener = (*UnfoldTransitionListenerProxy)(nil)
 
-// OnTransitionStarted calls onTransitionStarted on the remote Binder endpoint.
+// OnTransitionStarted invokes onTransitionStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnTransitionStarted on the IUnfoldTransitionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UnfoldTransitionListenerProxy) OnTransitionStarted(
 	ctx context.Context,
 ) (_err error) {
@@ -106,9 +106,9 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionStarted(
 	return _err
 }
 
-// OnTransitionProgress calls onTransitionProgress on the remote Binder endpoint.
+// OnTransitionProgress invokes onTransitionProgress on the Binder endpoint without a service reply.
 //
-// Example: call OnTransitionProgress on the IUnfoldTransitionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UnfoldTransitionListenerProxy) OnTransitionProgress(
 	ctx context.Context,
 	progress float32,
@@ -170,9 +170,9 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionProgress(
 	return _err
 }
 
-// OnTransitionFinished calls onTransitionFinished on the remote Binder endpoint.
+// OnTransitionFinished invokes onTransitionFinished on the Binder endpoint without a service reply.
 //
-// Example: call OnTransitionFinished on the IUnfoldTransitionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UnfoldTransitionListenerProxy) OnTransitionFinished(
 	ctx context.Context,
 ) (_err error) {

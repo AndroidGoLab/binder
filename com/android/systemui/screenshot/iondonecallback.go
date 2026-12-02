@@ -40,9 +40,9 @@ func (p *OnDoneCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IOnDoneCallback = (*OnDoneCallbackProxy)(nil)
 
-// OnDone calls onDone on the remote Binder endpoint.
+// OnDone invokes onDone on the Binder endpoint and processes its reply.
 //
-// Example: call OnDone on the IOnDoneCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OnDoneCallbackProxy) OnDone(
 	ctx context.Context,
 	success bool,

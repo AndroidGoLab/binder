@@ -101,9 +101,9 @@ func (p *UiAutomationConnectionProxy) AsBinder() binder.IBinder {
 
 var _ IUiAutomationConnection = (*UiAutomationConnectionProxy)(nil)
 
-// Connect calls connect on the remote Binder endpoint.
+// Connect invokes connect on the Binder endpoint and processes its reply.
 //
-// Example: call Connect on the IUiAutomationConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UiAutomationConnectionProxy) Connect(
 	ctx context.Context,
 	client types.IAccessibilityServiceClient,
@@ -192,9 +192,9 @@ func (p *UiAutomationConnectionProxy) Connect(
 	return nil
 }
 
-// Disconnect calls disconnect on the remote Binder endpoint.
+// Disconnect invokes disconnect on the Binder endpoint and processes its reply.
 //
-// Example: call Disconnect on the IUiAutomationConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UiAutomationConnectionProxy) Disconnect(
 	ctx context.Context,
 ) (_err error) {
@@ -263,9 +263,9 @@ func (p *UiAutomationConnectionProxy) Disconnect(
 	return nil
 }
 
-// InjectInputEvent calls injectInputEvent on the remote Binder endpoint.
+// InjectInputEvent invokes injectInputEvent on the Binder endpoint and processes its reply.
 //
-// Example: call InjectInputEvent on the IUiAutomationConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UiAutomationConnectionProxy) InjectInputEvent(
 	ctx context.Context,
 	event view.InputEvent,
@@ -357,9 +357,9 @@ func (p *UiAutomationConnectionProxy) InjectInputEvent(
 	return _result, nil
 }
 
-// InjectInputEventToInputFilter calls injectInputEventToInputFilter on the remote Binder endpoint.
+// InjectInputEventToInputFilter invokes injectInputEventToInputFilter on the Binder endpoint and processes its reply.
 //
-// Example: call InjectInputEventToInputFilter on the IUiAutomationConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UiAutomationConnectionProxy) InjectInputEventToInputFilter(
 	ctx context.Context,
 	event view.InputEvent,
@@ -438,9 +438,9 @@ func (p *UiAutomationConnectionProxy) InjectInputEventToInputFilter(
 	return nil
 }
 
-// SyncInputTransactions calls syncInputTransactions on the remote Binder endpoint.
+// SyncInputTransactions invokes syncInputTransactions on the Binder endpoint and processes its reply.
 //
-// Example: call SyncInputTransactions on the IUiAutomationConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UiAutomationConnectionProxy) SyncInputTransactions(
 	ctx context.Context,
 	waitForAnimations bool,
@@ -513,9 +513,9 @@ func (p *UiAutomationConnectionProxy) SyncInputTransactions(
 	return nil
 }
 
-// SetRotation calls setRotation on the remote Binder endpoint.
+// SetRotation invokes setRotation on the Binder endpoint and processes its reply.
 //
-// Example: call SetRotation on the IUiAutomationConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UiAutomationConnectionProxy) SetRotation(
 	ctx context.Context,
 	rotation int32,
@@ -593,9 +593,9 @@ func (p *UiAutomationConnectionProxy) SetRotation(
 	return _result, nil
 }
 
-// TakeScreenshot calls takeScreenshot on the remote Binder endpoint.
+// TakeScreenshot invokes takeScreenshot on the Binder endpoint and processes its reply.
 //
-// Example: call TakeScreenshot on the IUiAutomationConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UiAutomationConnectionProxy) TakeScreenshot(
 	ctx context.Context,
 	crop graphics.Rect,
@@ -689,9 +689,9 @@ func (p *UiAutomationConnectionProxy) TakeScreenshot(
 	return _result, nil
 }
 
-// TakeSurfaceControlScreenshot calls takeSurfaceControlScreenshot on the remote Binder endpoint.
+// TakeSurfaceControlScreenshot invokes takeSurfaceControlScreenshot on the Binder endpoint and processes its reply.
 //
-// Example: call TakeSurfaceControlScreenshot on the IUiAutomationConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 	ctx context.Context,
 	surfaceControl view.SurfaceControl,
@@ -785,9 +785,9 @@ func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 	return _result, nil
 }
 
-// ClearWindowContentFrameStats calls clearWindowContentFrameStats on the remote Binder endpoint.
+// ClearWindowContentFrameStats invokes clearWindowContentFrameStats on the Binder endpoint and processes its reply.
 //
-// Example: call ClearWindowContentFrameStats on the IUiAutomationConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UiAutomationConnectionProxy) ClearWindowContentFrameStats(
 	ctx context.Context,
 	windowId int32,
@@ -865,9 +865,9 @@ func (p *UiAutomationConnectionProxy) ClearWindowContentFrameStats(
 	return _result, nil
 }
 
-// GetWindowContentFrameStats calls getWindowContentFrameStats on the remote Binder endpoint.
+// GetWindowContentFrameStats invokes getWindowContentFrameStats on the Binder endpoint and processes its reply.
 //
-// Example: call GetWindowContentFrameStats on the IUiAutomationConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UiAutomationConnectionProxy) GetWindowContentFrameStats(
 	ctx context.Context,
 	windowId int32,
@@ -950,9 +950,9 @@ func (p *UiAutomationConnectionProxy) GetWindowContentFrameStats(
 	return _result, nil
 }
 
-// ClearWindowAnimationFrameStats calls clearWindowAnimationFrameStats on the remote Binder endpoint.
+// ClearWindowAnimationFrameStats invokes clearWindowAnimationFrameStats on the Binder endpoint and processes its reply.
 //
-// Example: call ClearWindowAnimationFrameStats on the IUiAutomationConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UiAutomationConnectionProxy) ClearWindowAnimationFrameStats(
 	ctx context.Context,
 ) (_err error) {
@@ -1021,9 +1021,9 @@ func (p *UiAutomationConnectionProxy) ClearWindowAnimationFrameStats(
 	return nil
 }
 
-// GetWindowAnimationFrameStats calls getWindowAnimationFrameStats on the remote Binder endpoint.
+// GetWindowAnimationFrameStats invokes getWindowAnimationFrameStats on the Binder endpoint and processes its reply.
 //
-// Example: call GetWindowAnimationFrameStats on the IUiAutomationConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UiAutomationConnectionProxy) GetWindowAnimationFrameStats(
 	ctx context.Context,
 ) (_result view.WindowAnimationFrameStats, _err error) {
@@ -1102,9 +1102,9 @@ func (p *UiAutomationConnectionProxy) GetWindowAnimationFrameStats(
 	return _result, nil
 }
 
-// ExecuteShellCommand calls executeShellCommand on the remote Binder endpoint.
+// ExecuteShellCommand invokes executeShellCommand on the Binder endpoint and processes its reply.
 //
-// Example: call ExecuteShellCommand on the IUiAutomationConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UiAutomationConnectionProxy) ExecuteShellCommand(
 	ctx context.Context,
 	command string,
@@ -1185,9 +1185,9 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommand(
 	return nil
 }
 
-// GrantRuntimePermission calls grantRuntimePermission on the remote Binder endpoint.
+// GrantRuntimePermission invokes grantRuntimePermission on the Binder endpoint and processes its reply.
 //
-// Example: call GrantRuntimePermission on the IUiAutomationConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UiAutomationConnectionProxy) GrantRuntimePermission(
 	ctx context.Context,
 	packageName string,
@@ -1268,9 +1268,9 @@ func (p *UiAutomationConnectionProxy) GrantRuntimePermission(
 	return nil
 }
 
-// RevokeRuntimePermission calls revokeRuntimePermission on the remote Binder endpoint.
+// RevokeRuntimePermission invokes revokeRuntimePermission on the Binder endpoint and processes its reply.
 //
-// Example: call RevokeRuntimePermission on the IUiAutomationConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UiAutomationConnectionProxy) RevokeRuntimePermission(
 	ctx context.Context,
 	packageName string,
@@ -1351,9 +1351,9 @@ func (p *UiAutomationConnectionProxy) RevokeRuntimePermission(
 	return nil
 }
 
-// AdoptShellPermissionIdentity calls adoptShellPermissionIdentity on the remote Binder endpoint.
+// AdoptShellPermissionIdentity invokes adoptShellPermissionIdentity on the Binder endpoint and processes its reply.
 //
-// Example: call AdoptShellPermissionIdentity on the IUiAutomationConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 	ctx context.Context,
 	uid int32,
@@ -1444,9 +1444,9 @@ func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 	return nil
 }
 
-// DropShellPermissionIdentity calls dropShellPermissionIdentity on the remote Binder endpoint.
+// DropShellPermissionIdentity invokes dropShellPermissionIdentity on the Binder endpoint and processes its reply.
 //
-// Example: call DropShellPermissionIdentity on the IUiAutomationConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UiAutomationConnectionProxy) DropShellPermissionIdentity(
 	ctx context.Context,
 ) (_err error) {
@@ -1515,9 +1515,9 @@ func (p *UiAutomationConnectionProxy) DropShellPermissionIdentity(
 	return nil
 }
 
-// Shutdown calls shutdown on the remote Binder endpoint.
+// Shutdown invokes shutdown on the Binder endpoint without a service reply.
 //
-// Example: call Shutdown on the IUiAutomationConnection service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UiAutomationConnectionProxy) Shutdown(
 	ctx context.Context,
 ) (_err error) {
@@ -1575,9 +1575,9 @@ func (p *UiAutomationConnectionProxy) Shutdown(
 	return _err
 }
 
-// ExecuteShellCommandWithStderr calls executeShellCommandWithStderr on the remote Binder endpoint.
+// ExecuteShellCommandWithStderr invokes executeShellCommandWithStderr on the Binder endpoint and processes its reply.
 //
-// Example: call ExecuteShellCommandWithStderr on the IUiAutomationConnection service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UiAutomationConnectionProxy) ExecuteShellCommandWithStderr(
 	ctx context.Context,
 	command string,
@@ -1662,9 +1662,9 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommandWithStderr(
 	return nil
 }
 
-// GetAdoptedShellPermissions calls getAdoptedShellPermissions on the remote Binder endpoint.
+// GetAdoptedShellPermissions invokes getAdoptedShellPermissions on the Binder endpoint and processes its reply.
 //
-// Example: call GetAdoptedShellPermissions on the IUiAutomationConnection service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UiAutomationConnectionProxy) GetAdoptedShellPermissions(
 	ctx context.Context,
 ) (_result []string, _err error) {

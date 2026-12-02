@@ -40,9 +40,9 @@ func (p *ObbActionListenerProxy) AsBinder() binder.IBinder {
 
 var _ IObbActionListener = (*ObbActionListenerProxy)(nil)
 
-// OnObbResult calls onObbResult on the remote Binder endpoint.
+// OnObbResult invokes onObbResult on the Binder endpoint without a service reply.
 //
-// Example: call OnObbResult on the IObbActionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ObbActionListenerProxy) OnObbResult(
 	ctx context.Context,
 	filename string,

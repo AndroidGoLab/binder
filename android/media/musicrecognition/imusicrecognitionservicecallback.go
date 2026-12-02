@@ -45,9 +45,9 @@ func (p *MusicRecognitionServiceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IMusicRecognitionServiceCallback = (*MusicRecognitionServiceCallbackProxy)(nil)
 
-// OnRecognitionSucceeded calls onRecognitionSucceeded on the remote Binder endpoint.
+// OnRecognitionSucceeded invokes onRecognitionSucceeded on the Binder endpoint without a service reply.
 //
-// Example: call OnRecognitionSucceeded on the IMusicRecognitionServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MusicRecognitionServiceCallbackProxy) OnRecognitionSucceeded(
 	ctx context.Context,
 	result media.MediaMetadata,
@@ -125,9 +125,9 @@ func (p *MusicRecognitionServiceCallbackProxy) OnRecognitionSucceeded(
 	return _err
 }
 
-// OnRecognitionFailed calls onRecognitionFailed on the remote Binder endpoint.
+// OnRecognitionFailed invokes onRecognitionFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnRecognitionFailed on the IMusicRecognitionServiceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MusicRecognitionServiceCallbackProxy) OnRecognitionFailed(
 	ctx context.Context,
 	failureCode int32,

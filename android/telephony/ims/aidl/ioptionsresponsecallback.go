@@ -43,9 +43,9 @@ func (p *OptionsResponseCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IOptionsResponseCallback = (*OptionsResponseCallbackProxy)(nil)
 
-// OnCommandError calls onCommandError on the remote Binder endpoint.
+// OnCommandError invokes onCommandError on the Binder endpoint without a service reply.
 //
-// Example: call OnCommandError on the IOptionsResponseCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OptionsResponseCallbackProxy) OnCommandError(
 	ctx context.Context,
 	code int32,
@@ -107,9 +107,9 @@ func (p *OptionsResponseCallbackProxy) OnCommandError(
 	return _err
 }
 
-// OnNetworkResponse calls onNetworkResponse on the remote Binder endpoint.
+// OnNetworkResponse invokes onNetworkResponse on the Binder endpoint without a service reply.
 //
-// Example: call OnNetworkResponse on the IOptionsResponseCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OptionsResponseCallbackProxy) OnNetworkResponse(
 	ctx context.Context,
 	code int32,

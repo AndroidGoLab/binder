@@ -40,9 +40,9 @@ func (p *UsbSerialReaderProxy) AsBinder() binder.IBinder {
 
 var _ IUsbSerialReader = (*UsbSerialReaderProxy)(nil)
 
-// GetSerial calls getSerial on the remote Binder endpoint.
+// GetSerial invokes getSerial on the Binder endpoint and processes its reply.
 //
-// Example: call GetSerial on the IUsbSerialReader service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UsbSerialReaderProxy) GetSerial(
 	ctx context.Context,
 	packageName string,

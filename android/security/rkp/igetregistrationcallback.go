@@ -46,9 +46,9 @@ func (p *GetRegistrationCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGetRegistrationCallback = (*GetRegistrationCallbackProxy)(nil)
 
-// OnSuccess calls onSuccess on the remote Binder endpoint.
+// OnSuccess invokes onSuccess on the Binder endpoint without a service reply.
 //
-// Example: call OnSuccess on the IGetRegistrationCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GetRegistrationCallbackProxy) OnSuccess(
 	ctx context.Context,
 	registration IRegistration,
@@ -114,9 +114,9 @@ func (p *GetRegistrationCallbackProxy) OnSuccess(
 	return _err
 }
 
-// OnCancel calls onCancel on the remote Binder endpoint.
+// OnCancel invokes onCancel on the Binder endpoint without a service reply.
 //
-// Example: call OnCancel on the IGetRegistrationCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GetRegistrationCallbackProxy) OnCancel(
 	ctx context.Context,
 ) (_err error) {
@@ -174,9 +174,9 @@ func (p *GetRegistrationCallbackProxy) OnCancel(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IGetRegistrationCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GetRegistrationCallbackProxy) OnError(
 	ctx context.Context,
 	error_ string,

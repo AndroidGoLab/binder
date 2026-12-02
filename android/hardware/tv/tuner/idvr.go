@@ -65,9 +65,9 @@ func (p *DvrProxy) AsBinder() binder.IBinder {
 
 var _ IDvr = (*DvrProxy)(nil)
 
-// GetQueueDesc calls getQueueDesc on the remote Binder endpoint.
+// GetQueueDesc invokes getQueueDesc on the Binder endpoint and processes its reply.
 //
-// Example: call GetQueueDesc on the IDvr service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DvrProxy) GetQueueDesc(
 	ctx context.Context,
 ) (_outQueue fmq.MQDescriptor, _err error) {
@@ -167,9 +167,9 @@ func (p *DvrProxy) GetQueueDesc(
 	return _outQueue, nil
 }
 
-// Configure calls configure on the remote Binder endpoint.
+// Configure invokes configure on the Binder endpoint and processes its reply.
 //
-// Example: call Configure on the IDvr service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DvrProxy) Configure(
 	ctx context.Context,
 	settings DvrSettings,
@@ -248,9 +248,9 @@ func (p *DvrProxy) Configure(
 	return nil
 }
 
-// AttachFilter calls attachFilter on the remote Binder endpoint.
+// AttachFilter invokes attachFilter on the Binder endpoint and processes its reply.
 //
-// Example: call AttachFilter on the IDvr service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DvrProxy) AttachFilter(
 	ctx context.Context,
 	filter IFilter,
@@ -335,9 +335,9 @@ func (p *DvrProxy) AttachFilter(
 	return nil
 }
 
-// DetachFilter calls detachFilter on the remote Binder endpoint.
+// DetachFilter invokes detachFilter on the Binder endpoint and processes its reply.
 //
-// Example: call DetachFilter on the IDvr service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DvrProxy) DetachFilter(
 	ctx context.Context,
 	filter IFilter,
@@ -422,9 +422,9 @@ func (p *DvrProxy) DetachFilter(
 	return nil
 }
 
-// Start calls start on the remote Binder endpoint.
+// Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: call Start on the IDvr service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DvrProxy) Start(
 	ctx context.Context,
 ) (_err error) {
@@ -493,9 +493,9 @@ func (p *DvrProxy) Start(
 	return nil
 }
 
-// Stop calls stop on the remote Binder endpoint.
+// Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: call Stop on the IDvr service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DvrProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -564,9 +564,9 @@ func (p *DvrProxy) Stop(
 	return nil
 }
 
-// Flush calls flush on the remote Binder endpoint.
+// Flush invokes flush on the Binder endpoint and processes its reply.
 //
-// Example: call Flush on the IDvr service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DvrProxy) Flush(
 	ctx context.Context,
 ) (_err error) {
@@ -635,9 +635,9 @@ func (p *DvrProxy) Flush(
 	return nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the IDvr service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DvrProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -706,9 +706,9 @@ func (p *DvrProxy) Close(
 	return nil
 }
 
-// SetStatusCheckIntervalHint calls setStatusCheckIntervalHint on the remote Binder endpoint.
+// SetStatusCheckIntervalHint invokes setStatusCheckIntervalHint on the Binder endpoint and processes its reply.
 //
-// Example: call SetStatusCheckIntervalHint on the IDvr service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DvrProxy) SetStatusCheckIntervalHint(
 	ctx context.Context,
 	milliseconds int64,

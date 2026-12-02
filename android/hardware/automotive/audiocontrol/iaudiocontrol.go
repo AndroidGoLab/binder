@@ -71,9 +71,9 @@ func (p *AudioControlProxy) AsBinder() binder.IBinder {
 
 var _ IAudioControl = (*AudioControlProxy)(nil)
 
-// OnAudioFocusChange calls onAudioFocusChange on the remote Binder endpoint.
+// OnAudioFocusChange invokes onAudioFocusChange on the Binder endpoint without a service reply.
 //
-// Example: call OnAudioFocusChange on the IAudioControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioControlProxy) OnAudioFocusChange(
 	ctx context.Context,
 	usage string,
@@ -143,9 +143,9 @@ func (p *AudioControlProxy) OnAudioFocusChange(
 	return _err
 }
 
-// OnDevicesToDuckChange calls onDevicesToDuckChange on the remote Binder endpoint.
+// OnDevicesToDuckChange invokes onDevicesToDuckChange on the Binder endpoint without a service reply.
 //
-// Example: call OnDevicesToDuckChange on the IAudioControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioControlProxy) OnDevicesToDuckChange(
 	ctx context.Context,
 	duckingInfos []DuckingInfo,
@@ -223,9 +223,9 @@ func (p *AudioControlProxy) OnDevicesToDuckChange(
 	return _err
 }
 
-// OnDevicesToMuteChange calls onDevicesToMuteChange on the remote Binder endpoint.
+// OnDevicesToMuteChange invokes onDevicesToMuteChange on the Binder endpoint without a service reply.
 //
-// Example: call OnDevicesToMuteChange on the IAudioControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioControlProxy) OnDevicesToMuteChange(
 	ctx context.Context,
 	mutingInfos []MutingInfo,
@@ -303,9 +303,9 @@ func (p *AudioControlProxy) OnDevicesToMuteChange(
 	return _err
 }
 
-// RegisterFocusListener calls registerFocusListener on the remote Binder endpoint.
+// RegisterFocusListener invokes registerFocusListener on the Binder endpoint without a service reply.
 //
-// Example: call RegisterFocusListener on the IAudioControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioControlProxy) RegisterFocusListener(
 	ctx context.Context,
 	listener IFocusListener,
@@ -371,9 +371,9 @@ func (p *AudioControlProxy) RegisterFocusListener(
 	return _err
 }
 
-// SetBalanceTowardRight calls setBalanceTowardRight on the remote Binder endpoint.
+// SetBalanceTowardRight invokes setBalanceTowardRight on the Binder endpoint without a service reply.
 //
-// Example: call SetBalanceTowardRight on the IAudioControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioControlProxy) SetBalanceTowardRight(
 	ctx context.Context,
 	value float32,
@@ -435,9 +435,9 @@ func (p *AudioControlProxy) SetBalanceTowardRight(
 	return _err
 }
 
-// SetFadeTowardFront calls setFadeTowardFront on the remote Binder endpoint.
+// SetFadeTowardFront invokes setFadeTowardFront on the Binder endpoint without a service reply.
 //
-// Example: call SetFadeTowardFront on the IAudioControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioControlProxy) SetFadeTowardFront(
 	ctx context.Context,
 	value float32,
@@ -499,9 +499,9 @@ func (p *AudioControlProxy) SetFadeTowardFront(
 	return _err
 }
 
-// OnAudioFocusChangeWithMetaData calls onAudioFocusChangeWithMetaData on the remote Binder endpoint.
+// OnAudioFocusChangeWithMetaData invokes onAudioFocusChangeWithMetaData on the Binder endpoint without a service reply.
 //
-// Example: call OnAudioFocusChangeWithMetaData on the IAudioControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioControlProxy) OnAudioFocusChangeWithMetaData(
 	ctx context.Context,
 	playbackMetaData common.PlaybackTrackMetadata,
@@ -577,9 +577,9 @@ func (p *AudioControlProxy) OnAudioFocusChangeWithMetaData(
 	return _err
 }
 
-// SetAudioDeviceGainsChanged calls setAudioDeviceGainsChanged on the remote Binder endpoint.
+// SetAudioDeviceGainsChanged invokes setAudioDeviceGainsChanged on the Binder endpoint without a service reply.
 //
-// Example: call SetAudioDeviceGainsChanged on the IAudioControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioControlProxy) SetAudioDeviceGainsChanged(
 	ctx context.Context,
 	reasons []Reasons,
@@ -671,9 +671,9 @@ func (p *AudioControlProxy) SetAudioDeviceGainsChanged(
 	return _err
 }
 
-// RegisterGainCallback calls registerGainCallback on the remote Binder endpoint.
+// RegisterGainCallback invokes registerGainCallback on the Binder endpoint without a service reply.
 //
-// Example: call RegisterGainCallback on the IAudioControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AudioControlProxy) RegisterGainCallback(
 	ctx context.Context,
 	callback IAudioGainCallback,
@@ -739,9 +739,9 @@ func (p *AudioControlProxy) RegisterGainCallback(
 	return _err
 }
 
-// SetModuleChangeCallback calls setModuleChangeCallback on the remote Binder endpoint.
+// SetModuleChangeCallback invokes setModuleChangeCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetModuleChangeCallback on the IAudioControl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioControlProxy) SetModuleChangeCallback(
 	ctx context.Context,
 	callback IModuleChangeCallback,
@@ -826,9 +826,9 @@ func (p *AudioControlProxy) SetModuleChangeCallback(
 	return nil
 }
 
-// ClearModuleChangeCallback calls clearModuleChangeCallback on the remote Binder endpoint.
+// ClearModuleChangeCallback invokes clearModuleChangeCallback on the Binder endpoint and processes its reply.
 //
-// Example: call ClearModuleChangeCallback on the IAudioControl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AudioControlProxy) ClearModuleChangeCallback(
 	ctx context.Context,
 ) (_err error) {

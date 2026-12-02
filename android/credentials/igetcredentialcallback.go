@@ -47,9 +47,9 @@ func (p *GetCredentialCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGetCredentialCallback = (*GetCredentialCallbackProxy)(nil)
 
-// OnPendingIntent calls onPendingIntent on the remote Binder endpoint.
+// OnPendingIntent invokes onPendingIntent on the Binder endpoint without a service reply.
 //
-// Example: call OnPendingIntent on the IGetCredentialCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GetCredentialCallbackProxy) OnPendingIntent(
 	ctx context.Context,
 	pendingIntent types.PendingIntent,
@@ -117,9 +117,9 @@ func (p *GetCredentialCallbackProxy) OnPendingIntent(
 	return _err
 }
 
-// OnResponse calls onResponse on the remote Binder endpoint.
+// OnResponse invokes onResponse on the Binder endpoint without a service reply.
 //
-// Example: call OnResponse on the IGetCredentialCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GetCredentialCallbackProxy) OnResponse(
 	ctx context.Context,
 	response GetCredentialResponse,
@@ -187,9 +187,9 @@ func (p *GetCredentialCallbackProxy) OnResponse(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IGetCredentialCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GetCredentialCallbackProxy) OnError(
 	ctx context.Context,
 	errorType string,

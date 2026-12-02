@@ -63,9 +63,9 @@ func (p *InlineSuggestionsRequestCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IInlineSuggestionsRequestCallback = (*InlineSuggestionsRequestCallbackProxy)(nil)
 
-// OnInlineSuggestionsUnsupported calls onInlineSuggestionsUnsupported on the remote Binder endpoint.
+// OnInlineSuggestionsUnsupported invokes onInlineSuggestionsUnsupported on the Binder endpoint without a service reply.
 //
-// Example: call OnInlineSuggestionsUnsupported on the IInlineSuggestionsRequestCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsUnsupported(
 	ctx context.Context,
 ) (_err error) {
@@ -123,9 +123,9 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsUnsupported(
 	return _err
 }
 
-// OnInlineSuggestionsRequest calls onInlineSuggestionsRequest on the remote Binder endpoint.
+// OnInlineSuggestionsRequest invokes onInlineSuggestionsRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnInlineSuggestionsRequest on the IInlineSuggestionsRequestCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsRequest(
 	ctx context.Context,
 	request viewInputmethod.InlineSuggestionsRequest,
@@ -201,9 +201,9 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsRequest(
 	return _err
 }
 
-// OnInputMethodStartInput calls onInputMethodStartInput on the remote Binder endpoint.
+// OnInputMethodStartInput invokes onInputMethodStartInput on the Binder endpoint without a service reply.
 //
-// Example: call OnInputMethodStartInput on the IInlineSuggestionsRequestCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodStartInput(
 	ctx context.Context,
 	imeFieldId autofill.AutofillId,
@@ -271,9 +271,9 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodStartInput(
 	return _err
 }
 
-// OnInputMethodShowInputRequested calls onInputMethodShowInputRequested on the remote Binder endpoint.
+// OnInputMethodShowInputRequested invokes onInputMethodShowInputRequested on the Binder endpoint without a service reply.
 //
-// Example: call OnInputMethodShowInputRequested on the IInlineSuggestionsRequestCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodShowInputRequested(
 	ctx context.Context,
 	requestResult bool,
@@ -335,9 +335,9 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodShowInputRequested(
 	return _err
 }
 
-// OnInputMethodStartInputView calls onInputMethodStartInputView on the remote Binder endpoint.
+// OnInputMethodStartInputView invokes onInputMethodStartInputView on the Binder endpoint without a service reply.
 //
-// Example: call OnInputMethodStartInputView on the IInlineSuggestionsRequestCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodStartInputView(
 	ctx context.Context,
 ) (_err error) {
@@ -395,9 +395,9 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodStartInputView(
 	return _err
 }
 
-// OnInputMethodFinishInputView calls onInputMethodFinishInputView on the remote Binder endpoint.
+// OnInputMethodFinishInputView invokes onInputMethodFinishInputView on the Binder endpoint without a service reply.
 //
-// Example: call OnInputMethodFinishInputView on the IInlineSuggestionsRequestCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodFinishInputView(
 	ctx context.Context,
 ) (_err error) {
@@ -455,9 +455,9 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodFinishInputView(
 	return _err
 }
 
-// OnInputMethodFinishInput calls onInputMethodFinishInput on the remote Binder endpoint.
+// OnInputMethodFinishInput invokes onInputMethodFinishInput on the Binder endpoint without a service reply.
 //
-// Example: call OnInputMethodFinishInput on the IInlineSuggestionsRequestCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodFinishInput(
 	ctx context.Context,
 ) (_err error) {
@@ -515,9 +515,9 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodFinishInput(
 	return _err
 }
 
-// OnInlineSuggestionsSessionInvalidated calls onInlineSuggestionsSessionInvalidated on the remote Binder endpoint.
+// OnInlineSuggestionsSessionInvalidated invokes onInlineSuggestionsSessionInvalidated on the Binder endpoint without a service reply.
 //
-// Example: call OnInlineSuggestionsSessionInvalidated on the IInlineSuggestionsRequestCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsSessionInvalidated(
 	ctx context.Context,
 ) (_err error) {

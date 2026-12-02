@@ -40,9 +40,9 @@ func (p *DeviceIdleControllerAdapterProxy) AsBinder() binder.IBinder {
 
 var _ IDeviceIdleControllerAdapter = (*DeviceIdleControllerAdapterProxy)(nil)
 
-// ExemptAppTemporarilyForEvent calls exemptAppTemporarilyForEvent on the remote Binder endpoint.
+// ExemptAppTemporarilyForEvent invokes exemptAppTemporarilyForEvent on the Binder endpoint and processes its reply.
 //
-// Example: call ExemptAppTemporarilyForEvent on the IDeviceIdleControllerAdapter service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DeviceIdleControllerAdapterProxy) ExemptAppTemporarilyForEvent(
 	ctx context.Context,
 	packageName string,

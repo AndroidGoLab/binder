@@ -55,9 +55,9 @@ func (p *WifiProxy) AsBinder() binder.IBinder {
 
 var _ IWifi = (*WifiProxy)(nil)
 
-// GetChip calls getChip on the remote Binder endpoint.
+// GetChip invokes getChip on the Binder endpoint and processes its reply.
 //
-// Example: call GetChip on the IWifi service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiProxy) GetChip(
 	ctx context.Context,
 	chipId int32,
@@ -146,9 +146,9 @@ func (p *WifiProxy) GetChip(
 	return _result, nil
 }
 
-// GetChipIds calls getChipIds on the remote Binder endpoint.
+// GetChipIds invokes getChipIds on the Binder endpoint and processes its reply.
 //
-// Example: call GetChipIds on the IWifi service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiProxy) GetChipIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -235,9 +235,9 @@ func (p *WifiProxy) GetChipIds(
 	return _result, nil
 }
 
-// IsStarted calls isStarted on the remote Binder endpoint.
+// IsStarted invokes isStarted on the Binder endpoint and processes its reply.
 //
-// Example: call IsStarted on the IWifi service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiProxy) IsStarted(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -311,9 +311,9 @@ func (p *WifiProxy) IsStarted(
 	return _result, nil
 }
 
-// RegisterEventCallback calls registerEventCallback on the remote Binder endpoint.
+// RegisterEventCallback invokes registerEventCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterEventCallback on the IWifi service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiProxy) RegisterEventCallback(
 	ctx context.Context,
 	callback IWifiEventCallback,
@@ -398,9 +398,9 @@ func (p *WifiProxy) RegisterEventCallback(
 	return nil
 }
 
-// Start calls start on the remote Binder endpoint.
+// Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: call Start on the IWifi service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiProxy) Start(
 	ctx context.Context,
 ) (_err error) {
@@ -469,9 +469,9 @@ func (p *WifiProxy) Start(
 	return nil
 }
 
-// Stop calls stop on the remote Binder endpoint.
+// Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: call Stop on the IWifi service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiProxy) Stop(
 	ctx context.Context,
 ) (_err error) {

@@ -44,9 +44,9 @@ func (p *CrossUserContentServiceProxy) AsBinder() binder.IBinder {
 
 var _ ICrossUserContentService = (*CrossUserContentServiceProxy)(nil)
 
-// UpdateContent calls updateContent on the remote Binder endpoint.
+// UpdateContent invokes updateContent on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateContent on the ICrossUserContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CrossUserContentServiceProxy) UpdateContent(
 	ctx context.Context,
 	uri net.Uri,
@@ -141,9 +141,9 @@ func (p *CrossUserContentServiceProxy) UpdateContent(
 	return nil
 }
 
-// NotifyForUriAsUser calls notifyForUriAsUser on the remote Binder endpoint.
+// NotifyForUriAsUser invokes notifyForUriAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyForUriAsUser on the ICrossUserContentService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CrossUserContentServiceProxy) NotifyForUriAsUser(
 	ctx context.Context,
 	uri net.Uri,

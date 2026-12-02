@@ -40,9 +40,9 @@ func (p *CloseHandleProxy) AsBinder() binder.IBinder {
 
 var _ ICloseHandle = (*CloseHandleProxy)(nil)
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the ICloseHandle service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CloseHandleProxy) Close(
 	ctx context.Context,
 ) (_err error) {

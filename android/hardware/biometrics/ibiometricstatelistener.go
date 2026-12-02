@@ -46,9 +46,9 @@ func (p *BiometricStateListenerProxy) AsBinder() binder.IBinder {
 
 var _ IBiometricStateListener = (*BiometricStateListenerProxy)(nil)
 
-// OnStateChanged calls onStateChanged on the remote Binder endpoint.
+// OnStateChanged invokes onStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStateChanged on the IBiometricStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricStateListenerProxy) OnStateChanged(
 	ctx context.Context,
 	newState int32,
@@ -110,9 +110,9 @@ func (p *BiometricStateListenerProxy) OnStateChanged(
 	return _err
 }
 
-// OnBiometricAction calls onBiometricAction on the remote Binder endpoint.
+// OnBiometricAction invokes onBiometricAction on the Binder endpoint without a service reply.
 //
-// Example: call OnBiometricAction on the IBiometricStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricStateListenerProxy) OnBiometricAction(
 	ctx context.Context,
 	action int32,
@@ -174,9 +174,9 @@ func (p *BiometricStateListenerProxy) OnBiometricAction(
 	return _err
 }
 
-// OnEnrollmentsChanged calls onEnrollmentsChanged on the remote Binder endpoint.
+// OnEnrollmentsChanged invokes onEnrollmentsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnEnrollmentsChanged on the IBiometricStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricStateListenerProxy) OnEnrollmentsChanged(
 	ctx context.Context,
 	sensorId int32,

@@ -87,9 +87,9 @@ func (p *ImageServiceProxy) AsBinder() binder.IBinder {
 
 var _ IImageService = (*ImageServiceProxy)(nil)
 
-// CreateBackingImage calls createBackingImage on the remote Binder endpoint.
+// CreateBackingImage invokes createBackingImage on the Binder endpoint and processes its reply.
 //
-// Example: call CreateBackingImage on the IImageService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImageServiceProxy) CreateBackingImage(
 	ctx context.Context,
 	name string,
@@ -186,9 +186,9 @@ func (p *ImageServiceProxy) CreateBackingImage(
 	return nil
 }
 
-// DeleteBackingImage calls deleteBackingImage on the remote Binder endpoint.
+// DeleteBackingImage invokes deleteBackingImage on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteBackingImage on the IImageService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImageServiceProxy) DeleteBackingImage(
 	ctx context.Context,
 	name string,
@@ -261,9 +261,9 @@ func (p *ImageServiceProxy) DeleteBackingImage(
 	return nil
 }
 
-// MapImageDevice calls mapImageDevice on the remote Binder endpoint.
+// MapImageDevice invokes mapImageDevice on the Binder endpoint and processes its reply.
 //
-// Example: call MapImageDevice on the IImageService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageServiceProxy) MapImageDevice(
 	ctx context.Context,
 	name string,
@@ -371,9 +371,9 @@ func (p *ImageServiceProxy) MapImageDevice(
 	return _outMapping, nil
 }
 
-// UnmapImageDevice calls unmapImageDevice on the remote Binder endpoint.
+// UnmapImageDevice invokes unmapImageDevice on the Binder endpoint and processes its reply.
 //
-// Example: call UnmapImageDevice on the IImageService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImageServiceProxy) UnmapImageDevice(
 	ctx context.Context,
 	name string,
@@ -446,9 +446,9 @@ func (p *ImageServiceProxy) UnmapImageDevice(
 	return nil
 }
 
-// BackingImageExists calls backingImageExists on the remote Binder endpoint.
+// BackingImageExists invokes backingImageExists on the Binder endpoint and processes its reply.
 //
-// Example: call BackingImageExists on the IImageService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageServiceProxy) BackingImageExists(
 	ctx context.Context,
 	name string,
@@ -526,9 +526,9 @@ func (p *ImageServiceProxy) BackingImageExists(
 	return _result, nil
 }
 
-// IsImageMapped calls isImageMapped on the remote Binder endpoint.
+// IsImageMapped invokes isImageMapped on the Binder endpoint and processes its reply.
 //
-// Example: call IsImageMapped on the IImageService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageServiceProxy) IsImageMapped(
 	ctx context.Context,
 	name string,
@@ -606,9 +606,9 @@ func (p *ImageServiceProxy) IsImageMapped(
 	return _result, nil
 }
 
-// GetAvbPublicKey calls getAvbPublicKey on the remote Binder endpoint.
+// GetAvbPublicKey invokes getAvbPublicKey on the Binder endpoint and processes its reply.
 //
-// Example: call GetAvbPublicKey on the IImageService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageServiceProxy) GetAvbPublicKey(
 	ctx context.Context,
 	name string,
@@ -717,9 +717,9 @@ func (p *ImageServiceProxy) GetAvbPublicKey(
 	return _result, _outDst, nil
 }
 
-// GetAllBackingImages calls getAllBackingImages on the remote Binder endpoint.
+// GetAllBackingImages invokes getAllBackingImages on the Binder endpoint and processes its reply.
 //
-// Example: call GetAllBackingImages on the IImageService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageServiceProxy) GetAllBackingImages(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -806,9 +806,9 @@ func (p *ImageServiceProxy) GetAllBackingImages(
 	return _result, nil
 }
 
-// ZeroFillNewImage calls zeroFillNewImage on the remote Binder endpoint.
+// ZeroFillNewImage invokes zeroFillNewImage on the Binder endpoint and processes its reply.
 //
-// Example: call ZeroFillNewImage on the IImageService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImageServiceProxy) ZeroFillNewImage(
 	ctx context.Context,
 	name string,
@@ -885,9 +885,9 @@ func (p *ImageServiceProxy) ZeroFillNewImage(
 	return nil
 }
 
-// RemoveAllImages calls removeAllImages on the remote Binder endpoint.
+// RemoveAllImages invokes removeAllImages on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveAllImages on the IImageService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImageServiceProxy) RemoveAllImages(
 	ctx context.Context,
 ) (_err error) {
@@ -956,9 +956,9 @@ func (p *ImageServiceProxy) RemoveAllImages(
 	return nil
 }
 
-// DisableImage calls disableImage on the remote Binder endpoint.
+// DisableImage invokes disableImage on the Binder endpoint and processes its reply.
 //
-// Example: call DisableImage on the IImageService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImageServiceProxy) DisableImage(
 	ctx context.Context,
 	name string,
@@ -1031,9 +1031,9 @@ func (p *ImageServiceProxy) DisableImage(
 	return nil
 }
 
-// RemoveDisabledImages calls removeDisabledImages on the remote Binder endpoint.
+// RemoveDisabledImages invokes removeDisabledImages on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveDisabledImages on the IImageService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ImageServiceProxy) RemoveDisabledImages(
 	ctx context.Context,
 ) (_err error) {
@@ -1102,9 +1102,9 @@ func (p *ImageServiceProxy) RemoveDisabledImages(
 	return nil
 }
 
-// IsImageDisabled calls isImageDisabled on the remote Binder endpoint.
+// IsImageDisabled invokes isImageDisabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsImageDisabled on the IImageService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageServiceProxy) IsImageDisabled(
 	ctx context.Context,
 	name string,
@@ -1182,9 +1182,9 @@ func (p *ImageServiceProxy) IsImageDisabled(
 	return _result, nil
 }
 
-// GetMappedImageDevice calls getMappedImageDevice on the remote Binder endpoint.
+// GetMappedImageDevice invokes getMappedImageDevice on the Binder endpoint and processes its reply.
 //
-// Example: call GetMappedImageDevice on the IImageService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImageServiceProxy) GetMappedImageDevice(
 	ctx context.Context,
 	name string,

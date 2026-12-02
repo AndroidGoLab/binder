@@ -40,9 +40,9 @@ func (p *AGnssCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAGnssCallback = (*AGnssCallbackProxy)(nil)
 
-// AgnssStatusCb calls agnssStatusCb on the remote Binder endpoint.
+// AgnssStatusCb invokes agnssStatusCb on the Binder endpoint and processes its reply.
 //
-// Example: call AgnssStatusCb on the IAGnssCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AGnssCallbackProxy) AgnssStatusCb(
 	ctx context.Context,
 	type_ IAGnssCallbackAGnssType,

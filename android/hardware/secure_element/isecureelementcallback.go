@@ -40,9 +40,9 @@ func (p *SecureElementCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISecureElementCallback = (*SecureElementCallbackProxy)(nil)
 
-// OnStateChange calls onStateChange on the remote Binder endpoint.
+// OnStateChange invokes onStateChange on the Binder endpoint and processes its reply.
 //
-// Example: call OnStateChange on the ISecureElementCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SecureElementCallbackProxy) OnStateChange(
 	ctx context.Context,
 	connected bool,

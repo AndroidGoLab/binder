@@ -40,9 +40,9 @@ func (p *TextServicesSessionListenerProxy) AsBinder() binder.IBinder {
 
 var _ ITextServicesSessionListener = (*TextServicesSessionListenerProxy)(nil)
 
-// OnServiceConnected calls onServiceConnected on the remote Binder endpoint.
+// OnServiceConnected invokes onServiceConnected on the Binder endpoint without a service reply.
 //
-// Example: call OnServiceConnected on the ITextServicesSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextServicesSessionListenerProxy) OnServiceConnected(
 	ctx context.Context,
 	spellCheckerSession ISpellCheckerSession,

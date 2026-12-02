@@ -44,9 +44,9 @@ func (p *ImsTrafficSessionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IImsTrafficSessionCallback = (*ImsTrafficSessionCallbackProxy)(nil)
 
-// OnReady calls onReady on the remote Binder endpoint.
+// OnReady invokes onReady on the Binder endpoint without a service reply.
 //
-// Example: call OnReady on the IImsTrafficSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsTrafficSessionCallbackProxy) OnReady(
 	ctx context.Context,
 ) (_err error) {
@@ -104,9 +104,9 @@ func (p *ImsTrafficSessionCallbackProxy) OnReady(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IImsTrafficSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsTrafficSessionCallbackProxy) OnError(
 	ctx context.Context,
 	info feature.ConnectionFailureInfo,

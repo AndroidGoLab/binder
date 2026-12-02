@@ -43,9 +43,9 @@ func (p *BinderWorkSourceNestedServiceProxy) AsBinder() binder.IBinder {
 
 var _ IBinderWorkSourceNestedService = (*BinderWorkSourceNestedServiceProxy)(nil)
 
-// NestedCallWithWorkSourceToSet calls nestedCallWithWorkSourceToSet on the remote Binder endpoint.
+// NestedCallWithWorkSourceToSet invokes nestedCallWithWorkSourceToSet on the Binder endpoint and processes its reply.
 //
-// Example: call NestedCallWithWorkSourceToSet on the IBinderWorkSourceNestedService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BinderWorkSourceNestedServiceProxy) NestedCallWithWorkSourceToSet(
 	ctx context.Context,
 	uidToBlame int32,
@@ -136,9 +136,9 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCallWithWorkSourceToSet(
 	return _result, nil
 }
 
-// NestedCall calls nestedCall on the remote Binder endpoint.
+// NestedCall invokes nestedCall on the Binder endpoint and processes its reply.
 //
-// Example: call NestedCall on the IBinderWorkSourceNestedService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BinderWorkSourceNestedServiceProxy) NestedCall(
 	ctx context.Context,
 ) (_result []int32, _err error) {

@@ -40,9 +40,9 @@ func (p *KeyChainAliasCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IKeyChainAliasCallback = (*KeyChainAliasCallbackProxy)(nil)
 
-// Alias calls alias on the remote Binder endpoint.
+// Alias invokes alias on the Binder endpoint without a service reply.
 //
-// Example: call Alias on the IKeyChainAliasCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyChainAliasCallbackProxy) Alias(
 	ctx context.Context,
 	alias string,

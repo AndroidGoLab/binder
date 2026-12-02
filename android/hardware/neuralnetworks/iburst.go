@@ -46,9 +46,9 @@ func (p *BurstProxy) AsBinder() binder.IBinder {
 
 var _ IBurst = (*BurstProxy)(nil)
 
-// ExecuteSynchronously calls executeSynchronously on the remote Binder endpoint.
+// ExecuteSynchronously invokes executeSynchronously on the Binder endpoint and processes its reply.
 //
-// Example: call ExecuteSynchronously on the IBurst service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BurstProxy) ExecuteSynchronously(
 	ctx context.Context,
 	request Request,
@@ -163,9 +163,9 @@ func (p *BurstProxy) ExecuteSynchronously(
 	return _result, nil
 }
 
-// ReleaseMemoryResource calls releaseMemoryResource on the remote Binder endpoint.
+// ReleaseMemoryResource invokes releaseMemoryResource on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseMemoryResource on the IBurst service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BurstProxy) ReleaseMemoryResource(
 	ctx context.Context,
 	memoryIdentifierToken int64,
@@ -238,9 +238,9 @@ func (p *BurstProxy) ReleaseMemoryResource(
 	return nil
 }
 
-// ExecuteSynchronouslyWithConfig calls executeSynchronouslyWithConfig on the remote Binder endpoint.
+// ExecuteSynchronouslyWithConfig invokes executeSynchronouslyWithConfig on the Binder endpoint and processes its reply.
 //
-// Example: call ExecuteSynchronouslyWithConfig on the IBurst service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 	ctx context.Context,
 	request Request,

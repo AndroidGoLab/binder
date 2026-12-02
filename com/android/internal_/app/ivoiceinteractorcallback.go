@@ -60,9 +60,9 @@ func (p *VoiceInteractorCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IVoiceInteractorCallback = (*VoiceInteractorCallbackProxy)(nil)
 
-// DeliverConfirmationResult calls deliverConfirmationResult on the remote Binder endpoint.
+// DeliverConfirmationResult invokes deliverConfirmationResult on the Binder endpoint without a service reply.
 //
-// Example: call DeliverConfirmationResult on the IVoiceInteractorCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractorCallbackProxy) DeliverConfirmationResult(
 	ctx context.Context,
 	request IVoiceInteractorRequest,
@@ -142,9 +142,9 @@ func (p *VoiceInteractorCallbackProxy) DeliverConfirmationResult(
 	return _err
 }
 
-// DeliverPickOptionResult calls deliverPickOptionResult on the remote Binder endpoint.
+// DeliverPickOptionResult invokes deliverPickOptionResult on the Binder endpoint without a service reply.
 //
-// Example: call DeliverPickOptionResult on the IVoiceInteractorCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractorCallbackProxy) DeliverPickOptionResult(
 	ctx context.Context,
 	request IVoiceInteractorRequest,
@@ -248,9 +248,9 @@ func (p *VoiceInteractorCallbackProxy) DeliverPickOptionResult(
 	return _err
 }
 
-// DeliverCompleteVoiceResult calls deliverCompleteVoiceResult on the remote Binder endpoint.
+// DeliverCompleteVoiceResult invokes deliverCompleteVoiceResult on the Binder endpoint without a service reply.
 //
-// Example: call DeliverCompleteVoiceResult on the IVoiceInteractorCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractorCallbackProxy) DeliverCompleteVoiceResult(
 	ctx context.Context,
 	request IVoiceInteractorRequest,
@@ -326,9 +326,9 @@ func (p *VoiceInteractorCallbackProxy) DeliverCompleteVoiceResult(
 	return _err
 }
 
-// DeliverAbortVoiceResult calls deliverAbortVoiceResult on the remote Binder endpoint.
+// DeliverAbortVoiceResult invokes deliverAbortVoiceResult on the Binder endpoint without a service reply.
 //
-// Example: call DeliverAbortVoiceResult on the IVoiceInteractorCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractorCallbackProxy) DeliverAbortVoiceResult(
 	ctx context.Context,
 	request IVoiceInteractorRequest,
@@ -404,9 +404,9 @@ func (p *VoiceInteractorCallbackProxy) DeliverAbortVoiceResult(
 	return _err
 }
 
-// DeliverCommandResult calls deliverCommandResult on the remote Binder endpoint.
+// DeliverCommandResult invokes deliverCommandResult on the Binder endpoint without a service reply.
 //
-// Example: call DeliverCommandResult on the IVoiceInteractorCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractorCallbackProxy) DeliverCommandResult(
 	ctx context.Context,
 	request IVoiceInteractorRequest,
@@ -486,9 +486,9 @@ func (p *VoiceInteractorCallbackProxy) DeliverCommandResult(
 	return _err
 }
 
-// DeliverCancel calls deliverCancel on the remote Binder endpoint.
+// DeliverCancel invokes deliverCancel on the Binder endpoint without a service reply.
 //
-// Example: call DeliverCancel on the IVoiceInteractorCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractorCallbackProxy) DeliverCancel(
 	ctx context.Context,
 	request IVoiceInteractorRequest,
@@ -554,9 +554,9 @@ func (p *VoiceInteractorCallbackProxy) DeliverCancel(
 	return _err
 }
 
-// Destroy calls destroy on the remote Binder endpoint.
+// Destroy invokes destroy on the Binder endpoint without a service reply.
 //
-// Example: call Destroy on the IVoiceInteractorCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VoiceInteractorCallbackProxy) Destroy(
 	ctx context.Context,
 ) (_err error) {

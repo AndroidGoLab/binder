@@ -43,9 +43,9 @@ func (p *CameraServiceListenerProxy) AsBinder() binder.IBinder {
 
 var _ ICameraServiceListener = (*CameraServiceListenerProxy)(nil)
 
-// OnPhysicalCameraStatusChanged calls onPhysicalCameraStatusChanged on the remote Binder endpoint.
+// OnPhysicalCameraStatusChanged invokes onPhysicalCameraStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnPhysicalCameraStatusChanged on the ICameraServiceListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CameraServiceListenerProxy) OnPhysicalCameraStatusChanged(
 	ctx context.Context,
 	status CameraDeviceStatus,
@@ -115,9 +115,9 @@ func (p *CameraServiceListenerProxy) OnPhysicalCameraStatusChanged(
 	return _err
 }
 
-// OnStatusChanged calls onStatusChanged on the remote Binder endpoint.
+// OnStatusChanged invokes onStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStatusChanged on the ICameraServiceListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CameraServiceListenerProxy) OnStatusChanged(
 	ctx context.Context,
 	status CameraDeviceStatus,

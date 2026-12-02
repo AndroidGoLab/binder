@@ -43,9 +43,9 @@ func (p *LnbCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ILnbCallback = (*LnbCallbackProxy)(nil)
 
-// OnDiseqcMessage calls onDiseqcMessage on the remote Binder endpoint.
+// OnDiseqcMessage invokes onDiseqcMessage on the Binder endpoint without a service reply.
 //
-// Example: call OnDiseqcMessage on the ILnbCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LnbCallbackProxy) OnDiseqcMessage(
 	ctx context.Context,
 	diseqcMessage []byte,
@@ -115,9 +115,9 @@ func (p *LnbCallbackProxy) OnDiseqcMessage(
 	return _err
 }
 
-// OnEvent calls onEvent on the remote Binder endpoint.
+// OnEvent invokes onEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnEvent on the ILnbCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LnbCallbackProxy) OnEvent(
 	ctx context.Context,
 	lnbEventType LnbEventType,

@@ -46,9 +46,9 @@ func (p *KeyguardDismissCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IKeyguardDismissCallback = (*KeyguardDismissCallbackProxy)(nil)
 
-// OnDismissError calls onDismissError on the remote Binder endpoint.
+// OnDismissError invokes onDismissError on the Binder endpoint without a service reply.
 //
-// Example: call OnDismissError on the IKeyguardDismissCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardDismissCallbackProxy) OnDismissError(
 	ctx context.Context,
 ) (_err error) {
@@ -106,9 +106,9 @@ func (p *KeyguardDismissCallbackProxy) OnDismissError(
 	return _err
 }
 
-// OnDismissSucceeded calls onDismissSucceeded on the remote Binder endpoint.
+// OnDismissSucceeded invokes onDismissSucceeded on the Binder endpoint without a service reply.
 //
-// Example: call OnDismissSucceeded on the IKeyguardDismissCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardDismissCallbackProxy) OnDismissSucceeded(
 	ctx context.Context,
 ) (_err error) {
@@ -166,9 +166,9 @@ func (p *KeyguardDismissCallbackProxy) OnDismissSucceeded(
 	return _err
 }
 
-// OnDismissCancelled calls onDismissCancelled on the remote Binder endpoint.
+// OnDismissCancelled invokes onDismissCancelled on the Binder endpoint without a service reply.
 //
-// Example: call OnDismissCancelled on the IKeyguardDismissCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *KeyguardDismissCallbackProxy) OnDismissCancelled(
 	ctx context.Context,
 ) (_err error) {

@@ -66,9 +66,9 @@ func (p *CallDiagnosticServiceProxy) AsBinder() binder.IBinder {
 
 var _ ICallDiagnosticService = (*CallDiagnosticServiceProxy)(nil)
 
-// SetAdapter calls setAdapter on the remote Binder endpoint.
+// SetAdapter invokes setAdapter on the Binder endpoint without a service reply.
 //
-// Example: call SetAdapter on the ICallDiagnosticService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallDiagnosticServiceProxy) SetAdapter(
 	ctx context.Context,
 	adapter ICallDiagnosticServiceAdapter,
@@ -134,9 +134,9 @@ func (p *CallDiagnosticServiceProxy) SetAdapter(
 	return _err
 }
 
-// InitializeDiagnosticCall calls initializeDiagnosticCall on the remote Binder endpoint.
+// InitializeDiagnosticCall invokes initializeDiagnosticCall on the Binder endpoint without a service reply.
 //
-// Example: call InitializeDiagnosticCall on the ICallDiagnosticService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallDiagnosticServiceProxy) InitializeDiagnosticCall(
 	ctx context.Context,
 	call androidTelecom.ParcelableCall,
@@ -204,9 +204,9 @@ func (p *CallDiagnosticServiceProxy) InitializeDiagnosticCall(
 	return _err
 }
 
-// UpdateCall calls updateCall on the remote Binder endpoint.
+// UpdateCall invokes updateCall on the Binder endpoint without a service reply.
 //
-// Example: call UpdateCall on the ICallDiagnosticService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallDiagnosticServiceProxy) UpdateCall(
 	ctx context.Context,
 	call androidTelecom.ParcelableCall,
@@ -274,9 +274,9 @@ func (p *CallDiagnosticServiceProxy) UpdateCall(
 	return _err
 }
 
-// UpdateCallAudioState calls updateCallAudioState on the remote Binder endpoint.
+// UpdateCallAudioState invokes updateCallAudioState on the Binder endpoint without a service reply.
 //
-// Example: call UpdateCallAudioState on the ICallDiagnosticService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallDiagnosticServiceProxy) UpdateCallAudioState(
 	ctx context.Context,
 	callAudioState androidTelecom.CallAudioState,
@@ -344,9 +344,9 @@ func (p *CallDiagnosticServiceProxy) UpdateCallAudioState(
 	return _err
 }
 
-// RemoveDiagnosticCall calls removeDiagnosticCall on the remote Binder endpoint.
+// RemoveDiagnosticCall invokes removeDiagnosticCall on the Binder endpoint without a service reply.
 //
-// Example: call RemoveDiagnosticCall on the ICallDiagnosticService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallDiagnosticServiceProxy) RemoveDiagnosticCall(
 	ctx context.Context,
 	callId string,
@@ -408,9 +408,9 @@ func (p *CallDiagnosticServiceProxy) RemoveDiagnosticCall(
 	return _err
 }
 
-// ReceiveDeviceToDeviceMessage calls receiveDeviceToDeviceMessage on the remote Binder endpoint.
+// ReceiveDeviceToDeviceMessage invokes receiveDeviceToDeviceMessage on the Binder endpoint without a service reply.
 //
-// Example: call ReceiveDeviceToDeviceMessage on the ICallDiagnosticService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallDiagnosticServiceProxy) ReceiveDeviceToDeviceMessage(
 	ctx context.Context,
 	callId string,
@@ -480,9 +480,9 @@ func (p *CallDiagnosticServiceProxy) ReceiveDeviceToDeviceMessage(
 	return _err
 }
 
-// CallQualityChanged calls callQualityChanged on the remote Binder endpoint.
+// CallQualityChanged invokes callQualityChanged on the Binder endpoint without a service reply.
 //
-// Example: call CallQualityChanged on the ICallDiagnosticService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallDiagnosticServiceProxy) CallQualityChanged(
 	ctx context.Context,
 	callId string,
@@ -554,9 +554,9 @@ func (p *CallDiagnosticServiceProxy) CallQualityChanged(
 	return _err
 }
 
-// ReceiveBluetoothCallQualityReport calls receiveBluetoothCallQualityReport on the remote Binder endpoint.
+// ReceiveBluetoothCallQualityReport invokes receiveBluetoothCallQualityReport on the Binder endpoint without a service reply.
 //
-// Example: call ReceiveBluetoothCallQualityReport on the ICallDiagnosticService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallDiagnosticServiceProxy) ReceiveBluetoothCallQualityReport(
 	ctx context.Context,
 	qualityReport androidTelecom.BluetoothCallQualityReport,
@@ -624,9 +624,9 @@ func (p *CallDiagnosticServiceProxy) ReceiveBluetoothCallQualityReport(
 	return _err
 }
 
-// NotifyCallDisconnected calls notifyCallDisconnected on the remote Binder endpoint.
+// NotifyCallDisconnected invokes notifyCallDisconnected on the Binder endpoint without a service reply.
 //
-// Example: call NotifyCallDisconnected on the ICallDiagnosticService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallDiagnosticServiceProxy) NotifyCallDisconnected(
 	ctx context.Context,
 	callId string,

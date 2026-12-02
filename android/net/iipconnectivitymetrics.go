@@ -52,9 +52,9 @@ func (p *IpConnectivityMetricsProxy) AsBinder() binder.IBinder {
 
 var _ IIpConnectivityMetrics = (*IpConnectivityMetricsProxy)(nil)
 
-// LogEvent calls logEvent on the remote Binder endpoint.
+// LogEvent invokes logEvent on the Binder endpoint and processes its reply.
 //
-// Example: call LogEvent on the IIpConnectivityMetrics service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IpConnectivityMetricsProxy) LogEvent(
 	ctx context.Context,
 	event ConnectivityMetricsEvent,
@@ -138,9 +138,9 @@ func (p *IpConnectivityMetricsProxy) LogEvent(
 	return _result, nil
 }
 
-// LogDefaultNetworkValidity calls logDefaultNetworkValidity on the remote Binder endpoint.
+// LogDefaultNetworkValidity invokes logDefaultNetworkValidity on the Binder endpoint and processes its reply.
 //
-// Example: call LogDefaultNetworkValidity on the IIpConnectivityMetrics service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IpConnectivityMetricsProxy) LogDefaultNetworkValidity(
 	ctx context.Context,
 	valid bool,
@@ -213,9 +213,9 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkValidity(
 	return nil
 }
 
-// LogDefaultNetworkEvent calls logDefaultNetworkEvent on the remote Binder endpoint.
+// LogDefaultNetworkEvent invokes logDefaultNetworkEvent on the Binder endpoint and processes its reply.
 //
-// Example: call LogDefaultNetworkEvent on the IIpConnectivityMetrics service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *IpConnectivityMetricsProxy) LogDefaultNetworkEvent(
 	ctx context.Context,
 	defaultNetwork Network,
@@ -344,9 +344,9 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkEvent(
 	return nil
 }
 
-// AddNetdEventCallback calls addNetdEventCallback on the remote Binder endpoint.
+// AddNetdEventCallback invokes addNetdEventCallback on the Binder endpoint and processes its reply.
 //
-// Example: call AddNetdEventCallback on the IIpConnectivityMetrics service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IpConnectivityMetricsProxy) AddNetdEventCallback(
 	ctx context.Context,
 	callerType int32,
@@ -440,9 +440,9 @@ func (p *IpConnectivityMetricsProxy) AddNetdEventCallback(
 	return _result, nil
 }
 
-// RemoveNetdEventCallback calls removeNetdEventCallback on the remote Binder endpoint.
+// RemoveNetdEventCallback invokes removeNetdEventCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveNetdEventCallback on the IIpConnectivityMetrics service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *IpConnectivityMetricsProxy) RemoveNetdEventCallback(
 	ctx context.Context,
 	callerType int32,

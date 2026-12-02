@@ -53,9 +53,9 @@ func (p *TunerDescramblerProxy) AsBinder() binder.IBinder {
 
 var _ ITunerDescrambler = (*TunerDescramblerProxy)(nil)
 
-// SetDemuxSource calls setDemuxSource on the remote Binder endpoint.
+// SetDemuxSource invokes setDemuxSource on the Binder endpoint and processes its reply.
 //
-// Example: call SetDemuxSource on the ITunerDescrambler service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerDescramblerProxy) SetDemuxSource(
 	ctx context.Context,
 	tunerDemux ITunerDemux,
@@ -140,9 +140,9 @@ func (p *TunerDescramblerProxy) SetDemuxSource(
 	return nil
 }
 
-// SetKeyToken calls setKeyToken on the remote Binder endpoint.
+// SetKeyToken invokes setKeyToken on the Binder endpoint and processes its reply.
 //
-// Example: call SetKeyToken on the ITunerDescrambler service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerDescramblerProxy) SetKeyToken(
 	ctx context.Context,
 	keyToken []byte,
@@ -223,9 +223,9 @@ func (p *TunerDescramblerProxy) SetKeyToken(
 	return nil
 }
 
-// AddPid calls addPid on the remote Binder endpoint.
+// AddPid invokes addPid on the Binder endpoint and processes its reply.
 //
-// Example: call AddPid on the ITunerDescrambler service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerDescramblerProxy) AddPid(
 	ctx context.Context,
 	pid tvTuner.DemuxPid,
@@ -320,9 +320,9 @@ func (p *TunerDescramblerProxy) AddPid(
 	return nil
 }
 
-// RemovePid calls removePid on the remote Binder endpoint.
+// RemovePid invokes removePid on the Binder endpoint and processes its reply.
 //
-// Example: call RemovePid on the ITunerDescrambler service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerDescramblerProxy) RemovePid(
 	ctx context.Context,
 	pid tvTuner.DemuxPid,
@@ -417,9 +417,9 @@ func (p *TunerDescramblerProxy) RemovePid(
 	return nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the ITunerDescrambler service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerDescramblerProxy) Close(
 	ctx context.Context,
 ) (_err error) {

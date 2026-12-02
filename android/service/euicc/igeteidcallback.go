@@ -40,9 +40,9 @@ func (p *GetEidCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGetEidCallback = (*GetEidCallbackProxy)(nil)
 
-// OnSuccess calls onSuccess on the remote Binder endpoint.
+// OnSuccess invokes onSuccess on the Binder endpoint without a service reply.
 //
-// Example: call OnSuccess on the IGetEidCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GetEidCallbackProxy) OnSuccess(
 	ctx context.Context,
 	eid string,

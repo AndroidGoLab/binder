@@ -40,9 +40,9 @@ func (p *DumpCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IDumpCallback = (*DumpCallbackProxy)(nil)
 
-// OnDump calls onDump on the remote Binder endpoint.
+// OnDump invokes onDump on the Binder endpoint without a service reply.
 //
-// Example: call OnDump on the IDumpCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DumpCallbackProxy) OnDump(
 	ctx context.Context,
 	outFd int32,

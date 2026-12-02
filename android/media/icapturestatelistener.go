@@ -40,9 +40,9 @@ func (p *CaptureStateListenerProxy) AsBinder() binder.IBinder {
 
 var _ ICaptureStateListener = (*CaptureStateListenerProxy)(nil)
 
-// SetCaptureState calls setCaptureState on the remote Binder endpoint.
+// SetCaptureState invokes setCaptureState on the Binder endpoint without a service reply.
 //
-// Example: call SetCaptureState on the ICaptureStateListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CaptureStateListenerProxy) SetCaptureState(
 	ctx context.Context,
 	active bool,

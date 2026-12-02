@@ -40,9 +40,9 @@ func (p *UsbOperationInternalProxy) AsBinder() binder.IBinder {
 
 var _ IUsbOperationInternal = (*UsbOperationInternalProxy)(nil)
 
-// OnOperationComplete calls onOperationComplete on the remote Binder endpoint.
+// OnOperationComplete invokes onOperationComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnOperationComplete on the IUsbOperationInternal service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UsbOperationInternalProxy) OnOperationComplete(
 	ctx context.Context,
 	status int32,

@@ -59,9 +59,9 @@ func (p *CarrierConfigLoaderProxy) AsBinder() binder.IBinder {
 
 var _ ICarrierConfigLoader = (*CarrierConfigLoaderProxy)(nil)
 
-// GetConfigForSubId calls getConfigForSubId on the remote Binder endpoint.
+// GetConfigForSubId invokes getConfigForSubId on the Binder endpoint and processes its reply.
 //
-// Example: call GetConfigForSubId on the ICarrierConfigLoader service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 	ctx context.Context,
 	subId int32,
@@ -148,9 +148,9 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 	return _result, nil
 }
 
-// GetConfigForSubIdWithFeature calls getConfigForSubIdWithFeature on the remote Binder endpoint.
+// GetConfigForSubIdWithFeature invokes getConfigForSubIdWithFeature on the Binder endpoint and processes its reply.
 //
-// Example: call GetConfigForSubIdWithFeature on the ICarrierConfigLoader service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 	ctx context.Context,
 	subId int32,
@@ -240,9 +240,9 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 	return _result, nil
 }
 
-// OverrideConfig calls overrideConfig on the remote Binder endpoint.
+// OverrideConfig invokes overrideConfig on the Binder endpoint and processes its reply.
 //
-// Example: call OverrideConfig on the ICarrierConfigLoader service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CarrierConfigLoaderProxy) OverrideConfig(
 	ctx context.Context,
 	subId int32,
@@ -329,9 +329,9 @@ func (p *CarrierConfigLoaderProxy) OverrideConfig(
 	return nil
 }
 
-// NotifyConfigChangedForSubId calls notifyConfigChangedForSubId on the remote Binder endpoint.
+// NotifyConfigChangedForSubId invokes notifyConfigChangedForSubId on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyConfigChangedForSubId on the ICarrierConfigLoader service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CarrierConfigLoaderProxy) NotifyConfigChangedForSubId(
 	ctx context.Context,
 	subId int32,
@@ -404,9 +404,9 @@ func (p *CarrierConfigLoaderProxy) NotifyConfigChangedForSubId(
 	return nil
 }
 
-// UpdateConfigForPhoneId calls updateConfigForPhoneId on the remote Binder endpoint.
+// UpdateConfigForPhoneId invokes updateConfigForPhoneId on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateConfigForPhoneId on the ICarrierConfigLoader service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CarrierConfigLoaderProxy) UpdateConfigForPhoneId(
 	ctx context.Context,
 	phoneId int32,
@@ -483,9 +483,9 @@ func (p *CarrierConfigLoaderProxy) UpdateConfigForPhoneId(
 	return nil
 }
 
-// GetDefaultCarrierServicePackageName calls getDefaultCarrierServicePackageName on the remote Binder endpoint.
+// GetDefaultCarrierServicePackageName invokes getDefaultCarrierServicePackageName on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultCarrierServicePackageName on the ICarrierConfigLoader service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CarrierConfigLoaderProxy) GetDefaultCarrierServicePackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
@@ -559,9 +559,9 @@ func (p *CarrierConfigLoaderProxy) GetDefaultCarrierServicePackageName(
 	return _result, nil
 }
 
-// GetConfigSubsetForSubIdWithFeature calls getConfigSubsetForSubIdWithFeature on the remote Binder endpoint.
+// GetConfigSubsetForSubIdWithFeature invokes getConfigSubsetForSubIdWithFeature on the Binder endpoint and processes its reply.
 //
-// Example: call GetConfigSubsetForSubIdWithFeature on the ICarrierConfigLoader service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 	ctx context.Context,
 	subId int32,

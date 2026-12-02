@@ -42,9 +42,9 @@ func (p *InlineSuggestionsResponseCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IInlineSuggestionsResponseCallback = (*InlineSuggestionsResponseCallbackProxy)(nil)
 
-// OnInlineSuggestionsResponse calls onInlineSuggestionsResponse on the remote Binder endpoint.
+// OnInlineSuggestionsResponse invokes onInlineSuggestionsResponse on the Binder endpoint without a service reply.
 //
-// Example: call OnInlineSuggestionsResponse on the IInlineSuggestionsResponseCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineSuggestionsResponseCallbackProxy) OnInlineSuggestionsResponse(
 	ctx context.Context,
 	fieldId autofill.AutofillId,

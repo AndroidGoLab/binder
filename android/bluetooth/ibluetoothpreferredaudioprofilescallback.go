@@ -41,9 +41,9 @@ func (p *BluetoothPreferredAudioProfilesCallbackProxy) AsBinder() binder.IBinder
 
 var _ IBluetoothPreferredAudioProfilesCallback = (*BluetoothPreferredAudioProfilesCallbackProxy)(nil)
 
-// OnPreferredAudioProfilesChanged calls onPreferredAudioProfilesChanged on the remote Binder endpoint.
+// OnPreferredAudioProfilesChanged invokes onPreferredAudioProfilesChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnPreferredAudioProfilesChanged on the IBluetoothPreferredAudioProfilesCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothPreferredAudioProfilesCallbackProxy) OnPreferredAudioProfilesChanged(
 	ctx context.Context,
 	device BluetoothDevice,

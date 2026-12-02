@@ -50,9 +50,9 @@ func (p *CallStreamingServiceProxy) AsBinder() binder.IBinder {
 
 var _ ICallStreamingService = (*CallStreamingServiceProxy)(nil)
 
-// SetStreamingCallAdapter calls setStreamingCallAdapter on the remote Binder endpoint.
+// SetStreamingCallAdapter invokes setStreamingCallAdapter on the Binder endpoint without a service reply.
 //
-// Example: call SetStreamingCallAdapter on the ICallStreamingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallStreamingServiceProxy) SetStreamingCallAdapter(
 	ctx context.Context,
 	streamingCallAdapter IStreamingCallAdapter,
@@ -118,9 +118,9 @@ func (p *CallStreamingServiceProxy) SetStreamingCallAdapter(
 	return _err
 }
 
-// OnCallStreamingStarted calls onCallStreamingStarted on the remote Binder endpoint.
+// OnCallStreamingStarted invokes onCallStreamingStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnCallStreamingStarted on the ICallStreamingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallStreamingServiceProxy) OnCallStreamingStarted(
 	ctx context.Context,
 	call androidTelecom.StreamingCall,
@@ -188,9 +188,9 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStarted(
 	return _err
 }
 
-// OnCallStreamingStopped calls onCallStreamingStopped on the remote Binder endpoint.
+// OnCallStreamingStopped invokes onCallStreamingStopped on the Binder endpoint without a service reply.
 //
-// Example: call OnCallStreamingStopped on the ICallStreamingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallStreamingServiceProxy) OnCallStreamingStopped(
 	ctx context.Context,
 ) (_err error) {
@@ -248,9 +248,9 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStopped(
 	return _err
 }
 
-// OnCallStreamingStateChanged calls onCallStreamingStateChanged on the remote Binder endpoint.
+// OnCallStreamingStateChanged invokes onCallStreamingStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCallStreamingStateChanged on the ICallStreamingService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallStreamingServiceProxy) OnCallStreamingStateChanged(
 	ctx context.Context,
 	state int32,

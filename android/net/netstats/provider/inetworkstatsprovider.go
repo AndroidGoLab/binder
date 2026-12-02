@@ -46,9 +46,9 @@ func (p *NetworkStatsProviderProxy) AsBinder() binder.IBinder {
 
 var _ INetworkStatsProvider = (*NetworkStatsProviderProxy)(nil)
 
-// OnRequestStatsUpdate calls onRequestStatsUpdate on the remote Binder endpoint.
+// OnRequestStatsUpdate invokes onRequestStatsUpdate on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestStatsUpdate on the INetworkStatsProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkStatsProviderProxy) OnRequestStatsUpdate(
 	ctx context.Context,
 	token int32,
@@ -110,9 +110,9 @@ func (p *NetworkStatsProviderProxy) OnRequestStatsUpdate(
 	return _err
 }
 
-// OnSetAlert calls onSetAlert on the remote Binder endpoint.
+// OnSetAlert invokes onSetAlert on the Binder endpoint without a service reply.
 //
-// Example: call OnSetAlert on the INetworkStatsProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkStatsProviderProxy) OnSetAlert(
 	ctx context.Context,
 	quotaBytes int64,
@@ -174,9 +174,9 @@ func (p *NetworkStatsProviderProxy) OnSetAlert(
 	return _err
 }
 
-// OnSetWarningAndLimit calls onSetWarningAndLimit on the remote Binder endpoint.
+// OnSetWarningAndLimit invokes onSetWarningAndLimit on the Binder endpoint without a service reply.
 //
-// Example: call OnSetWarningAndLimit on the INetworkStatsProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NetworkStatsProviderProxy) OnSetWarningAndLimit(
 	ctx context.Context,
 	iface string,

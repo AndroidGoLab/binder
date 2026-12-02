@@ -55,9 +55,9 @@ func (p *BluetoothLeAudioCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothLeAudioCallback = (*BluetoothLeAudioCallbackProxy)(nil)
 
-// OnCodecConfigChanged calls onCodecConfigChanged on the remote Binder endpoint.
+// OnCodecConfigChanged invokes onCodecConfigChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCodecConfigChanged on the IBluetoothLeAudioCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothLeAudioCallbackProxy) OnCodecConfigChanged(
 	ctx context.Context,
 	groupId int32,
@@ -129,9 +129,9 @@ func (p *BluetoothLeAudioCallbackProxy) OnCodecConfigChanged(
 	return _err
 }
 
-// OnGroupNodeAdded calls onGroupNodeAdded on the remote Binder endpoint.
+// OnGroupNodeAdded invokes onGroupNodeAdded on the Binder endpoint without a service reply.
 //
-// Example: call OnGroupNodeAdded on the IBluetoothLeAudioCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothLeAudioCallbackProxy) OnGroupNodeAdded(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -203,9 +203,9 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupNodeAdded(
 	return _err
 }
 
-// OnGroupNodeRemoved calls onGroupNodeRemoved on the remote Binder endpoint.
+// OnGroupNodeRemoved invokes onGroupNodeRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnGroupNodeRemoved on the IBluetoothLeAudioCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothLeAudioCallbackProxy) OnGroupNodeRemoved(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -277,9 +277,9 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupNodeRemoved(
 	return _err
 }
 
-// OnGroupStatusChanged calls onGroupStatusChanged on the remote Binder endpoint.
+// OnGroupStatusChanged invokes onGroupStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnGroupStatusChanged on the IBluetoothLeAudioCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothLeAudioCallbackProxy) OnGroupStatusChanged(
 	ctx context.Context,
 	groupId int32,
@@ -345,9 +345,9 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupStatusChanged(
 	return _err
 }
 
-// OnGroupStreamStatusChanged calls onGroupStreamStatusChanged on the remote Binder endpoint.
+// OnGroupStreamStatusChanged invokes onGroupStreamStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnGroupStreamStatusChanged on the IBluetoothLeAudioCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothLeAudioCallbackProxy) OnGroupStreamStatusChanged(
 	ctx context.Context,
 	groupId int32,
@@ -413,9 +413,9 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupStreamStatusChanged(
 	return _err
 }
 
-// OnBroadcastToUnicastFallbackGroupChanged calls onBroadcastToUnicastFallbackGroupChanged on the remote Binder endpoint.
+// OnBroadcastToUnicastFallbackGroupChanged invokes onBroadcastToUnicastFallbackGroupChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnBroadcastToUnicastFallbackGroupChanged on the IBluetoothLeAudioCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothLeAudioCallbackProxy) OnBroadcastToUnicastFallbackGroupChanged(
 	ctx context.Context,
 	groupId int32,

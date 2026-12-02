@@ -50,9 +50,9 @@ func (p *AccessibilityInputMethodSessionProxy) AsBinder() binder.IBinder {
 
 var _ IAccessibilityInputMethodSession = (*AccessibilityInputMethodSessionProxy)(nil)
 
-// UpdateSelection calls updateSelection on the remote Binder endpoint.
+// UpdateSelection invokes updateSelection on the Binder endpoint without a service reply.
 //
-// Example: call UpdateSelection on the IAccessibilityInputMethodSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityInputMethodSessionProxy) UpdateSelection(
 	ctx context.Context,
 	oldSelStart int32,
@@ -134,9 +134,9 @@ func (p *AccessibilityInputMethodSessionProxy) UpdateSelection(
 	return _err
 }
 
-// FinishInput calls finishInput on the remote Binder endpoint.
+// FinishInput invokes finishInput on the Binder endpoint without a service reply.
 //
-// Example: call FinishInput on the IAccessibilityInputMethodSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityInputMethodSessionProxy) FinishInput(
 	ctx context.Context,
 ) (_err error) {
@@ -194,9 +194,9 @@ func (p *AccessibilityInputMethodSessionProxy) FinishInput(
 	return _err
 }
 
-// FinishSession calls finishSession on the remote Binder endpoint.
+// FinishSession invokes finishSession on the Binder endpoint without a service reply.
 //
-// Example: call FinishSession on the IAccessibilityInputMethodSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityInputMethodSessionProxy) FinishSession(
 	ctx context.Context,
 ) (_err error) {
@@ -254,9 +254,9 @@ func (p *AccessibilityInputMethodSessionProxy) FinishSession(
 	return _err
 }
 
-// InvalidateInput calls invalidateInput on the remote Binder endpoint.
+// InvalidateInput invokes invalidateInput on the Binder endpoint without a service reply.
 //
-// Example: call InvalidateInput on the IAccessibilityInputMethodSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityInputMethodSessionProxy) InvalidateInput(
 	ctx context.Context,
 	editorInfo viewInputmethod.EditorInfo,

@@ -40,9 +40,9 @@ func (p *InternalServiceRetrieverProxy) AsBinder() binder.IBinder {
 
 var _ IInternalServiceRetriever = (*InternalServiceRetrieverProxy)(nil)
 
-// GetDeviceIdleController calls getDeviceIdleController on the remote Binder endpoint.
+// GetDeviceIdleController invokes getDeviceIdleController on the Binder endpoint and processes its reply.
 //
-// Example: call GetDeviceIdleController on the IInternalServiceRetriever service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *InternalServiceRetrieverProxy) GetDeviceIdleController(
 	ctx context.Context,
 ) (_result IDeviceIdleControllerAdapter, _err error) {

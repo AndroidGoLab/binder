@@ -46,9 +46,9 @@ func (p *InlineContentProviderProxy) AsBinder() binder.IBinder {
 
 var _ IInlineContentProvider = (*InlineContentProviderProxy)(nil)
 
-// ProvideContent calls provideContent on the remote Binder endpoint.
+// ProvideContent invokes provideContent on the Binder endpoint without a service reply.
 //
-// Example: call ProvideContent on the IInlineContentProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineContentProviderProxy) ProvideContent(
 	ctx context.Context,
 	width int32,
@@ -122,9 +122,9 @@ func (p *InlineContentProviderProxy) ProvideContent(
 	return _err
 }
 
-// RequestSurfacePackage calls requestSurfacePackage on the remote Binder endpoint.
+// RequestSurfacePackage invokes requestSurfacePackage on the Binder endpoint without a service reply.
 //
-// Example: call RequestSurfacePackage on the IInlineContentProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineContentProviderProxy) RequestSurfacePackage(
 	ctx context.Context,
 ) (_err error) {
@@ -182,9 +182,9 @@ func (p *InlineContentProviderProxy) RequestSurfacePackage(
 	return _err
 }
 
-// OnSurfacePackageReleased calls onSurfacePackageReleased on the remote Binder endpoint.
+// OnSurfacePackageReleased invokes onSurfacePackageReleased on the Binder endpoint without a service reply.
 //
-// Example: call OnSurfacePackageReleased on the IInlineContentProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineContentProviderProxy) OnSurfacePackageReleased(
 	ctx context.Context,
 ) (_err error) {

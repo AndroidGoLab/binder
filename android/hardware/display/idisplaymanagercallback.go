@@ -40,9 +40,9 @@ func (p *DisplayManagerCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IDisplayManagerCallback = (*DisplayManagerCallbackProxy)(nil)
 
-// OnDisplayEvent calls onDisplayEvent on the remote Binder endpoint.
+// OnDisplayEvent invokes onDisplayEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnDisplayEvent on the IDisplayManagerCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayManagerCallbackProxy) OnDisplayEvent(
 	ctx context.Context,
 	displayId int32,

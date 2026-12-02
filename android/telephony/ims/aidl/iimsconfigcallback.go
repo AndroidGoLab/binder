@@ -43,9 +43,9 @@ func (p *ImsConfigCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IImsConfigCallback = (*ImsConfigCallbackProxy)(nil)
 
-// OnIntConfigChanged calls onIntConfigChanged on the remote Binder endpoint.
+// OnIntConfigChanged invokes onIntConfigChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnIntConfigChanged on the IImsConfigCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsConfigCallbackProxy) OnIntConfigChanged(
 	ctx context.Context,
 	item int32,
@@ -111,9 +111,9 @@ func (p *ImsConfigCallbackProxy) OnIntConfigChanged(
 	return _err
 }
 
-// OnStringConfigChanged calls onStringConfigChanged on the remote Binder endpoint.
+// OnStringConfigChanged invokes onStringConfigChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStringConfigChanged on the IImsConfigCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsConfigCallbackProxy) OnStringConfigChanged(
 	ctx context.Context,
 	item int32,

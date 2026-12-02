@@ -57,9 +57,9 @@ func (p *InlineSuggestionUiCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IInlineSuggestionUiCallback = (*InlineSuggestionUiCallbackProxy)(nil)
 
-// OnClick calls onClick on the remote Binder endpoint.
+// OnClick invokes onClick on the Binder endpoint without a service reply.
 //
-// Example: call OnClick on the IInlineSuggestionUiCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineSuggestionUiCallbackProxy) OnClick(
 	ctx context.Context,
 ) (_err error) {
@@ -117,9 +117,9 @@ func (p *InlineSuggestionUiCallbackProxy) OnClick(
 	return _err
 }
 
-// OnLongClick calls onLongClick on the remote Binder endpoint.
+// OnLongClick invokes onLongClick on the Binder endpoint without a service reply.
 //
-// Example: call OnLongClick on the IInlineSuggestionUiCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineSuggestionUiCallbackProxy) OnLongClick(
 	ctx context.Context,
 ) (_err error) {
@@ -177,9 +177,9 @@ func (p *InlineSuggestionUiCallbackProxy) OnLongClick(
 	return _err
 }
 
-// OnContent calls onContent on the remote Binder endpoint.
+// OnContent invokes onContent on the Binder endpoint without a service reply.
 //
-// Example: call OnContent on the IInlineSuggestionUiCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineSuggestionUiCallbackProxy) OnContent(
 	ctx context.Context,
 	content IInlineSuggestionUi,
@@ -263,9 +263,9 @@ func (p *InlineSuggestionUiCallbackProxy) OnContent(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IInlineSuggestionUiCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineSuggestionUiCallbackProxy) OnError(
 	ctx context.Context,
 ) (_err error) {
@@ -323,9 +323,9 @@ func (p *InlineSuggestionUiCallbackProxy) OnError(
 	return _err
 }
 
-// OnTransferTouchFocusToImeWindow calls onTransferTouchFocusToImeWindow on the remote Binder endpoint.
+// OnTransferTouchFocusToImeWindow invokes onTransferTouchFocusToImeWindow on the Binder endpoint without a service reply.
 //
-// Example: call OnTransferTouchFocusToImeWindow on the IInlineSuggestionUiCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineSuggestionUiCallbackProxy) OnTransferTouchFocusToImeWindow(
 	ctx context.Context,
 	sourceInputToken binder.IBinder,
@@ -395,9 +395,9 @@ func (p *InlineSuggestionUiCallbackProxy) OnTransferTouchFocusToImeWindow(
 	return _err
 }
 
-// OnStartIntentSender calls onStartIntentSender on the remote Binder endpoint.
+// OnStartIntentSender invokes onStartIntentSender on the Binder endpoint without a service reply.
 //
-// Example: call OnStartIntentSender on the IInlineSuggestionUiCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *InlineSuggestionUiCallbackProxy) OnStartIntentSender(
 	ctx context.Context,
 	intentSender androidContent.IntentSender,

@@ -56,9 +56,9 @@ func (p *SecretkeeperProxy) AsBinder() binder.IBinder {
 
 var _ ISecretkeeper = (*SecretkeeperProxy)(nil)
 
-// GetAuthGraphKe calls getAuthGraphKe on the remote Binder endpoint.
+// GetAuthGraphKe invokes getAuthGraphKe on the Binder endpoint and processes its reply.
 //
-// Example: call GetAuthGraphKe on the ISecretkeeper service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SecretkeeperProxy) GetAuthGraphKe(
 	ctx context.Context,
 ) (_result authgraph.IAuthGraphKeyExchange, _err error) {
@@ -143,9 +143,9 @@ func (p *SecretkeeperProxy) GetAuthGraphKe(
 	return _result, nil
 }
 
-// ProcessSecretManagementRequest calls processSecretManagementRequest on the remote Binder endpoint.
+// ProcessSecretManagementRequest invokes processSecretManagementRequest on the Binder endpoint and processes its reply.
 //
-// Example: call ProcessSecretManagementRequest on the ISecretkeeper service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SecretkeeperProxy) ProcessSecretManagementRequest(
 	ctx context.Context,
 	request []byte,
@@ -231,9 +231,9 @@ func (p *SecretkeeperProxy) ProcessSecretManagementRequest(
 	return _result, nil
 }
 
-// DeleteIds calls deleteIds on the remote Binder endpoint.
+// DeleteIds invokes deleteIds on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteIds on the ISecretkeeper service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SecretkeeperProxy) DeleteIds(
 	ctx context.Context,
 	ids []SecretId,
@@ -322,9 +322,9 @@ func (p *SecretkeeperProxy) DeleteIds(
 	return nil
 }
 
-// DeleteAll calls deleteAll on the remote Binder endpoint.
+// DeleteAll invokes deleteAll on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteAll on the ISecretkeeper service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SecretkeeperProxy) DeleteAll(
 	ctx context.Context,
 ) (_err error) {

@@ -60,9 +60,9 @@ func (p *BluetoothSocketManagerProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothSocketManager = (*BluetoothSocketManagerProxy)(nil)
 
-// ConnectSocket calls connectSocket on the remote Binder endpoint.
+// ConnectSocket invokes connectSocket on the Binder endpoint and processes its reply.
 //
-// Example: call ConnectSocket on the IBluetoothSocketManager service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *BluetoothSocketManagerProxy) ConnectSocket(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -194,9 +194,9 @@ func (p *BluetoothSocketManagerProxy) ConnectSocket(
 	return _result, nil
 }
 
-// ConnectSocketWithOffload calls connectSocketWithOffload on the remote Binder endpoint.
+// ConnectSocketWithOffload invokes connectSocketWithOffload on the Binder endpoint and processes its reply.
 //
-// Example: call ConnectSocketWithOffload on the IBluetoothSocketManager service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *BluetoothSocketManagerProxy) ConnectSocketWithOffload(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -348,9 +348,9 @@ func (p *BluetoothSocketManagerProxy) ConnectSocketWithOffload(
 	return _result, nil
 }
 
-// CreateSocketChannel calls createSocketChannel on the remote Binder endpoint.
+// CreateSocketChannel invokes createSocketChannel on the Binder endpoint and processes its reply.
 //
-// Example: call CreateSocketChannel on the IBluetoothSocketManager service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *BluetoothSocketManagerProxy) CreateSocketChannel(
 	ctx context.Context,
 	type_ int32,
@@ -476,9 +476,9 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannel(
 	return _result, nil
 }
 
-// CreateSocketChannelWithOffload calls createSocketChannelWithOffload on the remote Binder endpoint.
+// CreateSocketChannelWithOffload invokes createSocketChannelWithOffload on the Binder endpoint and processes its reply.
 //
-// Example: call CreateSocketChannelWithOffload on the IBluetoothSocketManager service using the caller's context.
+// Example: close any valid descriptor returned by a successful call when finished using it.
 func (p *BluetoothSocketManagerProxy) CreateSocketChannelWithOffload(
 	ctx context.Context,
 	type_ int32,
@@ -624,9 +624,9 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannelWithOffload(
 	return _result, nil
 }
 
-// RequestMaximumTxDataLength calls requestMaximumTxDataLength on the remote Binder endpoint.
+// RequestMaximumTxDataLength invokes requestMaximumTxDataLength on the Binder endpoint and processes its reply.
 //
-// Example: call RequestMaximumTxDataLength on the IBluetoothSocketManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothSocketManagerProxy) RequestMaximumTxDataLength(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -723,9 +723,9 @@ func (p *BluetoothSocketManagerProxy) RequestMaximumTxDataLength(
 	return nil
 }
 
-// GetL2capLocalChannelId calls getL2capLocalChannelId on the remote Binder endpoint.
+// GetL2capLocalChannelId invokes getL2capLocalChannelId on the Binder endpoint and processes its reply.
 //
-// Example: call GetL2capLocalChannelId on the IBluetoothSocketManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothSocketManagerProxy) GetL2capLocalChannelId(
 	ctx context.Context,
 	connectionUuid os.ParcelUuid,
@@ -827,9 +827,9 @@ func (p *BluetoothSocketManagerProxy) GetL2capLocalChannelId(
 	return _result, nil
 }
 
-// GetL2capRemoteChannelId calls getL2capRemoteChannelId on the remote Binder endpoint.
+// GetL2capRemoteChannelId invokes getL2capRemoteChannelId on the Binder endpoint and processes its reply.
 //
-// Example: call GetL2capRemoteChannelId on the IBluetoothSocketManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothSocketManagerProxy) GetL2capRemoteChannelId(
 	ctx context.Context,
 	connectionUuid os.ParcelUuid,

@@ -57,9 +57,9 @@ func (p *CarDisplayProxyProxy) AsBinder() binder.IBinder {
 
 var _ ICarDisplayProxy = (*CarDisplayProxyProxy)(nil)
 
-// GetDisplayIdList calls getDisplayIdList on the remote Binder endpoint.
+// GetDisplayIdList invokes getDisplayIdList on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayIdList on the ICarDisplayProxy service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CarDisplayProxyProxy) GetDisplayIdList(
 	ctx context.Context,
 ) (_result []int64, _err error) {
@@ -146,9 +146,9 @@ func (p *CarDisplayProxyProxy) GetDisplayIdList(
 	return _result, nil
 }
 
-// GetDisplayInfo calls getDisplayInfo on the remote Binder endpoint.
+// GetDisplayInfo invokes getDisplayInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayInfo on the ICarDisplayProxy service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CarDisplayProxyProxy) GetDisplayInfo(
 	ctx context.Context,
 	id int64,
@@ -231,9 +231,9 @@ func (p *CarDisplayProxyProxy) GetDisplayInfo(
 	return _result, nil
 }
 
-// GetHGraphicBufferProducer calls getHGraphicBufferProducer on the remote Binder endpoint.
+// GetHGraphicBufferProducer invokes getHGraphicBufferProducer on the Binder endpoint and processes its reply.
 //
-// Example: call GetHGraphicBufferProducer on the ICarDisplayProxy service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CarDisplayProxyProxy) GetHGraphicBufferProducer(
 	ctx context.Context,
 	id int64,
@@ -316,9 +316,9 @@ func (p *CarDisplayProxyProxy) GetHGraphicBufferProducer(
 	return _result, nil
 }
 
-// HideWindow calls hideWindow on the remote Binder endpoint.
+// HideWindow invokes hideWindow on the Binder endpoint and processes its reply.
 //
-// Example: call HideWindow on the ICarDisplayProxy service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CarDisplayProxyProxy) HideWindow(
 	ctx context.Context,
 	id int64,
@@ -391,9 +391,9 @@ func (p *CarDisplayProxyProxy) HideWindow(
 	return nil
 }
 
-// ShowWindow calls showWindow on the remote Binder endpoint.
+// ShowWindow invokes showWindow on the Binder endpoint and processes its reply.
 //
-// Example: call ShowWindow on the ICarDisplayProxy service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CarDisplayProxyProxy) ShowWindow(
 	ctx context.Context,
 	id int64,
@@ -466,9 +466,9 @@ func (p *CarDisplayProxyProxy) ShowWindow(
 	return nil
 }
 
-// GetSurface calls getSurface on the remote Binder endpoint.
+// GetSurface invokes getSurface on the Binder endpoint and processes its reply.
 //
-// Example: call GetSurface on the ICarDisplayProxy service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CarDisplayProxyProxy) GetSurface(
 	ctx context.Context,
 	id int64,

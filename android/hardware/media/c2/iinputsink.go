@@ -40,9 +40,9 @@ func (p *InputSinkProxy) AsBinder() binder.IBinder {
 
 var _ IInputSink = (*InputSinkProxy)(nil)
 
-// Queue calls queue on the remote Binder endpoint.
+// Queue invokes queue on the Binder endpoint and processes its reply.
 //
-// Example: call Queue on the IInputSink service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputSinkProxy) Queue(
 	ctx context.Context,
 	workBundle WorkBundle,

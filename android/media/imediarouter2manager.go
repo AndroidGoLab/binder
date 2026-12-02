@@ -58,9 +58,9 @@ func (p *MediaRouter2ManagerProxy) AsBinder() binder.IBinder {
 
 var _ IMediaRouter2Manager = (*MediaRouter2ManagerProxy)(nil)
 
-// NotifySessionCreated calls notifySessionCreated on the remote Binder endpoint.
+// NotifySessionCreated invokes notifySessionCreated on the Binder endpoint without a service reply.
 //
-// Example: call NotifySessionCreated on the IMediaRouter2Manager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaRouter2ManagerProxy) NotifySessionCreated(
 	ctx context.Context,
 	requestId int32,
@@ -132,9 +132,9 @@ func (p *MediaRouter2ManagerProxy) NotifySessionCreated(
 	return _err
 }
 
-// NotifySessionUpdated calls notifySessionUpdated on the remote Binder endpoint.
+// NotifySessionUpdated invokes notifySessionUpdated on the Binder endpoint without a service reply.
 //
-// Example: call NotifySessionUpdated on the IMediaRouter2Manager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaRouter2ManagerProxy) NotifySessionUpdated(
 	ctx context.Context,
 	session RoutingSessionInfo,
@@ -202,9 +202,9 @@ func (p *MediaRouter2ManagerProxy) NotifySessionUpdated(
 	return _err
 }
 
-// NotifySessionReleased calls notifySessionReleased on the remote Binder endpoint.
+// NotifySessionReleased invokes notifySessionReleased on the Binder endpoint without a service reply.
 //
-// Example: call NotifySessionReleased on the IMediaRouter2Manager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaRouter2ManagerProxy) NotifySessionReleased(
 	ctx context.Context,
 	session RoutingSessionInfo,
@@ -272,9 +272,9 @@ func (p *MediaRouter2ManagerProxy) NotifySessionReleased(
 	return _err
 }
 
-// NotifyDiscoveryPreferenceChanged calls notifyDiscoveryPreferenceChanged on the remote Binder endpoint.
+// NotifyDiscoveryPreferenceChanged invokes notifyDiscoveryPreferenceChanged on the Binder endpoint without a service reply.
 //
-// Example: call NotifyDiscoveryPreferenceChanged on the IMediaRouter2Manager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaRouter2ManagerProxy) NotifyDiscoveryPreferenceChanged(
 	ctx context.Context,
 	packageName string,
@@ -346,9 +346,9 @@ func (p *MediaRouter2ManagerProxy) NotifyDiscoveryPreferenceChanged(
 	return _err
 }
 
-// NotifyRouteListingPreferenceChange calls notifyRouteListingPreferenceChange on the remote Binder endpoint.
+// NotifyRouteListingPreferenceChange invokes notifyRouteListingPreferenceChange on the Binder endpoint without a service reply.
 //
-// Example: call NotifyRouteListingPreferenceChange on the IMediaRouter2Manager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaRouter2ManagerProxy) NotifyRouteListingPreferenceChange(
 	ctx context.Context,
 	packageName string,
@@ -428,9 +428,9 @@ func (p *MediaRouter2ManagerProxy) NotifyRouteListingPreferenceChange(
 	return _err
 }
 
-// NotifyRoutesUpdated calls notifyRoutesUpdated on the remote Binder endpoint.
+// NotifyRoutesUpdated invokes notifyRoutesUpdated on the Binder endpoint without a service reply.
 //
-// Example: call NotifyRoutesUpdated on the IMediaRouter2Manager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaRouter2ManagerProxy) NotifyRoutesUpdated(
 	ctx context.Context,
 	routes []MediaRoute2Info,
@@ -512,9 +512,9 @@ func (p *MediaRouter2ManagerProxy) NotifyRoutesUpdated(
 	return _err
 }
 
-// NotifyRequestFailed calls notifyRequestFailed on the remote Binder endpoint.
+// NotifyRequestFailed invokes notifyRequestFailed on the Binder endpoint without a service reply.
 //
-// Example: call NotifyRequestFailed on the IMediaRouter2Manager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaRouter2ManagerProxy) NotifyRequestFailed(
 	ctx context.Context,
 	requestId int32,

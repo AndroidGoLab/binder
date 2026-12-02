@@ -43,9 +43,9 @@ func (p *OemNetdProxy) AsBinder() binder.IBinder {
 
 var _ IOemNetd = (*OemNetdProxy)(nil)
 
-// IsAlive calls isAlive on the remote Binder endpoint.
+// IsAlive invokes isAlive on the Binder endpoint and processes its reply.
 //
-// Example: call IsAlive on the IOemNetd service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OemNetdProxy) IsAlive(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -119,9 +119,9 @@ func (p *OemNetdProxy) IsAlive(
 	return _result, nil
 }
 
-// RegisterOemUnsolicitedEventListener calls registerOemUnsolicitedEventListener on the remote Binder endpoint.
+// RegisterOemUnsolicitedEventListener invokes registerOemUnsolicitedEventListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterOemUnsolicitedEventListener on the IOemNetd service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OemNetdProxy) RegisterOemUnsolicitedEventListener(
 	ctx context.Context,
 	listener IOemNetdUnsolicitedEventListener,

@@ -40,9 +40,9 @@ func (p *AcknowledgeEventProxy) AsBinder() binder.IBinder {
 
 var _ IAcknowledgeEvent = (*AcknowledgeEventProxy)(nil)
 
-// EventReceived calls eventReceived on the remote Binder endpoint.
+// EventReceived invokes eventReceived on the Binder endpoint without a service reply.
 //
-// Example: call EventReceived on the IAcknowledgeEvent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AcknowledgeEventProxy) EventReceived(
 	ctx context.Context,
 ) (_err error) {

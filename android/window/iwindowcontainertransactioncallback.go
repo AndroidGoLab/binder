@@ -41,9 +41,9 @@ func (p *WindowContainerTransactionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IWindowContainerTransactionCallback = (*WindowContainerTransactionCallbackProxy)(nil)
 
-// OnTransactionReady calls onTransactionReady on the remote Binder endpoint.
+// OnTransactionReady invokes onTransactionReady on the Binder endpoint without a service reply.
 //
-// Example: call OnTransactionReady on the IWindowContainerTransactionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowContainerTransactionCallbackProxy) OnTransactionReady(
 	ctx context.Context,
 	id int32,

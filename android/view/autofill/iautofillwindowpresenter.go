@@ -45,9 +45,9 @@ func (p *AutofillWindowPresenterProxy) AsBinder() binder.IBinder {
 
 var _ IAutofillWindowPresenter = (*AutofillWindowPresenterProxy)(nil)
 
-// Show calls show on the remote Binder endpoint.
+// Show invokes show on the Binder endpoint without a service reply.
 //
-// Example: call Show on the IAutofillWindowPresenter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutofillWindowPresenterProxy) Show(
 	ctx context.Context,
 	p_ view.WindowManagerLayoutParams,
@@ -133,9 +133,9 @@ func (p *AutofillWindowPresenterProxy) Show(
 	return _err
 }
 
-// Hide calls hide on the remote Binder endpoint.
+// Hide invokes hide on the Binder endpoint without a service reply.
 //
-// Example: call Hide on the IAutofillWindowPresenter service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutofillWindowPresenterProxy) Hide(
 	ctx context.Context,
 	transitionEpicenter graphics.Rect,

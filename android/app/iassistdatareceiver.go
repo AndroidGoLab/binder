@@ -45,9 +45,9 @@ func (p *AssistDataReceiverProxy) AsBinder() binder.IBinder {
 
 var _ IAssistDataReceiver = (*AssistDataReceiverProxy)(nil)
 
-// OnHandleAssistData calls onHandleAssistData on the remote Binder endpoint.
+// OnHandleAssistData invokes onHandleAssistData on the Binder endpoint without a service reply.
 //
-// Example: call OnHandleAssistData on the IAssistDataReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AssistDataReceiverProxy) OnHandleAssistData(
 	ctx context.Context,
 	resultData os.Bundle,
@@ -115,9 +115,9 @@ func (p *AssistDataReceiverProxy) OnHandleAssistData(
 	return _err
 }
 
-// OnHandleAssistScreenshot calls onHandleAssistScreenshot on the remote Binder endpoint.
+// OnHandleAssistScreenshot invokes onHandleAssistScreenshot on the Binder endpoint without a service reply.
 //
-// Example: call OnHandleAssistScreenshot on the IAssistDataReceiver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AssistDataReceiverProxy) OnHandleAssistScreenshot(
 	ctx context.Context,
 	screenshot graphics.Bitmap,

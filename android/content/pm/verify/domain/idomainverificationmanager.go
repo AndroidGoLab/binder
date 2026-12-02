@@ -65,9 +65,9 @@ func (p *DomainVerificationManagerProxy) AsBinder() binder.IBinder {
 
 var _ IDomainVerificationManager = (*DomainVerificationManagerProxy)(nil)
 
-// QueryValidVerificationPackageNames calls queryValidVerificationPackageNames on the remote Binder endpoint.
+// QueryValidVerificationPackageNames invokes queryValidVerificationPackageNames on the Binder endpoint and processes its reply.
 //
-// Example: call QueryValidVerificationPackageNames on the IDomainVerificationManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DomainVerificationManagerProxy) QueryValidVerificationPackageNames(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -154,9 +154,9 @@ func (p *DomainVerificationManagerProxy) QueryValidVerificationPackageNames(
 	return _result, nil
 }
 
-// GetDomainVerificationInfo calls getDomainVerificationInfo on the remote Binder endpoint.
+// GetDomainVerificationInfo invokes getDomainVerificationInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetDomainVerificationInfo on the IDomainVerificationManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DomainVerificationManagerProxy) GetDomainVerificationInfo(
 	ctx context.Context,
 	packageName string,
@@ -239,9 +239,9 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationInfo(
 	return _result, nil
 }
 
-// GetDomainVerificationUserState calls getDomainVerificationUserState on the remote Binder endpoint.
+// GetDomainVerificationUserState invokes getDomainVerificationUserState on the Binder endpoint and processes its reply.
 //
-// Example: call GetDomainVerificationUserState on the IDomainVerificationManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 	ctx context.Context,
 	packageName string,
@@ -328,9 +328,9 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 	return _result, nil
 }
 
-// GetOwnersForDomain calls getOwnersForDomain on the remote Binder endpoint.
+// GetOwnersForDomain invokes getOwnersForDomain on the Binder endpoint and processes its reply.
 //
-// Example: call GetOwnersForDomain on the IDomainVerificationManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DomainVerificationManagerProxy) GetOwnersForDomain(
 	ctx context.Context,
 	domain string,
@@ -430,9 +430,9 @@ func (p *DomainVerificationManagerProxy) GetOwnersForDomain(
 	return _result, nil
 }
 
-// SetDomainVerificationStatus calls setDomainVerificationStatus on the remote Binder endpoint.
+// SetDomainVerificationStatus invokes setDomainVerificationStatus on the Binder endpoint and processes its reply.
 //
-// Example: call SetDomainVerificationStatus on the IDomainVerificationManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DomainVerificationManagerProxy) SetDomainVerificationStatus(
 	ctx context.Context,
 	domainSetId string,
@@ -524,9 +524,9 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationStatus(
 	return _result, nil
 }
 
-// SetDomainVerificationLinkHandlingAllowed calls setDomainVerificationLinkHandlingAllowed on the remote Binder endpoint.
+// SetDomainVerificationLinkHandlingAllowed invokes setDomainVerificationLinkHandlingAllowed on the Binder endpoint and processes its reply.
 //
-// Example: call SetDomainVerificationLinkHandlingAllowed on the IDomainVerificationManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DomainVerificationManagerProxy) SetDomainVerificationLinkHandlingAllowed(
 	ctx context.Context,
 	packageName string,
@@ -607,9 +607,9 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationLinkHandlingAllowe
 	return nil
 }
 
-// SetDomainVerificationUserSelection calls setDomainVerificationUserSelection on the remote Binder endpoint.
+// SetDomainVerificationUserSelection invokes setDomainVerificationUserSelection on the Binder endpoint and processes its reply.
 //
-// Example: call SetDomainVerificationUserSelection on the IDomainVerificationManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DomainVerificationManagerProxy) SetDomainVerificationUserSelection(
 	ctx context.Context,
 	domainSetId string,
@@ -705,9 +705,9 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationUserSelection(
 	return _result, nil
 }
 
-// SetUriRelativeFilterGroups calls setUriRelativeFilterGroups on the remote Binder endpoint.
+// SetUriRelativeFilterGroups invokes setUriRelativeFilterGroups on the Binder endpoint and processes its reply.
 //
-// Example: call SetUriRelativeFilterGroups on the IDomainVerificationManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DomainVerificationManagerProxy) SetUriRelativeFilterGroups(
 	ctx context.Context,
 	packageName string,
@@ -798,9 +798,9 @@ func (p *DomainVerificationManagerProxy) SetUriRelativeFilterGroups(
 	return nil
 }
 
-// GetUriRelativeFilterGroups calls getUriRelativeFilterGroups on the remote Binder endpoint.
+// GetUriRelativeFilterGroups invokes getUriRelativeFilterGroups on the Binder endpoint and processes its reply.
 //
-// Example: call GetUriRelativeFilterGroups on the IDomainVerificationManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 	ctx context.Context,
 	packageName string,

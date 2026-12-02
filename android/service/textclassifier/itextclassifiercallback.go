@@ -44,9 +44,9 @@ func (p *TextClassifierCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITextClassifierCallback = (*TextClassifierCallbackProxy)(nil)
 
-// OnSuccess calls onSuccess on the remote Binder endpoint.
+// OnSuccess invokes onSuccess on the Binder endpoint without a service reply.
 //
-// Example: call OnSuccess on the ITextClassifierCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextClassifierCallbackProxy) OnSuccess(
 	ctx context.Context,
 	result os.Bundle,
@@ -114,9 +114,9 @@ func (p *TextClassifierCallbackProxy) OnSuccess(
 	return _err
 }
 
-// OnFailure calls onFailure on the remote Binder endpoint.
+// OnFailure invokes onFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnFailure on the ITextClassifierCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TextClassifierCallbackProxy) OnFailure(
 	ctx context.Context,
 ) (_err error) {

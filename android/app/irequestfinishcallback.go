@@ -40,9 +40,9 @@ func (p *RequestFinishCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IRequestFinishCallback = (*RequestFinishCallbackProxy)(nil)
 
-// RequestFinish calls requestFinish on the remote Binder endpoint.
+// RequestFinish invokes requestFinish on the Binder endpoint without a service reply.
 //
-// Example: call RequestFinish on the IRequestFinishCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RequestFinishCallbackProxy) RequestFinish(
 	ctx context.Context,
 ) (_err error) {

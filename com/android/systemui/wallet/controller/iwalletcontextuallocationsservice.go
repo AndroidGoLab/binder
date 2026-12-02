@@ -43,9 +43,9 @@ func (p *WalletContextualLocationsServiceProxy) AsBinder() binder.IBinder {
 
 var _ IWalletContextualLocationsService = (*WalletContextualLocationsServiceProxy)(nil)
 
-// AddWalletCardsUpdatedListener calls addWalletCardsUpdatedListener on the remote Binder endpoint.
+// AddWalletCardsUpdatedListener invokes addWalletCardsUpdatedListener on the Binder endpoint and processes its reply.
 //
-// Example: call AddWalletCardsUpdatedListener on the IWalletContextualLocationsService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WalletContextualLocationsServiceProxy) AddWalletCardsUpdatedListener(
 	ctx context.Context,
 	listener IWalletCardsUpdatedListener,
@@ -130,9 +130,9 @@ func (p *WalletContextualLocationsServiceProxy) AddWalletCardsUpdatedListener(
 	return nil
 }
 
-// OnWalletContextualLocationsStateUpdated calls onWalletContextualLocationsStateUpdated on the remote Binder endpoint.
+// OnWalletContextualLocationsStateUpdated invokes onWalletContextualLocationsStateUpdated on the Binder endpoint and processes its reply.
 //
-// Example: call OnWalletContextualLocationsStateUpdated on the IWalletContextualLocationsService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WalletContextualLocationsServiceProxy) OnWalletContextualLocationsStateUpdated(
 	ctx context.Context,
 	storeLocations []string,

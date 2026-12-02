@@ -43,9 +43,9 @@ func (p *SetEnabledProvidersCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISetEnabledProvidersCallback = (*SetEnabledProvidersCallbackProxy)(nil)
 
-// OnResponse calls onResponse on the remote Binder endpoint.
+// OnResponse invokes onResponse on the Binder endpoint without a service reply.
 //
-// Example: call OnResponse on the ISetEnabledProvidersCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SetEnabledProvidersCallbackProxy) OnResponse(
 	ctx context.Context,
 ) (_err error) {
@@ -103,9 +103,9 @@ func (p *SetEnabledProvidersCallbackProxy) OnResponse(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the ISetEnabledProvidersCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SetEnabledProvidersCallbackProxy) OnError(
 	ctx context.Context,
 	errorType string,

@@ -44,9 +44,9 @@ func (p *ContentObserverProxy) AsBinder() binder.IBinder {
 
 var _ IContentObserver = (*ContentObserverProxy)(nil)
 
-// OnChange calls onChange on the remote Binder endpoint.
+// OnChange invokes onChange on the Binder endpoint without a service reply.
 //
-// Example: call OnChange on the IContentObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentObserverProxy) OnChange(
 	ctx context.Context,
 	selfUpdate bool,
@@ -122,9 +122,9 @@ func (p *ContentObserverProxy) OnChange(
 	return _err
 }
 
-// OnChangeEtc calls onChangeEtc on the remote Binder endpoint.
+// OnChangeEtc invokes onChangeEtc on the Binder endpoint without a service reply.
 //
-// Example: call OnChangeEtc on the IContentObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentObserverProxy) OnChangeEtc(
 	ctx context.Context,
 	selfUpdate bool,

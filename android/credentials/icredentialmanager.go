@@ -75,9 +75,9 @@ func (p *CredentialManagerProxy) AsBinder() binder.IBinder {
 
 var _ ICredentialManager = (*CredentialManagerProxy)(nil)
 
-// ExecuteGetCredential calls executeGetCredential on the remote Binder endpoint.
+// ExecuteGetCredential invokes executeGetCredential on the Binder endpoint and processes its reply.
 //
-// Example: call ExecuteGetCredential on the ICredentialManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CredentialManagerProxy) ExecuteGetCredential(
 	ctx context.Context,
 	request GetCredentialRequest,
@@ -184,9 +184,9 @@ func (p *CredentialManagerProxy) ExecuteGetCredential(
 	return _result, nil
 }
 
-// ExecutePrepareGetCredential calls executePrepareGetCredential on the remote Binder endpoint.
+// ExecutePrepareGetCredential invokes executePrepareGetCredential on the Binder endpoint and processes its reply.
 //
-// Example: call ExecutePrepareGetCredential on the ICredentialManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CredentialManagerProxy) ExecutePrepareGetCredential(
 	ctx context.Context,
 	request GetCredentialRequest,
@@ -301,9 +301,9 @@ func (p *CredentialManagerProxy) ExecutePrepareGetCredential(
 	return _result, nil
 }
 
-// ExecuteCreateCredential calls executeCreateCredential on the remote Binder endpoint.
+// ExecuteCreateCredential invokes executeCreateCredential on the Binder endpoint and processes its reply.
 //
-// Example: call ExecuteCreateCredential on the ICredentialManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CredentialManagerProxy) ExecuteCreateCredential(
 	ctx context.Context,
 	request CreateCredentialRequest,
@@ -410,9 +410,9 @@ func (p *CredentialManagerProxy) ExecuteCreateCredential(
 	return _result, nil
 }
 
-// GetCandidateCredentials calls getCandidateCredentials on the remote Binder endpoint.
+// GetCandidateCredentials invokes getCandidateCredentials on the Binder endpoint and processes its reply.
 //
-// Example: call GetCandidateCredentials on the ICredentialManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CredentialManagerProxy) GetCandidateCredentials(
 	ctx context.Context,
 	request GetCredentialRequest,
@@ -527,9 +527,9 @@ func (p *CredentialManagerProxy) GetCandidateCredentials(
 	return _result, nil
 }
 
-// ClearCredentialState calls clearCredentialState on the remote Binder endpoint.
+// ClearCredentialState invokes clearCredentialState on the Binder endpoint and processes its reply.
 //
-// Example: call ClearCredentialState on the ICredentialManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CredentialManagerProxy) ClearCredentialState(
 	ctx context.Context,
 	request ClearCredentialStateRequest,
@@ -636,9 +636,9 @@ func (p *CredentialManagerProxy) ClearCredentialState(
 	return _result, nil
 }
 
-// SetEnabledProviders calls setEnabledProviders on the remote Binder endpoint.
+// SetEnabledProviders invokes setEnabledProviders on the Binder endpoint and processes its reply.
 //
-// Example: call SetEnabledProviders on the ICredentialManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CredentialManagerProxy) SetEnabledProviders(
 	ctx context.Context,
 	primaryProviders []string,
@@ -763,9 +763,9 @@ func (p *CredentialManagerProxy) SetEnabledProviders(
 	return nil
 }
 
-// RegisterCredentialDescription calls registerCredentialDescription on the remote Binder endpoint.
+// RegisterCredentialDescription invokes registerCredentialDescription on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterCredentialDescription on the ICredentialManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CredentialManagerProxy) RegisterCredentialDescription(
 	ctx context.Context,
 	request RegisterCredentialDescriptionRequest,
@@ -848,9 +848,9 @@ func (p *CredentialManagerProxy) RegisterCredentialDescription(
 	return nil
 }
 
-// UnregisterCredentialDescription calls unregisterCredentialDescription on the remote Binder endpoint.
+// UnregisterCredentialDescription invokes unregisterCredentialDescription on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterCredentialDescription on the ICredentialManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CredentialManagerProxy) UnregisterCredentialDescription(
 	ctx context.Context,
 	request UnregisterCredentialDescriptionRequest,
@@ -933,9 +933,9 @@ func (p *CredentialManagerProxy) UnregisterCredentialDescription(
 	return nil
 }
 
-// IsEnabledCredentialProviderService calls isEnabledCredentialProviderService on the remote Binder endpoint.
+// IsEnabledCredentialProviderService invokes isEnabledCredentialProviderService on the Binder endpoint and processes its reply.
 //
-// Example: call IsEnabledCredentialProviderService on the ICredentialManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CredentialManagerProxy) IsEnabledCredentialProviderService(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -1023,9 +1023,9 @@ func (p *CredentialManagerProxy) IsEnabledCredentialProviderService(
 	return _result, nil
 }
 
-// GetCredentialProviderServices calls getCredentialProviderServices on the remote Binder endpoint.
+// GetCredentialProviderServices invokes getCredentialProviderServices on the Binder endpoint and processes its reply.
 //
-// Example: call GetCredentialProviderServices on the ICredentialManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CredentialManagerProxy) GetCredentialProviderServices(
 	ctx context.Context,
 	providerFilter int32,
@@ -1133,9 +1133,9 @@ func (p *CredentialManagerProxy) GetCredentialProviderServices(
 	return _result, nil
 }
 
-// GetCredentialProviderServicesForTesting calls getCredentialProviderServicesForTesting on the remote Binder endpoint.
+// GetCredentialProviderServicesForTesting invokes getCredentialProviderServicesForTesting on the Binder endpoint and processes its reply.
 //
-// Example: call GetCredentialProviderServicesForTesting on the ICredentialManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CredentialManagerProxy) GetCredentialProviderServicesForTesting(
 	ctx context.Context,
 	providerFilter int32,
@@ -1239,9 +1239,9 @@ func (p *CredentialManagerProxy) GetCredentialProviderServicesForTesting(
 	return _result, nil
 }
 
-// IsServiceEnabled calls isServiceEnabled on the remote Binder endpoint.
+// IsServiceEnabled invokes isServiceEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsServiceEnabled on the ICredentialManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CredentialManagerProxy) IsServiceEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {

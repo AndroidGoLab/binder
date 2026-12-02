@@ -40,9 +40,9 @@ func (p *TrustedPresentationListenerProxy) AsBinder() binder.IBinder {
 
 var _ ITrustedPresentationListener = (*TrustedPresentationListenerProxy)(nil)
 
-// OnTrustedPresentationChanged calls onTrustedPresentationChanged on the remote Binder endpoint.
+// OnTrustedPresentationChanged invokes onTrustedPresentationChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnTrustedPresentationChanged on the ITrustedPresentationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TrustedPresentationListenerProxy) OnTrustedPresentationChanged(
 	ctx context.Context,
 	enteredTrustedStateIds []int32,

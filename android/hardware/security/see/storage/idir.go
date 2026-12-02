@@ -40,9 +40,9 @@ func (p *DirProxy) AsBinder() binder.IBinder {
 
 var _ IDir = (*DirProxy)(nil)
 
-// ReadNextFilenames calls readNextFilenames on the remote Binder endpoint.
+// ReadNextFilenames invokes readNextFilenames on the Binder endpoint and processes its reply.
 //
-// Example: call ReadNextFilenames on the IDir service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DirProxy) ReadNextFilenames(
 	ctx context.Context,
 	maxCount int32,

@@ -214,9 +214,9 @@ func (p *DisplayManagerProxy) AsBinder() binder.IBinder {
 
 var _ IDisplayManager = (*DisplayManagerProxy)(nil)
 
-// GetDisplayInfo calls getDisplayInfo on the remote Binder endpoint.
+// GetDisplayInfo invokes getDisplayInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayInfo on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) GetDisplayInfo(
 	ctx context.Context,
 	displayId int32,
@@ -299,9 +299,9 @@ func (p *DisplayManagerProxy) GetDisplayInfo(
 	return _result, nil
 }
 
-// GetDisplayIds calls getDisplayIds on the remote Binder endpoint.
+// GetDisplayIds invokes getDisplayIds on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayIds on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) GetDisplayIds(
 	ctx context.Context,
 	includeDisabled bool,
@@ -392,9 +392,9 @@ func (p *DisplayManagerProxy) GetDisplayIds(
 	return _result, nil
 }
 
-// IsUidPresentOnDisplay calls isUidPresentOnDisplay on the remote Binder endpoint.
+// IsUidPresentOnDisplay invokes isUidPresentOnDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call IsUidPresentOnDisplay on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) IsUidPresentOnDisplay(
 	ctx context.Context,
 	uid int32,
@@ -476,9 +476,9 @@ func (p *DisplayManagerProxy) IsUidPresentOnDisplay(
 	return _result, nil
 }
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterCallback on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) RegisterCallback(
 	ctx context.Context,
 	callback IDisplayManagerCallback,
@@ -563,9 +563,9 @@ func (p *DisplayManagerProxy) RegisterCallback(
 	return nil
 }
 
-// RegisterCallbackWithEventMask calls registerCallbackWithEventMask on the remote Binder endpoint.
+// RegisterCallbackWithEventMask invokes registerCallbackWithEventMask on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterCallbackWithEventMask on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) RegisterCallbackWithEventMask(
 	ctx context.Context,
 	callback IDisplayManagerCallback,
@@ -654,9 +654,9 @@ func (p *DisplayManagerProxy) RegisterCallbackWithEventMask(
 	return nil
 }
 
-// StartWifiDisplayScan calls startWifiDisplayScan on the remote Binder endpoint.
+// StartWifiDisplayScan invokes startWifiDisplayScan on the Binder endpoint and processes its reply.
 //
-// Example: call StartWifiDisplayScan on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) StartWifiDisplayScan(
 	ctx context.Context,
 ) (_err error) {
@@ -725,9 +725,9 @@ func (p *DisplayManagerProxy) StartWifiDisplayScan(
 	return nil
 }
 
-// StopWifiDisplayScan calls stopWifiDisplayScan on the remote Binder endpoint.
+// StopWifiDisplayScan invokes stopWifiDisplayScan on the Binder endpoint and processes its reply.
 //
-// Example: call StopWifiDisplayScan on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) StopWifiDisplayScan(
 	ctx context.Context,
 ) (_err error) {
@@ -796,9 +796,9 @@ func (p *DisplayManagerProxy) StopWifiDisplayScan(
 	return nil
 }
 
-// ConnectWifiDisplay calls connectWifiDisplay on the remote Binder endpoint.
+// ConnectWifiDisplay invokes connectWifiDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call ConnectWifiDisplay on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) ConnectWifiDisplay(
 	ctx context.Context,
 	address string,
@@ -871,9 +871,9 @@ func (p *DisplayManagerProxy) ConnectWifiDisplay(
 	return nil
 }
 
-// DisconnectWifiDisplay calls disconnectWifiDisplay on the remote Binder endpoint.
+// DisconnectWifiDisplay invokes disconnectWifiDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call DisconnectWifiDisplay on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) DisconnectWifiDisplay(
 	ctx context.Context,
 ) (_err error) {
@@ -942,9 +942,9 @@ func (p *DisplayManagerProxy) DisconnectWifiDisplay(
 	return nil
 }
 
-// RenameWifiDisplay calls renameWifiDisplay on the remote Binder endpoint.
+// RenameWifiDisplay invokes renameWifiDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call RenameWifiDisplay on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) RenameWifiDisplay(
 	ctx context.Context,
 	address string,
@@ -1021,9 +1021,9 @@ func (p *DisplayManagerProxy) RenameWifiDisplay(
 	return nil
 }
 
-// ForgetWifiDisplay calls forgetWifiDisplay on the remote Binder endpoint.
+// ForgetWifiDisplay invokes forgetWifiDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call ForgetWifiDisplay on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) ForgetWifiDisplay(
 	ctx context.Context,
 	address string,
@@ -1096,9 +1096,9 @@ func (p *DisplayManagerProxy) ForgetWifiDisplay(
 	return nil
 }
 
-// PauseWifiDisplay calls pauseWifiDisplay on the remote Binder endpoint.
+// PauseWifiDisplay invokes pauseWifiDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call PauseWifiDisplay on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) PauseWifiDisplay(
 	ctx context.Context,
 ) (_err error) {
@@ -1167,9 +1167,9 @@ func (p *DisplayManagerProxy) PauseWifiDisplay(
 	return nil
 }
 
-// ResumeWifiDisplay calls resumeWifiDisplay on the remote Binder endpoint.
+// ResumeWifiDisplay invokes resumeWifiDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call ResumeWifiDisplay on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) ResumeWifiDisplay(
 	ctx context.Context,
 ) (_err error) {
@@ -1238,9 +1238,9 @@ func (p *DisplayManagerProxy) ResumeWifiDisplay(
 	return nil
 }
 
-// GetWifiDisplayStatus calls getWifiDisplayStatus on the remote Binder endpoint.
+// GetWifiDisplayStatus invokes getWifiDisplayStatus on the Binder endpoint and processes its reply.
 //
-// Example: call GetWifiDisplayStatus on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) GetWifiDisplayStatus(
 	ctx context.Context,
 ) (_result WifiDisplayStatus, _err error) {
@@ -1319,9 +1319,9 @@ func (p *DisplayManagerProxy) GetWifiDisplayStatus(
 	return _result, nil
 }
 
-// SetUserDisabledHdrTypes calls setUserDisabledHdrTypes on the remote Binder endpoint.
+// SetUserDisabledHdrTypes invokes setUserDisabledHdrTypes on the Binder endpoint and processes its reply.
 //
-// Example: call SetUserDisabledHdrTypes on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) SetUserDisabledHdrTypes(
 	ctx context.Context,
 	userDisabledTypes []int32,
@@ -1408,9 +1408,9 @@ func (p *DisplayManagerProxy) SetUserDisabledHdrTypes(
 	return nil
 }
 
-// SetAreUserDisabledHdrTypesAllowed calls setAreUserDisabledHdrTypesAllowed on the remote Binder endpoint.
+// SetAreUserDisabledHdrTypesAllowed invokes setAreUserDisabledHdrTypesAllowed on the Binder endpoint and processes its reply.
 //
-// Example: call SetAreUserDisabledHdrTypesAllowed on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) SetAreUserDisabledHdrTypesAllowed(
 	ctx context.Context,
 	areUserDisabledHdrTypesAllowed bool,
@@ -1483,9 +1483,9 @@ func (p *DisplayManagerProxy) SetAreUserDisabledHdrTypesAllowed(
 	return nil
 }
 
-// AreUserDisabledHdrTypesAllowed calls areUserDisabledHdrTypesAllowed on the remote Binder endpoint.
+// AreUserDisabledHdrTypesAllowed invokes areUserDisabledHdrTypesAllowed on the Binder endpoint and processes its reply.
 //
-// Example: call AreUserDisabledHdrTypesAllowed on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) AreUserDisabledHdrTypesAllowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1559,9 +1559,9 @@ func (p *DisplayManagerProxy) AreUserDisabledHdrTypesAllowed(
 	return _result, nil
 }
 
-// GetUserDisabledHdrTypes calls getUserDisabledHdrTypes on the remote Binder endpoint.
+// GetUserDisabledHdrTypes invokes getUserDisabledHdrTypes on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserDisabledHdrTypes on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) GetUserDisabledHdrTypes(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -1648,9 +1648,9 @@ func (p *DisplayManagerProxy) GetUserDisabledHdrTypes(
 	return _result, nil
 }
 
-// OverrideHdrTypes calls overrideHdrTypes on the remote Binder endpoint.
+// OverrideHdrTypes invokes overrideHdrTypes on the Binder endpoint and processes its reply.
 //
-// Example: call OverrideHdrTypes on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) OverrideHdrTypes(
 	ctx context.Context,
 	displayId int32,
@@ -1741,9 +1741,9 @@ func (p *DisplayManagerProxy) OverrideHdrTypes(
 	return nil
 }
 
-// RequestColorMode calls requestColorMode on the remote Binder endpoint.
+// RequestColorMode invokes requestColorMode on the Binder endpoint and processes its reply.
 //
-// Example: call RequestColorMode on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) RequestColorMode(
 	ctx context.Context,
 	displayId int32,
@@ -1820,9 +1820,9 @@ func (p *DisplayManagerProxy) RequestColorMode(
 	return nil
 }
 
-// CreateVirtualDisplay calls createVirtualDisplay on the remote Binder endpoint.
+// CreateVirtualDisplay invokes createVirtualDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call CreateVirtualDisplay on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) CreateVirtualDisplay(
 	ctx context.Context,
 	virtualDisplayConfig VirtualDisplayConfig,
@@ -1934,9 +1934,9 @@ func (p *DisplayManagerProxy) CreateVirtualDisplay(
 	return _result, nil
 }
 
-// ResizeVirtualDisplay calls resizeVirtualDisplay on the remote Binder endpoint.
+// ResizeVirtualDisplay invokes resizeVirtualDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call ResizeVirtualDisplay on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) ResizeVirtualDisplay(
 	ctx context.Context,
 	token IVirtualDisplayCallback,
@@ -2033,9 +2033,9 @@ func (p *DisplayManagerProxy) ResizeVirtualDisplay(
 	return nil
 }
 
-// SetVirtualDisplaySurface calls setVirtualDisplaySurface on the remote Binder endpoint.
+// SetVirtualDisplaySurface invokes setVirtualDisplaySurface on the Binder endpoint and processes its reply.
 //
-// Example: call SetVirtualDisplaySurface on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) SetVirtualDisplaySurface(
 	ctx context.Context,
 	token IVirtualDisplayCallback,
@@ -2130,9 +2130,9 @@ func (p *DisplayManagerProxy) SetVirtualDisplaySurface(
 	return nil
 }
 
-// ReleaseVirtualDisplay calls releaseVirtualDisplay on the remote Binder endpoint.
+// ReleaseVirtualDisplay invokes releaseVirtualDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call ReleaseVirtualDisplay on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) ReleaseVirtualDisplay(
 	ctx context.Context,
 	token IVirtualDisplayCallback,
@@ -2217,9 +2217,9 @@ func (p *DisplayManagerProxy) ReleaseVirtualDisplay(
 	return nil
 }
 
-// SetVirtualDisplayState calls setVirtualDisplayState on the remote Binder endpoint.
+// SetVirtualDisplayState invokes setVirtualDisplayState on the Binder endpoint and processes its reply.
 //
-// Example: call SetVirtualDisplayState on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) SetVirtualDisplayState(
 	ctx context.Context,
 	token IVirtualDisplayCallback,
@@ -2308,9 +2308,9 @@ func (p *DisplayManagerProxy) SetVirtualDisplayState(
 	return nil
 }
 
-// GetStableDisplaySize calls getStableDisplaySize on the remote Binder endpoint.
+// GetStableDisplaySize invokes getStableDisplaySize on the Binder endpoint and processes its reply.
 //
-// Example: call GetStableDisplaySize on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) GetStableDisplaySize(
 	ctx context.Context,
 ) (_result graphics.Point, _err error) {
@@ -2389,9 +2389,9 @@ func (p *DisplayManagerProxy) GetStableDisplaySize(
 	return _result, nil
 }
 
-// GetBrightnessEvents calls getBrightnessEvents on the remote Binder endpoint.
+// GetBrightnessEvents invokes getBrightnessEvents on the Binder endpoint and processes its reply.
 //
-// Example: call GetBrightnessEvents on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) GetBrightnessEvents(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -2474,9 +2474,9 @@ func (p *DisplayManagerProxy) GetBrightnessEvents(
 	return _result, nil
 }
 
-// GetAmbientBrightnessStats calls getAmbientBrightnessStats on the remote Binder endpoint.
+// GetAmbientBrightnessStats invokes getAmbientBrightnessStats on the Binder endpoint and processes its reply.
 //
-// Example: call GetAmbientBrightnessStats on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) GetAmbientBrightnessStats(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
@@ -2555,9 +2555,9 @@ func (p *DisplayManagerProxy) GetAmbientBrightnessStats(
 	return _result, nil
 }
 
-// SetBrightnessConfigurationForUser calls setBrightnessConfigurationForUser on the remote Binder endpoint.
+// SetBrightnessConfigurationForUser invokes setBrightnessConfigurationForUser on the Binder endpoint and processes its reply.
 //
-// Example: call SetBrightnessConfigurationForUser on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) SetBrightnessConfigurationForUser(
 	ctx context.Context,
 	c BrightnessConfiguration,
@@ -2644,9 +2644,9 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForUser(
 	return nil
 }
 
-// SetBrightnessConfigurationForDisplay calls setBrightnessConfigurationForDisplay on the remote Binder endpoint.
+// SetBrightnessConfigurationForDisplay invokes setBrightnessConfigurationForDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call SetBrightnessConfigurationForDisplay on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) SetBrightnessConfigurationForDisplay(
 	ctx context.Context,
 	c BrightnessConfiguration,
@@ -2737,9 +2737,9 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForDisplay(
 	return nil
 }
 
-// GetBrightnessConfigurationForDisplay calls getBrightnessConfigurationForDisplay on the remote Binder endpoint.
+// GetBrightnessConfigurationForDisplay invokes getBrightnessConfigurationForDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call GetBrightnessConfigurationForDisplay on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) GetBrightnessConfigurationForDisplay(
 	ctx context.Context,
 	uniqueDisplayId string,
@@ -2826,9 +2826,9 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForDisplay(
 	return _result, nil
 }
 
-// GetBrightnessConfigurationForUser calls getBrightnessConfigurationForUser on the remote Binder endpoint.
+// GetBrightnessConfigurationForUser invokes getBrightnessConfigurationForUser on the Binder endpoint and processes its reply.
 //
-// Example: call GetBrightnessConfigurationForUser on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) GetBrightnessConfigurationForUser(
 	ctx context.Context,
 ) (_result BrightnessConfiguration, _err error) {
@@ -2911,9 +2911,9 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForUser(
 	return _result, nil
 }
 
-// GetDefaultBrightnessConfiguration calls getDefaultBrightnessConfiguration on the remote Binder endpoint.
+// GetDefaultBrightnessConfiguration invokes getDefaultBrightnessConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultBrightnessConfiguration on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) GetDefaultBrightnessConfiguration(
 	ctx context.Context,
 ) (_result BrightnessConfiguration, _err error) {
@@ -2992,9 +2992,9 @@ func (p *DisplayManagerProxy) GetDefaultBrightnessConfiguration(
 	return _result, nil
 }
 
-// IsMinimalPostProcessingRequested calls isMinimalPostProcessingRequested on the remote Binder endpoint.
+// IsMinimalPostProcessingRequested invokes isMinimalPostProcessingRequested on the Binder endpoint and processes its reply.
 //
-// Example: call IsMinimalPostProcessingRequested on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) IsMinimalPostProcessingRequested(
 	ctx context.Context,
 	displayId int32,
@@ -3072,9 +3072,9 @@ func (p *DisplayManagerProxy) IsMinimalPostProcessingRequested(
 	return _result, nil
 }
 
-// SetTemporaryBrightness calls setTemporaryBrightness on the remote Binder endpoint.
+// SetTemporaryBrightness invokes setTemporaryBrightness on the Binder endpoint and processes its reply.
 //
-// Example: call SetTemporaryBrightness on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) SetTemporaryBrightness(
 	ctx context.Context,
 	displayId int32,
@@ -3151,9 +3151,9 @@ func (p *DisplayManagerProxy) SetTemporaryBrightness(
 	return nil
 }
 
-// SetBrightness calls setBrightness on the remote Binder endpoint.
+// SetBrightness invokes setBrightness on the Binder endpoint and processes its reply.
 //
-// Example: call SetBrightness on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) SetBrightness(
 	ctx context.Context,
 	displayId int32,
@@ -3230,9 +3230,9 @@ func (p *DisplayManagerProxy) SetBrightness(
 	return nil
 }
 
-// GetBrightness calls getBrightness on the remote Binder endpoint.
+// GetBrightness invokes getBrightness on the Binder endpoint and processes its reply.
 //
-// Example: call GetBrightness on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) GetBrightness(
 	ctx context.Context,
 	displayId int32,
@@ -3310,9 +3310,9 @@ func (p *DisplayManagerProxy) GetBrightness(
 	return _result, nil
 }
 
-// SetTemporaryAutoBrightnessAdjustment calls setTemporaryAutoBrightnessAdjustment on the remote Binder endpoint.
+// SetTemporaryAutoBrightnessAdjustment invokes setTemporaryAutoBrightnessAdjustment on the Binder endpoint and processes its reply.
 //
-// Example: call SetTemporaryAutoBrightnessAdjustment on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) SetTemporaryAutoBrightnessAdjustment(
 	ctx context.Context,
 	adjustment float32,
@@ -3385,9 +3385,9 @@ func (p *DisplayManagerProxy) SetTemporaryAutoBrightnessAdjustment(
 	return nil
 }
 
-// GetMinimumBrightnessCurve calls getMinimumBrightnessCurve on the remote Binder endpoint.
+// GetMinimumBrightnessCurve invokes getMinimumBrightnessCurve on the Binder endpoint and processes its reply.
 //
-// Example: call GetMinimumBrightnessCurve on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) GetMinimumBrightnessCurve(
 	ctx context.Context,
 ) (_result Curve, _err error) {
@@ -3466,9 +3466,9 @@ func (p *DisplayManagerProxy) GetMinimumBrightnessCurve(
 	return _result, nil
 }
 
-// GetBrightnessInfo calls getBrightnessInfo on the remote Binder endpoint.
+// GetBrightnessInfo invokes getBrightnessInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetBrightnessInfo on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) GetBrightnessInfo(
 	ctx context.Context,
 	displayId int32,
@@ -3551,9 +3551,9 @@ func (p *DisplayManagerProxy) GetBrightnessInfo(
 	return _result, nil
 }
 
-// GetPreferredWideGamutColorSpaceId calls getPreferredWideGamutColorSpaceId on the remote Binder endpoint.
+// GetPreferredWideGamutColorSpaceId invokes getPreferredWideGamutColorSpaceId on the Binder endpoint and processes its reply.
 //
-// Example: call GetPreferredWideGamutColorSpaceId on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) GetPreferredWideGamutColorSpaceId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -3627,9 +3627,9 @@ func (p *DisplayManagerProxy) GetPreferredWideGamutColorSpaceId(
 	return _result, nil
 }
 
-// SetUserPreferredDisplayMode calls setUserPreferredDisplayMode on the remote Binder endpoint.
+// SetUserPreferredDisplayMode invokes setUserPreferredDisplayMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetUserPreferredDisplayMode on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) SetUserPreferredDisplayMode(
 	ctx context.Context,
 	displayId int32,
@@ -3720,9 +3720,9 @@ func (p *DisplayManagerProxy) SetUserPreferredDisplayMode(
 	return nil
 }
 
-// GetUserPreferredDisplayMode calls getUserPreferredDisplayMode on the remote Binder endpoint.
+// GetUserPreferredDisplayMode invokes getUserPreferredDisplayMode on the Binder endpoint and processes its reply.
 //
-// Example: call GetUserPreferredDisplayMode on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) GetUserPreferredDisplayMode(
 	ctx context.Context,
 	displayId int32,
@@ -3807,9 +3807,9 @@ func (p *DisplayManagerProxy) GetUserPreferredDisplayMode(
 	return _result, nil
 }
 
-// GetSystemPreferredDisplayMode calls getSystemPreferredDisplayMode on the remote Binder endpoint.
+// GetSystemPreferredDisplayMode invokes getSystemPreferredDisplayMode on the Binder endpoint and processes its reply.
 //
-// Example: call GetSystemPreferredDisplayMode on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) GetSystemPreferredDisplayMode(
 	ctx context.Context,
 	displayId int32,
@@ -3894,9 +3894,9 @@ func (p *DisplayManagerProxy) GetSystemPreferredDisplayMode(
 	return _result, nil
 }
 
-// SetHdrConversionMode calls setHdrConversionMode on the remote Binder endpoint.
+// SetHdrConversionMode invokes setHdrConversionMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetHdrConversionMode on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) SetHdrConversionMode(
 	ctx context.Context,
 	hdrConversionMode HdrConversionMode,
@@ -3975,9 +3975,9 @@ func (p *DisplayManagerProxy) SetHdrConversionMode(
 	return nil
 }
 
-// GetHdrConversionModeSetting calls getHdrConversionModeSetting on the remote Binder endpoint.
+// GetHdrConversionModeSetting invokes getHdrConversionModeSetting on the Binder endpoint and processes its reply.
 //
-// Example: call GetHdrConversionModeSetting on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) GetHdrConversionModeSetting(
 	ctx context.Context,
 ) (_result HdrConversionMode, _err error) {
@@ -4056,9 +4056,9 @@ func (p *DisplayManagerProxy) GetHdrConversionModeSetting(
 	return _result, nil
 }
 
-// GetHdrConversionMode calls getHdrConversionMode on the remote Binder endpoint.
+// GetHdrConversionMode invokes getHdrConversionMode on the Binder endpoint and processes its reply.
 //
-// Example: call GetHdrConversionMode on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) GetHdrConversionMode(
 	ctx context.Context,
 ) (_result HdrConversionMode, _err error) {
@@ -4137,9 +4137,9 @@ func (p *DisplayManagerProxy) GetHdrConversionMode(
 	return _result, nil
 }
 
-// GetSupportedHdrOutputTypes calls getSupportedHdrOutputTypes on the remote Binder endpoint.
+// GetSupportedHdrOutputTypes invokes getSupportedHdrOutputTypes on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedHdrOutputTypes on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) GetSupportedHdrOutputTypes(
 	ctx context.Context,
 ) (_result []int32, _err error) {
@@ -4226,9 +4226,9 @@ func (p *DisplayManagerProxy) GetSupportedHdrOutputTypes(
 	return _result, nil
 }
 
-// SetShouldAlwaysRespectAppRequestedMode calls setShouldAlwaysRespectAppRequestedMode on the remote Binder endpoint.
+// SetShouldAlwaysRespectAppRequestedMode invokes setShouldAlwaysRespectAppRequestedMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetShouldAlwaysRespectAppRequestedMode on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) SetShouldAlwaysRespectAppRequestedMode(
 	ctx context.Context,
 	enabled bool,
@@ -4301,9 +4301,9 @@ func (p *DisplayManagerProxy) SetShouldAlwaysRespectAppRequestedMode(
 	return nil
 }
 
-// ShouldAlwaysRespectAppRequestedMode calls shouldAlwaysRespectAppRequestedMode on the remote Binder endpoint.
+// ShouldAlwaysRespectAppRequestedMode invokes shouldAlwaysRespectAppRequestedMode on the Binder endpoint and processes its reply.
 //
-// Example: call ShouldAlwaysRespectAppRequestedMode on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) ShouldAlwaysRespectAppRequestedMode(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -4377,9 +4377,9 @@ func (p *DisplayManagerProxy) ShouldAlwaysRespectAppRequestedMode(
 	return _result, nil
 }
 
-// SetRefreshRateSwitchingType calls setRefreshRateSwitchingType on the remote Binder endpoint.
+// SetRefreshRateSwitchingType invokes setRefreshRateSwitchingType on the Binder endpoint and processes its reply.
 //
-// Example: call SetRefreshRateSwitchingType on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) SetRefreshRateSwitchingType(
 	ctx context.Context,
 	newValue int32,
@@ -4452,9 +4452,9 @@ func (p *DisplayManagerProxy) SetRefreshRateSwitchingType(
 	return nil
 }
 
-// GetRefreshRateSwitchingType calls getRefreshRateSwitchingType on the remote Binder endpoint.
+// GetRefreshRateSwitchingType invokes getRefreshRateSwitchingType on the Binder endpoint and processes its reply.
 //
-// Example: call GetRefreshRateSwitchingType on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) GetRefreshRateSwitchingType(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -4528,9 +4528,9 @@ func (p *DisplayManagerProxy) GetRefreshRateSwitchingType(
 	return _result, nil
 }
 
-// GetDisplayDecorationSupport calls getDisplayDecorationSupport on the remote Binder endpoint.
+// GetDisplayDecorationSupport invokes getDisplayDecorationSupport on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayDecorationSupport on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) GetDisplayDecorationSupport(
 	ctx context.Context,
 	displayId int32,
@@ -4613,9 +4613,9 @@ func (p *DisplayManagerProxy) GetDisplayDecorationSupport(
 	return _result, nil
 }
 
-// SetDisplayIdToMirror calls setDisplayIdToMirror on the remote Binder endpoint.
+// SetDisplayIdToMirror invokes setDisplayIdToMirror on the Binder endpoint and processes its reply.
 //
-// Example: call SetDisplayIdToMirror on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) SetDisplayIdToMirror(
 	ctx context.Context,
 	token binder.IBinder,
@@ -4704,9 +4704,9 @@ func (p *DisplayManagerProxy) SetDisplayIdToMirror(
 	return nil
 }
 
-// GetOverlaySupport calls getOverlaySupport on the remote Binder endpoint.
+// GetOverlaySupport invokes getOverlaySupport on the Binder endpoint and processes its reply.
 //
-// Example: call GetOverlaySupport on the IDisplayManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DisplayManagerProxy) GetOverlaySupport(
 	ctx context.Context,
 ) (_result hardware.OverlayProperties, _err error) {
@@ -4785,9 +4785,9 @@ func (p *DisplayManagerProxy) GetOverlaySupport(
 	return _result, nil
 }
 
-// EnableConnectedDisplay calls enableConnectedDisplay on the remote Binder endpoint.
+// EnableConnectedDisplay invokes enableConnectedDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call EnableConnectedDisplay on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) EnableConnectedDisplay(
 	ctx context.Context,
 	displayId int32,
@@ -4860,9 +4860,9 @@ func (p *DisplayManagerProxy) EnableConnectedDisplay(
 	return nil
 }
 
-// DisableConnectedDisplay calls disableConnectedDisplay on the remote Binder endpoint.
+// DisableConnectedDisplay invokes disableConnectedDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call DisableConnectedDisplay on the IDisplayManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DisplayManagerProxy) DisableConnectedDisplay(
 	ctx context.Context,
 	displayId int32,

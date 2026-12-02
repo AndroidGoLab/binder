@@ -58,9 +58,9 @@ func (p *DeviceStateManagerProxy) AsBinder() binder.IBinder {
 
 var _ IDeviceStateManager = (*DeviceStateManagerProxy)(nil)
 
-// GetDeviceStateInfo calls getDeviceStateInfo on the remote Binder endpoint.
+// GetDeviceStateInfo invokes getDeviceStateInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetDeviceStateInfo on the IDeviceStateManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *DeviceStateManagerProxy) GetDeviceStateInfo(
 	ctx context.Context,
 ) (_result DeviceStateInfo, _err error) {
@@ -139,9 +139,9 @@ func (p *DeviceStateManagerProxy) GetDeviceStateInfo(
 	return _result, nil
 }
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterCallback on the IDeviceStateManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DeviceStateManagerProxy) RegisterCallback(
 	ctx context.Context,
 	callback IDeviceStateManagerCallback,
@@ -226,9 +226,9 @@ func (p *DeviceStateManagerProxy) RegisterCallback(
 	return nil
 }
 
-// RequestState calls requestState on the remote Binder endpoint.
+// RequestState invokes requestState on the Binder endpoint and processes its reply.
 //
-// Example: call RequestState on the IDeviceStateManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DeviceStateManagerProxy) RequestState(
 	ctx context.Context,
 	token binder.IBinder,
@@ -321,9 +321,9 @@ func (p *DeviceStateManagerProxy) RequestState(
 	return nil
 }
 
-// CancelStateRequest calls cancelStateRequest on the remote Binder endpoint.
+// CancelStateRequest invokes cancelStateRequest on the Binder endpoint and processes its reply.
 //
-// Example: call CancelStateRequest on the IDeviceStateManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DeviceStateManagerProxy) CancelStateRequest(
 	ctx context.Context,
 ) (_err error) {
@@ -392,9 +392,9 @@ func (p *DeviceStateManagerProxy) CancelStateRequest(
 	return nil
 }
 
-// RequestBaseStateOverride calls requestBaseStateOverride on the remote Binder endpoint.
+// RequestBaseStateOverride invokes requestBaseStateOverride on the Binder endpoint and processes its reply.
 //
-// Example: call RequestBaseStateOverride on the IDeviceStateManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DeviceStateManagerProxy) RequestBaseStateOverride(
 	ctx context.Context,
 	token binder.IBinder,
@@ -487,9 +487,9 @@ func (p *DeviceStateManagerProxy) RequestBaseStateOverride(
 	return nil
 }
 
-// CancelBaseStateOverride calls cancelBaseStateOverride on the remote Binder endpoint.
+// CancelBaseStateOverride invokes cancelBaseStateOverride on the Binder endpoint and processes its reply.
 //
-// Example: call CancelBaseStateOverride on the IDeviceStateManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DeviceStateManagerProxy) CancelBaseStateOverride(
 	ctx context.Context,
 ) (_err error) {
@@ -558,9 +558,9 @@ func (p *DeviceStateManagerProxy) CancelBaseStateOverride(
 	return nil
 }
 
-// OnStateRequestOverlayDismissed calls onStateRequestOverlayDismissed on the remote Binder endpoint.
+// OnStateRequestOverlayDismissed invokes onStateRequestOverlayDismissed on the Binder endpoint and processes its reply.
 //
-// Example: call OnStateRequestOverlayDismissed on the IDeviceStateManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DeviceStateManagerProxy) OnStateRequestOverlayDismissed(
 	ctx context.Context,
 	shouldCancelRequest bool,

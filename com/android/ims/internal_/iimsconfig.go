@@ -65,9 +65,9 @@ func (p *ImsConfigProxy) AsBinder() binder.IBinder {
 
 var _ IImsConfig = (*ImsConfigProxy)(nil)
 
-// GetProvisionedValue calls getProvisionedValue on the remote Binder endpoint.
+// GetProvisionedValue invokes getProvisionedValue on the Binder endpoint and processes its reply.
 //
-// Example: call GetProvisionedValue on the IImsConfig service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsConfigProxy) GetProvisionedValue(
 	ctx context.Context,
 	item int32,
@@ -145,9 +145,9 @@ func (p *ImsConfigProxy) GetProvisionedValue(
 	return _result, nil
 }
 
-// GetProvisionedStringValue calls getProvisionedStringValue on the remote Binder endpoint.
+// GetProvisionedStringValue invokes getProvisionedStringValue on the Binder endpoint and processes its reply.
 //
-// Example: call GetProvisionedStringValue on the IImsConfig service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsConfigProxy) GetProvisionedStringValue(
 	ctx context.Context,
 	item int32,
@@ -225,9 +225,9 @@ func (p *ImsConfigProxy) GetProvisionedStringValue(
 	return _result, nil
 }
 
-// SetProvisionedValue calls setProvisionedValue on the remote Binder endpoint.
+// SetProvisionedValue invokes setProvisionedValue on the Binder endpoint and processes its reply.
 //
-// Example: call SetProvisionedValue on the IImsConfig service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsConfigProxy) SetProvisionedValue(
 	ctx context.Context,
 	item int32,
@@ -309,9 +309,9 @@ func (p *ImsConfigProxy) SetProvisionedValue(
 	return _result, nil
 }
 
-// SetProvisionedStringValue calls setProvisionedStringValue on the remote Binder endpoint.
+// SetProvisionedStringValue invokes setProvisionedStringValue on the Binder endpoint and processes its reply.
 //
-// Example: call SetProvisionedStringValue on the IImsConfig service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsConfigProxy) SetProvisionedStringValue(
 	ctx context.Context,
 	item int32,
@@ -393,9 +393,9 @@ func (p *ImsConfigProxy) SetProvisionedStringValue(
 	return _result, nil
 }
 
-// GetFeatureValue calls getFeatureValue on the remote Binder endpoint.
+// GetFeatureValue invokes getFeatureValue on the Binder endpoint without a service reply.
 //
-// Example: call GetFeatureValue on the IImsConfig service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsConfigProxy) GetFeatureValue(
 	ctx context.Context,
 	feature int32,
@@ -469,9 +469,9 @@ func (p *ImsConfigProxy) GetFeatureValue(
 	return _err
 }
 
-// SetFeatureValue calls setFeatureValue on the remote Binder endpoint.
+// SetFeatureValue invokes setFeatureValue on the Binder endpoint without a service reply.
 //
-// Example: call SetFeatureValue on the IImsConfig service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsConfigProxy) SetFeatureValue(
 	ctx context.Context,
 	feature int32,
@@ -549,9 +549,9 @@ func (p *ImsConfigProxy) SetFeatureValue(
 	return _err
 }
 
-// GetVolteProvisioned calls getVolteProvisioned on the remote Binder endpoint.
+// GetVolteProvisioned invokes getVolteProvisioned on the Binder endpoint and processes its reply.
 //
-// Example: call GetVolteProvisioned on the IImsConfig service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ImsConfigProxy) GetVolteProvisioned(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -625,9 +625,9 @@ func (p *ImsConfigProxy) GetVolteProvisioned(
 	return _result, nil
 }
 
-// GetVideoQuality calls getVideoQuality on the remote Binder endpoint.
+// GetVideoQuality invokes getVideoQuality on the Binder endpoint without a service reply.
 //
-// Example: call GetVideoQuality on the IImsConfig service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsConfigProxy) GetVideoQuality(
 	ctx context.Context,
 	listener ims.ImsConfigListener,
@@ -693,9 +693,9 @@ func (p *ImsConfigProxy) GetVideoQuality(
 	return _err
 }
 
-// SetVideoQuality calls setVideoQuality on the remote Binder endpoint.
+// SetVideoQuality invokes setVideoQuality on the Binder endpoint without a service reply.
 //
-// Example: call SetVideoQuality on the IImsConfig service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsConfigProxy) SetVideoQuality(
 	ctx context.Context,
 	quality int32,

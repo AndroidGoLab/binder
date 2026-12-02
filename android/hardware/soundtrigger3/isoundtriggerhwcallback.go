@@ -47,9 +47,9 @@ func (p *SoundTriggerHwCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISoundTriggerHwCallback = (*SoundTriggerHwCallbackProxy)(nil)
 
-// ModelUnloaded calls modelUnloaded on the remote Binder endpoint.
+// ModelUnloaded invokes modelUnloaded on the Binder endpoint and processes its reply.
 //
-// Example: call ModelUnloaded on the ISoundTriggerHwCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SoundTriggerHwCallbackProxy) ModelUnloaded(
 	ctx context.Context,
 	model int32,
@@ -122,9 +122,9 @@ func (p *SoundTriggerHwCallbackProxy) ModelUnloaded(
 	return nil
 }
 
-// PhraseRecognitionCallback calls phraseRecognitionCallback on the remote Binder endpoint.
+// PhraseRecognitionCallback invokes phraseRecognitionCallback on the Binder endpoint and processes its reply.
 //
-// Example: call PhraseRecognitionCallback on the ISoundTriggerHwCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SoundTriggerHwCallbackProxy) PhraseRecognitionCallback(
 	ctx context.Context,
 	model int32,
@@ -207,9 +207,9 @@ func (p *SoundTriggerHwCallbackProxy) PhraseRecognitionCallback(
 	return nil
 }
 
-// RecognitionCallback calls recognitionCallback on the remote Binder endpoint.
+// RecognitionCallback invokes recognitionCallback on the Binder endpoint and processes its reply.
 //
-// Example: call RecognitionCallback on the ISoundTriggerHwCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SoundTriggerHwCallbackProxy) RecognitionCallback(
 	ctx context.Context,
 	model int32,

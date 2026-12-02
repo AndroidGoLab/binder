@@ -40,9 +40,9 @@ func (p *AccessibilityInputMethodSessionCallbackProxy) AsBinder() binder.IBinder
 
 var _ IAccessibilityInputMethodSessionCallback = (*AccessibilityInputMethodSessionCallbackProxy)(nil)
 
-// SessionCreated calls sessionCreated on the remote Binder endpoint.
+// SessionCreated invokes sessionCreated on the Binder endpoint without a service reply.
 //
-// Example: call SessionCreated on the IAccessibilityInputMethodSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AccessibilityInputMethodSessionCallbackProxy) SessionCreated(
 	ctx context.Context,
 	session IAccessibilityInputMethodSession,

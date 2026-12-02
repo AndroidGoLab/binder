@@ -41,9 +41,9 @@ func (p *WallpaperEffectsGenerationServiceProxy) AsBinder() binder.IBinder {
 
 var _ IWallpaperEffectsGenerationService = (*WallpaperEffectsGenerationServiceProxy)(nil)
 
-// OnGenerateCinematicEffect calls onGenerateCinematicEffect on the remote Binder endpoint.
+// OnGenerateCinematicEffect invokes onGenerateCinematicEffect on the Binder endpoint without a service reply.
 //
-// Example: call OnGenerateCinematicEffect on the IWallpaperEffectsGenerationService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WallpaperEffectsGenerationServiceProxy) OnGenerateCinematicEffect(
 	ctx context.Context,
 	request appWallpapereffectsgeneration.CinematicEffectRequest,

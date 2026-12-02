@@ -51,9 +51,9 @@ func (p *TvAdServiceProxy) AsBinder() binder.IBinder {
 
 var _ ITvAdService = (*TvAdServiceProxy)(nil)
 
-// RegisterCallback calls registerCallback on the remote Binder endpoint.
+// RegisterCallback invokes registerCallback on the Binder endpoint without a service reply.
 //
-// Example: call RegisterCallback on the ITvAdService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdServiceProxy) RegisterCallback(
 	ctx context.Context,
 	callback ITvAdServiceCallback,
@@ -119,9 +119,9 @@ func (p *TvAdServiceProxy) RegisterCallback(
 	return _err
 }
 
-// UnregisterCallback calls unregisterCallback on the remote Binder endpoint.
+// UnregisterCallback invokes unregisterCallback on the Binder endpoint without a service reply.
 //
-// Example: call UnregisterCallback on the ITvAdService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdServiceProxy) UnregisterCallback(
 	ctx context.Context,
 	callback ITvAdServiceCallback,
@@ -187,9 +187,9 @@ func (p *TvAdServiceProxy) UnregisterCallback(
 	return _err
 }
 
-// CreateSession calls createSession on the remote Binder endpoint.
+// CreateSession invokes createSession on the Binder endpoint without a service reply.
 //
-// Example: call CreateSession on the ITvAdService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdServiceProxy) CreateSession(
 	ctx context.Context,
 	channel view.InputChannel,
@@ -273,9 +273,9 @@ func (p *TvAdServiceProxy) CreateSession(
 	return _err
 }
 
-// SendAppLinkCommand calls sendAppLinkCommand on the remote Binder endpoint.
+// SendAppLinkCommand invokes sendAppLinkCommand on the Binder endpoint without a service reply.
 //
-// Example: call SendAppLinkCommand on the ITvAdService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TvAdServiceProxy) SendAppLinkCommand(
 	ctx context.Context,
 	command os.Bundle,

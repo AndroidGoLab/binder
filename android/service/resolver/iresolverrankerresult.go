@@ -40,9 +40,9 @@ func (p *ResolverRankerResultProxy) AsBinder() binder.IBinder {
 
 var _ IResolverRankerResult = (*ResolverRankerResultProxy)(nil)
 
-// SendResult calls sendResult on the remote Binder endpoint.
+// SendResult invokes sendResult on the Binder endpoint without a service reply.
 //
-// Example: call SendResult on the IResolverRankerResult service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ResolverRankerResultProxy) SendResult(
 	ctx context.Context,
 	results []ResolverTarget,

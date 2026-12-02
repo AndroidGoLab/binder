@@ -40,9 +40,9 @@ func (p *UserVisibleJobObserverProxy) AsBinder() binder.IBinder {
 
 var _ IUserVisibleJobObserver = (*UserVisibleJobObserverProxy)(nil)
 
-// OnUserVisibleJobStateChanged calls onUserVisibleJobStateChanged on the remote Binder endpoint.
+// OnUserVisibleJobStateChanged invokes onUserVisibleJobStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnUserVisibleJobStateChanged on the IUserVisibleJobObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UserVisibleJobObserverProxy) OnUserVisibleJobStateChanged(
 	ctx context.Context,
 	summary UserVisibleJobSummary,

@@ -40,9 +40,9 @@ func (p *NearbyMediaDevicesUpdateCallbackProxy) AsBinder() binder.IBinder {
 
 var _ INearbyMediaDevicesUpdateCallback = (*NearbyMediaDevicesUpdateCallbackProxy)(nil)
 
-// OnDevicesUpdated calls onDevicesUpdated on the remote Binder endpoint.
+// OnDevicesUpdated invokes onDevicesUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnDevicesUpdated on the INearbyMediaDevicesUpdateCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *NearbyMediaDevicesUpdateCallbackProxy) OnDevicesUpdated(
 	ctx context.Context,
 	nearbyDevices []NearbyDevice,

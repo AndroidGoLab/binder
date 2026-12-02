@@ -40,9 +40,9 @@ func (p *DreamOverlayProxy) AsBinder() binder.IBinder {
 
 var _ IDreamOverlay = (*DreamOverlayProxy)(nil)
 
-// GetClient calls getClient on the remote Binder endpoint.
+// GetClient invokes getClient on the Binder endpoint and processes its reply.
 //
-// Example: call GetClient on the IDreamOverlay service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *DreamOverlayProxy) GetClient(
 	ctx context.Context,
 	callback IDreamOverlayClientCallback,

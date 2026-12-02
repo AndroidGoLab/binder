@@ -46,9 +46,9 @@ func (p *MbmsStreamingSessionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IMbmsStreamingSessionCallback = (*MbmsStreamingSessionCallbackProxy)(nil)
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IMbmsStreamingSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MbmsStreamingSessionCallbackProxy) OnError(
 	ctx context.Context,
 	errorCode int32,
@@ -114,9 +114,9 @@ func (p *MbmsStreamingSessionCallbackProxy) OnError(
 	return _err
 }
 
-// OnStreamingServicesUpdated calls onStreamingServicesUpdated on the remote Binder endpoint.
+// OnStreamingServicesUpdated invokes onStreamingServicesUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnStreamingServicesUpdated on the IMbmsStreamingSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MbmsStreamingSessionCallbackProxy) OnStreamingServicesUpdated(
 	ctx context.Context,
 	services []StreamingServiceInfo,
@@ -198,9 +198,9 @@ func (p *MbmsStreamingSessionCallbackProxy) OnStreamingServicesUpdated(
 	return _err
 }
 
-// OnMiddlewareReady calls onMiddlewareReady on the remote Binder endpoint.
+// OnMiddlewareReady invokes onMiddlewareReady on the Binder endpoint without a service reply.
 //
-// Example: call OnMiddlewareReady on the IMbmsStreamingSessionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MbmsStreamingSessionCallbackProxy) OnMiddlewareReady(
 	ctx context.Context,
 ) (_err error) {

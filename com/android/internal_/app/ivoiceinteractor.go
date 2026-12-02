@@ -63,9 +63,9 @@ func (p *VoiceInteractorProxy) AsBinder() binder.IBinder {
 
 var _ IVoiceInteractor = (*VoiceInteractorProxy)(nil)
 
-// StartConfirmation calls startConfirmation on the remote Binder endpoint.
+// StartConfirmation invokes startConfirmation on the Binder endpoint and processes its reply.
 //
-// Example: call StartConfirmation on the IVoiceInteractor service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractorProxy) StartConfirmation(
 	ctx context.Context,
 	callback IVoiceInteractorCallback,
@@ -182,9 +182,9 @@ func (p *VoiceInteractorProxy) StartConfirmation(
 	return _result, nil
 }
 
-// StartPickOption calls startPickOption on the remote Binder endpoint.
+// StartPickOption invokes startPickOption on the Binder endpoint and processes its reply.
 //
-// Example: call StartPickOption on the IVoiceInteractor service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractorProxy) StartPickOption(
 	ctx context.Context,
 	callback IVoiceInteractorCallback,
@@ -325,9 +325,9 @@ func (p *VoiceInteractorProxy) StartPickOption(
 	return _result, nil
 }
 
-// StartCompleteVoice calls startCompleteVoice on the remote Binder endpoint.
+// StartCompleteVoice invokes startCompleteVoice on the Binder endpoint and processes its reply.
 //
-// Example: call StartCompleteVoice on the IVoiceInteractor service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractorProxy) StartCompleteVoice(
 	ctx context.Context,
 	callback IVoiceInteractorCallback,
@@ -444,9 +444,9 @@ func (p *VoiceInteractorProxy) StartCompleteVoice(
 	return _result, nil
 }
 
-// StartAbortVoice calls startAbortVoice on the remote Binder endpoint.
+// StartAbortVoice invokes startAbortVoice on the Binder endpoint and processes its reply.
 //
-// Example: call StartAbortVoice on the IVoiceInteractor service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractorProxy) StartAbortVoice(
 	ctx context.Context,
 	callback IVoiceInteractorCallback,
@@ -563,9 +563,9 @@ func (p *VoiceInteractorProxy) StartAbortVoice(
 	return _result, nil
 }
 
-// StartCommand calls startCommand on the remote Binder endpoint.
+// StartCommand invokes startCommand on the Binder endpoint and processes its reply.
 //
-// Example: call StartCommand on the IVoiceInteractor service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractorProxy) StartCommand(
 	ctx context.Context,
 	callback IVoiceInteractorCallback,
@@ -676,9 +676,9 @@ func (p *VoiceInteractorProxy) StartCommand(
 	return _result, nil
 }
 
-// SupportsCommands calls supportsCommands on the remote Binder endpoint.
+// SupportsCommands invokes supportsCommands on the Binder endpoint and processes its reply.
 //
-// Example: call SupportsCommands on the IVoiceInteractor service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractorProxy) SupportsCommands(
 	ctx context.Context,
 	commands []string,
@@ -787,9 +787,9 @@ func (p *VoiceInteractorProxy) SupportsCommands(
 	return _result, nil
 }
 
-// NotifyDirectActionsChanged calls notifyDirectActionsChanged on the remote Binder endpoint.
+// NotifyDirectActionsChanged invokes notifyDirectActionsChanged on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyDirectActionsChanged on the IVoiceInteractor service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractorProxy) NotifyDirectActionsChanged(
 	ctx context.Context,
 	taskId int32,
@@ -878,9 +878,9 @@ func (p *VoiceInteractorProxy) NotifyDirectActionsChanged(
 	return nil
 }
 
-// SetKillCallback calls setKillCallback on the remote Binder endpoint.
+// SetKillCallback invokes setKillCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetKillCallback on the IVoiceInteractor service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractorProxy) SetKillCallback(
 	ctx context.Context,
 	callback os.ICancellationSignal,

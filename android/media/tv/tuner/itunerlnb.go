@@ -56,9 +56,9 @@ func (p *TunerLnbProxy) AsBinder() binder.IBinder {
 
 var _ ITunerLnb = (*TunerLnbProxy)(nil)
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetCallback on the ITunerLnb service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerLnbProxy) SetCallback(
 	ctx context.Context,
 	tunerLnbCallback ITunerLnbCallback,
@@ -143,9 +143,9 @@ func (p *TunerLnbProxy) SetCallback(
 	return nil
 }
 
-// SetVoltage calls setVoltage on the remote Binder endpoint.
+// SetVoltage invokes setVoltage on the Binder endpoint and processes its reply.
 //
-// Example: call SetVoltage on the ITunerLnb service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerLnbProxy) SetVoltage(
 	ctx context.Context,
 	voltage tvTuner.LnbVoltage,
@@ -218,9 +218,9 @@ func (p *TunerLnbProxy) SetVoltage(
 	return nil
 }
 
-// SetTone calls setTone on the remote Binder endpoint.
+// SetTone invokes setTone on the Binder endpoint and processes its reply.
 //
-// Example: call SetTone on the ITunerLnb service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerLnbProxy) SetTone(
 	ctx context.Context,
 	tone tvTuner.LnbTone,
@@ -293,9 +293,9 @@ func (p *TunerLnbProxy) SetTone(
 	return nil
 }
 
-// SetSatellitePosition calls setSatellitePosition on the remote Binder endpoint.
+// SetSatellitePosition invokes setSatellitePosition on the Binder endpoint and processes its reply.
 //
-// Example: call SetSatellitePosition on the ITunerLnb service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerLnbProxy) SetSatellitePosition(
 	ctx context.Context,
 	position tvTuner.LnbPosition,
@@ -368,9 +368,9 @@ func (p *TunerLnbProxy) SetSatellitePosition(
 	return nil
 }
 
-// SendDiseqcMessage calls sendDiseqcMessage on the remote Binder endpoint.
+// SendDiseqcMessage invokes sendDiseqcMessage on the Binder endpoint and processes its reply.
 //
-// Example: call SendDiseqcMessage on the ITunerLnb service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerLnbProxy) SendDiseqcMessage(
 	ctx context.Context,
 	diseqcMessage []byte,
@@ -451,9 +451,9 @@ func (p *TunerLnbProxy) SendDiseqcMessage(
 	return nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the ITunerLnb service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TunerLnbProxy) Close(
 	ctx context.Context,
 ) (_err error) {

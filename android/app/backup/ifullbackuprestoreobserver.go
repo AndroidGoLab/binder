@@ -58,9 +58,9 @@ func (p *FullBackupRestoreObserverProxy) AsBinder() binder.IBinder {
 
 var _ IFullBackupRestoreObserver = (*FullBackupRestoreObserverProxy)(nil)
 
-// OnStartBackup calls onStartBackup on the remote Binder endpoint.
+// OnStartBackup invokes onStartBackup on the Binder endpoint without a service reply.
 //
-// Example: call OnStartBackup on the IFullBackupRestoreObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FullBackupRestoreObserverProxy) OnStartBackup(
 	ctx context.Context,
 ) (_err error) {
@@ -118,9 +118,9 @@ func (p *FullBackupRestoreObserverProxy) OnStartBackup(
 	return _err
 }
 
-// OnBackupPackage calls onBackupPackage on the remote Binder endpoint.
+// OnBackupPackage invokes onBackupPackage on the Binder endpoint without a service reply.
 //
-// Example: call OnBackupPackage on the IFullBackupRestoreObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FullBackupRestoreObserverProxy) OnBackupPackage(
 	ctx context.Context,
 	name string,
@@ -182,9 +182,9 @@ func (p *FullBackupRestoreObserverProxy) OnBackupPackage(
 	return _err
 }
 
-// OnEndBackup calls onEndBackup on the remote Binder endpoint.
+// OnEndBackup invokes onEndBackup on the Binder endpoint without a service reply.
 //
-// Example: call OnEndBackup on the IFullBackupRestoreObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FullBackupRestoreObserverProxy) OnEndBackup(
 	ctx context.Context,
 ) (_err error) {
@@ -242,9 +242,9 @@ func (p *FullBackupRestoreObserverProxy) OnEndBackup(
 	return _err
 }
 
-// OnStartRestore calls onStartRestore on the remote Binder endpoint.
+// OnStartRestore invokes onStartRestore on the Binder endpoint without a service reply.
 //
-// Example: call OnStartRestore on the IFullBackupRestoreObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FullBackupRestoreObserverProxy) OnStartRestore(
 	ctx context.Context,
 ) (_err error) {
@@ -302,9 +302,9 @@ func (p *FullBackupRestoreObserverProxy) OnStartRestore(
 	return _err
 }
 
-// OnRestorePackage calls onRestorePackage on the remote Binder endpoint.
+// OnRestorePackage invokes onRestorePackage on the Binder endpoint without a service reply.
 //
-// Example: call OnRestorePackage on the IFullBackupRestoreObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FullBackupRestoreObserverProxy) OnRestorePackage(
 	ctx context.Context,
 	name string,
@@ -366,9 +366,9 @@ func (p *FullBackupRestoreObserverProxy) OnRestorePackage(
 	return _err
 }
 
-// OnEndRestore calls onEndRestore on the remote Binder endpoint.
+// OnEndRestore invokes onEndRestore on the Binder endpoint without a service reply.
 //
-// Example: call OnEndRestore on the IFullBackupRestoreObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FullBackupRestoreObserverProxy) OnEndRestore(
 	ctx context.Context,
 ) (_err error) {
@@ -426,9 +426,9 @@ func (p *FullBackupRestoreObserverProxy) OnEndRestore(
 	return _err
 }
 
-// OnTimeout calls onTimeout on the remote Binder endpoint.
+// OnTimeout invokes onTimeout on the Binder endpoint without a service reply.
 //
-// Example: call OnTimeout on the IFullBackupRestoreObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FullBackupRestoreObserverProxy) OnTimeout(
 	ctx context.Context,
 ) (_err error) {

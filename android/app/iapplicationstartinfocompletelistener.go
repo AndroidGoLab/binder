@@ -40,9 +40,9 @@ func (p *ApplicationStartInfoCompleteListenerProxy) AsBinder() binder.IBinder {
 
 var _ IApplicationStartInfoCompleteListener = (*ApplicationStartInfoCompleteListenerProxy)(nil)
 
-// OnApplicationStartInfoComplete calls onApplicationStartInfoComplete on the remote Binder endpoint.
+// OnApplicationStartInfoComplete invokes onApplicationStartInfoComplete on the Binder endpoint and processes its reply.
 //
-// Example: call OnApplicationStartInfoComplete on the IApplicationStartInfoCompleteListener service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ApplicationStartInfoCompleteListenerProxy) OnApplicationStartInfoComplete(
 	ctx context.Context,
 	applicationStartInfo ApplicationStartInfo,

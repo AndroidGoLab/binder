@@ -64,9 +64,9 @@ func (p *ConfirmationUIProxy) AsBinder() binder.IBinder {
 
 var _ IConfirmationUI = (*ConfirmationUIProxy)(nil)
 
-// Abort calls abort on the remote Binder endpoint.
+// Abort invokes abort on the Binder endpoint and processes its reply.
 //
-// Example: call Abort on the IConfirmationUI service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConfirmationUIProxy) Abort(
 	ctx context.Context,
 ) (_err error) {
@@ -135,9 +135,9 @@ func (p *ConfirmationUIProxy) Abort(
 	return nil
 }
 
-// DeliverSecureInputEvent calls deliverSecureInputEvent on the remote Binder endpoint.
+// DeliverSecureInputEvent invokes deliverSecureInputEvent on the Binder endpoint and processes its reply.
 //
-// Example: call DeliverSecureInputEvent on the IConfirmationUI service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConfirmationUIProxy) DeliverSecureInputEvent(
 	ctx context.Context,
 	secureInputToken keymint.HardwareAuthToken,
@@ -216,9 +216,9 @@ func (p *ConfirmationUIProxy) DeliverSecureInputEvent(
 	return nil
 }
 
-// PromptUserConfirmation calls promptUserConfirmation on the remote Binder endpoint.
+// PromptUserConfirmation invokes promptUserConfirmation on the Binder endpoint and processes its reply.
 //
-// Example: call PromptUserConfirmation on the IConfirmationUI service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ConfirmationUIProxy) PromptUserConfirmation(
 	ctx context.Context,
 	resultCB IConfirmationResultCallback,

@@ -55,9 +55,9 @@ func (p *CryptoPluginProxy) AsBinder() binder.IBinder {
 
 var _ ICryptoPlugin = (*CryptoPluginProxy)(nil)
 
-// Decrypt calls decrypt on the remote Binder endpoint.
+// Decrypt invokes decrypt on the Binder endpoint and processes its reply.
 //
-// Example: call Decrypt on the ICryptoPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CryptoPluginProxy) Decrypt(
 	ctx context.Context,
 	args DecryptArgs,
@@ -141,9 +141,9 @@ func (p *CryptoPluginProxy) Decrypt(
 	return _result, nil
 }
 
-// GetLogMessages calls getLogMessages on the remote Binder endpoint.
+// GetLogMessages invokes getLogMessages on the Binder endpoint and processes its reply.
 //
-// Example: call GetLogMessages on the ICryptoPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CryptoPluginProxy) GetLogMessages(
 	ctx context.Context,
 ) (_result []LogMessage, _err error) {
@@ -235,9 +235,9 @@ func (p *CryptoPluginProxy) GetLogMessages(
 	return _result, nil
 }
 
-// NotifyResolution calls notifyResolution on the remote Binder endpoint.
+// NotifyResolution invokes notifyResolution on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyResolution on the ICryptoPlugin service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CryptoPluginProxy) NotifyResolution(
 	ctx context.Context,
 	width int32,
@@ -314,9 +314,9 @@ func (p *CryptoPluginProxy) NotifyResolution(
 	return nil
 }
 
-// RequiresSecureDecoderComponent calls requiresSecureDecoderComponent on the remote Binder endpoint.
+// RequiresSecureDecoderComponent invokes requiresSecureDecoderComponent on the Binder endpoint and processes its reply.
 //
-// Example: call RequiresSecureDecoderComponent on the ICryptoPlugin service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CryptoPluginProxy) RequiresSecureDecoderComponent(
 	ctx context.Context,
 	mime string,
@@ -394,9 +394,9 @@ func (p *CryptoPluginProxy) RequiresSecureDecoderComponent(
 	return _result, nil
 }
 
-// SetMediaDrmSession calls setMediaDrmSession on the remote Binder endpoint.
+// SetMediaDrmSession invokes setMediaDrmSession on the Binder endpoint and processes its reply.
 //
-// Example: call SetMediaDrmSession on the ICryptoPlugin service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CryptoPluginProxy) SetMediaDrmSession(
 	ctx context.Context,
 	sessionId []byte,
@@ -477,9 +477,9 @@ func (p *CryptoPluginProxy) SetMediaDrmSession(
 	return nil
 }
 
-// SetSharedBufferBase calls setSharedBufferBase on the remote Binder endpoint.
+// SetSharedBufferBase invokes setSharedBufferBase on the Binder endpoint and processes its reply.
 //
-// Example: call SetSharedBufferBase on the ICryptoPlugin service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CryptoPluginProxy) SetSharedBufferBase(
 	ctx context.Context,
 	base SharedBuffer,

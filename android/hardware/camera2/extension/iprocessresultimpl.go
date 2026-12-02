@@ -44,9 +44,9 @@ func (p *ProcessResultImplProxy) AsBinder() binder.IBinder {
 
 var _ IProcessResultImpl = (*ProcessResultImplProxy)(nil)
 
-// OnCaptureCompleted calls onCaptureCompleted on the remote Binder endpoint.
+// OnCaptureCompleted invokes onCaptureCompleted on the Binder endpoint and processes its reply.
 //
-// Example: call OnCaptureCompleted on the IProcessResultImpl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ProcessResultImplProxy) OnCaptureCompleted(
 	ctx context.Context,
 	shutterTimestamp int64,
@@ -129,9 +129,9 @@ func (p *ProcessResultImplProxy) OnCaptureCompleted(
 	return nil
 }
 
-// OnCaptureProcessProgressed calls onCaptureProcessProgressed on the remote Binder endpoint.
+// OnCaptureProcessProgressed invokes onCaptureProcessProgressed on the Binder endpoint and processes its reply.
 //
-// Example: call OnCaptureProcessProgressed on the IProcessResultImpl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ProcessResultImplProxy) OnCaptureProcessProgressed(
 	ctx context.Context,
 	progress int32,

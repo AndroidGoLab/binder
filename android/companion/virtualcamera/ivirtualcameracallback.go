@@ -47,9 +47,9 @@ func (p *VirtualCameraCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IVirtualCameraCallback = (*VirtualCameraCallbackProxy)(nil)
 
-// OnStreamConfigured calls onStreamConfigured on the remote Binder endpoint.
+// OnStreamConfigured invokes onStreamConfigured on the Binder endpoint without a service reply.
 //
-// Example: call OnStreamConfigured on the IVirtualCameraCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VirtualCameraCallbackProxy) OnStreamConfigured(
 	ctx context.Context,
 	streamId int32,
@@ -133,9 +133,9 @@ func (p *VirtualCameraCallbackProxy) OnStreamConfigured(
 	return _err
 }
 
-// OnProcessCaptureRequest calls onProcessCaptureRequest on the remote Binder endpoint.
+// OnProcessCaptureRequest invokes onProcessCaptureRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnProcessCaptureRequest on the IVirtualCameraCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VirtualCameraCallbackProxy) OnProcessCaptureRequest(
 	ctx context.Context,
 	streamId int32,
@@ -201,9 +201,9 @@ func (p *VirtualCameraCallbackProxy) OnProcessCaptureRequest(
 	return _err
 }
 
-// OnStreamClosed calls onStreamClosed on the remote Binder endpoint.
+// OnStreamClosed invokes onStreamClosed on the Binder endpoint without a service reply.
 //
-// Example: call OnStreamClosed on the IVirtualCameraCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VirtualCameraCallbackProxy) OnStreamClosed(
 	ctx context.Context,
 	streamId int32,

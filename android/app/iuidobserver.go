@@ -55,9 +55,9 @@ func (p *UidObserverProxy) AsBinder() binder.IBinder {
 
 var _ IUidObserver = (*UidObserverProxy)(nil)
 
-// OnUidGone calls onUidGone on the remote Binder endpoint.
+// OnUidGone invokes onUidGone on the Binder endpoint without a service reply.
 //
-// Example: call OnUidGone on the IUidObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UidObserverProxy) OnUidGone(
 	ctx context.Context,
 	uid int32,
@@ -123,9 +123,9 @@ func (p *UidObserverProxy) OnUidGone(
 	return _err
 }
 
-// OnUidActive calls onUidActive on the remote Binder endpoint.
+// OnUidActive invokes onUidActive on the Binder endpoint without a service reply.
 //
-// Example: call OnUidActive on the IUidObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UidObserverProxy) OnUidActive(
 	ctx context.Context,
 	uid int32,
@@ -187,9 +187,9 @@ func (p *UidObserverProxy) OnUidActive(
 	return _err
 }
 
-// OnUidIdle calls onUidIdle on the remote Binder endpoint.
+// OnUidIdle invokes onUidIdle on the Binder endpoint without a service reply.
 //
-// Example: call OnUidIdle on the IUidObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UidObserverProxy) OnUidIdle(
 	ctx context.Context,
 	uid int32,
@@ -255,9 +255,9 @@ func (p *UidObserverProxy) OnUidIdle(
 	return _err
 }
 
-// OnUidStateChanged calls onUidStateChanged on the remote Binder endpoint.
+// OnUidStateChanged invokes onUidStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnUidStateChanged on the IUidObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UidObserverProxy) OnUidStateChanged(
 	ctx context.Context,
 	uid int32,
@@ -331,9 +331,9 @@ func (p *UidObserverProxy) OnUidStateChanged(
 	return _err
 }
 
-// OnUidProcAdjChanged calls onUidProcAdjChanged on the remote Binder endpoint.
+// OnUidProcAdjChanged invokes onUidProcAdjChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnUidProcAdjChanged on the IUidObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UidObserverProxy) OnUidProcAdjChanged(
 	ctx context.Context,
 	uid int32,
@@ -399,9 +399,9 @@ func (p *UidObserverProxy) OnUidProcAdjChanged(
 	return _err
 }
 
-// OnUidCachedChanged calls onUidCachedChanged on the remote Binder endpoint.
+// OnUidCachedChanged invokes onUidCachedChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnUidCachedChanged on the IUidObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UidObserverProxy) OnUidCachedChanged(
 	ctx context.Context,
 	uid int32,

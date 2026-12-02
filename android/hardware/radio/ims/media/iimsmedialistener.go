@@ -46,9 +46,9 @@ func (p *ImsMediaListenerProxy) AsBinder() binder.IBinder {
 
 var _ IImsMediaListener = (*ImsMediaListenerProxy)(nil)
 
-// OnOpenSessionSuccess calls onOpenSessionSuccess on the remote Binder endpoint.
+// OnOpenSessionSuccess invokes onOpenSessionSuccess on the Binder endpoint without a service reply.
 //
-// Example: call OnOpenSessionSuccess on the IImsMediaListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaListenerProxy) OnOpenSessionSuccess(
 	ctx context.Context,
 	sessionId int32,
@@ -118,9 +118,9 @@ func (p *ImsMediaListenerProxy) OnOpenSessionSuccess(
 	return _err
 }
 
-// OnOpenSessionFailure calls onOpenSessionFailure on the remote Binder endpoint.
+// OnOpenSessionFailure invokes onOpenSessionFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnOpenSessionFailure on the IImsMediaListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaListenerProxy) OnOpenSessionFailure(
 	ctx context.Context,
 	sessionId int32,
@@ -186,9 +186,9 @@ func (p *ImsMediaListenerProxy) OnOpenSessionFailure(
 	return _err
 }
 
-// OnSessionClosed calls onSessionClosed on the remote Binder endpoint.
+// OnSessionClosed invokes onSessionClosed on the Binder endpoint without a service reply.
 //
-// Example: call OnSessionClosed on the IImsMediaListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsMediaListenerProxy) OnSessionClosed(
 	ctx context.Context,
 	sessionId int32,

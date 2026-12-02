@@ -40,9 +40,9 @@ func (p *AddTileResultCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IAddTileResultCallback = (*AddTileResultCallbackProxy)(nil)
 
-// OnTileRequest calls onTileRequest on the remote Binder endpoint.
+// OnTileRequest invokes onTileRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnTileRequest on the IAddTileResultCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AddTileResultCallbackProxy) OnTileRequest(
 	ctx context.Context,
 	userResponse int32,

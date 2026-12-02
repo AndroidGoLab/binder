@@ -82,9 +82,9 @@ func (p *UceServiceProxy) AsBinder() binder.IBinder {
 
 var _ IUceService = (*UceServiceProxy)(nil)
 
-// StartService calls startService on the remote Binder endpoint.
+// StartService invokes startService on the Binder endpoint and processes its reply.
 //
-// Example: call StartService on the IUceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UceServiceProxy) StartService(
 	ctx context.Context,
 	uceListener IUceListener,
@@ -174,9 +174,9 @@ func (p *UceServiceProxy) StartService(
 	return _result, nil
 }
 
-// StopService calls stopService on the remote Binder endpoint.
+// StopService invokes stopService on the Binder endpoint and processes its reply.
 //
-// Example: call StopService on the IUceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UceServiceProxy) StopService(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -250,9 +250,9 @@ func (p *UceServiceProxy) StopService(
 	return _result, nil
 }
 
-// IsServiceStarted calls isServiceStarted on the remote Binder endpoint.
+// IsServiceStarted invokes isServiceStarted on the Binder endpoint and processes its reply.
 //
-// Example: call IsServiceStarted on the IUceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UceServiceProxy) IsServiceStarted(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -326,9 +326,9 @@ func (p *UceServiceProxy) IsServiceStarted(
 	return _result, nil
 }
 
-// CreateOptionsService calls createOptionsService on the remote Binder endpoint.
+// CreateOptionsService invokes createOptionsService on the Binder endpoint and processes its reply.
 //
-// Example: call CreateOptionsService on the IUceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UceServiceProxy) CreateOptionsService(
 	ctx context.Context,
 	optionsListener options.IOptionsListener,
@@ -459,9 +459,9 @@ func (p *UceServiceProxy) CreateOptionsService(
 	return _result, _outOptionsServiceListenerHdl, nil
 }
 
-// CreateOptionsServiceForSubscription calls createOptionsServiceForSubscription on the remote Binder endpoint.
+// CreateOptionsServiceForSubscription invokes createOptionsServiceForSubscription on the Binder endpoint and processes its reply.
 //
-// Example: call CreateOptionsServiceForSubscription on the IUceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 	ctx context.Context,
 	optionsListener options.IOptionsListener,
@@ -596,9 +596,9 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 	return _result, _outOptionsServiceListenerHdl, nil
 }
 
-// DestroyOptionsService calls destroyOptionsService on the remote Binder endpoint.
+// DestroyOptionsService invokes destroyOptionsService on the Binder endpoint and processes its reply.
 //
-// Example: call DestroyOptionsService on the IUceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UceServiceProxy) DestroyOptionsService(
 	ctx context.Context,
 	optionsServiceHandle int32,
@@ -671,9 +671,9 @@ func (p *UceServiceProxy) DestroyOptionsService(
 	return nil
 }
 
-// CreatePresenceService calls createPresenceService on the remote Binder endpoint.
+// CreatePresenceService invokes createPresenceService on the Binder endpoint and processes its reply.
 //
-// Example: call CreatePresenceService on the IUceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UceServiceProxy) CreatePresenceService(
 	ctx context.Context,
 	presenceServiceListener presence.IPresenceListener,
@@ -804,9 +804,9 @@ func (p *UceServiceProxy) CreatePresenceService(
 	return _result, _outPresenceServiceListenerHdl, nil
 }
 
-// CreatePresenceServiceForSubscription calls createPresenceServiceForSubscription on the remote Binder endpoint.
+// CreatePresenceServiceForSubscription invokes createPresenceServiceForSubscription on the Binder endpoint and processes its reply.
 //
-// Example: call CreatePresenceServiceForSubscription on the IUceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 	ctx context.Context,
 	presenceServiceListener presence.IPresenceListener,
@@ -941,9 +941,9 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 	return _result, _outPresenceServiceListenerHdl, nil
 }
 
-// DestroyPresenceService calls destroyPresenceService on the remote Binder endpoint.
+// DestroyPresenceService invokes destroyPresenceService on the Binder endpoint and processes its reply.
 //
-// Example: call DestroyPresenceService on the IUceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *UceServiceProxy) DestroyPresenceService(
 	ctx context.Context,
 	presenceServiceHdl int32,
@@ -1016,9 +1016,9 @@ func (p *UceServiceProxy) DestroyPresenceService(
 	return nil
 }
 
-// GetServiceStatus calls getServiceStatus on the remote Binder endpoint.
+// GetServiceStatus invokes getServiceStatus on the Binder endpoint and processes its reply.
 //
-// Example: call GetServiceStatus on the IUceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UceServiceProxy) GetServiceStatus(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -1092,9 +1092,9 @@ func (p *UceServiceProxy) GetServiceStatus(
 	return _result, nil
 }
 
-// GetPresenceService calls getPresenceService on the remote Binder endpoint.
+// GetPresenceService invokes getPresenceService on the Binder endpoint and processes its reply.
 //
-// Example: call GetPresenceService on the IUceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UceServiceProxy) GetPresenceService(
 	ctx context.Context,
 ) (_result presence.IPresenceService, _err error) {
@@ -1179,9 +1179,9 @@ func (p *UceServiceProxy) GetPresenceService(
 	return _result, nil
 }
 
-// GetPresenceServiceForSubscription calls getPresenceServiceForSubscription on the remote Binder endpoint.
+// GetPresenceServiceForSubscription invokes getPresenceServiceForSubscription on the Binder endpoint and processes its reply.
 //
-// Example: call GetPresenceServiceForSubscription on the IUceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 	ctx context.Context,
 	iccId string,
@@ -1270,9 +1270,9 @@ func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 	return _result, nil
 }
 
-// GetOptionsService calls getOptionsService on the remote Binder endpoint.
+// GetOptionsService invokes getOptionsService on the Binder endpoint and processes its reply.
 //
-// Example: call GetOptionsService on the IUceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UceServiceProxy) GetOptionsService(
 	ctx context.Context,
 ) (_result options.IOptionsService, _err error) {
@@ -1357,9 +1357,9 @@ func (p *UceServiceProxy) GetOptionsService(
 	return _result, nil
 }
 
-// GetOptionsServiceForSubscription calls getOptionsServiceForSubscription on the remote Binder endpoint.
+// GetOptionsServiceForSubscription invokes getOptionsServiceForSubscription on the Binder endpoint and processes its reply.
 //
-// Example: call GetOptionsServiceForSubscription on the IUceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *UceServiceProxy) GetOptionsServiceForSubscription(
 	ctx context.Context,
 	iccId string,

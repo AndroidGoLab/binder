@@ -169,9 +169,9 @@ func (p *ImsCallSessionListenerProxy) AsBinder() binder.IBinder {
 
 var _ IImsCallSessionListener = (*ImsCallSessionListenerProxy)(nil)
 
-// CallSessionInitiating calls callSessionInitiating on the remote Binder endpoint.
+// CallSessionInitiating invokes callSessionInitiating on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionInitiating on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionInitiating(
 	ctx context.Context,
 	profile ims.ImsCallProfile,
@@ -239,9 +239,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionInitiating(
 	return _err
 }
 
-// CallSessionInitiatingFailed calls callSessionInitiatingFailed on the remote Binder endpoint.
+// CallSessionInitiatingFailed invokes callSessionInitiatingFailed on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionInitiatingFailed on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionInitiatingFailed(
 	ctx context.Context,
 	reasonInfo ims.ImsReasonInfo,
@@ -309,9 +309,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionInitiatingFailed(
 	return _err
 }
 
-// CallSessionProgressing calls callSessionProgressing on the remote Binder endpoint.
+// CallSessionProgressing invokes callSessionProgressing on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionProgressing on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionProgressing(
 	ctx context.Context,
 	profile ims.ImsStreamMediaProfile,
@@ -379,9 +379,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionProgressing(
 	return _err
 }
 
-// CallSessionInitiated calls callSessionInitiated on the remote Binder endpoint.
+// CallSessionInitiated invokes callSessionInitiated on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionInitiated on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionInitiated(
 	ctx context.Context,
 	profile ims.ImsCallProfile,
@@ -449,9 +449,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionInitiated(
 	return _err
 }
 
-// CallSessionInitiatedFailed calls callSessionInitiatedFailed on the remote Binder endpoint.
+// CallSessionInitiatedFailed invokes callSessionInitiatedFailed on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionInitiatedFailed on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionInitiatedFailed(
 	ctx context.Context,
 	reasonInfo ims.ImsReasonInfo,
@@ -519,9 +519,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionInitiatedFailed(
 	return _err
 }
 
-// CallSessionTerminated calls callSessionTerminated on the remote Binder endpoint.
+// CallSessionTerminated invokes callSessionTerminated on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionTerminated on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionTerminated(
 	ctx context.Context,
 	reasonInfo ims.ImsReasonInfo,
@@ -589,9 +589,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionTerminated(
 	return _err
 }
 
-// CallSessionHeld calls callSessionHeld on the remote Binder endpoint.
+// CallSessionHeld invokes callSessionHeld on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionHeld on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionHeld(
 	ctx context.Context,
 	profile ims.ImsCallProfile,
@@ -659,9 +659,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionHeld(
 	return _err
 }
 
-// CallSessionHoldFailed calls callSessionHoldFailed on the remote Binder endpoint.
+// CallSessionHoldFailed invokes callSessionHoldFailed on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionHoldFailed on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionHoldFailed(
 	ctx context.Context,
 	reasonInfo ims.ImsReasonInfo,
@@ -729,9 +729,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionHoldFailed(
 	return _err
 }
 
-// CallSessionHoldReceived calls callSessionHoldReceived on the remote Binder endpoint.
+// CallSessionHoldReceived invokes callSessionHoldReceived on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionHoldReceived on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionHoldReceived(
 	ctx context.Context,
 	profile ims.ImsCallProfile,
@@ -799,9 +799,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionHoldReceived(
 	return _err
 }
 
-// CallSessionResumed calls callSessionResumed on the remote Binder endpoint.
+// CallSessionResumed invokes callSessionResumed on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionResumed on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionResumed(
 	ctx context.Context,
 	profile ims.ImsCallProfile,
@@ -869,9 +869,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionResumed(
 	return _err
 }
 
-// CallSessionResumeFailed calls callSessionResumeFailed on the remote Binder endpoint.
+// CallSessionResumeFailed invokes callSessionResumeFailed on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionResumeFailed on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionResumeFailed(
 	ctx context.Context,
 	reasonInfo ims.ImsReasonInfo,
@@ -939,9 +939,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionResumeFailed(
 	return _err
 }
 
-// CallSessionResumeReceived calls callSessionResumeReceived on the remote Binder endpoint.
+// CallSessionResumeReceived invokes callSessionResumeReceived on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionResumeReceived on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionResumeReceived(
 	ctx context.Context,
 	profile ims.ImsCallProfile,
@@ -1009,9 +1009,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionResumeReceived(
 	return _err
 }
 
-// CallSessionMergeStarted calls callSessionMergeStarted on the remote Binder endpoint.
+// CallSessionMergeStarted invokes callSessionMergeStarted on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionMergeStarted on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionMergeStarted(
 	ctx context.Context,
 	newSession internal.IImsCallSession,
@@ -1087,9 +1087,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionMergeStarted(
 	return _err
 }
 
-// CallSessionMergeComplete calls callSessionMergeComplete on the remote Binder endpoint.
+// CallSessionMergeComplete invokes callSessionMergeComplete on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionMergeComplete on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionMergeComplete(
 	ctx context.Context,
 	session internal.IImsCallSession,
@@ -1155,9 +1155,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionMergeComplete(
 	return _err
 }
 
-// CallSessionMergeFailed calls callSessionMergeFailed on the remote Binder endpoint.
+// CallSessionMergeFailed invokes callSessionMergeFailed on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionMergeFailed on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionMergeFailed(
 	ctx context.Context,
 	reasonInfo ims.ImsReasonInfo,
@@ -1225,9 +1225,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionMergeFailed(
 	return _err
 }
 
-// CallSessionUpdated calls callSessionUpdated on the remote Binder endpoint.
+// CallSessionUpdated invokes callSessionUpdated on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionUpdated on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionUpdated(
 	ctx context.Context,
 	profile ims.ImsCallProfile,
@@ -1295,9 +1295,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionUpdated(
 	return _err
 }
 
-// CallSessionUpdateFailed calls callSessionUpdateFailed on the remote Binder endpoint.
+// CallSessionUpdateFailed invokes callSessionUpdateFailed on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionUpdateFailed on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionUpdateFailed(
 	ctx context.Context,
 	reasonInfo ims.ImsReasonInfo,
@@ -1365,9 +1365,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionUpdateFailed(
 	return _err
 }
 
-// CallSessionUpdateReceived calls callSessionUpdateReceived on the remote Binder endpoint.
+// CallSessionUpdateReceived invokes callSessionUpdateReceived on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionUpdateReceived on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionUpdateReceived(
 	ctx context.Context,
 	profile ims.ImsCallProfile,
@@ -1435,9 +1435,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionUpdateReceived(
 	return _err
 }
 
-// CallSessionConferenceExtended calls callSessionConferenceExtended on the remote Binder endpoint.
+// CallSessionConferenceExtended invokes callSessionConferenceExtended on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionConferenceExtended on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionConferenceExtended(
 	ctx context.Context,
 	newSession internal.IImsCallSession,
@@ -1513,9 +1513,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionConferenceExtended(
 	return _err
 }
 
-// CallSessionConferenceExtendFailed calls callSessionConferenceExtendFailed on the remote Binder endpoint.
+// CallSessionConferenceExtendFailed invokes callSessionConferenceExtendFailed on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionConferenceExtendFailed on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionConferenceExtendFailed(
 	ctx context.Context,
 	reasonInfo ims.ImsReasonInfo,
@@ -1583,9 +1583,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionConferenceExtendFailed(
 	return _err
 }
 
-// CallSessionConferenceExtendReceived calls callSessionConferenceExtendReceived on the remote Binder endpoint.
+// CallSessionConferenceExtendReceived invokes callSessionConferenceExtendReceived on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionConferenceExtendReceived on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionConferenceExtendReceived(
 	ctx context.Context,
 	newSession internal.IImsCallSession,
@@ -1661,9 +1661,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionConferenceExtendReceived(
 	return _err
 }
 
-// CallSessionInviteParticipantsRequestDelivered calls callSessionInviteParticipantsRequestDelivered on the remote Binder endpoint.
+// CallSessionInviteParticipantsRequestDelivered invokes callSessionInviteParticipantsRequestDelivered on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionInviteParticipantsRequestDelivered on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionInviteParticipantsRequestDelivered(
 	ctx context.Context,
 ) (_err error) {
@@ -1721,9 +1721,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionInviteParticipantsRequestDelive
 	return _err
 }
 
-// CallSessionInviteParticipantsRequestFailed calls callSessionInviteParticipantsRequestFailed on the remote Binder endpoint.
+// CallSessionInviteParticipantsRequestFailed invokes callSessionInviteParticipantsRequestFailed on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionInviteParticipantsRequestFailed on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionInviteParticipantsRequestFailed(
 	ctx context.Context,
 	reasonInfo ims.ImsReasonInfo,
@@ -1791,9 +1791,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionInviteParticipantsRequestFailed
 	return _err
 }
 
-// CallSessionRemoveParticipantsRequestDelivered calls callSessionRemoveParticipantsRequestDelivered on the remote Binder endpoint.
+// CallSessionRemoveParticipantsRequestDelivered invokes callSessionRemoveParticipantsRequestDelivered on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionRemoveParticipantsRequestDelivered on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionRemoveParticipantsRequestDelivered(
 	ctx context.Context,
 ) (_err error) {
@@ -1851,9 +1851,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionRemoveParticipantsRequestDelive
 	return _err
 }
 
-// CallSessionRemoveParticipantsRequestFailed calls callSessionRemoveParticipantsRequestFailed on the remote Binder endpoint.
+// CallSessionRemoveParticipantsRequestFailed invokes callSessionRemoveParticipantsRequestFailed on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionRemoveParticipantsRequestFailed on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionRemoveParticipantsRequestFailed(
 	ctx context.Context,
 	reasonInfo ims.ImsReasonInfo,
@@ -1921,9 +1921,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionRemoveParticipantsRequestFailed
 	return _err
 }
 
-// CallSessionConferenceStateUpdated calls callSessionConferenceStateUpdated on the remote Binder endpoint.
+// CallSessionConferenceStateUpdated invokes callSessionConferenceStateUpdated on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionConferenceStateUpdated on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionConferenceStateUpdated(
 	ctx context.Context,
 	state ims.ImsConferenceState,
@@ -1991,9 +1991,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionConferenceStateUpdated(
 	return _err
 }
 
-// CallSessionUssdMessageReceived calls callSessionUssdMessageReceived on the remote Binder endpoint.
+// CallSessionUssdMessageReceived invokes callSessionUssdMessageReceived on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionUssdMessageReceived on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionUssdMessageReceived(
 	ctx context.Context,
 	mode int32,
@@ -2059,9 +2059,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionUssdMessageReceived(
 	return _err
 }
 
-// CallSessionHandover calls callSessionHandover on the remote Binder endpoint.
+// CallSessionHandover invokes callSessionHandover on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionHandover on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionHandover(
 	ctx context.Context,
 	srcNetworkType int32,
@@ -2137,9 +2137,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionHandover(
 	return _err
 }
 
-// CallSessionHandoverFailed calls callSessionHandoverFailed on the remote Binder endpoint.
+// CallSessionHandoverFailed invokes callSessionHandoverFailed on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionHandoverFailed on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionHandoverFailed(
 	ctx context.Context,
 	srcNetworkType int32,
@@ -2215,9 +2215,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionHandoverFailed(
 	return _err
 }
 
-// CallSessionMayHandover calls callSessionMayHandover on the remote Binder endpoint.
+// CallSessionMayHandover invokes callSessionMayHandover on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionMayHandover on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionMayHandover(
 	ctx context.Context,
 	srcNetworkType int32,
@@ -2283,9 +2283,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionMayHandover(
 	return _err
 }
 
-// CallSessionTtyModeReceived calls callSessionTtyModeReceived on the remote Binder endpoint.
+// CallSessionTtyModeReceived invokes callSessionTtyModeReceived on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionTtyModeReceived on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionTtyModeReceived(
 	ctx context.Context,
 	mode int32,
@@ -2347,9 +2347,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionTtyModeReceived(
 	return _err
 }
 
-// CallSessionMultipartyStateChanged calls callSessionMultipartyStateChanged on the remote Binder endpoint.
+// CallSessionMultipartyStateChanged invokes callSessionMultipartyStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionMultipartyStateChanged on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionMultipartyStateChanged(
 	ctx context.Context,
 	isMultiParty bool,
@@ -2411,9 +2411,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionMultipartyStateChanged(
 	return _err
 }
 
-// CallSessionSuppServiceReceived calls callSessionSuppServiceReceived on the remote Binder endpoint.
+// CallSessionSuppServiceReceived invokes callSessionSuppServiceReceived on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionSuppServiceReceived on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionSuppServiceReceived(
 	ctx context.Context,
 	suppSrvNotification ims.ImsSuppServiceNotification,
@@ -2481,9 +2481,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionSuppServiceReceived(
 	return _err
 }
 
-// CallSessionRttModifyRequestReceived calls callSessionRttModifyRequestReceived on the remote Binder endpoint.
+// CallSessionRttModifyRequestReceived invokes callSessionRttModifyRequestReceived on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionRttModifyRequestReceived on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionRttModifyRequestReceived(
 	ctx context.Context,
 	callProfile ims.ImsCallProfile,
@@ -2551,9 +2551,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionRttModifyRequestReceived(
 	return _err
 }
 
-// CallSessionRttModifyResponseReceived calls callSessionRttModifyResponseReceived on the remote Binder endpoint.
+// CallSessionRttModifyResponseReceived invokes callSessionRttModifyResponseReceived on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionRttModifyResponseReceived on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionRttModifyResponseReceived(
 	ctx context.Context,
 	status int32,
@@ -2615,9 +2615,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionRttModifyResponseReceived(
 	return _err
 }
 
-// CallSessionRttMessageReceived calls callSessionRttMessageReceived on the remote Binder endpoint.
+// CallSessionRttMessageReceived invokes callSessionRttMessageReceived on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionRttMessageReceived on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionRttMessageReceived(
 	ctx context.Context,
 	rttMessage string,
@@ -2679,9 +2679,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionRttMessageReceived(
 	return _err
 }
 
-// CallSessionRttAudioIndicatorChanged calls callSessionRttAudioIndicatorChanged on the remote Binder endpoint.
+// CallSessionRttAudioIndicatorChanged invokes callSessionRttAudioIndicatorChanged on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionRttAudioIndicatorChanged on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionRttAudioIndicatorChanged(
 	ctx context.Context,
 	profile ims.ImsStreamMediaProfile,
@@ -2749,9 +2749,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionRttAudioIndicatorChanged(
 	return _err
 }
 
-// CallSessionTransferred calls callSessionTransferred on the remote Binder endpoint.
+// CallSessionTransferred invokes callSessionTransferred on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionTransferred on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionTransferred(
 	ctx context.Context,
 ) (_err error) {
@@ -2809,9 +2809,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionTransferred(
 	return _err
 }
 
-// CallSessionTransferFailed calls callSessionTransferFailed on the remote Binder endpoint.
+// CallSessionTransferFailed invokes callSessionTransferFailed on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionTransferFailed on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionTransferFailed(
 	ctx context.Context,
 	reasonInfo ims.ImsReasonInfo,
@@ -2879,9 +2879,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionTransferFailed(
 	return _err
 }
 
-// CallSessionDtmfReceived calls callSessionDtmfReceived on the remote Binder endpoint.
+// CallSessionDtmfReceived invokes callSessionDtmfReceived on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionDtmfReceived on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionDtmfReceived(
 	ctx context.Context,
 	dtmf uint16,
@@ -2943,9 +2943,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionDtmfReceived(
 	return _err
 }
 
-// CallQualityChanged calls callQualityChanged on the remote Binder endpoint.
+// CallQualityChanged invokes callQualityChanged on the Binder endpoint without a service reply.
 //
-// Example: call CallQualityChanged on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallQualityChanged(
 	ctx context.Context,
 	callQuality telephony.CallQuality,
@@ -3013,9 +3013,9 @@ func (p *ImsCallSessionListenerProxy) CallQualityChanged(
 	return _err
 }
 
-// CallSessionRtpHeaderExtensionsReceived calls callSessionRtpHeaderExtensionsReceived on the remote Binder endpoint.
+// CallSessionRtpHeaderExtensionsReceived invokes callSessionRtpHeaderExtensionsReceived on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionRtpHeaderExtensionsReceived on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionRtpHeaderExtensionsReceived(
 	ctx context.Context,
 	extensions []ims.RtpHeaderExtension,
@@ -3097,9 +3097,9 @@ func (p *ImsCallSessionListenerProxy) CallSessionRtpHeaderExtensionsReceived(
 	return _err
 }
 
-// CallSessionSendAnbrQuery calls callSessionSendAnbrQuery on the remote Binder endpoint.
+// CallSessionSendAnbrQuery invokes callSessionSendAnbrQuery on the Binder endpoint without a service reply.
 //
-// Example: call CallSessionSendAnbrQuery on the IImsCallSessionListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ImsCallSessionListenerProxy) CallSessionSendAnbrQuery(
 	ctx context.Context,
 	mediaType int32,

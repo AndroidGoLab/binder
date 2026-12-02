@@ -75,9 +75,9 @@ func (p *BootControlProxy) AsBinder() binder.IBinder {
 
 var _ IBootControl = (*BootControlProxy)(nil)
 
-// GetActiveBootSlot calls getActiveBootSlot on the remote Binder endpoint.
+// GetActiveBootSlot invokes getActiveBootSlot on the Binder endpoint and processes its reply.
 //
-// Example: call GetActiveBootSlot on the IBootControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BootControlProxy) GetActiveBootSlot(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -151,9 +151,9 @@ func (p *BootControlProxy) GetActiveBootSlot(
 	return _result, nil
 }
 
-// GetCurrentSlot calls getCurrentSlot on the remote Binder endpoint.
+// GetCurrentSlot invokes getCurrentSlot on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentSlot on the IBootControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BootControlProxy) GetCurrentSlot(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -227,9 +227,9 @@ func (p *BootControlProxy) GetCurrentSlot(
 	return _result, nil
 }
 
-// GetNumberSlots calls getNumberSlots on the remote Binder endpoint.
+// GetNumberSlots invokes getNumberSlots on the Binder endpoint and processes its reply.
 //
-// Example: call GetNumberSlots on the IBootControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BootControlProxy) GetNumberSlots(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -303,9 +303,9 @@ func (p *BootControlProxy) GetNumberSlots(
 	return _result, nil
 }
 
-// GetSnapshotMergeStatus calls getSnapshotMergeStatus on the remote Binder endpoint.
+// GetSnapshotMergeStatus invokes getSnapshotMergeStatus on the Binder endpoint and processes its reply.
 //
-// Example: call GetSnapshotMergeStatus on the IBootControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BootControlProxy) GetSnapshotMergeStatus(
 	ctx context.Context,
 ) (_result MergeStatus, _err error) {
@@ -380,9 +380,9 @@ func (p *BootControlProxy) GetSnapshotMergeStatus(
 	return _result, nil
 }
 
-// GetSuffix calls getSuffix on the remote Binder endpoint.
+// GetSuffix invokes getSuffix on the Binder endpoint and processes its reply.
 //
-// Example: call GetSuffix on the IBootControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BootControlProxy) GetSuffix(
 	ctx context.Context,
 	slot int32,
@@ -460,9 +460,9 @@ func (p *BootControlProxy) GetSuffix(
 	return _result, nil
 }
 
-// IsSlotBootable calls isSlotBootable on the remote Binder endpoint.
+// IsSlotBootable invokes isSlotBootable on the Binder endpoint and processes its reply.
 //
-// Example: call IsSlotBootable on the IBootControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BootControlProxy) IsSlotBootable(
 	ctx context.Context,
 	slot int32,
@@ -540,9 +540,9 @@ func (p *BootControlProxy) IsSlotBootable(
 	return _result, nil
 }
 
-// IsSlotMarkedSuccessful calls isSlotMarkedSuccessful on the remote Binder endpoint.
+// IsSlotMarkedSuccessful invokes isSlotMarkedSuccessful on the Binder endpoint and processes its reply.
 //
-// Example: call IsSlotMarkedSuccessful on the IBootControl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BootControlProxy) IsSlotMarkedSuccessful(
 	ctx context.Context,
 	slot int32,
@@ -620,9 +620,9 @@ func (p *BootControlProxy) IsSlotMarkedSuccessful(
 	return _result, nil
 }
 
-// MarkBootSuccessful calls markBootSuccessful on the remote Binder endpoint.
+// MarkBootSuccessful invokes markBootSuccessful on the Binder endpoint and processes its reply.
 //
-// Example: call MarkBootSuccessful on the IBootControl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BootControlProxy) MarkBootSuccessful(
 	ctx context.Context,
 ) (_err error) {
@@ -691,9 +691,9 @@ func (p *BootControlProxy) MarkBootSuccessful(
 	return nil
 }
 
-// SetActiveBootSlot calls setActiveBootSlot on the remote Binder endpoint.
+// SetActiveBootSlot invokes setActiveBootSlot on the Binder endpoint and processes its reply.
 //
-// Example: call SetActiveBootSlot on the IBootControl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BootControlProxy) SetActiveBootSlot(
 	ctx context.Context,
 	slot int32,
@@ -766,9 +766,9 @@ func (p *BootControlProxy) SetActiveBootSlot(
 	return nil
 }
 
-// SetSlotAsUnbootable calls setSlotAsUnbootable on the remote Binder endpoint.
+// SetSlotAsUnbootable invokes setSlotAsUnbootable on the Binder endpoint and processes its reply.
 //
-// Example: call SetSlotAsUnbootable on the IBootControl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BootControlProxy) SetSlotAsUnbootable(
 	ctx context.Context,
 	slot int32,
@@ -841,9 +841,9 @@ func (p *BootControlProxy) SetSlotAsUnbootable(
 	return nil
 }
 
-// SetSnapshotMergeStatus calls setSnapshotMergeStatus on the remote Binder endpoint.
+// SetSnapshotMergeStatus invokes setSnapshotMergeStatus on the Binder endpoint and processes its reply.
 //
-// Example: call SetSnapshotMergeStatus on the IBootControl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BootControlProxy) SetSnapshotMergeStatus(
 	ctx context.Context,
 	status MergeStatus,

@@ -40,9 +40,9 @@ func (p *BufferOwnerProxy) AsBinder() binder.IBinder {
 
 var _ IBufferOwner = (*BufferOwnerProxy)(nil)
 
-// OnBufferReleased calls onBufferReleased on the remote Binder endpoint.
+// OnBufferReleased invokes onBufferReleased on the Binder endpoint without a service reply.
 //
-// Example: call OnBufferReleased on the IBufferOwner service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BufferOwnerProxy) OnBufferReleased(
 	ctx context.Context,
 	bufferId int64,

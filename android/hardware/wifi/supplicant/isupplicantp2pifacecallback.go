@@ -112,9 +112,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISupplicantP2pIfaceCallback = (*SupplicantP2pIfaceCallbackProxy)(nil)
 
-// OnDeviceFound calls onDeviceFound on the remote Binder endpoint.
+// OnDeviceFound invokes onDeviceFound on the Binder endpoint without a service reply.
 //
-// Example: call OnDeviceFound on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFound(
 	ctx context.Context,
 	srcAddress []byte,
@@ -236,9 +236,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFound(
 	return _err
 }
 
-// OnDeviceLost calls onDeviceLost on the remote Binder endpoint.
+// OnDeviceLost invokes onDeviceLost on the Binder endpoint without a service reply.
 //
-// Example: call OnDeviceLost on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceLost(
 	ctx context.Context,
 	p2pDeviceAddress []byte,
@@ -308,9 +308,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceLost(
 	return _err
 }
 
-// OnFindStopped calls onFindStopped on the remote Binder endpoint.
+// OnFindStopped invokes onFindStopped on the Binder endpoint without a service reply.
 //
-// Example: call OnFindStopped on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnFindStopped(
 	ctx context.Context,
 ) (_err error) {
@@ -368,9 +368,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnFindStopped(
 	return _err
 }
 
-// OnGoNegotiationCompleted calls onGoNegotiationCompleted on the remote Binder endpoint.
+// OnGoNegotiationCompleted invokes onGoNegotiationCompleted on the Binder endpoint without a service reply.
 //
-// Example: call OnGoNegotiationCompleted on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationCompleted(
 	ctx context.Context,
 	status P2pStatusCode,
@@ -432,9 +432,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationCompleted(
 	return _err
 }
 
-// OnGoNegotiationRequest calls onGoNegotiationRequest on the remote Binder endpoint.
+// OnGoNegotiationRequest invokes onGoNegotiationRequest on the Binder endpoint without a service reply.
 //
-// Example: call OnGoNegotiationRequest on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationRequest(
 	ctx context.Context,
 	srcAddress []byte,
@@ -508,9 +508,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationRequest(
 	return _err
 }
 
-// OnGroupFormationFailure calls onGroupFormationFailure on the remote Binder endpoint.
+// OnGroupFormationFailure invokes onGroupFormationFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnGroupFormationFailure on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFormationFailure(
 	ctx context.Context,
 	failureReason string,
@@ -572,9 +572,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFormationFailure(
 	return _err
 }
 
-// OnGroupFormationSuccess calls onGroupFormationSuccess on the remote Binder endpoint.
+// OnGroupFormationSuccess invokes onGroupFormationSuccess on the Binder endpoint without a service reply.
 //
-// Example: call OnGroupFormationSuccess on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFormationSuccess(
 	ctx context.Context,
 ) (_err error) {
@@ -632,9 +632,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFormationSuccess(
 	return _err
 }
 
-// OnGroupRemoved calls onGroupRemoved on the remote Binder endpoint.
+// OnGroupRemoved invokes onGroupRemoved on the Binder endpoint without a service reply.
 //
-// Example: call OnGroupRemoved on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnGroupRemoved(
 	ctx context.Context,
 	groupIfname string,
@@ -700,9 +700,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupRemoved(
 	return _err
 }
 
-// OnGroupStarted calls onGroupStarted on the remote Binder endpoint.
+// OnGroupStarted invokes onGroupStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnGroupStarted on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnGroupStarted(
 	ctx context.Context,
 	groupIfname string,
@@ -816,9 +816,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupStarted(
 	return _err
 }
 
-// OnInvitationReceived calls onInvitationReceived on the remote Binder endpoint.
+// OnInvitationReceived invokes onInvitationReceived on the Binder endpoint without a service reply.
 //
-// Example: call OnInvitationReceived on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationReceived(
 	ctx context.Context,
 	srcAddress []byte,
@@ -920,9 +920,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationReceived(
 	return _err
 }
 
-// OnInvitationResult calls onInvitationResult on the remote Binder endpoint.
+// OnInvitationResult invokes onInvitationResult on the Binder endpoint without a service reply.
 //
-// Example: call OnInvitationResult on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationResult(
 	ctx context.Context,
 	bssid []byte,
@@ -996,9 +996,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationResult(
 	return _err
 }
 
-// OnProvisionDiscoveryCompleted calls onProvisionDiscoveryCompleted on the remote Binder endpoint.
+// OnProvisionDiscoveryCompleted invokes onProvisionDiscoveryCompleted on the Binder endpoint without a service reply.
 //
-// Example: call OnProvisionDiscoveryCompleted on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnProvisionDiscoveryCompleted(
 	ctx context.Context,
 	p2pDeviceAddress []byte,
@@ -1084,9 +1084,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnProvisionDiscoveryCompleted(
 	return _err
 }
 
-// OnR2DeviceFound calls onR2DeviceFound on the remote Binder endpoint.
+// OnR2DeviceFound invokes onR2DeviceFound on the Binder endpoint without a service reply.
 //
-// Example: call OnR2DeviceFound on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnR2DeviceFound(
 	ctx context.Context,
 	srcAddress []byte,
@@ -1220,9 +1220,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnR2DeviceFound(
 	return _err
 }
 
-// OnServiceDiscoveryResponse calls onServiceDiscoveryResponse on the remote Binder endpoint.
+// OnServiceDiscoveryResponse invokes onServiceDiscoveryResponse on the Binder endpoint without a service reply.
 //
-// Example: call OnServiceDiscoveryResponse on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnServiceDiscoveryResponse(
 	ctx context.Context,
 	srcAddress []byte,
@@ -1308,9 +1308,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnServiceDiscoveryResponse(
 	return _err
 }
 
-// OnStaAuthorized calls onStaAuthorized on the remote Binder endpoint.
+// OnStaAuthorized invokes onStaAuthorized on the Binder endpoint without a service reply.
 //
-// Example: call OnStaAuthorized on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnStaAuthorized(
 	ctx context.Context,
 	srcAddress []byte,
@@ -1392,9 +1392,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnStaAuthorized(
 	return _err
 }
 
-// OnStaDeauthorized calls onStaDeauthorized on the remote Binder endpoint.
+// OnStaDeauthorized invokes onStaDeauthorized on the Binder endpoint without a service reply.
 //
-// Example: call OnStaDeauthorized on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnStaDeauthorized(
 	ctx context.Context,
 	srcAddress []byte,
@@ -1476,9 +1476,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnStaDeauthorized(
 	return _err
 }
 
-// OnGroupFrequencyChanged calls onGroupFrequencyChanged on the remote Binder endpoint.
+// OnGroupFrequencyChanged invokes onGroupFrequencyChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnGroupFrequencyChanged on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFrequencyChanged(
 	ctx context.Context,
 	groupIfname string,
@@ -1544,9 +1544,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFrequencyChanged(
 	return _err
 }
 
-// OnDeviceFoundWithVendorElements calls onDeviceFoundWithVendorElements on the remote Binder endpoint.
+// OnDeviceFoundWithVendorElements invokes onDeviceFoundWithVendorElements on the Binder endpoint without a service reply.
 //
-// Example: call OnDeviceFoundWithVendorElements on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFoundWithVendorElements(
 	ctx context.Context,
 	srcAddress []byte,
@@ -1692,9 +1692,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFoundWithVendorElements(
 	return _err
 }
 
-// OnGroupStartedWithParams calls onGroupStartedWithParams on the remote Binder endpoint.
+// OnGroupStartedWithParams invokes onGroupStartedWithParams on the Binder endpoint without a service reply.
 //
-// Example: call OnGroupStartedWithParams on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnGroupStartedWithParams(
 	ctx context.Context,
 	groupStartedEventParams P2pGroupStartedEventParams,
@@ -1762,9 +1762,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupStartedWithParams(
 	return _err
 }
 
-// OnPeerClientJoined calls onPeerClientJoined on the remote Binder endpoint.
+// OnPeerClientJoined invokes onPeerClientJoined on the Binder endpoint without a service reply.
 //
-// Example: call OnPeerClientJoined on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnPeerClientJoined(
 	ctx context.Context,
 	clientJoinedEventParams P2pPeerClientJoinedEventParams,
@@ -1832,9 +1832,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnPeerClientJoined(
 	return _err
 }
 
-// OnPeerClientDisconnected calls onPeerClientDisconnected on the remote Binder endpoint.
+// OnPeerClientDisconnected invokes onPeerClientDisconnected on the Binder endpoint without a service reply.
 //
-// Example: call OnPeerClientDisconnected on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnPeerClientDisconnected(
 	ctx context.Context,
 	clientDisconnectedEventParams P2pPeerClientDisconnectedEventParams,
@@ -1902,9 +1902,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnPeerClientDisconnected(
 	return _err
 }
 
-// OnProvisionDiscoveryCompletedEvent calls onProvisionDiscoveryCompletedEvent on the remote Binder endpoint.
+// OnProvisionDiscoveryCompletedEvent invokes onProvisionDiscoveryCompletedEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnProvisionDiscoveryCompletedEvent on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnProvisionDiscoveryCompletedEvent(
 	ctx context.Context,
 	provisionDiscoveryCompletedEventParams P2pProvisionDiscoveryCompletedEventParams,
@@ -1972,9 +1972,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnProvisionDiscoveryCompletedEvent(
 	return _err
 }
 
-// OnDeviceFoundWithParams calls onDeviceFoundWithParams on the remote Binder endpoint.
+// OnDeviceFoundWithParams invokes onDeviceFoundWithParams on the Binder endpoint without a service reply.
 //
-// Example: call OnDeviceFoundWithParams on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFoundWithParams(
 	ctx context.Context,
 	deviceFoundEventParams P2pDeviceFoundEventParams,
@@ -2042,9 +2042,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFoundWithParams(
 	return _err
 }
 
-// OnGoNegotiationRequestWithParams calls onGoNegotiationRequestWithParams on the remote Binder endpoint.
+// OnGoNegotiationRequestWithParams invokes onGoNegotiationRequestWithParams on the Binder endpoint without a service reply.
 //
-// Example: call OnGoNegotiationRequestWithParams on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationRequestWithParams(
 	ctx context.Context,
 	params P2pGoNegotiationReqEventParams,
@@ -2112,9 +2112,9 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationRequestWithParams(
 	return _err
 }
 
-// OnInvitationReceivedWithParams calls onInvitationReceivedWithParams on the remote Binder endpoint.
+// OnInvitationReceivedWithParams invokes onInvitationReceivedWithParams on the Binder endpoint without a service reply.
 //
-// Example: call OnInvitationReceivedWithParams on the ISupplicantP2pIfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationReceivedWithParams(
 	ctx context.Context,
 	params P2pInvitationEventParams,

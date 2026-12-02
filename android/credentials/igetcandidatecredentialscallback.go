@@ -43,9 +43,9 @@ func (p *GetCandidateCredentialsCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGetCandidateCredentialsCallback = (*GetCandidateCredentialsCallbackProxy)(nil)
 
-// OnResponse calls onResponse on the remote Binder endpoint.
+// OnResponse invokes onResponse on the Binder endpoint without a service reply.
 //
-// Example: call OnResponse on the IGetCandidateCredentialsCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GetCandidateCredentialsCallbackProxy) OnResponse(
 	ctx context.Context,
 	response GetCandidateCredentialsResponse,
@@ -113,9 +113,9 @@ func (p *GetCandidateCredentialsCallbackProxy) OnResponse(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IGetCandidateCredentialsCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GetCandidateCredentialsCallbackProxy) OnError(
 	ctx context.Context,
 	errorType string,

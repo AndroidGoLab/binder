@@ -40,9 +40,9 @@ func (p *RegionSamplingListenerProxy) AsBinder() binder.IBinder {
 
 var _ IRegionSamplingListener = (*RegionSamplingListenerProxy)(nil)
 
-// OnSampleCollected calls onSampleCollected on the remote Binder endpoint.
+// OnSampleCollected invokes onSampleCollected on the Binder endpoint without a service reply.
 //
-// Example: call OnSampleCollected on the IRegionSamplingListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RegionSamplingListenerProxy) OnSampleCollected(
 	ctx context.Context,
 	medianLuma float32,

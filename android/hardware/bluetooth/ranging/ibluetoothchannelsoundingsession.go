@@ -52,9 +52,9 @@ func (p *BluetoothChannelSoundingSessionProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothChannelSoundingSession = (*BluetoothChannelSoundingSessionProxy)(nil)
 
-// GetVendorSpecificReplies calls getVendorSpecificReplies on the remote Binder endpoint.
+// GetVendorSpecificReplies invokes getVendorSpecificReplies on the Binder endpoint and processes its reply.
 //
-// Example: call GetVendorSpecificReplies on the IBluetoothChannelSoundingSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothChannelSoundingSessionProxy) GetVendorSpecificReplies(
 	ctx context.Context,
 ) (_result []VendorSpecificData, _err error) {
@@ -146,9 +146,9 @@ func (p *BluetoothChannelSoundingSessionProxy) GetVendorSpecificReplies(
 	return _result, nil
 }
 
-// GetSupportedResultTypes calls getSupportedResultTypes on the remote Binder endpoint.
+// GetSupportedResultTypes invokes getSupportedResultTypes on the Binder endpoint and processes its reply.
 //
-// Example: call GetSupportedResultTypes on the IBluetoothChannelSoundingSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothChannelSoundingSessionProxy) GetSupportedResultTypes(
 	ctx context.Context,
 ) (_result []ResultType, _err error) {
@@ -236,9 +236,9 @@ func (p *BluetoothChannelSoundingSessionProxy) GetSupportedResultTypes(
 	return _result, nil
 }
 
-// IsAbortedProcedureRequired calls isAbortedProcedureRequired on the remote Binder endpoint.
+// IsAbortedProcedureRequired invokes isAbortedProcedureRequired on the Binder endpoint and processes its reply.
 //
-// Example: call IsAbortedProcedureRequired on the IBluetoothChannelSoundingSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothChannelSoundingSessionProxy) IsAbortedProcedureRequired(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -312,9 +312,9 @@ func (p *BluetoothChannelSoundingSessionProxy) IsAbortedProcedureRequired(
 	return _result, nil
 }
 
-// WriteRawData calls writeRawData on the remote Binder endpoint.
+// WriteRawData invokes writeRawData on the Binder endpoint and processes its reply.
 //
-// Example: call WriteRawData on the IBluetoothChannelSoundingSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothChannelSoundingSessionProxy) WriteRawData(
 	ctx context.Context,
 	rawData ChannelSoudingRawData,
@@ -393,9 +393,9 @@ func (p *BluetoothChannelSoundingSessionProxy) WriteRawData(
 	return nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the IBluetoothChannelSoundingSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothChannelSoundingSessionProxy) Close(
 	ctx context.Context,
 	reason Reason,

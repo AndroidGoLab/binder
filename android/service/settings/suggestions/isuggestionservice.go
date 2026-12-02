@@ -46,9 +46,9 @@ func (p *SuggestionServiceProxy) AsBinder() binder.IBinder {
 
 var _ ISuggestionService = (*SuggestionServiceProxy)(nil)
 
-// GetSuggestions calls getSuggestions on the remote Binder endpoint.
+// GetSuggestions invokes getSuggestions on the Binder endpoint and processes its reply.
 //
-// Example: call GetSuggestions on the ISuggestionService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SuggestionServiceProxy) GetSuggestions(
 	ctx context.Context,
 ) (_result []Suggestion, _err error) {
@@ -148,9 +148,9 @@ func (p *SuggestionServiceProxy) GetSuggestions(
 	return _result, nil
 }
 
-// DismissSuggestion calls dismissSuggestion on the remote Binder endpoint.
+// DismissSuggestion invokes dismissSuggestion on the Binder endpoint and processes its reply.
 //
-// Example: call DismissSuggestion on the ISuggestionService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SuggestionServiceProxy) DismissSuggestion(
 	ctx context.Context,
 	suggestion Suggestion,
@@ -237,9 +237,9 @@ func (p *SuggestionServiceProxy) DismissSuggestion(
 	return nil
 }
 
-// LaunchSuggestion calls launchSuggestion on the remote Binder endpoint.
+// LaunchSuggestion invokes launchSuggestion on the Binder endpoint and processes its reply.
 //
-// Example: call LaunchSuggestion on the ISuggestionService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SuggestionServiceProxy) LaunchSuggestion(
 	ctx context.Context,
 	suggestion Suggestion,

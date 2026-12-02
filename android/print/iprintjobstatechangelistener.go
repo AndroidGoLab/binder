@@ -40,9 +40,9 @@ func (p *PrintJobStateChangeListenerProxy) AsBinder() binder.IBinder {
 
 var _ IPrintJobStateChangeListener = (*PrintJobStateChangeListenerProxy)(nil)
 
-// OnPrintJobStateChanged calls onPrintJobStateChanged on the remote Binder endpoint.
+// OnPrintJobStateChanged invokes onPrintJobStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnPrintJobStateChanged on the IPrintJobStateChangeListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PrintJobStateChangeListenerProxy) OnPrintJobStateChanged(
 	ctx context.Context,
 	printJobId PrintJobId,

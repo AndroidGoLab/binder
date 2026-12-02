@@ -40,9 +40,9 @@ func (p *ConversationListenerProxy) AsBinder() binder.IBinder {
 
 var _ IConversationListener = (*ConversationListenerProxy)(nil)
 
-// OnConversationUpdate calls onConversationUpdate on the remote Binder endpoint.
+// OnConversationUpdate invokes onConversationUpdate on the Binder endpoint without a service reply.
 //
-// Example: call OnConversationUpdate on the IConversationListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ConversationListenerProxy) OnConversationUpdate(
 	ctx context.Context,
 	conversation ConversationChannel,

@@ -46,9 +46,9 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IUdfpsRefreshRateRequestCallback = (*UdfpsRefreshRateRequestCallbackProxy)(nil)
 
-// OnRequestEnabled calls onRequestEnabled on the remote Binder endpoint.
+// OnRequestEnabled invokes onRequestEnabled on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestEnabled on the IUdfpsRefreshRateRequestCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestEnabled(
 	ctx context.Context,
 	displayId int32,
@@ -110,9 +110,9 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestEnabled(
 	return _err
 }
 
-// OnRequestDisabled calls onRequestDisabled on the remote Binder endpoint.
+// OnRequestDisabled invokes onRequestDisabled on the Binder endpoint without a service reply.
 //
-// Example: call OnRequestDisabled on the IUdfpsRefreshRateRequestCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestDisabled(
 	ctx context.Context,
 	displayId int32,
@@ -174,9 +174,9 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestDisabled(
 	return _err
 }
 
-// OnAuthenticationPossible calls onAuthenticationPossible on the remote Binder endpoint.
+// OnAuthenticationPossible invokes onAuthenticationPossible on the Binder endpoint without a service reply.
 //
-// Example: call OnAuthenticationPossible on the IUdfpsRefreshRateRequestCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *UdfpsRefreshRateRequestCallbackProxy) OnAuthenticationPossible(
 	ctx context.Context,
 	displayId int32,

@@ -40,9 +40,9 @@ func (p *ControlProxy) AsBinder() binder.IBinder {
 
 var _ IControl = (*ControlProxy)(nil)
 
-// Continue calls Continue on the remote Binder endpoint.
+// Continue invokes Continue on the Binder endpoint and processes its reply.
 //
-// Example: call Continue on the IControl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ControlProxy) Continue(
 	ctx context.Context,
 ) (_err error) {

@@ -43,9 +43,9 @@ func (p *TetheredInterfaceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITetheredInterfaceCallback = (*TetheredInterfaceCallbackProxy)(nil)
 
-// OnAvailable calls onAvailable on the remote Binder endpoint.
+// OnAvailable invokes onAvailable on the Binder endpoint without a service reply.
 //
-// Example: call OnAvailable on the ITetheredInterfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TetheredInterfaceCallbackProxy) OnAvailable(
 	ctx context.Context,
 	iface string,
@@ -107,9 +107,9 @@ func (p *TetheredInterfaceCallbackProxy) OnAvailable(
 	return _err
 }
 
-// OnUnavailable calls onUnavailable on the remote Binder endpoint.
+// OnUnavailable invokes onUnavailable on the Binder endpoint without a service reply.
 //
-// Example: call OnUnavailable on the ITetheredInterfaceCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TetheredInterfaceCallbackProxy) OnUnavailable(
 	ctx context.Context,
 ) (_err error) {

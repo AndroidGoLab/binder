@@ -47,9 +47,9 @@ func (p *RemoteTransitionProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteTransition = (*RemoteTransitionProxy)(nil)
 
-// StartAnimation calls startAnimation on the remote Binder endpoint.
+// StartAnimation invokes startAnimation on the Binder endpoint without a service reply.
 //
-// Example: call StartAnimation on the IRemoteTransition service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteTransitionProxy) StartAnimation(
 	ctx context.Context,
 	token binder.IBinder,
@@ -143,9 +143,9 @@ func (p *RemoteTransitionProxy) StartAnimation(
 	return _err
 }
 
-// MergeAnimation calls mergeAnimation on the remote Binder endpoint.
+// MergeAnimation invokes mergeAnimation on the Binder endpoint without a service reply.
 //
-// Example: call MergeAnimation on the IRemoteTransition service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteTransitionProxy) MergeAnimation(
 	ctx context.Context,
 	transition binder.IBinder,
@@ -247,9 +247,9 @@ func (p *RemoteTransitionProxy) MergeAnimation(
 	return _err
 }
 
-// OnTransitionConsumed calls onTransitionConsumed on the remote Binder endpoint.
+// OnTransitionConsumed invokes onTransitionConsumed on the Binder endpoint without a service reply.
 //
-// Example: call OnTransitionConsumed on the IRemoteTransition service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteTransitionProxy) OnTransitionConsumed(
 	ctx context.Context,
 	transition binder.IBinder,

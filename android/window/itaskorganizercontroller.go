@@ -69,9 +69,9 @@ func (p *TaskOrganizerControllerProxy) AsBinder() binder.IBinder {
 
 var _ ITaskOrganizerController = (*TaskOrganizerControllerProxy)(nil)
 
-// RegisterTaskOrganizer calls registerTaskOrganizer on the remote Binder endpoint.
+// RegisterTaskOrganizer invokes registerTaskOrganizer on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterTaskOrganizer on the ITaskOrganizerController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TaskOrganizerControllerProxy) RegisterTaskOrganizer(
 	ctx context.Context,
 	organizer ITaskOrganizer,
@@ -166,9 +166,9 @@ func (p *TaskOrganizerControllerProxy) RegisterTaskOrganizer(
 	return _result, nil
 }
 
-// UnregisterTaskOrganizer calls unregisterTaskOrganizer on the remote Binder endpoint.
+// UnregisterTaskOrganizer invokes unregisterTaskOrganizer on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterTaskOrganizer on the ITaskOrganizerController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TaskOrganizerControllerProxy) UnregisterTaskOrganizer(
 	ctx context.Context,
 	organizer ITaskOrganizer,
@@ -253,9 +253,9 @@ func (p *TaskOrganizerControllerProxy) UnregisterTaskOrganizer(
 	return nil
 }
 
-// CreateRootTask calls createRootTask on the remote Binder endpoint.
+// CreateRootTask invokes createRootTask on the Binder endpoint and processes its reply.
 //
-// Example: call CreateRootTask on the ITaskOrganizerController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TaskOrganizerControllerProxy) CreateRootTask(
 	ctx context.Context,
 	displayId int32,
@@ -352,9 +352,9 @@ func (p *TaskOrganizerControllerProxy) CreateRootTask(
 	return nil
 }
 
-// DeleteRootTask calls deleteRootTask on the remote Binder endpoint.
+// DeleteRootTask invokes deleteRootTask on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteRootTask on the ITaskOrganizerController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TaskOrganizerControllerProxy) DeleteRootTask(
 	ctx context.Context,
 	task WindowContainerToken,
@@ -446,9 +446,9 @@ func (p *TaskOrganizerControllerProxy) DeleteRootTask(
 	return _result, nil
 }
 
-// GetChildTasks calls getChildTasks on the remote Binder endpoint.
+// GetChildTasks invokes getChildTasks on the Binder endpoint and processes its reply.
 //
-// Example: call GetChildTasks on the ITaskOrganizerController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TaskOrganizerControllerProxy) GetChildTasks(
 	ctx context.Context,
 	parent WindowContainerToken,
@@ -576,9 +576,9 @@ func (p *TaskOrganizerControllerProxy) GetChildTasks(
 	return _result, nil
 }
 
-// GetRootTasks calls getRootTasks on the remote Binder endpoint.
+// GetRootTasks invokes getRootTasks on the Binder endpoint and processes its reply.
 //
-// Example: call GetRootTasks on the ITaskOrganizerController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TaskOrganizerControllerProxy) GetRootTasks(
 	ctx context.Context,
 	displayId int32,
@@ -692,9 +692,9 @@ func (p *TaskOrganizerControllerProxy) GetRootTasks(
 	return _result, nil
 }
 
-// GetImeTarget calls getImeTarget on the remote Binder endpoint.
+// GetImeTarget invokes getImeTarget on the Binder endpoint and processes its reply.
 //
-// Example: call GetImeTarget on the ITaskOrganizerController service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *TaskOrganizerControllerProxy) GetImeTarget(
 	ctx context.Context,
 	display int32,
@@ -785,9 +785,9 @@ func (p *TaskOrganizerControllerProxy) GetImeTarget(
 	return _result, nil
 }
 
-// SetInterceptBackPressedOnTaskRoot calls setInterceptBackPressedOnTaskRoot on the remote Binder endpoint.
+// SetInterceptBackPressedOnTaskRoot invokes setInterceptBackPressedOnTaskRoot on the Binder endpoint and processes its reply.
 //
-// Example: call SetInterceptBackPressedOnTaskRoot on the ITaskOrganizerController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TaskOrganizerControllerProxy) SetInterceptBackPressedOnTaskRoot(
 	ctx context.Context,
 	task WindowContainerToken,
@@ -878,9 +878,9 @@ func (p *TaskOrganizerControllerProxy) SetInterceptBackPressedOnTaskRoot(
 	return nil
 }
 
-// RestartTaskTopActivityProcessIfVisible calls restartTaskTopActivityProcessIfVisible on the remote Binder endpoint.
+// RestartTaskTopActivityProcessIfVisible invokes restartTaskTopActivityProcessIfVisible on the Binder endpoint and processes its reply.
 //
-// Example: call RestartTaskTopActivityProcessIfVisible on the ITaskOrganizerController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TaskOrganizerControllerProxy) RestartTaskTopActivityProcessIfVisible(
 	ctx context.Context,
 	task WindowContainerToken,
@@ -967,9 +967,9 @@ func (p *TaskOrganizerControllerProxy) RestartTaskTopActivityProcessIfVisible(
 	return nil
 }
 
-// UpdateCameraCompatControlState calls updateCameraCompatControlState on the remote Binder endpoint.
+// UpdateCameraCompatControlState invokes updateCameraCompatControlState on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateCameraCompatControlState on the ITaskOrganizerController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *TaskOrganizerControllerProxy) UpdateCameraCompatControlState(
 	ctx context.Context,
 	task WindowContainerToken,

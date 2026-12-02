@@ -44,9 +44,9 @@ func (p *ResumeOnRebootServiceProxy) AsBinder() binder.IBinder {
 
 var _ IResumeOnRebootService = (*ResumeOnRebootServiceProxy)(nil)
 
-// WrapSecret calls wrapSecret on the remote Binder endpoint.
+// WrapSecret invokes wrapSecret on the Binder endpoint without a service reply.
 //
-// Example: call WrapSecret on the IResumeOnRebootService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ResumeOnRebootServiceProxy) WrapSecret(
 	ctx context.Context,
 	unwrappedBlob []byte,
@@ -122,9 +122,9 @@ func (p *ResumeOnRebootServiceProxy) WrapSecret(
 	return _err
 }
 
-// Unwrap calls unwrap on the remote Binder endpoint.
+// Unwrap invokes unwrap on the Binder endpoint without a service reply.
 //
-// Example: call Unwrap on the IResumeOnRebootService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ResumeOnRebootServiceProxy) Unwrap(
 	ctx context.Context,
 	wrappedBlob []byte,

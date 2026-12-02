@@ -65,9 +65,9 @@ func (p *KeystoreServiceProxy) AsBinder() binder.IBinder {
 
 var _ IKeystoreService = (*KeystoreServiceProxy)(nil)
 
-// GetSecurityLevel calls getSecurityLevel on the remote Binder endpoint.
+// GetSecurityLevel invokes getSecurityLevel on the Binder endpoint and processes its reply.
 //
-// Example: call GetSecurityLevel on the IKeystoreService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeystoreServiceProxy) GetSecurityLevel(
 	ctx context.Context,
 	securityLevel keymint.SecurityLevel,
@@ -156,9 +156,9 @@ func (p *KeystoreServiceProxy) GetSecurityLevel(
 	return _result, nil
 }
 
-// GetKeyEntry calls getKeyEntry on the remote Binder endpoint.
+// GetKeyEntry invokes getKeyEntry on the Binder endpoint and processes its reply.
 //
-// Example: call GetKeyEntry on the IKeystoreService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeystoreServiceProxy) GetKeyEntry(
 	ctx context.Context,
 	key KeyDescriptor,
@@ -255,9 +255,9 @@ func (p *KeystoreServiceProxy) GetKeyEntry(
 	return _result, nil
 }
 
-// UpdateSubcomponent calls updateSubcomponent on the remote Binder endpoint.
+// UpdateSubcomponent invokes updateSubcomponent on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateSubcomponent on the IKeystoreService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *KeystoreServiceProxy) UpdateSubcomponent(
 	ctx context.Context,
 	key KeyDescriptor,
@@ -344,9 +344,9 @@ func (p *KeystoreServiceProxy) UpdateSubcomponent(
 	return nil
 }
 
-// ListEntries calls listEntries on the remote Binder endpoint.
+// ListEntries invokes listEntries on the Binder endpoint and processes its reply.
 //
-// Example: call ListEntries on the IKeystoreService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeystoreServiceProxy) ListEntries(
 	ctx context.Context,
 	domain Domain,
@@ -446,9 +446,9 @@ func (p *KeystoreServiceProxy) ListEntries(
 	return _result, nil
 }
 
-// DeleteKey calls deleteKey on the remote Binder endpoint.
+// DeleteKey invokes deleteKey on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteKey on the IKeystoreService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *KeystoreServiceProxy) DeleteKey(
 	ctx context.Context,
 	key KeyDescriptor,
@@ -527,9 +527,9 @@ func (p *KeystoreServiceProxy) DeleteKey(
 	return nil
 }
 
-// Grant calls grant on the remote Binder endpoint.
+// Grant invokes grant on the Binder endpoint and processes its reply.
 //
-// Example: call Grant on the IKeystoreService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeystoreServiceProxy) Grant(
 	ctx context.Context,
 	key KeyDescriptor,
@@ -626,9 +626,9 @@ func (p *KeystoreServiceProxy) Grant(
 	return _result, nil
 }
 
-// Ungrant calls ungrant on the remote Binder endpoint.
+// Ungrant invokes ungrant on the Binder endpoint and processes its reply.
 //
-// Example: call Ungrant on the IKeystoreService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *KeystoreServiceProxy) Ungrant(
 	ctx context.Context,
 	key KeyDescriptor,
@@ -711,9 +711,9 @@ func (p *KeystoreServiceProxy) Ungrant(
 	return nil
 }
 
-// GetNumberOfEntries calls getNumberOfEntries on the remote Binder endpoint.
+// GetNumberOfEntries invokes getNumberOfEntries on the Binder endpoint and processes its reply.
 //
-// Example: call GetNumberOfEntries on the IKeystoreService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeystoreServiceProxy) GetNumberOfEntries(
 	ctx context.Context,
 	domain Domain,
@@ -795,9 +795,9 @@ func (p *KeystoreServiceProxy) GetNumberOfEntries(
 	return _result, nil
 }
 
-// ListEntriesBatched calls listEntriesBatched on the remote Binder endpoint.
+// ListEntriesBatched invokes listEntriesBatched on the Binder endpoint and processes its reply.
 //
-// Example: call ListEntriesBatched on the IKeystoreService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *KeystoreServiceProxy) ListEntriesBatched(
 	ctx context.Context,
 	domain Domain,

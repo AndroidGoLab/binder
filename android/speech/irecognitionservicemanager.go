@@ -44,9 +44,9 @@ func (p *RecognitionServiceManagerProxy) AsBinder() binder.IBinder {
 
 var _ IRecognitionServiceManager = (*RecognitionServiceManagerProxy)(nil)
 
-// CreateSession calls createSession on the remote Binder endpoint.
+// CreateSession invokes createSession on the Binder endpoint without a service reply.
 //
-// Example: call CreateSession on the IRecognitionServiceManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionServiceManagerProxy) CreateSession(
 	ctx context.Context,
 	componentName content.ComponentName,
@@ -134,9 +134,9 @@ func (p *RecognitionServiceManagerProxy) CreateSession(
 	return _err
 }
 
-// SetTemporaryComponent calls setTemporaryComponent on the remote Binder endpoint.
+// SetTemporaryComponent invokes setTemporaryComponent on the Binder endpoint without a service reply.
 //
-// Example: call SetTemporaryComponent on the IRecognitionServiceManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RecognitionServiceManagerProxy) SetTemporaryComponent(
 	ctx context.Context,
 	componentName content.ComponentName,

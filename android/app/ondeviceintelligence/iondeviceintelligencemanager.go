@@ -62,9 +62,9 @@ func (p *OnDeviceIntelligenceManagerProxy) AsBinder() binder.IBinder {
 
 var _ IOnDeviceIntelligenceManager = (*OnDeviceIntelligenceManagerProxy)(nil)
 
-// GetVersion calls getVersion on the remote Binder endpoint.
+// GetVersion invokes getVersion on the Binder endpoint without a service reply.
 //
-// Example: call GetVersion on the IOnDeviceIntelligenceManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnDeviceIntelligenceManagerProxy) GetVersion(
 	ctx context.Context,
 	remoteCallback os.RemoteCallback,
@@ -132,9 +132,9 @@ func (p *OnDeviceIntelligenceManagerProxy) GetVersion(
 	return _err
 }
 
-// GetFeature calls getFeature on the remote Binder endpoint.
+// GetFeature invokes getFeature on the Binder endpoint without a service reply.
 //
-// Example: call GetFeature on the IOnDeviceIntelligenceManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnDeviceIntelligenceManagerProxy) GetFeature(
 	ctx context.Context,
 	featureId int32,
@@ -204,9 +204,9 @@ func (p *OnDeviceIntelligenceManagerProxy) GetFeature(
 	return _err
 }
 
-// ListFeatures calls listFeatures on the remote Binder endpoint.
+// ListFeatures invokes listFeatures on the Binder endpoint without a service reply.
 //
-// Example: call ListFeatures on the IOnDeviceIntelligenceManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnDeviceIntelligenceManagerProxy) ListFeatures(
 	ctx context.Context,
 	listFeaturesCallback IListFeaturesCallback,
@@ -272,9 +272,9 @@ func (p *OnDeviceIntelligenceManagerProxy) ListFeatures(
 	return _err
 }
 
-// GetFeatureDetails calls getFeatureDetails on the remote Binder endpoint.
+// GetFeatureDetails invokes getFeatureDetails on the Binder endpoint without a service reply.
 //
-// Example: call GetFeatureDetails on the IOnDeviceIntelligenceManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnDeviceIntelligenceManagerProxy) GetFeatureDetails(
 	ctx context.Context,
 	feature Feature,
@@ -350,9 +350,9 @@ func (p *OnDeviceIntelligenceManagerProxy) GetFeatureDetails(
 	return _err
 }
 
-// RequestFeatureDownload calls requestFeatureDownload on the remote Binder endpoint.
+// RequestFeatureDownload invokes requestFeatureDownload on the Binder endpoint without a service reply.
 //
-// Example: call RequestFeatureDownload on the IOnDeviceIntelligenceManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnDeviceIntelligenceManagerProxy) RequestFeatureDownload(
 	ctx context.Context,
 	feature Feature,
@@ -436,9 +436,9 @@ func (p *OnDeviceIntelligenceManagerProxy) RequestFeatureDownload(
 	return _err
 }
 
-// RequestTokenCount calls requestTokenCount on the remote Binder endpoint.
+// RequestTokenCount invokes requestTokenCount on the Binder endpoint without a service reply.
 //
-// Example: call RequestTokenCount on the IOnDeviceIntelligenceManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnDeviceIntelligenceManagerProxy) RequestTokenCount(
 	ctx context.Context,
 	feature Feature,
@@ -532,9 +532,9 @@ func (p *OnDeviceIntelligenceManagerProxy) RequestTokenCount(
 	return _err
 }
 
-// ProcessRequest calls processRequest on the remote Binder endpoint.
+// ProcessRequest invokes processRequest on the Binder endpoint without a service reply.
 //
-// Example: call ProcessRequest on the IOnDeviceIntelligenceManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnDeviceIntelligenceManagerProxy) ProcessRequest(
 	ctx context.Context,
 	feature Feature,
@@ -640,9 +640,9 @@ func (p *OnDeviceIntelligenceManagerProxy) ProcessRequest(
 	return _err
 }
 
-// ProcessRequestStreaming calls processRequestStreaming on the remote Binder endpoint.
+// ProcessRequestStreaming invokes processRequestStreaming on the Binder endpoint without a service reply.
 //
-// Example: call ProcessRequestStreaming on the IOnDeviceIntelligenceManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnDeviceIntelligenceManagerProxy) ProcessRequestStreaming(
 	ctx context.Context,
 	feature Feature,

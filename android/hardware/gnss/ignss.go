@@ -123,9 +123,9 @@ func (p *GnssProxy) AsBinder() binder.IBinder {
 
 var _ IGnss = (*GnssProxy)(nil)
 
-// SetCallback calls setCallback on the remote Binder endpoint.
+// SetCallback invokes setCallback on the Binder endpoint and processes its reply.
 //
-// Example: call SetCallback on the IGnss service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssCallback,
@@ -210,9 +210,9 @@ func (p *GnssProxy) SetCallback(
 	return nil
 }
 
-// Close calls close on the remote Binder endpoint.
+// Close invokes close on the Binder endpoint and processes its reply.
 //
-// Example: call Close on the IGnss service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssProxy) Close(
 	ctx context.Context,
 ) (_err error) {
@@ -281,9 +281,9 @@ func (p *GnssProxy) Close(
 	return nil
 }
 
-// GetExtensionPsds calls getExtensionPsds on the remote Binder endpoint.
+// GetExtensionPsds invokes getExtensionPsds on the Binder endpoint and processes its reply.
 //
-// Example: call GetExtensionPsds on the IGnss service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GnssProxy) GetExtensionPsds(
 	ctx context.Context,
 ) (_result IGnssPsds, _err error) {
@@ -368,9 +368,9 @@ func (p *GnssProxy) GetExtensionPsds(
 	return _result, nil
 }
 
-// GetExtensionGnssConfiguration calls getExtensionGnssConfiguration on the remote Binder endpoint.
+// GetExtensionGnssConfiguration invokes getExtensionGnssConfiguration on the Binder endpoint and processes its reply.
 //
-// Example: call GetExtensionGnssConfiguration on the IGnss service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GnssProxy) GetExtensionGnssConfiguration(
 	ctx context.Context,
 ) (_result IGnssConfiguration, _err error) {
@@ -455,9 +455,9 @@ func (p *GnssProxy) GetExtensionGnssConfiguration(
 	return _result, nil
 }
 
-// GetExtensionGnssMeasurement calls getExtensionGnssMeasurement on the remote Binder endpoint.
+// GetExtensionGnssMeasurement invokes getExtensionGnssMeasurement on the Binder endpoint and processes its reply.
 //
-// Example: call GetExtensionGnssMeasurement on the IGnss service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GnssProxy) GetExtensionGnssMeasurement(
 	ctx context.Context,
 ) (_result IGnssMeasurementInterface, _err error) {
@@ -542,9 +542,9 @@ func (p *GnssProxy) GetExtensionGnssMeasurement(
 	return _result, nil
 }
 
-// GetExtensionGnssPowerIndication calls getExtensionGnssPowerIndication on the remote Binder endpoint.
+// GetExtensionGnssPowerIndication invokes getExtensionGnssPowerIndication on the Binder endpoint and processes its reply.
 //
-// Example: call GetExtensionGnssPowerIndication on the IGnss service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GnssProxy) GetExtensionGnssPowerIndication(
 	ctx context.Context,
 ) (_result IGnssPowerIndication, _err error) {
@@ -629,9 +629,9 @@ func (p *GnssProxy) GetExtensionGnssPowerIndication(
 	return _result, nil
 }
 
-// GetExtensionGnssBatching calls getExtensionGnssBatching on the remote Binder endpoint.
+// GetExtensionGnssBatching invokes getExtensionGnssBatching on the Binder endpoint and processes its reply.
 //
-// Example: call GetExtensionGnssBatching on the IGnss service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GnssProxy) GetExtensionGnssBatching(
 	ctx context.Context,
 ) (_result IGnssBatching, _err error) {
@@ -716,9 +716,9 @@ func (p *GnssProxy) GetExtensionGnssBatching(
 	return _result, nil
 }
 
-// GetExtensionGnssGeofence calls getExtensionGnssGeofence on the remote Binder endpoint.
+// GetExtensionGnssGeofence invokes getExtensionGnssGeofence on the Binder endpoint and processes its reply.
 //
-// Example: call GetExtensionGnssGeofence on the IGnss service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GnssProxy) GetExtensionGnssGeofence(
 	ctx context.Context,
 ) (_result IGnssGeofence, _err error) {
@@ -803,9 +803,9 @@ func (p *GnssProxy) GetExtensionGnssGeofence(
 	return _result, nil
 }
 
-// GetExtensionGnssNavigationMessage calls getExtensionGnssNavigationMessage on the remote Binder endpoint.
+// GetExtensionGnssNavigationMessage invokes getExtensionGnssNavigationMessage on the Binder endpoint and processes its reply.
 //
-// Example: call GetExtensionGnssNavigationMessage on the IGnss service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GnssProxy) GetExtensionGnssNavigationMessage(
 	ctx context.Context,
 ) (_result IGnssNavigationMessageInterface, _err error) {
@@ -890,9 +890,9 @@ func (p *GnssProxy) GetExtensionGnssNavigationMessage(
 	return _result, nil
 }
 
-// GetExtensionAGnss calls getExtensionAGnss on the remote Binder endpoint.
+// GetExtensionAGnss invokes getExtensionAGnss on the Binder endpoint and processes its reply.
 //
-// Example: call GetExtensionAGnss on the IGnss service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GnssProxy) GetExtensionAGnss(
 	ctx context.Context,
 ) (_result IAGnss, _err error) {
@@ -977,9 +977,9 @@ func (p *GnssProxy) GetExtensionAGnss(
 	return _result, nil
 }
 
-// GetExtensionAGnssRil calls getExtensionAGnssRil on the remote Binder endpoint.
+// GetExtensionAGnssRil invokes getExtensionAGnssRil on the Binder endpoint and processes its reply.
 //
-// Example: call GetExtensionAGnssRil on the IGnss service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GnssProxy) GetExtensionAGnssRil(
 	ctx context.Context,
 ) (_result IAGnssRil, _err error) {
@@ -1064,9 +1064,9 @@ func (p *GnssProxy) GetExtensionAGnssRil(
 	return _result, nil
 }
 
-// GetExtensionGnssDebug calls getExtensionGnssDebug on the remote Binder endpoint.
+// GetExtensionGnssDebug invokes getExtensionGnssDebug on the Binder endpoint and processes its reply.
 //
-// Example: call GetExtensionGnssDebug on the IGnss service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GnssProxy) GetExtensionGnssDebug(
 	ctx context.Context,
 ) (_result IGnssDebug, _err error) {
@@ -1151,9 +1151,9 @@ func (p *GnssProxy) GetExtensionGnssDebug(
 	return _result, nil
 }
 
-// GetExtensionGnssVisibilityControl calls getExtensionGnssVisibilityControl on the remote Binder endpoint.
+// GetExtensionGnssVisibilityControl invokes getExtensionGnssVisibilityControl on the Binder endpoint and processes its reply.
 //
-// Example: call GetExtensionGnssVisibilityControl on the IGnss service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GnssProxy) GetExtensionGnssVisibilityControl(
 	ctx context.Context,
 ) (_result visibility_control.IGnssVisibilityControl, _err error) {
@@ -1238,9 +1238,9 @@ func (p *GnssProxy) GetExtensionGnssVisibilityControl(
 	return _result, nil
 }
 
-// Start calls start on the remote Binder endpoint.
+// Start invokes start on the Binder endpoint and processes its reply.
 //
-// Example: call Start on the IGnss service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssProxy) Start(
 	ctx context.Context,
 ) (_err error) {
@@ -1309,9 +1309,9 @@ func (p *GnssProxy) Start(
 	return nil
 }
 
-// Stop calls stop on the remote Binder endpoint.
+// Stop invokes stop on the Binder endpoint and processes its reply.
 //
-// Example: call Stop on the IGnss service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
@@ -1380,9 +1380,9 @@ func (p *GnssProxy) Stop(
 	return nil
 }
 
-// InjectTime calls injectTime on the remote Binder endpoint.
+// InjectTime invokes injectTime on the Binder endpoint and processes its reply.
 //
-// Example: call InjectTime on the IGnss service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssProxy) InjectTime(
 	ctx context.Context,
 	timeMs int64,
@@ -1463,9 +1463,9 @@ func (p *GnssProxy) InjectTime(
 	return nil
 }
 
-// InjectLocation calls injectLocation on the remote Binder endpoint.
+// InjectLocation invokes injectLocation on the Binder endpoint and processes its reply.
 //
-// Example: call InjectLocation on the IGnss service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssProxy) InjectLocation(
 	ctx context.Context,
 	location GnssLocation,
@@ -1544,9 +1544,9 @@ func (p *GnssProxy) InjectLocation(
 	return nil
 }
 
-// InjectBestLocation calls injectBestLocation on the remote Binder endpoint.
+// InjectBestLocation invokes injectBestLocation on the Binder endpoint and processes its reply.
 //
-// Example: call InjectBestLocation on the IGnss service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssProxy) InjectBestLocation(
 	ctx context.Context,
 	location GnssLocation,
@@ -1625,9 +1625,9 @@ func (p *GnssProxy) InjectBestLocation(
 	return nil
 }
 
-// DeleteAidingData calls deleteAidingData on the remote Binder endpoint.
+// DeleteAidingData invokes deleteAidingData on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteAidingData on the IGnss service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssProxy) DeleteAidingData(
 	ctx context.Context,
 	aidingDataFlags IGnssGnssAidingData,
@@ -1700,9 +1700,9 @@ func (p *GnssProxy) DeleteAidingData(
 	return nil
 }
 
-// SetPositionMode calls setPositionMode on the remote Binder endpoint.
+// SetPositionMode invokes setPositionMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetPositionMode on the IGnss service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssProxy) SetPositionMode(
 	ctx context.Context,
 	options IGnssPositionModeOptions,
@@ -1781,9 +1781,9 @@ func (p *GnssProxy) SetPositionMode(
 	return nil
 }
 
-// GetExtensionGnssAntennaInfo calls getExtensionGnssAntennaInfo on the remote Binder endpoint.
+// GetExtensionGnssAntennaInfo invokes getExtensionGnssAntennaInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetExtensionGnssAntennaInfo on the IGnss service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GnssProxy) GetExtensionGnssAntennaInfo(
 	ctx context.Context,
 ) (_result IGnssAntennaInfo, _err error) {
@@ -1868,9 +1868,9 @@ func (p *GnssProxy) GetExtensionGnssAntennaInfo(
 	return _result, nil
 }
 
-// GetExtensionMeasurementCorrections calls getExtensionMeasurementCorrections on the remote Binder endpoint.
+// GetExtensionMeasurementCorrections invokes getExtensionMeasurementCorrections on the Binder endpoint and processes its reply.
 //
-// Example: call GetExtensionMeasurementCorrections on the IGnss service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *GnssProxy) GetExtensionMeasurementCorrections(
 	ctx context.Context,
 ) (_result measurement_corrections.IMeasurementCorrectionsInterface, _err error) {
@@ -1955,9 +1955,9 @@ func (p *GnssProxy) GetExtensionMeasurementCorrections(
 	return _result, nil
 }
 
-// StartSvStatus calls startSvStatus on the remote Binder endpoint.
+// StartSvStatus invokes startSvStatus on the Binder endpoint and processes its reply.
 //
-// Example: call StartSvStatus on the IGnss service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssProxy) StartSvStatus(
 	ctx context.Context,
 ) (_err error) {
@@ -2026,9 +2026,9 @@ func (p *GnssProxy) StartSvStatus(
 	return nil
 }
 
-// StopSvStatus calls stopSvStatus on the remote Binder endpoint.
+// StopSvStatus invokes stopSvStatus on the Binder endpoint and processes its reply.
 //
-// Example: call StopSvStatus on the IGnss service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssProxy) StopSvStatus(
 	ctx context.Context,
 ) (_err error) {
@@ -2097,9 +2097,9 @@ func (p *GnssProxy) StopSvStatus(
 	return nil
 }
 
-// StartNmea calls startNmea on the remote Binder endpoint.
+// StartNmea invokes startNmea on the Binder endpoint and processes its reply.
 //
-// Example: call StartNmea on the IGnss service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssProxy) StartNmea(
 	ctx context.Context,
 ) (_err error) {
@@ -2168,9 +2168,9 @@ func (p *GnssProxy) StartNmea(
 	return nil
 }
 
-// StopNmea calls stopNmea on the remote Binder endpoint.
+// StopNmea invokes stopNmea on the Binder endpoint and processes its reply.
 //
-// Example: call StopNmea on the IGnss service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssProxy) StopNmea(
 	ctx context.Context,
 ) (_err error) {

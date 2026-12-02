@@ -47,9 +47,9 @@ func (p *RadioImsIndicationProxy) AsBinder() binder.IBinder {
 
 var _ IRadioImsIndication = (*RadioImsIndicationProxy)(nil)
 
-// OnConnectionSetupFailure calls onConnectionSetupFailure on the remote Binder endpoint.
+// OnConnectionSetupFailure invokes onConnectionSetupFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnConnectionSetupFailure on the IRadioImsIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioImsIndicationProxy) OnConnectionSetupFailure(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -125,9 +125,9 @@ func (p *RadioImsIndicationProxy) OnConnectionSetupFailure(
 	return _err
 }
 
-// NotifyAnbr calls notifyAnbr on the remote Binder endpoint.
+// NotifyAnbr invokes notifyAnbr on the Binder endpoint without a service reply.
 //
-// Example: call NotifyAnbr on the IRadioImsIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioImsIndicationProxy) NotifyAnbr(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
@@ -201,9 +201,9 @@ func (p *RadioImsIndicationProxy) NotifyAnbr(
 	return _err
 }
 
-// TriggerImsDeregistration calls triggerImsDeregistration on the remote Binder endpoint.
+// TriggerImsDeregistration invokes triggerImsDeregistration on the Binder endpoint without a service reply.
 //
-// Example: call TriggerImsDeregistration on the IRadioImsIndication service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RadioImsIndicationProxy) TriggerImsDeregistration(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,

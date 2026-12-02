@@ -40,9 +40,9 @@ func (p *GnssNavigationMessageCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGnssNavigationMessageCallback = (*GnssNavigationMessageCallbackProxy)(nil)
 
-// GnssNavigationMessageCb calls gnssNavigationMessageCb on the remote Binder endpoint.
+// GnssNavigationMessageCb invokes gnssNavigationMessageCb on the Binder endpoint and processes its reply.
 //
-// Example: call GnssNavigationMessageCb on the IGnssNavigationMessageCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *GnssNavigationMessageCallbackProxy) GnssNavigationMessageCb(
 	ctx context.Context,
 	message IGnssNavigationMessageCallbackGnssNavigationMessage,

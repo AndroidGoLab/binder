@@ -40,9 +40,9 @@ func (p *StreamAliasingDispatcherProxy) AsBinder() binder.IBinder {
 
 var _ IStreamAliasingDispatcher = (*StreamAliasingDispatcherProxy)(nil)
 
-// DispatchStreamAliasingChanged calls dispatchStreamAliasingChanged on the remote Binder endpoint.
+// DispatchStreamAliasingChanged invokes dispatchStreamAliasingChanged on the Binder endpoint without a service reply.
 //
-// Example: call DispatchStreamAliasingChanged on the IStreamAliasingDispatcher service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *StreamAliasingDispatcherProxy) DispatchStreamAliasingChanged(
 	ctx context.Context,
 ) (_err error) {

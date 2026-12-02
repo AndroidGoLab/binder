@@ -40,9 +40,9 @@ func (p *InputThreadProxy) AsBinder() binder.IBinder {
 
 var _ IInputThread = (*InputThreadProxy)(nil)
 
-// Finish calls finish on the remote Binder endpoint.
+// Finish invokes finish on the Binder endpoint and processes its reply.
 //
-// Example: call Finish on the IInputThread service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *InputThreadProxy) Finish(
 	ctx context.Context,
 ) (_err error) {

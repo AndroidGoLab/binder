@@ -59,9 +59,9 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) AsBinder() binder.IBinder {
 
 var _ IVoiceInteractionSoundTriggerSession = (*VoiceInteractionSoundTriggerSessionProxy)(nil)
 
-// GetDspModuleProperties calls getDspModuleProperties on the remote Binder endpoint.
+// GetDspModuleProperties invokes getDspModuleProperties on the Binder endpoint and processes its reply.
 //
-// Example: call GetDspModuleProperties on the IVoiceInteractionSoundTriggerSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionSoundTriggerSessionProxy) GetDspModuleProperties(
 	ctx context.Context,
 ) (_result soundtrigger.SoundTriggerModuleProperties, _err error) {
@@ -140,9 +140,9 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) GetDspModuleProperties(
 	return _result, nil
 }
 
-// StartRecognition calls startRecognition on the remote Binder endpoint.
+// StartRecognition invokes startRecognition on the Binder endpoint and processes its reply.
 //
-// Example: call StartRecognition on the IVoiceInteractionSoundTriggerSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionSoundTriggerSessionProxy) StartRecognition(
 	ctx context.Context,
 	keyphraseId int32,
@@ -254,9 +254,9 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StartRecognition(
 	return _result, nil
 }
 
-// StopRecognition calls stopRecognition on the remote Binder endpoint.
+// StopRecognition invokes stopRecognition on the Binder endpoint and processes its reply.
 //
-// Example: call StopRecognition on the IVoiceInteractionSoundTriggerSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionSoundTriggerSessionProxy) StopRecognition(
 	ctx context.Context,
 	keyphraseId int32,
@@ -350,9 +350,9 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StopRecognition(
 	return _result, nil
 }
 
-// SetParameter calls setParameter on the remote Binder endpoint.
+// SetParameter invokes setParameter on the Binder endpoint and processes its reply.
 //
-// Example: call SetParameter on the IVoiceInteractionSoundTriggerSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionSoundTriggerSessionProxy) SetParameter(
 	ctx context.Context,
 	keyphraseId int32,
@@ -438,9 +438,9 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) SetParameter(
 	return _result, nil
 }
 
-// GetParameter calls getParameter on the remote Binder endpoint.
+// GetParameter invokes getParameter on the Binder endpoint and processes its reply.
 //
-// Example: call GetParameter on the IVoiceInteractionSoundTriggerSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionSoundTriggerSessionProxy) GetParameter(
 	ctx context.Context,
 	keyphraseId int32,
@@ -522,9 +522,9 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) GetParameter(
 	return _result, nil
 }
 
-// QueryParameter calls queryParameter on the remote Binder endpoint.
+// QueryParameter invokes queryParameter on the Binder endpoint and processes its reply.
 //
-// Example: call QueryParameter on the IVoiceInteractionSoundTriggerSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *VoiceInteractionSoundTriggerSessionProxy) QueryParameter(
 	ctx context.Context,
 	keyphraseId int32,
@@ -611,9 +611,9 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) QueryParameter(
 	return _result, nil
 }
 
-// Detach calls detach on the remote Binder endpoint.
+// Detach invokes detach on the Binder endpoint and processes its reply.
 //
-// Example: call Detach on the IVoiceInteractionSoundTriggerSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *VoiceInteractionSoundTriggerSessionProxy) Detach(
 	ctx context.Context,
 ) (_err error) {

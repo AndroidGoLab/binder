@@ -58,9 +58,9 @@ func (p *BluetoothHidDeviceCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothHidDeviceCallback = (*BluetoothHidDeviceCallbackProxy)(nil)
 
-// OnAppStatusChanged calls onAppStatusChanged on the remote Binder endpoint.
+// OnAppStatusChanged invokes onAppStatusChanged on the Binder endpoint and processes its reply.
 //
-// Example: call OnAppStatusChanged on the IBluetoothHidDeviceCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothHidDeviceCallbackProxy) OnAppStatusChanged(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -143,9 +143,9 @@ func (p *BluetoothHidDeviceCallbackProxy) OnAppStatusChanged(
 	return nil
 }
 
-// OnConnectionStateChanged calls onConnectionStateChanged on the remote Binder endpoint.
+// OnConnectionStateChanged invokes onConnectionStateChanged on the Binder endpoint and processes its reply.
 //
-// Example: call OnConnectionStateChanged on the IBluetoothHidDeviceCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothHidDeviceCallbackProxy) OnConnectionStateChanged(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -228,9 +228,9 @@ func (p *BluetoothHidDeviceCallbackProxy) OnConnectionStateChanged(
 	return nil
 }
 
-// OnGetReport calls onGetReport on the remote Binder endpoint.
+// OnGetReport invokes onGetReport on the Binder endpoint and processes its reply.
 //
-// Example: call OnGetReport on the IBluetoothHidDeviceCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothHidDeviceCallbackProxy) OnGetReport(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -321,9 +321,9 @@ func (p *BluetoothHidDeviceCallbackProxy) OnGetReport(
 	return nil
 }
 
-// OnSetReport calls onSetReport on the remote Binder endpoint.
+// OnSetReport invokes onSetReport on the Binder endpoint and processes its reply.
 //
-// Example: call OnSetReport on the IBluetoothHidDeviceCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothHidDeviceCallbackProxy) OnSetReport(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -414,9 +414,9 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetReport(
 	return nil
 }
 
-// OnSetProtocol calls onSetProtocol on the remote Binder endpoint.
+// OnSetProtocol invokes onSetProtocol on the Binder endpoint and processes its reply.
 //
-// Example: call OnSetProtocol on the IBluetoothHidDeviceCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothHidDeviceCallbackProxy) OnSetProtocol(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -499,9 +499,9 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetProtocol(
 	return nil
 }
 
-// OnInterruptData calls onInterruptData on the remote Binder endpoint.
+// OnInterruptData invokes onInterruptData on the Binder endpoint and processes its reply.
 //
-// Example: call OnInterruptData on the IBluetoothHidDeviceCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothHidDeviceCallbackProxy) OnInterruptData(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -588,9 +588,9 @@ func (p *BluetoothHidDeviceCallbackProxy) OnInterruptData(
 	return nil
 }
 
-// OnVirtualCableUnplug calls onVirtualCableUnplug on the remote Binder endpoint.
+// OnVirtualCableUnplug invokes onVirtualCableUnplug on the Binder endpoint and processes its reply.
 //
-// Example: call OnVirtualCableUnplug on the IBluetoothHidDeviceCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothHidDeviceCallbackProxy) OnVirtualCableUnplug(
 	ctx context.Context,
 	device BluetoothDevice,

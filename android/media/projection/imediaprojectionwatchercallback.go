@@ -47,9 +47,9 @@ func (p *MediaProjectionWatcherCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IMediaProjectionWatcherCallback = (*MediaProjectionWatcherCallbackProxy)(nil)
 
-// OnStart calls onStart on the remote Binder endpoint.
+// OnStart invokes onStart on the Binder endpoint without a service reply.
 //
-// Example: call OnStart on the IMediaProjectionWatcherCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaProjectionWatcherCallbackProxy) OnStart(
 	ctx context.Context,
 	info MediaProjectionInfo,
@@ -117,9 +117,9 @@ func (p *MediaProjectionWatcherCallbackProxy) OnStart(
 	return _err
 }
 
-// OnStop calls onStop on the remote Binder endpoint.
+// OnStop invokes onStop on the Binder endpoint without a service reply.
 //
-// Example: call OnStop on the IMediaProjectionWatcherCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaProjectionWatcherCallbackProxy) OnStop(
 	ctx context.Context,
 	info MediaProjectionInfo,
@@ -187,9 +187,9 @@ func (p *MediaProjectionWatcherCallbackProxy) OnStop(
 	return _err
 }
 
-// OnRecordingSessionSet calls onRecordingSessionSet on the remote Binder endpoint.
+// OnRecordingSessionSet invokes onRecordingSessionSet on the Binder endpoint without a service reply.
 //
-// Example: call OnRecordingSessionSet on the IMediaProjectionWatcherCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MediaProjectionWatcherCallbackProxy) OnRecordingSessionSet(
 	ctx context.Context,
 	info MediaProjectionInfo,

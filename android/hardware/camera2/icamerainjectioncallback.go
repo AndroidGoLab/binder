@@ -47,9 +47,9 @@ func (p *CameraInjectionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ICameraInjectionCallback = (*CameraInjectionCallbackProxy)(nil)
 
-// OnInjectionError calls onInjectionError on the remote Binder endpoint.
+// OnInjectionError invokes onInjectionError on the Binder endpoint without a service reply.
 //
-// Example: call OnInjectionError on the ICameraInjectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CameraInjectionCallbackProxy) OnInjectionError(
 	ctx context.Context,
 	errorCode int32,

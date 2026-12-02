@@ -86,9 +86,9 @@ func (p *WifiScannerImplProxy) AsBinder() binder.IBinder {
 
 var _ IWifiScannerImpl = (*WifiScannerImplProxy)(nil)
 
-// GetScanResults calls getScanResults on the remote Binder endpoint.
+// GetScanResults invokes getScanResults on the Binder endpoint and processes its reply.
 //
-// Example: call GetScanResults on the IWifiScannerImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiScannerImplProxy) GetScanResults(
 	ctx context.Context,
 ) (_result []NativeScanResult, _err error) {
@@ -170,9 +170,9 @@ func (p *WifiScannerImplProxy) GetScanResults(
 	return _result, nil
 }
 
-// GetPnoScanResults calls getPnoScanResults on the remote Binder endpoint.
+// GetPnoScanResults invokes getPnoScanResults on the Binder endpoint and processes its reply.
 //
-// Example: call GetPnoScanResults on the IWifiScannerImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiScannerImplProxy) GetPnoScanResults(
 	ctx context.Context,
 ) (_result []NativeScanResult, _err error) {
@@ -254,9 +254,9 @@ func (p *WifiScannerImplProxy) GetPnoScanResults(
 	return _result, nil
 }
 
-// GetMaxSsidsPerScan calls getMaxSsidsPerScan on the remote Binder endpoint.
+// GetMaxSsidsPerScan invokes getMaxSsidsPerScan on the Binder endpoint and processes its reply.
 //
-// Example: call GetMaxSsidsPerScan on the IWifiScannerImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiScannerImplProxy) GetMaxSsidsPerScan(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -330,9 +330,9 @@ func (p *WifiScannerImplProxy) GetMaxSsidsPerScan(
 	return _result, nil
 }
 
-// Scan calls scan on the remote Binder endpoint.
+// Scan invokes scan on the Binder endpoint and processes its reply.
 //
-// Example: call Scan on the IWifiScannerImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiScannerImplProxy) Scan(
 	ctx context.Context,
 	scanSettings *SingleScanSettings,
@@ -422,9 +422,9 @@ func (p *WifiScannerImplProxy) Scan(
 	return _result, nil
 }
 
-// ScanRequest calls scanRequest on the remote Binder endpoint.
+// ScanRequest invokes scanRequest on the Binder endpoint and processes its reply.
 //
-// Example: call ScanRequest on the IWifiScannerImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiScannerImplProxy) ScanRequest(
 	ctx context.Context,
 	scanSettings *SingleScanSettings,
@@ -514,9 +514,9 @@ func (p *WifiScannerImplProxy) ScanRequest(
 	return _result, nil
 }
 
-// SubscribeScanEvents calls subscribeScanEvents on the remote Binder endpoint.
+// SubscribeScanEvents invokes subscribeScanEvents on the Binder endpoint without a service reply.
 //
-// Example: call SubscribeScanEvents on the IWifiScannerImpl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiScannerImplProxy) SubscribeScanEvents(
 	ctx context.Context,
 	handler IScanEvent,
@@ -582,9 +582,9 @@ func (p *WifiScannerImplProxy) SubscribeScanEvents(
 	return _err
 }
 
-// UnsubscribeScanEvents calls unsubscribeScanEvents on the remote Binder endpoint.
+// UnsubscribeScanEvents invokes unsubscribeScanEvents on the Binder endpoint without a service reply.
 //
-// Example: call UnsubscribeScanEvents on the IWifiScannerImpl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiScannerImplProxy) UnsubscribeScanEvents(
 	ctx context.Context,
 ) (_err error) {
@@ -642,9 +642,9 @@ func (p *WifiScannerImplProxy) UnsubscribeScanEvents(
 	return _err
 }
 
-// SubscribePnoScanEvents calls subscribePnoScanEvents on the remote Binder endpoint.
+// SubscribePnoScanEvents invokes subscribePnoScanEvents on the Binder endpoint without a service reply.
 //
-// Example: call SubscribePnoScanEvents on the IWifiScannerImpl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiScannerImplProxy) SubscribePnoScanEvents(
 	ctx context.Context,
 	handler IPnoScanEvent,
@@ -710,9 +710,9 @@ func (p *WifiScannerImplProxy) SubscribePnoScanEvents(
 	return _err
 }
 
-// UnsubscribePnoScanEvents calls unsubscribePnoScanEvents on the remote Binder endpoint.
+// UnsubscribePnoScanEvents invokes unsubscribePnoScanEvents on the Binder endpoint without a service reply.
 //
-// Example: call UnsubscribePnoScanEvents on the IWifiScannerImpl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WifiScannerImplProxy) UnsubscribePnoScanEvents(
 	ctx context.Context,
 ) (_err error) {
@@ -770,9 +770,9 @@ func (p *WifiScannerImplProxy) UnsubscribePnoScanEvents(
 	return _err
 }
 
-// StartPnoScan calls startPnoScan on the remote Binder endpoint.
+// StartPnoScan invokes startPnoScan on the Binder endpoint and processes its reply.
 //
-// Example: call StartPnoScan on the IWifiScannerImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiScannerImplProxy) StartPnoScan(
 	ctx context.Context,
 	pnoSettings *PnoSettings,
@@ -862,9 +862,9 @@ func (p *WifiScannerImplProxy) StartPnoScan(
 	return _result, nil
 }
 
-// StopPnoScan calls stopPnoScan on the remote Binder endpoint.
+// StopPnoScan invokes stopPnoScan on the Binder endpoint and processes its reply.
 //
-// Example: call StopPnoScan on the IWifiScannerImpl service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiScannerImplProxy) StopPnoScan(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -938,9 +938,9 @@ func (p *WifiScannerImplProxy) StopPnoScan(
 	return _result, nil
 }
 
-// AbortScan calls abortScan on the remote Binder endpoint.
+// AbortScan invokes abortScan on the Binder endpoint and processes its reply.
 //
-// Example: call AbortScan on the IWifiScannerImpl service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WifiScannerImplProxy) AbortScan(
 	ctx context.Context,
 ) (_err error) {

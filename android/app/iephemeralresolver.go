@@ -44,9 +44,9 @@ func (p *EphemeralResolverProxy) AsBinder() binder.IBinder {
 
 var _ IEphemeralResolver = (*EphemeralResolverProxy)(nil)
 
-// GetEphemeralResolveInfoList calls getEphemeralResolveInfoList on the remote Binder endpoint.
+// GetEphemeralResolveInfoList invokes getEphemeralResolveInfoList on the Binder endpoint without a service reply.
 //
-// Example: call GetEphemeralResolveInfoList on the IEphemeralResolver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EphemeralResolverProxy) GetEphemeralResolveInfoList(
 	ctx context.Context,
 	callback os.IRemoteCallback,
@@ -134,9 +134,9 @@ func (p *EphemeralResolverProxy) GetEphemeralResolveInfoList(
 	return _err
 }
 
-// GetEphemeralIntentFilterList calls getEphemeralIntentFilterList on the remote Binder endpoint.
+// GetEphemeralIntentFilterList invokes getEphemeralIntentFilterList on the Binder endpoint without a service reply.
 //
-// Example: call GetEphemeralIntentFilterList on the IEphemeralResolver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *EphemeralResolverProxy) GetEphemeralIntentFilterList(
 	ctx context.Context,
 	callback os.IRemoteCallback,

@@ -41,9 +41,9 @@ func (p *BiometricServiceLockoutResetCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBiometricServiceLockoutResetCallback = (*BiometricServiceLockoutResetCallbackProxy)(nil)
 
-// OnLockoutReset calls onLockoutReset on the remote Binder endpoint.
+// OnLockoutReset invokes onLockoutReset on the Binder endpoint without a service reply.
 //
-// Example: call OnLockoutReset on the IBiometricServiceLockoutResetCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BiometricServiceLockoutResetCallbackProxy) OnLockoutReset(
 	ctx context.Context,
 	sensorId int32,

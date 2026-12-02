@@ -47,9 +47,9 @@ func (p *DisplayAreaOrganizerProxy) AsBinder() binder.IBinder {
 
 var _ IDisplayAreaOrganizer = (*DisplayAreaOrganizerProxy)(nil)
 
-// OnDisplayAreaAppeared calls onDisplayAreaAppeared on the remote Binder endpoint.
+// OnDisplayAreaAppeared invokes onDisplayAreaAppeared on the Binder endpoint without a service reply.
 //
-// Example: call OnDisplayAreaAppeared on the IDisplayAreaOrganizer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayAreaOrganizerProxy) OnDisplayAreaAppeared(
 	ctx context.Context,
 	displayAreaInfo DisplayAreaInfo,
@@ -127,9 +127,9 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaAppeared(
 	return _err
 }
 
-// OnDisplayAreaVanished calls onDisplayAreaVanished on the remote Binder endpoint.
+// OnDisplayAreaVanished invokes onDisplayAreaVanished on the Binder endpoint without a service reply.
 //
-// Example: call OnDisplayAreaVanished on the IDisplayAreaOrganizer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayAreaOrganizerProxy) OnDisplayAreaVanished(
 	ctx context.Context,
 	displayAreaInfo DisplayAreaInfo,
@@ -197,9 +197,9 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaVanished(
 	return _err
 }
 
-// OnDisplayAreaInfoChanged calls onDisplayAreaInfoChanged on the remote Binder endpoint.
+// OnDisplayAreaInfoChanged invokes onDisplayAreaInfoChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnDisplayAreaInfoChanged on the IDisplayAreaOrganizer service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *DisplayAreaOrganizerProxy) OnDisplayAreaInfoChanged(
 	ctx context.Context,
 	displayAreaInfo DisplayAreaInfo,

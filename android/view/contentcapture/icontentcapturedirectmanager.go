@@ -42,9 +42,9 @@ func (p *ContentCaptureDirectManagerProxy) AsBinder() binder.IBinder {
 
 var _ IContentCaptureDirectManager = (*ContentCaptureDirectManagerProxy)(nil)
 
-// SendEvents calls sendEvents on the remote Binder endpoint.
+// SendEvents invokes sendEvents on the Binder endpoint without a service reply.
 //
-// Example: call SendEvents on the IContentCaptureDirectManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentCaptureDirectManagerProxy) SendEvents(
 	ctx context.Context,
 	events types.ParceledListSlice,

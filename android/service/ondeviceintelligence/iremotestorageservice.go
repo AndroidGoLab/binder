@@ -46,9 +46,9 @@ func (p *RemoteStorageServiceProxy) AsBinder() binder.IBinder {
 
 var _ IRemoteStorageService = (*RemoteStorageServiceProxy)(nil)
 
-// GetReadOnlyFileDescriptor calls getReadOnlyFileDescriptor on the remote Binder endpoint.
+// GetReadOnlyFileDescriptor invokes getReadOnlyFileDescriptor on the Binder endpoint without a service reply.
 //
-// Example: call GetReadOnlyFileDescriptor on the IRemoteStorageService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteStorageServiceProxy) GetReadOnlyFileDescriptor(
 	ctx context.Context,
 	filePath string,
@@ -120,9 +120,9 @@ func (p *RemoteStorageServiceProxy) GetReadOnlyFileDescriptor(
 	return _err
 }
 
-// GetReadOnlyFeatureFileDescriptorMap calls getReadOnlyFeatureFileDescriptorMap on the remote Binder endpoint.
+// GetReadOnlyFeatureFileDescriptorMap invokes getReadOnlyFeatureFileDescriptorMap on the Binder endpoint without a service reply.
 //
-// Example: call GetReadOnlyFeatureFileDescriptorMap on the IRemoteStorageService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *RemoteStorageServiceProxy) GetReadOnlyFeatureFileDescriptorMap(
 	ctx context.Context,
 	feature appOndeviceintelligence.Feature,

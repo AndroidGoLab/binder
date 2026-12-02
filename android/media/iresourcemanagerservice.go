@@ -81,9 +81,9 @@ func (p *ResourceManagerServiceProxy) AsBinder() binder.IBinder {
 
 var _ IResourceManagerService = (*ResourceManagerServiceProxy)(nil)
 
-// Config calls config on the remote Binder endpoint.
+// Config invokes config on the Binder endpoint and processes its reply.
 //
-// Example: call Config on the IResourceManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ResourceManagerServiceProxy) Config(
 	ctx context.Context,
 	policies []MediaResourcePolicyParcel,
@@ -172,9 +172,9 @@ func (p *ResourceManagerServiceProxy) Config(
 	return nil
 }
 
-// AddResource calls addResource on the remote Binder endpoint.
+// AddResource invokes addResource on the Binder endpoint and processes its reply.
 //
-// Example: call AddResource on the IResourceManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ResourceManagerServiceProxy) AddResource(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
@@ -289,9 +289,9 @@ func (p *ResourceManagerServiceProxy) AddResource(
 	return nil
 }
 
-// RemoveResource calls removeResource on the remote Binder endpoint.
+// RemoveResource invokes removeResource on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveResource on the IResourceManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ResourceManagerServiceProxy) RemoveResource(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
@@ -390,9 +390,9 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 	return nil
 }
 
-// RemoveClient calls removeClient on the remote Binder endpoint.
+// RemoveClient invokes removeClient on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveClient on the IResourceManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ResourceManagerServiceProxy) RemoveClient(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
@@ -471,9 +471,9 @@ func (p *ResourceManagerServiceProxy) RemoveClient(
 	return nil
 }
 
-// ReclaimResource calls reclaimResource on the remote Binder endpoint.
+// ReclaimResource invokes reclaimResource on the Binder endpoint and processes its reply.
 //
-// Example: call ReclaimResource on the IResourceManagerService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ResourceManagerServiceProxy) ReclaimResource(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
@@ -577,9 +577,9 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 	return _result, nil
 }
 
-// OverridePid calls overridePid on the remote Binder endpoint.
+// OverridePid invokes overridePid on the Binder endpoint and processes its reply.
 //
-// Example: call OverridePid on the IResourceManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ResourceManagerServiceProxy) OverridePid(
 	ctx context.Context,
 	originalPid int32,
@@ -656,9 +656,9 @@ func (p *ResourceManagerServiceProxy) OverridePid(
 	return nil
 }
 
-// OverrideProcessInfo calls overrideProcessInfo on the remote Binder endpoint.
+// OverrideProcessInfo invokes overrideProcessInfo on the Binder endpoint and processes its reply.
 //
-// Example: call OverrideProcessInfo on the IResourceManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ResourceManagerServiceProxy) OverrideProcessInfo(
 	ctx context.Context,
 	client IResourceManagerClient,
@@ -755,9 +755,9 @@ func (p *ResourceManagerServiceProxy) OverrideProcessInfo(
 	return nil
 }
 
-// MarkClientForPendingRemoval calls markClientForPendingRemoval on the remote Binder endpoint.
+// MarkClientForPendingRemoval invokes markClientForPendingRemoval on the Binder endpoint and processes its reply.
 //
-// Example: call MarkClientForPendingRemoval on the IResourceManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ResourceManagerServiceProxy) MarkClientForPendingRemoval(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
@@ -836,9 +836,9 @@ func (p *ResourceManagerServiceProxy) MarkClientForPendingRemoval(
 	return nil
 }
 
-// ReclaimResourcesFromClientsPendingRemoval calls reclaimResourcesFromClientsPendingRemoval on the remote Binder endpoint.
+// ReclaimResourcesFromClientsPendingRemoval invokes reclaimResourcesFromClientsPendingRemoval on the Binder endpoint and processes its reply.
 //
-// Example: call ReclaimResourcesFromClientsPendingRemoval on the IResourceManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ResourceManagerServiceProxy) ReclaimResourcesFromClientsPendingRemoval(
 	ctx context.Context,
 	pid int32,
@@ -911,9 +911,9 @@ func (p *ResourceManagerServiceProxy) ReclaimResourcesFromClientsPendingRemoval(
 	return nil
 }
 
-// NotifyClientCreated calls notifyClientCreated on the remote Binder endpoint.
+// NotifyClientCreated invokes notifyClientCreated on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyClientCreated on the IResourceManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ResourceManagerServiceProxy) NotifyClientCreated(
 	ctx context.Context,
 	clientInfo ClientInfoParcel,
@@ -992,9 +992,9 @@ func (p *ResourceManagerServiceProxy) NotifyClientCreated(
 	return nil
 }
 
-// NotifyClientStarted calls notifyClientStarted on the remote Binder endpoint.
+// NotifyClientStarted invokes notifyClientStarted on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyClientStarted on the IResourceManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ResourceManagerServiceProxy) NotifyClientStarted(
 	ctx context.Context,
 	clientConfig ClientConfigParcel,
@@ -1073,9 +1073,9 @@ func (p *ResourceManagerServiceProxy) NotifyClientStarted(
 	return nil
 }
 
-// NotifyClientStopped calls notifyClientStopped on the remote Binder endpoint.
+// NotifyClientStopped invokes notifyClientStopped on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyClientStopped on the IResourceManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ResourceManagerServiceProxy) NotifyClientStopped(
 	ctx context.Context,
 	clientConfig ClientConfigParcel,
@@ -1154,9 +1154,9 @@ func (p *ResourceManagerServiceProxy) NotifyClientStopped(
 	return nil
 }
 
-// NotifyClientConfigChanged calls notifyClientConfigChanged on the remote Binder endpoint.
+// NotifyClientConfigChanged invokes notifyClientConfigChanged on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyClientConfigChanged on the IResourceManagerService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *ResourceManagerServiceProxy) NotifyClientConfigChanged(
 	ctx context.Context,
 	clientConfig ClientConfigParcel,

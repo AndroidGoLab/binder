@@ -40,9 +40,9 @@ func (p *TaskFpsCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ITaskFpsCallback = (*TaskFpsCallbackProxy)(nil)
 
-// OnFpsReported calls onFpsReported on the remote Binder endpoint.
+// OnFpsReported invokes onFpsReported on the Binder endpoint without a service reply.
 //
-// Example: call OnFpsReported on the ITaskFpsCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *TaskFpsCallbackProxy) OnFpsReported(
 	ctx context.Context,
 	fps float32,

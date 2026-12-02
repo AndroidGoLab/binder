@@ -67,9 +67,9 @@ func (p *ContentSuggestionsManagerProxy) AsBinder() binder.IBinder {
 
 var _ IContentSuggestionsManager = (*ContentSuggestionsManagerProxy)(nil)
 
-// ProvideContextImage calls provideContextImage on the remote Binder endpoint.
+// ProvideContextImage invokes provideContextImage on the Binder endpoint without a service reply.
 //
-// Example: call ProvideContextImage on the IContentSuggestionsManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentSuggestionsManagerProxy) ProvideContextImage(
 	ctx context.Context,
 	taskId int32,
@@ -145,9 +145,9 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextImage(
 	return _err
 }
 
-// ProvideContextBitmap calls provideContextBitmap on the remote Binder endpoint.
+// ProvideContextBitmap invokes provideContextBitmap on the Binder endpoint without a service reply.
 //
-// Example: call ProvideContextBitmap on the IContentSuggestionsManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentSuggestionsManagerProxy) ProvideContextBitmap(
 	ctx context.Context,
 	bitmap graphics.Bitmap,
@@ -226,9 +226,9 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextBitmap(
 	return _err
 }
 
-// SuggestContentSelections calls suggestContentSelections on the remote Binder endpoint.
+// SuggestContentSelections invokes suggestContentSelections on the Binder endpoint without a service reply.
 //
-// Example: call SuggestContentSelections on the IContentSuggestionsManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentSuggestionsManagerProxy) SuggestContentSelections(
 	ctx context.Context,
 	request SelectionsRequest,
@@ -308,9 +308,9 @@ func (p *ContentSuggestionsManagerProxy) SuggestContentSelections(
 	return _err
 }
 
-// ClassifyContentSelections calls classifyContentSelections on the remote Binder endpoint.
+// ClassifyContentSelections invokes classifyContentSelections on the Binder endpoint without a service reply.
 //
-// Example: call ClassifyContentSelections on the IContentSuggestionsManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentSuggestionsManagerProxy) ClassifyContentSelections(
 	ctx context.Context,
 	request ClassificationsRequest,
@@ -390,9 +390,9 @@ func (p *ContentSuggestionsManagerProxy) ClassifyContentSelections(
 	return _err
 }
 
-// NotifyInteraction calls notifyInteraction on the remote Binder endpoint.
+// NotifyInteraction invokes notifyInteraction on the Binder endpoint without a service reply.
 //
-// Example: call NotifyInteraction on the IContentSuggestionsManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentSuggestionsManagerProxy) NotifyInteraction(
 	ctx context.Context,
 	requestId string,
@@ -468,9 +468,9 @@ func (p *ContentSuggestionsManagerProxy) NotifyInteraction(
 	return _err
 }
 
-// IsEnabled calls isEnabled on the remote Binder endpoint.
+// IsEnabled invokes isEnabled on the Binder endpoint without a service reply.
 //
-// Example: call IsEnabled on the IContentSuggestionsManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentSuggestionsManagerProxy) IsEnabled(
 	ctx context.Context,
 	receiver internalOs.IResultReceiver,
@@ -540,9 +540,9 @@ func (p *ContentSuggestionsManagerProxy) IsEnabled(
 	return _err
 }
 
-// ResetTemporaryService calls resetTemporaryService on the remote Binder endpoint.
+// ResetTemporaryService invokes resetTemporaryService on the Binder endpoint without a service reply.
 //
-// Example: call ResetTemporaryService on the IContentSuggestionsManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentSuggestionsManagerProxy) ResetTemporaryService(
 	ctx context.Context,
 ) (_err error) {
@@ -604,9 +604,9 @@ func (p *ContentSuggestionsManagerProxy) ResetTemporaryService(
 	return _err
 }
 
-// SetTemporaryService calls setTemporaryService on the remote Binder endpoint.
+// SetTemporaryService invokes setTemporaryService on the Binder endpoint without a service reply.
 //
-// Example: call SetTemporaryService on the IContentSuggestionsManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentSuggestionsManagerProxy) SetTemporaryService(
 	ctx context.Context,
 	serviceName string,
@@ -676,9 +676,9 @@ func (p *ContentSuggestionsManagerProxy) SetTemporaryService(
 	return _err
 }
 
-// SetDefaultServiceEnabled calls setDefaultServiceEnabled on the remote Binder endpoint.
+// SetDefaultServiceEnabled invokes setDefaultServiceEnabled on the Binder endpoint without a service reply.
 //
-// Example: call SetDefaultServiceEnabled on the IContentSuggestionsManager service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ContentSuggestionsManagerProxy) SetDefaultServiceEnabled(
 	ctx context.Context,
 	enabled bool,

@@ -43,9 +43,9 @@ func (p *PooledGraphicBufferAllocatorProxy) AsBinder() binder.IBinder {
 
 var _ IPooledGraphicBufferAllocator = (*PooledGraphicBufferAllocatorProxy)(nil)
 
-// Allocate calls allocate on the remote Binder endpoint.
+// Allocate invokes allocate on the Binder endpoint and processes its reply.
 //
-// Example: call Allocate on the IPooledGraphicBufferAllocator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PooledGraphicBufferAllocatorProxy) Allocate(
 	ctx context.Context,
 	desc IPooledGraphicBufferAllocatorDescription,
@@ -134,9 +134,9 @@ func (p *PooledGraphicBufferAllocatorProxy) Allocate(
 	return _result, nil
 }
 
-// Deallocate calls deallocate on the remote Binder endpoint.
+// Deallocate invokes deallocate on the Binder endpoint and processes its reply.
 //
-// Example: call Deallocate on the IPooledGraphicBufferAllocator service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PooledGraphicBufferAllocatorProxy) Deallocate(
 	ctx context.Context,
 	id int32,

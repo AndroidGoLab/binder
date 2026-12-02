@@ -44,9 +44,9 @@ func (p *PackageMoveObserverProxy) AsBinder() binder.IBinder {
 
 var _ IPackageMoveObserver = (*PackageMoveObserverProxy)(nil)
 
-// OnCreated calls onCreated on the remote Binder endpoint.
+// OnCreated invokes onCreated on the Binder endpoint without a service reply.
 //
-// Example: call OnCreated on the IPackageMoveObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PackageMoveObserverProxy) OnCreated(
 	ctx context.Context,
 	moveId int32,
@@ -118,9 +118,9 @@ func (p *PackageMoveObserverProxy) OnCreated(
 	return _err
 }
 
-// OnStatusChanged calls onStatusChanged on the remote Binder endpoint.
+// OnStatusChanged invokes onStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnStatusChanged on the IPackageMoveObserver service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *PackageMoveObserverProxy) OnStatusChanged(
 	ctx context.Context,
 	moveId int32,

@@ -46,9 +46,9 @@ func (p *GetKeyCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IGetKeyCallback = (*GetKeyCallbackProxy)(nil)
 
-// OnSuccess calls onSuccess on the remote Binder endpoint.
+// OnSuccess invokes onSuccess on the Binder endpoint without a service reply.
 //
-// Example: call OnSuccess on the IGetKeyCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GetKeyCallbackProxy) OnSuccess(
 	ctx context.Context,
 	key RemotelyProvisionedKey,
@@ -116,9 +116,9 @@ func (p *GetKeyCallbackProxy) OnSuccess(
 	return _err
 }
 
-// OnCancel calls onCancel on the remote Binder endpoint.
+// OnCancel invokes onCancel on the Binder endpoint without a service reply.
 //
-// Example: call OnCancel on the IGetKeyCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GetKeyCallbackProxy) OnCancel(
 	ctx context.Context,
 ) (_err error) {
@@ -176,9 +176,9 @@ func (p *GetKeyCallbackProxy) OnCancel(
 	return _err
 }
 
-// OnError calls onError on the remote Binder endpoint.
+// OnError invokes onError on the Binder endpoint without a service reply.
 //
-// Example: call OnError on the IGetKeyCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *GetKeyCallbackProxy) OnError(
 	ctx context.Context,
 	error_ IGetKeyCallbackErrorCode,

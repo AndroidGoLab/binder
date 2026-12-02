@@ -40,9 +40,9 @@ func (p *SoundTriggerHwGlobalCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ISoundTriggerHwGlobalCallback = (*SoundTriggerHwGlobalCallbackProxy)(nil)
 
-// OnResourcesAvailable calls onResourcesAvailable on the remote Binder endpoint.
+// OnResourcesAvailable invokes onResourcesAvailable on the Binder endpoint and processes its reply.
 //
-// Example: call OnResourcesAvailable on the ISoundTriggerHwGlobalCallback service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SoundTriggerHwGlobalCallbackProxy) OnResourcesAvailable(
 	ctx context.Context,
 ) (_err error) {

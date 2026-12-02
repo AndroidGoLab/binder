@@ -56,9 +56,9 @@ func (p *MagnificationConnectionCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IMagnificationConnectionCallback = (*MagnificationConnectionCallbackProxy)(nil)
 
-// OnWindowMagnifierBoundsChanged calls onWindowMagnifierBoundsChanged on the remote Binder endpoint.
+// OnWindowMagnifierBoundsChanged invokes onWindowMagnifierBoundsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnWindowMagnifierBoundsChanged on the IMagnificationConnectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MagnificationConnectionCallbackProxy) OnWindowMagnifierBoundsChanged(
 	ctx context.Context,
 	displayId int32,
@@ -130,9 +130,9 @@ func (p *MagnificationConnectionCallbackProxy) OnWindowMagnifierBoundsChanged(
 	return _err
 }
 
-// OnChangeMagnificationMode calls onChangeMagnificationMode on the remote Binder endpoint.
+// OnChangeMagnificationMode invokes onChangeMagnificationMode on the Binder endpoint without a service reply.
 //
-// Example: call OnChangeMagnificationMode on the IMagnificationConnectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MagnificationConnectionCallbackProxy) OnChangeMagnificationMode(
 	ctx context.Context,
 	displayId int32,
@@ -198,9 +198,9 @@ func (p *MagnificationConnectionCallbackProxy) OnChangeMagnificationMode(
 	return _err
 }
 
-// OnSourceBoundsChanged calls onSourceBoundsChanged on the remote Binder endpoint.
+// OnSourceBoundsChanged invokes onSourceBoundsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnSourceBoundsChanged on the IMagnificationConnectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MagnificationConnectionCallbackProxy) OnSourceBoundsChanged(
 	ctx context.Context,
 	displayId int32,
@@ -272,9 +272,9 @@ func (p *MagnificationConnectionCallbackProxy) OnSourceBoundsChanged(
 	return _err
 }
 
-// OnPerformScaleAction calls onPerformScaleAction on the remote Binder endpoint.
+// OnPerformScaleAction invokes onPerformScaleAction on the Binder endpoint without a service reply.
 //
-// Example: call OnPerformScaleAction on the IMagnificationConnectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MagnificationConnectionCallbackProxy) OnPerformScaleAction(
 	ctx context.Context,
 	displayId int32,
@@ -344,9 +344,9 @@ func (p *MagnificationConnectionCallbackProxy) OnPerformScaleAction(
 	return _err
 }
 
-// OnAccessibilityActionPerformed calls onAccessibilityActionPerformed on the remote Binder endpoint.
+// OnAccessibilityActionPerformed invokes onAccessibilityActionPerformed on the Binder endpoint without a service reply.
 //
-// Example: call OnAccessibilityActionPerformed on the IMagnificationConnectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MagnificationConnectionCallbackProxy) OnAccessibilityActionPerformed(
 	ctx context.Context,
 	displayId int32,
@@ -408,9 +408,9 @@ func (p *MagnificationConnectionCallbackProxy) OnAccessibilityActionPerformed(
 	return _err
 }
 
-// OnMove calls onMove on the remote Binder endpoint.
+// OnMove invokes onMove on the Binder endpoint without a service reply.
 //
-// Example: call OnMove on the IMagnificationConnectionCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *MagnificationConnectionCallbackProxy) OnMove(
 	ctx context.Context,
 	displayId int32,

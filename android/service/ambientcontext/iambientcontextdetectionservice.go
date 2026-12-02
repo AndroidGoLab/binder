@@ -48,9 +48,9 @@ func (p *AmbientContextDetectionServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAmbientContextDetectionService = (*AmbientContextDetectionServiceProxy)(nil)
 
-// StartDetection calls startDetection on the remote Binder endpoint.
+// StartDetection invokes startDetection on the Binder endpoint without a service reply.
 //
-// Example: call StartDetection on the IAmbientContextDetectionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AmbientContextDetectionServiceProxy) StartDetection(
 	ctx context.Context,
 	request appAmbientcontext.AmbientContextEventRequest,
@@ -142,9 +142,9 @@ func (p *AmbientContextDetectionServiceProxy) StartDetection(
 	return _err
 }
 
-// StopDetection calls stopDetection on the remote Binder endpoint.
+// StopDetection invokes stopDetection on the Binder endpoint without a service reply.
 //
-// Example: call StopDetection on the IAmbientContextDetectionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AmbientContextDetectionServiceProxy) StopDetection(
 	ctx context.Context,
 	packageName string,
@@ -206,9 +206,9 @@ func (p *AmbientContextDetectionServiceProxy) StopDetection(
 	return _err
 }
 
-// QueryServiceStatus calls queryServiceStatus on the remote Binder endpoint.
+// QueryServiceStatus invokes queryServiceStatus on the Binder endpoint without a service reply.
 //
-// Example: call QueryServiceStatus on the IAmbientContextDetectionService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AmbientContextDetectionServiceProxy) QueryServiceStatus(
 	ctx context.Context,
 	eventTypes []int32,

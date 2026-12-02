@@ -40,9 +40,9 @@ func (p *OnKeyguardExitResultProxy) AsBinder() binder.IBinder {
 
 var _ IOnKeyguardExitResult = (*OnKeyguardExitResultProxy)(nil)
 
-// OnKeyguardExitResult calls onKeyguardExitResult on the remote Binder endpoint.
+// OnKeyguardExitResult invokes onKeyguardExitResult on the Binder endpoint without a service reply.
 //
-// Example: call OnKeyguardExitResult on the IOnKeyguardExitResult service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *OnKeyguardExitResultProxy) OnKeyguardExitResult(
 	ctx context.Context,
 	success bool,

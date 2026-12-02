@@ -40,9 +40,9 @@ func (p *CoolingDeviceChangedCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ICoolingDeviceChangedCallback = (*CoolingDeviceChangedCallbackProxy)(nil)
 
-// NotifyCoolingDeviceChanged calls notifyCoolingDeviceChanged on the remote Binder endpoint.
+// NotifyCoolingDeviceChanged invokes notifyCoolingDeviceChanged on the Binder endpoint without a service reply.
 //
-// Example: call NotifyCoolingDeviceChanged on the ICoolingDeviceChangedCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CoolingDeviceChangedCallbackProxy) NotifyCoolingDeviceChanged(
 	ctx context.Context,
 	coolingDevice CoolingDevice,

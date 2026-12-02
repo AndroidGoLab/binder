@@ -43,9 +43,9 @@ func (p *SurfaceControlViewHostParentProxy) AsBinder() binder.IBinder {
 
 var _ ISurfaceControlViewHostParent = (*SurfaceControlViewHostParentProxy)(nil)
 
-// UpdateParams calls updateParams on the remote Binder endpoint.
+// UpdateParams invokes updateParams on the Binder endpoint without a service reply.
 //
-// Example: call UpdateParams on the ISurfaceControlViewHostParent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SurfaceControlViewHostParentProxy) UpdateParams(
 	ctx context.Context,
 	childAttrs []WindowManagerLayoutParams,
@@ -127,9 +127,9 @@ func (p *SurfaceControlViewHostParentProxy) UpdateParams(
 	return _err
 }
 
-// ForwardBackKeyToParent calls forwardBackKeyToParent on the remote Binder endpoint.
+// ForwardBackKeyToParent invokes forwardBackKeyToParent on the Binder endpoint without a service reply.
 //
-// Example: call ForwardBackKeyToParent on the ISurfaceControlViewHostParent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SurfaceControlViewHostParentProxy) ForwardBackKeyToParent(
 	ctx context.Context,
 	keyEvent KeyEvent,

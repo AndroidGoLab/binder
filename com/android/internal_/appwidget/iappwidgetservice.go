@@ -139,9 +139,9 @@ func (p *AppWidgetServiceProxy) AsBinder() binder.IBinder {
 
 var _ IAppWidgetService = (*AppWidgetServiceProxy)(nil)
 
-// StartListening calls startListening on the remote Binder endpoint.
+// StartListening invokes startListening on the Binder endpoint and processes its reply.
 //
-// Example: call StartListening on the IAppWidgetService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppWidgetServiceProxy) StartListening(
 	ctx context.Context,
 	host IAppWidgetHost,
@@ -262,9 +262,9 @@ func (p *AppWidgetServiceProxy) StartListening(
 	return _result, nil
 }
 
-// StopListening calls stopListening on the remote Binder endpoint.
+// StopListening invokes stopListening on the Binder endpoint and processes its reply.
 //
-// Example: call StopListening on the IAppWidgetService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AppWidgetServiceProxy) StopListening(
 	ctx context.Context,
 	hostId int32,
@@ -341,9 +341,9 @@ func (p *AppWidgetServiceProxy) StopListening(
 	return nil
 }
 
-// AllocateAppWidgetId calls allocateAppWidgetId on the remote Binder endpoint.
+// AllocateAppWidgetId invokes allocateAppWidgetId on the Binder endpoint and processes its reply.
 //
-// Example: call AllocateAppWidgetId on the IAppWidgetService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppWidgetServiceProxy) AllocateAppWidgetId(
 	ctx context.Context,
 	hostId int32,
@@ -425,9 +425,9 @@ func (p *AppWidgetServiceProxy) AllocateAppWidgetId(
 	return _result, nil
 }
 
-// DeleteAppWidgetId calls deleteAppWidgetId on the remote Binder endpoint.
+// DeleteAppWidgetId invokes deleteAppWidgetId on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteAppWidgetId on the IAppWidgetService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AppWidgetServiceProxy) DeleteAppWidgetId(
 	ctx context.Context,
 	appWidgetId int32,
@@ -504,9 +504,9 @@ func (p *AppWidgetServiceProxy) DeleteAppWidgetId(
 	return nil
 }
 
-// DeleteHost calls deleteHost on the remote Binder endpoint.
+// DeleteHost invokes deleteHost on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteHost on the IAppWidgetService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AppWidgetServiceProxy) DeleteHost(
 	ctx context.Context,
 	packageName string,
@@ -583,9 +583,9 @@ func (p *AppWidgetServiceProxy) DeleteHost(
 	return nil
 }
 
-// DeleteAllHosts calls deleteAllHosts on the remote Binder endpoint.
+// DeleteAllHosts invokes deleteAllHosts on the Binder endpoint and processes its reply.
 //
-// Example: call DeleteAllHosts on the IAppWidgetService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AppWidgetServiceProxy) DeleteAllHosts(
 	ctx context.Context,
 ) (_err error) {
@@ -654,9 +654,9 @@ func (p *AppWidgetServiceProxy) DeleteAllHosts(
 	return nil
 }
 
-// GetAppWidgetViews calls getAppWidgetViews on the remote Binder endpoint.
+// GetAppWidgetViews invokes getAppWidgetViews on the Binder endpoint and processes its reply.
 //
-// Example: call GetAppWidgetViews on the IAppWidgetService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppWidgetServiceProxy) GetAppWidgetViews(
 	ctx context.Context,
 	appWidgetId int32,
@@ -743,9 +743,9 @@ func (p *AppWidgetServiceProxy) GetAppWidgetViews(
 	return _result, nil
 }
 
-// GetAppWidgetIdsForHost calls getAppWidgetIdsForHost on the remote Binder endpoint.
+// GetAppWidgetIdsForHost invokes getAppWidgetIdsForHost on the Binder endpoint and processes its reply.
 //
-// Example: call GetAppWidgetIdsForHost on the IAppWidgetService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppWidgetServiceProxy) GetAppWidgetIdsForHost(
 	ctx context.Context,
 	hostId int32,
@@ -840,9 +840,9 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIdsForHost(
 	return _result, nil
 }
 
-// SetAppWidgetHidden calls setAppWidgetHidden on the remote Binder endpoint.
+// SetAppWidgetHidden invokes setAppWidgetHidden on the Binder endpoint and processes its reply.
 //
-// Example: call SetAppWidgetHidden on the IAppWidgetService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AppWidgetServiceProxy) SetAppWidgetHidden(
 	ctx context.Context,
 	hostId int32,
@@ -919,9 +919,9 @@ func (p *AppWidgetServiceProxy) SetAppWidgetHidden(
 	return nil
 }
 
-// CreateAppWidgetConfigIntentSender calls createAppWidgetConfigIntentSender on the remote Binder endpoint.
+// CreateAppWidgetConfigIntentSender invokes createAppWidgetConfigIntentSender on the Binder endpoint and processes its reply.
 //
-// Example: call CreateAppWidgetConfigIntentSender on the IAppWidgetService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppWidgetServiceProxy) CreateAppWidgetConfigIntentSender(
 	ctx context.Context,
 	appWidgetId int32,
@@ -1020,9 +1020,9 @@ func (p *AppWidgetServiceProxy) CreateAppWidgetConfigIntentSender(
 	return _result, nil
 }
 
-// UpdateAppWidgetIds calls updateAppWidgetIds on the remote Binder endpoint.
+// UpdateAppWidgetIds invokes updateAppWidgetIds on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateAppWidgetIds on the IAppWidgetService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AppWidgetServiceProxy) UpdateAppWidgetIds(
 	ctx context.Context,
 	appWidgetIds []int32,
@@ -1123,9 +1123,9 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetIds(
 	return nil
 }
 
-// UpdateAppWidgetOptions calls updateAppWidgetOptions on the remote Binder endpoint.
+// UpdateAppWidgetOptions invokes updateAppWidgetOptions on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateAppWidgetOptions on the IAppWidgetService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AppWidgetServiceProxy) UpdateAppWidgetOptions(
 	ctx context.Context,
 	appWidgetId int32,
@@ -1220,9 +1220,9 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetOptions(
 	return nil
 }
 
-// GetAppWidgetOptions calls getAppWidgetOptions on the remote Binder endpoint.
+// GetAppWidgetOptions invokes getAppWidgetOptions on the Binder endpoint and processes its reply.
 //
-// Example: call GetAppWidgetOptions on the IAppWidgetService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppWidgetServiceProxy) GetAppWidgetOptions(
 	ctx context.Context,
 	appWidgetId int32,
@@ -1317,9 +1317,9 @@ func (p *AppWidgetServiceProxy) GetAppWidgetOptions(
 	return _result, nil
 }
 
-// PartiallyUpdateAppWidgetIds calls partiallyUpdateAppWidgetIds on the remote Binder endpoint.
+// PartiallyUpdateAppWidgetIds invokes partiallyUpdateAppWidgetIds on the Binder endpoint and processes its reply.
 //
-// Example: call PartiallyUpdateAppWidgetIds on the IAppWidgetService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AppWidgetServiceProxy) PartiallyUpdateAppWidgetIds(
 	ctx context.Context,
 	appWidgetIds []int32,
@@ -1420,9 +1420,9 @@ func (p *AppWidgetServiceProxy) PartiallyUpdateAppWidgetIds(
 	return nil
 }
 
-// UpdateAppWidgetProvider calls updateAppWidgetProvider on the remote Binder endpoint.
+// UpdateAppWidgetProvider invokes updateAppWidgetProvider on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateAppWidgetProvider on the IAppWidgetService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AppWidgetServiceProxy) UpdateAppWidgetProvider(
 	ctx context.Context,
 	provider content.ComponentName,
@@ -1511,9 +1511,9 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetProvider(
 	return nil
 }
 
-// UpdateAppWidgetProviderInfo calls updateAppWidgetProviderInfo on the remote Binder endpoint.
+// UpdateAppWidgetProviderInfo invokes updateAppWidgetProviderInfo on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateAppWidgetProviderInfo on the IAppWidgetService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AppWidgetServiceProxy) UpdateAppWidgetProviderInfo(
 	ctx context.Context,
 	provider content.ComponentName,
@@ -1596,9 +1596,9 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetProviderInfo(
 	return nil
 }
 
-// NotifyAppWidgetViewDataChanged calls notifyAppWidgetViewDataChanged on the remote Binder endpoint.
+// NotifyAppWidgetViewDataChanged invokes notifyAppWidgetViewDataChanged on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyAppWidgetViewDataChanged on the IAppWidgetService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AppWidgetServiceProxy) NotifyAppWidgetViewDataChanged(
 	ctx context.Context,
 	packageName string,
@@ -1693,9 +1693,9 @@ func (p *AppWidgetServiceProxy) NotifyAppWidgetViewDataChanged(
 	return nil
 }
 
-// GetInstalledProvidersForProfile calls getInstalledProvidersForProfile on the remote Binder endpoint.
+// GetInstalledProvidersForProfile invokes getInstalledProvidersForProfile on the Binder endpoint and processes its reply.
 //
-// Example: call GetInstalledProvidersForProfile on the IAppWidgetService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppWidgetServiceProxy) GetInstalledProvidersForProfile(
 	ctx context.Context,
 	categoryFilter int32,
@@ -1786,9 +1786,9 @@ func (p *AppWidgetServiceProxy) GetInstalledProvidersForProfile(
 	return _result, nil
 }
 
-// GetAppWidgetInfo calls getAppWidgetInfo on the remote Binder endpoint.
+// GetAppWidgetInfo invokes getAppWidgetInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetAppWidgetInfo on the IAppWidgetService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppWidgetServiceProxy) GetAppWidgetInfo(
 	ctx context.Context,
 	appWidgetId int32,
@@ -1875,9 +1875,9 @@ func (p *AppWidgetServiceProxy) GetAppWidgetInfo(
 	return _result, nil
 }
 
-// HasBindAppWidgetPermission calls hasBindAppWidgetPermission on the remote Binder endpoint.
+// HasBindAppWidgetPermission invokes hasBindAppWidgetPermission on the Binder endpoint and processes its reply.
 //
-// Example: call HasBindAppWidgetPermission on the IAppWidgetService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppWidgetServiceProxy) HasBindAppWidgetPermission(
 	ctx context.Context,
 	packageName string,
@@ -1959,9 +1959,9 @@ func (p *AppWidgetServiceProxy) HasBindAppWidgetPermission(
 	return _result, nil
 }
 
-// SetBindAppWidgetPermission calls setBindAppWidgetPermission on the remote Binder endpoint.
+// SetBindAppWidgetPermission invokes setBindAppWidgetPermission on the Binder endpoint and processes its reply.
 //
-// Example: call SetBindAppWidgetPermission on the IAppWidgetService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AppWidgetServiceProxy) SetBindAppWidgetPermission(
 	ctx context.Context,
 	packageName string,
@@ -2042,9 +2042,9 @@ func (p *AppWidgetServiceProxy) SetBindAppWidgetPermission(
 	return nil
 }
 
-// BindAppWidgetId calls bindAppWidgetId on the remote Binder endpoint.
+// BindAppWidgetId invokes bindAppWidgetId on the Binder endpoint and processes its reply.
 //
-// Example: call BindAppWidgetId on the IAppWidgetService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppWidgetServiceProxy) BindAppWidgetId(
 	ctx context.Context,
 	appWidgetId int32,
@@ -2158,9 +2158,9 @@ func (p *AppWidgetServiceProxy) BindAppWidgetId(
 	return _result, nil
 }
 
-// BindRemoteViewsService calls bindRemoteViewsService on the remote Binder endpoint.
+// BindRemoteViewsService invokes bindRemoteViewsService on the Binder endpoint and processes its reply.
 //
-// Example: call BindRemoteViewsService on the IAppWidgetService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppWidgetServiceProxy) BindRemoteViewsService(
 	ctx context.Context,
 	appWidgetId int32,
@@ -2288,9 +2288,9 @@ func (p *AppWidgetServiceProxy) BindRemoteViewsService(
 	return _result, nil
 }
 
-// NotifyProviderInheritance calls notifyProviderInheritance on the remote Binder endpoint.
+// NotifyProviderInheritance invokes notifyProviderInheritance on the Binder endpoint and processes its reply.
 //
-// Example: call NotifyProviderInheritance on the IAppWidgetService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AppWidgetServiceProxy) NotifyProviderInheritance(
 	ctx context.Context,
 	componentNames []content.ComponentName,
@@ -2383,9 +2383,9 @@ func (p *AppWidgetServiceProxy) NotifyProviderInheritance(
 	return nil
 }
 
-// GetAppWidgetIds calls getAppWidgetIds on the remote Binder endpoint.
+// GetAppWidgetIds invokes getAppWidgetIds on the Binder endpoint and processes its reply.
 //
-// Example: call GetAppWidgetIds on the IAppWidgetService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppWidgetServiceProxy) GetAppWidgetIds(
 	ctx context.Context,
 	providerComponent content.ComponentName,
@@ -2482,9 +2482,9 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIds(
 	return _result, nil
 }
 
-// IsBoundWidgetPackage calls isBoundWidgetPackage on the remote Binder endpoint.
+// IsBoundWidgetPackage invokes isBoundWidgetPackage on the Binder endpoint and processes its reply.
 //
-// Example: call IsBoundWidgetPackage on the IAppWidgetService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppWidgetServiceProxy) IsBoundWidgetPackage(
 	ctx context.Context,
 	packageName string,
@@ -2566,9 +2566,9 @@ func (p *AppWidgetServiceProxy) IsBoundWidgetPackage(
 	return _result, nil
 }
 
-// RequestPinAppWidget calls requestPinAppWidget on the remote Binder endpoint.
+// RequestPinAppWidget invokes requestPinAppWidget on the Binder endpoint and processes its reply.
 //
-// Example: call RequestPinAppWidget on the IAppWidgetService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppWidgetServiceProxy) RequestPinAppWidget(
 	ctx context.Context,
 	packageName string,
@@ -2684,9 +2684,9 @@ func (p *AppWidgetServiceProxy) RequestPinAppWidget(
 	return _result, nil
 }
 
-// IsRequestPinAppWidgetSupported calls isRequestPinAppWidgetSupported on the remote Binder endpoint.
+// IsRequestPinAppWidgetSupported invokes isRequestPinAppWidgetSupported on the Binder endpoint and processes its reply.
 //
-// Example: call IsRequestPinAppWidgetSupported on the IAppWidgetService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppWidgetServiceProxy) IsRequestPinAppWidgetSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -2760,9 +2760,9 @@ func (p *AppWidgetServiceProxy) IsRequestPinAppWidgetSupported(
 	return _result, nil
 }
 
-// NoteAppWidgetTapped calls noteAppWidgetTapped on the remote Binder endpoint.
+// NoteAppWidgetTapped invokes noteAppWidgetTapped on the Binder endpoint without a service reply.
 //
-// Example: call NoteAppWidgetTapped on the IAppWidgetService service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AppWidgetServiceProxy) NoteAppWidgetTapped(
 	ctx context.Context,
 	appWidgetId int32,
@@ -2828,9 +2828,9 @@ func (p *AppWidgetServiceProxy) NoteAppWidgetTapped(
 	return _err
 }
 
-// SetWidgetPreview calls setWidgetPreview on the remote Binder endpoint.
+// SetWidgetPreview invokes setWidgetPreview on the Binder endpoint and processes its reply.
 //
-// Example: call SetWidgetPreview on the IAppWidgetService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AppWidgetServiceProxy) SetWidgetPreview(
 	ctx context.Context,
 	providerComponent content.ComponentName,
@@ -2923,9 +2923,9 @@ func (p *AppWidgetServiceProxy) SetWidgetPreview(
 	return nil
 }
 
-// GetWidgetPreview calls getWidgetPreview on the remote Binder endpoint.
+// GetWidgetPreview invokes getWidgetPreview on the Binder endpoint and processes its reply.
 //
-// Example: call GetWidgetPreview on the IAppWidgetService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *AppWidgetServiceProxy) GetWidgetPreview(
 	ctx context.Context,
 	providerComponent content.ComponentName,
@@ -3026,9 +3026,9 @@ func (p *AppWidgetServiceProxy) GetWidgetPreview(
 	return _result, nil
 }
 
-// RemoveWidgetPreview calls removeWidgetPreview on the remote Binder endpoint.
+// RemoveWidgetPreview invokes removeWidgetPreview on the Binder endpoint and processes its reply.
 //
-// Example: call RemoveWidgetPreview on the IAppWidgetService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *AppWidgetServiceProxy) RemoveWidgetPreview(
 	ctx context.Context,
 	providerComponent content.ComponentName,

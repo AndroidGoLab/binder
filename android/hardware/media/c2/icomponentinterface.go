@@ -40,9 +40,9 @@ func (p *ComponentInterfaceProxy) AsBinder() binder.IBinder {
 
 var _ IComponentInterface = (*ComponentInterfaceProxy)(nil)
 
-// GetConfigurable calls getConfigurable on the remote Binder endpoint.
+// GetConfigurable invokes getConfigurable on the Binder endpoint and processes its reply.
 //
-// Example: call GetConfigurable on the IComponentInterface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ComponentInterfaceProxy) GetConfigurable(
 	ctx context.Context,
 ) (_result IConfigurable, _err error) {

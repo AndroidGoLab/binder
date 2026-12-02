@@ -53,9 +53,9 @@ func (p *OnsProxy) AsBinder() binder.IBinder {
 
 var _ IOns = (*OnsProxy)(nil)
 
-// SetEnable calls setEnable on the remote Binder endpoint.
+// SetEnable invokes setEnable on the Binder endpoint and processes its reply.
 //
-// Example: call SetEnable on the IOns service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OnsProxy) SetEnable(
 	ctx context.Context,
 	enable bool,
@@ -137,9 +137,9 @@ func (p *OnsProxy) SetEnable(
 	return _result, nil
 }
 
-// IsEnabled calls isEnabled on the remote Binder endpoint.
+// IsEnabled invokes isEnabled on the Binder endpoint and processes its reply.
 //
-// Example: call IsEnabled on the IOns service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OnsProxy) IsEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -217,9 +217,9 @@ func (p *OnsProxy) IsEnabled(
 	return _result, nil
 }
 
-// SetPreferredDataSubscriptionId calls setPreferredDataSubscriptionId on the remote Binder endpoint.
+// SetPreferredDataSubscriptionId invokes setPreferredDataSubscriptionId on the Binder endpoint and processes its reply.
 //
-// Example: call SetPreferredDataSubscriptionId on the IOns service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OnsProxy) SetPreferredDataSubscriptionId(
 	ctx context.Context,
 	subId int32,
@@ -316,9 +316,9 @@ func (p *OnsProxy) SetPreferredDataSubscriptionId(
 	return nil
 }
 
-// GetPreferredDataSubscriptionId calls getPreferredDataSubscriptionId on the remote Binder endpoint.
+// GetPreferredDataSubscriptionId invokes getPreferredDataSubscriptionId on the Binder endpoint and processes its reply.
 //
-// Example: call GetPreferredDataSubscriptionId on the IOns service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *OnsProxy) GetPreferredDataSubscriptionId(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -399,9 +399,9 @@ func (p *OnsProxy) GetPreferredDataSubscriptionId(
 	return _result, nil
 }
 
-// UpdateAvailableNetworks calls updateAvailableNetworks on the remote Binder endpoint.
+// UpdateAvailableNetworks invokes updateAvailableNetworks on the Binder endpoint and processes its reply.
 //
-// Example: call UpdateAvailableNetworks on the IOns service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *OnsProxy) UpdateAvailableNetworks(
 	ctx context.Context,
 	availableNetworks []androidTelephony.AvailableNetworkInfo,

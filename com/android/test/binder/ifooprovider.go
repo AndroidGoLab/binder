@@ -46,9 +46,9 @@ func (p *FooProviderProxy) AsBinder() binder.IBinder {
 
 var _ IFooProvider = (*FooProviderProxy)(nil)
 
-// CreateFoo calls createFoo on the remote Binder endpoint.
+// CreateFoo invokes createFoo on the Binder endpoint and processes its reply.
 //
-// Example: call CreateFoo on the IFooProvider service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FooProviderProxy) CreateFoo(
 	ctx context.Context,
 ) (_result IFoo, _err error) {
@@ -133,9 +133,9 @@ func (p *FooProviderProxy) CreateFoo(
 	return _result, nil
 }
 
-// IsFooGarbageCollected calls isFooGarbageCollected on the remote Binder endpoint.
+// IsFooGarbageCollected invokes isFooGarbageCollected on the Binder endpoint and processes its reply.
 //
-// Example: call IsFooGarbageCollected on the IFooProvider service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *FooProviderProxy) IsFooGarbageCollected(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -209,9 +209,9 @@ func (p *FooProviderProxy) IsFooGarbageCollected(
 	return _result, nil
 }
 
-// KillProcess calls killProcess on the remote Binder endpoint.
+// KillProcess invokes killProcess on the Binder endpoint without a service reply.
 //
-// Example: call KillProcess on the IFooProvider service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *FooProviderProxy) KillProcess(
 	ctx context.Context,
 ) (_err error) {

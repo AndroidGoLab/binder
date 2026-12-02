@@ -54,9 +54,9 @@ func (p *PinItemRequestProxy) AsBinder() binder.IBinder {
 
 var _ IPinItemRequest = (*PinItemRequestProxy)(nil)
 
-// IsValid calls isValid on the remote Binder endpoint.
+// IsValid invokes isValid on the Binder endpoint and processes its reply.
 //
-// Example: call IsValid on the IPinItemRequest service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PinItemRequestProxy) IsValid(
 	ctx context.Context,
 ) (_result bool, _err error) {
@@ -130,9 +130,9 @@ func (p *PinItemRequestProxy) IsValid(
 	return _result, nil
 }
 
-// Accept calls accept on the remote Binder endpoint.
+// Accept invokes accept on the Binder endpoint and processes its reply.
 //
-// Example: call Accept on the IPinItemRequest service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PinItemRequestProxy) Accept(
 	ctx context.Context,
 	options os.Bundle,
@@ -224,9 +224,9 @@ func (p *PinItemRequestProxy) Accept(
 	return _result, nil
 }
 
-// GetShortcutInfo calls getShortcutInfo on the remote Binder endpoint.
+// GetShortcutInfo invokes getShortcutInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetShortcutInfo on the IPinItemRequest service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PinItemRequestProxy) GetShortcutInfo(
 	ctx context.Context,
 ) (_result ShortcutInfo, _err error) {
@@ -305,9 +305,9 @@ func (p *PinItemRequestProxy) GetShortcutInfo(
 	return _result, nil
 }
 
-// GetAppWidgetProviderInfo calls getAppWidgetProviderInfo on the remote Binder endpoint.
+// GetAppWidgetProviderInfo invokes getAppWidgetProviderInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetAppWidgetProviderInfo on the IPinItemRequest service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PinItemRequestProxy) GetAppWidgetProviderInfo(
 	ctx context.Context,
 ) (_result appwidget.AppWidgetProviderInfo, _err error) {
@@ -386,9 +386,9 @@ func (p *PinItemRequestProxy) GetAppWidgetProviderInfo(
 	return _result, nil
 }
 
-// GetExtras calls getExtras on the remote Binder endpoint.
+// GetExtras invokes getExtras on the Binder endpoint and processes its reply.
 //
-// Example: call GetExtras on the IPinItemRequest service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PinItemRequestProxy) GetExtras(
 	ctx context.Context,
 ) (_result os.Bundle, _err error) {

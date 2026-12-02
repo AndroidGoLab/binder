@@ -40,9 +40,9 @@ func (p *ThreadChipCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IThreadChipCallback = (*ThreadChipCallbackProxy)(nil)
 
-// OnReceiveSpinelFrame calls onReceiveSpinelFrame on the remote Binder endpoint.
+// OnReceiveSpinelFrame invokes onReceiveSpinelFrame on the Binder endpoint without a service reply.
 //
-// Example: call OnReceiveSpinelFrame on the IThreadChipCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *ThreadChipCallbackProxy) OnReceiveSpinelFrame(
 	ctx context.Context,
 	frame []byte,

@@ -66,9 +66,9 @@ func (p *CallControlProxy) AsBinder() binder.IBinder {
 
 var _ ICallControl = (*CallControlProxy)(nil)
 
-// SetActive calls setActive on the remote Binder endpoint.
+// SetActive invokes setActive on the Binder endpoint without a service reply.
 //
-// Example: call SetActive on the ICallControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallControlProxy) SetActive(
 	ctx context.Context,
 	callId string,
@@ -140,9 +140,9 @@ func (p *CallControlProxy) SetActive(
 	return _err
 }
 
-// Answer calls answer on the remote Binder endpoint.
+// Answer invokes answer on the Binder endpoint without a service reply.
 //
-// Example: call Answer on the ICallControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallControlProxy) Answer(
 	ctx context.Context,
 	videoState int32,
@@ -218,9 +218,9 @@ func (p *CallControlProxy) Answer(
 	return _err
 }
 
-// SetInactive calls setInactive on the remote Binder endpoint.
+// SetInactive invokes setInactive on the Binder endpoint without a service reply.
 //
-// Example: call SetInactive on the ICallControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallControlProxy) SetInactive(
 	ctx context.Context,
 	callId string,
@@ -292,9 +292,9 @@ func (p *CallControlProxy) SetInactive(
 	return _err
 }
 
-// Disconnect calls disconnect on the remote Binder endpoint.
+// Disconnect invokes disconnect on the Binder endpoint without a service reply.
 //
-// Example: call Disconnect on the ICallControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallControlProxy) Disconnect(
 	ctx context.Context,
 	callId string,
@@ -376,9 +376,9 @@ func (p *CallControlProxy) Disconnect(
 	return _err
 }
 
-// StartCallStreaming calls startCallStreaming on the remote Binder endpoint.
+// StartCallStreaming invokes startCallStreaming on the Binder endpoint without a service reply.
 //
-// Example: call StartCallStreaming on the ICallControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallControlProxy) StartCallStreaming(
 	ctx context.Context,
 	callId string,
@@ -450,9 +450,9 @@ func (p *CallControlProxy) StartCallStreaming(
 	return _err
 }
 
-// RequestCallEndpointChange calls requestCallEndpointChange on the remote Binder endpoint.
+// RequestCallEndpointChange invokes requestCallEndpointChange on the Binder endpoint without a service reply.
 //
-// Example: call RequestCallEndpointChange on the ICallControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallControlProxy) RequestCallEndpointChange(
 	ctx context.Context,
 	callEndpoint androidTelecom.CallEndpoint,
@@ -530,9 +530,9 @@ func (p *CallControlProxy) RequestCallEndpointChange(
 	return _err
 }
 
-// SetMuteState calls setMuteState on the remote Binder endpoint.
+// SetMuteState invokes setMuteState on the Binder endpoint without a service reply.
 //
-// Example: call SetMuteState on the ICallControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallControlProxy) SetMuteState(
 	ctx context.Context,
 	isMuted bool,
@@ -604,9 +604,9 @@ func (p *CallControlProxy) SetMuteState(
 	return _err
 }
 
-// SendEvent calls sendEvent on the remote Binder endpoint.
+// SendEvent invokes sendEvent on the Binder endpoint without a service reply.
 //
-// Example: call SendEvent on the ICallControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallControlProxy) SendEvent(
 	ctx context.Context,
 	callId string,
@@ -682,9 +682,9 @@ func (p *CallControlProxy) SendEvent(
 	return _err
 }
 
-// RequestVideoState calls requestVideoState on the remote Binder endpoint.
+// RequestVideoState invokes requestVideoState on the Binder endpoint without a service reply.
 //
-// Example: call RequestVideoState on the ICallControl service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallControlProxy) RequestVideoState(
 	ctx context.Context,
 	videoState int32,

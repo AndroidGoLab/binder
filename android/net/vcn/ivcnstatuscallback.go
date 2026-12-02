@@ -43,9 +43,9 @@ func (p *VcnStatusCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IVcnStatusCallback = (*VcnStatusCallbackProxy)(nil)
 
-// OnVcnStatusChanged calls onVcnStatusChanged on the remote Binder endpoint.
+// OnVcnStatusChanged invokes onVcnStatusChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnVcnStatusChanged on the IVcnStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VcnStatusCallbackProxy) OnVcnStatusChanged(
 	ctx context.Context,
 	statusCode int32,
@@ -107,9 +107,9 @@ func (p *VcnStatusCallbackProxy) OnVcnStatusChanged(
 	return _err
 }
 
-// OnGatewayConnectionError calls onGatewayConnectionError on the remote Binder endpoint.
+// OnGatewayConnectionError invokes onGatewayConnectionError on the Binder endpoint without a service reply.
 //
-// Example: call OnGatewayConnectionError on the IVcnStatusCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *VcnStatusCallbackProxy) OnGatewayConnectionError(
 	ctx context.Context,
 	gatewayConnectionName string,

@@ -85,9 +85,9 @@ func (p *BluetoothGattCallbackProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothGattCallback = (*BluetoothGattCallbackProxy)(nil)
 
-// OnClientRegistered calls onClientRegistered on the remote Binder endpoint.
+// OnClientRegistered invokes onClientRegistered on the Binder endpoint without a service reply.
 //
-// Example: call OnClientRegistered on the IBluetoothGattCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothGattCallbackProxy) OnClientRegistered(
 	ctx context.Context,
 	status int32,
@@ -153,9 +153,9 @@ func (p *BluetoothGattCallbackProxy) OnClientRegistered(
 	return _err
 }
 
-// OnClientConnectionState calls onClientConnectionState on the remote Binder endpoint.
+// OnClientConnectionState invokes onClientConnectionState on the Binder endpoint without a service reply.
 //
-// Example: call OnClientConnectionState on the IBluetoothGattCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothGattCallbackProxy) OnClientConnectionState(
 	ctx context.Context,
 	status int32,
@@ -243,9 +243,9 @@ func (p *BluetoothGattCallbackProxy) OnClientConnectionState(
 	return _err
 }
 
-// OnPhyUpdate calls onPhyUpdate on the remote Binder endpoint.
+// OnPhyUpdate invokes onPhyUpdate on the Binder endpoint without a service reply.
 //
-// Example: call OnPhyUpdate on the IBluetoothGattCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothGattCallbackProxy) OnPhyUpdate(
 	ctx context.Context,
 	address string,
@@ -329,9 +329,9 @@ func (p *BluetoothGattCallbackProxy) OnPhyUpdate(
 	return _err
 }
 
-// OnPhyRead calls onPhyRead on the remote Binder endpoint.
+// OnPhyRead invokes onPhyRead on the Binder endpoint without a service reply.
 //
-// Example: call OnPhyRead on the IBluetoothGattCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothGattCallbackProxy) OnPhyRead(
 	ctx context.Context,
 	address string,
@@ -415,9 +415,9 @@ func (p *BluetoothGattCallbackProxy) OnPhyRead(
 	return _err
 }
 
-// OnSearchComplete calls onSearchComplete on the remote Binder endpoint.
+// OnSearchComplete invokes onSearchComplete on the Binder endpoint without a service reply.
 //
-// Example: call OnSearchComplete on the IBluetoothGattCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothGattCallbackProxy) OnSearchComplete(
 	ctx context.Context,
 	address string,
@@ -517,9 +517,9 @@ func (p *BluetoothGattCallbackProxy) OnSearchComplete(
 	return _err
 }
 
-// OnCharacteristicRead calls onCharacteristicRead on the remote Binder endpoint.
+// OnCharacteristicRead invokes onCharacteristicRead on the Binder endpoint without a service reply.
 //
-// Example: call OnCharacteristicRead on the IBluetoothGattCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothGattCallbackProxy) OnCharacteristicRead(
 	ctx context.Context,
 	address string,
@@ -603,9 +603,9 @@ func (p *BluetoothGattCallbackProxy) OnCharacteristicRead(
 	return _err
 }
 
-// OnCharacteristicWrite calls onCharacteristicWrite on the remote Binder endpoint.
+// OnCharacteristicWrite invokes onCharacteristicWrite on the Binder endpoint without a service reply.
 //
-// Example: call OnCharacteristicWrite on the IBluetoothGattCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothGattCallbackProxy) OnCharacteristicWrite(
 	ctx context.Context,
 	address string,
@@ -689,9 +689,9 @@ func (p *BluetoothGattCallbackProxy) OnCharacteristicWrite(
 	return _err
 }
 
-// OnExecuteWrite calls onExecuteWrite on the remote Binder endpoint.
+// OnExecuteWrite invokes onExecuteWrite on the Binder endpoint without a service reply.
 //
-// Example: call OnExecuteWrite on the IBluetoothGattCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothGattCallbackProxy) OnExecuteWrite(
 	ctx context.Context,
 	address string,
@@ -767,9 +767,9 @@ func (p *BluetoothGattCallbackProxy) OnExecuteWrite(
 	return _err
 }
 
-// OnDescriptorRead calls onDescriptorRead on the remote Binder endpoint.
+// OnDescriptorRead invokes onDescriptorRead on the Binder endpoint without a service reply.
 //
-// Example: call OnDescriptorRead on the IBluetoothGattCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothGattCallbackProxy) OnDescriptorRead(
 	ctx context.Context,
 	address string,
@@ -853,9 +853,9 @@ func (p *BluetoothGattCallbackProxy) OnDescriptorRead(
 	return _err
 }
 
-// OnDescriptorWrite calls onDescriptorWrite on the remote Binder endpoint.
+// OnDescriptorWrite invokes onDescriptorWrite on the Binder endpoint without a service reply.
 //
-// Example: call OnDescriptorWrite on the IBluetoothGattCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothGattCallbackProxy) OnDescriptorWrite(
 	ctx context.Context,
 	address string,
@@ -939,9 +939,9 @@ func (p *BluetoothGattCallbackProxy) OnDescriptorWrite(
 	return _err
 }
 
-// OnNotify calls onNotify on the remote Binder endpoint.
+// OnNotify invokes onNotify on the Binder endpoint without a service reply.
 //
-// Example: call OnNotify on the IBluetoothGattCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothGattCallbackProxy) OnNotify(
 	ctx context.Context,
 	address string,
@@ -1021,9 +1021,9 @@ func (p *BluetoothGattCallbackProxy) OnNotify(
 	return _err
 }
 
-// OnReadRemoteRssi calls onReadRemoteRssi on the remote Binder endpoint.
+// OnReadRemoteRssi invokes onReadRemoteRssi on the Binder endpoint without a service reply.
 //
-// Example: call OnReadRemoteRssi on the IBluetoothGattCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothGattCallbackProxy) OnReadRemoteRssi(
 	ctx context.Context,
 	address string,
@@ -1103,9 +1103,9 @@ func (p *BluetoothGattCallbackProxy) OnReadRemoteRssi(
 	return _err
 }
 
-// OnConfigureMTU calls onConfigureMTU on the remote Binder endpoint.
+// OnConfigureMTU invokes onConfigureMTU on the Binder endpoint without a service reply.
 //
-// Example: call OnConfigureMTU on the IBluetoothGattCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothGattCallbackProxy) OnConfigureMTU(
 	ctx context.Context,
 	address string,
@@ -1185,9 +1185,9 @@ func (p *BluetoothGattCallbackProxy) OnConfigureMTU(
 	return _err
 }
 
-// OnConnectionUpdated calls onConnectionUpdated on the remote Binder endpoint.
+// OnConnectionUpdated invokes onConnectionUpdated on the Binder endpoint without a service reply.
 //
-// Example: call OnConnectionUpdated on the IBluetoothGattCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothGattCallbackProxy) OnConnectionUpdated(
 	ctx context.Context,
 	address string,
@@ -1275,9 +1275,9 @@ func (p *BluetoothGattCallbackProxy) OnConnectionUpdated(
 	return _err
 }
 
-// OnServiceChanged calls onServiceChanged on the remote Binder endpoint.
+// OnServiceChanged invokes onServiceChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnServiceChanged on the IBluetoothGattCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothGattCallbackProxy) OnServiceChanged(
 	ctx context.Context,
 	address string,
@@ -1349,9 +1349,9 @@ func (p *BluetoothGattCallbackProxy) OnServiceChanged(
 	return _err
 }
 
-// OnSubrateChange calls onSubrateChange on the remote Binder endpoint.
+// OnSubrateChange invokes onSubrateChange on the Binder endpoint without a service reply.
 //
-// Example: call OnSubrateChange on the IBluetoothGattCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *BluetoothGattCallbackProxy) OnSubrateChange(
 	ctx context.Context,
 	address string,

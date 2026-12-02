@@ -46,9 +46,9 @@ func (p *SecureElementServiceProxy) AsBinder() binder.IBinder {
 
 var _ ISecureElementService = (*SecureElementServiceProxy)(nil)
 
-// GetReaders calls getReaders on the remote Binder endpoint.
+// GetReaders invokes getReaders on the Binder endpoint and processes its reply.
 //
-// Example: call GetReaders on the ISecureElementService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SecureElementServiceProxy) GetReaders(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -135,9 +135,9 @@ func (p *SecureElementServiceProxy) GetReaders(
 	return _result, nil
 }
 
-// GetReader calls getReader on the remote Binder endpoint.
+// GetReader invokes getReader on the Binder endpoint and processes its reply.
 //
-// Example: call GetReader on the ISecureElementService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SecureElementServiceProxy) GetReader(
 	ctx context.Context,
 	reader string,
@@ -226,9 +226,9 @@ func (p *SecureElementServiceProxy) GetReader(
 	return _result, nil
 }
 
-// IsNfcEventAllowed calls isNfcEventAllowed on the remote Binder endpoint.
+// IsNfcEventAllowed invokes isNfcEventAllowed on the Binder endpoint and processes its reply.
 //
-// Example: call IsNfcEventAllowed on the ISecureElementService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SecureElementServiceProxy) IsNfcEventAllowed(
 	ctx context.Context,
 	reader string,

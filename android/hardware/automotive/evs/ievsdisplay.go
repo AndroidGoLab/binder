@@ -52,9 +52,9 @@ func (p *EvsDisplayProxy) AsBinder() binder.IBinder {
 
 var _ IEvsDisplay = (*EvsDisplayProxy)(nil)
 
-// GetDisplayInfo calls getDisplayInfo on the remote Binder endpoint.
+// GetDisplayInfo invokes getDisplayInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayInfo on the IEvsDisplay service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EvsDisplayProxy) GetDisplayInfo(
 	ctx context.Context,
 ) (_result DisplayDesc, _err error) {
@@ -133,9 +133,9 @@ func (p *EvsDisplayProxy) GetDisplayInfo(
 	return _result, nil
 }
 
-// GetDisplayState calls getDisplayState on the remote Binder endpoint.
+// GetDisplayState invokes getDisplayState on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisplayState on the IEvsDisplay service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EvsDisplayProxy) GetDisplayState(
 	ctx context.Context,
 ) (_result DisplayState, _err error) {
@@ -210,9 +210,9 @@ func (p *EvsDisplayProxy) GetDisplayState(
 	return _result, nil
 }
 
-// GetTargetBuffer calls getTargetBuffer on the remote Binder endpoint.
+// GetTargetBuffer invokes getTargetBuffer on the Binder endpoint and processes its reply.
 //
-// Example: call GetTargetBuffer on the IEvsDisplay service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *EvsDisplayProxy) GetTargetBuffer(
 	ctx context.Context,
 ) (_result BufferDesc, _err error) {
@@ -291,9 +291,9 @@ func (p *EvsDisplayProxy) GetTargetBuffer(
 	return _result, nil
 }
 
-// ReturnTargetBufferForDisplay calls returnTargetBufferForDisplay on the remote Binder endpoint.
+// ReturnTargetBufferForDisplay invokes returnTargetBufferForDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call ReturnTargetBufferForDisplay on the IEvsDisplay service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *EvsDisplayProxy) ReturnTargetBufferForDisplay(
 	ctx context.Context,
 	buffer BufferDesc,
@@ -372,9 +372,9 @@ func (p *EvsDisplayProxy) ReturnTargetBufferForDisplay(
 	return nil
 }
 
-// SetDisplayState calls setDisplayState on the remote Binder endpoint.
+// SetDisplayState invokes setDisplayState on the Binder endpoint and processes its reply.
 //
-// Example: call SetDisplayState on the IEvsDisplay service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *EvsDisplayProxy) SetDisplayState(
 	ctx context.Context,
 	state DisplayState,

@@ -40,9 +40,9 @@ func (p *HdmiCecSettingChangeListenerProxy) AsBinder() binder.IBinder {
 
 var _ IHdmiCecSettingChangeListener = (*HdmiCecSettingChangeListenerProxy)(nil)
 
-// OnChange calls onChange on the remote Binder endpoint.
+// OnChange invokes onChange on the Binder endpoint without a service reply.
 //
-// Example: call OnChange on the IHdmiCecSettingChangeListener service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *HdmiCecSettingChangeListenerProxy) OnChange(
 	ctx context.Context,
 	setting string,

@@ -52,9 +52,9 @@ func (p *BinderWorkSourceServiceProxy) AsBinder() binder.IBinder {
 
 var _ IBinderWorkSourceService = (*BinderWorkSourceServiceProxy)(nil)
 
-// GetIncomingWorkSourceUid calls getIncomingWorkSourceUid on the remote Binder endpoint.
+// GetIncomingWorkSourceUid invokes getIncomingWorkSourceUid on the Binder endpoint and processes its reply.
 //
-// Example: call GetIncomingWorkSourceUid on the IBinderWorkSourceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BinderWorkSourceServiceProxy) GetIncomingWorkSourceUid(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -128,9 +128,9 @@ func (p *BinderWorkSourceServiceProxy) GetIncomingWorkSourceUid(
 	return _result, nil
 }
 
-// GetBinderCallingUid calls getBinderCallingUid on the remote Binder endpoint.
+// GetBinderCallingUid invokes getBinderCallingUid on the Binder endpoint and processes its reply.
 //
-// Example: call GetBinderCallingUid on the IBinderWorkSourceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BinderWorkSourceServiceProxy) GetBinderCallingUid(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -204,9 +204,9 @@ func (p *BinderWorkSourceServiceProxy) GetBinderCallingUid(
 	return _result, nil
 }
 
-// GetThreadLocalWorkSourceUid calls getThreadLocalWorkSourceUid on the remote Binder endpoint.
+// GetThreadLocalWorkSourceUid invokes getThreadLocalWorkSourceUid on the Binder endpoint and processes its reply.
 //
-// Example: call GetThreadLocalWorkSourceUid on the IBinderWorkSourceService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BinderWorkSourceServiceProxy) GetThreadLocalWorkSourceUid(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -280,9 +280,9 @@ func (p *BinderWorkSourceServiceProxy) GetThreadLocalWorkSourceUid(
 	return _result, nil
 }
 
-// SetWorkSourceProvider calls setWorkSourceProvider on the remote Binder endpoint.
+// SetWorkSourceProvider invokes setWorkSourceProvider on the Binder endpoint and processes its reply.
 //
-// Example: call SetWorkSourceProvider on the IBinderWorkSourceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BinderWorkSourceServiceProxy) SetWorkSourceProvider(
 	ctx context.Context,
 	uid int32,
@@ -355,9 +355,9 @@ func (p *BinderWorkSourceServiceProxy) SetWorkSourceProvider(
 	return nil
 }
 
-// ClearWorkSourceProvider calls clearWorkSourceProvider on the remote Binder endpoint.
+// ClearWorkSourceProvider invokes clearWorkSourceProvider on the Binder endpoint and processes its reply.
 //
-// Example: call ClearWorkSourceProvider on the IBinderWorkSourceService service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BinderWorkSourceServiceProxy) ClearWorkSourceProvider(
 	ctx context.Context,
 ) (_err error) {

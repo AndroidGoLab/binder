@@ -66,9 +66,9 @@ func (p *SystemConfigProxy) AsBinder() binder.IBinder {
 
 var _ ISystemConfig = (*SystemConfigProxy)(nil)
 
-// GetDisabledUntilUsedPreinstalledCarrierApps calls getDisabledUntilUsedPreinstalledCarrierApps on the remote Binder endpoint.
+// GetDisabledUntilUsedPreinstalledCarrierApps invokes getDisabledUntilUsedPreinstalledCarrierApps on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisabledUntilUsedPreinstalledCarrierApps on the ISystemConfig service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierApps(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -155,9 +155,9 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierApps(
 	return _result, nil
 }
 
-// GetDisabledUntilUsedPreinstalledCarrierAssociatedApps calls getDisabledUntilUsedPreinstalledCarrierAssociatedApps on the remote Binder endpoint.
+// GetDisabledUntilUsedPreinstalledCarrierAssociatedApps invokes getDisabledUntilUsedPreinstalledCarrierAssociatedApps on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisabledUntilUsedPreinstalledCarrierAssociatedApps on the ISystemConfig service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApps(
 	ctx context.Context,
 ) (_result map[any]any, _err error) {
@@ -247,9 +247,9 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 	return _result, nil
 }
 
-// GetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries calls getDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries on the remote Binder endpoint.
+// GetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries invokes getDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries on the Binder endpoint and processes its reply.
 //
-// Example: call GetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries on the ISystemConfig service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries(
 	ctx context.Context,
 ) (_result map[any]any, _err error) {
@@ -339,9 +339,9 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 	return _result, nil
 }
 
-// GetSystemPermissionUids calls getSystemPermissionUids on the remote Binder endpoint.
+// GetSystemPermissionUids invokes getSystemPermissionUids on the Binder endpoint and processes its reply.
 //
-// Example: call GetSystemPermissionUids on the ISystemConfig service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SystemConfigProxy) GetSystemPermissionUids(
 	ctx context.Context,
 	permissionName string,
@@ -432,9 +432,9 @@ func (p *SystemConfigProxy) GetSystemPermissionUids(
 	return _result, nil
 }
 
-// GetEnabledComponentOverrides calls getEnabledComponentOverrides on the remote Binder endpoint.
+// GetEnabledComponentOverrides invokes getEnabledComponentOverrides on the Binder endpoint and processes its reply.
 //
-// Example: call GetEnabledComponentOverrides on the ISystemConfig service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 	ctx context.Context,
 	packageName string,
@@ -530,9 +530,9 @@ func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 	return _result, nil
 }
 
-// GetDefaultVrComponents calls getDefaultVrComponents on the remote Binder endpoint.
+// GetDefaultVrComponents invokes getDefaultVrComponents on the Binder endpoint and processes its reply.
 //
-// Example: call GetDefaultVrComponents on the ISystemConfig service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SystemConfigProxy) GetDefaultVrComponents(
 	ctx context.Context,
 ) (_result []types.ComponentName, _err error) {
@@ -624,9 +624,9 @@ func (p *SystemConfigProxy) GetDefaultVrComponents(
 	return _result, nil
 }
 
-// GetPreventUserDisablePackages calls getPreventUserDisablePackages on the remote Binder endpoint.
+// GetPreventUserDisablePackages invokes getPreventUserDisablePackages on the Binder endpoint and processes its reply.
 //
-// Example: call GetPreventUserDisablePackages on the ISystemConfig service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SystemConfigProxy) GetPreventUserDisablePackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
@@ -713,9 +713,9 @@ func (p *SystemConfigProxy) GetPreventUserDisablePackages(
 	return _result, nil
 }
 
-// GetEnhancedConfirmationTrustedPackages calls getEnhancedConfirmationTrustedPackages on the remote Binder endpoint.
+// GetEnhancedConfirmationTrustedPackages invokes getEnhancedConfirmationTrustedPackages on the Binder endpoint and processes its reply.
 //
-// Example: call GetEnhancedConfirmationTrustedPackages on the ISystemConfig service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedPackages(
 	ctx context.Context,
 ) (_result []pmTypes.SignedPackageParcel, _err error) {
@@ -807,9 +807,9 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedPackages(
 	return _result, nil
 }
 
-// GetEnhancedConfirmationTrustedInstallers calls getEnhancedConfirmationTrustedInstallers on the remote Binder endpoint.
+// GetEnhancedConfirmationTrustedInstallers invokes getEnhancedConfirmationTrustedInstallers on the Binder endpoint and processes its reply.
 //
-// Example: call GetEnhancedConfirmationTrustedInstallers on the ISystemConfig service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedInstallers(
 	ctx context.Context,
 ) (_result []pmTypes.SignedPackageParcel, _err error) {

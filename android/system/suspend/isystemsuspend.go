@@ -40,9 +40,9 @@ func (p *SystemSuspendProxy) AsBinder() binder.IBinder {
 
 var _ ISystemSuspend = (*SystemSuspendProxy)(nil)
 
-// AcquireWakeLock calls acquireWakeLock on the remote Binder endpoint.
+// AcquireWakeLock invokes acquireWakeLock on the Binder endpoint and processes its reply.
 //
-// Example: call AcquireWakeLock on the ISystemSuspend service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SystemSuspendProxy) AcquireWakeLock(
 	ctx context.Context,
 	type_ WakeLockType,

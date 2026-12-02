@@ -105,9 +105,9 @@ func (p *AutoFillManagerClientProxy) AsBinder() binder.IBinder {
 
 var _ IAutoFillManagerClient = (*AutoFillManagerClientProxy)(nil)
 
-// SetState calls setState on the remote Binder endpoint.
+// SetState invokes setState on the Binder endpoint without a service reply.
 //
-// Example: call SetState on the IAutoFillManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillManagerClientProxy) SetState(
 	ctx context.Context,
 	flags int32,
@@ -169,9 +169,9 @@ func (p *AutoFillManagerClientProxy) SetState(
 	return _err
 }
 
-// Autofill calls autofill on the remote Binder endpoint.
+// Autofill invokes autofill on the Binder endpoint without a service reply.
 //
-// Example: call Autofill on the IAutoFillManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillManagerClientProxy) Autofill(
 	ctx context.Context,
 	sessionId int32,
@@ -285,9 +285,9 @@ func (p *AutoFillManagerClientProxy) Autofill(
 	return _err
 }
 
-// OnGetCredentialResponse calls onGetCredentialResponse on the remote Binder endpoint.
+// OnGetCredentialResponse invokes onGetCredentialResponse on the Binder endpoint without a service reply.
 //
-// Example: call OnGetCredentialResponse on the IAutoFillManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillManagerClientProxy) OnGetCredentialResponse(
 	ctx context.Context,
 	sessionId int32,
@@ -369,9 +369,9 @@ func (p *AutoFillManagerClientProxy) OnGetCredentialResponse(
 	return _err
 }
 
-// OnGetCredentialException calls onGetCredentialException on the remote Binder endpoint.
+// OnGetCredentialException invokes onGetCredentialException on the Binder endpoint without a service reply.
 //
-// Example: call OnGetCredentialException on the IAutoFillManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillManagerClientProxy) OnGetCredentialException(
 	ctx context.Context,
 	sessionId int32,
@@ -451,9 +451,9 @@ func (p *AutoFillManagerClientProxy) OnGetCredentialException(
 	return _err
 }
 
-// AutofillContent calls autofillContent on the remote Binder endpoint.
+// AutofillContent invokes autofillContent on the Binder endpoint without a service reply.
 //
-// Example: call AutofillContent on the IAutoFillManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillManagerClientProxy) AutofillContent(
 	ctx context.Context,
 	sessionId int32,
@@ -535,9 +535,9 @@ func (p *AutoFillManagerClientProxy) AutofillContent(
 	return _err
 }
 
-// Authenticate calls authenticate on the remote Binder endpoint.
+// Authenticate invokes authenticate on the Binder endpoint without a service reply.
 //
-// Example: call Authenticate on the IAutoFillManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillManagerClientProxy) Authenticate(
 	ctx context.Context,
 	sessionId int32,
@@ -627,9 +627,9 @@ func (p *AutoFillManagerClientProxy) Authenticate(
 	return _err
 }
 
-// SetTrackedViews calls setTrackedViews on the remote Binder endpoint.
+// SetTrackedViews invokes setTrackedViews on the Binder endpoint without a service reply.
 //
-// Example: call SetTrackedViews on the IAutoFillManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillManagerClientProxy) SetTrackedViews(
 	ctx context.Context,
 	sessionId int32,
@@ -757,9 +757,9 @@ func (p *AutoFillManagerClientProxy) SetTrackedViews(
 	return _err
 }
 
-// RequestShowFillUi calls requestShowFillUi on the remote Binder endpoint.
+// RequestShowFillUi invokes requestShowFillUi on the Binder endpoint without a service reply.
 //
-// Example: call RequestShowFillUi on the IAutoFillManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillManagerClientProxy) RequestShowFillUi(
 	ctx context.Context,
 	sessionId int32,
@@ -857,9 +857,9 @@ func (p *AutoFillManagerClientProxy) RequestShowFillUi(
 	return _err
 }
 
-// RequestHideFillUi calls requestHideFillUi on the remote Binder endpoint.
+// RequestHideFillUi invokes requestHideFillUi on the Binder endpoint without a service reply.
 //
-// Example: call RequestHideFillUi on the IAutoFillManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillManagerClientProxy) RequestHideFillUi(
 	ctx context.Context,
 	sessionId int32,
@@ -931,9 +931,9 @@ func (p *AutoFillManagerClientProxy) RequestHideFillUi(
 	return _err
 }
 
-// RequestHideFillUiWhenDestroyed calls requestHideFillUiWhenDestroyed on the remote Binder endpoint.
+// RequestHideFillUiWhenDestroyed invokes requestHideFillUiWhenDestroyed on the Binder endpoint without a service reply.
 //
-// Example: call RequestHideFillUiWhenDestroyed on the IAutoFillManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillManagerClientProxy) RequestHideFillUiWhenDestroyed(
 	ctx context.Context,
 	sessionId int32,
@@ -1005,9 +1005,9 @@ func (p *AutoFillManagerClientProxy) RequestHideFillUiWhenDestroyed(
 	return _err
 }
 
-// NotifyNoFillUi calls notifyNoFillUi on the remote Binder endpoint.
+// NotifyNoFillUi invokes notifyNoFillUi on the Binder endpoint without a service reply.
 //
-// Example: call NotifyNoFillUi on the IAutoFillManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillManagerClientProxy) NotifyNoFillUi(
 	ctx context.Context,
 	sessionId int32,
@@ -1083,9 +1083,9 @@ func (p *AutoFillManagerClientProxy) NotifyNoFillUi(
 	return _err
 }
 
-// NotifyFillUiShown calls notifyFillUiShown on the remote Binder endpoint.
+// NotifyFillUiShown invokes notifyFillUiShown on the Binder endpoint without a service reply.
 //
-// Example: call NotifyFillUiShown on the IAutoFillManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillManagerClientProxy) NotifyFillUiShown(
 	ctx context.Context,
 	sessionId int32,
@@ -1157,9 +1157,9 @@ func (p *AutoFillManagerClientProxy) NotifyFillUiShown(
 	return _err
 }
 
-// NotifyFillUiHidden calls notifyFillUiHidden on the remote Binder endpoint.
+// NotifyFillUiHidden invokes notifyFillUiHidden on the Binder endpoint without a service reply.
 //
-// Example: call NotifyFillUiHidden on the IAutoFillManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillManagerClientProxy) NotifyFillUiHidden(
 	ctx context.Context,
 	sessionId int32,
@@ -1231,9 +1231,9 @@ func (p *AutoFillManagerClientProxy) NotifyFillUiHidden(
 	return _err
 }
 
-// DispatchUnhandledKey calls dispatchUnhandledKey on the remote Binder endpoint.
+// DispatchUnhandledKey invokes dispatchUnhandledKey on the Binder endpoint without a service reply.
 //
-// Example: call DispatchUnhandledKey on the IAutoFillManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillManagerClientProxy) DispatchUnhandledKey(
 	ctx context.Context,
 	sessionId int32,
@@ -1315,9 +1315,9 @@ func (p *AutoFillManagerClientProxy) DispatchUnhandledKey(
 	return _err
 }
 
-// StartIntentSender calls startIntentSender on the remote Binder endpoint.
+// StartIntentSender invokes startIntentSender on the Binder endpoint without a service reply.
 //
-// Example: call StartIntentSender on the IAutoFillManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillManagerClientProxy) StartIntentSender(
 	ctx context.Context,
 	intentSender androidContent.IntentSender,
@@ -1395,9 +1395,9 @@ func (p *AutoFillManagerClientProxy) StartIntentSender(
 	return _err
 }
 
-// SetSaveUiState calls setSaveUiState on the remote Binder endpoint.
+// SetSaveUiState invokes setSaveUiState on the Binder endpoint without a service reply.
 //
-// Example: call SetSaveUiState on the IAutoFillManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillManagerClientProxy) SetSaveUiState(
 	ctx context.Context,
 	sessionId int32,
@@ -1463,9 +1463,9 @@ func (p *AutoFillManagerClientProxy) SetSaveUiState(
 	return _err
 }
 
-// SetSessionFinished calls setSessionFinished on the remote Binder endpoint.
+// SetSessionFinished invokes setSessionFinished on the Binder endpoint without a service reply.
 //
-// Example: call SetSessionFinished on the IAutoFillManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillManagerClientProxy) SetSessionFinished(
 	ctx context.Context,
 	newState int32,
@@ -1551,9 +1551,9 @@ func (p *AutoFillManagerClientProxy) SetSessionFinished(
 	return _err
 }
 
-// GetAugmentedAutofillClient calls getAugmentedAutofillClient on the remote Binder endpoint.
+// GetAugmentedAutofillClient invokes getAugmentedAutofillClient on the Binder endpoint without a service reply.
 //
-// Example: call GetAugmentedAutofillClient on the IAutoFillManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillManagerClientProxy) GetAugmentedAutofillClient(
 	ctx context.Context,
 	result os.IResultReceiver,
@@ -1619,9 +1619,9 @@ func (p *AutoFillManagerClientProxy) GetAugmentedAutofillClient(
 	return _err
 }
 
-// NotifyDisableAutofill calls notifyDisableAutofill on the remote Binder endpoint.
+// NotifyDisableAutofill invokes notifyDisableAutofill on the Binder endpoint without a service reply.
 //
-// Example: call NotifyDisableAutofill on the IAutoFillManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillManagerClientProxy) NotifyDisableAutofill(
 	ctx context.Context,
 	disableDuration int64,
@@ -1693,9 +1693,9 @@ func (p *AutoFillManagerClientProxy) NotifyDisableAutofill(
 	return _err
 }
 
-// RequestShowSoftInput calls requestShowSoftInput on the remote Binder endpoint.
+// RequestShowSoftInput invokes requestShowSoftInput on the Binder endpoint without a service reply.
 //
-// Example: call RequestShowSoftInput on the IAutoFillManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillManagerClientProxy) RequestShowSoftInput(
 	ctx context.Context,
 	id AutofillId,
@@ -1763,9 +1763,9 @@ func (p *AutoFillManagerClientProxy) RequestShowSoftInput(
 	return _err
 }
 
-// NotifyFillDialogTriggerIds calls notifyFillDialogTriggerIds on the remote Binder endpoint.
+// NotifyFillDialogTriggerIds invokes notifyFillDialogTriggerIds on the Binder endpoint without a service reply.
 //
-// Example: call NotifyFillDialogTriggerIds on the IAutoFillManagerClient service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *AutoFillManagerClientProxy) NotifyFillDialogTriggerIds(
 	ctx context.Context,
 	ids []AutofillId,

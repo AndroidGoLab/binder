@@ -73,9 +73,9 @@ func (p *ThermalServiceProxy) AsBinder() binder.IBinder {
 
 var _ IThermalService = (*ThermalServiceProxy)(nil)
 
-// RegisterThermalEventListener calls registerThermalEventListener on the remote Binder endpoint.
+// RegisterThermalEventListener invokes registerThermalEventListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterThermalEventListener on the IThermalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ThermalServiceProxy) RegisterThermalEventListener(
 	ctx context.Context,
 	listener IThermalEventListener,
@@ -165,9 +165,9 @@ func (p *ThermalServiceProxy) RegisterThermalEventListener(
 	return _result, nil
 }
 
-// RegisterThermalEventListenerWithType calls registerThermalEventListenerWithType on the remote Binder endpoint.
+// RegisterThermalEventListenerWithType invokes registerThermalEventListenerWithType on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterThermalEventListenerWithType on the IThermalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ThermalServiceProxy) RegisterThermalEventListenerWithType(
 	ctx context.Context,
 	listener IThermalEventListener,
@@ -261,9 +261,9 @@ func (p *ThermalServiceProxy) RegisterThermalEventListenerWithType(
 	return _result, nil
 }
 
-// UnregisterThermalEventListener calls unregisterThermalEventListener on the remote Binder endpoint.
+// UnregisterThermalEventListener invokes unregisterThermalEventListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterThermalEventListener on the IThermalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ThermalServiceProxy) UnregisterThermalEventListener(
 	ctx context.Context,
 	listener IThermalEventListener,
@@ -353,9 +353,9 @@ func (p *ThermalServiceProxy) UnregisterThermalEventListener(
 	return _result, nil
 }
 
-// GetCurrentTemperatures calls getCurrentTemperatures on the remote Binder endpoint.
+// GetCurrentTemperatures invokes getCurrentTemperatures on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentTemperatures on the IThermalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ThermalServiceProxy) GetCurrentTemperatures(
 	ctx context.Context,
 ) (_result []Temperature, _err error) {
@@ -447,9 +447,9 @@ func (p *ThermalServiceProxy) GetCurrentTemperatures(
 	return _result, nil
 }
 
-// GetCurrentTemperaturesWithType calls getCurrentTemperaturesWithType on the remote Binder endpoint.
+// GetCurrentTemperaturesWithType invokes getCurrentTemperaturesWithType on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentTemperaturesWithType on the IThermalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ThermalServiceProxy) GetCurrentTemperaturesWithType(
 	ctx context.Context,
 	type_ int32,
@@ -545,9 +545,9 @@ func (p *ThermalServiceProxy) GetCurrentTemperaturesWithType(
 	return _result, nil
 }
 
-// RegisterThermalStatusListener calls registerThermalStatusListener on the remote Binder endpoint.
+// RegisterThermalStatusListener invokes registerThermalStatusListener on the Binder endpoint and processes its reply.
 //
-// Example: call RegisterThermalStatusListener on the IThermalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ThermalServiceProxy) RegisterThermalStatusListener(
 	ctx context.Context,
 	listener IThermalStatusListener,
@@ -637,9 +637,9 @@ func (p *ThermalServiceProxy) RegisterThermalStatusListener(
 	return _result, nil
 }
 
-// UnregisterThermalStatusListener calls unregisterThermalStatusListener on the remote Binder endpoint.
+// UnregisterThermalStatusListener invokes unregisterThermalStatusListener on the Binder endpoint and processes its reply.
 //
-// Example: call UnregisterThermalStatusListener on the IThermalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ThermalServiceProxy) UnregisterThermalStatusListener(
 	ctx context.Context,
 	listener IThermalStatusListener,
@@ -729,9 +729,9 @@ func (p *ThermalServiceProxy) UnregisterThermalStatusListener(
 	return _result, nil
 }
 
-// GetCurrentThermalStatus calls getCurrentThermalStatus on the remote Binder endpoint.
+// GetCurrentThermalStatus invokes getCurrentThermalStatus on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentThermalStatus on the IThermalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ThermalServiceProxy) GetCurrentThermalStatus(
 	ctx context.Context,
 ) (_result int32, _err error) {
@@ -805,9 +805,9 @@ func (p *ThermalServiceProxy) GetCurrentThermalStatus(
 	return _result, nil
 }
 
-// GetCurrentCoolingDevices calls getCurrentCoolingDevices on the remote Binder endpoint.
+// GetCurrentCoolingDevices invokes getCurrentCoolingDevices on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentCoolingDevices on the IThermalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ThermalServiceProxy) GetCurrentCoolingDevices(
 	ctx context.Context,
 ) (_result []CoolingDevice, _err error) {
@@ -899,9 +899,9 @@ func (p *ThermalServiceProxy) GetCurrentCoolingDevices(
 	return _result, nil
 }
 
-// GetCurrentCoolingDevicesWithType calls getCurrentCoolingDevicesWithType on the remote Binder endpoint.
+// GetCurrentCoolingDevicesWithType invokes getCurrentCoolingDevicesWithType on the Binder endpoint and processes its reply.
 //
-// Example: call GetCurrentCoolingDevicesWithType on the IThermalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ThermalServiceProxy) GetCurrentCoolingDevicesWithType(
 	ctx context.Context,
 	type_ int32,
@@ -997,9 +997,9 @@ func (p *ThermalServiceProxy) GetCurrentCoolingDevicesWithType(
 	return _result, nil
 }
 
-// GetThermalHeadroom calls getThermalHeadroom on the remote Binder endpoint.
+// GetThermalHeadroom invokes getThermalHeadroom on the Binder endpoint and processes its reply.
 //
-// Example: call GetThermalHeadroom on the IThermalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ThermalServiceProxy) GetThermalHeadroom(
 	ctx context.Context,
 	forecastSeconds int32,
@@ -1077,9 +1077,9 @@ func (p *ThermalServiceProxy) GetThermalHeadroom(
 	return _result, nil
 }
 
-// GetThermalHeadroomThresholds calls getThermalHeadroomThresholds on the remote Binder endpoint.
+// GetThermalHeadroomThresholds invokes getThermalHeadroomThresholds on the Binder endpoint and processes its reply.
 //
-// Example: call GetThermalHeadroomThresholds on the IThermalService service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *ThermalServiceProxy) GetThermalHeadroomThresholds(
 	ctx context.Context,
 ) (_result []float32, _err error) {

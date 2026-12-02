@@ -40,9 +40,9 @@ func (p *WifiP2pIfaceProxy) AsBinder() binder.IBinder {
 
 var _ IWifiP2pIface = (*WifiP2pIfaceProxy)(nil)
 
-// GetName calls getName on the remote Binder endpoint.
+// GetName invokes getName on the Binder endpoint and processes its reply.
 //
-// Example: call GetName on the IWifiP2pIface service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WifiP2pIfaceProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {

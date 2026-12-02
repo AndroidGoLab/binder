@@ -46,9 +46,9 @@ func (p *BluetoothFinderProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothFinder = (*BluetoothFinderProxy)(nil)
 
-// SendEids calls sendEids on the remote Binder endpoint.
+// SendEids invokes sendEids on the Binder endpoint and processes its reply.
 //
-// Example: call SendEids on the IBluetoothFinder service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothFinderProxy) SendEids(
 	ctx context.Context,
 	eids []Eid,
@@ -137,9 +137,9 @@ func (p *BluetoothFinderProxy) SendEids(
 	return nil
 }
 
-// SetPoweredOffFinderMode calls setPoweredOffFinderMode on the remote Binder endpoint.
+// SetPoweredOffFinderMode invokes setPoweredOffFinderMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetPoweredOffFinderMode on the IBluetoothFinder service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *BluetoothFinderProxy) SetPoweredOffFinderMode(
 	ctx context.Context,
 	enable bool,
@@ -212,9 +212,9 @@ func (p *BluetoothFinderProxy) SetPoweredOffFinderMode(
 	return nil
 }
 
-// GetPoweredOffFinderMode calls getPoweredOffFinderMode on the remote Binder endpoint.
+// GetPoweredOffFinderMode invokes getPoweredOffFinderMode on the Binder endpoint and processes its reply.
 //
-// Example: call GetPoweredOffFinderMode on the IBluetoothFinder service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothFinderProxy) GetPoweredOffFinderMode(
 	ctx context.Context,
 ) (_result bool, _err error) {

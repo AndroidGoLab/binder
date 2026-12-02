@@ -171,9 +171,9 @@ func (p *WindowSessionProxy) AsBinder() binder.IBinder {
 
 var _ IWindowSession = (*WindowSessionProxy)(nil)
 
-// AddToDisplay calls addToDisplay on the remote Binder endpoint.
+// AddToDisplay invokes addToDisplay on the Binder endpoint and processes its reply.
 //
-// Example: call AddToDisplay on the IWindowSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowSessionProxy) AddToDisplay(
 	ctx context.Context,
 	window IWindow,
@@ -429,9 +429,9 @@ func (p *WindowSessionProxy) AddToDisplay(
 	return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, nil
 }
 
-// AddToDisplayAsUser calls addToDisplayAsUser on the remote Binder endpoint.
+// AddToDisplayAsUser invokes addToDisplayAsUser on the Binder endpoint and processes its reply.
 //
-// Example: call AddToDisplayAsUser on the IWindowSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowSessionProxy) AddToDisplayAsUser(
 	ctx context.Context,
 	window IWindow,
@@ -691,9 +691,9 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 	return _result, _outOutInputChannel, _outInsetsState, _outActiveControls, _outAttachedFrame, _outSizeCompatScale, nil
 }
 
-// AddToDisplayWithoutInputChannel calls addToDisplayWithoutInputChannel on the remote Binder endpoint.
+// AddToDisplayWithoutInputChannel invokes addToDisplayWithoutInputChannel on the Binder endpoint and processes its reply.
 //
-// Example: call AddToDisplayWithoutInputChannel on the IWindowSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 	ctx context.Context,
 	window IWindow,
@@ -897,9 +897,9 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 	return _result, _outInsetsState, _outAttachedFrame, _outSizeCompatScale, nil
 }
 
-// Remove calls remove on the remote Binder endpoint.
+// Remove invokes remove on the Binder endpoint and processes its reply.
 //
-// Example: call Remove on the IWindowSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowSessionProxy) Remove(
 	ctx context.Context,
 	clientToken binder.IBinder,
@@ -984,9 +984,9 @@ func (p *WindowSessionProxy) Remove(
 	return nil
 }
 
-// Relayout calls relayout on the remote Binder endpoint.
+// Relayout invokes relayout on the Binder endpoint and processes its reply.
 //
-// Example: call Relayout on the IWindowSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowSessionProxy) Relayout(
 	ctx context.Context,
 	window IWindow,
@@ -1261,9 +1261,9 @@ func (p *WindowSessionProxy) Relayout(
 	return _result, _outOutFrames, _outOutMergedConfiguration, _outOutSurfaceControl, _outInsetsState, _outActiveControls, _outBundle, nil
 }
 
-// RelayoutAsync calls relayoutAsync on the remote Binder endpoint.
+// RelayoutAsync invokes relayoutAsync on the Binder endpoint without a service reply.
 //
-// Example: call RelayoutAsync on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) RelayoutAsync(
 	ctx context.Context,
 	window IWindow,
@@ -1363,9 +1363,9 @@ func (p *WindowSessionProxy) RelayoutAsync(
 	return _err
 }
 
-// OutOfMemory calls outOfMemory on the remote Binder endpoint.
+// OutOfMemory invokes outOfMemory on the Binder endpoint and processes its reply.
 //
-// Example: call OutOfMemory on the IWindowSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowSessionProxy) OutOfMemory(
 	ctx context.Context,
 	window IWindow,
@@ -1455,9 +1455,9 @@ func (p *WindowSessionProxy) OutOfMemory(
 	return _result, nil
 }
 
-// SetInsets calls setInsets on the remote Binder endpoint.
+// SetInsets invokes setInsets on the Binder endpoint without a service reply.
 //
-// Example: call SetInsets on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) SetInsets(
 	ctx context.Context,
 	window IWindow,
@@ -1557,9 +1557,9 @@ func (p *WindowSessionProxy) SetInsets(
 	return _err
 }
 
-// FinishDrawing calls finishDrawing on the remote Binder endpoint.
+// FinishDrawing invokes finishDrawing on the Binder endpoint without a service reply.
 //
-// Example: call FinishDrawing on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) FinishDrawing(
 	ctx context.Context,
 	window IWindow,
@@ -1639,9 +1639,9 @@ func (p *WindowSessionProxy) FinishDrawing(
 	return _err
 }
 
-// PerformHapticFeedback calls performHapticFeedback on the remote Binder endpoint.
+// PerformHapticFeedback invokes performHapticFeedback on the Binder endpoint and processes its reply.
 //
-// Example: call PerformHapticFeedback on the IWindowSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowSessionProxy) PerformHapticFeedback(
 	ctx context.Context,
 	effectId int32,
@@ -1727,9 +1727,9 @@ func (p *WindowSessionProxy) PerformHapticFeedback(
 	return _result, nil
 }
 
-// PerformHapticFeedbackAsync calls performHapticFeedbackAsync on the remote Binder endpoint.
+// PerformHapticFeedbackAsync invokes performHapticFeedbackAsync on the Binder endpoint without a service reply.
 //
-// Example: call PerformHapticFeedbackAsync on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) PerformHapticFeedbackAsync(
 	ctx context.Context,
 	effectId int32,
@@ -1799,9 +1799,9 @@ func (p *WindowSessionProxy) PerformHapticFeedbackAsync(
 	return _err
 }
 
-// PerformDrag calls performDrag on the remote Binder endpoint.
+// PerformDrag invokes performDrag on the Binder endpoint and processes its reply.
 //
-// Example: call PerformDrag on the IWindowSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowSessionProxy) PerformDrag(
 	ctx context.Context,
 	window IWindow,
@@ -1944,9 +1944,9 @@ func (p *WindowSessionProxy) PerformDrag(
 	return _result, nil
 }
 
-// DropForAccessibility calls dropForAccessibility on the remote Binder endpoint.
+// DropForAccessibility invokes dropForAccessibility on the Binder endpoint and processes its reply.
 //
-// Example: call DropForAccessibility on the IWindowSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowSessionProxy) DropForAccessibility(
 	ctx context.Context,
 	window IWindow,
@@ -2044,9 +2044,9 @@ func (p *WindowSessionProxy) DropForAccessibility(
 	return _result, nil
 }
 
-// ReportDropResult calls reportDropResult on the remote Binder endpoint.
+// ReportDropResult invokes reportDropResult on the Binder endpoint without a service reply.
 //
-// Example: call ReportDropResult on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) ReportDropResult(
 	ctx context.Context,
 	window IWindow,
@@ -2116,9 +2116,9 @@ func (p *WindowSessionProxy) ReportDropResult(
 	return _err
 }
 
-// CancelDragAndDrop calls cancelDragAndDrop on the remote Binder endpoint.
+// CancelDragAndDrop invokes cancelDragAndDrop on the Binder endpoint without a service reply.
 //
-// Example: call CancelDragAndDrop on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) CancelDragAndDrop(
 	ctx context.Context,
 	dragToken binder.IBinder,
@@ -2188,9 +2188,9 @@ func (p *WindowSessionProxy) CancelDragAndDrop(
 	return _err
 }
 
-// DragRecipientEntered calls dragRecipientEntered on the remote Binder endpoint.
+// DragRecipientEntered invokes dragRecipientEntered on the Binder endpoint without a service reply.
 //
-// Example: call DragRecipientEntered on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) DragRecipientEntered(
 	ctx context.Context,
 	window IWindow,
@@ -2256,9 +2256,9 @@ func (p *WindowSessionProxy) DragRecipientEntered(
 	return _err
 }
 
-// DragRecipientExited calls dragRecipientExited on the remote Binder endpoint.
+// DragRecipientExited invokes dragRecipientExited on the Binder endpoint without a service reply.
 //
-// Example: call DragRecipientExited on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) DragRecipientExited(
 	ctx context.Context,
 	window IWindow,
@@ -2324,9 +2324,9 @@ func (p *WindowSessionProxy) DragRecipientExited(
 	return _err
 }
 
-// SetWallpaperPosition calls setWallpaperPosition on the remote Binder endpoint.
+// SetWallpaperPosition invokes setWallpaperPosition on the Binder endpoint without a service reply.
 //
-// Example: call SetWallpaperPosition on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) SetWallpaperPosition(
 	ctx context.Context,
 	windowToken binder.IBinder,
@@ -2408,9 +2408,9 @@ func (p *WindowSessionProxy) SetWallpaperPosition(
 	return _err
 }
 
-// SetWallpaperZoomOut calls setWallpaperZoomOut on the remote Binder endpoint.
+// SetWallpaperZoomOut invokes setWallpaperZoomOut on the Binder endpoint without a service reply.
 //
-// Example: call SetWallpaperZoomOut on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) SetWallpaperZoomOut(
 	ctx context.Context,
 	windowToken binder.IBinder,
@@ -2480,9 +2480,9 @@ func (p *WindowSessionProxy) SetWallpaperZoomOut(
 	return _err
 }
 
-// SetShouldZoomOutWallpaper calls setShouldZoomOutWallpaper on the remote Binder endpoint.
+// SetShouldZoomOutWallpaper invokes setShouldZoomOutWallpaper on the Binder endpoint without a service reply.
 //
-// Example: call SetShouldZoomOutWallpaper on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) SetShouldZoomOutWallpaper(
 	ctx context.Context,
 	windowToken binder.IBinder,
@@ -2552,9 +2552,9 @@ func (p *WindowSessionProxy) SetShouldZoomOutWallpaper(
 	return _err
 }
 
-// WallpaperOffsetsComplete calls wallpaperOffsetsComplete on the remote Binder endpoint.
+// WallpaperOffsetsComplete invokes wallpaperOffsetsComplete on the Binder endpoint without a service reply.
 //
-// Example: call WallpaperOffsetsComplete on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) WallpaperOffsetsComplete(
 	ctx context.Context,
 	window binder.IBinder,
@@ -2620,9 +2620,9 @@ func (p *WindowSessionProxy) WallpaperOffsetsComplete(
 	return _err
 }
 
-// SetWallpaperDisplayOffset calls setWallpaperDisplayOffset on the remote Binder endpoint.
+// SetWallpaperDisplayOffset invokes setWallpaperDisplayOffset on the Binder endpoint without a service reply.
 //
-// Example: call SetWallpaperDisplayOffset on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) SetWallpaperDisplayOffset(
 	ctx context.Context,
 	windowToken binder.IBinder,
@@ -2696,9 +2696,9 @@ func (p *WindowSessionProxy) SetWallpaperDisplayOffset(
 	return _err
 }
 
-// SendWallpaperCommand calls sendWallpaperCommand on the remote Binder endpoint.
+// SendWallpaperCommand invokes sendWallpaperCommand on the Binder endpoint without a service reply.
 //
-// Example: call SendWallpaperCommand on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) SendWallpaperCommand(
 	ctx context.Context,
 	window binder.IBinder,
@@ -2794,9 +2794,9 @@ func (p *WindowSessionProxy) SendWallpaperCommand(
 	return _err
 }
 
-// WallpaperCommandComplete calls wallpaperCommandComplete on the remote Binder endpoint.
+// WallpaperCommandComplete invokes wallpaperCommandComplete on the Binder endpoint without a service reply.
 //
-// Example: call WallpaperCommandComplete on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) WallpaperCommandComplete(
 	ctx context.Context,
 	window binder.IBinder,
@@ -2872,9 +2872,9 @@ func (p *WindowSessionProxy) WallpaperCommandComplete(
 	return _err
 }
 
-// OnRectangleOnScreenRequested calls onRectangleOnScreenRequested on the remote Binder endpoint.
+// OnRectangleOnScreenRequested invokes onRectangleOnScreenRequested on the Binder endpoint without a service reply.
 //
-// Example: call OnRectangleOnScreenRequested on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) OnRectangleOnScreenRequested(
 	ctx context.Context,
 	token binder.IBinder,
@@ -2950,9 +2950,9 @@ func (p *WindowSessionProxy) OnRectangleOnScreenRequested(
 	return _err
 }
 
-// GetWindowId calls getWindowId on the remote Binder endpoint.
+// GetWindowId invokes getWindowId on the Binder endpoint and processes its reply.
 //
-// Example: call GetWindowId on the IWindowSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowSessionProxy) GetWindowId(
 	ctx context.Context,
 	window binder.IBinder,
@@ -3045,9 +3045,9 @@ func (p *WindowSessionProxy) GetWindowId(
 	return _result, nil
 }
 
-// PokeDrawLock calls pokeDrawLock on the remote Binder endpoint.
+// PokeDrawLock invokes pokeDrawLock on the Binder endpoint and processes its reply.
 //
-// Example: call PokeDrawLock on the IWindowSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowSessionProxy) PokeDrawLock(
 	ctx context.Context,
 	window binder.IBinder,
@@ -3132,9 +3132,9 @@ func (p *WindowSessionProxy) PokeDrawLock(
 	return nil
 }
 
-// StartMovingTask calls startMovingTask on the remote Binder endpoint.
+// StartMovingTask invokes startMovingTask on the Binder endpoint and processes its reply.
 //
-// Example: call StartMovingTask on the IWindowSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowSessionProxy) StartMovingTask(
 	ctx context.Context,
 	window IWindow,
@@ -3232,9 +3232,9 @@ func (p *WindowSessionProxy) StartMovingTask(
 	return _result, nil
 }
 
-// FinishMovingTask calls finishMovingTask on the remote Binder endpoint.
+// FinishMovingTask invokes finishMovingTask on the Binder endpoint without a service reply.
 //
-// Example: call FinishMovingTask on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) FinishMovingTask(
 	ctx context.Context,
 	window IWindow,
@@ -3300,9 +3300,9 @@ func (p *WindowSessionProxy) FinishMovingTask(
 	return _err
 }
 
-// UpdatePointerIcon calls updatePointerIcon on the remote Binder endpoint.
+// UpdatePointerIcon invokes updatePointerIcon on the Binder endpoint without a service reply.
 //
-// Example: call UpdatePointerIcon on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) UpdatePointerIcon(
 	ctx context.Context,
 	window IWindow,
@@ -3368,9 +3368,9 @@ func (p *WindowSessionProxy) UpdatePointerIcon(
 	return _err
 }
 
-// UpdateTapExcludeRegion calls updateTapExcludeRegion on the remote Binder endpoint.
+// UpdateTapExcludeRegion invokes updateTapExcludeRegion on the Binder endpoint without a service reply.
 //
-// Example: call UpdateTapExcludeRegion on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) UpdateTapExcludeRegion(
 	ctx context.Context,
 	window IWindow,
@@ -3446,9 +3446,9 @@ func (p *WindowSessionProxy) UpdateTapExcludeRegion(
 	return _err
 }
 
-// UpdateRequestedVisibleTypes calls updateRequestedVisibleTypes on the remote Binder endpoint.
+// UpdateRequestedVisibleTypes invokes updateRequestedVisibleTypes on the Binder endpoint without a service reply.
 //
-// Example: call UpdateRequestedVisibleTypes on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) UpdateRequestedVisibleTypes(
 	ctx context.Context,
 	window IWindow,
@@ -3518,9 +3518,9 @@ func (p *WindowSessionProxy) UpdateRequestedVisibleTypes(
 	return _err
 }
 
-// ReportSystemGestureExclusionChanged calls reportSystemGestureExclusionChanged on the remote Binder endpoint.
+// ReportSystemGestureExclusionChanged invokes reportSystemGestureExclusionChanged on the Binder endpoint without a service reply.
 //
-// Example: call ReportSystemGestureExclusionChanged on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) ReportSystemGestureExclusionChanged(
 	ctx context.Context,
 	window IWindow,
@@ -3610,9 +3610,9 @@ func (p *WindowSessionProxy) ReportSystemGestureExclusionChanged(
 	return _err
 }
 
-// ReportDecorViewGestureInterceptionChanged calls reportDecorViewGestureInterceptionChanged on the remote Binder endpoint.
+// ReportDecorViewGestureInterceptionChanged invokes reportDecorViewGestureInterceptionChanged on the Binder endpoint without a service reply.
 //
-// Example: call ReportDecorViewGestureInterceptionChanged on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) ReportDecorViewGestureInterceptionChanged(
 	ctx context.Context,
 	window IWindow,
@@ -3682,9 +3682,9 @@ func (p *WindowSessionProxy) ReportDecorViewGestureInterceptionChanged(
 	return _err
 }
 
-// ReportKeepClearAreasChanged calls reportKeepClearAreasChanged on the remote Binder endpoint.
+// ReportKeepClearAreasChanged invokes reportKeepClearAreasChanged on the Binder endpoint without a service reply.
 //
-// Example: call ReportKeepClearAreasChanged on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) ReportKeepClearAreasChanged(
 	ctx context.Context,
 	window IWindow,
@@ -3798,9 +3798,9 @@ func (p *WindowSessionProxy) ReportKeepClearAreasChanged(
 	return _err
 }
 
-// GrantInputChannel calls grantInputChannel on the remote Binder endpoint.
+// GrantInputChannel invokes grantInputChannel on the Binder endpoint and processes its reply.
 //
-// Example: call GrantInputChannel on the IWindowSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowSessionProxy) GrantInputChannel(
 	ctx context.Context,
 	displayId int32,
@@ -3986,9 +3986,9 @@ func (p *WindowSessionProxy) GrantInputChannel(
 	return _outOutInputChannel, nil
 }
 
-// UpdateInputChannel calls updateInputChannel on the remote Binder endpoint.
+// UpdateInputChannel invokes updateInputChannel on the Binder endpoint without a service reply.
 //
-// Example: call UpdateInputChannel on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) UpdateInputChannel(
 	ctx context.Context,
 	channelToken binder.IBinder,
@@ -4090,9 +4090,9 @@ func (p *WindowSessionProxy) UpdateInputChannel(
 	return _err
 }
 
-// GrantEmbeddedWindowFocus calls grantEmbeddedWindowFocus on the remote Binder endpoint.
+// GrantEmbeddedWindowFocus invokes grantEmbeddedWindowFocus on the Binder endpoint and processes its reply.
 //
-// Example: call GrantEmbeddedWindowFocus on the IWindowSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowSessionProxy) GrantEmbeddedWindowFocus(
 	ctx context.Context,
 	window IWindow,
@@ -4191,9 +4191,9 @@ func (p *WindowSessionProxy) GrantEmbeddedWindowFocus(
 	return nil
 }
 
-// GenerateDisplayHash calls generateDisplayHash on the remote Binder endpoint.
+// GenerateDisplayHash invokes generateDisplayHash on the Binder endpoint without a service reply.
 //
-// Example: call GenerateDisplayHash on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) GenerateDisplayHash(
 	ctx context.Context,
 	window IWindow,
@@ -4283,9 +4283,9 @@ func (p *WindowSessionProxy) GenerateDisplayHash(
 	return _err
 }
 
-// SetOnBackInvokedCallbackInfo calls setOnBackInvokedCallbackInfo on the remote Binder endpoint.
+// SetOnBackInvokedCallbackInfo invokes setOnBackInvokedCallbackInfo on the Binder endpoint without a service reply.
 //
-// Example: call SetOnBackInvokedCallbackInfo on the IWindowSession service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *WindowSessionProxy) SetOnBackInvokedCallbackInfo(
 	ctx context.Context,
 	window IWindow,
@@ -4361,9 +4361,9 @@ func (p *WindowSessionProxy) SetOnBackInvokedCallbackInfo(
 	return _err
 }
 
-// ClearTouchableRegion calls clearTouchableRegion on the remote Binder endpoint.
+// ClearTouchableRegion invokes clearTouchableRegion on the Binder endpoint and processes its reply.
 //
-// Example: call ClearTouchableRegion on the IWindowSession service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *WindowSessionProxy) ClearTouchableRegion(
 	ctx context.Context,
 	window IWindow,
@@ -4448,9 +4448,9 @@ func (p *WindowSessionProxy) ClearTouchableRegion(
 	return nil
 }
 
-// CancelDraw calls cancelDraw on the remote Binder endpoint.
+// CancelDraw invokes cancelDraw on the Binder endpoint and processes its reply.
 //
-// Example: call CancelDraw on the IWindowSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowSessionProxy) CancelDraw(
 	ctx context.Context,
 	window IWindow,
@@ -4540,9 +4540,9 @@ func (p *WindowSessionProxy) CancelDraw(
 	return _result, nil
 }
 
-// MoveFocusToAdjacentWindow calls moveFocusToAdjacentWindow on the remote Binder endpoint.
+// MoveFocusToAdjacentWindow invokes moveFocusToAdjacentWindow on the Binder endpoint and processes its reply.
 //
-// Example: call MoveFocusToAdjacentWindow on the IWindowSession service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *WindowSessionProxy) MoveFocusToAdjacentWindow(
 	ctx context.Context,
 	fromWindow IWindow,

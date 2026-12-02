@@ -40,9 +40,9 @@ func (p *NetInitiatedListenerProxy) AsBinder() binder.IBinder {
 
 var _ INetInitiatedListener = (*NetInitiatedListenerProxy)(nil)
 
-// SendNiResponse calls sendNiResponse on the remote Binder endpoint.
+// SendNiResponse invokes sendNiResponse on the Binder endpoint and processes its reply.
 //
-// Example: call SendNiResponse on the INetInitiatedListener service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *NetInitiatedListenerProxy) SendNiResponse(
 	ctx context.Context,
 	notifId int32,

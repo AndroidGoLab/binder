@@ -56,9 +56,9 @@ func (p *LauncherUnlockAnimationControllerProxy) AsBinder() binder.IBinder {
 
 var _ ILauncherUnlockAnimationController = (*LauncherUnlockAnimationControllerProxy)(nil)
 
-// PrepareForUnlock calls prepareForUnlock on the remote Binder endpoint.
+// PrepareForUnlock invokes prepareForUnlock on the Binder endpoint and processes its reply.
 //
-// Example: call PrepareForUnlock on the ILauncherUnlockAnimationController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LauncherUnlockAnimationControllerProxy) PrepareForUnlock(
 	ctx context.Context,
 	animateSmartspace bool,
@@ -145,9 +145,9 @@ func (p *LauncherUnlockAnimationControllerProxy) PrepareForUnlock(
 	return nil
 }
 
-// SetUnlockAmount calls setUnlockAmount on the remote Binder endpoint.
+// SetUnlockAmount invokes setUnlockAmount on the Binder endpoint without a service reply.
 //
-// Example: call SetUnlockAmount on the ILauncherUnlockAnimationController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LauncherUnlockAnimationControllerProxy) SetUnlockAmount(
 	ctx context.Context,
 	amount float32,
@@ -213,9 +213,9 @@ func (p *LauncherUnlockAnimationControllerProxy) SetUnlockAmount(
 	return _err
 }
 
-// PlayUnlockAnimation calls playUnlockAnimation on the remote Binder endpoint.
+// PlayUnlockAnimation invokes playUnlockAnimation on the Binder endpoint without a service reply.
 //
-// Example: call PlayUnlockAnimation on the ILauncherUnlockAnimationController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LauncherUnlockAnimationControllerProxy) PlayUnlockAnimation(
 	ctx context.Context,
 	unlocked bool,
@@ -285,9 +285,9 @@ func (p *LauncherUnlockAnimationControllerProxy) PlayUnlockAnimation(
 	return _err
 }
 
-// SetSmartspaceSelectedPage calls setSmartspaceSelectedPage on the remote Binder endpoint.
+// SetSmartspaceSelectedPage invokes setSmartspaceSelectedPage on the Binder endpoint without a service reply.
 //
-// Example: call SetSmartspaceSelectedPage on the ILauncherUnlockAnimationController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceSelectedPage(
 	ctx context.Context,
 	selectedPage int32,
@@ -349,9 +349,9 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceSelectedPage(
 	return _err
 }
 
-// SetSmartspaceVisibility calls setSmartspaceVisibility on the remote Binder endpoint.
+// SetSmartspaceVisibility invokes setSmartspaceVisibility on the Binder endpoint and processes its reply.
 //
-// Example: call SetSmartspaceVisibility on the ILauncherUnlockAnimationController service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceVisibility(
 	ctx context.Context,
 	visibility int32,
@@ -424,9 +424,9 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceVisibility(
 	return nil
 }
 
-// DispatchSmartspaceStateToSysui calls dispatchSmartspaceStateToSysui on the remote Binder endpoint.
+// DispatchSmartspaceStateToSysui invokes dispatchSmartspaceStateToSysui on the Binder endpoint without a service reply.
 //
-// Example: call DispatchSmartspaceStateToSysui on the ILauncherUnlockAnimationController service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *LauncherUnlockAnimationControllerProxy) DispatchSmartspaceStateToSysui(
 	ctx context.Context,
 ) (_err error) {

@@ -89,9 +89,9 @@ func (p *BluetoothHidHostProxy) AsBinder() binder.IBinder {
 
 var _ IBluetoothHidHost = (*BluetoothHidHostProxy)(nil)
 
-// Connect calls connect on the remote Binder endpoint.
+// Connect invokes connect on the Binder endpoint and processes its reply.
 //
-// Example: call Connect on the IBluetoothHidHost service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHidHostProxy) Connect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -193,9 +193,9 @@ func (p *BluetoothHidHostProxy) Connect(
 	return _result, nil
 }
 
-// Disconnect calls disconnect on the remote Binder endpoint.
+// Disconnect invokes disconnect on the Binder endpoint and processes its reply.
 //
-// Example: call Disconnect on the IBluetoothHidHost service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHidHostProxy) Disconnect(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -297,9 +297,9 @@ func (p *BluetoothHidHostProxy) Disconnect(
 	return _result, nil
 }
 
-// GetConnectedDevices calls getConnectedDevices on the remote Binder endpoint.
+// GetConnectedDevices invokes getConnectedDevices on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectedDevices on the IBluetoothHidHost service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHidHostProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
@@ -409,9 +409,9 @@ func (p *BluetoothHidHostProxy) GetConnectedDevices(
 	return _result, nil
 }
 
-// GetDevicesMatchingConnectionStates calls getDevicesMatchingConnectionStates on the remote Binder endpoint.
+// GetDevicesMatchingConnectionStates invokes getDevicesMatchingConnectionStates on the Binder endpoint and processes its reply.
 //
-// Example: call GetDevicesMatchingConnectionStates on the IBluetoothHidHost service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHidHostProxy) GetDevicesMatchingConnectionStates(
 	ctx context.Context,
 	states []int32,
@@ -539,9 +539,9 @@ func (p *BluetoothHidHostProxy) GetDevicesMatchingConnectionStates(
 	return _result, nil
 }
 
-// GetConnectionState calls getConnectionState on the remote Binder endpoint.
+// GetConnectionState invokes getConnectionState on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectionState on the IBluetoothHidHost service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHidHostProxy) GetConnectionState(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -643,9 +643,9 @@ func (p *BluetoothHidHostProxy) GetConnectionState(
 	return _result, nil
 }
 
-// SetConnectionPolicy calls setConnectionPolicy on the remote Binder endpoint.
+// SetConnectionPolicy invokes setConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call SetConnectionPolicy on the IBluetoothHidHost service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHidHostProxy) SetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -751,9 +751,9 @@ func (p *BluetoothHidHostProxy) SetConnectionPolicy(
 	return _result, nil
 }
 
-// GetConnectionPolicy calls getConnectionPolicy on the remote Binder endpoint.
+// GetConnectionPolicy invokes getConnectionPolicy on the Binder endpoint and processes its reply.
 //
-// Example: call GetConnectionPolicy on the IBluetoothHidHost service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHidHostProxy) GetConnectionPolicy(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -855,9 +855,9 @@ func (p *BluetoothHidHostProxy) GetConnectionPolicy(
 	return _result, nil
 }
 
-// SetPreferredTransport calls setPreferredTransport on the remote Binder endpoint.
+// SetPreferredTransport invokes setPreferredTransport on the Binder endpoint and processes its reply.
 //
-// Example: call SetPreferredTransport on the IBluetoothHidHost service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHidHostProxy) SetPreferredTransport(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -963,9 +963,9 @@ func (p *BluetoothHidHostProxy) SetPreferredTransport(
 	return _result, nil
 }
 
-// GetPreferredTransport calls getPreferredTransport on the remote Binder endpoint.
+// GetPreferredTransport invokes getPreferredTransport on the Binder endpoint and processes its reply.
 //
-// Example: call GetPreferredTransport on the IBluetoothHidHost service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHidHostProxy) GetPreferredTransport(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1067,9 +1067,9 @@ func (p *BluetoothHidHostProxy) GetPreferredTransport(
 	return _result, nil
 }
 
-// GetProtocolMode calls getProtocolMode on the remote Binder endpoint.
+// GetProtocolMode invokes getProtocolMode on the Binder endpoint and processes its reply.
 //
-// Example: call GetProtocolMode on the IBluetoothHidHost service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHidHostProxy) GetProtocolMode(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1171,9 +1171,9 @@ func (p *BluetoothHidHostProxy) GetProtocolMode(
 	return _result, nil
 }
 
-// VirtualUnplug calls virtualUnplug on the remote Binder endpoint.
+// VirtualUnplug invokes virtualUnplug on the Binder endpoint and processes its reply.
 //
-// Example: call VirtualUnplug on the IBluetoothHidHost service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHidHostProxy) VirtualUnplug(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1275,9 +1275,9 @@ func (p *BluetoothHidHostProxy) VirtualUnplug(
 	return _result, nil
 }
 
-// SetProtocolMode calls setProtocolMode on the remote Binder endpoint.
+// SetProtocolMode invokes setProtocolMode on the Binder endpoint and processes its reply.
 //
-// Example: call SetProtocolMode on the IBluetoothHidHost service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHidHostProxy) SetProtocolMode(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1383,9 +1383,9 @@ func (p *BluetoothHidHostProxy) SetProtocolMode(
 	return _result, nil
 }
 
-// GetReport calls getReport on the remote Binder endpoint.
+// GetReport invokes getReport on the Binder endpoint and processes its reply.
 //
-// Example: call GetReport on the IBluetoothHidHost service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHidHostProxy) GetReport(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1499,9 +1499,9 @@ func (p *BluetoothHidHostProxy) GetReport(
 	return _result, nil
 }
 
-// SetReport calls setReport on the remote Binder endpoint.
+// SetReport invokes setReport on the Binder endpoint and processes its reply.
 //
-// Example: call SetReport on the IBluetoothHidHost service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHidHostProxy) SetReport(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1611,9 +1611,9 @@ func (p *BluetoothHidHostProxy) SetReport(
 	return _result, nil
 }
 
-// SendData calls sendData on the remote Binder endpoint.
+// SendData invokes sendData on the Binder endpoint and processes its reply.
 //
-// Example: call SendData on the IBluetoothHidHost service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHidHostProxy) SendData(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1719,9 +1719,9 @@ func (p *BluetoothHidHostProxy) SendData(
 	return _result, nil
 }
 
-// GetIdleTime calls getIdleTime on the remote Binder endpoint.
+// GetIdleTime invokes getIdleTime on the Binder endpoint and processes its reply.
 //
-// Example: call GetIdleTime on the IBluetoothHidHost service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHidHostProxy) GetIdleTime(
 	ctx context.Context,
 	device BluetoothDevice,
@@ -1823,9 +1823,9 @@ func (p *BluetoothHidHostProxy) GetIdleTime(
 	return _result, nil
 }
 
-// SetIdleTime calls setIdleTime on the remote Binder endpoint.
+// SetIdleTime invokes setIdleTime on the Binder endpoint and processes its reply.
 //
-// Example: call SetIdleTime on the IBluetoothHidHost service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *BluetoothHidHostProxy) SetIdleTime(
 	ctx context.Context,
 	device BluetoothDevice,

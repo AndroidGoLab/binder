@@ -73,9 +73,9 @@ func (p *CasProxy) AsBinder() binder.IBinder {
 
 var _ ICas = (*CasProxy)(nil)
 
-// CloseSession calls closeSession on the remote Binder endpoint.
+// CloseSession invokes closeSession on the Binder endpoint and processes its reply.
 //
-// Example: call CloseSession on the ICas service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CasProxy) CloseSession(
 	ctx context.Context,
 	sessionId []byte,
@@ -156,9 +156,9 @@ func (p *CasProxy) CloseSession(
 	return nil
 }
 
-// OpenSessionDefault calls openSessionDefault on the remote Binder endpoint.
+// OpenSessionDefault invokes openSessionDefault on the Binder endpoint and processes its reply.
 //
-// Example: call OpenSessionDefault on the ICas service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CasProxy) OpenSessionDefault(
 	ctx context.Context,
 ) (_result []byte, _err error) {
@@ -232,9 +232,9 @@ func (p *CasProxy) OpenSessionDefault(
 	return _result, nil
 }
 
-// OpenSession calls openSession on the remote Binder endpoint.
+// OpenSession invokes openSession on the Binder endpoint and processes its reply.
 //
-// Example: call OpenSession on the ICas service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *CasProxy) OpenSession(
 	ctx context.Context,
 	intent SessionIntent,
@@ -316,9 +316,9 @@ func (p *CasProxy) OpenSession(
 	return _result, nil
 }
 
-// ProcessEcm calls processEcm on the remote Binder endpoint.
+// ProcessEcm invokes processEcm on the Binder endpoint and processes its reply.
 //
-// Example: call ProcessEcm on the ICas service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CasProxy) ProcessEcm(
 	ctx context.Context,
 	sessionId []byte,
@@ -411,9 +411,9 @@ func (p *CasProxy) ProcessEcm(
 	return nil
 }
 
-// ProcessEmm calls processEmm on the remote Binder endpoint.
+// ProcessEmm invokes processEmm on the Binder endpoint and processes its reply.
 //
-// Example: call ProcessEmm on the ICas service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CasProxy) ProcessEmm(
 	ctx context.Context,
 	emm []byte,
@@ -494,9 +494,9 @@ func (p *CasProxy) ProcessEmm(
 	return nil
 }
 
-// Provision calls provision on the remote Binder endpoint.
+// Provision invokes provision on the Binder endpoint and processes its reply.
 //
-// Example: call Provision on the ICas service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CasProxy) Provision(
 	ctx context.Context,
 	provisionString string,
@@ -569,9 +569,9 @@ func (p *CasProxy) Provision(
 	return nil
 }
 
-// RefreshEntitlements calls refreshEntitlements on the remote Binder endpoint.
+// RefreshEntitlements invokes refreshEntitlements on the Binder endpoint and processes its reply.
 //
-// Example: call RefreshEntitlements on the ICas service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CasProxy) RefreshEntitlements(
 	ctx context.Context,
 	refreshType int32,
@@ -656,9 +656,9 @@ func (p *CasProxy) RefreshEntitlements(
 	return nil
 }
 
-// Release calls release on the remote Binder endpoint.
+// Release invokes release on the Binder endpoint and processes its reply.
 //
-// Example: call Release on the ICas service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CasProxy) Release(
 	ctx context.Context,
 ) (_err error) {
@@ -727,9 +727,9 @@ func (p *CasProxy) Release(
 	return nil
 }
 
-// SendEvent calls sendEvent on the remote Binder endpoint.
+// SendEvent invokes sendEvent on the Binder endpoint and processes its reply.
 //
-// Example: call SendEvent on the ICas service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CasProxy) SendEvent(
 	ctx context.Context,
 	event int32,
@@ -818,9 +818,9 @@ func (p *CasProxy) SendEvent(
 	return nil
 }
 
-// SendSessionEvent calls sendSessionEvent on the remote Binder endpoint.
+// SendSessionEvent invokes sendSessionEvent on the Binder endpoint and processes its reply.
 //
-// Example: call SendSessionEvent on the ICas service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CasProxy) SendSessionEvent(
 	ctx context.Context,
 	sessionId []byte,
@@ -921,9 +921,9 @@ func (p *CasProxy) SendSessionEvent(
 	return nil
 }
 
-// SetPrivateData calls setPrivateData on the remote Binder endpoint.
+// SetPrivateData invokes setPrivateData on the Binder endpoint and processes its reply.
 //
-// Example: call SetPrivateData on the ICas service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CasProxy) SetPrivateData(
 	ctx context.Context,
 	pvtData []byte,
@@ -1004,9 +1004,9 @@ func (p *CasProxy) SetPrivateData(
 	return nil
 }
 
-// SetSessionPrivateData calls setSessionPrivateData on the remote Binder endpoint.
+// SetSessionPrivateData invokes setSessionPrivateData on the Binder endpoint and processes its reply.
 //
-// Example: call SetSessionPrivateData on the ICas service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *CasProxy) SetSessionPrivateData(
 	ctx context.Context,
 	sessionId []byte,

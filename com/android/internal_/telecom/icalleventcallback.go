@@ -78,9 +78,9 @@ func (p *CallEventCallbackProxy) AsBinder() binder.IBinder {
 
 var _ ICallEventCallback = (*CallEventCallbackProxy)(nil)
 
-// OnAddCallControl calls onAddCallControl on the remote Binder endpoint.
+// OnAddCallControl invokes onAddCallControl on the Binder endpoint without a service reply.
 //
-// Example: call OnAddCallControl on the ICallEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallEventCallbackProxy) OnAddCallControl(
 	ctx context.Context,
 	callId string,
@@ -164,9 +164,9 @@ func (p *CallEventCallbackProxy) OnAddCallControl(
 	return _err
 }
 
-// OnSetActive calls onSetActive on the remote Binder endpoint.
+// OnSetActive invokes onSetActive on the Binder endpoint without a service reply.
 //
-// Example: call OnSetActive on the ICallEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallEventCallbackProxy) OnSetActive(
 	ctx context.Context,
 	callId string,
@@ -238,9 +238,9 @@ func (p *CallEventCallbackProxy) OnSetActive(
 	return _err
 }
 
-// OnSetInactive calls onSetInactive on the remote Binder endpoint.
+// OnSetInactive invokes onSetInactive on the Binder endpoint without a service reply.
 //
-// Example: call OnSetInactive on the ICallEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallEventCallbackProxy) OnSetInactive(
 	ctx context.Context,
 	callId string,
@@ -312,9 +312,9 @@ func (p *CallEventCallbackProxy) OnSetInactive(
 	return _err
 }
 
-// OnAnswer calls onAnswer on the remote Binder endpoint.
+// OnAnswer invokes onAnswer on the Binder endpoint without a service reply.
 //
-// Example: call OnAnswer on the ICallEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallEventCallbackProxy) OnAnswer(
 	ctx context.Context,
 	callId string,
@@ -390,9 +390,9 @@ func (p *CallEventCallbackProxy) OnAnswer(
 	return _err
 }
 
-// OnDisconnect calls onDisconnect on the remote Binder endpoint.
+// OnDisconnect invokes onDisconnect on the Binder endpoint without a service reply.
 //
-// Example: call OnDisconnect on the ICallEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallEventCallbackProxy) OnDisconnect(
 	ctx context.Context,
 	callId string,
@@ -474,9 +474,9 @@ func (p *CallEventCallbackProxy) OnDisconnect(
 	return _err
 }
 
-// OnCallStreamingStarted calls onCallStreamingStarted on the remote Binder endpoint.
+// OnCallStreamingStarted invokes onCallStreamingStarted on the Binder endpoint without a service reply.
 //
-// Example: call OnCallStreamingStarted on the ICallEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallEventCallbackProxy) OnCallStreamingStarted(
 	ctx context.Context,
 	callId string,
@@ -548,9 +548,9 @@ func (p *CallEventCallbackProxy) OnCallStreamingStarted(
 	return _err
 }
 
-// OnCallStreamingFailed calls onCallStreamingFailed on the remote Binder endpoint.
+// OnCallStreamingFailed invokes onCallStreamingFailed on the Binder endpoint without a service reply.
 //
-// Example: call OnCallStreamingFailed on the ICallEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallEventCallbackProxy) OnCallStreamingFailed(
 	ctx context.Context,
 	callId string,
@@ -616,9 +616,9 @@ func (p *CallEventCallbackProxy) OnCallStreamingFailed(
 	return _err
 }
 
-// OnCallEndpointChanged calls onCallEndpointChanged on the remote Binder endpoint.
+// OnCallEndpointChanged invokes onCallEndpointChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnCallEndpointChanged on the ICallEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallEventCallbackProxy) OnCallEndpointChanged(
 	ctx context.Context,
 	callId string,
@@ -690,9 +690,9 @@ func (p *CallEventCallbackProxy) OnCallEndpointChanged(
 	return _err
 }
 
-// OnAvailableCallEndpointsChanged calls onAvailableCallEndpointsChanged on the remote Binder endpoint.
+// OnAvailableCallEndpointsChanged invokes onAvailableCallEndpointsChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnAvailableCallEndpointsChanged on the ICallEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallEventCallbackProxy) OnAvailableCallEndpointsChanged(
 	ctx context.Context,
 	callId string,
@@ -778,9 +778,9 @@ func (p *CallEventCallbackProxy) OnAvailableCallEndpointsChanged(
 	return _err
 }
 
-// OnMuteStateChanged calls onMuteStateChanged on the remote Binder endpoint.
+// OnMuteStateChanged invokes onMuteStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnMuteStateChanged on the ICallEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallEventCallbackProxy) OnMuteStateChanged(
 	ctx context.Context,
 	callId string,
@@ -846,9 +846,9 @@ func (p *CallEventCallbackProxy) OnMuteStateChanged(
 	return _err
 }
 
-// OnVideoStateChanged calls onVideoStateChanged on the remote Binder endpoint.
+// OnVideoStateChanged invokes onVideoStateChanged on the Binder endpoint without a service reply.
 //
-// Example: call OnVideoStateChanged on the ICallEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallEventCallbackProxy) OnVideoStateChanged(
 	ctx context.Context,
 	callId string,
@@ -914,9 +914,9 @@ func (p *CallEventCallbackProxy) OnVideoStateChanged(
 	return _err
 }
 
-// OnEvent calls onEvent on the remote Binder endpoint.
+// OnEvent invokes onEvent on the Binder endpoint without a service reply.
 //
-// Example: call OnEvent on the ICallEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallEventCallbackProxy) OnEvent(
 	ctx context.Context,
 	callId string,
@@ -992,9 +992,9 @@ func (p *CallEventCallbackProxy) OnEvent(
 	return _err
 }
 
-// RemoveCallFromTransactionalServiceWrapper calls removeCallFromTransactionalServiceWrapper on the remote Binder endpoint.
+// RemoveCallFromTransactionalServiceWrapper invokes removeCallFromTransactionalServiceWrapper on the Binder endpoint without a service reply.
 //
-// Example: call RemoveCallFromTransactionalServiceWrapper on the ICallEventCallback service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *CallEventCallbackProxy) RemoveCallFromTransactionalServiceWrapper(
 	ctx context.Context,
 	callId string,

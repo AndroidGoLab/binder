@@ -51,9 +51,9 @@ func (p *SendMgmtFrameEventProxy) AsBinder() binder.IBinder {
 
 var _ ISendMgmtFrameEvent = (*SendMgmtFrameEventProxy)(nil)
 
-// OnAck calls OnAck on the remote Binder endpoint.
+// OnAck invokes OnAck on the Binder endpoint without a service reply.
 //
-// Example: call OnAck on the ISendMgmtFrameEvent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SendMgmtFrameEventProxy) OnAck(
 	ctx context.Context,
 	elapsedTimeMs int32,
@@ -115,9 +115,9 @@ func (p *SendMgmtFrameEventProxy) OnAck(
 	return _err
 }
 
-// OnFailure calls OnFailure on the remote Binder endpoint.
+// OnFailure invokes OnFailure on the Binder endpoint without a service reply.
 //
-// Example: call OnFailure on the ISendMgmtFrameEvent service using the caller's context.
+// Example: submit the request and handle any submission error without expecting a reply.
 func (p *SendMgmtFrameEventProxy) OnFailure(
 	ctx context.Context,
 	reason int32,

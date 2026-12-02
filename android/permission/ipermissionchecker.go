@@ -53,9 +53,9 @@ func (p *PermissionCheckerProxy) AsBinder() binder.IBinder {
 
 var _ IPermissionChecker = (*PermissionCheckerProxy)(nil)
 
-// CheckPermission calls checkPermission on the remote Binder endpoint.
+// CheckPermission invokes checkPermission on the Binder endpoint and processes its reply.
 //
-// Example: call CheckPermission on the IPermissionChecker service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionCheckerProxy) CheckPermission(
 	ctx context.Context,
 	permission string,
@@ -171,9 +171,9 @@ func (p *PermissionCheckerProxy) CheckPermission(
 	return _result, nil
 }
 
-// FinishDataDelivery calls finishDataDelivery on the remote Binder endpoint.
+// FinishDataDelivery invokes finishDataDelivery on the Binder endpoint and processes its reply.
 //
-// Example: call FinishDataDelivery on the IPermissionChecker service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *PermissionCheckerProxy) FinishDataDelivery(
 	ctx context.Context,
 	op int32,
@@ -268,9 +268,9 @@ func (p *PermissionCheckerProxy) FinishDataDelivery(
 	return nil
 }
 
-// CheckOp calls checkOp on the remote Binder endpoint.
+// CheckOp invokes checkOp on the Binder endpoint and processes its reply.
 //
-// Example: call CheckOp on the IPermissionChecker service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *PermissionCheckerProxy) CheckOp(
 	ctx context.Context,
 	op int32,

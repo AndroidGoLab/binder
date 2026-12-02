@@ -58,9 +58,9 @@ func (p *SearchManagerProxy) AsBinder() binder.IBinder {
 
 var _ ISearchManager = (*SearchManagerProxy)(nil)
 
-// GetSearchableInfo calls getSearchableInfo on the remote Binder endpoint.
+// GetSearchableInfo invokes getSearchableInfo on the Binder endpoint and processes its reply.
 //
-// Example: call GetSearchableInfo on the ISearchManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SearchManagerProxy) GetSearchableInfo(
 	ctx context.Context,
 	launchActivity content.ComponentName,
@@ -149,9 +149,9 @@ func (p *SearchManagerProxy) GetSearchableInfo(
 	return _result, nil
 }
 
-// GetSearchablesInGlobalSearch calls getSearchablesInGlobalSearch on the remote Binder endpoint.
+// GetSearchablesInGlobalSearch invokes getSearchablesInGlobalSearch on the Binder endpoint and processes its reply.
 //
-// Example: call GetSearchablesInGlobalSearch on the ISearchManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SearchManagerProxy) GetSearchablesInGlobalSearch(
 	ctx context.Context,
 ) (_result []SearchableInfo, _err error) {
@@ -243,9 +243,9 @@ func (p *SearchManagerProxy) GetSearchablesInGlobalSearch(
 	return _result, nil
 }
 
-// GetGlobalSearchActivities calls getGlobalSearchActivities on the remote Binder endpoint.
+// GetGlobalSearchActivities invokes getGlobalSearchActivities on the Binder endpoint and processes its reply.
 //
-// Example: call GetGlobalSearchActivities on the ISearchManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SearchManagerProxy) GetGlobalSearchActivities(
 	ctx context.Context,
 ) (_result []types.ResolveInfo, _err error) {
@@ -345,9 +345,9 @@ func (p *SearchManagerProxy) GetGlobalSearchActivities(
 	return _result, nil
 }
 
-// GetGlobalSearchActivity calls getGlobalSearchActivity on the remote Binder endpoint.
+// GetGlobalSearchActivity invokes getGlobalSearchActivity on the Binder endpoint and processes its reply.
 //
-// Example: call GetGlobalSearchActivity on the ISearchManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SearchManagerProxy) GetGlobalSearchActivity(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -426,9 +426,9 @@ func (p *SearchManagerProxy) GetGlobalSearchActivity(
 	return _result, nil
 }
 
-// GetWebSearchActivity calls getWebSearchActivity on the remote Binder endpoint.
+// GetWebSearchActivity invokes getWebSearchActivity on the Binder endpoint and processes its reply.
 //
-// Example: call GetWebSearchActivity on the ISearchManager service using the caller's context.
+// Example: check the call error before using a returned value.
 func (p *SearchManagerProxy) GetWebSearchActivity(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
@@ -507,9 +507,9 @@ func (p *SearchManagerProxy) GetWebSearchActivity(
 	return _result, nil
 }
 
-// LaunchAssist calls launchAssist on the remote Binder endpoint.
+// LaunchAssist invokes launchAssist on the Binder endpoint and processes its reply.
 //
-// Example: call LaunchAssist on the ISearchManager service using the caller's context.
+// Example: check the reply status before starting work that depends on the call succeeding.
 func (p *SearchManagerProxy) LaunchAssist(
 	ctx context.Context,
 	args os.Bundle,
