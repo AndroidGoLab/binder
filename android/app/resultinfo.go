@@ -73,6 +73,8 @@ func (s *ResultInfo) UnmarshalParcel(
 			if _err = s.Data.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.Data = nil
 		}
 	}
 	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {

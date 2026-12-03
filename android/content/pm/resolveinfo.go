@@ -92,6 +92,8 @@ func (s *ResolveInfo) UnmarshalParcel(
 			if _err = s.ActivityInfo.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.ActivityInfo = nil
 		}
 	}
 	{
@@ -104,6 +106,8 @@ func (s *ResolveInfo) UnmarshalParcel(
 			if _err = s.Filter.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.Filter = nil
 		}
 	}
 	s.Priority, _err = p.ReadInt32()

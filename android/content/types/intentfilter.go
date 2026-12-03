@@ -175,6 +175,8 @@ func (s *IntentFilter) UnmarshalParcel(
 			if _err = s.Extras.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.Extras = nil
 		}
 	}
 	{

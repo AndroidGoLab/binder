@@ -1385,15 +1385,15 @@ func (s *EthernetManagerStub) OnTransaction(
 		}
 		var _result *IpConfiguration
 		_result, _err = s.Impl.GetConfiguration(ctx, _arg_iface)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.IpConfiguration _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.IpConfiguration _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIEthernetManagerSetConfiguration:

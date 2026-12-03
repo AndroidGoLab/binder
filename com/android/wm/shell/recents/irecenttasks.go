@@ -604,15 +604,15 @@ func (s *RecentTasksStub) OnTransaction(
 		}
 		var _result []util.GroupedRecentTaskInfo
 		_result, _err = s.Impl.GetRecentTasks(ctx, _arg_maxNum, _arg_flags)
+		if _err == nil && len(_result) != 0 {
+			return nil, fmt.Errorf("com.android.wm.shell.util.GroupedRecentTaskInfo _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if len(_result) != 0 {
-			return nil, fmt.Errorf("com.android.wm.shell.util.GroupedRecentTaskInfo _result: %w", parcel.ErrIncompleteCodec)
-		}
 		if _result == nil {
 			_reply.WriteInt32(-1)
 		} else {

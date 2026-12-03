@@ -132,6 +132,8 @@ func (s *JobInfo) UnmarshalParcel(
 			if _err = s.ClipData.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.ClipData = nil
 		}
 	}
 	{

@@ -69,6 +69,8 @@ func (s *ScanResult) UnmarshalParcel(
 			if _err = s.Device.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.Device = nil
 		}
 	}
 	_fdScope.Commit()

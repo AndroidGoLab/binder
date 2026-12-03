@@ -1219,15 +1219,15 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		var _result []app.HotspotNetwork
 		var _err error
 		_result, _err = s.Impl.GetHotspotNetworks(ctx)
+		if _err == nil && len(_result) != 0 {
+			return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetwork _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if len(_result) != 0 {
-			return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetwork _result: %w", parcel.ErrIncompleteCodec)
-		}
 		if _result == nil {
 			_reply.WriteInt32(-1)
 		} else {
@@ -1238,15 +1238,15 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		var _result []app.KnownNetwork
 		var _err error
 		_result, _err = s.Impl.GetKnownNetworks(ctx)
+		if _err == nil && len(_result) != 0 {
+			return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetwork _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if len(_result) != 0 {
-			return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetwork _result: %w", parcel.ErrIncompleteCodec)
-		}
 		if _result == nil {
 			_reply.WriteInt32(-1)
 		} else {
@@ -1257,45 +1257,45 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		var _result *app.SharedConnectivitySettingsState
 		var _err error
 		_result, _err = s.Impl.GetSettingsState(ctx)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.SharedConnectivitySettingsState _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.SharedConnectivitySettingsState _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionISharedConnectivityServiceGetHotspotNetworkConnectionStatus:
 		var _result *app.HotspotNetworkConnectionStatus
 		var _err error
 		_result, _err = s.Impl.GetHotspotNetworkConnectionStatus(ctx)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetworkConnectionStatus _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetworkConnectionStatus _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionISharedConnectivityServiceGetKnownNetworkConnectionStatus:
 		var _result *app.KnownNetworkConnectionStatus
 		var _err error
 		_result, _err = s.Impl.GetKnownNetworkConnectionStatus(ctx)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetworkConnectionStatus _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetworkConnectionStatus _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	default:

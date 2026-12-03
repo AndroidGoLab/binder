@@ -81,6 +81,8 @@ func (s *VolumeInfo) UnmarshalParcel(
 			if _err = s.Disk.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.Disk = nil
 		}
 	}
 	s.PartGuid, _err = p.ReadString()

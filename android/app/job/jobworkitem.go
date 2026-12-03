@@ -63,6 +63,8 @@ func (s *JobWorkItem) UnmarshalParcel(
 			if _err = s.Intent.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.Intent = nil
 		}
 	}
 	{

@@ -114,6 +114,8 @@ func (s *JobParameters) UnmarshalParcel(
 			if _err = s.ClipData.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.ClipData = nil
 		}
 	}
 	{
@@ -174,6 +176,8 @@ func (s *JobParameters) UnmarshalParcel(
 			if _err = s.Network.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.Network = nil
 		}
 	}
 	s.StopReason, _err = p.ReadInt32()

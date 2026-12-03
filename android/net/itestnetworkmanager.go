@@ -536,15 +536,15 @@ func (s *TestNetworkManagerStub) OnTransaction(
 		var _result *TestNetworkInterface
 		_decodeScope.Commit()
 		_result, _err = s.Impl.CreateInterface(ctx, _arg_isTun, _arg_hasCarrier, _arg_bringUp, _arg_disableIpv6ProvisioningDelay, _arg_addrs, _arg_iface)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.TestNetworkInterface _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.TestNetworkInterface _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionITestNetworkManagerSetCarrierEnabled:

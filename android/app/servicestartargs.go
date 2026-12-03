@@ -70,6 +70,8 @@ func (s *ServiceStartArgs) UnmarshalParcel(
 			if _err = s.Args.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.Args = nil
 		}
 	}
 	_fdScope.Commit()

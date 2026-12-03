@@ -70,6 +70,8 @@ func (s *ClipData) UnmarshalParcel(
 			if _err = s.Icon.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.Icon = nil
 		}
 	}
 	{

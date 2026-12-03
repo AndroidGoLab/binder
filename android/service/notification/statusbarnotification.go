@@ -144,6 +144,8 @@ func (s *StatusBarNotification) UnmarshalParcel(
 			if _err = s.InstanceId.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.InstanceId = nil
 		}
 	}
 	_fdScope.Commit()

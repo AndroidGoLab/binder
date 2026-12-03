@@ -9012,15 +9012,15 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		var _result *NetworkInfo
 		var _err error
 		_result, _err = s.Impl.GetActiveNetworkInfo(ctx)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetActiveNetworkInfoForUid:
@@ -9034,15 +9034,15 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		var _result *NetworkInfo
 		_result, _err = s.Impl.GetActiveNetworkInfoForUid(ctx, _arg_uid, _arg_ignoreBlocked)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetNetworkInfo:
@@ -9052,15 +9052,15 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		var _result *NetworkInfo
 		_result, _err = s.Impl.GetNetworkInfo(ctx, _arg_networkType)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetNetworkInfoForUid:
@@ -9089,30 +9089,30 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		var _result *NetworkInfo
 		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNetworkInfoForUid(ctx, _arg_network, _arg_uid, _arg_ignoreBlocked)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetAllNetworkInfo:
 		var _result []NetworkInfo
 		var _err error
 		_result, _err = s.Impl.GetAllNetworkInfo(ctx)
+		if _err == nil && len(_result) != 0 {
+			return nil, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if len(_result) != 0 {
-			return nil, fmt.Errorf("android.net.NetworkInfo _result: %w", parcel.ErrIncompleteCodec)
-		}
 		if _result == nil {
 			_reply.WriteInt32(-1)
 		} else {
@@ -9173,15 +9173,15 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		var _result []NetworkCapabilities
 		_result, _err = s.Impl.GetDefaultNetworkCapabilitiesForUser(ctx, _arg_callingPackageName, _arg_callingAttributionTag)
+		if _err == nil && len(_result) != 0 {
+			return nil, fmt.Errorf("android.net.NetworkCapabilities _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if len(_result) != 0 {
-			return nil, fmt.Errorf("android.net.NetworkCapabilities _result: %w", parcel.ErrIncompleteCodec)
-		}
 		if _result == nil {
 			_reply.WriteInt32(-1)
 		} else {
@@ -9207,15 +9207,15 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		var _result *LinkProperties
 		var _err error
 		_result, _err = s.Impl.GetActiveLinkProperties(ctx)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.LinkProperties _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.LinkProperties _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetLinkPropertiesForType:
@@ -9225,15 +9225,15 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		}
 		var _result *LinkProperties
 		_result, _err = s.Impl.GetLinkPropertiesForType(ctx, _arg_networkType)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.LinkProperties _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.LinkProperties _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetLinkProperties:
@@ -9255,15 +9255,15 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		var _err error
 		_decodeScope.Commit()
 		_result, _err = s.Impl.GetLinkProperties(ctx, _arg_network)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.LinkProperties _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.LinkProperties _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetRedactedLinkPropertiesForPackage:
@@ -9294,15 +9294,15 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		var _result *LinkProperties
 		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRedactedLinkPropertiesForPackage(ctx, _arg_lp, _arg_uid, _arg_packageName, _arg_callingAttributionTag)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.LinkProperties _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.LinkProperties _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetNetworkCapabilities:
@@ -9331,15 +9331,15 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		var _result *NetworkCapabilities
 		_decodeScope.Commit()
 		_result, _err = s.Impl.GetNetworkCapabilities(ctx, _arg_network, _arg_callingPackageName, _arg_callingAttributionTag)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.NetworkCapabilities _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.NetworkCapabilities _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetRedactedNetworkCapabilitiesForPackage:
@@ -9370,30 +9370,30 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		var _result *NetworkCapabilities
 		_decodeScope.Commit()
 		_result, _err = s.Impl.GetRedactedNetworkCapabilitiesForPackage(ctx, _arg_nc, _arg_uid, _arg_callingPackageName, _arg_callingAttributionTag)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.NetworkCapabilities _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.NetworkCapabilities _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetAllNetworkState:
 		var _result []NetworkState
 		var _err error
 		_result, _err = s.Impl.GetAllNetworkState(ctx)
+		if _err == nil && len(_result) != 0 {
+			return nil, fmt.Errorf("android.net.NetworkState _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if len(_result) != 0 {
-			return nil, fmt.Errorf("android.net.NetworkState _result: %w", parcel.ErrIncompleteCodec)
-		}
 		if _result == nil {
 			_reply.WriteInt32(-1)
 		} else {
@@ -9404,15 +9404,15 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		var _result []NetworkStateSnapshot
 		var _err error
 		_result, _err = s.Impl.GetAllNetworkStateSnapshots(ctx)
+		if _err == nil && len(_result) != 0 {
+			return nil, fmt.Errorf("android.net.NetworkStateSnapshot _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if len(_result) != 0 {
-			return nil, fmt.Errorf("android.net.NetworkStateSnapshot _result: %w", parcel.ErrIncompleteCodec)
-		}
 		if _result == nil {
 			_reply.WriteInt32(-1)
 		} else {
@@ -9621,6 +9621,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		var _result *ProxyInfo
 		var _err error
 		_result, _err = s.Impl.GetGlobalProxy(ctx)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.ProxyInfo _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -9638,9 +9641,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.ProxyInfo _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		_replyOwned = false
 		return _reply, nil
@@ -9698,6 +9698,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		var _err error
 		_decodeScope.Commit()
 		_result, _err = s.Impl.GetProxyForNetwork(ctx, _arg_nework)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.ProxyInfo _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -9715,9 +9718,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.ProxyInfo _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		_replyOwned = false
 		return _reply, nil
@@ -10108,6 +10108,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		var _result *NetworkRequest
 		_decodeScope.Commit()
 		_result, _err = s.Impl.RequestNetwork(ctx, _arg_uid, _arg_networkCapabilities, _arg_reqType, _arg_messenger, _arg_timeoutSec, _arg_binder_, _arg_legacy, _arg_callbackFlags, _arg_callingPackageName, _arg_callingAttributionTag)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.NetworkRequest _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -10125,9 +10128,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.NetworkRequest _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		_replyOwned = false
 		return _reply, nil
@@ -10167,6 +10167,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		var _result *NetworkRequest
 		_decodeScope.Commit()
 		_result, _err = s.Impl.PendingRequestForNetwork(ctx, _arg_networkCapabilities, _arg_operation, _arg_callingPackageName, _arg_callingAttributionTag)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.NetworkRequest _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -10184,9 +10187,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.NetworkRequest _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		_replyOwned = false
 		return _reply, nil
@@ -10275,6 +10275,9 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		var _result *NetworkRequest
 		_decodeScope.Commit()
 		_result, _err = s.Impl.ListenForNetwork(ctx, _arg_networkCapabilities, _arg_messenger, _arg_binder_, _arg_callbackFlags, _arg_callingPackageName, _arg_callingAttributionTag)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.NetworkRequest _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -10292,9 +10295,6 @@ func (s *ConnectivityManagerStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.NetworkRequest _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		_replyOwned = false
 		return _reply, nil
@@ -10581,15 +10581,15 @@ func (s *ConnectivityManagerStub) OnTransaction(
 		var _result *NetworkRequest
 		var _err error
 		_result, _err = s.Impl.GetDefaultRequest(ctx)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.NetworkRequest _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.NetworkRequest _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIConnectivityManagerGetRestoreDefaultNetworkDelay:

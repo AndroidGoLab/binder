@@ -1143,15 +1143,15 @@ func (s *NetworkStatsSessionStub) OnTransaction(
 		var _result *NetworkStats
 		_decodeScope.Commit()
 		_result, _err = s.Impl.GetDeviceSummaryForNetwork(ctx, _arg_template, _arg_start, _arg_end)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.NetworkStats _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.NetworkStats _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionINetworkStatsSessionGetSummaryForNetwork:
@@ -1178,15 +1178,15 @@ func (s *NetworkStatsSessionStub) OnTransaction(
 		var _result *NetworkStats
 		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSummaryForNetwork(ctx, _arg_template, _arg_start, _arg_end)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.NetworkStats _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.NetworkStats _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionINetworkStatsSessionGetHistoryForNetwork:
@@ -1209,15 +1209,15 @@ func (s *NetworkStatsSessionStub) OnTransaction(
 		var _result *NetworkStatsHistory
 		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHistoryForNetwork(ctx, _arg_template, _arg_fields)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.NetworkStatsHistory _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.NetworkStatsHistory _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionINetworkStatsSessionGetHistoryIntervalForNetwork:
@@ -1248,15 +1248,15 @@ func (s *NetworkStatsSessionStub) OnTransaction(
 		var _result *NetworkStatsHistory
 		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHistoryIntervalForNetwork(ctx, _arg_template, _arg_fields, _arg_start, _arg_end)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.NetworkStatsHistory _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.NetworkStatsHistory _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionINetworkStatsSessionGetSummaryForAllUid:
@@ -1287,15 +1287,15 @@ func (s *NetworkStatsSessionStub) OnTransaction(
 		var _result *NetworkStats
 		_decodeScope.Commit()
 		_result, _err = s.Impl.GetSummaryForAllUid(ctx, _arg_template, _arg_start, _arg_end, _arg_includeTags)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.NetworkStats _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.NetworkStats _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionINetworkStatsSessionGetTaggedSummaryForAllUid:
@@ -1322,15 +1322,15 @@ func (s *NetworkStatsSessionStub) OnTransaction(
 		var _result *NetworkStats
 		_decodeScope.Commit()
 		_result, _err = s.Impl.GetTaggedSummaryForAllUid(ctx, _arg_template, _arg_start, _arg_end)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.NetworkStats _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.NetworkStats _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionINetworkStatsSessionGetHistoryForUid:
@@ -1365,15 +1365,15 @@ func (s *NetworkStatsSessionStub) OnTransaction(
 		var _result *NetworkStatsHistory
 		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHistoryForUid(ctx, _arg_template, _arg_uid, _arg_set, _arg_tag, _arg_fields)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.NetworkStatsHistory _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.NetworkStatsHistory _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionINetworkStatsSessionGetHistoryIntervalForUid:
@@ -1416,15 +1416,15 @@ func (s *NetworkStatsSessionStub) OnTransaction(
 		var _result *NetworkStatsHistory
 		_decodeScope.Commit()
 		_result, _err = s.Impl.GetHistoryIntervalForUid(ctx, _arg_template, _arg_uid, _arg_set, _arg_tag, _arg_fields, _arg_start, _arg_end)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.NetworkStatsHistory _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.NetworkStatsHistory _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionINetworkStatsSessionGetRelevantUids:

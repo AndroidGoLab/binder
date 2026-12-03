@@ -644,7 +644,7 @@ More examples: [`examples/`](examples/)
 | [`rkp_monitor`](examples/rkp_monitor/) | Monitor remote key provisioning (RKP) and device security state. |
 | [`rotation_resolver`](examples/rotation_resolver/) | Query device rotation and display state via WindowManager and DisplayManager. |
 | [`satellite_check`](examples/satellite_check/) | Check satellite telephony readiness by querying the telephony service. |
-| [`screen_capture`](examples/screen_capture/) | The screen_capture example captures one scaled RGBA8888 display frame. |
+| [`screen_capture`](examples/screen_capture/) | The screen_capture example captures one RGBA8888 display frame. |
 | [`screen_control`](examples/screen_control/) | Check screen on/off state and display interactivity via PowerManager. |
 | [`secure_element`](examples/secure_element/) | Query OMAPI SecureElementService for available readers. |
 | [`security_test_apk`](examples/security_test_apk/) | Binary security_test_apk probes whether an app-sandboxed process can |
@@ -731,7 +731,7 @@ See the full [bindercli reference](#bindercli) for all subcommands and more exam
 
 <!-- BEGIN GENERATED PACKAGES -->
 
-391 packages: 1552 interfaces, 2430 parcelables, 1090 enums, 133 unions.
+391 packages: 1552 interfaces, 2433 parcelables, 1090 enums, 133 unions.
 
 <details>
 <summary><strong>aaudio</strong> (1 packages)</summary>
@@ -862,7 +862,7 @@ See the full [bindercli reference](#bindercli) for all subcommands and more exam
 | [`android/content`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/content) | 12 | 23 | 0 | 0 | `github.com/AndroidGoLab/binder/android/content` |
 | [`android/content/integrity`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/content/integrity) | 1 | 1 | 0 | 0 | `github.com/AndroidGoLab/binder/android/content/integrity` |
 | [`android/content/om`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/content/om) | 1 | 3 | 0 | 0 | `github.com/AndroidGoLab/binder/android/content/om` |
-| [`android/content/pm`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/content/pm) | 27 | 59 | 2 | 0 | `github.com/AndroidGoLab/binder/android/content/pm` |
+| [`android/content/pm`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/content/pm) | 27 | 62 | 2 | 0 | `github.com/AndroidGoLab/binder/android/content/pm` |
 | [`android/content/pm/dex`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/content/pm/dex) | 2 | 0 | 0 | 0 | `github.com/AndroidGoLab/binder/android/content/pm/dex` |
 | [`android/content/pm/permission`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/content/pm/permission) | 1 | 1 | 0 | 0 | `github.com/AndroidGoLab/binder/android/content/pm/permission` |
 | [`android/content/pm/verify/domain`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/content/pm/verify/domain) | 1 | 4 | 0 | 0 | `github.com/AndroidGoLab/binder/android/content/pm/verify/domain` |
@@ -2155,7 +2155,7 @@ git submodule update --init --depth 1
 make generate
 ```
 
-This discovers all AIDL files across `frameworks-base`, `frameworks-native`, `hardware-interfaces`, and `system-hardware-interfaces`, infers search roots from package declarations, and generates Go proxies for all AOSP services. The current AOSP snapshot produces **5,423 Go files** across **417 packages**.
+This discovers all AIDL files across `frameworks-base`, `frameworks-native`, `hardware-interfaces`, and `system-hardware-interfaces`, infers search roots from package declarations, and generates Go proxies for all AOSP services. The current AOSP snapshot produces **5,431 Go files** across **417 packages**.
 
 Generated specs preserve the spelling of each AIDL type reference and record its
 resolved identity separately. The binding also retains a known package/type
@@ -2480,7 +2480,7 @@ See the example app at [`examples/gomobile/`](examples/gomobile/).
 │   └── driver.go             Open, mmap, ioctl BINDER_WRITE_READ
 ├── servicemanager/           ServiceManager client
 ├── errors/                   AIDL exception types (ExceptionCode, StatusError)
-├── android/                  Pre-generated AOSP service proxies (5,423 files)
+├── android/                  Pre-generated AOSP service proxies (5,431 files)
 │   ├── app/                  ActivityManager, AlarmManager, ...
 │   ├── os/                   ServiceManager, PowerManager, ...
 │   ├── hardware/             HAL interfaces

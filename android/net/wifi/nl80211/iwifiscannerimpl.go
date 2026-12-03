@@ -1088,15 +1088,15 @@ func (s *WifiScannerImplStub) OnTransaction(
 		var _result []NativeScanResult
 		var _err error
 		_result, _err = s.Impl.GetScanResults(ctx)
+		if _err == nil && len(_result) != 0 {
+			return nil, fmt.Errorf("android.net.wifi.nl80211.NativeScanResult _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if len(_result) != 0 {
-			return nil, fmt.Errorf("android.net.wifi.nl80211.NativeScanResult _result: %w", parcel.ErrIncompleteCodec)
-		}
 		if _result == nil {
 			_reply.WriteInt32(-1)
 		} else {
@@ -1107,15 +1107,15 @@ func (s *WifiScannerImplStub) OnTransaction(
 		var _result []NativeScanResult
 		var _err error
 		_result, _err = s.Impl.GetPnoScanResults(ctx)
+		if _err == nil && len(_result) != 0 {
+			return nil, fmt.Errorf("android.net.wifi.nl80211.NativeScanResult _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if len(_result) != 0 {
-			return nil, fmt.Errorf("android.net.wifi.nl80211.NativeScanResult _result: %w", parcel.ErrIncompleteCodec)
-		}
 		if _result == nil {
 			_reply.WriteInt32(-1)
 		} else {

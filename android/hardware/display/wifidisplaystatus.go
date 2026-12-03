@@ -74,6 +74,8 @@ func (s *WifiDisplayStatus) UnmarshalParcel(
 			if _err = s.ActiveDisplay.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.ActiveDisplay = nil
 		}
 	}
 	s.Length, _err = p.ReadInt32()

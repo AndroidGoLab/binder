@@ -10262,6 +10262,7 @@ parcelables:
           write_method: int64
         - name: ValueString
           write_method: string8
+          condition: dexfield:android.os.BatteryProperty.mValueString
     - name: BatterySaverPolicyConfig
       java_wire_format:
         - name: AdjustBrightnessFactor

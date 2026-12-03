@@ -236,6 +236,8 @@ func (s *Notification) UnmarshalParcel(
 			if _err = s.SmallIcon.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.SmallIcon = nil
 		}
 	}
 	s.Number, _err = p.ReadInt32()
@@ -252,6 +254,8 @@ func (s *Notification) UnmarshalParcel(
 			if _err = s.ContentIntent.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.ContentIntent = nil
 		}
 	}
 	{
@@ -264,6 +268,8 @@ func (s *Notification) UnmarshalParcel(
 			if _err = s.DeleteIntent.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.DeleteIntent = nil
 		}
 	}
 	{
@@ -283,6 +289,8 @@ func (s *Notification) UnmarshalParcel(
 			if _err = s.TickerView.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.TickerView = nil
 		}
 	}
 	{
@@ -295,6 +303,8 @@ func (s *Notification) UnmarshalParcel(
 			if _err = s.ContentView.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.ContentView = nil
 		}
 	}
 	{
@@ -307,6 +317,8 @@ func (s *Notification) UnmarshalParcel(
 			if _err = s.LargeIcon.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.LargeIcon = nil
 		}
 	}
 	s.Defaults, _err = p.ReadInt32()
@@ -327,6 +339,8 @@ func (s *Notification) UnmarshalParcel(
 			if _err = s.Sound.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.Sound = nil
 		}
 	}
 	s.AudioStreamType, _err = p.ReadInt32()

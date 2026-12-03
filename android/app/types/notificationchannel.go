@@ -174,6 +174,8 @@ func (s *NotificationChannel) UnmarshalParcel(
 			if _err = s.VibrationEffect.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
+		} else {
+			s.VibrationEffect = nil
 		}
 	}
 	s.UserLockedFields, _err = p.ReadInt32()

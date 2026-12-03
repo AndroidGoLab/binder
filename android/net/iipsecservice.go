@@ -1665,6 +1665,9 @@ func (s *IpSecServiceStub) OnTransaction(
 		}
 		var _result *IpSecUdpEncapResponse
 		_result, _err = s.Impl.OpenUdpEncapsulationSocket(ctx, _arg_port, _arg_binder_)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.IpSecUdpEncapResponse _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1682,9 +1685,6 @@ func (s *IpSecServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.IpSecUdpEncapResponse _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		_replyOwned = false
 		return _reply, nil
@@ -1961,15 +1961,15 @@ func (s *IpSecServiceStub) OnTransaction(
 		}
 		var _result *IpSecTransformState
 		_result, _err = s.Impl.GetTransformState(ctx, _arg_transformId)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.IpSecTransformState _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.IpSecTransformState _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIIpSecServiceApplyTransportModeTransform:

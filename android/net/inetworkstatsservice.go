@@ -1751,15 +1751,15 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		}
 		var _result *NetworkStats
 		_result, _err = s.Impl.GetDataLayerSnapshotForUid(ctx, _arg_uid)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.NetworkStats _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.NetworkStats _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionINetworkStatsServiceGetUidStatsForTransport:
@@ -1769,15 +1769,15 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		}
 		var _result *NetworkStats
 		_result, _err = s.Impl.GetUidStatsForTransport(ctx, _arg_transport)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.NetworkStats _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.NetworkStats _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionINetworkStatsServiceGetMobileIfaces:
@@ -1928,6 +1928,9 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 		var _err error
 		_decodeScope.Commit()
 		_result, _err = s.Impl.RegisterUsageCallback(ctx, _arg_request, _arg_callback)
+		if _err == nil && _result != nil {
+			return nil, fmt.Errorf("android.net.DataUsageRequest _result: %w", parcel.ErrIncompleteCodec)
+		}
 		_reply := parcel.New()
 		_replyOwned := true
 		defer func() {
@@ -1945,9 +1948,6 @@ func (s *NetworkStatsServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result != nil {
-			return nil, fmt.Errorf("android.net.DataUsageRequest _result: %w", parcel.ErrIncompleteCodec)
-		}
 		_reply.WriteInt32(0)
 		_replyOwned = false
 		return _reply, nil
