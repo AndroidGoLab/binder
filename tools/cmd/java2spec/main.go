@@ -317,7 +317,7 @@ func mergeJavaWireFormats(
 		key := parcelKey{aidlPackage: record.BodyPackage, name: name}
 		if previous := index[key]; previous != nil {
 			if !previous.JavaBodyOnly {
-				return fmt.Errorf("body-only Java identity %s collides with an AIDL declaration", canonical)
+				return fmt.Errorf("existing AIDL declaration collides with Java body-only identity %s", canonical)
 			}
 			continue
 		}
