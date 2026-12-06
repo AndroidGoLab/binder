@@ -225,13 +225,21 @@ func TestAndroid10PhysicalDisplayClosesEachProbeBeforeNextTransaction(t *testing
 // Example: verify that static, state and mode metadata are combined.
 type android14InfoBinder struct {
 	binder.IBinder
-	Codes []binder.TransactionCode
+	Codes     []binder.TransactionCode
+	namespace android14InfoNamespace
 }
 
-// Transport returns the transport used to construct a display token proxy.
+// android14InfoNamespace is the Binder namespace owning the display token.
+//
+// Example: reserialize a token handle received from this fixture.
+type android14InfoNamespace struct {
+	binder.VersionAwareTransport
+}
+
+// Transport returns the namespace used to construct a display token proxy.
 //
 // Example: construct a token proxy for this transaction test.
-func (b *android14InfoBinder) Transport() binder.VersionAwareTransport { return nil }
+func (b *android14InfoBinder) Transport() binder.VersionAwareTransport { return &b.namespace }
 
 // Identity returns the caller identity used for the display token proxy.
 //
