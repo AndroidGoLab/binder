@@ -572,6 +572,11 @@ type configureTestBinder struct {
 	streamCalls   int
 }
 
+// Transport reports that the scripted endpoint has no Binder namespace.
+//
+// Example: read unknown protocol capabilities before CreateStream.
+func (*configureTestBinder) Transport() binder.VersionAwareTransport { return nil }
+
 // Transact responds to camera configuration requests.
 //
 // Example: return preview metadata and a stream identifier.

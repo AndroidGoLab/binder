@@ -18,10 +18,23 @@ import (
 // Example: exercise AudioService without a Binder device.
 type routeFixtureBinder struct {
 	*testutil.MockBinder
-	request []byte
-	objects []uint64
-	reply   []byte
+	namespace routeFixtureNamespace
+	request   []byte
+	objects   []uint64
+	reply     []byte
 }
+
+// routeFixtureNamespace is the Binder namespace owning the fixture's handles.
+//
+// Example: serialize callback handle 42 to the fixture remote.
+type routeFixtureNamespace struct {
+	binder.VersionAwareTransport
+}
+
+// Transport returns the namespace shared by the remote and its callbacks.
+//
+// Example: construct a callback proxy that the remote may receive.
+func (b *routeFixtureBinder) Transport() binder.VersionAwareTransport { return &b.namespace }
 
 // Transact captures bytes before the generated proxy recycles its request.
 //
@@ -68,7 +81,7 @@ func TestGeneratedRouteWireFixtures(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			remote := &routeFixtureBinder{MockBinder: testutil.NewMockBinder(), reply: tc.reply}
-			observer := NewAudioRoutesObserverProxy(testutil.NewMockBinder())
+			observer := NewAudioRoutesObserverProxy(binder.NewProxyBinder(remote.Transport(), binder.CallerIdentity{}, 42))
 			got, err := NewAudioServiceProxy(remote).StartWatchingRoutes(context.Background(), observer)
 			if tc.failed {
 				require.Error(t, err)
@@ -145,7 +158,7 @@ func TestGeneratedRouteObjectOffsets(t *testing.T) {
 		require.NoError(t, err)
 		transport.MergeTable(versionaware.VersionTable{DescriptorIAudioService: {MethodIAudioServiceStartWatchingRoutes: 1}})
 		proxy := NewAudioServiceProxy(binder.NewProxyBinder(transport, binder.CallerIdentity{}, 1))
-		observer := NewAudioRoutesObserverProxy(testutil.NewMockBinder())
+		observer := NewAudioRoutesObserverProxy(binder.NewProxyBinder(transport, binder.CallerIdentity{}, 42))
 		result, err := proxy.StartWatchingRoutes(context.Background(), observer)
 		require.NoError(t, err)
 		require.Nil(t, result.BluetoothName)
@@ -183,7 +196,7 @@ func TestGeneratedBluetoothScoWire(t *testing.T) {
 			var local *binder.StubBinder
 			switch kind {
 			case "remote":
-				callback = testutil.NewMockBinder()
+				callback = binder.NewProxyBinder(transport, binder.CallerIdentity{}, 42)
 			case "local":
 				local = binder.NewStubBinder(nil)
 				callback = local

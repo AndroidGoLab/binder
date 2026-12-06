@@ -147,8 +147,8 @@ func (b *localBinder) Transact(ctx context.Context, code binder.TransactionCode,
 	if objects := data.Objects(); len(objects) != 0 {
 		b.objectOffset = int(objects[0]) - data.Position()
 	}
-	data.SetPosition(0)
-	return b.receiver.OnTransaction(ctx, code, data)
+	// A stub receives descriptors through the driver, so dispatch a received view.
+	return b.receiver.OnTransaction(ctx, code, parcel.FromReceivedBytes(data.Data(), data.Objects()))
 }
 
 type firstServer struct { got first.Item }
