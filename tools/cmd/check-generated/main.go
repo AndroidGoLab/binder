@@ -37,12 +37,25 @@ const (
 // Example: make check-generated invokes this command from the repository root.
 func main() {
 	clean := flag.Bool("clean", false, "remove generated outputs without regenerating")
+	selectOwnersMode := flag.Bool("internal-select-owners", false, "print the Go owner domain of -handoff's owner-candidates.json")
+	handoff := flag.String("handoff", "", "owner handoff directory for -internal-select-owners")
 	flag.Parse()
-	run := verify
-	if *clean {
-		run = cleanCurrent
+	var err error
+	switch {
+	case *selectOwnersMode && *clean:
+		err = fmt.Errorf("-internal-select-owners and -clean are mutually exclusive")
+	case *selectOwnersMode && *handoff == "":
+		err = fmt.Errorf("-internal-select-owners requires -handoff")
+	case *selectOwnersMode:
+		err = selectOwners(*handoff, os.Stdout)
+	case *handoff != "":
+		err = fmt.Errorf("-handoff requires -internal-select-owners")
+	case *clean:
+		err = cleanCurrent()
+	default:
+		err = verify()
 	}
-	if err := run(); err != nil {
+	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

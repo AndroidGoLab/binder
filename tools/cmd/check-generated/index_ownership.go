@@ -33,7 +33,7 @@ func indexedGenerated(root string) (_ map[string]codegen.GeneratedProducer, resu
 	}
 	var candidates []string
 	for _, path := range strings.Split(strings.TrimSuffix(string(paths), "\x00"), "\x00") {
-		if strings.HasPrefix(path, "native_impls/") {
+		if strings.HasPrefix(path, nativeImplsPrefix) {
 			continue
 		}
 		candidates = append(candidates, path)

@@ -27,8 +27,14 @@ func TestGeneratedTargetAPIPropagation(t *testing.T) {
 	}
 	scalar := s[strings.Index(s, "func (p *ExampleProxy) Scalar"):]
 	scalar = scalar[:strings.Index(scalar, "\n}")]
-	if strings.Contains(scalar, "SetTargetAPILevel") || strings.Contains(scalar, "SetBinderSerializationContext") {
+	// A scalar method may still adapt its API level for Binder defaults, but it
+	// must not carry the native capabilities or serialization context.
+	if strings.Contains(scalar, "_capabilities") || strings.Contains(scalar, "SetDisplayInfoWireProfile") ||
+		strings.Contains(scalar, "SetBinderSerializationContext") {
 		t.Error("scalar method must not emit native context plumbing")
+	}
+	if !strings.Contains(scalar, "_data.SetTargetAPILevel(_adaptedAPI)") {
+		t.Error("scalar method must apply only its Binder-default adapted API level")
 	}
 	if strings.Count(s, "_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))") != 2 {
 		t.Error("both requests must carry their transport context")

@@ -20,20 +20,24 @@ import (
 // Example: both two.IChild and other.IChild retain their commands.
 func TestReturnedInterfaceIdentityControlsCommands(t *testing.T) {
 	if os.Getenv("BINDER_CLI_IDENTITY_CHILD") == "1" {
-		require.NoError(t, run("specs", "output", ""))
+		require.NoError(t, run("specs", cliFixtureOutput, ""))
 		return
 	}
 	t.Parallel()
 	root := t.TempDir()
-	require.NoError(t, os.WriteFile(filepath.Join(root, "go.mod"), []byte("module github.com/AndroidGoLab/binder\n\ngo 1.23\n"), 0o644))
+	mirrorBuildableCLIModule(t, root)
 
 	for _, pkg := range []string{"two", "other"} {
 		require.NoError(t, os.MkdirAll(filepath.Join(root, pkg), 0o755))
 		source := "package " + pkg + `
-import "context"
+import (
+	"context"
+
+	"github.com/AndroidGoLab/binder/binder"
+)
 type IChild interface{}
 type ChildProxy struct{}
-func NewChildProxy() *ChildProxy { return nil }
+func NewChildProxy(remote binder.IBinder) *ChildProxy { return nil }
 func (p *ChildProxy) Ping(
 	ctx context.Context,
 ) error { return nil }
@@ -71,10 +75,60 @@ func (p *ChildProxy) Ping(
 	output, err := cmd.CombinedOutput()
 	require.NoError(t, err, "%s", output)
 
-	_, err = os.Stat(filepath.Join(root, "output", "gen", "two", "commands.go"))
+	_, err = os.Stat(filepath.Join(root, cliFixtureOutput, "gen", "two", "commands.go"))
 	require.NoError(t, err)
-	_, err = os.Stat(filepath.Join(root, "output", "gen", "other", "commands.go"))
+	_, err = os.Stat(filepath.Join(root, cliFixtureOutput, "gen", "other", "commands.go"))
 	require.NoError(t, err)
+}
+
+// cliFixtureOutput is the only output directory whose generated imports resolve,
+// because spec2cli emits github.com/AndroidGoLab/binder/cmd/bindercli/... paths.
+//
+// Example: gen/two is imported as .../cmd/bindercli/gen/two.
+const cliFixtureOutput = "cmd/bindercli"
+
+// mirrorBuildableCLIModule makes root a module in which spec2cli's final
+// `go build` of the generated CLI can succeed. It copies the real go.mod/go.sum,
+// links the real top-level packages (directory links are skipped by spec2cli's
+// proxy scan), and copies the handwritten bindercli sources. Generated files are
+// never linked, so generation cannot write through a link into the checkout.
+//
+// Example: fixture packages two/ and other/ build beside the real discovery package.
+func mirrorBuildableCLIModule(t *testing.T, root string) {
+	t.Helper()
+	project, err := filepath.Abs(filepath.Join("..", "..", ".."))
+	require.NoError(t, err)
+	for _, name := range []string{"go.mod", "go.sum"} {
+		data, err := os.ReadFile(filepath.Join(project, name))
+		require.NoError(t, err)
+		require.NoError(t, os.WriteFile(filepath.Join(root, name), data, 0o644))
+	}
+	entries, err := os.ReadDir(project)
+	require.NoError(t, err)
+	for _, entry := range entries {
+		name := entry.Name()
+		if !entry.IsDir() || strings.HasPrefix(name, ".") || name == "cmd" || name == "specs" {
+			continue
+		}
+		require.NoError(t, os.Symlink(filepath.Join(project, name), filepath.Join(root, name)))
+	}
+	cliSource := filepath.Join(project, cliFixtureOutput)
+	cliEntries, err := os.ReadDir(cliSource)
+	require.NoError(t, err)
+	cli := filepath.Join(root, cliFixtureOutput)
+	require.NoError(t, os.MkdirAll(cli, 0o755))
+	for _, entry := range cliEntries {
+		name := entry.Name()
+		switch {
+		case name == "gen" || strings.HasSuffix(name, "_gen.go") || strings.HasSuffix(name, "_test.go"):
+		case entry.IsDir():
+			require.NoError(t, os.Symlink(filepath.Join(cliSource, name), filepath.Join(cli, name)))
+		default:
+			data, err := os.ReadFile(filepath.Join(cliSource, name))
+			require.NoError(t, err)
+			require.NoError(t, os.WriteFile(filepath.Join(cli, name), data, 0o644))
+		}
+	}
 }
 
 // TestCLICompositeReferenceIdentity keeps distinct identities for equal spellings.
